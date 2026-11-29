@@ -149,6 +149,22 @@
       ],
       "updatedAt": "2026-11-29T04:20:11.859Z"
     },
+    "tsukumogami": {
+      "id": "tsukumogami",
+      "questions": [
+        {
+          "id": "q1",
+          "target": {
+            "x": 96.4,
+            "y": 39,
+            "w": 1.2,
+            "h": 42.4,
+            "scale": 4.6
+          }
+        }
+      ],
+      "updatedAt": "2026-11-29T10:14:15.813Z"
+    },
     "eshi-no-soshi_tohaku-quiz": {
       "id": "eshi-no-soshi_tohaku-quiz",
       "titleen": "eshi-no-soshi_tohaku",
@@ -182,10 +198,10 @@
           "explanationJa": "縁の破れに足を入れて倒れた使者は酒をこぼしてしまい、仕方なく水を加えて薄めた酒を出しましたが、皆酔っていたため気づかず朝から飲み続けたと描かれています。",
           "explanationEn": "After tripping on a broken spot on the veranda and spilling the sake, the messenger diluted the remaining wine with water, though everyone was too drunk to notice.",
           "target": {
-            "x": 53.8,
-            "y": 40.4,
-            "w": 0.6,
-            "h": 12,
+            "x": 59.7,
+            "y": 53.7,
+            "w": 2.5,
+            "h": 87.8,
             "scale": 4.6
           }
         },
@@ -213,7 +229,14 @@
           ],
           "correctIndex": 0,
           "explanationJa": "手紙には現地の土民が威勢を張り年貢がまったくないことだけが記されており、一家の喜びが「ぬか喜び」だったことが判明します。",
-          "explanationEn": "The letter stated solely that the local peasantry yielded no annual tribute, revealing that the family's celebration had been hollow."
+          "explanationEn": "The letter stated solely that the local peasantry yielded no annual tribute, revealing that the family's celebration had been hollow.",
+          "target": {
+            "x": 49.7,
+            "y": 45.1,
+            "w": 5.1,
+            "h": 88.6,
+            "scale": 4.6
+          }
         },
         {
           "id": "q3",
@@ -294,7 +317,7 @@
           "explanationEn": "Cutting his attachments to family and possessions, he sent his only son to a Shingon practice site and resolved to record the true state of his craft for posterity."
         }
       ],
-      "updatedAt": "2026-11-29T09:27:13.343Z"
+      "updatedAt": "2026-11-29T13:07:30.840Z"
     }
   }
 }

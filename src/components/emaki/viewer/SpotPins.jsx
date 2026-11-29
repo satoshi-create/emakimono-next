@@ -186,6 +186,10 @@ const SpotPins = ({
     sliceImageName,
     zoomScale,
     layerRef,
+    quizQuestions,
+    emakis: data?.emakis,
+    readingDirection:
+      data?.readingDirection === "ltr" ? "ltr" : "rtl",
   });
 
   const layerNeedsFront =

@@ -107,7 +107,8 @@
       "quizUnplaced": "Not placed",
       "cancel": "Cancel",
       "clearQuizFrame": "Remove frame (reset to unplaced)",
-      "clearQuizFrameShort": "Remove"
+      "clearQuizFrameShort": "Remove",
+      "quizFrameBadge": "Q{{n}}"
     }
   },
   "quiz": {

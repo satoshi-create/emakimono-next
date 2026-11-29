@@ -25,6 +25,18 @@ import {
   subscribePendingUpdates,
   subscribePlaceMode,
 } from "./spotPinsEditStore";
+import { resolvePanoramaCoordToSlice } from "@/hooks/emaki/useEmakiSpotNavigation";
+import {
+  mapPanoramaCoordToStrip,
+  resolveImageSliceStripBounds,
+} from "./spotEditGeometry";
+
+function isQuizEditSpot(spot) {
+  return Boolean(
+    spot?.quizQuestionId ||
+      String(spot?.id || "").startsWith("quiz_target_"),
+  );
+}
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -47,6 +59,9 @@ export function useSpotPinsEditor({
   sliceImageName,
   zoomScale,
   layerRef,
+  quizQuestions = [],
+  emakis,
+  readingDirection = "rtl",
 }) {
   // ---------------------------------------------------------------------------
   // 1. 状態（State）
@@ -133,6 +148,11 @@ export function useSpotPinsEditor({
         getPendingUpdatesForSlug(String(editSlug).trim().replace(/-/g, "_"))
       : undefined;
 
+  const sliceStripBounds =
+    !isPanorama && Number.isInteger(effectiveSliceIndex)
+      ? resolveImageSliceStripBounds(emakis, effectiveSliceIndex, readingDirection)
+      : null;
+
   const baseMerged = [
     ...(spots || []),
     ...addedForSlice.map((a) => ({
@@ -146,6 +166,48 @@ export function useSpotPinsEditor({
       badgePos: a.badgePos ?? null,
     })),
   ];
+
+  if (
+    isEditMode &&
+    editModeType === "quiz" &&
+    !isPanorama &&
+    Array.isArray(quizQuestions) &&
+    Number.isInteger(effectiveSliceIndex)
+  ) {
+    for (const q of quizQuestions) {
+      const target = q?.target;
+      if (
+        !target ||
+        !Number.isFinite(target.x) ||
+        !Number.isFinite(target.y)
+      ) {
+        continue;
+      }
+      const spotId = `quiz_target_${q.id}`;
+      if (baseMerged.some((s) => s.id === spotId)) continue;
+      if (pendingBySpot?.has(spotId)) continue;
+      const resolved = resolvePanoramaCoordToSlice(
+        emakis,
+        target.x,
+        target.y,
+        readingDirection,
+      );
+      if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) continue;
+      const order = q.order ?? "";
+      const label = q.jumpLabelJa || q.id;
+      baseMerged.push({
+        id: spotId,
+        quizQuestionId: q.id,
+        name: `【Q${order}】${label}`,
+        x: target.x,
+        y: target.y,
+        rect: { w: target.w ?? 6, h: target.h ?? 12 },
+        scale: target.scale ?? 4.6,
+        hidden: true,
+        ...(sliceStripBounds ? { stripBounds: sliceStripBounds } : {}),
+      });
+    }
+  }
 
   if (isEditMode && pendingBySpot) {
     for (const [spotId, patch] of pendingBySpot.entries()) {
@@ -161,6 +223,8 @@ export function useSpotPinsEditor({
           Number.isFinite(s.stripBounds.spanPct) &&
           Number.isFinite(s.stripBounds.leftPct),
       )?.stripBounds;
+      const quizStripBounds =
+        sliceStripBounds ?? sharedStripBounds ?? undefined;
       if (existingIdx !== -1) {
         const existing = baseMerged[existingIdx];
         baseMerged[existingIdx] = {
@@ -173,11 +237,7 @@ export function useSpotPinsEditor({
           scale: patch.scale ?? existing.scale ?? 4.6,
           hidden: true,
           ...(patch.isPanorama ? { isPanorama: true } : {}),
-          ...(existing.stripBounds
-            ? {}
-            : sharedStripBounds
-              ? { stripBounds: sharedStripBounds }
-              : {}),
+          ...(quizStripBounds ? { stripBounds: quizStripBounds } : {}),
         };
         continue;
       }
@@ -191,7 +251,7 @@ export function useSpotPinsEditor({
         scale: patch.scale ?? 4.6,
         hidden: true,
         ...(patch.isPanorama ? { isPanorama: true } : {}),
-        ...(sharedStripBounds ? { stripBounds: sharedStripBounds } : {}),
+        ...(quizStripBounds ? { stripBounds: quizStripBounds } : {}),
       });
     }
   }
@@ -219,35 +279,55 @@ export function useSpotPinsEditor({
     })
     .map((spot) => {
       const patch = pendingBySpot?.get(spot.id);
-      if (!patch) return spot;
-      const b = spot.stripBounds;
-      const mappedPatchX =
-        b && Number.isFinite(patch.x)
-          ? ((patch.x - b.leftPct) / b.spanPct) * 100
-          : patch.x;
-      const mappedPatchRect = patch.rect
+      const quizId =
+        patch?.quizQuestionId ??
+        spot.quizQuestionId ??
+        (String(spot.id || "").startsWith("quiz_target_")
+          ? String(spot.id).slice("quiz_target_".length)
+          : undefined);
+      let next = patch
         ? {
-            ...patch.rect,
-            ...(b && Number.isFinite(patch.rect.w)
-              ? { w: (patch.rect.w / b.spanPct) * 100 }
-              : {}),
+            ...spot,
+            ...patch,
+            quizQuestionId: quizId,
           }
-        : undefined;
-      return {
-        ...spot,
-        ...patch,
-        quizQuestionId:
-          patch.quizQuestionId ??
-          spot.quizQuestionId ??
-          (String(spot.id || "").startsWith("quiz_target_")
-            ? String(spot.id).slice("quiz_target_".length)
-            : undefined),
-        ...(patch.x !== undefined ? { x: mappedPatchX } : {}),
-        ...(mappedPatchRect !== undefined ? { rect: mappedPatchRect } : {}),
-        ...(isEditMode && editModeType === "quiz"
-          ? { hidden: false, clearTarget: false }
-          : {}),
-      };
+        : { ...spot, ...(quizId ? { quizQuestionId: quizId } : {}) };
+      if (isEditMode && editModeType === "quiz" && isQuizEditSpot(next)) {
+        next = { ...next, hidden: false, clearTarget: false };
+      }
+      const panoramaTarget =
+        !isPanorama &&
+        isQuizEditSpot(next) &&
+        !next.isPanorama &&
+        !(patch?.isPanorama === true);
+      if (panoramaTarget) {
+        const bounds = next.stripBounds ?? sliceStripBounds;
+        if (bounds?.spanPct) {
+          const panoX =
+            patch?.x !== undefined
+              ? patch.x
+              : Number.isFinite(next.x)
+                ? next.x
+                : undefined;
+          const panoY =
+            patch?.y !== undefined ? patch.y : next.y;
+          const panoRect = patch?.rect ?? next.rect;
+          if (Number.isFinite(panoX) && Number.isFinite(panoY)) {
+            const local = mapPanoramaCoordToStrip(
+              { x: panoX, y: panoY, rect: panoRect },
+              bounds,
+            );
+            next = {
+              ...next,
+              x: local.x,
+              y: local.y,
+              ...(local.rect ? { rect: local.rect } : {}),
+              stripBounds: bounds,
+            };
+          }
+        }
+      }
+      return next;
     });
 
   // レイヤ矩形内の client 座標をスライス % に丸める（ドラッグ・配置の共通変換）。

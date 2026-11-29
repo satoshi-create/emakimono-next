@@ -13,9 +13,11 @@ import {
 } from "./spotPinsEditStore";
 import {
   RECT_BADGE_GAP,
+  DEFAULT_SLICE_EDIT_RECT,
+  clampRectWithinSlice,
   resolveImageSliceStripBounds,
 } from "./spotEditGeometry";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
 
@@ -48,7 +50,7 @@ export default function SpotEditOverlay({
   mergedSpots,
   dragOverrides,
   setDragOverrides,
-  resizingSpotId: _resizingSpotId,
+  resizingSpotId,
   setResizingSpotId,
   layerRef: _layerRef,
   masterSpots,
@@ -63,7 +65,29 @@ export default function SpotEditOverlay({
   emakis,
 }) {
   const { t } = useTranslation("common");
+  const [activeSpotId, setActiveSpotId] = useState(null);
   const pendingBySpot = editSlug ? getPendingUpdatesForSlug(editSlug) : undefined;
+
+  const resolveQuizFrameLayout = (spot) => {
+    let currentX = dragOverrides[spot.id]?.x ?? spot.x;
+    let currentY = dragOverrides[spot.id]?.y ?? spot.y;
+    let currentRect =
+      dragOverrides[spot.id]?.rect ?? spot.rect ?? DEFAULT_SLICE_EDIT_RECT;
+    if (editModeType === "quiz" && !isPanorama) {
+      const clamped = clampRectWithinSlice(currentX, currentY, currentRect);
+      currentX = clamped.x;
+      currentY = clamped.y;
+      currentRect = clamped.rect;
+    }
+    return { currentX, currentY, currentRect };
+  };
+
+  const quizQuestionMetaById = new Map(
+    (quizQuestions || []).map((q, i) => [
+      String(q.id ?? q.questionId ?? ""),
+      { index: i + 1, title: q.title ?? q.prompt ?? q.question ?? "" },
+    ]),
+  );
 
   useEffect(() => {
     if (placeDraft == null) return;
@@ -157,6 +181,20 @@ export default function SpotEditOverlay({
             readingDirection,
             emakis,
           });
+          const spotId = `quiz_target_${questionId}`;
+          const pickerRect = isPanorama
+            ? { w: 6, h: 12 }
+            : (Number(imageSliceCount) || 0) > 1
+              ? DEFAULT_SLICE_EDIT_RECT
+              : { w: 20, h: 10 };
+          setDragOverrides((prev) => ({
+            ...prev,
+            [spotId]: {
+              x: placeDraft.x,
+              y: placeDraft.y,
+              rect: pickerRect,
+            },
+          }));
           setPlaceDraft(null);
           setPlaceModeEnabled(true);
         }}
@@ -203,10 +241,7 @@ export default function SpotEditOverlay({
       : (mergedSpots || []).filter((s) => !s.quizQuestionId);
 
   const spotAnchorAndConnectors = spotsForOverlay.map((spot) => {
-    const currentX = dragOverrides[spot.id]?.x ?? spot.x;
-    const currentY = dragOverrides[spot.id]?.y ?? spot.y;
-    const currentRect =
-      dragOverrides[spot.id]?.rect ?? spot.rect ?? { w: 24, h: 20 };
+    const { currentX, currentY, currentRect } = resolveQuizFrameLayout(spot);
     const hasSpotRect = Boolean(dragOverrides[spot.id]?.rect ?? spot.rect);
     const currentBadgePos =
       dragOverrides[spot.id]?.badgePos ?? spot.badgePos ?? null;
@@ -338,16 +373,24 @@ export default function SpotEditOverlay({
   });
 
   const resizeFrames = spotsForOverlay.map((spot) => {
-    const currentX = dragOverrides[spot.id]?.x ?? spot.x;
-    const currentY = dragOverrides[spot.id]?.y ?? spot.y;
-    const currentRect =
-      dragOverrides[spot.id]?.rect ?? spot.rect ?? { w: 24, h: 20 };
+    const { currentX, currentY, currentRect } = resolveQuizFrameLayout(spot);
+    const isActive =
+      activeSpotId === spot.id ||
+      resizingSpotId === spot.id;
     const frameHandlers = makeRectFrameHandlers(spot);
     const resizeHandlers = makeResizeHandlers(spot, {
       currentX,
       currentY,
       currentRect,
     });
+    const qMeta = spot.quizQuestionId
+      ? quizQuestionMetaById.get(String(spot.quizQuestionId))
+      : null;
+    const shortTitle =
+      qMeta?.title?.trim() || spot.name?.trim() || "";
+    const badgeLabel = qMeta
+      ? t("viewer.spotEditDev.quizFrameBadge", { n: qMeta.index })
+      : null;
 
     return (
       <div
@@ -367,9 +410,16 @@ export default function SpotEditOverlay({
           pointerEvents: "auto",
           cursor: "move",
           touchAction: "none",
-          zIndex: 40,
+          zIndex: isActive ? 52 : 40,
+          opacity: isActive ? 1 : 0.45,
         }}
-        {...frameHandlers}
+        onPointerDown={(e) => {
+          setActiveSpotId(spot.id);
+          frameHandlers.onPointerDown?.(e);
+        }}
+        onPointerMove={frameHandlers.onPointerMove}
+        onPointerUp={frameHandlers.onPointerUp}
+        onPointerCancel={frameHandlers.onPointerCancel}
         {...stopBubble}
       >
         <svg
@@ -378,10 +428,20 @@ export default function SpotEditOverlay({
           style={{
             position: "absolute",
             inset: 0,
-            overflow: "visible",
+            overflow: "hidden",
             pointerEvents: "none",
           }}
         >
+          {isActive ? (
+            <rect
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              fill="rgba(225, 17, 17, 0.14)"
+              stroke="none"
+            />
+          ) : null}
           <rect
             x="0"
             y="0"
@@ -389,12 +449,12 @@ export default function SpotEditOverlay({
             height="100%"
             fill="none"
             stroke="rgba(225, 17, 17, 0.75)"
-            strokeWidth="1"
-            strokeDasharray="4 3"
+            strokeWidth={isActive ? 2 : 1}
+            strokeDasharray={isActive ? undefined : "4 3"}
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        {spot.quizQuestionId && spot.name && (
+        {spot.quizQuestionId && (badgeLabel || shortTitle) && (
           <div
             style={{
               position: "absolute",
@@ -407,11 +467,33 @@ export default function SpotEditOverlay({
               pointerEvents: editModeType === "quiz" ? "auto" : "none",
             }}
           >
+            {badgeLabel ? (
+              <span
+                style={{
+                  flexShrink: 0,
+                  padding: "2px 6px",
+                  backgroundColor: isActive
+                    ? "rgba(185, 28, 28, 0.95)"
+                    : "rgba(120, 120, 120, 0.85)",
+                  color: "#ffffff",
+                  fontSize: "10px",
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                  borderRadius: "999px",
+                  userSelect: "none",
+                }}
+              >
+                {badgeLabel}
+              </span>
+            ) : null}
             <div
               style={{
                 flex: 1,
+                minWidth: 0,
                 padding: "2px 6px",
-                backgroundColor: "rgba(220, 38, 38, 0.88)",
+                backgroundColor: isActive
+                  ? "rgba(220, 38, 38, 0.88)"
+                  : "rgba(80, 80, 80, 0.75)",
                 color: "#ffffff",
                 fontSize: "11px",
                 fontWeight: 700,
@@ -422,9 +504,9 @@ export default function SpotEditOverlay({
                 textOverflow: "ellipsis",
                 userSelect: "none",
               }}
-              title={spot.name}
+              title={shortTitle}
             >
-              {spot.name}
+              {shortTitle}
             </div>
             {editModeType === "quiz" ? (
               <button
@@ -476,7 +558,13 @@ export default function SpotEditOverlay({
             transform: `scale(${invZoom})`,
             transformOrigin: "100% 100%",
           }}
-          {...resizeHandlers}
+          onPointerDown={(e) => {
+            setActiveSpotId(spot.id);
+            resizeHandlers.onPointerDown?.(e);
+          }}
+          onPointerMove={resizeHandlers.onPointerMove}
+          onPointerUp={resizeHandlers.onPointerUp}
+          onPointerCancel={resizeHandlers.onPointerCancel}
           {...stopBubble}
         />
       </div>

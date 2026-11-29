@@ -178,22 +178,29 @@ export default function useEmakiQuizController({
         Number.isFinite(target.y);
 
       if (hasPanoramaTarget && data?.emakis) {
+        const readingDirection =
+          data?.readingDirection === "ltr" ? "ltr" : "rtl";
         const resolved = resolvePanoramaCoordToSlice(
           data.emakis,
           target.x,
-          target.y
+          target.y,
+          readingDirection,
         );
         if (resolved) {
           const rectW = target.w ?? target.rect?.w;
           const rectH = target.h ?? target.rect?.h;
-          const targetNumericId =
-            typeof resolved.sliceIndex === "number"
-              ? resolved.sliceIndex
-              : typeof resolved.linkId === "number"
-                ? resolved.linkId
+          const navLinkId =
+            typeof resolved.navLinkId === "number"
+              ? resolved.navLinkId
+              : typeof resolved.sliceIndex === "number"
+                ? resolved.sliceIndex
                 : Number(String(resolved.linkId ?? "").replace(/^scene-/, ""));
-          if (Number.isFinite(targetNumericId)) {
-            handleToId(targetNumericId);
+          if (Number.isFinite(navLinkId)) {
+            handleToId(navLinkId, {
+              realign: true,
+              offsetPercent: resolved.offsetPercent ?? 50,
+              behavior: "auto",
+            });
           }
           window.setTimeout(() => {
             zoomToSlicePercentRef?.current?.({
@@ -203,6 +210,7 @@ export default function useEmakiQuizController({
               targetScale: target.scale ?? 4.6,
               rectW,
               rectH,
+              readingDirection,
             });
           }, 300);
           return;

@@ -7,7 +7,7 @@ import { useSwitcherEmakiState } from "@/components/emaki/viewer/useSwitcherEmak
 import { AppContext } from "@/context/AppContext";
 import { sceneSectionId } from "@/utils/emakiSceneDom";
 import { useRouter } from "next/router";
-import { forwardRef, useContext, useMemo } from "react";
+import { forwardRef, useContext, useMemo, useState } from "react";
 
 /** 絵巻シーンを cat に応じて image / ekotoba に振り分け。幅は section 常置・中身は mountContent。 */
 const SwitcherEmaki = forwardRef(
@@ -43,6 +43,7 @@ const SwitcherEmaki = forwardRef(
       [data]
     );
     const usePanoramaStripSpots = spotConfig.usePanoramaStrip;
+    const [editFrontSliceIdx, setEditFrontSliceIdx] = useState(null);
 
     const {
       isSupportedCat,
@@ -91,16 +92,29 @@ const SwitcherEmaki = forwardRef(
       );
     }
 
+    const editSliceStackStyle =
+      isEditSpotsMode && isImage
+        ? {
+            zIndex: editFrontSliceIdx === index ? 55 : 1,
+            position: sectionWithChapterStyle?.position ?? "relative",
+          }
+        : null;
+
     return (
       <section
         ref={ref}
         id={sceneSectionId(index)}
         className={sectionClass}
-        style={sectionWithChapterStyle}
-        onPointerDownCapture={() => setActiveSliceIdx(index)}
+        style={{ ...sectionWithChapterStyle, ...editSliceStackStyle }}
+        onPointerDownCapture={() => {
+          setActiveSliceIdx(index);
+          if (isEditSpotsMode && isImage) setEditFrontSliceIdx(index);
+        }}
       >
         {item?.src ? (
-          <div style={{ position: "relative", zIndex: 1 }}>
+          <div
+            style={{ position: "relative", zIndex: isEditSpotsMode ? 0 : 1 }}
+          >
             <EmakiImage
               key={index}
               item={{

@@ -417,7 +417,7 @@ export function registerQuizTargetPlacement(
     hidden: true,
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
     ...(sliceImageName ? { sliceImageName } : {}),
-    ...(isPanorama ? { isPanorama: true } : {}),
+    ...(isPanorama === true ? { isPanorama: true } : {}),
   });
 }
 

@@ -2,6 +2,36 @@ import { unmapStripCoordToPanorama } from "@/hooks/emaki/usePanoramaSpots";
 
 export const RECT_BADGE_GAP = 6;
 
+/** 非パノラマ・スライス内クイズ枠の既定サイズ（%） */
+export const DEFAULT_SLICE_EDIT_RECT = { w: 22, h: 28 };
+
+/**
+ * 枠の中心 (x,y) と rect がスライス 0〜100% からはみ出さないようクランプ。
+ */
+export function clampRectWithinSlice(x, y, rect) {
+  const w = Number.isFinite(rect?.w) ? rect.w : DEFAULT_SLICE_EDIT_RECT.w;
+  const h = Number.isFinite(rect?.h) ? rect.h : DEFAULT_SLICE_EDIT_RECT.h;
+  const halfW = w / 2;
+  const halfH = h / 2;
+  let nw = Math.max(2, Math.min(w, 100));
+  let nh = Math.max(1.5, Math.min(h, 100));
+  let nx = Number.isFinite(x) ? x : 50;
+  let ny = Number.isFinite(y) ? y : 50;
+  const maxHalfW = Math.min(nx, 100 - nx);
+  const maxHalfH = Math.min(ny, 100 - ny);
+  if (halfW > maxHalfW && maxHalfW > 0) {
+    nw = round1(maxHalfW * 2);
+  }
+  if (halfH > maxHalfH && maxHalfH > 0) {
+    nh = round1(maxHalfH * 2);
+  }
+  const hW = nw / 2;
+  const hH = nh / 2;
+  nx = round1(Math.max(hW, Math.min(100 - hW, nx)));
+  ny = round1(Math.max(hH, Math.min(100 - hH, ny)));
+  return { x: nx, y: ny, rect: { w: round1(nw), h: round1(nh) } };
+}
+
 export function round1(v) {
   return Math.round(v * 10) / 10;
 }
@@ -48,10 +78,17 @@ export function computeBottomRightResize({
   const top = currentY - currentH / 2;
   const right = Math.max(left + minW, mx);
   const bottom = Math.max(top + minH, my);
-  const nextW = round1(right - left);
-  const nextH = round1(bottom - top);
-  const nextX = round1(left + nextW / 2);
-  const nextY = round1(top + nextH / 2);
+  let nextW = round1(right - left);
+  let nextH = round1(bottom - top);
+  let nextX = round1(left + nextW / 2);
+  let nextY = round1(top + nextH / 2);
+  if (!isPanorama) {
+    const clamped = clampRectWithinSlice(nextX, nextY, { w: nextW, h: nextH });
+    nextX = clamped.x;
+    nextY = clamped.y;
+    nextW = clamped.rect.w;
+    nextH = clamped.rect.h;
+  }
   return { x: nextX, y: nextY, rect: { w: nextW, h: nextH } };
 }
 
@@ -134,6 +171,44 @@ export function quizPlacementStripToPanorama(
     x: round2(stripX),
     y: round2(stripY),
     ...(rect ? { rect } : {}),
+  };
+}
+
+/** 全巻パノラマ % → 当該スライス内ローカル %（表示・赤枠描画用） */
+export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds) {
+  if (
+    !stripBounds ||
+    !Number.isFinite(stripBounds.spanPct) ||
+    !Number.isFinite(stripBounds.leftPct) ||
+    !Number.isFinite(x)
+  ) {
+    return {
+      x: round2(x),
+      y: round2(y),
+      rect: rect ?? undefined,
+    };
+  }
+  const { leftPct, spanPct } = stripBounds;
+  const stripX = ((x - leftPct) / spanPct) * 100;
+  const stripRect =
+    rect != null
+      ? {
+          ...rect,
+          ...(Number.isFinite(rect.w)
+            ? { w: round2((rect.w / spanPct) * 100) }
+            : {}),
+        }
+      : undefined;
+  const localY = round2(Math.max(0, Math.min(100, y)));
+  const localX = round2(Math.max(0, Math.min(100, stripX)));
+  if (!stripRect) {
+    return { x: localX, y: localY, rect: undefined };
+  }
+  const clamped = clampRectWithinSlice(localX, localY, stripRect);
+  return {
+    x: clamped.x,
+    y: clamped.y,
+    rect: clamped.rect,
   };
 }
 

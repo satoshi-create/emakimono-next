@@ -107,7 +107,8 @@
       "quizUnplaced": "未配置",
       "cancel": "キャンセル",
       "clearQuizFrame": "枠を削除（未配置に戻す）",
-      "clearQuizFrameShort": "削除"
+      "clearQuizFrameShort": "削除",
+      "quizFrameBadge": "Q{{n}}"
     }
   },
   "quiz": {

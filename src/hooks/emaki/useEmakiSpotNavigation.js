@@ -66,38 +66,41 @@ export function resolvePanoramaCoordToSlice(
 
   for (let i = 0; i < imageSlices.length; i += 1) {
     const sliceSpanPercent = (widths[i] / totalWidth) * 100;
-    const nextAcc = accPercent + sliceSpanPercent;
-  if (isLtr) {
-      if (clampedX < nextAcc || i === imageSlices.length - 1) {
-        targetSliceIndex = i;
-        const offsetFromSliceLeft = clampedX - accPercent;
-        const ratioFromLeft =
-          sliceSpanPercent > 0 ? offsetFromSliceLeft / sliceSpanPercent : 0.5;
-        localX = Math.max(0, Math.min(100, Math.round(ratioFromLeft * 1000) / 10));
-        break;
-      }
-    } else if (100 - clampedX <= nextAcc || i === imageSlices.length - 1) {
+    const leftPct = isLtr ? accPercent : 100 - accPercent - sliceSpanPercent;
+    const rightPct = leftPct + sliceSpanPercent;
+    const isLast = i === imageSlices.length - 1;
+    if (
+      (clampedX >= leftPct && clampedX < rightPct) ||
+      (isLast && clampedX >= leftPct)
+    ) {
       targetSliceIndex = i;
-      const distFromRight = 100 - clampedX;
-      const offsetFromSliceRight = distFromRight - accPercent;
-      const ratioFromRight =
-        sliceSpanPercent > 0 ? offsetFromSliceRight / sliceSpanPercent : 0.5;
-      localX = Math.max(0, Math.min(100, Math.round((1 - ratioFromRight) * 1000) / 10));
+      const offsetFromSliceLeft = clampedX - leftPct;
+      const ratioFromLeft =
+        sliceSpanPercent > 0 ? offsetFromSliceLeft / sliceSpanPercent : 0.5;
+      localX = Math.max(
+        0,
+        Math.min(100, Math.round(ratioFromLeft * 1000) / 10),
+      );
       break;
     }
-    accPercent = nextAcc;
+    accPercent += sliceSpanPercent;
   }
 
   const targetSliceObj = imageSlices[targetSliceIndex];
   const fullIndex = emakis.indexOf(targetSliceObj);
   const resolvedIndex = fullIndex >= 0 ? fullIndex : targetSliceIndex;
+  const slice = emakis[resolvedIndex];
+  const navLinkId =
+    typeof slice?.linkId === "number" ? slice.linkId : resolvedIndex;
   const linkId = `scene-${resolvedIndex}`;
 
   return {
     sliceIndex: resolvedIndex,
     linkId,
+    navLinkId,
     centerX: localX,
     centerY: Math.max(0, Math.min(100, Math.round(panoramaY * 10) / 10)),
+    offsetPercent: scrollOffsetPercentFromCenterX(localX, readingDirection),
   };
 }
 
