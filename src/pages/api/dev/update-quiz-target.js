@@ -1,5 +1,6 @@
 import {
   applyQuestionTargetUpdates,
+  readQuizRecord,
   resolveQuizRecordId,
 } from "@/libs/quiz/quizJsonStore";
 import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
@@ -36,6 +37,28 @@ export default function handler(req, res) {
   if (process.env.NODE_ENV !== "development") {
     return res.status(403).json({
       error: devQuizApiMessage(locale, "developmentOnly"),
+    });
+  }
+
+  if (req.method === "GET") {
+    const rawSlug = req.query?.slug ?? req.query?.quizId;
+    const canonicalId = resolveQuizRecordId(rawSlug);
+    if (!canonicalId) {
+      return res.status(400).json({
+        error: devQuizApiMessage(locale, "invalidQuizId"),
+        details: { field: "slug", rawSlug },
+      });
+    }
+    const record = readQuizRecord(canonicalId);
+    if (!record) {
+      return res.status(404).json({
+        error: devQuizApiMessage(locale, "invalidQuizId"),
+        details: { field: "slug", canonicalId },
+      });
+    }
+    return res.status(200).json({
+      slug: canonicalId,
+      questions: Array.isArray(record.questions) ? record.questions : [],
     });
   }
 

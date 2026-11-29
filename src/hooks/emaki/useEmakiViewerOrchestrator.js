@@ -441,7 +441,8 @@ export default function useEmakiViewerOrchestrator({
 
   const { panoramaSpots, hasPanoramaSpots } = usePanoramaSpots(
     data,
-    activeQuizQuestions
+    activeQuizQuestions,
+    data?.titleen,
   );
   const panoramaLinkId = data?.linkId ?? processedEmakis[0]?.linkId;
 

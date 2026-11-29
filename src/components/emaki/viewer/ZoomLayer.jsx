@@ -93,7 +93,8 @@ const ZoomLayer = ({
 
   const { panoramaSpots } = usePanoramaSpots(
     data,
-    quizQuestions
+    quizQuestions,
+    data?.titleen,
   );
   const spotConfig = useMemo(
     () => resolveScrollSpotConfig(data),

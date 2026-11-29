@@ -1,7 +1,7 @@
 // 1. クイズモジュールの遅延ロードとセッション復元
 // LocalStorage 上のセッションと ?quiz= クエリに応じて UI 状態を同期する。
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   clearQuizSession,
   createQuizSession,
@@ -21,6 +21,8 @@ import { runAfterPaint } from "@/utils/runAfterPaint";
 import {
   getPendingQuizTargetForQuestion,
   getSavedQuizTargetForQuestion,
+  normalizeEditSlug,
+  subscribePendingUpdates,
 } from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
 
 export default function useEmakiQuizController({
@@ -58,7 +60,53 @@ export default function useEmakiQuizController({
     quizModule && quizSession
       ? quizModule.getQuizById(quizSession.quizId)
       : null;
-  const activeQuiz = entryQuiz || sessionQuiz;
+  const bundleQuiz = entryQuiz || sessionQuiz;
+  const [devQuizQuestions, setDevQuizQuestions] = useState(null);
+  const editSlug = normalizeEditSlug(data?.titleen ?? "");
+
+  const syncDevQuizFromApi = useCallback(async () => {
+    if (process.env.NODE_ENV !== "development" || !editSlug) return;
+    try {
+      const res = await fetch(
+        `/api/dev/update-quiz-target?slug=${encodeURIComponent(editSlug)}`,
+      );
+      if (!res.ok) return;
+      const body = await res.json();
+      if (Array.isArray(body?.questions)) {
+        setDevQuizQuestions(body.questions);
+      }
+    } catch {
+      /* dev-only */
+    }
+  }, [editSlug]);
+
+  useEffect(() => {
+    syncDevQuizFromApi();
+  }, [syncDevQuizFromApi]);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development" || !editSlug) return undefined;
+    return subscribePendingUpdates(() => {
+      syncDevQuizFromApi();
+    });
+  }, [editSlug, syncDevQuizFromApi]);
+
+  const activeQuiz = useMemo(() => {
+    if (process.env.NODE_ENV !== "development" || !bundleQuiz || !devQuizQuestions) {
+      return bundleQuiz;
+    }
+    const byId = new Map(devQuizQuestions.map((q) => [q.id, q]));
+    const mergedQuestions = (bundleQuiz.questions || []).map((q) => {
+      const disk = byId.get(q.id);
+      return disk ? { ...q, ...disk } : q;
+    });
+    for (const q of devQuizQuestions) {
+      if (!(bundleQuiz.questions || []).some((row) => row.id === q.id)) {
+        mergedQuestions.push(q);
+      }
+    }
+    return { ...bundleQuiz, questions: mergedQuestions };
+  }, [bundleQuiz, devQuizQuestions]);
   const isSessionForCurrentScroll =
     quizSession &&
     (!quizSession.hostTitleen || quizSession.hostTitleen === data?.titleen);
@@ -178,11 +226,11 @@ export default function useEmakiQuizController({
       let target = currentQuestion?.target;
       if (
         process.env.NODE_ENV === "development" &&
-        data?.titleen &&
+        editSlug &&
         currentQuestion?.id
       ) {
         const pendingTarget = getPendingQuizTargetForQuestion(
-          data.titleen,
+          editSlug,
           currentQuestion.id,
         );
         if (pendingTarget === null) {
@@ -191,7 +239,7 @@ export default function useEmakiQuizController({
           target = { ...(target || {}), ...pendingTarget };
         } else {
           const savedTarget = getSavedQuizTargetForQuestion(
-            data.titleen,
+            editSlug,
             currentQuestion.id,
           );
           if (savedTarget === null) {
@@ -262,7 +310,7 @@ export default function useEmakiQuizController({
         }, 300);
       }
     },
-    [stopPlayMode, handleToId, data?.emakis, zoomToSlicePercentRef]
+    [stopPlayMode, handleToId, data?.emakis, data?.titleen, editSlug, zoomToSlicePercentRef]
   );
 
   const handleQuizJumpScroll = useCallback(

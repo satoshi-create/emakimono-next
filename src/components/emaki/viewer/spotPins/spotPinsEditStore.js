@@ -21,10 +21,15 @@ function logCoordSync(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
-function normalizeStoreSlug(slug) {
+/** 編集ストアキー用 — ハイフン/アンダースコア表記ゆれを吸収 */
+export function normalizeEditSlug(slug) {
   return String(slug || "")
     .trim()
     .replace(/-/g, "_");
+}
+
+function normalizeStoreSlug(slug) {
+  return normalizeEditSlug(slug);
 }
 
 // =============================================================================
@@ -482,6 +487,7 @@ export function recordSavedQuizTarget(slug, questionId, target) {
   }
   if (target == null) {
     byQ.set(qid, null);
+    notifyPending();
     return;
   }
   if (!Number.isFinite(target.x) || !Number.isFinite(target.y)) return;
@@ -492,6 +498,7 @@ export function recordSavedQuizTarget(slug, questionId, target) {
     ...(target.h != null ? { h: target.h } : {}),
     ...(Number.isFinite(target.scale) ? { scale: target.scale } : {}),
   });
+  notifyPending();
 }
 
 /** undefined=未保存キャッシュなし / null=削除済み / object=保存済み target */
