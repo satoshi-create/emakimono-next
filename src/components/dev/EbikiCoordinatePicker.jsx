@@ -9,76 +9,13 @@
  * - EbikiCoordinatePickerHud: 左下 HUD（CSV 貼付用テキスト表示）
  */
 import styles from "@/styles/EbikiCoordinatePicker.module.css";
-import { triggerEbikiSpotlight } from "@/utils/triggerEbikiSpotlight";
-import { useRouter } from "next/router";
-import { useCallback, useState } from "react";
+import {
+  calcOffsetPercentFromClick,
+  isEbikiPickerQuery,
+  useEbikiCoordinatePicker,
+} from "@/hooks/dev/useDevEbikiPicker";
 
-/** URL クエリでピッカーが要求されているか */
-export function isEbikiPickerQuery(query) {
-  if (!query) return false;
-  return query.dev === "ebiki" || query.ebikiPicker === "1";
-}
-
-/**
- * クリック座標 → offset_percent（0=右端, 100=左端, 小数第1位）。
- */
-export function calcOffsetPercentFromClick(clientX, sectionEl) {
-  if (!sectionEl) return null;
-  const rect = sectionEl.getBoundingClientRect();
-  if (!rect.width) return null;
-  const leftPct = ((clientX - rect.left) / rect.width) * 100;
-  const offsetPercent = Math.min(
-    100,
-    Math.max(0, Math.round((100 - leftPct) * 10) / 10)
-  );
-  return {
-    offsetPercent,
-    leftPct: Math.round(leftPct * 10) / 10,
-  };
-}
-
-/**
- * Conteiner から呼ぶ。enabled / onPick / hud を返す。
- * プレビュースクロールは realign: false（ResizeObserver 巻き戻り回避）。
- */
-export function useEbikiCoordinatePicker({ handleToId, isZoomed = false } = {}) {
-  const router = useRouter();
-  const [hudData, setHudData] = useState(null);
-
-  const enabled =
-    process.env.NODE_ENV === "development" &&
-    isEbikiPickerQuery(router.query) &&
-    !isZoomed;
-
-  const onPick = useCallback(
-    ({ linkId, offsetPercent, leftPct }) => {
-      triggerEbikiSpotlight(linkId, offsetPercent);
-      if (typeof handleToId === "function") {
-        handleToId(linkId, {
-          realign: false,
-          offsetPercent,
-          behavior: "smooth",
-        });
-      }
-
-      const csvLine = `${offsetPercent},${linkId}`;
-      const labelLine = `link_id: ${linkId}, offset_percent: ${offsetPercent}`;
-      setHudData({ linkId, offsetPercent, leftPct, csvLine, labelLine });
-
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        // 表計算へそのまま貼れる TSV（offset_percent \t link_id）
-        navigator.clipboard
-          .writeText(`${offsetPercent}\t${linkId}`)
-          .catch(() => {});
-      }
-    },
-    [handleToId]
-  );
-
-  const clearHud = useCallback(() => setHudData(null), []);
-
-  return { enabled, onPick, hudData, clearHud };
-}
+export { calcOffsetPercentFromClick, isEbikiPickerQuery, useEbikiCoordinatePicker };
 
 /** セクション上の透明オーバーレイ（SwitcherEmaki 内にマウント） */
 export function EbikiPickerOverlay({ linkId, onPick }) {

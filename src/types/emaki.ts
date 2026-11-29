@@ -9,6 +9,47 @@ export interface EmakiTagItem {
   slug: string;
 }
 
+/** スポット矩形（スライス内 % 幅・高さ） */
+export interface EmakiSpotRect {
+  w: number;
+  h: number;
+}
+
+/** スポットバッジ位置（スライス内 %） */
+export interface EmakiSpotBadgePos {
+  x: number;
+  y: number;
+}
+
+/** パノラマ strip 写像用（実行時に付与される場合あり） */
+export interface EmakiSpotStripBounds {
+  leftPct: number;
+  spanPct: number;
+}
+
+/**
+ * スポットピン1件（`emakis[].spots` または巻全体 `spots`）。
+ * update-spot API・spotPins 編集ストアと整合。
+ */
+export interface EmakiSpot {
+  id: string;
+  name?: string;
+  nameen?: string;
+  x: number;
+  y: number;
+  rect?: EmakiSpotRect;
+  badgePos?: EmakiSpotBadgePos;
+  description?: string;
+  isPanorama?: boolean;
+  quizQuestionId?: string;
+  scale?: number;
+  hidden?: boolean;
+  stripBounds?: EmakiSpotStripBounds;
+  /** 編集 UI / パノラマ計算で参照されるスライス索引 */
+  sliceIndex?: number;
+  [key: string]: unknown;
+}
+
 /**
  * =============================================================================
  * 2. 絵巻シーン（場面・詞書）要素型定義 (EmakiSceneItem)
@@ -39,6 +80,8 @@ export interface EmakiSceneItem {
   descEn?: string;
   /** 関連モチーフID配列 */
   motifs?: string[];
+  /** 画像スライス上のスポットピン */
+  spots?: EmakiSpot[];
   /** 拡張フィールド許容 */
   [key: string]: unknown;
 }
@@ -79,6 +122,8 @@ export interface EmakiMetadata {
   gif?: string;
   sourceEkotoba?: string;
   emakis: EmakiSceneItem[];
+  /** パノラマ／panels パイプライン用の巻全体スポット */
+  spots?: EmakiSpot[];
   /** 拡張フィールド許容 */
   [key: string]: unknown;
 }

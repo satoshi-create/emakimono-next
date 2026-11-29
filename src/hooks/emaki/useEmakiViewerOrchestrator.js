@@ -6,7 +6,7 @@
  *   境界 state 管理・パノラマスポット算出を一元化するオーケストレーターフック。
  * - UI コンポーネント側は返却される状態・ハンドラ・Ref を JSX に配線するのみとする。
  */
-import { useEbikiCoordinatePicker } from "@/components/dev/EbikiCoordinatePicker";
+import useDevEbikiPicker from "@/hooks/dev/useDevEbikiPicker";
 import { ALL_QUIZZES } from "@/data/quiz/index";
 import { AppContext } from "@/context/AppContext";
 import { assignUniqueIndex } from "@/utils/emakiItemIndexer";
@@ -289,7 +289,7 @@ export default function useEmakiViewerOrchestrator({
   // =============================================================================
   // 3. ビューポート・ズーム統合
   //    ビューポートレイアウト状態、トップインセット、ダブルタップ、ズーム/パン、
-  //    ズーム計測エフェクト、絵引座標ピッカー、スクロール復元・ライフサイクルを接続する。
+  //    ズーム計測エフェクト、開発絵引ピッカー（useDevEbikiPicker）、スクロール復元・ライフサイクルを接続する。
   // =============================================================================
   const {
     commentaryFloating,
@@ -379,7 +379,7 @@ export default function useEmakiViewerOrchestrator({
     onPick: onEbikiPick,
     hudData: ebikiPickerHud,
     clearHud: clearEbikiPickerHud,
-  } = useEbikiCoordinatePicker({ handleToId, isZoomed });
+  } = useDevEbikiPicker({ handleToId, isZoomed });
 
   const showEndNudge = isAtEnd && hasNextVolume;
 

@@ -11,7 +11,8 @@ export interface BayeuxInscriptionSpot {
 export interface BayeuxPanelItem {
   id: number;
   panel_number?: number;
-  slice_range?: [number, number];
+  /** 開始・終了スライス番号（JSON  import は number[] になるためタプルではなく配列） */
+  slice_range?: number[];
   [key: string]: unknown;
 }
 
