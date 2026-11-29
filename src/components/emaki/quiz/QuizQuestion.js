@@ -1,4 +1,5 @@
 import styles from "@/styles/QuizModal.module.css";
+import { isQuizQuestionSceneJumpable } from "@/utils/resolveQuizJump";
 import { useTranslation } from "next-i18next";
 
 const QuizQuestion = ({
@@ -17,6 +18,7 @@ const QuizQuestion = ({
   const prompt = isEn ? question.promptEn : question.promptJa;
   const explanation = isEn ? question.explanationEn : question.explanationJa;
   const jumpLabel = isEn ? question.jumpLabelEn : question.jumpLabelJa;
+  const showSceneJump = isQuizQuestionSceneJumpable(question) && onJump;
 
   return (
     <>
@@ -71,7 +73,7 @@ const QuizQuestion = ({
       {answered && (
         <div className={styles.modalFooter}>
           <div className={styles.actions}>
-            {question.jump && (
+            {showSceneJump && (
               <button
                 type="button"
                 className={`${styles.btn} ${styles.btnJump}`}

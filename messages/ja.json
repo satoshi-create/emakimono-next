@@ -5,6 +5,19 @@
     "chapterTab": "章の解説",
     "panelTab": "場面の解説"
   },
+  "devQuizApi": {
+    "developmentOnly": "開発環境でのみ利用できます",
+    "methodNotAllowed": "許可されていないメソッドです",
+    "invalidQuizId": "クイズ ID が無効です",
+    "noUpdates": "更新項目がありません",
+    "noValidTargets": "有効な target 座標がありません",
+    "noMatchingQuestions": "該当する設問が見つかりませんでした",
+    "saveFailed": "クイズデータの保存に失敗しました",
+    "deleteFailed": "クイズデータの削除に失敗しました",
+    "notFound": "クイズが見つかりません",
+    "invalidPayload": "リクエスト内容が不正です",
+    "unknown": "エラーが発生しました"
+  },
   "devUploadScroll": {
     "previewModeScroll": "横スクロール（端まで操作）",
     "previewModeFit": "全体フィット",

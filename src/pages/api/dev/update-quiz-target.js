@@ -1,5 +1,8 @@
-import fs from "fs";
-import path from "path";
+import {
+  applyQuestionTargetUpdates,
+  resolveQuizId,
+} from "@/libs/quiz/quizJsonStore";
+import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
 
 function clampAndRound(val) {
   const n = Number(val);
@@ -27,45 +30,28 @@ function normalizeTarget(raw) {
   return { x, y, w, h, scale };
 }
 
-function replaceQuestionTarget(source, questionId, target) {
-  const idMarker = `id: "${questionId}"`;
-  const startIdx = source.indexOf(idMarker);
-  if (startIdx === -1) return null;
-
-  const nextBlock = source.indexOf("\n    {\n      id:", startIdx + idMarker.length);
-  const endIdx = nextBlock === -1 ? source.length : nextBlock;
-  const block = source.slice(startIdx, endIdx);
-
-  const replacement = `target: { x: ${target.x}, y: ${target.y}, w: ${target.w}, h: ${target.h}, scale: ${target.scale} }`;
-  const targetRe = /target:\s*\{[^}]*\}/;
-  if (!targetRe.test(block)) return null;
-
-  const newBlock = block.replace(targetRe, replacement);
-  return source.slice(0, startIdx) + newBlock + source.slice(endIdx);
-}
-
-const QUIZ_FILES_BY_ID = {
-  rakuchu_rakugai_funaki: path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiFunakiQuiz.ts"),
-  "rakuchu-rakugai-funaki-quiz": path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiFunakiQuiz.ts"),
-  rakuchu_rakugai_fukuoka: path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiFukuokaQuiz.ts"),
-  "rakuchu-rakugai-fukuoka-quiz": path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiFukuokaQuiz.ts"),
-  rakuchu_rakugai_met: path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiMetQuiz.ts"),
-  "rakuchu-rakugai-met-quiz": path.join(process.cwd(), "src/data/quiz/rakuchuRakugaiMetQuiz.ts"),
-};
-
 export default function handler(req, res) {
+  const locale = pickLocale(req);
+
   if (process.env.NODE_ENV !== "development") {
-    return res.status(403).json({ error: "Development only" });
+    return res.status(403).json({
+      error: devQuizApiMessage(locale, "developmentOnly"),
+    });
   }
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: devQuizApiMessage(locale, "methodNotAllowed"),
+    });
   }
 
-  const { quizId = "rakuchu_rakugai_funaki", updates, questionId, target } = req.body ?? {};
-  const quizFile = QUIZ_FILES_BY_ID[String(quizId).trim()];
-  if (!quizFile) {
-    return res.status(400).json({ error: `Unsupported quizId: ${quizId}` });
+  const { quizId, slug, updates, questionId, target } = req.body ?? {};
+  const rawKey = quizId ?? slug;
+  const canonicalId = resolveQuizId(rawKey);
+  if (!canonicalId) {
+    return res.status(400).json({
+      error: devQuizApiMessage(locale, "invalidQuizId"),
+    });
   }
 
   const items = Array.isArray(updates)
@@ -75,41 +61,40 @@ export default function handler(req, res) {
       : [];
 
   if (items.length === 0) {
-    return res.status(400).json({ error: "No updates" });
+    return res.status(400).json({
+      error: devQuizApiMessage(locale, "noUpdates"),
+    });
   }
 
-  let source;
-  try {
-    source = fs.readFileSync(quizFile, "utf8");
-  } catch {
-    return res.status(500).json({ error: "Quiz file not found" });
-  }
-
-  let updatedCount = 0;
-
+  const normalizedItems = [];
   for (const item of items) {
     const qid = String(item?.questionId ?? "").trim();
     if (!qid) continue;
-
     const normalized = normalizeTarget(item?.target);
     if (!normalized) continue;
-
-    const next = replaceQuestionTarget(source, qid, normalized);
-    if (next === null) continue;
-
-    source = next;
-    updatedCount += 1;
+    normalizedItems.push({ questionId: qid, target: normalized });
   }
 
-  if (updatedCount === 0) {
-    return res.status(400).json({ error: "No matching questions updated" });
+  if (normalizedItems.length === 0) {
+    return res.status(400).json({
+      error: devQuizApiMessage(locale, "noValidTargets"),
+    });
   }
 
-  try {
-    fs.writeFileSync(quizFile, source, "utf8");
-  } catch {
-    return res.status(500).json({ error: "Failed to write quiz file" });
+  const result = applyQuestionTargetUpdates(canonicalId, normalizedItems);
+  if (!result.ok) {
+    const status = result.error === "invalid_quiz_id" ? 400 : 400;
+    const key =
+      result.error === "no_updates" ? "noMatchingQuestions" : "saveFailed";
+    return res.status(status).json({
+      error: devQuizApiMessage(locale, key),
+      code: result.error,
+    });
   }
 
-  return res.status(200).json({ ok: true, updatedCount });
+  return res.status(200).json({
+    ok: true,
+    quizId: result.id,
+    updatedCount: result.updatedCount,
+  });
 }

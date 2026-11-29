@@ -194,6 +194,16 @@ export default function DevHubPage({ scrolls = [] }) {
               <a style={linkButtonStyle}>/dev/public-boards を開く</a>
             </Link>
           </section>
+
+          <section style={cardStyle}>
+            <h2 style={cardTitleStyle}>④ クイズ作成・編集・定期更新</h2>
+            <p style={cardDescStyle}>
+              全作品のクイズを新規作成・設問編集し、公開ステータスと予約公開日時で差し替えを管理します。
+            </p>
+            <Link href="/dev/quizzes">
+              <a style={linkButtonStyle}>/dev/quizzes を開く</a>
+            </Link>
+          </section>
         </div>
       </main>
     </>

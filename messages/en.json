@@ -5,6 +5,19 @@
     "chapterTab": "Chapter",
     "panelTab": "Scene"
   },
+  "devQuizApi": {
+    "developmentOnly": "Available in development only",
+    "methodNotAllowed": "Method not allowed",
+    "invalidQuizId": "Invalid quiz id",
+    "noUpdates": "No updates provided",
+    "noValidTargets": "No valid target coordinates",
+    "noMatchingQuestions": "No matching questions were updated",
+    "saveFailed": "Failed to save quiz data",
+    "deleteFailed": "Failed to delete quiz data",
+    "notFound": "Quiz not found",
+    "invalidPayload": "Invalid request payload",
+    "unknown": "An error occurred"
+  },
   "devUploadScroll": {
     "previewModeScroll": "Horizontal scroll (full width)",
     "previewModeFit": "Fit to panel",

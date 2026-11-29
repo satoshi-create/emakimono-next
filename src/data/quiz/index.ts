@@ -1,4 +1,10 @@
 import type { QuizDefinition, QuizId } from "@/types/quiz";
+import managedBundle from "./managed/_bundle.json";
+import {
+  applyManagedQuizzes,
+  isQuizVisibleInProduction,
+  type QuizManagedBundle,
+} from "@/libs/quiz/mergeQuizDefinitions";
 import { CHOJU_GIGA_KOU_QUIZ } from "./choujuGigaKouQuiz";
 import { CHOJU_GIGA_OTSU_QUIZ } from "./choujuGigaOtsuQuiz";
 import { CHOJU_GIGA_HEI_QUIZ } from "./choujuGigaHeiQuiz";
@@ -54,7 +60,7 @@ HYAKKI_YAGYO_QUIZ.seriesOrder = 1;
 HYAKKI_YAGYO_QUIZ.shortTitleJa = "東大本";
 HYAKKI_YAGYO_QUIZ.shortTitleEn = "UTokyo";
 
-export const ALL_QUIZZES: QuizDefinition[] = [
+const BASE_ALL_QUIZZES: QuizDefinition[] = [
   CHOJU_GIGA_KOU_QUIZ,
   CHOJU_GIGA_OTSU_QUIZ,
   CHOJU_GIGA_HEI_QUIZ,
@@ -127,6 +133,24 @@ export const ALL_QUIZZES: QuizDefinition[] = [
   RAKUCHU_RAKUGAI_MET_QUIZ,
 ];
 
+function buildMergedQuizzes(includeUnpublished: boolean): QuizDefinition[] {
+  const merged = applyManagedQuizzes(
+    BASE_ALL_QUIZZES,
+    managedBundle as QuizManagedBundle,
+  );
+  if (includeUnpublished) return merged;
+  return merged.filter((quiz) => isQuizVisibleInProduction(quiz));
+}
+
+const PRODUCTION_QUIZZES = buildMergedQuizzes(false);
+const ALL_QUIZZES_FOR_DEV = buildMergedQuizzes(true);
+
+export const ALL_QUIZZES: QuizDefinition[] = PRODUCTION_QUIZZES;
+
+export function getAllQuizzesForDev(): QuizDefinition[] {
+  return ALL_QUIZZES_FOR_DEV;
+}
+
 export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "chouju_giga_kou_observe_v1": CHOJU_GIGA_KOU_QUIZ,
   "chouju-giga-otsu": CHOJU_GIGA_OTSU_QUIZ,
@@ -161,16 +185,39 @@ export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
   [RAKUCHU_RAKUGAI_MET_QUIZ.titleen]: RAKUCHU_RAKUGAI_MET_QUIZ,
 };
 
+function findProductionQuizByTitleen(titleen: string): QuizDefinition | null {
+  return PRODUCTION_QUIZZES.find((q) => q.titleen === titleen) ?? null;
+}
+
+function findProductionQuizById(id: string): QuizDefinition | null {
+  const direct =
+    PRODUCTION_QUIZZES.find((q) => q.id === id) ??
+    (QUIZ_BY_ID as Record<string, QuizDefinition>)[id];
+  return direct ?? null;
+}
+
 export function getQuizForTitleen(
   titleen: string | undefined,
 ): QuizDefinition | null {
   if (!titleen) return null;
-  return QUIZ_BY_TITLEEN[titleen] ?? null;
+  return findProductionQuizByTitleen(titleen) ?? QUIZ_BY_TITLEEN[titleen] ?? null;
 }
 
 export function getQuizById(
   id: QuizId | string | undefined,
 ): QuizDefinition | null {
   if (!id) return null;
-  return (QUIZ_BY_ID as Record<string, QuizDefinition>)[id] ?? null;
+  return findProductionQuizById(String(id));
+}
+
+export function getQuizByIdForDev(
+  id: QuizId | string | undefined,
+): QuizDefinition | null {
+  if (!id) return null;
+  const key = String(id);
+  return (
+    ALL_QUIZZES_FOR_DEV.find((q) => q.id === key) ??
+    (QUIZ_BY_ID as Record<string, QuizDefinition>)[key] ??
+    null
+  );
 }

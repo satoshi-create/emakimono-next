@@ -3,5 +3,6 @@
 export const DEV_API_ROUTES = {
   UPDATE_SPOT: "/api/dev/update-spot",
   UPDATE_QUIZ_TARGET: "/api/dev/update-quiz-target",
+  QUIZZES: "/api/dev/quizzes",
   UPLOAD_SCROLL: "/api/dev/upload-scroll",
 };

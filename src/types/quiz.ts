@@ -47,6 +47,16 @@ export interface QuizStatsMaster {
  * src/data/quiz/*.ts および src/data/quiz/index.ts で使用されるクイズ構造契約。
  * =============================================================================
  */
+export type QuizPublishStatus = "draft" | "published" | "scheduled";
+
+export interface QuizQuestionTarget {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  scale?: number;
+}
+
 export type QuizId =
   | "chouju_giga_kou_observe_v1"
   | "chouju-giga-otsu"
@@ -109,6 +119,7 @@ export interface QuizQuestionItem {
     chapter?: string | number;
     [key: string]: unknown;
   };
+  target?: QuizQuestionTarget;
   [key: string]: unknown;
 }
 
@@ -127,5 +138,8 @@ export interface QuizDefinition {
   seriesOrder?: number;
   shortTitleJa?: string;
   shortTitleEn?: string;
+  status?: QuizPublishStatus;
+  publishAt?: string;
+  updatedAt?: string;
   [key: string]: unknown;
 }

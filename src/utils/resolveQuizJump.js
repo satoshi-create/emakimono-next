@@ -191,3 +191,18 @@ export function resolveQuizJump(emakis, jump, currentTitleen) {
 
   return null;
 }
+
+/** @param {unknown} target */
+export function hasQuizTargetCoords(target) {
+  if (!target || typeof target !== "object") return false;
+  return ["x", "y", "w", "h"].every(
+    (k) => typeof target[k] === "number" && Number.isFinite(target[k]),
+  );
+}
+
+/** @param {{ jump?: unknown, target?: unknown } | null | undefined} question */
+export function isQuizQuestionSceneJumpable(question) {
+  if (!question) return false;
+  if (question.jump) return true;
+  return hasQuizTargetCoords(question.target);
+}

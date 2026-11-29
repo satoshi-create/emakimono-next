@@ -11,9 +11,14 @@ import {
   loadCompletedQuizIds,
   markQuizCompleted,
 } from "@/libs/api/quizCompletionStore";
+import { sendQuizAnalyticsCompletion } from "@/libs/api/quizSessionStore";
 import styles from "@/styles/QuizModal.module.css";
 import quizStats from "@/data/quiz/quizStats";
-import { resolveQuizJump } from "@/utils/resolveQuizJump";
+import {
+  hasQuizTargetCoords,
+  isQuizQuestionSceneJumpable,
+  resolveQuizJump,
+} from "@/utils/resolveQuizJump";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
@@ -221,9 +226,9 @@ const QuizModal = ({
   };
 
   const handleJump = () => {
-    if (!question?.jump && !question?.target) return;
+    if (!isQuizQuestionSceneJumpable(question)) return;
 
-    if (question?.target && !question?.jump) {
+    if (hasQuizTargetCoords(question?.target) && !question?.jump) {
       const nextJumpCount = jumpCount + 1;
       patchSession({ jumpCount: nextJumpCount });
       onMinimizeAndJumpLocal?.(undefined, undefined, question);
@@ -277,6 +282,18 @@ const QuizModal = ({
         total,
         rank: finalRank.id,
         jumpCount,
+      });
+      sendQuizAnalyticsCompletion({
+        quizId: quiz.id,
+        slug: emakiId,
+        score,
+        totalQuestions: total,
+        answers: answers.map((a) => ({
+          questionId: a.questionId,
+          isCorrect: Boolean(a.correct),
+          selectedIndex:
+            typeof a.choiceIndex === "number" ? a.choiceIndex : -1,
+        })),
       });
       patchSession({ done: true });
       const quizId = quiz?.id || session?.quizId;
@@ -377,7 +394,7 @@ const QuizModal = ({
               onSelect={handleSelect}
               onNext={handleNext}
               onJump={
-                Boolean(question?.jump || question?.target) ? handleJump : undefined
+                isQuizQuestionSceneJumpable(question) ? handleJump : undefined
               }
             />
             </>
