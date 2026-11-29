@@ -396,11 +396,22 @@ export function registerQuizTargetPlacement(
     );
     if (computed) effectiveStripBounds = computed;
   }
-  const panoramaCoords = quizPlacementStripToPanorama(x, y, initialRect, {
-    stripBounds: effectiveStripBounds,
-    isPanorama: isPanorama === true,
-    readingDirection,
-  });
+  const panoramaCoords =
+    isPanorama === true &&
+    !(
+      effectiveStripBounds?.spanPct &&
+      Number.isFinite(effectiveStripBounds.leftPct)
+    )
+      ? {
+          x: Math.round(x * 100) / 100,
+          y: Math.round(y * 100) / 100,
+          rect: initialRect,
+        }
+      : quizPlacementStripToPanorama(x, y, initialRect, {
+          stripBounds: effectiveStripBounds,
+          isPanorama: isPanorama === true,
+          readingDirection,
+        });
   logCoordSync("COORD_SAVE_CONVERT", {
     questionId: qid,
     sliceIndex,

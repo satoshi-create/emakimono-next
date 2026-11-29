@@ -227,9 +227,7 @@ const EmakiContainer = ({
                 getSpotKindClass={spotConfig.getSpotKindClass}
               />
             )}
-            {!layoutState.isZoomed &&
-              layoutState.hasPanoramaSpots &&
-              layoutState.isEditSpotsMode && (
+            {!layoutState.isZoomed && layoutState.isEditSpotsMode && (
               <SpotEditLayer
                 spots={layoutState.panoramaSpots}
                 isPanorama

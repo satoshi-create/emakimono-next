@@ -251,18 +251,6 @@ const ZoomLayer = ({
                     getSpotKindClass={spotConfig.getSpotKindClass}
                   />
                 )}
-                {!usePanoramaStripSpots && isEditSpotsMode && (
-                  <SpotEditLayer
-                    spots={s.spots ?? []}
-                    linkId={s.linkId}
-                    zoomScale={safeScale}
-                    data={data}
-                    onSelectSpot={onSelectSpot}
-                    selectedSpotId={selectedSpotId}
-                    masterSpots={spotConfig.masterSpots}
-                    getSpotKindClass={spotConfig.getSpotKindClass}
-                  />
-                )}
               </div>
             );
           })}
@@ -280,7 +268,7 @@ const ZoomLayer = ({
           )}
           {isEditSpotsMode && (
             <SpotEditLayer
-              spots={mappedStripSpots}
+              spots={mappedStripSpots.length ? mappedStripSpots : panoramaSpots}
               isPanorama
               linkId={panoramaLinkId}
               zoomScale={safeScale}

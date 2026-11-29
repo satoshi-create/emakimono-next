@@ -190,13 +190,7 @@ export default function SpotEditLayer({
           position: "absolute",
           inset: 0,
           overflow: "visible",
-          zIndex: isPanorama
-            ? placeModeOn
-              ? 58
-              : 55
-            : layerNeedsFront || placeModeOn
-              ? 52
-              : 50,
+          zIndex: placeModeOn ? 58 : layerNeedsFront ? 56 : 55,
           ...(placeModeOn
             ? { pointerEvents: "auto", cursor: "crosshair" }
             : { pointerEvents: "auto" }),

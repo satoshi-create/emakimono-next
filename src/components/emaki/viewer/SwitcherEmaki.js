@@ -2,13 +2,12 @@ import { EbikiPickerOverlay } from "@/components/dev/EbikiCoordinatePicker";
 import EmakiImage from "@/components/emaki/viewer/EmakiImage";
 import { SceneChapterOverlay } from "@/components/emaki/viewer/SceneChapterOverlay";
 import SpotPins from "@/components/emaki/viewer/SpotPins";
-import SpotEditLayer from "@/components/emaki/viewer/spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "@/components/emaki/viewer/spotPins/resolveScrollSpotConfig";
 import { useSwitcherEmakiState } from "@/components/emaki/viewer/useSwitcherEmakiState";
 import { AppContext } from "@/context/AppContext";
 import { sceneSectionId } from "@/utils/emakiSceneDom";
 import { useRouter } from "next/router";
-import { forwardRef, useContext, useMemo, useState } from "react";
+import { forwardRef, useContext, useMemo } from "react";
 
 /** 絵巻シーンを cat に応じて image / ekotoba に振り分け。幅は section 常置・中身は mountContent。 */
 const SwitcherEmaki = forwardRef(
@@ -44,7 +43,6 @@ const SwitcherEmaki = forwardRef(
       [data]
     );
     const usePanoramaStripSpots = spotConfig.usePanoramaStrip;
-    const [editFrontSliceIdx, setEditFrontSliceIdx] = useState(null);
 
     const {
       isSupportedCat,
@@ -93,23 +91,14 @@ const SwitcherEmaki = forwardRef(
       );
     }
 
-    const editSliceStackStyle =
-      isEditSpotsMode && isImage
-        ? {
-            zIndex: editFrontSliceIdx === index ? 55 : 1,
-            position: sectionWithChapterStyle?.position ?? "relative",
-          }
-        : null;
-
     return (
       <section
         ref={ref}
         id={sceneSectionId(index)}
         className={sectionClass}
-        style={{ ...sectionWithChapterStyle, ...editSliceStackStyle }}
+        style={sectionWithChapterStyle}
         onPointerDownCapture={() => {
           setActiveSliceIdx(index);
-          if (isEditSpotsMode && isImage) setEditFrontSliceIdx(index);
         }}
       >
         {item?.src ? (
@@ -156,19 +145,6 @@ const SwitcherEmaki = forwardRef(
             ebikiPickerEnabled={ebikiPickerEnabled}
             onSelectSpot={onSelectSpot}
             selectedSpotId={selectedSpotId}
-            getSpotKindClass={spotConfig.getSpotKindClass}
-          />
-        ) : null}
-
-        {isImage && !usePanoramaStripSpots && isEditSpotsMode ? (
-          <SpotEditLayer
-            spots={spots ?? []}
-            sliceIndex={index}
-            linkId={item.linkId}
-            data={data}
-            onSelectSpot={onSelectSpot}
-            selectedSpotId={selectedSpotId}
-            masterSpots={spotConfig.masterSpots}
             getSpotKindClass={spotConfig.getSpotKindClass}
           />
         ) : null}

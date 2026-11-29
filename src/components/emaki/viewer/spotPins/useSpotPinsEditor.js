@@ -24,13 +24,7 @@ import {
   subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
-  resolveEffectiveQuizQuestionTarget,
 } from "./spotPinsEditStore";
-import { resolvePanoramaCoordToSlice } from "@/hooks/emaki/useEmakiSpotNavigation";
-import {
-  mapPanoramaCoordToStrip,
-  resolveImageSliceStripBounds,
-} from "./spotEditGeometry";
 
 function isQuizEditSpot(spot) {
   return Boolean(
@@ -130,13 +124,15 @@ export function useSpotPinsEditor({
 
   // スライス上の既存 spotId をストアに登録（追加・削除の差分管理の基準）。
   useEffect(() => {
-    if (!editSlug || !Number.isInteger(effectiveSliceIndex)) return;
+    if (isPanorama || !editSlug || !Number.isInteger(effectiveSliceIndex)) {
+      return;
+    }
     registerSliceSpotIds(
       editSlug,
       effectiveSliceIndex,
       (spots || []).map((s) => s.id).filter(Boolean),
     );
-  }, [editSlug, effectiveSliceIndex, spots]);
+  }, [isPanorama, editSlug, effectiveSliceIndex, spots]);
 
   // ---------------------------------------------------------------------------
   // 3. 計算・定数（Pure Logic）
@@ -144,10 +140,14 @@ export function useSpotPinsEditor({
 
   // 本番 spots にストア由来の追加スポットを合成し、閲覧／編集で異なる hidden・削除フィルタを適用。
   const addedForSlice =
-    isEditMode && editSlug && sliceImageName
-      ? getAddedSpotsForSlug(editSlug).filter(
-          (a) => a.sliceImageName && a.sliceImageName === sliceImageName,
-        )
+    isEditMode && editSlug
+      ? isPanorama
+        ? getAddedSpotsForSlug(editSlug)
+        : sliceImageName
+          ? getAddedSpotsForSlug(editSlug).filter(
+              (a) => a.sliceImageName && a.sliceImageName === sliceImageName,
+            )
+          : []
       : [];
 
   const pendingBySpot =
@@ -155,11 +155,6 @@ export function useSpotPinsEditor({
       ? getPendingUpdatesForSlug(editSlug) ||
         getPendingUpdatesForSlug(String(editSlug).trim().replace(/-/g, "_"))
       : undefined;
-
-  const sliceStripBounds =
-    !isPanorama && Number.isInteger(effectiveSliceIndex)
-      ? resolveImageSliceStripBounds(emakis, effectiveSliceIndex, readingDirection)
-      : null;
 
   const baseMerged = [
     ...(spots || []),
@@ -175,98 +170,19 @@ export function useSpotPinsEditor({
     })),
   ];
 
-  if (
-    isEditMode &&
-    editModeType === "quiz" &&
-    !isPanorama &&
-    Array.isArray(quizQuestions) &&
-    Number.isInteger(effectiveSliceIndex)
-  ) {
-    for (const q of quizQuestions) {
-      const target = resolveEffectiveQuizQuestionTarget(
-        editSlug,
-        q.id,
-        q?.target,
-      );
-      if (
-        !target ||
-        !Number.isFinite(target.x) ||
-        !Number.isFinite(target.y)
-      ) {
-        continue;
-      }
-      const spotId = `quiz_target_${q.id}`;
-      if (baseMerged.some((s) => s.id === spotId)) continue;
-      if (pendingBySpot?.has(spotId)) continue;
-      const resolved = resolvePanoramaCoordToSlice(
-        emakis,
-        target.x,
-        target.y,
-        readingDirection,
-      );
-      if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
-        logCoordSync("COORD_LOAD_RESTORE:skip", {
-          questionId: q.id,
-          effectiveSliceIndex,
-          resolvedSliceIndex: resolved?.sliceIndex ?? null,
-        });
-        continue;
-      }
-      const restoredLocal = sliceStripBounds
-        ? mapPanoramaCoordToStrip(
-            {
-              x: target.x,
-              y: target.y,
-              rect: { w: target.w ?? 6, h: target.h ?? 12 },
-            },
-            sliceStripBounds,
-            { skipPanoramaBoundsCheck: true },
-          )
-        : null;
-      if (!restoredLocal) continue;
-      logCoordSync("COORD_LOAD_RESTORE", {
-        questionId: q.id,
-        effectiveSliceIndex,
-        targetFromJson: { x: target.x, y: target.y },
-        restoredLocal,
-      });
-      const order = q.order ?? "";
-      const label = q.jumpLabelJa || q.id;
-      baseMerged.push({
-        id: spotId,
-        quizQuestionId: q.id,
-        name: `【Q${order}】${label}`,
-        x: target.x,
-        y: target.y,
-        rect: { w: target.w ?? 6, h: target.h ?? 12 },
-        scale: target.scale ?? 4.6,
-        hidden: true,
-        ...(sliceStripBounds ? { stripBounds: sliceStripBounds } : {}),
-      });
-    }
-  }
-
   if (isEditMode && pendingBySpot) {
     for (const [spotId, patch] of pendingBySpot.entries()) {
       if (!patch.quizQuestionId || patch.clearTarget) continue;
-      if (patch.sliceImageName && patch.sliceImageName !== sliceImageName) {
+      if (
+        !isPanorama &&
+        patch.sliceImageName &&
+        patch.sliceImageName !== sliceImageName
+      ) {
         continue;
-      }
-      if (!isPanorama && Number.isInteger(effectiveSliceIndex)) {
-        const resolved = resolvePanoramaCoordToSlice(
-          emakis,
-          patch.x,
-          patch.y,
-          readingDirection,
-        );
-        if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
-          continue;
-        }
       }
       if (!Number.isFinite(patch.x) || !Number.isFinite(patch.y)) continue;
       const existingIdx = baseMerged.findIndex((s) => s.id === spotId);
-      const quizStripBounds =
-        patch.stripBounds ?? sliceStripBounds ?? undefined;
+      const quizStripBounds = patch.stripBounds ?? undefined;
       if (existingIdx !== -1) {
         const existing = baseMerged[existingIdx];
         baseMerged[existingIdx] = {
@@ -305,30 +221,12 @@ export function useSpotPinsEditor({
       const passesDeleted =
         !isEditMode ||
         !editSlug ||
-        !isSpotMarkedDeleted(editSlug, s.id, sliceImageName);
+        !isSpotMarkedDeleted(
+          editSlug,
+          s.id,
+          isPanorama ? null : sliceImageName,
+        );
       if (!passesDeleted) return false;
-      if (
-        isEditMode &&
-        editModeType === "quiz" &&
-        !isPanorama &&
-        Number.isInteger(effectiveSliceIndex) &&
-        isQuizEditSpot(s)
-      ) {
-        const pend = pendingBySpot?.get(s.id);
-        const panoX = pend?.x !== undefined ? pend.x : s.x;
-        const panoY = pend?.y !== undefined ? pend.y : s.y;
-        if (Number.isFinite(panoX) && Number.isFinite(panoY)) {
-          const resolved = resolvePanoramaCoordToSlice(
-            emakis,
-            panoX,
-            panoY,
-            readingDirection,
-          );
-          if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
-            return false;
-          }
-        }
-      }
       if (!isEditMode) return !s.hidden;
       const pendingQuizId = pendingBySpot?.get(s.id)?.quizQuestionId;
       const spotQuizId =
@@ -358,49 +256,6 @@ export function useSpotPinsEditor({
         : { ...spot, ...(quizId ? { quizQuestionId: quizId } : {}) };
       if (isEditMode && editModeType === "quiz" && isQuizEditSpot(next)) {
         next = { ...next, hidden: false, clearTarget: false };
-      }
-      const panoramaTarget =
-        !isPanorama &&
-        isQuizEditSpot(next) &&
-        !next.isPanorama &&
-        !(patch?.isPanorama === true);
-      if (panoramaTarget) {
-        const bounds = next.stripBounds ?? sliceStripBounds;
-        if (bounds?.spanPct) {
-          const panoX =
-            patch?.x !== undefined
-              ? patch.x
-              : Number.isFinite(next.x)
-                ? next.x
-                : undefined;
-          const panoY =
-            patch?.y !== undefined ? patch.y : next.y;
-          const panoRect = patch?.rect ?? next.rect;
-          if (Number.isFinite(panoX) && Number.isFinite(panoY)) {
-            const resolved = resolvePanoramaCoordToSlice(
-              emakis,
-              panoX,
-              panoY,
-              readingDirection,
-            );
-            if (resolved?.sliceIndex === effectiveSliceIndex) {
-              const local = mapPanoramaCoordToStrip(
-                { x: panoX, y: panoY, rect: panoRect },
-                bounds,
-                { skipPanoramaBoundsCheck: true },
-              );
-              if (local) {
-                next = {
-                  ...next,
-                  x: local.x,
-                  y: local.y,
-                  ...(local.rect ? { rect: local.rect } : {}),
-                  stripBounds: bounds,
-                };
-              }
-            }
-          }
-        }
       }
       return next;
     });

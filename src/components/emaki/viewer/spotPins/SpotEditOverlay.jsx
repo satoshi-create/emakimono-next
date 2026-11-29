@@ -11,14 +11,14 @@ import {
   registerQuizTargetPlacement,
   setPlaceModeEnabled,
 } from "./spotPinsEditStore";
+import { resolvePanoramaCoordToSlice } from "@/hooks/emaki/useEmakiSpotNavigation";
 import {
   RECT_BADGE_GAP,
   DEFAULT_SLICE_EDIT_RECT,
   clampRectWithinSlice,
   resolveImageSliceStripBounds,
-  quizPlacementStripToPanorama,
-  mapPanoramaCoordToStrip,
 } from "./spotEditGeometry";
+import { extractSliceImageName } from "./spotPinsGeometry";
 import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
@@ -183,35 +183,12 @@ export default function SpotEditOverlay({
             emakis,
           });
           const spotId = `quiz_target_${questionId}`;
-          let overrideX = placeDraft.x;
-          let overrideY = placeDraft.y;
-          let overrideRect = pickerRect;
-          if (
-            !isPanorama &&
-            stripBoundsForPlacement?.spanPct &&
-            Number.isFinite(stripBoundsForPlacement.leftPct)
-          ) {
-            const pano = quizPlacementStripToPanorama(
-              placeDraft.x,
-              placeDraft.y,
-              pickerRect,
-              {
-                stripBounds: stripBoundsForPlacement,
-                isPanorama: false,
-                readingDirection,
-              },
-            );
-            const local = mapPanoramaCoordToStrip(pano, stripBoundsForPlacement);
-            overrideX = local.x;
-            overrideY = local.y;
-            overrideRect = local.rect ?? pickerRect;
-          }
           setDragOverrides((prev) => ({
             ...prev,
             [spotId]: {
-              x: overrideX,
-              y: overrideY,
-              rect: overrideRect,
+              x: placeDraft.x,
+              y: placeDraft.y,
+              rect: pickerRect,
             },
           }));
           setPlaceDraft(null);
@@ -234,12 +211,35 @@ export default function SpotEditOverlay({
             sliceImageName,
             item,
           });
-          if (!editSlug || !name || !sliceImageName) return;
+          if (!editSlug || !name) return;
+          let resolvedSliceIndex = sliceIndex;
+          let resolvedSliceImageName = sliceImageName;
+          if (isPanorama && Array.isArray(emakis)) {
+            const resolved = resolvePanoramaCoordToSlice(
+              emakis,
+              placeDraft.x,
+              placeDraft.y,
+              readingDirection,
+            );
+            if (resolved?.sliceIndex != null) {
+              resolvedSliceIndex = resolved.sliceIndex;
+              const slice = emakis[resolved.sliceIndex];
+              const href =
+                typeof slice?.src === "string" ? slice.src : slice?.name ?? "";
+              resolvedSliceImageName =
+                extractSliceImageName({ src: href }, "") ||
+                slice?.name ||
+                `slice-${resolved.sliceIndex}`;
+            }
+          }
+          if (!resolvedSliceImageName) return;
           const spotId = id || `spot-${Date.now()}`;
           registerNewSpot(editSlug, {
             spotId,
-            ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
-            sliceImageName,
+            ...(Number.isInteger(resolvedSliceIndex)
+              ? { sliceIndex: resolvedSliceIndex }
+              : {}),
+            sliceImageName: resolvedSliceImageName,
             name,
             nameen,
             ...(description ? { description } : {}),

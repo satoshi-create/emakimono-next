@@ -88,7 +88,7 @@ graph TD
 |------|------------|--------|-------------------|
 | 1 | クエリ `editSpots=1` → `editModeType=spot`、`editQuiz=1` → `quiz` | `SpotEditLayer` + `useSpotEditQueryMode` | 保存バー左バッジ（spot / quiz） |
 | 2 | 編集開始で `ensurePlaceModeOnEditEnter()` → `placeMode=ON`（既定） | `spotPinsEditStore`（`claimEditBarHost` / フック） | バー「配置 ON」・レイヤ `cursor: crosshair` |
-| 3 | パノラマ: `SpotEditLayer` 1 層。非パノラマ: スライスごとに `SpotEditLayer`（`SpotPins` は非マウント） | `resolveScrollSpotConfig.usePanoramaStrip` | verify 行 `layer:panorama` またはスライス画像名 |
+| 3 | 編集時は **全巻ストリップ上に `SpotEditLayer` 1 枚のみ**（`EmakiConteiner` 非ズーム時・`ZoomLayer` ズーム時）。`buildPanoramaSpots` の全巻 `%` が正本。`SwitcherEmaki` へはマウントしない | `EmakiConteiner.js` / `ZoomLayer.jsx` | verify 行 `layer:panorama` |
 | 4 | `placeDraft==null` かつ `placeMode=ON` → `SpotEditLayer` 内 `inset:0` ヒット面 | `SpotEditLayer.jsx` + `useSpotPinsEditor` | 十字カーソル・クリック後ピッカー |
 | 5 | クリック座標 % 算出 → `reportPlaceClick` → `setPlaceDraft` | `useSpotPinsEditor.commitPlaceDraftFromPointer` | バー `click: x% / y% @ layer`、コンソール `[spotPins] place click` |
 | 6 | ピッカー確定 → `registerNewSpot` / `registerQuizTargetPlacement` → pending、`placeMode` 再 ON | `SpotEditOverlay` + Store | 赤枠仮描画・pending 件数 |
@@ -137,7 +137,7 @@ sequenceDiagram
   Editor->>Store: mergePendingUpdate / 削除反映
 
   Store-->>Editor: 更新通知
-  Store-->>EditLayer: 全スライス上の SpotEditLayer が mergedSpots 同期
+  Store-->>EditLayer: 単一統合レイヤが mergedSpots 同期
 
   Dev->>Popup: 名所マスターから選択（新規配置）
   Popup->>Store: mergePendingUpdate（id・座標）
@@ -157,14 +157,15 @@ sequenceDiagram
 - 配置クリック〜 `SpotQuizTargetPicker` 確定までは 3.1 と同一（`editModeType=quiz`、赤枠は `quizQuestionId` 付きスポット）。
 - pending は `registerQuizTargetPlacement` / `markQuizTargetCleared` で Store に蓄積。
 - Save all 時、`spotPinsSaveClient` がクイズ分のみ `POST /api/dev/update-quiz-target` → `src/data/quiz/managed/{quizId}.json`（`quizManagedJsonPath`）。スポット差分が混在する場合は spot API も続けて呼ぶ。
+- クイズ・スポットとも編集 UI の座標は **全巻ストリップ基準の `{ x, y, w, h }`**。`emakis[].spots` へ保存するときは `update-spot.js` が全巻 `x%` から `sliceIndex` とスライス内 `%` を一度だけ解決する。
 
 ---
 
 ## 4. 汎用利用ガイド（他絵巻・他コンテンツ）
 
-`SpotPins.jsx` は作品非依存。親は `resolveScrollSpotConfig(data)` の結果を `masterSpots` / `getSpotKindClass` に渡す（`ZoomLayer` / `SwitcherEmaki` / `EmakiConteiner` が統一配線）。
+`SpotPins.jsx` は作品非依存。閲覧はスライス単位（`SwitcherEmaki` / `ZoomLayer`）。編集は `buildPanoramaSpots` → 全巻 `%` の `panoramaSpots` を `EmakiConteiner`（非ズーム）または `ZoomLayer`（ズーム）で **`SpotEditLayer` 1 枚**に渡す。
 
-### 基本配置
+### 基本配置（閲覧: スライス / 編集: 統合レイヤ）
 
 ```jsx
 import SpotPins from "@/components/emaki/viewer/SpotPins";
@@ -175,6 +176,7 @@ import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 const spotConfig = resolveScrollSpotConfig(data);
 const { isEditSpotsMode } = useSpotEditQueryMode();
 
+// 閲覧: スライス上（SwitcherEmaki 等）
 {spotsForThisSlice?.length ? (
   <SpotPins
     spots={spotsForThisSlice}
@@ -184,12 +186,15 @@ const { isEditSpotsMode } = useSpotEditQueryMode();
     getSpotKindClass={spotConfig.getSpotKindClass}
   />
 ) : null}
+
+// 編集: 全巻ストリップ 1 枚（EmakiConteiner / ZoomLayer のみ）
 {isEditSpotsMode ? (
   <SpotEditLayer
-    spots={spotsForThisSlice ?? []}
-    linkId={scrollLinkId}
-    sliceIndex={sliceIndex}
+    spots={panoramaSpots}
+    isPanorama
+    linkId={panoramaLinkId}
     zoomScale={zoomScale}
+    data={data}
     masterSpots={spotConfig.masterSpots}
     getSpotKindClass={spotConfig.getSpotKindClass}
   />
