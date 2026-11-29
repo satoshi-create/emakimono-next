@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { trackManualScroll } from "@/libs/api/measurementUtils";
 import { resolveViewerLayoutMode } from "@/theme/colorMode";
+import { resolveSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 
 export default function useEmakiViewportState({
   orientation,
@@ -56,18 +57,27 @@ export default function useEmakiViewportState({
     return () => clearTimeout(t);
   }, [isPalmMode]);
 
-  const isEditSpotsMode =
-    process.env.NODE_ENV === "development" &&
-    (query?.editSpots === "1" ||
-      (typeof window !== "undefined" &&
-        new URLSearchParams(window.location.search).get("editSpots") === "1"));
+  const { isSpotEditMode, isQuizEditMode, isEditSpotsMode } =
+    resolveSpotEditQueryMode(query);
 
   const handleToggleEditSpots = () => {
     const nextQuery = { ...query };
-    if (isEditSpotsMode) {
+    delete nextQuery.editQuiz;
+    if (isSpotEditMode) {
       delete nextQuery.editSpots;
     } else {
       nextQuery.editSpots = "1";
+    }
+    replace({ pathname, query: nextQuery }, undefined, { shallow: true });
+  };
+
+  const handleToggleEditQuiz = () => {
+    const nextQuery = { ...query };
+    delete nextQuery.editSpots;
+    if (isQuizEditMode) {
+      delete nextQuery.editQuiz;
+    } else {
+      nextQuery.editQuiz = "1";
     }
     replace({ pathname, query: nextQuery }, undefined, { shallow: true });
   };
@@ -111,7 +121,10 @@ export default function useEmakiViewportState({
     commentaryFloating,
     viewerLayout,
     isEditSpotsMode,
+    isSpotEditMode,
+    isQuizEditMode,
     handleToggleEditSpots,
+    handleToggleEditQuiz,
     stageHandlers,
   };
 }

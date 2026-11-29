@@ -13,6 +13,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -26,8 +27,16 @@ import {
   getSlugFromPath,
   transformOriginFor,
 } from "./spotPins/spotPinsGeometry";
-import { getPlacedSpotIdsForSlug } from "./spotPins/spotPinsEditStore";
-import { ALL_QUIZZES } from "@/data/quiz/index";
+import {
+  getPlacedSpotIdsForSlug,
+  setEditModeType,
+} from "./spotPins/spotPinsEditStore";
+import {
+  ALL_QUIZZES,
+  findQuizForScrollKey,
+  getAllQuizzesForDev,
+} from "@/data/quiz/index";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 import { useSpotLayout } from "./spotPins/useSpotLayout";
 import { useSpotPinsEditor } from "./spotPins/useSpotPinsEditor";
 
@@ -90,8 +99,12 @@ const SpotPins = ({
     return getSlugFromPath(String(router.asPath || "").split("?")[0]);
   }, [slugOverride, router.asPath]);
 
-  const isEditMode =
-    process.env.NODE_ENV === "development" && router.query.editSpots === "1";
+  const { isQuizEditMode, isEditSpotsMode: isEditMode } = useSpotEditQueryMode();
+
+  useLayoutEffect(() => {
+    if (!isEditMode) return;
+    setEditModeType(isQuizEditMode ? "quiz" : "spot");
+  }, [isEditMode, isQuizEditMode]);
 
   const spotLikeIndexById = useMemo(() => {
     const emakis = data?.emakis;
@@ -121,14 +134,12 @@ const SpotPins = ({
   const emakiTitle = data?.title;
 
   const quizQuestions = useMemo(() => {
-    const scrollKey = data?.scroll_id ?? data?.titleen;
-    const quizDef =
-      scrollKey &&
-      ALL_QUIZZES.find(
-        (q) => q.titleen === scrollKey || q.id === scrollKey,
-      );
-    return quizDef?.questions ?? [];
-  }, [data]);
+    const quizList =
+      process.env.NODE_ENV === "development" || isQuizEditMode
+        ? getAllQuizzesForDev()
+        : ALL_QUIZZES;
+    return findQuizForScrollKey(data, quizList)?.questions ?? [];
+  }, [data, isQuizEditMode]);
 
   // 1. 状態（State）
   const layerRef = useRef(null);
@@ -160,7 +171,7 @@ const SpotPins = ({
     setResizingSpotId,
     layerNeedsFront: layerNeedsFrontFromEditor,
     percentFromPointer,
-    handleLayerPointerDown,
+    handlePlaceSurfacePointerDown,
     getPinEditHandlers,
   } = useSpotPinsEditor({
     isEditMode,
@@ -229,8 +240,20 @@ const SpotPins = ({
             ? { pointerEvents: "auto", cursor: "crosshair" }
             : null),
         }}
-        onPointerDown={handleLayerPointerDown}
       >
+        {isEditMode && placeModeOn && placeDraft == null ? (
+          <div
+            aria-hidden
+            data-spot-place-surface="1"
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 3,
+              cursor: "crosshair",
+            }}
+            onPointerDown={handlePlaceSurfacePointerDown}
+          />
+        ) : null}
         {mergedSpots.map((spot) => {
           if (spot.quizQuestionId) {
             return <div key={spot.id} style={{ display: "contents" }} />;

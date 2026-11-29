@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ALL_QUIZZES } from "@/data/quiz/index";
+import { ALL_QUIZZES, findQuizForScrollKey } from "@/data/quiz/index";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 import { ChaptersTitle } from "@/utils/emakiChapterText";
 import { buildSceneShellStyle } from "@/utils/emakiContentWindow";
 import { isByobuScroll } from "@/utils/isByobuScroll";
@@ -65,20 +66,14 @@ export function useSwitcherEmakiState({
   floatLandscape,
   ebikiPickerEnabled,
 }) {
-  const isEditSpotsMode =
-    process.env.NODE_ENV === "development" &&
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).get("editSpots") === "1";
+  const { isEditSpotsMode } = useSpotEditQueryMode();
 
   const [activeSliceIdx, setActiveSliceIdx] = useState(null);
 
   const isSupportedCat = cat === "image" || cat === "ekotoba";
   const isImage = cat === "image";
 
-  const scrollKey = data?.scroll_id ?? data?.titleen;
-  const quizDef =
-    scrollKey &&
-    ALL_QUIZZES.find((q) => q.titleen === scrollKey || q.id === scrollKey);
+  const quizDef = findQuizForScrollKey(data, ALL_QUIZZES);
   const hasQuizPanoramaTarget = Boolean(
     quizDef?.questions?.some((q) => q?.target)
   );

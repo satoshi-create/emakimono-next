@@ -29,14 +29,7 @@
       ],
       "correctIndex": 0,
       "explanationJa": "縁の破れに足を入れて倒れた使者は酒をこぼしてしまい、仕方なく水を加えて薄めた酒を出しましたが、皆酔っていたため気づかず朝から飲み続けたと描かれています。",
-      "explanationEn": "After tripping on a broken spot on the veranda and spilling the sake, the messenger diluted the remaining wine with water, though everyone was too drunk to notice.",
-      "target": {
-        "x": 1.8,
-        "y": 12.7,
-        "w": 6,
-        "h": 12,
-        "scale": 4.6
-      }
+      "explanationEn": "After tripping on a broken spot on the veranda and spilling the sake, the messenger diluted the remaining wine with water, though everyone was too drunk to notice."
     },
     {
       "id": "q2",
@@ -143,5 +136,5 @@
       "explanationEn": "Cutting his attachments to family and possessions, he sent his only son to a Shingon practice site and resolved to record the true state of his craft for posterity."
     }
   ],
-  "updatedAt": "2026-11-29T04:48:48.271Z"
+  "updatedAt": "2026-11-29T06:18:42.636Z"
 }

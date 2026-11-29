@@ -220,37 +220,36 @@ const EmakiMetadataSection = ({
                   /amazon\.(co\.jp|com)/i.test(item.url ?? "");
                 return (
                   <li key={i}>
-                    <Link href={resolveReferenceUrl(item) || "/"}>
-                      <a
-                        target="_blank"
-                        rel={
-                          isAmazon
-                            ? "noopener noreferrer sponsored"
-                            : "noopener noreferrer"
-                        }
-                        className={styles.sourceLink}
-                      >
-                        {item.title}
-                        {isAmazon && (
-                          <span
-                            className={styles.refPr}
-                            aria-label="PR"
-                            style={{
-                              fontSize: "0.75rem",
-                              color: "#b45309",
-                              backgroundColor: "#fef3c7",
-                              padding: "1px 4px",
-                              borderRadius: "3px",
-                              marginLeft: "6px",
-                              verticalAlign: "middle",
-                              display: "inline-block",
-                            }}
-                          >
-                            [PR]
-                          </span>
-                        )}
-                      </a>
-                    </Link>
+                    <a
+                      href={resolveReferenceUrl(item) || "/"}
+                      target="_blank"
+                      rel={
+                        isAmazon
+                          ? "noopener noreferrer sponsored"
+                          : "noopener noreferrer"
+                      }
+                      className={styles.sourceLink}
+                    >
+                      {item.title}
+                      {isAmazon && (
+                        <span
+                          className={styles.refPr}
+                          aria-label="PR"
+                          style={{
+                            fontSize: "0.75rem",
+                            color: "#b45309",
+                            backgroundColor: "#fef3c7",
+                            padding: "1px 4px",
+                            borderRadius: "3px",
+                            marginLeft: "6px",
+                            verticalAlign: "middle",
+                            display: "inline-block",
+                          }}
+                        >
+                          [PR]
+                        </span>
+                      )}
+                    </a>
                   </li>
                 );
               })}

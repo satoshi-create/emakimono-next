@@ -267,11 +267,9 @@ export function useSpotPinsEditor({
     [percentFromPointer],
   );
 
-  // 配置モード：レイヤ空白クリックでドラフト起点を置く（子要素クリックは無視）。
-  const handleLayerPointerDown = useCallback(
+  const commitPlaceDraftFromPointer = useCallback(
     (e) => {
       if (!isEditMode || !placeModeOn || placeDraft) return;
-      if (e.target !== e.currentTarget) return;
       e.stopPropagation();
       const pos = percentFromPointerEvent(e);
       if (!pos) return;
@@ -279,6 +277,18 @@ export function useSpotPinsEditor({
     },
     [isEditMode, placeModeOn, placeDraft, percentFromPointerEvent],
   );
+
+  // 配置モード：レイヤ空白クリックでドラフト起点を置く（子要素クリックは無視）。
+  const handleLayerPointerDown = useCallback(
+    (e) => {
+      if (e.target !== e.currentTarget) return;
+      commitPlaceDraftFromPointer(e);
+    },
+    [commitPlaceDraftFromPointer],
+  );
+
+  /** 全画面ヒット面用（e.target チェックなし） */
+  const handlePlaceSurfacePointerDown = commitPlaceDraftFromPointer;
 
   const handleDeleteSpot = useCallback(
     (e, spot) => {
@@ -424,6 +434,7 @@ export function useSpotPinsEditor({
     layerNeedsFront,
     percentFromPointer,
     handleLayerPointerDown,
+    handlePlaceSurfacePointerDown,
     getPinEditHandlers,
   };
 }

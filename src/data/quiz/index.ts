@@ -221,3 +221,46 @@ export function getQuizByIdForDev(
     null
   );
 }
+
+function collectScrollQuizLookupKeys(
+  scrollKey: string | undefined,
+  titleen: string | undefined,
+): Set<string> {
+  const candidates = new Set<string>();
+  for (const raw of [scrollKey, titleen]) {
+    if (!raw) continue;
+    const s = String(raw).trim();
+    if (!s) continue;
+    candidates.add(s);
+    candidates.add(s.replace(/-/g, "_"));
+    candidates.add(s.replace(/_/g, "-"));
+    if (!s.endsWith("-quiz")) {
+      candidates.add(`${s}-quiz`);
+      candidates.add(`${s.replace(/_/g, "-")}-quiz`);
+    }
+  }
+  return candidates;
+}
+
+/** scroll_id / titleen / `-quiz` 接尾辞 / ハイフン↔アンダースコアを許容して解決する */
+export function findQuizForScrollKey(
+  data: { scroll_id?: string; titleen?: string } | undefined,
+  quizzes: QuizDefinition[],
+): QuizDefinition | null {
+  if (!data) return null;
+  const scrollKey = data.scroll_id ?? data.titleen;
+  const candidates = collectScrollQuizLookupKeys(scrollKey, data.titleen);
+  if (!candidates.size) return null;
+  return (
+    quizzes.find((q) => {
+      const qt = q.titleen ?? "";
+      const qi = q.id ?? "";
+      return (
+        candidates.has(qt) ||
+        candidates.has(qi) ||
+        candidates.has(qt.replace(/-/g, "_")) ||
+        candidates.has(qi.replace(/-/g, "_"))
+      );
+    }) ?? null
+  );
+}

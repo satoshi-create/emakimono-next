@@ -7,7 +7,11 @@
  * - UI コンポーネント側は返却される状態・ハンドラ・Ref を JSX に配線するのみとする。
  */
 import useDevEbikiPicker from "@/hooks/dev/useDevEbikiPicker";
-import { ALL_QUIZZES } from "@/data/quiz/index";
+import {
+  ALL_QUIZZES,
+  findQuizForScrollKey,
+  getAllQuizzesForDev,
+} from "@/data/quiz/index";
 import { AppContext } from "@/context/AppContext";
 import { assignUniqueIndex } from "@/utils/emakiItemIndexer";
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
@@ -295,7 +299,10 @@ export default function useEmakiViewerOrchestrator({
     commentaryFloating,
     viewerLayout,
     isEditSpotsMode,
+    isSpotEditMode,
+    isQuizEditMode,
     handleToggleEditSpots,
+    handleToggleEditQuiz,
     stageHandlers,
   } = useEmakiViewportState({
     orientation,
@@ -426,12 +433,8 @@ export default function useEmakiViewerOrchestrator({
   );
 
   const activeQuizQuestions = useMemo(() => {
-    const scrollKey = data?.scroll_id ?? data?.titleen;
-    const quizDef =
-      scrollKey &&
-      ALL_QUIZZES.find(
-        (q) => q.titleen === scrollKey || q.id === scrollKey
-      );
+    const quizList = isEditSpotsMode ? getAllQuizzesForDev() : ALL_QUIZZES;
+    const quizDef = findQuizForScrollKey(data, quizList);
     if (!(isEditSpotsMode || quizDef)) return [];
     return quizDef?.questions ?? activeQuiz?.questions ?? [];
   }, [data, isEditSpotsMode, activeQuiz]);
@@ -531,7 +534,10 @@ export default function useEmakiViewerOrchestrator({
     chromeProps: {
       scroll,
       isEditSpotsMode,
+      isSpotEditMode,
+      isQuizEditMode,
       handleToggleEditSpots,
+      handleToggleEditQuiz,
       isUIVisible,
       commentaryFloating,
       showWheelToast,

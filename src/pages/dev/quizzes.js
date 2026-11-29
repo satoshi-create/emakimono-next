@@ -63,7 +63,7 @@ export default function DevQuizzesPage({ scrolls = [] }) {
   } = useDevQuizzes(scrolls);
 
   const editSpotsHref = selectedScrollSlug
-    ? `/${selectedScrollSlug}?editSpots=1`
+    ? `/${selectedScrollSlug}?editQuiz=1`
     : null;
 
   return (

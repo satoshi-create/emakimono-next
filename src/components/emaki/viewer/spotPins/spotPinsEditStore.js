@@ -41,7 +41,7 @@ let placeModeEnabled = false;
 /** @type {"spot" | "quiz"} */
 let editModeType = "spot";
 
-/** 一括保存バーの単一ホスト（開発 editSpots 時に1コンポーネントのみ表示） */
+/** 一括保存バーの単一ホスト（開発 editSpots / editQuiz 時に1コンポーネントのみ表示） */
 const editBarHostRef = { taken: false };
 
 // =============================================================================

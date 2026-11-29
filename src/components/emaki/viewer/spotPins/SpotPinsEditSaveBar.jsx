@@ -1,7 +1,7 @@
 /**
- * SpotPinsEditSaveBar — 開発モード（?editSpots=1）時の上部固定一括保存ツールバー。
+ * SpotPinsEditSaveBar — 開発モード（?editSpots=1 / ?editQuiz=1）時の上部固定一括保存ツールバー。
  */
-import { useRouter } from "next/router";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "next-i18next";
@@ -31,10 +31,8 @@ export default function SpotPinsEditSaveBar({
   slugOverride,
   apiEndpoint = "/api/dev/update-spot",
 }) {
-  const router = useRouter();
   const { t } = useTranslation("common");
-  const isEditMode =
-    process.env.NODE_ENV === "development" && router.query.editSpots === "1";
+  const { isEditSpotsMode: isEditMode } = useSpotEditQueryMode();
   const [isHost, setIsHost] = useState(false);
   const [, bump] = useState(0);
   const [saveStatus, setSaveStatus] = useState(null);
@@ -187,22 +185,20 @@ export default function SpotPinsEditSaveBar({
             </span>
           ) : (
             <>
-              <button
-                type="button"
-                style={modeBtn("spot")}
-                aria-pressed={editModeType === "spot"}
-                onClick={() => setEditModeType("spot")}
+              <span
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: 6,
+                  background: isQuizMode ? "#6b21a8" : "#2d6a4f",
+                  color: "#fff",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
               >
-                {t("viewer.spotEditDev.modeSpot")}
-              </button>
-              <button
-                type="button"
-                style={modeBtn("quiz")}
-                aria-pressed={editModeType === "quiz"}
-                onClick={() => setEditModeType("quiz")}
-              >
-                {t("viewer.spotEditDev.modeQuiz")}
-              </button>
+                {isQuizMode
+                  ? t("viewer.spotEditDev.modeQuiz")
+                  : t("viewer.spotEditDev.modeSpot")}
+              </span>
               <button
                 type="button"
                 disabled={saving}

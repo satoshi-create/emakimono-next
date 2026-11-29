@@ -15,9 +15,8 @@
  */
 import styles from "@/styles/ZoomLayer.module.css";
 import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { ALL_QUIZZES } from "@/data/quiz/index";
+import { ALL_QUIZZES, findQuizForScrollKey } from "@/data/quiz/index";
 import {
   usePanoramaSpots,
   mapPanoramaSpotsToStrip,
@@ -26,6 +25,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCamera } from "@fortawesome/free-solid-svg-icons";
 import SpotPins from "./SpotPins";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -61,12 +61,10 @@ const ZoomLayer = ({
   isLtr = false,
 }) => {
   const { t } = useTranslation("common");
-  const router = useRouter();
   const stripClassName = isLtr
     ? `${styles.strip} ${styles.stripLtr}`
     : styles.strip;
-  const isEditSpotsMode =
-    process.env.NODE_ENV === "development" && router.query.editSpots === "1";
+  const { isEditSpotsMode } = useSpotEditQueryMode();
 
   // [1] 状態管理 (State)
   const [showHint, setShowHint] = useState(true);
@@ -88,12 +86,7 @@ const ZoomLayer = ({
 
   // [3] パノラマ座標写像 (Pure Logic)
   const quizQuestions = useMemo(() => {
-    const scrollKey = data?.scroll_id ?? data?.titleen;
-    const quizDef =
-      scrollKey &&
-      ALL_QUIZZES.find(
-        (q) => q.titleen === scrollKey || q.id === scrollKey
-      );
+    const quizDef = findQuizForScrollKey(data, ALL_QUIZZES);
     return Boolean(quizDef) && quizDef?.questions ? quizDef.questions : [];
   }, [data]);
 

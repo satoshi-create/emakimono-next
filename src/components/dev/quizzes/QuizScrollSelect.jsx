@@ -224,7 +224,7 @@ export function QuizScrollSelect({
             rel="noopener noreferrer"
             style={successButtonStyle}
           >
-            枠座標を編集（editSpots）
+              クイズ枠を編集（editQuiz）
           </a>
         ) : null}
       </div>

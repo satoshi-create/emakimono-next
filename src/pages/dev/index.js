@@ -102,10 +102,16 @@ function optionLabel(row) {
 
 export default function DevHubPage({ scrolls = [] }) {
   const [selectedSlug, setSelectedSlug] = useState(() => scrolls[0]?.slug ?? "");
+  const [selectedQuizSlug, setSelectedQuizSlug] = useState(() => scrolls[0]?.slug ?? "");
 
   const openEditSpotsTab = () => {
     if (!selectedSlug) return;
     window.open(`/${selectedSlug}?editSpots=1`, "_blank", "noopener,noreferrer");
+  };
+
+  const openEditQuizTab = () => {
+    if (!selectedQuizSlug) return;
+    window.open(`/${selectedQuizSlug}?editQuiz=1`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -132,10 +138,10 @@ export default function DevHubPage({ scrolls = [] }) {
           </section>
 
           <section style={cardStyle}>
-            <h2 style={cardTitleStyle}>② ビューア上スポット・クイズ枠編集</h2>
+            <h2 style={cardTitleStyle}>② ビューア上スポットバッジ編集</h2>
             <p style={cardDescStyle}>
               全作品から <code>?editSpots=1</code>{" "}
-              付きビューアを開き、スポットとクイズ枠をドラッグで調整します（保存は開発
+              付きビューアを開き、通常スポットのピン位置・領域・バッジ座標のみを調整します（保存は開発
               API 経由）。
             </p>
             <label
@@ -150,7 +156,7 @@ export default function DevHubPage({ scrolls = [] }) {
                 value={selectedSlug}
                 onChange={(e) => setSelectedSlug(e.target.value)}
                 style={{ ...inputStyle, flex: "1 1 280px", cursor: "pointer" }}
-                aria-label="作品を選択"
+                aria-label="スポット編集対象の作品を選択"
               >
                 {scrolls.length === 0 ? (
                   <option value="">（作品がありません）</option>
@@ -183,6 +189,55 @@ export default function DevHubPage({ scrolls = [] }) {
                 メタデータを読み込めませんでした（scrolls が空です）。
               </p>
             ) : null}
+          </section>
+
+          <section style={cardStyle}>
+            <h2 style={cardTitleStyle}>⑤ ビューア上クイズ枠編集</h2>
+            <p style={cardDescStyle}>
+              全作品から <code>?editQuiz=1</code>{" "}
+              付きビューアを開き、クイズ対象枠（クイズスポット）の配置・リサイズ・設問紐付けのみを独立して調整します。
+            </p>
+            <label
+              htmlFor="dev-edit-quiz-select"
+              style={{ fontSize: "0.85rem", fontWeight: 600, display: "block" }}
+            >
+              作品を選択
+            </label>
+            <div style={slugRowStyle}>
+              <select
+                id="dev-edit-quiz-select"
+                value={selectedQuizSlug}
+                onChange={(e) => setSelectedQuizSlug(e.target.value)}
+                style={{ ...inputStyle, flex: "1 1 280px", cursor: "pointer" }}
+                aria-label="クイズ枠編集対象の作品を選択"
+              >
+                {scrolls.length === 0 ? (
+                  <option value="">（作品がありません）</option>
+                ) : (
+                  scrolls.map((row) => (
+                    <option key={row.slug} value={row.slug}>
+                      {optionLabel(row)}
+                    </option>
+                  ))
+                )}
+              </select>
+              <button
+                type="button"
+                onClick={openEditQuizTab}
+                disabled={!selectedQuizSlug}
+                style={{
+                  ...externalLinkStyle,
+                  background: "#6b21a8",
+                  border: "none",
+                  cursor: selectedQuizSlug ? "pointer" : "not-allowed",
+                  opacity: selectedQuizSlug ? 1 : 0.55,
+                }}
+              >
+                {selectedQuizSlug
+                  ? `/${selectedQuizSlug}?editQuiz=1 を新しいタブで開く`
+                  : "作品を選択してください"}
+              </button>
+            </div>
           </section>
 
           <section style={cardStyle}>
