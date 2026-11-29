@@ -85,7 +85,30 @@
     "zoomInTitle": "拡大（Ctrl + 上ホイール）",
     "zoomOutTitle": "縮小（Ctrl + 下ホイール）",
     "zoomResetTitle": "等倍に戻して終了",
-    "zoomWheelHint": "Ctrl + ホイールやピンチでも拡大・縮小できます"
+    "zoomWheelHint": "Ctrl + ホイールやピンチでも拡大・縮小できます",
+    "spotEditDev": {
+      "toolbarAria": "スポット編集のすべて保存（JSON・クイズTS）",
+      "modeSpot": "スポットバッジ編集",
+      "modeQuiz": "クイズ枠編集",
+      "placeSpotToggle": "＋ クリックでスポット配置（{{state}}）",
+      "placeQuizToggle": "＋ クリックでクイズ枠を配置（{{state}}）",
+      "guideSpot": "絵巻上のスポットを追加したい場所をクリックしてください",
+      "guideQuiz": "配置したい場所を絵巻上でクリックし、対象の設問（Q1〜Qn）を選択してください",
+      "saveAll": "すべて保存（{{count}}件）",
+      "discard": "変更を破棄",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "すべて保存完了（JSON・クイズTS、{{count}}件）",
+      "saveFailed": "すべて保存失敗",
+      "saveFailedStatus": "すべて保存失敗 ({{status}})",
+      "quizPickerAria": "クイズ設問を選択",
+      "quizPickerHint": "配置する設問を選択",
+      "quizPlaced": "配置済",
+      "quizUnplaced": "未配置",
+      "cancel": "キャンセル",
+      "clearQuizFrame": "枠を削除（未配置に戻す）",
+      "clearQuizFrameShort": "削除"
+    }
   },
   "quiz": {
     "fabLabel": "観察力クイズ（2分）",

@@ -1,6 +1,6 @@
 import {
   applyQuestionTargetUpdates,
-  resolveQuizId,
+  resolveQuizRecordId,
 } from "@/libs/quiz/quizJsonStore";
 import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
 
@@ -45,40 +45,66 @@ export default function handler(req, res) {
     });
   }
 
-  const { quizId, slug, updates, questionId, target } = req.body ?? {};
+  const { quizId, slug, updates, questionId, target, clearTarget } =
+    req.body ?? {};
   const rawKey = quizId ?? slug;
-  const canonicalId = resolveQuizId(rawKey);
+  const canonicalId = resolveQuizRecordId(rawKey);
   if (!canonicalId) {
-    return res.status(400).json({
+    const payload = {
       error: devQuizApiMessage(locale, "invalidQuizId"),
-    });
+      details: { field: "quizId", rawKey },
+    };
+    console.error("[update-quiz-target]", payload);
+    return res.status(400).json(payload);
   }
 
-  const items = Array.isArray(updates)
-    ? updates
-    : questionId && target
-      ? [{ questionId, target }]
-      : [];
+  let items = [];
+  if (Array.isArray(updates)) {
+    items = updates;
+  } else if (questionId) {
+    if (clearTarget === true || target === null) {
+      items = [{ questionId, clearTarget: true }];
+    } else if (target) {
+      items = [{ questionId, target }];
+    }
+  }
 
   if (items.length === 0) {
-    return res.status(400).json({
+    const payload = {
       error: devQuizApiMessage(locale, "noUpdates"),
-    });
+      details: { field: "updates", reason: "empty_items" },
+    };
+    console.error("[update-quiz-target]", payload);
+    return res.status(400).json(payload);
   }
 
   const normalizedItems = [];
+  const skipped = [];
   for (const item of items) {
     const qid = String(item?.questionId ?? "").trim();
-    if (!qid) continue;
+    if (!qid) {
+      skipped.push({ item, reason: "missing_questionId" });
+      continue;
+    }
+    if (item?.clearTarget === true || item?.target === null) {
+      normalizedItems.push({ questionId: qid, clearTarget: true });
+      continue;
+    }
     const normalized = normalizeTarget(item?.target);
-    if (!normalized) continue;
+    if (!normalized) {
+      skipped.push({ questionId: qid, reason: "invalid_target" });
+      continue;
+    }
     normalizedItems.push({ questionId: qid, target: normalized });
   }
 
   if (normalizedItems.length === 0) {
-    return res.status(400).json({
+    const payload = {
       error: devQuizApiMessage(locale, "noValidTargets"),
-    });
+      details: { skipped, rawItemCount: items.length },
+    };
+    console.error("[update-quiz-target]", payload);
+    return res.status(400).json(payload);
   }
 
   const result = applyQuestionTargetUpdates(canonicalId, normalizedItems);
@@ -86,10 +112,16 @@ export default function handler(req, res) {
     const status = result.error === "invalid_quiz_id" ? 400 : 400;
     const key =
       result.error === "no_updates" ? "noMatchingQuestions" : "saveFailed";
-    return res.status(status).json({
+    const payload = {
       error: devQuizApiMessage(locale, key),
       code: result.error,
-    });
+      details: {
+        quizId: canonicalId,
+        questionIds: normalizedItems.map((i) => i.questionId),
+      },
+    };
+    console.error("[update-quiz-target]", payload);
+    return res.status(status).json(payload);
   }
 
   return res.status(200).json({

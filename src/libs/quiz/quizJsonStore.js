@@ -25,6 +25,39 @@ function safeQuizFileName(quizId) {
   return id;
 }
 
+/** titleen / slug / 別名 → ディスク上のクイズ JSON id */
+function normalizeQuizLookupKey(raw) {
+  return String(raw ?? "")
+    .trim()
+    .replace(/-/g, "_")
+    .toLowerCase();
+}
+
+export function resolveQuizRecordId(rawKey) {
+  const direct = safeQuizFileName(resolveQuizId(rawKey));
+  if (direct && readQuizRecord(direct)) return direct;
+
+  const lookup = normalizeQuizLookupKey(rawKey);
+  if (!lookup) return "";
+
+  const quizzes = listQuizJsonRecords();
+  for (const quiz of Object.values(quizzes)) {
+    if (typeof quiz?.id !== "string") continue;
+    const candidates = [
+      quiz.id,
+      quiz.titleen,
+      `${String(quiz.titleen || "").trim()}-quiz`,
+      quiz.id.replace(/-quiz$/i, ""),
+    ];
+    for (const c of candidates) {
+      if (!c) continue;
+      if (normalizeQuizLookupKey(c) === lookup) return quiz.id;
+    }
+  }
+
+  return direct ?? "";
+}
+
 function readJsonFile(filePath) {
   try {
     const raw = fs.readFileSync(filePath, "utf8");
@@ -137,7 +170,8 @@ export function deleteQuizRecord(quizId) {
 }
 
 export function applyQuestionTargetUpdates(quizId, updates) {
-  const id = resolveQuizId(quizId);
+  const id = resolveQuizRecordId(quizId);
+  if (!id) return { ok: false, error: "invalid_quiz_id", updatedCount: 0 };
   const existing = readQuizRecord(id) ?? { id, questions: [] };
   const questionMap = new Map(
     (Array.isArray(existing.questions) ? existing.questions : []).map((q) => [
@@ -150,6 +184,15 @@ export function applyQuestionTargetUpdates(quizId, updates) {
   for (const item of updates) {
     const qid = String(item?.questionId ?? "").trim();
     if (!qid) continue;
+    if (item?.clearTarget === true) {
+      const prev = questionMap.get(qid);
+      if (prev) {
+        const { target: _removed, ...rest } = prev;
+        questionMap.set(qid, { ...rest, id: qid });
+        updatedCount += 1;
+      }
+      continue;
+    }
     const target = item?.target;
     if (!target || typeof target !== "object") continue;
 
@@ -168,7 +211,10 @@ export function applyQuestionTargetUpdates(quizId, updates) {
     questions: Array.from(questionMap.values()),
   };
 
-  const write = writeQuizRecord(id, nextRecord, { custom: false });
+  const storage = getQuizRecordStorage(id);
+  const write = writeQuizRecord(id, nextRecord, {
+    custom: storage === "custom",
+  });
   return { ...write, updatedCount };
 }
 

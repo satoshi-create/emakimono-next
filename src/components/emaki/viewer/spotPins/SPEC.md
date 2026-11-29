@@ -16,7 +16,8 @@ graph TD
   EditOverlay["SpotEditOverlay.jsx<br/>rect リサイズ・十字ドラッグ・配置ドラフト"]
   SaveBar["SpotPinsEditSaveBar.jsx<br/>編集ツールバー（ポータル）"]
   Store["spotPinsEditStore.js<br/>編集 SSOT（pendingUpdates 等）"]
-  Popup["SpotPlaceNamePopup.jsx<br/>名所選択 UI"]
+  Popup["SpotPlaceNamePopup.jsx<br/>スポット名所選択 UI"]
+  QuizPick["SpotQuizTargetPicker.jsx<br/>クイズ設問選択 UI"]
   Preset["rakuchuSpotPreset.js<br/>洛中洛外図プリセット"]
   Resolver["resolveScrollSpotConfig.js<br/>作品別 spot 設定リゾルバ"]
   Geo["spotPinsGeometry.js<br/>計算・定数"]
@@ -35,6 +36,7 @@ graph TD
   DragHook --> EditGeo
   DragHook --> Store
   EditOverlay --> Popup
+  EditOverlay --> QuizPick
   SaveBar --> Store
   Popup --> Store
   SpotPins --> AppContext["@/context/AppContext"]
@@ -50,17 +52,18 @@ graph TD
 | 層 | ファイル | 責務 | 主要な公開 API |
 |----|----------|------|----------------|
 | **閲覧・合成（オーケストレータ）** | `../SpotPins.jsx` | 通常閲覧のピン描画・選択・いいね操作。`useSpotLayout` / `useSpotPinsEditor` の配線。編集モード時のみ `SpotPinsEditSaveBar` と `SpotEditOverlay` を合成マウント。作品固有定数は持たない | **Props:** `spots`, `linkId`, `zoomScale`, `sliceIndex`, `masterSpots`, `getSpotKindClass`, `slugOverride`, `apiEndpoint`（default: `"/api/dev/update-spot"`）<br/>**Export:** `export default SpotPins` |
-| **編集ロジック（フック）** | `useSpotPinsEditor.js` | `isEditMode` 判定（`?editSpots=1` + development）。ストア購読（`quizOnlyEdit`, `placeMode`, `pendingUpdates`, `discard`）、`mergedSpots` 合成、ピン移動・削除ハンドラを `SpotPins` へ返す | `useSpotPinsEditor`（`mergedSpots`, 編集ハンドラ群, `isEditMode` 等） |
+| **編集ロジック（フック）** | `useSpotPinsEditor.js` | `isEditMode` 判定（`?editSpots=1` + development）。ストア購読（`editModeType`, `placeMode`, `pendingUpdates`, `discard`）、モード別 `mergedSpots` 合成、ピン移動・削除ハンドラを `SpotPins` へ返す | `useSpotPinsEditor`（`mergedSpots`, `editModeType`, 編集ハンドラ群 等） |
 | **レイアウト** | `useSpotLayout.js` | スライス要素とオーバーレイの座標同期、リサイズ・`zoomScale` に追従するレイアウト実測 | `useSpotLayout`（section 参照・ピン座標用メトリクス等） |
-| **状態（SSOT）** | `spotPinsEditStore.js` | スポット編集の未保存差分（`pendingUpdates`）、配置モード（`placeMode`）、`quizOnlyEdit` を slug 単位で保持・通知 | `getPlaceModeEnabled`, `setPlaceModeEnabled`, `subscribePlaceMode`, `registerNewSpot`, `mergePendingUpdate`, `getAddedSpotsForSlug`, `getPlacedSpotIdsForSlug`, `registerSliceSpotIds`, `subscribePendingUpdates`, `subscribeDiscard` |
+| **状態（SSOT）** | `spotPinsEditStore.js` | 未保存差分（`pendingUpdates`）、配置モード（`placeMode`）、編集種別 `editModeType: "spot" \| "quiz"`、クイズ `target` 配置・削除 pending を slug 単位で保持・通知 | `getEditModeType`, `setEditModeType`, `registerQuizTargetPlacement`, `markQuizTargetCleared`, `getPlaceModeEnabled`, `registerNewSpot`, `mergePendingUpdate`, `savePendingUpdatesToApi`, … |
 | **計算・定数** | `spotPinsGeometry.js` | バッジ余白、エッジマージン、スライス画像名抽出、フォールバックオフセット、slug 解決、transform-origin | `BADGE_GAP`, `EDGE_MARGIN`, `extractSliceImageName`, `fallbackOffset`, `getSlugFromPath`, `transformOriginFor` |
 | **編集ジオメトリ** | `spotEditGeometry.js` | 編集専用の座標変換・右下リサイズ（左上固定）・パノラマ保存パッチ組み立て | `computeBottomRightResize`, `panoramaStorePatch`, `buildSpotCommitPayload`, `resolveCrossSliceTarget` |
 | **編集ポインタ** | `useSpotDragResize.js` | 十字／枠ドラッグの掴みオフセット、リサイズ、ドロップ時 `commitSpotTransform` → `mergePendingUpdate` | `useSpotDragResize`, `makeAnchorHandlers`, `makeRectFrameHandlers`, `makeResizeHandlers` |
 | **設定リゾルバ** | `resolveScrollSpotConfig.js` | `data` から `usePanoramaStrip` / `masterSpots` / `getSpotKindClass` を解決。ビューア親はここだけ import する | `resolveScrollSpotConfig(data)` |
 | **プリセット（洛中洛外のみ）** | `rakuchuSpotPreset.js` | 洛中洛外向け名所マスター・種別スタイル。`resolveScrollSpotConfig` 経由でのみ `SpotPins` へ届く | `DEFAULT_SPOT_MASTERS`, `getRakuchuSpotKindClass` |
 | **UI 表示（編集オーバーレイ）** | `SpotEditOverlay.jsx` | 編集 UI の宣言的描画。ポインタ処理は `useSpotDragResize` に委譲 | **Props:** `SpotPins` が `isEditMode` 時に委譲 |
-| **UI 表示** | `SpotPlaceNamePopup.jsx` | 編集時の名所マスターからの選択ポップアップ | **Props:** 親から `masterSpots` 等を受け取り store と連携 |
-| **UI 表示（編集ツールバー）** | `SpotPinsEditSaveBar.jsx` | ポータル描画の編集ツールバー。クイズ枠のみ表示切替・JSON 一括保存・破棄 | **Props:** `slugOverride`, `apiEndpoint` 等（`SpotPins` が `isEditMode` 時に直結） |
+| **UI 表示** | `SpotPlaceNamePopup.jsx` | **スポットバッジ編集**モード時の配置クリック用（マスター選択 / 手入力） | `masterSpots`, store `registerNewSpot` |
+| **UI 表示** | `SpotQuizTargetPicker.jsx` | **クイズ枠編集**モード時の配置クリック用（Q1〜Qn 選択・配置済/未配置表示） | `quizQuestions`, store `registerQuizTargetPlacement` |
+| **UI 表示（編集ツールバー）** | `SpotPinsEditSaveBar.jsx` | モード切替（スポット / クイズ）・配置 ON/OFF・モード別ガイド文言・一括保存・破棄 | `slugOverride`, `apiEndpoint`；文言は `common.json` `viewer.spotEditDev` |
 
 ---
 
@@ -81,7 +84,7 @@ sequenceDiagram
 
   Dev->>SpotPins: ?editSpots=1 でビューア表示
   SpotPins->>Editor: useSpotPinsEditor 初期化
-  Editor->>Store: subscribe（quizOnlyEdit / placeMode / pendingUpdates / discard）
+  Editor->>Store: subscribe（editModeType / placeMode / pendingUpdates / discard）
   SpotPins->>SpotPins: isEditMode 時のみ Overlay・SaveBar マウント
 
   Dev->>Overlay: ドラッグ / rect リサイズ / 配置クリック

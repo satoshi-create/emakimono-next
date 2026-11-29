@@ -13,16 +13,15 @@ import {
   getAddedSpotsForSlug,
   getPendingUpdatesForSlug,
   getPlaceModeEnabled,
-  getQuizOnlyEdit,
+  getEditModeType,
   isSpotMarkedDeleted,
   markSpotDeleted,
   mergePendingUpdate,
   registerSliceSpotIds,
   subscribeDiscard,
+  subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
-  subscribeQuizOnly,
-  toggleQuizOnlyEdit,
 } from "./spotPinsEditStore";
 
 // =============================================================================
@@ -60,11 +59,10 @@ export function useSpotPinsEditor({
   // 配置モードはグローバルストアと同期し、ドラフトはレイヤクリックで一度だけ置く。
   const [placeModeOn, setPlaceModeOn] = useState(() => getPlaceModeEnabled());
   const [placeDraft, setPlaceDraft] = useState(null);
-  // クイズ専用編集フィルタは外部ストアが正本（複数コンポーネント間で共有）。
-  const quizOnlyEdit = useSyncExternalStore(
-    subscribeQuizOnly,
-    getQuizOnlyEdit,
-    getQuizOnlyEdit,
+  const editModeType = useSyncExternalStore(
+    subscribeEditModeType,
+    getEditModeType,
+    getEditModeType,
   );
 
   // ---------------------------------------------------------------------------
@@ -130,32 +128,89 @@ export function useSpotPinsEditor({
         getPendingUpdatesForSlug(String(editSlug).trim().replace(/-/g, "_"))
       : undefined;
 
-  const mergedSpots = (
-    [
-      ...(spots || []),
-      ...addedForSlice.map((a) => ({
-        id: a.spotId,
-        name: a.name,
-        nameen: a.nameen,
-        ...(a.description ? { description: a.description } : {}),
-        x: a.x,
-        y: a.y,
-        rect: a.rect,
-        badgePos: a.badgePos ?? null,
-      })),
-    ]
-  )
+  const baseMerged = [
+    ...(spots || []),
+    ...addedForSlice.map((a) => ({
+      id: a.spotId,
+      name: a.name,
+      nameen: a.nameen,
+      ...(a.description ? { description: a.description } : {}),
+      x: a.x,
+      y: a.y,
+      rect: a.rect,
+      badgePos: a.badgePos ?? null,
+    })),
+  ];
+
+  if (isEditMode && pendingBySpot) {
+    for (const [spotId, patch] of pendingBySpot.entries()) {
+      if (!patch.quizQuestionId || patch.clearTarget) continue;
+      if (patch.sliceImageName && patch.sliceImageName !== sliceImageName) {
+        continue;
+      }
+      if (!Number.isFinite(patch.x) || !Number.isFinite(patch.y)) continue;
+      const existingIdx = baseMerged.findIndex((s) => s.id === spotId);
+      const sharedStripBounds = baseMerged.find(
+        (s) =>
+          s.stripBounds &&
+          Number.isFinite(s.stripBounds.spanPct) &&
+          Number.isFinite(s.stripBounds.leftPct),
+      )?.stripBounds;
+      if (existingIdx !== -1) {
+        const existing = baseMerged[existingIdx];
+        baseMerged[existingIdx] = {
+          ...existing,
+          quizQuestionId: patch.quizQuestionId ?? existing.quizQuestionId,
+          name: patch.name || existing.name || patch.quizQuestionId,
+          x: patch.x,
+          y: patch.y,
+          rect: patch.rect ?? existing.rect ?? { w: 6, h: 12 },
+          scale: patch.scale ?? existing.scale ?? 4.6,
+          hidden: true,
+          ...(patch.isPanorama ? { isPanorama: true } : {}),
+          ...(existing.stripBounds
+            ? {}
+            : sharedStripBounds
+              ? { stripBounds: sharedStripBounds }
+              : {}),
+        };
+        continue;
+      }
+      baseMerged.push({
+        id: spotId,
+        quizQuestionId: patch.quizQuestionId,
+        name: patch.name || patch.quizQuestionId,
+        x: patch.x,
+        y: patch.y,
+        rect: patch.rect ?? { w: 6, h: 12 },
+        scale: patch.scale ?? 4.6,
+        hidden: true,
+        ...(patch.isPanorama ? { isPanorama: true } : {}),
+        ...(sharedStripBounds ? { stripBounds: sharedStripBounds } : {}),
+      });
+    }
+  }
+
+  const mergedSpots = baseMerged
     .filter((s) => {
-      const passesHidden = !isEditMode
-        ? !s.hidden
-        : quizOnlyEdit
-          ? Boolean(s.hidden)
-          : true;
+      const pendingClear = pendingBySpot?.get(s.id)?.clearTarget === true;
+      if (pendingClear) return false;
       const passesDeleted =
         !isEditMode ||
         !editSlug ||
         !isSpotMarkedDeleted(editSlug, s.id, sliceImageName);
-      return passesHidden && passesDeleted;
+      if (!passesDeleted) return false;
+      if (!isEditMode) return !s.hidden;
+      const pendingQuizId = pendingBySpot?.get(s.id)?.quizQuestionId;
+      const spotQuizId =
+        s.quizQuestionId ||
+        pendingQuizId ||
+        (String(s.id || "").startsWith("quiz_target_")
+          ? String(s.id).slice("quiz_target_".length)
+          : undefined);
+      return editModeType === "quiz"
+        ? Boolean(spotQuizId) && pendingBySpot?.get(s.id)?.clearTarget !== true
+        : !spotQuizId;
     })
     .map((spot) => {
       const patch = pendingBySpot?.get(spot.id);
@@ -176,8 +231,17 @@ export function useSpotPinsEditor({
       return {
         ...spot,
         ...patch,
+        quizQuestionId:
+          patch.quizQuestionId ??
+          spot.quizQuestionId ??
+          (String(spot.id || "").startsWith("quiz_target_")
+            ? String(spot.id).slice("quiz_target_".length)
+            : undefined),
         ...(patch.x !== undefined ? { x: mappedPatchX } : {}),
         ...(mappedPatchRect !== undefined ? { rect: mappedPatchRect } : {}),
+        ...(isEditMode && editModeType === "quiz"
+          ? { hidden: false, clearTarget: false }
+          : {}),
       };
     });
 
@@ -348,8 +412,7 @@ export function useSpotPinsEditor({
 
   return {
     mergedSpots,
-    quizOnlyEdit,
-    toggleQuizOnlyEdit,
+    editModeType,
     placeModeOn,
     placeDraft,
     setPlaceDraft,

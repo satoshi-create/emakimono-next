@@ -85,7 +85,30 @@
     "zoomInTitle": "Zoom in (Ctrl + Wheel up)",
     "zoomOutTitle": "Zoom out (Ctrl + Wheel down)",
     "zoomResetTitle": "Reset zoom and exit",
-    "zoomWheelHint": "You can also zoom with Ctrl + wheel or pinch"
+    "zoomWheelHint": "You can also zoom with Ctrl + wheel or pinch",
+    "spotEditDev": {
+      "toolbarAria": "Save all spot edits (JSON & quiz TS)",
+      "modeSpot": "Spot badge edit",
+      "modeQuiz": "Quiz frame edit",
+      "placeSpotToggle": "+ Click to place spot ({{state}})",
+      "placeQuizToggle": "+ Click to place quiz frame ({{state}})",
+      "guideSpot": "Click on the scroll where you want to add a spot",
+      "guideQuiz": "Click on the scroll, then choose the question (Q1–Qn) to place the frame",
+      "saveAll": "Save all ({{count}})",
+      "discard": "Discard changes",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "Saved (JSON & quiz TS, {{count}} items)",
+      "saveFailed": "Save failed",
+      "saveFailedStatus": "Save failed ({{status}})",
+      "quizPickerAria": "Select quiz question",
+      "quizPickerHint": "Choose a question to place",
+      "quizPlaced": "Placed",
+      "quizUnplaced": "Not placed",
+      "cancel": "Cancel",
+      "clearQuizFrame": "Remove frame (reset to unplaced)",
+      "clearQuizFrameShort": "Remove"
+    }
   },
   "quiz": {
     "fabLabel": "Observation quiz (2 min)",

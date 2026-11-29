@@ -1,46 +1,38 @@
 /**
  * SpotPinsEditSaveBar — 開発モード（?editSpots=1）時の上部固定一括保存ツールバー。
- * spotPinsEditStore / spotPinsGeometry 経由で slug・pending・配置モードを共有し、
- * 他コンテンツの update API にも apiEndpoint で差し替え可能。
  */
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "next-i18next";
 
-// =============================================================================
-// 1. 編集ストア — pending 件数・配置モード・ホスト排他・API 一括保存
-// =============================================================================
 import {
   claimEditBarHost,
   discardPendingForSlug,
+  getEditModeType,
   getPendingUpdatesForSlug,
   getPlaceModeEnabled,
   releaseEditBarHost,
   savePendingUpdatesToApi,
+  setEditModeType,
   setPlaceModeEnabled,
+  subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
 } from "./spotPinsEditStore";
-
-// =============================================================================
-// 2. slug 解決 — pathname 末尾セグメント（props 未指定時のフォールバック）
-// =============================================================================
 import { getSlugFromPath } from "./spotPinsGeometry";
 
 /**
  * @param {object} props
- * @param {string} [props.slugOverride] 絵巻 slug を明示指定（未指定時は現在 pathname）
- * @param {string} [props.apiEndpoint] 一括保存 POST 先（既定: /api/dev/update-spot）
- * @param {boolean} [props.quizOnlyEdit] クイズ枠のみ編集表示
- * @param {() => void} [props.onToggleQuizOnlyEdit] クイズ枠のみ切替
+ * @param {string} [props.slugOverride]
+ * @param {string} [props.apiEndpoint]
  */
 export default function SpotPinsEditSaveBar({
   slugOverride,
   apiEndpoint = "/api/dev/update-spot",
-  quizOnlyEdit = false,
-  onToggleQuizOnlyEdit,
 }) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const isEditMode =
     process.env.NODE_ENV === "development" && router.query.editSpots === "1";
   const [isHost, setIsHost] = useState(false);
@@ -49,7 +41,12 @@ export default function SpotPinsEditSaveBar({
   const [saving, setSaving] = useState(false);
   const [, placeModeBump] = useState(0);
 
-  // 複数 SpotPins インスタンスのうち、ツールバーは1ホストのみ表示
+  const editModeType = useSyncExternalStore(
+    subscribeEditModeType,
+    getEditModeType,
+    getEditModeType,
+  );
+
   useEffect(() => {
     if (!isEditMode) return undefined;
     if (!claimEditBarHost()) return undefined;
@@ -72,8 +69,8 @@ export default function SpotPinsEditSaveBar({
 
   useEffect(() => {
     if (!saveStatus) return undefined;
-    const t = setTimeout(() => setSaveStatus(null), 4000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setSaveStatus(null), 4000);
+    return () => clearTimeout(timer);
   }, [saveStatus]);
 
   if (!isEditMode || !isHost) return null;
@@ -93,6 +90,7 @@ export default function SpotPinsEditSaveBar({
   }
   const count = bySpot ? bySpot.size : 0;
   const placeModeEnabled = getPlaceModeEnabled();
+  const isQuizMode = editModeType === "quiz";
 
   const onSaveAll = async () => {
     let pendingBySpot = getPendingUpdatesForSlug(normalizedSlug);
@@ -104,15 +102,18 @@ export default function SpotPinsEditSaveBar({
     }
     const saveCount = pendingBySpot ? pendingBySpot.size : 0;
     if (!slug || !pendingBySpot?.size || saving) return;
-    const n = saveCount;
     setSaving(true);
     const result = await savePendingUpdatesToApi(normalizedSlug, apiEndpoint);
     if (result.ok) {
-      setSaveStatus(`すべて保存完了（JSON・クイズTS、${n}件）`);
+      setSaveStatus(
+        t("viewer.spotEditDev.saveSuccess", { count: saveCount }),
+      );
     } else if (result.status) {
-      setSaveStatus(`すべて保存失敗 (${result.status})`);
+      setSaveStatus(
+        t("viewer.spotEditDev.saveFailedStatus", { status: result.status }),
+      );
     } else {
-      setSaveStatus("すべて保存失敗");
+      setSaveStatus(t("viewer.spotEditDev.saveFailed"));
     }
     setSaving(false);
   };
@@ -128,11 +129,41 @@ export default function SpotPinsEditSaveBar({
     setPlaceModeEnabled(!placeModeEnabled);
   };
 
+  const placeButtonLabel = isQuizMode
+    ? t("viewer.spotEditDev.placeQuizToggle", {
+        state: placeModeEnabled
+          ? t("viewer.spotEditDev.on")
+          : t("viewer.spotEditDev.off"),
+      })
+    : t("viewer.spotEditDev.placeSpotToggle", {
+        state: placeModeEnabled
+          ? t("viewer.spotEditDev.on")
+          : t("viewer.spotEditDev.off"),
+      });
+
+  const placeGuide = placeModeEnabled
+    ? isQuizMode
+      ? t("viewer.spotEditDev.guideQuiz")
+      : t("viewer.spotEditDev.guideSpot")
+    : null;
+
+  const modeBtn = (mode, label) => ({
+    padding: "4px 10px",
+    borderRadius: 6,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+    border: "1px solid rgba(255,255,255,0.25)",
+    backgroundColor:
+      editModeType === mode ? "#54896a" : "rgba(255,255,255,0.12)",
+    color: "#fff",
+  });
+
   return typeof document !== "undefined"
     ? createPortal(
         <div
           role="toolbar"
-          aria-label="スポット編集のすべて保存（JSON・クイズTS）"
+          aria-label={t("viewer.spotEditDev.toolbarAria")}
           style={{
             position: "fixed",
             top: 12,
@@ -158,6 +189,22 @@ export default function SpotPinsEditSaveBar({
             <>
               <button
                 type="button"
+                style={modeBtn("spot")}
+                aria-pressed={editModeType === "spot"}
+                onClick={() => setEditModeType("spot")}
+              >
+                {t("viewer.spotEditDev.modeSpot")}
+              </button>
+              <button
+                type="button"
+                style={modeBtn("quiz")}
+                aria-pressed={editModeType === "quiz"}
+                onClick={() => setEditModeType("quiz")}
+              >
+                {t("viewer.spotEditDev.modeQuiz")}
+              </button>
+              <button
+                type="button"
                 disabled={saving}
                 onClick={onTogglePlaceMode}
                 aria-pressed={placeModeEnabled}
@@ -173,31 +220,11 @@ export default function SpotPinsEditSaveBar({
                   fontWeight: 600,
                 }}
               >
-                ＋ クリックで配置（{placeModeEnabled ? "ON" : "OFF"}）
+                {placeButtonLabel}
               </button>
-              {onToggleQuizOnlyEdit && (
-                <button
-                  type="button"
-                  onClick={onToggleQuizOnlyEdit}
-                  style={{
-                    padding: "4px 10px",
-                    borderRadius: "4px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    backgroundColor: quizOnlyEdit
-                      ? "#2563eb"
-                      : "rgba(255,255,255,0.12)",
-                    color: "#fff",
-                    border: "1px solid rgba(255,255,255,0.25)",
-                    cursor: "pointer",
-                  }}
-                >
-                  {quizOnlyEdit ? "クイズ枠のみ: ON" : "クイズ枠のみ: OFF"}
-                </button>
-              )}
-              {placeModeEnabled ? (
-                <span style={{ fontSize: 12, color: "#ccc", maxWidth: 220 }}>
-                  絵巻上の追加したい場所をクリックしてください
+              {placeGuide ? (
+                <span style={{ fontSize: 12, color: "#ccc", maxWidth: 280 }}>
+                  {placeGuide}
                 </span>
               ) : null}
               <button
@@ -215,7 +242,7 @@ export default function SpotPinsEditSaveBar({
                   opacity: count === 0 ? 0.5 : 1,
                 }}
               >
-                すべて保存（{count}件）
+                {t("viewer.spotEditDev.saveAll", { count })}
               </button>
               <button
                 type="button"
@@ -230,7 +257,7 @@ export default function SpotPinsEditSaveBar({
                   cursor: "pointer",
                 }}
               >
-                変更を破棄
+                {t("viewer.spotEditDev.discard")}
               </button>
             </>
           )}

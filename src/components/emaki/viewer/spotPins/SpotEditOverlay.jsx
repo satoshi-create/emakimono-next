@@ -2,9 +2,17 @@
  * SpotEditOverlay — 開発時のみの名所編集用オーバーレイ（基準点・枠・新規配置 UI）。
  */
 import SpotPlaceNamePopup from "./SpotPlaceNamePopup";
+import SpotQuizTargetPicker from "./SpotQuizTargetPicker";
 import { BADGE_GAP, fallbackOffset } from "./spotPinsGeometry";
-import { registerNewSpot, setPlaceModeEnabled } from "./spotPinsEditStore";
+import {
+  getPendingUpdatesForSlug,
+  markQuizTargetCleared,
+  registerNewSpot,
+  registerQuizTargetPlacement,
+  setPlaceModeEnabled,
+} from "./spotPinsEditStore";
 import { RECT_BADGE_GAP } from "./spotEditGeometry";
+import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
 
 const DEBUG_SPOT_ADD = false;
@@ -38,7 +46,35 @@ export default function SpotEditOverlay({
   percentFromPointer,
   isPanorama = false,
   imageSliceCount,
+  editModeType = "spot",
+  quizQuestions = [],
+  readingDirection = "rtl",
 }) {
+  const { t } = useTranslation("common");
+  const pendingBySpot = editSlug ? getPendingUpdatesForSlug(editSlug) : undefined;
+
+  const stripBoundsForPlacement = (mergedSpots || []).find(
+    (s) =>
+      s.stripBounds &&
+      Number.isFinite(s.stripBounds.spanPct) &&
+      Number.isFinite(s.stripBounds.leftPct),
+  )?.stripBounds;
+
+  const placedQuestionIds = new Set();
+  (mergedSpots || []).forEach((s) => {
+    if (s.quizQuestionId) placedQuestionIds.add(s.quizQuestionId);
+  });
+  if (pendingBySpot) {
+    for (const patch of pendingBySpot.values()) {
+      if (
+        patch.quizQuestionId &&
+        !patch.clearTarget &&
+        Number.isFinite(patch.x)
+      ) {
+        placedQuestionIds.add(patch.quizQuestionId);
+      }
+    }
+  }
   const {
     makeAnchorHandlers,
     makeRectFrameHandlers,
@@ -58,8 +94,34 @@ export default function SpotEditOverlay({
     onTouchStart: (e) => e.stopPropagation(),
   };
 
-  const placeNamePopup =
-    placeDraft != null ? (
+  const placePopup =
+    placeDraft != null && editModeType === "quiz" ? (
+      <SpotQuizTargetPicker
+        x={placeDraft.x}
+        y={placeDraft.y}
+        invZoom={invZoom}
+        quizQuestions={quizQuestions}
+        placedQuestionIds={placedQuestionIds}
+        onCancel={() => setPlaceDraft(null)}
+        onConfirm={({ questionId, name }) => {
+          if (!editSlug || !questionId) return;
+          registerQuizTargetPlacement(editSlug, {
+            questionId,
+            name,
+            x: placeDraft.x,
+            y: placeDraft.y,
+            ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
+            sliceImageName,
+            isPanorama,
+            imageSliceCount,
+            stripBounds: stripBoundsForPlacement,
+            readingDirection,
+          });
+          setPlaceDraft(null);
+          setPlaceModeEnabled(false);
+        }}
+      />
+    ) : placeDraft != null ? (
       <SpotPlaceNamePopup
         x={placeDraft.x}
         y={placeDraft.y}
@@ -95,7 +157,12 @@ export default function SpotEditOverlay({
       />
     ) : null;
 
-  const spotAnchorAndConnectors = (mergedSpots || []).map((spot) => {
+  const spotsForOverlay =
+    editModeType === "quiz"
+      ? (mergedSpots || []).filter((s) => s.quizQuestionId)
+      : (mergedSpots || []).filter((s) => !s.quizQuestionId);
+
+  const spotAnchorAndConnectors = spotsForOverlay.map((spot) => {
     const currentX = dragOverrides[spot.id]?.x ?? spot.x;
     const currentY = dragOverrides[spot.id]?.y ?? spot.y;
     const currentRect =
@@ -229,7 +296,7 @@ export default function SpotEditOverlay({
     );
   });
 
-  const resizeFrames = (mergedSpots || []).map((spot) => {
+  const resizeFrames = spotsForOverlay.map((spot) => {
     const currentX = dragOverrides[spot.id]?.x ?? spot.x;
     const currentY = dragOverrides[spot.id]?.y ?? spot.y;
     const currentRect =
@@ -292,22 +359,62 @@ export default function SpotEditOverlay({
               top: 2,
               left: 2,
               right: 2,
-              padding: "2px 6px",
-              backgroundColor: "rgba(220, 38, 38, 0.88)",
-              color: "#ffffff",
-              fontSize: "11px",
-              fontWeight: 700,
-              lineHeight: 1.3,
-              borderRadius: "3px",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              pointerEvents: "none",
-              userSelect: "none",
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+              pointerEvents: editModeType === "quiz" ? "auto" : "none",
             }}
-            title={spot.name}
           >
-            {spot.name}
+            <div
+              style={{
+                flex: 1,
+                padding: "2px 6px",
+                backgroundColor: "rgba(220, 38, 38, 0.88)",
+                color: "#ffffff",
+                fontSize: "11px",
+                fontWeight: 700,
+                lineHeight: 1.3,
+                borderRadius: "3px",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                userSelect: "none",
+              }}
+              title={spot.name}
+            >
+              {spot.name}
+            </div>
+            {editModeType === "quiz" ? (
+              <button
+                type="button"
+                title={t("viewer.spotEditDev.clearQuizFrame")}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  markQuizTargetCleared(editSlug, spot.quizQuestionId);
+                  setDragOverrides((prev) => {
+                    const next = { ...prev };
+                    delete next[spot.id];
+                    return next;
+                  });
+                }}
+                style={{
+                  flexShrink: 0,
+                  padding: "2px 5px",
+                  fontSize: 10,
+                  fontWeight: 600,
+                  background: "rgba(0,0,0,0.75)",
+                  color: "#fca5a5",
+                  border: "1px solid rgba(252,165,165,0.5)",
+                  borderRadius: 3,
+                  cursor: "pointer",
+                  transform: `scale(${invZoom})`,
+                  transformOrigin: "100% 0",
+                }}
+              >
+                {t("viewer.spotEditDev.clearQuizFrameShort")}
+              </button>
+            ) : null}
           </div>
         )}
         <div
@@ -336,9 +443,19 @@ export default function SpotEditOverlay({
 
   return (
     <>
-      {placeNamePopup}
-      {resizeFrames}
-      {spotAnchorAndConnectors}
+      {placePopup}
+      <div
+        aria-hidden={placeDraft != null ? true : undefined}
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: placeDraft != null ? "none" : "auto",
+          zIndex: 45,
+        }}
+      >
+        {resizeFrames}
+        {spotAnchorAndConnectors}
+      </div>
     </>
   );
 }

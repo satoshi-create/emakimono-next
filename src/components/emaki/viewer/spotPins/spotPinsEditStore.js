@@ -1,4 +1,5 @@
 import { DEV_API_ROUTES } from "@/libs/dev/apiRoutes";
+import { quizPlacementStripToPanorama } from "./spotEditGeometry";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -34,10 +35,11 @@ const sliceSpotIdsBySlug = new Map();
 const pendingListeners = new Set();
 const discardListeners = new Set();
 const placeModeListeners = new Set();
-const quizOnlyListeners = new Set();
+const editModeTypeListeners = new Set();
 
 let placeModeEnabled = false;
-let quizOnlyEdit = false;
+/** @type {"spot" | "quiz"} */
+let editModeType = "spot";
 
 /** 一括保存バーの単一ホスト（開発 editSpots 時に1コンポーネントのみ表示） */
 const editBarHostRef = { taken: false };
@@ -58,8 +60,8 @@ const notifyPlaceMode = () => {
   });
 };
 
-const notifyQuizOnly = () => {
-  quizOnlyListeners.forEach((fn) => {
+const notifyEditModeType = () => {
+  editModeTypeListeners.forEach((fn) => {
     fn();
   });
 };
@@ -80,10 +82,10 @@ export function subscribePlaceMode(listener) {
   return () => placeModeListeners.delete(listener);
 }
 
-/** クイズ枠のみ編集 on/off を購読 */
-export function subscribeQuizOnly(listener) {
-  quizOnlyListeners.add(listener);
-  return () => quizOnlyListeners.delete(listener);
+/** 編集種別（spot | quiz）を購読 */
+export function subscribeEditModeType(listener) {
+  editModeTypeListeners.add(listener);
+  return () => editModeTypeListeners.delete(listener);
 }
 
 /** 破棄（discard）実行を購読 — 引数は slug */
@@ -153,18 +155,30 @@ export function getPlaceModeEnabled() {
   return placeModeEnabled;
 }
 
+export function getEditModeType() {
+  return editModeType;
+}
+
+export function setEditModeType(next) {
+  const v = next === "quiz" ? "quiz" : "spot";
+  if (v === editModeType) return;
+  editModeType = v;
+  notifyEditModeType();
+}
+
+/** @deprecated 互換用 — editModeType === "quiz" */
 export function getQuizOnlyEdit() {
-  return quizOnlyEdit;
+  return editModeType === "quiz";
 }
 
-export function setQuizOnlyEdit(next) {
-  quizOnlyEdit = Boolean(next);
-  notifyQuizOnly();
+/** @deprecated */
+export function subscribeQuizOnly(listener) {
+  return subscribeEditModeType(listener);
 }
 
+/** @deprecated */
 export function toggleQuizOnlyEdit() {
-  quizOnlyEdit = !quizOnlyEdit;
-  notifyQuizOnly();
+  setEditModeType(editModeType === "quiz" ? "spot" : "quiz");
 }
 
 /** 保存バー表示権を取得。既に他が保持していれば false */
@@ -282,6 +296,65 @@ export function registerNewSpot(
   });
 }
 
+/** クイズ設問の target を未配置に戻す（保存時に JSON から target 削除） */
+export function markQuizTargetCleared(slug, questionId) {
+  const key = normalizeStoreSlug(slug);
+  const qid = String(questionId || "").trim();
+  if (!key || !qid) return;
+  const spotId = `quiz_target_${qid}`;
+  mergePendingUpdate(key, spotId, {
+    quizQuestionId: qid,
+    clearTarget: true,
+  });
+}
+
+export function registerQuizTargetPlacement(
+  slug,
+  {
+    questionId,
+    name,
+    x,
+    y,
+    sliceIndex,
+    sliceImageName,
+    isPanorama = false,
+    imageSliceCount,
+    rect,
+    scale = 4.6,
+    stripBounds,
+    readingDirection = "rtl",
+  },
+) {
+  const key = normalizeStoreSlug(slug);
+  const qid = String(questionId || "").trim();
+  if (!key || !qid || !Number.isFinite(x) || !Number.isFinite(y)) return;
+  const sliceCount = Math.max(Number(imageSliceCount) || 1, 1);
+  const initialRect =
+    rect ??
+    (isPanorama === true || sliceCount > 1
+      ? { w: 6, h: 12 }
+      : { w: 20, h: 10 });
+  const panoramaCoords = quizPlacementStripToPanorama(x, y, initialRect, {
+    stripBounds,
+    isPanorama: isPanorama === true || sliceCount > 1,
+    readingDirection,
+  });
+  const spotId = `quiz_target_${qid}`;
+  mergePendingUpdate(key, spotId, {
+    quizQuestionId: qid,
+    clearTarget: false,
+    ...(name ? { name } : {}),
+    x: panoramaCoords.x,
+    y: panoramaCoords.y,
+    rect: panoramaCoords.rect ?? initialRect,
+    scale,
+    hidden: true,
+    ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
+    ...(sliceImageName ? { sliceImageName } : {}),
+    ...(isPanorama ? { isPanorama: true } : {}),
+  });
+}
+
 export function markSpotDeleted(slug, { spotId, sliceImageName, sliceIndex }) {
   const key = normalizeStoreSlug(slug);
   if (!key || !spotId) return;
@@ -366,15 +439,22 @@ export async function savePendingUpdatesToApi(
 
   for (const patch of allEntries) {
     if (typeof patch.quizQuestionId === "string" && patch.quizQuestionId) {
-      quizUpdates.push({
-        questionId: patch.quizQuestionId,
-        target: {
-          x: patch.x,
-          y: patch.y,
-          ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
-          ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
-        },
-      });
+      if (patch.clearTarget === true) {
+        quizUpdates.push({
+          questionId: patch.quizQuestionId,
+          clearTarget: true,
+        });
+      } else if (Number.isFinite(patch.x) && Number.isFinite(patch.y)) {
+        quizUpdates.push({
+          questionId: patch.quizQuestionId,
+          target: {
+            x: patch.x,
+            y: patch.y,
+            ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
+            ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
+          },
+        });
+      }
     } else {
       spotUpdates.push(patch);
     }
@@ -387,7 +467,11 @@ export async function savePendingUpdatesToApi(
       const quizRes = await fetch(DEV_API_ROUTES.UPDATE_QUIZ_TARGET, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quizId: key, updates: quizUpdates }),
+        body: JSON.stringify({
+          quizId: key,
+          slug: String(rawSlug ?? "").trim() || key,
+          updates: quizUpdates,
+        }),
       });
 
       let quizData = null;

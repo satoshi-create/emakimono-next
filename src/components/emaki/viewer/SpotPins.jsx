@@ -27,6 +27,7 @@ import {
   transformOriginFor,
 } from "./spotPins/spotPinsGeometry";
 import { getPlacedSpotIdsForSlug } from "./spotPins/spotPinsEditStore";
+import { ALL_QUIZZES } from "@/data/quiz/index";
 import { useSpotLayout } from "./spotPins/useSpotLayout";
 import { useSpotPinsEditor } from "./spotPins/useSpotPinsEditor";
 
@@ -119,6 +120,16 @@ const SpotPins = ({
   const emakiId = data?.titleen;
   const emakiTitle = data?.title;
 
+  const quizQuestions = useMemo(() => {
+    const scrollKey = data?.scroll_id ?? data?.titleen;
+    const quizDef =
+      scrollKey &&
+      ALL_QUIZZES.find(
+        (q) => q.titleen === scrollKey || q.id === scrollKey,
+      );
+    return quizDef?.questions ?? [];
+  }, [data]);
+
   // 1. 状態（State）
   const layerRef = useRef(null);
   const [sliceImageName, setSliceImageName] = useState(null);
@@ -138,8 +149,7 @@ const SpotPins = ({
 
   const {
     mergedSpots,
-    quizOnlyEdit,
-    toggleQuizOnlyEdit,
+    editModeType,
     placeModeOn,
     placeDraft,
     setPlaceDraft,
@@ -206,8 +216,6 @@ const SpotPins = ({
         <SpotPinsEditSaveBar
           slugOverride={slugOverride}
           apiEndpoint={apiEndpoint}
-          quizOnlyEdit={quizOnlyEdit}
-          onToggleQuizOnlyEdit={toggleQuizOnlyEdit}
         />
       ) : null}
       <div
@@ -437,6 +445,11 @@ const SpotPins = ({
             setResizingSpotId={setResizingSpotId}
             isPanorama={isPanorama}
             imageSliceCount={imageSliceCount}
+            editModeType={editModeType}
+            quizQuestions={quizQuestions}
+            readingDirection={
+              data?.readingDirection === "ltr" ? "ltr" : "rtl"
+            }
           />
         ) : null}
       </div>

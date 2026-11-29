@@ -55,6 +55,45 @@ export function computeBottomRightResize({
   return { x: nextX, y: nextY, rect: { w: nextW, h: nextH } };
 }
 
+/**
+ * クイズ枠クリック配置：レイヤ上の strip % → 保存用パノラマ target %（ドラッグ確定と同じ基準）。
+ * RTL 全幅ストリップでは右端（巻頭）が小さい x になるよう 100 - stripX を適用する。
+ */
+export function quizPlacementStripToPanorama(
+  stripX,
+  stripY,
+  rectObj,
+  { stripBounds, isPanorama = false, readingDirection = "rtl" } = {},
+) {
+  if (
+    stripBounds &&
+    Number.isFinite(stripBounds.spanPct) &&
+    Number.isFinite(stripBounds.leftPct)
+  ) {
+    return panoramaStorePatch(stripX, stripY, rectObj, { stripBounds });
+  }
+  if (isPanorama && readingDirection !== "ltr") {
+    const rect =
+      rectObj != null
+        ? { w: round2(rectObj.w), h: round2(rectObj.h) }
+        : undefined;
+    return {
+      x: round2(100 - stripX),
+      y: round2(stripY),
+      ...(rect ? { rect } : {}),
+    };
+  }
+  const rect =
+    rectObj != null
+      ? { w: round2(rectObj.w), h: round2(rectObj.h) }
+      : undefined;
+  return {
+    x: round2(stripX),
+    y: round2(stripY),
+    ...(rect ? { rect } : {}),
+  };
+}
+
 /** stripBounds あり旧パノラマのみ unmap。panels 系は strip % を round2 でそのまま保存 */
 export function panoramaStorePatch(px, py, rectObj, spot) {
   if (spot?.stripBounds && Number.isFinite(spot.stripBounds.spanPct)) {
