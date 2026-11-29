@@ -28,6 +28,7 @@ import {
   transformOriginFor,
 } from "./spotPins/spotPinsGeometry";
 import {
+  ensurePlaceModeOnEditEnter,
   getPlacedSpotIdsForSlug,
   setEditModeType,
 } from "./spotPins/spotPinsEditStore";
@@ -49,13 +50,6 @@ const QUIZ_EDIT_ACCENT = "#2563eb";
 
 function logDebug(tag, ...args) {
   if (!DEBUG_SPOT_ADD) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
-const DEBUG_QUIZ_PICKER = false;
-function logQuizDebug(tag, ...args) {
-  if (!DEBUG_QUIZ_PICKER) return;
   const time = performance.now().toFixed(1);
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
@@ -111,6 +105,7 @@ const SpotPins = ({
   useLayoutEffect(() => {
     if (!isEditMode) return;
     setEditModeType(isQuizEditMode ? "quiz" : "spot");
+    ensurePlaceModeOnEditEnter();
   }, [isEditMode, isQuizEditMode]);
 
   const spotLikeIndexById = useMemo(() => {
@@ -148,26 +143,6 @@ const SpotPins = ({
     return findQuizForScrollKey(data, quizList)?.questions ?? [];
   }, [data, isQuizEditMode]);
 
-  useEffect(() => {
-    if (!isQuizEditMode) return;
-    const scrollKey = data?.scroll_id ?? data?.titleen;
-    logQuizDebug("[QUIZ_DATA]", {
-      scrollKey,
-      scroll_id: data?.scroll_id,
-      titleen: data?.titleen,
-      quizQuestionsLength: quizQuestions.length,
-      isPanorama,
-      sliceIndex,
-    });
-  }, [
-    isQuizEditMode,
-    data?.scroll_id,
-    data?.titleen,
-    quizQuestions.length,
-    isPanorama,
-    sliceIndex,
-  ]);
-
   // 1. 状態（State）
   const layerRef = useRef(null);
   const [sliceImageName, setSliceImageName] = useState(null);
@@ -203,6 +178,7 @@ const SpotPins = ({
     getPinEditHandlers,
   } = useSpotPinsEditor({
     isEditMode,
+    isPanorama,
     spots,
     sliceIndex,
     effectiveSliceIndex,
@@ -255,6 +231,8 @@ const SpotPins = ({
         <SpotPinsEditSaveBar
           slugOverride={slugOverride}
           apiEndpoint={apiEndpoint}
+          isPanorama={isPanorama}
+          sliceImageName={sliceImageName}
         />
       ) : null}
       <div
@@ -516,6 +494,7 @@ const SpotPins = ({
             readingDirection={
               data?.readingDirection === "ltr" ? "ltr" : "rtl"
             }
+            emakis={data?.emakis}
           />
         ) : null}
       </div>

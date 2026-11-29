@@ -1,5 +1,7 @@
-import { DEV_API_ROUTES } from "@/libs/dev/apiRoutes";
-import { quizPlacementStripToPanorama } from "./spotEditGeometry";
+import {
+  quizPlacementStripToPanorama,
+  resolveImageSliceStripBounds,
+} from "./spotEditGeometry";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -40,6 +42,10 @@ const editModeTypeListeners = new Set();
 let placeModeEnabled = false;
 /** @type {"spot" | "quiz"} */
 let editModeType = "spot";
+
+/** @type {{ x: number, y: number, layer: string, at: number } | null} */
+let lastPlaceClick = null;
+const placeClickListeners = new Set();
 
 /** 一括保存バーの単一ホスト（開発 editSpots / editQuiz 時に1コンポーネントのみ表示） */
 const editBarHostRef = { taken: false };
@@ -155,6 +161,34 @@ export function getPlaceModeEnabled() {
   return placeModeEnabled;
 }
 
+/** 編集セッション開始時 — 配置クリックを既定 ON（ピッカー中のみ一時停止） */
+export function ensurePlaceModeOnEditEnter() {
+  if (!placeModeEnabled) {
+    setPlaceModeEnabled(true);
+  }
+}
+
+export function reportPlaceClick({ x, y, layer }) {
+  lastPlaceClick = {
+    x,
+    y,
+    layer: String(layer || "unknown"),
+    at: Date.now(),
+  };
+  placeClickListeners.forEach((fn) => {
+    fn();
+  });
+}
+
+export function getLastPlaceClick() {
+  return lastPlaceClick;
+}
+
+export function subscribePlaceClick(listener) {
+  placeClickListeners.add(listener);
+  return () => placeClickListeners.delete(listener);
+}
+
 export function getEditModeType() {
   return editModeType;
 }
@@ -185,6 +219,7 @@ export function toggleQuizOnlyEdit() {
 export function claimEditBarHost() {
   if (editBarHostRef.taken) return false;
   editBarHostRef.taken = true;
+  ensurePlaceModeOnEditEnter();
   return true;
 }
 
@@ -323,6 +358,7 @@ export function registerQuizTargetPlacement(
     scale = 4.6,
     stripBounds,
     readingDirection = "rtl",
+    emakis,
   },
 ) {
   const key = normalizeStoreSlug(slug);
@@ -334,11 +370,41 @@ export function registerQuizTargetPlacement(
     (isPanorama === true || sliceCount > 1
       ? { w: 6, h: 12 }
       : { w: 20, h: 10 });
+  let effectiveStripBounds = stripBounds;
+  if (
+    isPanorama !== true &&
+    sliceCount > 1 &&
+    Number.isInteger(sliceIndex) &&
+    (!effectiveStripBounds?.spanPct ||
+      !Number.isFinite(effectiveStripBounds.leftPct))
+  ) {
+    const computed = resolveImageSliceStripBounds(
+      emakis,
+      sliceIndex,
+      readingDirection,
+    );
+    if (computed) effectiveStripBounds = computed;
+  }
   const panoramaCoords = quizPlacementStripToPanorama(x, y, initialRect, {
-    stripBounds,
-    isPanorama: isPanorama === true || sliceCount > 1,
+    stripBounds: effectiveStripBounds,
+    isPanorama: isPanorama === true,
     readingDirection,
   });
+  if (process.env.NODE_ENV === "development") {
+    console.log("[spotPinsEditStore] quizTargetPlacement", {
+      questionId: qid,
+      sliceIndex,
+      sliceLocal: { x, y, rect: initialRect },
+      stripBounds: effectiveStripBounds,
+      target: {
+        x: panoramaCoords.x,
+        y: panoramaCoords.y,
+        w: panoramaCoords.rect?.w,
+        h: panoramaCoords.rect?.h,
+        scale,
+      },
+    });
+  }
   const spotId = `quiz_target_${qid}`;
   mergePendingUpdate(key, spotId, {
     quizQuestionId: qid,
@@ -412,145 +478,4 @@ export function discardPendingForSlug(slug) {
   discardListeners.forEach((fn) => {
     fn(slug);
   });
-}
-
-// =============================================================================
-// 7. API 一括保存 — 成功時のみ pending をクリアし結果オブジェクトを返す
-// =============================================================================
-
-export async function savePendingUpdatesToApi(
-  rawSlug,
-  endpoint = DEV_API_ROUTES.UPDATE_SPOT,
-) {
-  const key = normalizeStoreSlug(rawSlug);
-  const bySpot = pendingUpdatesBySlug.get(key);
-  if (!key || !bySpot?.size) {
-    return {
-      ok: false,
-      status: 0,
-      data: null,
-      error: "no pending updates",
-    };
-  }
-
-  const allEntries = Array.from(bySpot.values());
-  const quizUpdates = [];
-  const spotUpdates = [];
-
-  for (const patch of allEntries) {
-    if (typeof patch.quizQuestionId === "string" && patch.quizQuestionId) {
-      if (patch.clearTarget === true) {
-        quizUpdates.push({
-          questionId: patch.quizQuestionId,
-          clearTarget: true,
-        });
-      } else if (Number.isFinite(patch.x) && Number.isFinite(patch.y)) {
-        quizUpdates.push({
-          questionId: patch.quizQuestionId,
-          target: {
-            x: patch.x,
-            y: patch.y,
-            ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
-            ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
-          },
-        });
-      }
-    } else {
-      spotUpdates.push(patch);
-    }
-  }
-
-  try {
-    logDebug("STORE:saveRequest", { slug: key, quizUpdates, spotUpdates });
-
-    if (quizUpdates.length > 0) {
-      const quizRes = await fetch(DEV_API_ROUTES.UPDATE_QUIZ_TARGET, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          quizId: key,
-          slug: String(rawSlug ?? "").trim() || key,
-          updates: quizUpdates,
-        }),
-      });
-
-      let quizData = null;
-      try {
-        quizData = await quizRes.json();
-      } catch {
-        quizData = null;
-      }
-
-      logDebug("STORE:saveResponse", {
-        kind: "quiz",
-        status: quizRes.status,
-        ok: quizRes.ok,
-        body: quizData,
-        ...(!quizRes.ok ? { errorKind: "http", payload: quizData } : {}),
-      });
-
-      if (!quizRes.ok) {
-        return {
-          ok: false,
-          status: quizRes.status,
-          data: quizData,
-          error: `quiz save failed (${quizRes.status})`,
-        };
-      }
-    }
-
-    if (spotUpdates.length > 0) {
-      const spotEndpoint = endpoint || DEV_API_ROUTES.UPDATE_SPOT;
-      const res = await fetch(spotEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: key, updates: spotUpdates }),
-      });
-
-      let data = null;
-      try {
-        data = await res.json();
-      } catch {
-        data = null;
-      }
-
-      logDebug("STORE:saveResponse", {
-        kind: "spot",
-        status: res.status,
-        ok: res.ok,
-        body: data,
-        ...(!res.ok ? { errorKind: "http", payload: data } : {}),
-      });
-
-      if (!res.ok) {
-        return {
-          ok: false,
-          status: res.status,
-          data,
-          error: `save failed (${res.status})`,
-        };
-      }
-    }
-
-    clearPendingForSlug(key);
-
-    return {
-      ok: true,
-      savedCount: quizUpdates.length + spotUpdates.length,
-    };
-  } catch (err) {
-    logDebug("STORE:saveResponse", {
-      status: 0,
-      ok: false,
-      body: null,
-      errorKind: "network",
-      payload: err?.message || String(err),
-    });
-    return {
-      ok: false,
-      status: 0,
-      data: null,
-      error: err?.message || "save failed",
-    };
-  }
 }

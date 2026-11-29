@@ -213,6 +213,7 @@ const EmakiContainer = ({
             })}
             {!layoutState.isZoomed &&
               layoutState.hasPanoramaSpots &&
+              /* 編集時は常にパノラマ SpotPins を1層だけ前面に（スライス重複を避ける） */
               (spotConfig.usePanoramaStrip ||
                 (!layoutState.isEditSpotsMode && usePanoramaSpotLayer)) && (
               <SpotPins

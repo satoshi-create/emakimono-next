@@ -10,26 +10,31 @@ import {
   claimEditBarHost,
   discardPendingForSlug,
   getEditModeType,
+  getLastPlaceClick,
   getPendingUpdatesForSlug,
   getPlaceModeEnabled,
   releaseEditBarHost,
-  savePendingUpdatesToApi,
-  setEditModeType,
   setPlaceModeEnabled,
   subscribeEditModeType,
   subscribePendingUpdates,
+  subscribePlaceClick,
   subscribePlaceMode,
 } from "./spotPinsEditStore";
 import { getSlugFromPath } from "./spotPinsGeometry";
+import { savePendingUpdatesToApi } from "./spotPinsSaveClient";
 
 /**
  * @param {object} props
  * @param {string} [props.slugOverride]
  * @param {string} [props.apiEndpoint]
+ * @param {boolean} [props.isPanorama]
+ * @param {string | null} [props.sliceImageName]
  */
 export default function SpotPinsEditSaveBar({
   slugOverride,
   apiEndpoint = "/api/dev/update-spot",
+  isPanorama = false,
+  sliceImageName = null,
 }) {
   const { t } = useTranslation("common");
   const { isEditSpotsMode: isEditMode } = useSpotEditQueryMode();
@@ -38,6 +43,8 @@ export default function SpotPinsEditSaveBar({
   const [saveStatus, setSaveStatus] = useState(null);
   const [saving, setSaving] = useState(false);
   const [, placeModeBump] = useState(0);
+  const [, placeClickBump] = useState(0);
+  const [lastSaveMeta, setLastSaveMeta] = useState(null);
 
   const editModeType = useSyncExternalStore(
     subscribeEditModeType,
@@ -66,6 +73,11 @@ export default function SpotPinsEditSaveBar({
   }, [isEditMode, isHost]);
 
   useEffect(() => {
+    if (!isEditMode || !isHost) return undefined;
+    return subscribePlaceClick(() => placeClickBump((n) => n + 1));
+  }, [isEditMode, isHost]);
+
+  useEffect(() => {
     if (!saveStatus) return undefined;
     const timer = setTimeout(() => setSaveStatus(null), 4000);
     return () => clearTimeout(timer);
@@ -89,6 +101,47 @@ export default function SpotPinsEditSaveBar({
   const count = bySpot ? bySpot.size : 0;
   const placeModeEnabled = getPlaceModeEnabled();
   const isQuizMode = editModeType === "quiz";
+  const lastPlaceClick = getLastPlaceClick();
+  const pendingQuizTargets = bySpot
+    ? [...bySpot.values()]
+        .filter(
+          (p) =>
+            p.quizQuestionId &&
+            p.clearTarget !== true &&
+            Number.isFinite(p.x) &&
+            Number.isFinite(p.y),
+        )
+        .map((p) => ({
+          id: p.quizQuestionId,
+          x: p.x,
+          y: p.y,
+          w: p.rect?.w,
+          h: p.rect?.h,
+          scale: p.scale,
+        }))
+    : [];
+  const devVerifyHud =
+    process.env.NODE_ENV === "development"
+      ? {
+          mode: editModeType,
+          place: placeModeEnabled ? "ON" : "OFF",
+          layer: isPanorama
+            ? "panorama"
+            : sliceImageName || "slice",
+          click: lastPlaceClick
+            ? `${lastPlaceClick.x}% / ${lastPlaceClick.y}% @ ${lastPlaceClick.layer}`
+            : "—",
+          quizPending:
+            pendingQuizTargets.length > 0
+              ? pendingQuizTargets
+                  .map(
+                    (p) =>
+                      `${p.id}:{x:${p.x},y:${p.y},w:${p.w ?? "—"},h:${p.h ?? "—"},scale:${p.scale ?? "—"}}`,
+                  )
+                  .join(" · ")
+              : "—",
+        }
+      : null;
 
   const onSaveAll = async () => {
     let pendingBySpot = getPendingUpdatesForSlug(normalizedSlug);
@@ -102,6 +155,9 @@ export default function SpotPinsEditSaveBar({
     if (!slug || !pendingBySpot?.size || saving) return;
     setSaving(true);
     const result = await savePendingUpdatesToApi(normalizedSlug, apiEndpoint);
+    if (result.meta) {
+      setLastSaveMeta(result.meta);
+    }
     if (result.ok) {
       setSaveStatus(
         t("viewer.spotEditDev.saveSuccess", { count: saveCount }),
@@ -222,6 +278,38 @@ export default function SpotPinsEditSaveBar({
                 <span style={{ fontSize: 12, color: "#ccc", maxWidth: 280 }}>
                   {placeGuide}
                 </span>
+              ) : null}
+              {devVerifyHud ? (
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                    fontSize: 10,
+                    fontFamily:
+                      'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+                    color: "#9ae6b4",
+                    lineHeight: 1.35,
+                    maxWidth: 360,
+                  }}
+                >
+                  <span>
+                    verify · mode:{devVerifyHud.mode} · place:
+                    {devVerifyHud.place} · layer:{devVerifyHud.layer}
+                  </span>
+                  <span>click: {devVerifyHud.click}</span>
+                  {isQuizMode ? (
+                    <span>quiz target (panorama %): {devVerifyHud.quizPending}</span>
+                  ) : null}
+                  {lastSaveMeta ? (
+                    <span style={{ color: "#fcd34d" }}>
+                      last save · spot:{lastSaveMeta.spotUpdateCount} →{" "}
+                      {lastSaveMeta.spotJsonPath || "—"} · quiz:
+                      {lastSaveMeta.quizUpdateCount} →{" "}
+                      {lastSaveMeta.quizJsonPath || "—"}
+                    </span>
+                  ) : null}
+                </div>
               ) : null}
               <button
                 type="button"

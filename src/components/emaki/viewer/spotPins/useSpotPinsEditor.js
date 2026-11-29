@@ -16,8 +16,10 @@ import {
   getEditModeType,
   isSpotMarkedDeleted,
   markSpotDeleted,
+  ensurePlaceModeOnEditEnter,
   mergePendingUpdate,
   registerSliceSpotIds,
+  reportPlaceClick,
   subscribeDiscard,
   subscribeEditModeType,
   subscribePendingUpdates,
@@ -35,14 +37,8 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
-const DEBUG_QUIZ_PICKER = false;
-function logQuizDebug(tag, ...args) {
-  if (!DEBUG_QUIZ_PICKER) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
 export function useSpotPinsEditor({
+  isPanorama = false,
   isEditMode,
   spots,
   sliceIndex,
@@ -79,7 +75,9 @@ export function useSpotPinsEditor({
   // 配置モードの ON/OFF をストアから購読（保存バー等との整合）。
   useEffect(() => {
     if (!isEditMode) return undefined;
+    ensurePlaceModeOnEditEnter();
     const syncPlace = () => setPlaceModeOn(getPlaceModeEnabled());
+    syncPlace();
     return subscribePlaceMode(syncPlace);
   }, [isEditMode]);
 
@@ -118,7 +116,7 @@ export function useSpotPinsEditor({
   }, [editSlug, effectiveSliceIndex, spots]);
 
   // ---------------------------------------------------------------------------
-  // 3. 計算・ハンドラ（Pure Logic & Handlers）
+  // 3. 計算・定数（Pure Logic）
   // ---------------------------------------------------------------------------
 
   // 本番 spots にストア由来の追加スポットを合成し、閲覧／編集で異なる hidden・削除フィルタを適用。
@@ -274,29 +272,14 @@ export function useSpotPinsEditor({
     [percentFromPointer],
   );
 
-  const quizClickPayload = useCallback(
-    (e, handler) => {
-      const pos = percentFromPointerEvent(e);
-      return {
-        handler,
-        isEditMode,
-        placeModeOn,
-        editModeType,
-        placeDraft,
-        targetIsCurrentTarget: e.target === e.currentTarget,
-        targetTagName: e.target?.tagName,
-        targetClassName: e.target?.className,
-        coords: pos,
-      };
-    },
-    [
-      isEditMode,
-      placeModeOn,
-      editModeType,
-      placeDraft,
-      percentFromPointerEvent,
-    ],
-  );
+  const placeLayerLabel = useCallback(() => {
+    if (isPanorama) return "panorama";
+    if (sliceImageName) return sliceImageName;
+    if (Number.isInteger(effectiveSliceIndex)) {
+      return `slice#${effectiveSliceIndex}`;
+    }
+    return "layer";
+  }, [isPanorama, sliceImageName, effectiveSliceIndex]);
 
   const isBlockedPlaceTarget = useCallback((target) => {
     if (!(target instanceof Element)) return true;
@@ -314,7 +297,22 @@ export function useSpotPinsEditor({
       e.stopPropagation();
       const pos = percentFromPointerEvent(e);
       if (!pos) return;
-      logQuizDebug("[QUIZ_CLICK]", "setPlaceDraft", { x: pos.x, y: pos.y });
+      reportPlaceClick({
+        x: pos.x,
+        y: pos.y,
+        layer: placeLayerLabel(),
+      });
+      if (process.env.NODE_ENV === "development") {
+        console.groupCollapsed("[spotPins] place click");
+        console.log({
+          mode: editModeType,
+          placeModeOn,
+          layer: placeLayerLabel(),
+          x: pos.x,
+          y: pos.y,
+        });
+        console.groupEnd();
+      }
       setPlaceDraft({ x: pos.x, y: pos.y });
     },
     [
@@ -323,31 +321,29 @@ export function useSpotPinsEditor({
       placeDraft,
       percentFromPointerEvent,
       isBlockedPlaceTarget,
+      placeLayerLabel,
+      editModeType,
     ],
   );
+
+  // ---------------------------------------------------------------------------
+  // 4. ハンドラ・返却（Handlers）
+  // ---------------------------------------------------------------------------
 
   // 配置モード：既存ピン・枠・ポップアップ以外のクリックでドラフト起点を置く。
   const handleLayerPointerDown = useCallback(
     (e) => {
-      logQuizDebug(
-        "[QUIZ_CLICK]",
-        quizClickPayload(e, "handleLayerPointerDown"),
-      );
       commitPlaceDraftFromPointer(e);
     },
-    [commitPlaceDraftFromPointer, quizClickPayload],
+    [commitPlaceDraftFromPointer],
   );
 
   /** 全画面ヒット面用（e.target チェックなし） */
   const handlePlaceSurfacePointerDown = useCallback(
     (e) => {
-      logQuizDebug(
-        "[QUIZ_CLICK]",
-        quizClickPayload(e, "handlePlaceSurfacePointerDown"),
-      );
       commitPlaceDraftFromPointer(e);
     },
-    [commitPlaceDraftFromPointer, quizClickPayload],
+    [commitPlaceDraftFromPointer],
   );
 
   const handleDeleteSpot = useCallback(

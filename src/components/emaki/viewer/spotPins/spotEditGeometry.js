@@ -56,6 +56,49 @@ export function computeBottomRightResize({
 }
 
 /**
+ * 非パノラマ編集：emaki 配列上の sliceIndex（image スライス）の stripBounds（全巻 % 基準）。
+ * resolvePanoramaCoordToSlice / usePanoramaSpots の leftPct 算出と同等。
+ */
+export function resolveImageSliceStripBounds(
+  emakis,
+  emakiSliceIndex,
+  readingDirection = "rtl",
+) {
+  const list = Array.isArray(emakis) ? emakis : [];
+  const imageEntries = [];
+  list.forEach((item, emakiIndex) => {
+    if (item?.cat === "image") {
+      const w =
+        Number.isFinite(Number(item.srcWidth)) && Number(item.srcWidth) > 0
+          ? Number(item.srcWidth)
+          : 1;
+      imageEntries.push({ emakiIndex, width: w });
+    }
+  });
+  if (
+    imageEntries.length === 0 ||
+    !Number.isInteger(emakiSliceIndex)
+  ) {
+    return null;
+  }
+  const totalWidth = imageEntries.reduce((sum, e) => sum + e.width, 0) || 1;
+  const isLtr = readingDirection === "ltr";
+  let acc = 0;
+  for (const entry of imageEntries) {
+    const spanPct = (entry.width / totalWidth) * 100;
+    if (entry.emakiIndex === emakiSliceIndex) {
+      const leftPct = isLtr ? acc : 100 - acc - spanPct;
+      return {
+        leftPct: round2(leftPct),
+        spanPct: round2(spanPct),
+      };
+    }
+    acc += spanPct;
+  }
+  return null;
+}
+
+/**
  * クイズ枠クリック配置：レイヤ上の strip % → 保存用パノラマ target %（ドラッグ確定と同じ基準）。
  * RTL 全幅ストリップでは右端（巻頭）が小さい x になるよう 100 - stripX を適用する。
  */

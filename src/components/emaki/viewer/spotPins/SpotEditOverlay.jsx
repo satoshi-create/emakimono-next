@@ -11,7 +11,10 @@ import {
   registerQuizTargetPlacement,
   setPlaceModeEnabled,
 } from "./spotPinsEditStore";
-import { RECT_BADGE_GAP } from "./spotEditGeometry";
+import {
+  RECT_BADGE_GAP,
+  resolveImageSliceStripBounds,
+} from "./spotEditGeometry";
 import { useEffect } from "react";
 import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
@@ -57,6 +60,7 @@ export default function SpotEditOverlay({
   editModeType = "spot",
   quizQuestions = [],
   readingDirection = "rtl",
+  emakis,
 }) {
   const { t } = useTranslation("common");
   const pendingBySpot = editSlug ? getPendingUpdatesForSlug(editSlug) : undefined;
@@ -80,12 +84,20 @@ export default function SpotEditOverlay({
     });
   }, [placeDraft, editModeType, quizQuestions.length, isPanorama]);
 
-  const stripBoundsForPlacement = (mergedSpots || []).find(
+  const stripBoundsFromSpots = (mergedSpots || []).find(
     (s) =>
       s.stripBounds &&
       Number.isFinite(s.stripBounds.spanPct) &&
       Number.isFinite(s.stripBounds.leftPct),
   )?.stripBounds;
+  const sliceStripBounds =
+    !isPanorama &&
+    Number.isInteger(sliceIndex) &&
+    (Number(imageSliceCount) || 0) > 1
+      ? resolveImageSliceStripBounds(emakis, sliceIndex, readingDirection)
+      : null;
+  const stripBoundsForPlacement =
+    stripBoundsFromSpots ?? sliceStripBounds ?? undefined;
 
   const placedQuestionIds = new Set();
   (mergedSpots || []).forEach((s) => {
@@ -143,9 +155,10 @@ export default function SpotEditOverlay({
             imageSliceCount,
             stripBounds: stripBoundsForPlacement,
             readingDirection,
+            emakis,
           });
           setPlaceDraft(null);
-          setPlaceModeEnabled(false);
+          setPlaceModeEnabled(true);
         }}
       />
     ) : placeDraft != null ? (
@@ -179,7 +192,7 @@ export default function SpotEditOverlay({
             imageSliceCount,
           });
           setPlaceDraft(null);
-          setPlaceModeEnabled(false);
+          setPlaceModeEnabled(true);
         }}
       />
     ) : null;
