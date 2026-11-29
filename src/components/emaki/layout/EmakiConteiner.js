@@ -212,8 +212,9 @@ const EmakiContainer = ({
               );
             })}
             {!layoutState.isZoomed &&
-              (layoutState.isEditSpotsMode ||
-                (usePanoramaSpotLayer && layoutState.hasPanoramaSpots)) && (
+              layoutState.hasPanoramaSpots &&
+              (spotConfig.usePanoramaStrip ||
+                (!layoutState.isEditSpotsMode && usePanoramaSpotLayer)) && (
               <SpotPins
                 spots={layoutState.panoramaSpots}
                 isPanorama

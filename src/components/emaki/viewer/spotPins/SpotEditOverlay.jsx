@@ -12,6 +12,7 @@ import {
   setPlaceModeEnabled,
 } from "./spotPinsEditStore";
 import { RECT_BADGE_GAP } from "./spotEditGeometry";
+import { useEffect } from "react";
 import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
 
@@ -25,6 +26,13 @@ function logDebug(tag, ...args) {
     "color: #3b82f6; font-weight: bold;",
     ...args,
   );
+}
+
+const DEBUG_QUIZ_PICKER = false;
+function logQuizDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_PICKER) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
 export default function SpotEditOverlay({
@@ -52,6 +60,25 @@ export default function SpotEditOverlay({
 }) {
   const { t } = useTranslation("common");
   const pendingBySpot = editSlug ? getPendingUpdatesForSlug(editSlug) : undefined;
+
+  useEffect(() => {
+    if (placeDraft == null) return;
+    logQuizDebug("[QUIZ_OVERLAY]", "placeDraft set", {
+      placeDraft,
+      editModeType,
+      quizQuestionsLength: quizQuestions.length,
+      isPanorama,
+    });
+  }, [placeDraft, editModeType, quizQuestions.length, isPanorama]);
+
+  useEffect(() => {
+    logQuizDebug("[QUIZ_OVERLAY]", "render", {
+      placeDraft,
+      editModeType,
+      quizQuestionsLength: quizQuestions.length,
+      isPanorama,
+    });
+  }, [placeDraft, editModeType, quizQuestions.length, isPanorama]);
 
   const stripBoundsForPlacement = (mergedSpots || []).find(
     (s) =>
@@ -200,16 +227,17 @@ export default function SpotEditOverlay({
             top: `${currentY}%`,
           }}
         >
-          <div
-            aria-hidden="true"
-            role="button"
-            tabIndex={-1}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: 20,
-              height: 20,
+        <div
+          data-spot-edit-anchor="1"
+          aria-hidden="true"
+          role="button"
+          tabIndex={-1}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 20,
+            height: 20,
               marginLeft: -10,
               marginTop: -10,
               cursor: "move",
@@ -311,6 +339,7 @@ export default function SpotEditOverlay({
     return (
       <div
         key={`spot-edit-rect-${spot.id}`}
+        data-spot-edit-rect="1"
         aria-hidden="true"
         role="button"
         tabIndex={-1}
@@ -449,7 +478,7 @@ export default function SpotEditOverlay({
         style={{
           position: "absolute",
           inset: 0,
-          pointerEvents: placeDraft != null ? "none" : "auto",
+          pointerEvents: "none",
           zIndex: 45,
         }}
       >

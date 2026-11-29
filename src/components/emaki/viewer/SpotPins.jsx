@@ -53,6 +53,13 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_PICKER = false;
+function logQuizDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_PICKER) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 /** layer の親ラッパー内の <img> からスライス識別名を得る */
 function getSliceImageNameFromLayer(layerEl) {
   if (!layerEl) return null;
@@ -141,6 +148,26 @@ const SpotPins = ({
     return findQuizForScrollKey(data, quizList)?.questions ?? [];
   }, [data, isQuizEditMode]);
 
+  useEffect(() => {
+    if (!isQuizEditMode) return;
+    const scrollKey = data?.scroll_id ?? data?.titleen;
+    logQuizDebug("[QUIZ_DATA]", {
+      scrollKey,
+      scroll_id: data?.scroll_id,
+      titleen: data?.titleen,
+      quizQuestionsLength: quizQuestions.length,
+      isPanorama,
+      sliceIndex,
+    });
+  }, [
+    isQuizEditMode,
+    data?.scroll_id,
+    data?.titleen,
+    quizQuestions.length,
+    isPanorama,
+    sliceIndex,
+  ]);
+
   // 1. 状態（State）
   const layerRef = useRef(null);
   const [sliceImageName, setSliceImageName] = useState(null);
@@ -171,6 +198,7 @@ const SpotPins = ({
     setResizingSpotId,
     layerNeedsFront: layerNeedsFrontFromEditor,
     percentFromPointer,
+    handleLayerPointerDown,
     handlePlaceSurfacePointerDown,
     getPinEditHandlers,
   } = useSpotPinsEditor({
@@ -235,11 +263,24 @@ const SpotPins = ({
         className={`${styles.layer}${chapterToggle ? "" : ` ${styles.hidden}`}`}
         style={{
           ...(isEditMode ? { overflow: "visible" } : null),
-          zIndex: isPanorama ? 55 : isEditMode ? 50 : 20,
+          zIndex: isPanorama
+            ? placeModeOn
+              ? 58
+              : 55
+            : isEditMode
+              ? layerNeedsFront || placeModeOn
+                ? 52
+                : 50
+              : 20,
           ...(isEditMode && placeModeOn
             ? { pointerEvents: "auto", cursor: "crosshair" }
             : null),
         }}
+        onPointerDown={
+          isEditMode && placeModeOn && placeDraft == null
+            ? handleLayerPointerDown
+            : undefined
+        }
       >
         {isEditMode && placeModeOn && placeDraft == null ? (
           <div
@@ -248,8 +289,9 @@ const SpotPins = ({
             style={{
               position: "absolute",
               inset: 0,
-              zIndex: 3,
+              zIndex: 1,
               cursor: "crosshair",
+              pointerEvents: "auto",
             }}
             onPointerDown={handlePlaceSurfacePointerDown}
           />
@@ -312,6 +354,7 @@ const SpotPins = ({
             String(selectedSpotId) === String(spot.id);
           const pinButton = (
             <div
+              data-spot-pin="1"
               role="button"
               tabIndex={0}
               ref={(el) => {

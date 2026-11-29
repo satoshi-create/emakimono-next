@@ -35,6 +35,13 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_PICKER = false;
+function logQuizDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_PICKER) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export function useSpotPinsEditor({
   isEditMode,
   spots,
@@ -267,28 +274,81 @@ export function useSpotPinsEditor({
     [percentFromPointer],
   );
 
+  const quizClickPayload = useCallback(
+    (e, handler) => {
+      const pos = percentFromPointerEvent(e);
+      return {
+        handler,
+        isEditMode,
+        placeModeOn,
+        editModeType,
+        placeDraft,
+        targetIsCurrentTarget: e.target === e.currentTarget,
+        targetTagName: e.target?.tagName,
+        targetClassName: e.target?.className,
+        coords: pos,
+      };
+    },
+    [
+      isEditMode,
+      placeModeOn,
+      editModeType,
+      placeDraft,
+      percentFromPointerEvent,
+    ],
+  );
+
+  const isBlockedPlaceTarget = useCallback((target) => {
+    if (!(target instanceof Element)) return true;
+    return Boolean(
+      target.closest(
+        '[role="dialog"], [data-spot-edit-rect], [data-spot-edit-anchor], [data-spot-pin]',
+      ),
+    );
+  }, []);
+
   const commitPlaceDraftFromPointer = useCallback(
     (e) => {
       if (!isEditMode || !placeModeOn || placeDraft) return;
+      if (isBlockedPlaceTarget(e.target)) return;
       e.stopPropagation();
       const pos = percentFromPointerEvent(e);
       if (!pos) return;
+      logQuizDebug("[QUIZ_CLICK]", "setPlaceDraft", { x: pos.x, y: pos.y });
       setPlaceDraft({ x: pos.x, y: pos.y });
     },
-    [isEditMode, placeModeOn, placeDraft, percentFromPointerEvent],
+    [
+      isEditMode,
+      placeModeOn,
+      placeDraft,
+      percentFromPointerEvent,
+      isBlockedPlaceTarget,
+    ],
   );
 
-  // 配置モード：レイヤ空白クリックでドラフト起点を置く（子要素クリックは無視）。
+  // 配置モード：既存ピン・枠・ポップアップ以外のクリックでドラフト起点を置く。
   const handleLayerPointerDown = useCallback(
     (e) => {
-      if (e.target !== e.currentTarget) return;
+      logQuizDebug(
+        "[QUIZ_CLICK]",
+        quizClickPayload(e, "handleLayerPointerDown"),
+      );
       commitPlaceDraftFromPointer(e);
     },
-    [commitPlaceDraftFromPointer],
+    [commitPlaceDraftFromPointer, quizClickPayload],
   );
 
   /** 全画面ヒット面用（e.target チェックなし） */
-  const handlePlaceSurfacePointerDown = commitPlaceDraftFromPointer;
+  const handlePlaceSurfacePointerDown = useCallback(
+    (e) => {
+      logQuizDebug(
+        "[QUIZ_CLICK]",
+        quizClickPayload(e, "handlePlaceSurfacePointerDown"),
+      );
+      commitPlaceDraftFromPointer(e);
+    },
+    [commitPlaceDraftFromPointer, quizClickPayload],
+  );
 
   const handleDeleteSpot = useCallback(
     (e, spot) => {

@@ -1,8 +1,15 @@
 /**
  * SpotQuizTargetPicker — クイズ枠編集モード用の設問選択ポップアップ。
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+
+const DEBUG_QUIZ_PICKER = false;
+function logQuizDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_PICKER) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
 
 /**
  * @param {object} props
@@ -25,16 +32,49 @@ export default function SpotQuizTargetPicker({
 }) {
   const { t } = useTranslation("common");
   const listRef = useRef(null);
+  const shellRef = useRef(null);
+  const [nudgePx, setNudgePx] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     listRef.current?.focus();
   }, []);
 
+  useLayoutEffect(() => {
+    const el = shellRef.current;
+    if (!el || typeof window === "undefined") return;
+    const margin = 8;
+    const rect = el.getBoundingClientRect();
+    let dx = 0;
+    let dy = 0;
+    if (rect.right > window.innerWidth - margin) {
+      dx = window.innerWidth - margin - rect.right;
+    }
+    if (rect.left + dx < margin) {
+      dx = margin - rect.left;
+    }
+    if (rect.bottom > window.innerHeight - margin) {
+      dy = window.innerHeight - margin - rect.bottom;
+    }
+    if (rect.top + dy < margin) {
+      dy = margin - rect.top;
+    }
+    setNudgePx({ x: dx, y: dy });
+  }, [x, y, invZoom, quizQuestions.length]);
+
+  useEffect(() => {
+    logQuizDebug("[QUIZ_PICKER_MOUNT]", {
+      x,
+      y,
+      invZoom,
+      quizQuestionsLength: quizQuestions.length,
+    });
+  }, [x, y, invZoom, quizQuestions.length]);
+
   const shellStyle = {
     position: "absolute",
     left: `${x}%`,
     top: `${y}%`,
-    transform: `translate(10px, 10px) scale(${invZoom})`,
+    transform: `translate(${10 + nudgePx.x}px, ${10 + nudgePx.y}px) scale(${invZoom})`,
     transformOrigin: "0 0",
     zIndex: 200,
     pointerEvents: "auto",
@@ -60,6 +100,7 @@ export default function SpotQuizTargetPicker({
 
   return (
     <div
+      ref={shellRef}
       role="dialog"
       aria-label={t("viewer.spotEditDev.quizPickerAria")}
       onPointerDown={(e) => e.stopPropagation()}
