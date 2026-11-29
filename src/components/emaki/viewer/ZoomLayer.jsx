@@ -24,6 +24,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCamera } from "@fortawesome/free-solid-svg-icons";
 import SpotPins from "./SpotPins";
+import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
 import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 
@@ -238,14 +239,24 @@ const ZoomLayer = ({
                     ...aspectStyle,
                   }}
                 />
-                {!usePanoramaStripSpots &&
-                  (s.spots?.length > 0 || isEditSpotsMode) && (
+                {!usePanoramaStripSpots && s.spots?.length > 0 && !isEditSpotsMode && (
                   <SpotPins
                     spots={s.spots ?? []}
                     linkId={s.linkId}
                     zoomScale={safeScale}
                     data={data}
                     ebikiPickerEnabled={ebikiPickerEnabled}
+                    onSelectSpot={onSelectSpot}
+                    selectedSpotId={selectedSpotId}
+                    getSpotKindClass={spotConfig.getSpotKindClass}
+                  />
+                )}
+                {!usePanoramaStripSpots && isEditSpotsMode && (
+                  <SpotEditLayer
+                    spots={s.spots ?? []}
+                    linkId={s.linkId}
+                    zoomScale={safeScale}
+                    data={data}
                     onSelectSpot={onSelectSpot}
                     selectedSpotId={selectedSpotId}
                     masterSpots={spotConfig.masterSpots}
@@ -255,14 +266,25 @@ const ZoomLayer = ({
               </div>
             );
           })}
-          {(usePanoramaStripSpots || isEditSpotsMode) && (
+          {usePanoramaStripSpots && !isEditSpotsMode && (
             <SpotPins
+              spots={mappedStripSpots}
+              linkId={panoramaLinkId}
+              zoomScale={safeScale}
+              data={data}
+              ebikiPickerEnabled={ebikiPickerEnabled}
+              onSelectSpot={onSelectSpot}
+              selectedSpotId={selectedSpotId}
+              getSpotKindClass={spotConfig.getSpotKindClass}
+            />
+          )}
+          {isEditSpotsMode && (
+            <SpotEditLayer
               spots={mappedStripSpots}
               isPanorama
               linkId={panoramaLinkId}
               zoomScale={safeScale}
               data={data}
-              ebikiPickerEnabled={ebikiPickerEnabled}
               onSelectSpot={onSelectSpot}
               selectedSpotId={selectedSpotId}
               masterSpots={spotConfig.masterSpots}

@@ -24,6 +24,7 @@ import {
   subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
+  resolveEffectiveQuizQuestionTarget,
 } from "./spotPinsEditStore";
 import { resolvePanoramaCoordToSlice } from "@/hooks/emaki/useEmakiSpotNavigation";
 import {
@@ -42,9 +43,16 @@ function isQuizEditSpot(spot) {
 // デバッグスイッチ（検証完了後は false にして一括停止）
 // =============================================================================
 const DEBUG_SPOT_EDIT_SAVE= false;
+const DEBUG_COORD_SYNC = false;
 
 function logDebug(tag, ...args) {
   if (!DEBUG_SPOT_EDIT_SAVE) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function logCoordSync(tag, ...args) {
+  if (!DEBUG_COORD_SYNC) return;
   const time = performance.now().toFixed(1);
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
@@ -175,7 +183,11 @@ export function useSpotPinsEditor({
     Number.isInteger(effectiveSliceIndex)
   ) {
     for (const q of quizQuestions) {
-      const target = q?.target;
+      const target = resolveEffectiveQuizQuestionTarget(
+        editSlug,
+        q.id,
+        q?.target,
+      );
       if (
         !target ||
         !Number.isFinite(target.x) ||
@@ -192,7 +204,32 @@ export function useSpotPinsEditor({
         target.y,
         readingDirection,
       );
-      if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) continue;
+      if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
+        logCoordSync("COORD_LOAD_RESTORE:skip", {
+          questionId: q.id,
+          effectiveSliceIndex,
+          resolvedSliceIndex: resolved?.sliceIndex ?? null,
+        });
+        continue;
+      }
+      const restoredLocal = sliceStripBounds
+        ? mapPanoramaCoordToStrip(
+            {
+              x: target.x,
+              y: target.y,
+              rect: { w: target.w ?? 6, h: target.h ?? 12 },
+            },
+            sliceStripBounds,
+            { skipPanoramaBoundsCheck: true },
+          )
+        : null;
+      if (!restoredLocal) continue;
+      logCoordSync("COORD_LOAD_RESTORE", {
+        questionId: q.id,
+        effectiveSliceIndex,
+        targetFromJson: { x: target.x, y: target.y },
+        restoredLocal,
+      });
       const order = q.order ?? "";
       const label = q.jumpLabelJa || q.id;
       baseMerged.push({
@@ -215,16 +252,21 @@ export function useSpotPinsEditor({
       if (patch.sliceImageName && patch.sliceImageName !== sliceImageName) {
         continue;
       }
+      if (!isPanorama && Number.isInteger(effectiveSliceIndex)) {
+        const resolved = resolvePanoramaCoordToSlice(
+          emakis,
+          patch.x,
+          patch.y,
+          readingDirection,
+        );
+        if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
+          continue;
+        }
+      }
       if (!Number.isFinite(patch.x) || !Number.isFinite(patch.y)) continue;
       const existingIdx = baseMerged.findIndex((s) => s.id === spotId);
-      const sharedStripBounds = baseMerged.find(
-        (s) =>
-          s.stripBounds &&
-          Number.isFinite(s.stripBounds.spanPct) &&
-          Number.isFinite(s.stripBounds.leftPct),
-      )?.stripBounds;
       const quizStripBounds =
-        sliceStripBounds ?? sharedStripBounds ?? undefined;
+        patch.stripBounds ?? sliceStripBounds ?? undefined;
       if (existingIdx !== -1) {
         const existing = baseMerged[existingIdx];
         baseMerged[existingIdx] = {
@@ -265,6 +307,28 @@ export function useSpotPinsEditor({
         !editSlug ||
         !isSpotMarkedDeleted(editSlug, s.id, sliceImageName);
       if (!passesDeleted) return false;
+      if (
+        isEditMode &&
+        editModeType === "quiz" &&
+        !isPanorama &&
+        Number.isInteger(effectiveSliceIndex) &&
+        isQuizEditSpot(s)
+      ) {
+        const pend = pendingBySpot?.get(s.id);
+        const panoX = pend?.x !== undefined ? pend.x : s.x;
+        const panoY = pend?.y !== undefined ? pend.y : s.y;
+        if (Number.isFinite(panoX) && Number.isFinite(panoY)) {
+          const resolved = resolvePanoramaCoordToSlice(
+            emakis,
+            panoX,
+            panoY,
+            readingDirection,
+          );
+          if (!resolved || resolved.sliceIndex !== effectiveSliceIndex) {
+            return false;
+          }
+        }
+      }
       if (!isEditMode) return !s.hidden;
       const pendingQuizId = pendingBySpot?.get(s.id)?.quizQuestionId;
       const spotQuizId =
@@ -313,17 +377,28 @@ export function useSpotPinsEditor({
             patch?.y !== undefined ? patch.y : next.y;
           const panoRect = patch?.rect ?? next.rect;
           if (Number.isFinite(panoX) && Number.isFinite(panoY)) {
-            const local = mapPanoramaCoordToStrip(
-              { x: panoX, y: panoY, rect: panoRect },
-              bounds,
+            const resolved = resolvePanoramaCoordToSlice(
+              emakis,
+              panoX,
+              panoY,
+              readingDirection,
             );
-            next = {
-              ...next,
-              x: local.x,
-              y: local.y,
-              ...(local.rect ? { rect: local.rect } : {}),
-              stripBounds: bounds,
-            };
+            if (resolved?.sliceIndex === effectiveSliceIndex) {
+              const local = mapPanoramaCoordToStrip(
+                { x: panoX, y: panoY, rect: panoRect },
+                bounds,
+                { skipPanoramaBoundsCheck: true },
+              );
+              if (local) {
+                next = {
+                  ...next,
+                  x: local.x,
+                  y: local.y,
+                  ...(local.rect ? { rect: local.rect } : {}),
+                  stripBounds: bounds,
+                };
+              }
+            }
           }
         }
       }

@@ -94,12 +94,16 @@ export function resolvePanoramaCoordToSlice(
     typeof slice?.linkId === "number" ? slice.linkId : resolvedIndex;
   const linkId = `scene-${resolvedIndex}`;
 
+  const localY = Math.max(0, Math.min(100, Math.round(panoramaY * 100) / 100));
+
   return {
     sliceIndex: resolvedIndex,
     linkId,
     navLinkId,
     centerX: localX,
-    centerY: Math.max(0, Math.min(100, Math.round(panoramaY * 10) / 10)),
+    centerY: localY,
+    localX,
+    localY,
     offsetPercent: scrollOffsetPercentFromCenterX(localX, readingDirection),
   };
 }

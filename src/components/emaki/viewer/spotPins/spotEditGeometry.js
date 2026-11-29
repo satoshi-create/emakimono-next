@@ -1,5 +1,12 @@
 import { unmapStripCoordToPanorama } from "@/hooks/emaki/usePanoramaSpots";
 
+const DEBUG_COORD_SYNC = false;
+function logCoordSync(tag, ...args) {
+  if (!DEBUG_COORD_SYNC) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export const RECT_BADGE_GAP = 6;
 
 /** 非パノラマ・スライス内クイズ枠の既定サイズ（%） */
@@ -145,50 +152,100 @@ export function quizPlacementStripToPanorama(
   rectObj,
   { stripBounds, isPanorama = false, readingDirection = "rtl" } = {},
 ) {
+  logCoordSync("COORD_GEOM:quizPlacementStripToPanorama:in", {
+    stripX,
+    stripY,
+    rectObj,
+    stripBounds,
+    isPanorama,
+    readingDirection,
+  });
+  let out;
   if (
     stripBounds &&
     Number.isFinite(stripBounds.spanPct) &&
     Number.isFinite(stripBounds.leftPct)
   ) {
-    return panoramaStorePatch(stripX, stripY, rectObj, { stripBounds });
-  }
-  if (isPanorama && readingDirection !== "ltr") {
+    out = panoramaStorePatch(stripX, stripY, rectObj, { stripBounds });
+  } else if (isPanorama && readingDirection !== "ltr") {
     const rect =
       rectObj != null
         ? { w: round2(rectObj.w), h: round2(rectObj.h) }
         : undefined;
-    return {
+    out = {
       x: round2(100 - stripX),
       y: round2(stripY),
       ...(rect ? { rect } : {}),
     };
+  } else {
+    const rect =
+      rectObj != null
+        ? { w: round2(rectObj.w), h: round2(rectObj.h) }
+        : undefined;
+    out = {
+      x: round2(stripX),
+      y: round2(stripY),
+      ...(rect ? { rect } : {}),
+    };
   }
-  const rect =
-    rectObj != null
-      ? { w: round2(rectObj.w), h: round2(rectObj.h) }
-      : undefined;
-  return {
-    x: round2(stripX),
-    y: round2(stripY),
-    ...(rect ? { rect } : {}),
-  };
+  logCoordSync("COORD_GEOM:quizPlacementStripToPanorama:out", out);
+  return out;
+}
+
+/**
+ * パノラマ x% が stripBounds の水平レンジに属するか（クランプ前判定）。
+ * includeRightEdge: 最終スライス右端（x === rightPct）を含める。
+ */
+export function panoramaXBelongsToStrip(panoramaX, stripBounds, { includeRightEdge = false } = {}) {
+  if (!stripBounds || !Number.isFinite(stripBounds.spanPct) || !Number.isFinite(stripBounds.leftPct)) {
+    return false;
+  }
+  if (!Number.isFinite(panoramaX)) return false;
+  const leftPct = stripBounds.leftPct;
+  const rightPct = leftPct + stripBounds.spanPct;
+  if (includeRightEdge) {
+    return panoramaX >= leftPct && panoramaX <= rightPct;
+  }
+  return panoramaX >= leftPct && panoramaX < rightPct;
 }
 
 /** 全巻パノラマ % → 当該スライス内ローカル %（表示・赤枠描画用） */
-export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds) {
+export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds, options = {}) {
+  const allowOutOfStripClamp = options.allowOutOfStripClamp === true;
+  const skipPanoramaBoundsCheck = options.skipPanoramaBoundsCheck === true;
+  logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:in", {
+    panorama: { x, y, rect },
+    stripBounds,
+    options,
+  });
   if (
     !stripBounds ||
     !Number.isFinite(stripBounds.spanPct) ||
     !Number.isFinite(stripBounds.leftPct) ||
     !Number.isFinite(x)
   ) {
-    return {
+    const passthrough = {
       x: round2(x),
       y: round2(y),
       rect: rect ?? undefined,
     };
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", {
+      ...passthrough,
+      passthrough: true,
+    });
+    return passthrough;
   }
   const { leftPct, spanPct } = stripBounds;
+  if (
+    !skipPanoramaBoundsCheck &&
+    !allowOutOfStripClamp &&
+    !panoramaXBelongsToStrip(x, stripBounds, {
+      includeRightEdge: options.includeRightEdge === true,
+    })
+  ) {
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true, panoramaX: x });
+    return null;
+  }
   const stripX = ((x - leftPct) / spanPct) * 100;
   const stripRect =
     rect != null
@@ -200,16 +257,25 @@ export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds) {
         }
       : undefined;
   const localY = round2(Math.max(0, Math.min(100, y)));
-  const localX = round2(Math.max(0, Math.min(100, stripX)));
+  let localX = round2(stripX);
+  if (!allowOutOfStripClamp && (localX < 0 || localX > 100)) {
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true, localX, stripX });
+    return null;
+  }
+  localX = round2(Math.max(0, Math.min(100, localX)));
   if (!stripRect) {
-    return { x: localX, y: localY, rect: undefined };
+    const noRect = { x: localX, y: localY, rect: undefined };
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", noRect);
+    return noRect;
   }
   const clamped = clampRectWithinSlice(localX, localY, stripRect);
-  return {
+  const mapped = {
     x: clamped.x,
     y: clamped.y,
     rect: clamped.rect,
   };
+  logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", mapped);
+  return mapped;
 }
 
 /** stripBounds あり旧パノラマのみ unmap。panels 系は strip % を round2 でそのまま保存 */

@@ -7,9 +7,16 @@ import {
 // デバッグスイッチ（検証完了後は false にして一括停止）
 // =============================================================================
 const DEBUG_SPOT_EDIT_SAVE= false;
+const DEBUG_COORD_SYNC = false;
 
 function logDebug(tag, ...args) {
   if (!DEBUG_SPOT_EDIT_SAVE) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function logCoordSync(tag, ...args) {
+  if (!DEBUG_COORD_SYNC) return;
   const time = performance.now().toFixed(1);
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
@@ -27,6 +34,10 @@ function normalizeStoreSlug(slug) {
 
 /** @type {Map<string, Map<string, object>>} */
 const pendingUpdatesBySlug = new Map();
+
+/** 保存 API 成功後の最新 target（リロード前の Props 上書き用）。値 null は target 削除済み */
+/** @type {Map<string, Map<string, object|null>>} */
+const savedQuizTargetsBySlug = new Map();
 
 /** @type {Map<string, Array<{ spotId: string, sliceIndex?: number, sliceImageName: string, name: string, nameen: string, description?: string, x: number, y: number, rect: { w: number, h: number }, badgePos: object|null, isNew: true }>>} */
 const addedSpotsBySlug = new Map();
@@ -390,21 +401,23 @@ export function registerQuizTargetPlacement(
     isPanorama: isPanorama === true,
     readingDirection,
   });
-  if (process.env.NODE_ENV === "development") {
-    console.log("[spotPinsEditStore] quizTargetPlacement", {
-      questionId: qid,
-      sliceIndex,
-      sliceLocal: { x, y, rect: initialRect },
-      stripBounds: effectiveStripBounds,
-      target: {
-        x: panoramaCoords.x,
-        y: panoramaCoords.y,
-        w: panoramaCoords.rect?.w,
-        h: panoramaCoords.rect?.h,
-        scale,
-      },
-    });
-  }
+  logCoordSync("COORD_SAVE_CONVERT", {
+    questionId: qid,
+    sliceIndex,
+    readingDirection,
+    stripBounds: effectiveStripBounds
+      ? {
+          leftPct: effectiveStripBounds.leftPct,
+          spanPct: effectiveStripBounds.spanPct,
+        }
+      : null,
+    sliceLocal: { x, y, rect: initialRect },
+    panoramaTarget: {
+      x: panoramaCoords.x,
+      y: panoramaCoords.y,
+      rect: panoramaCoords.rect ?? initialRect,
+    },
+  });
   const spotId = `quiz_target_${qid}`;
   mergePendingUpdate(key, spotId, {
     quizQuestionId: qid,
@@ -418,7 +431,77 @@ export function registerQuizTargetPlacement(
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
     ...(sliceImageName ? { sliceImageName } : {}),
     ...(isPanorama === true ? { isPanorama: true } : {}),
+    ...(effectiveStripBounds?.spanPct &&
+    Number.isFinite(effectiveStripBounds.leftPct)
+      ? { stripBounds: effectiveStripBounds }
+      : {}),
   });
+}
+
+/**
+ * 開発中の未保存クイズ target（panorama 座標）。clearTarget 時は null、pending 無しは undefined。
+ */
+export function getPendingQuizTargetForQuestion(slug, questionId) {
+  const key = normalizeStoreSlug(slug);
+  const qid = String(questionId || "").trim();
+  if (!key || !qid) return undefined;
+  const bySpot = getPendingUpdatesForSlug(key);
+  if (!bySpot) return undefined;
+  const patch = bySpot.get(`quiz_target_${qid}`);
+  if (!patch) return undefined;
+  if (patch.clearTarget === true) return null;
+  if (!Number.isFinite(patch.x) || !Number.isFinite(patch.y)) return undefined;
+  return {
+    x: patch.x,
+    y: patch.y,
+    ...(patch.rect?.w != null ? { w: patch.rect.w } : {}),
+    ...(patch.rect?.h != null ? { h: patch.rect.h } : {}),
+    ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
+  };
+}
+
+export function recordSavedQuizTarget(slug, questionId, target) {
+  const key = normalizeStoreSlug(slug);
+  const qid = String(questionId || "").trim();
+  if (!key || !qid) return;
+  let byQ = savedQuizTargetsBySlug.get(key);
+  if (!byQ) {
+    byQ = new Map();
+    savedQuizTargetsBySlug.set(key, byQ);
+  }
+  if (target == null) {
+    byQ.set(qid, null);
+    return;
+  }
+  if (!Number.isFinite(target.x) || !Number.isFinite(target.y)) return;
+  byQ.set(qid, {
+    x: target.x,
+    y: target.y,
+    ...(target.w != null ? { w: target.w } : {}),
+    ...(target.h != null ? { h: target.h } : {}),
+    ...(Number.isFinite(target.scale) ? { scale: target.scale } : {}),
+  });
+}
+
+/** undefined=未保存キャッシュなし / null=削除済み / object=保存済み target */
+export function getSavedQuizTargetForQuestion(slug, questionId) {
+  const key = normalizeStoreSlug(slug);
+  const qid = String(questionId || "").trim();
+  if (!key || !qid) return undefined;
+  const byQ = savedQuizTargetsBySlug.get(key);
+  if (!byQ || !byQ.has(qid)) return undefined;
+  return byQ.get(qid);
+}
+
+/** pending → saved → Props の順でクイズ target を解決 */
+export function resolveEffectiveQuizQuestionTarget(slug, questionId, propsTarget) {
+  const pending = getPendingQuizTargetForQuestion(slug, questionId);
+  if (pending === null) return null;
+  if (pending) return { ...(propsTarget || {}), ...pending };
+  const saved = getSavedQuizTargetForQuestion(slug, questionId);
+  if (saved === null) return null;
+  if (saved) return { ...(propsTarget || {}), ...saved };
+  return propsTarget;
 }
 
 export function markSpotDeleted(slug, { spotId, sliceImageName, sliceIndex }) {

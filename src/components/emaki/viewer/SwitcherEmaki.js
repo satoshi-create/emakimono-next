@@ -2,6 +2,7 @@ import { EbikiPickerOverlay } from "@/components/dev/EbikiCoordinatePicker";
 import EmakiImage from "@/components/emaki/viewer/EmakiImage";
 import { SceneChapterOverlay } from "@/components/emaki/viewer/SceneChapterOverlay";
 import SpotPins from "@/components/emaki/viewer/SpotPins";
+import SpotEditLayer from "@/components/emaki/viewer/spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "@/components/emaki/viewer/spotPins/resolveScrollSpotConfig";
 import { useSwitcherEmakiState } from "@/components/emaki/viewer/useSwitcherEmakiState";
 import { AppContext } from "@/context/AppContext";
@@ -146,15 +147,25 @@ const SwitcherEmaki = forwardRef(
           />
         ) : null}
 
-        {isImage &&
-        !usePanoramaStripSpots &&
-        (spots?.length || isEditSpotsMode) ? (
+        {isImage && !usePanoramaStripSpots && spots?.length ? (
           <SpotPins
             spots={spots ?? []}
             sliceIndex={index}
             linkId={item.linkId}
             data={data}
             ebikiPickerEnabled={ebikiPickerEnabled}
+            onSelectSpot={onSelectSpot}
+            selectedSpotId={selectedSpotId}
+            getSpotKindClass={spotConfig.getSpotKindClass}
+          />
+        ) : null}
+
+        {isImage && !usePanoramaStripSpots && isEditSpotsMode ? (
+          <SpotEditLayer
+            spots={spots ?? []}
+            sliceIndex={index}
+            linkId={item.linkId}
+            data={data}
             onSelectSpot={onSelectSpot}
             selectedSpotId={selectedSpotId}
             masterSpots={spotConfig.masterSpots}

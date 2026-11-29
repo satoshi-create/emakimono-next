@@ -8,6 +8,7 @@
 import dynamic from "next/dynamic";
 import ZoomLayer from "@/components/emaki/viewer/ZoomLayer";
 import SpotPins from "@/components/emaki/viewer/SpotPins";
+import SpotEditLayer from "@/components/emaki/viewer/spotPins/SpotEditLayer";
 import { EmakiViewerChrome } from "@/components/emaki/layout/EmakiViewerChrome";
 import SceneCommentaryBar from "@/components/emaki/viewer/SceneCommentaryBar";
 import SwitcherEmaki from "@/components/emaki/viewer/SwitcherEmaki";
@@ -213,16 +214,28 @@ const EmakiContainer = ({
             })}
             {!layoutState.isZoomed &&
               layoutState.hasPanoramaSpots &&
-              /* 編集時は常にパノラマ SpotPins を1層だけ前面に（スライス重複を避ける） */
-              (spotConfig.usePanoramaStrip ||
-                (!layoutState.isEditSpotsMode && usePanoramaSpotLayer)) && (
+              !layoutState.isEditSpotsMode &&
+              (spotConfig.usePanoramaStrip || usePanoramaSpotLayer) && (
               <SpotPins
+                spots={layoutState.panoramaSpots}
+                linkId={layoutState.panoramaLinkId}
+                zoomScale={1}
+                data={data}
+                ebikiPickerEnabled={layoutState.ebikiPickerEnabled}
+                onSelectSpot={stageProps.onSelectSpot}
+                selectedSpotId={layoutState.selectedSpotId}
+                getSpotKindClass={spotConfig.getSpotKindClass}
+              />
+            )}
+            {!layoutState.isZoomed &&
+              layoutState.hasPanoramaSpots &&
+              layoutState.isEditSpotsMode && (
+              <SpotEditLayer
                 spots={layoutState.panoramaSpots}
                 isPanorama
                 linkId={layoutState.panoramaLinkId}
                 zoomScale={1}
                 data={data}
-                ebikiPickerEnabled={layoutState.ebikiPickerEnabled}
                 onSelectSpot={stageProps.onSelectSpot}
                 selectedSpotId={layoutState.selectedSpotId}
                 masterSpots={spotConfig.masterSpots}

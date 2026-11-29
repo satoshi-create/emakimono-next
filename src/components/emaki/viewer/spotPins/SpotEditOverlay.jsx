@@ -16,6 +16,8 @@ import {
   DEFAULT_SLICE_EDIT_RECT,
   clampRectWithinSlice,
   resolveImageSliceStripBounds,
+  quizPlacementStripToPanorama,
+  mapPanoramaCoordToStrip,
 } from "./spotEditGeometry";
 import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
@@ -108,20 +110,13 @@ export default function SpotEditOverlay({
     });
   }, [placeDraft, editModeType, quizQuestions.length, isPanorama]);
 
-  const stripBoundsFromSpots = (mergedSpots || []).find(
-    (s) =>
-      s.stripBounds &&
-      Number.isFinite(s.stripBounds.spanPct) &&
-      Number.isFinite(s.stripBounds.leftPct),
-  )?.stripBounds;
   const sliceStripBounds =
     !isPanorama &&
     Number.isInteger(sliceIndex) &&
     (Number(imageSliceCount) || 0) > 1
       ? resolveImageSliceStripBounds(emakis, sliceIndex, readingDirection)
       : null;
-  const stripBoundsForPlacement =
-    stripBoundsFromSpots ?? sliceStripBounds ?? undefined;
+  const stripBoundsForPlacement = sliceStripBounds ?? undefined;
 
   const placedQuestionIds = new Set();
   (mergedSpots || []).forEach((s) => {
@@ -168,6 +163,11 @@ export default function SpotEditOverlay({
         onCancel={() => setPlaceDraft(null)}
         onConfirm={({ questionId, name }) => {
           if (!editSlug || !questionId) return;
+          const pickerRect = isPanorama
+            ? { w: 6, h: 12 }
+            : (Number(imageSliceCount) || 0) > 1
+              ? DEFAULT_SLICE_EDIT_RECT
+              : { w: 20, h: 10 };
           registerQuizTargetPlacement(editSlug, {
             questionId,
             name,
@@ -177,22 +177,41 @@ export default function SpotEditOverlay({
             sliceImageName,
             isPanorama,
             imageSliceCount,
+            rect: pickerRect,
             stripBounds: stripBoundsForPlacement,
             readingDirection,
             emakis,
           });
           const spotId = `quiz_target_${questionId}`;
-          const pickerRect = isPanorama
-            ? { w: 6, h: 12 }
-            : (Number(imageSliceCount) || 0) > 1
-              ? DEFAULT_SLICE_EDIT_RECT
-              : { w: 20, h: 10 };
+          let overrideX = placeDraft.x;
+          let overrideY = placeDraft.y;
+          let overrideRect = pickerRect;
+          if (
+            !isPanorama &&
+            stripBoundsForPlacement?.spanPct &&
+            Number.isFinite(stripBoundsForPlacement.leftPct)
+          ) {
+            const pano = quizPlacementStripToPanorama(
+              placeDraft.x,
+              placeDraft.y,
+              pickerRect,
+              {
+                stripBounds: stripBoundsForPlacement,
+                isPanorama: false,
+                readingDirection,
+              },
+            );
+            const local = mapPanoramaCoordToStrip(pano, stripBoundsForPlacement);
+            overrideX = local.x;
+            overrideY = local.y;
+            overrideRect = local.rect ?? pickerRect;
+          }
           setDragOverrides((prev) => ({
             ...prev,
             [spotId]: {
-              x: placeDraft.x,
-              y: placeDraft.y,
-              rect: pickerRect,
+              x: overrideX,
+              y: overrideY,
+              rect: overrideRect,
             },
           }));
           setPlaceDraft(null);

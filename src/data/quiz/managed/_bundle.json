@@ -198,10 +198,10 @@
           "explanationJa": "縁の破れに足を入れて倒れた使者は酒をこぼしてしまい、仕方なく水を加えて薄めた酒を出しましたが、皆酔っていたため気づかず朝から飲み続けたと描かれています。",
           "explanationEn": "After tripping on a broken spot on the veranda and spilling the sake, the messenger diluted the remaining wine with water, though everyone was too drunk to notice.",
           "target": {
-            "x": 59.7,
-            "y": 53.7,
-            "w": 2.5,
-            "h": 87.8,
+            "x": 72.7,
+            "y": 39.7,
+            "w": 1.8,
+            "h": 61,
             "scale": 4.6
           }
         },
@@ -231,10 +231,10 @@
           "explanationJa": "手紙には現地の土民が威勢を張り年貢がまったくないことだけが記されており、一家の喜びが「ぬか喜び」だったことが判明します。",
           "explanationEn": "The letter stated solely that the local peasantry yielded no annual tribute, revealing that the family's celebration had been hollow.",
           "target": {
-            "x": 49.7,
-            "y": 45.1,
-            "w": 5.1,
-            "h": 88.6,
+            "x": 54.7,
+            "y": 48,
+            "w": 2,
+            "h": 55.6,
             "scale": 4.6
           }
         },
@@ -262,7 +262,14 @@
           ],
           "correctIndex": 0,
           "explanationJa": "絵師は「針を立つる所も知行なし」と訴え、中国の故事（顔淵の一箪の食・原憲の百結の衣）を引いて極貧の暮らしぶりを嘆願しました。",
-          "explanationEn": "He pleaded that he held not even land the size of a needle, citing Chinese parables of extreme poverty to appeal to the courtier."
+          "explanationEn": "He pleaded that he held not even land the size of a needle, citing Chinese parables of extreme poverty to appeal to the courtier.",
+          "target": {
+            "x": 20.5,
+            "y": 29.8,
+            "w": 3.6,
+            "h": 57.1,
+            "scale": 4.6
+          }
         },
         {
           "id": "q4",
@@ -288,7 +295,14 @@
           ],
           "correctIndex": 0,
           "explanationJa": "もとの伊州の地は都からあまりに遠く、旅費や開発の元手もないため都での奉公が続けられないとして、絵師は重ねて陳情を行いました。",
-          "explanationEn": "Because Ishu was too distant and he lacked the means to develop it while serving in the capital, the painter submitted a further appeal."
+          "explanationEn": "Because Ishu was too distant and he lacked the means to develop it while serving in the capital, the painter submitted a further appeal.",
+          "target": {
+            "x": 16.4,
+            "y": 49.4,
+            "w": 3.6,
+            "h": 84.9,
+            "scale": 4.6
+          }
         },
         {
           "id": "q5",
@@ -314,10 +328,17 @@
           ],
           "correctIndex": 0,
           "explanationJa": "妻子や財宝への執着を断ち切った絵師は、一人の子を真言修行の霊場へ送り出し、自らは絵師としての真の姿を後世に書き残す決意を記しています。",
-          "explanationEn": "Cutting his attachments to family and possessions, he sent his only son to a Shingon practice site and resolved to record the true state of his craft for posterity."
+          "explanationEn": "Cutting his attachments to family and possessions, he sent his only son to a Shingon practice site and resolved to record the true state of his craft for posterity.",
+          "target": {
+            "x": 6.8,
+            "y": 65.7,
+            "w": 6.1,
+            "h": 64.5,
+            "scale": 4.6
+          }
         }
       ],
-      "updatedAt": "2026-11-29T13:07:30.840Z"
+      "updatedAt": "2026-11-29T13:47:51.260Z"
     }
   }
 }

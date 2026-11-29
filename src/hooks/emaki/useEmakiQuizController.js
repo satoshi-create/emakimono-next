@@ -18,6 +18,10 @@ import {
 } from "@/hooks/emaki/useEmakiSpotNavigation";
 import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
 import { runAfterPaint } from "@/utils/runAfterPaint";
+import {
+  getPendingQuizTargetForQuestion,
+  getSavedQuizTargetForQuestion,
+} from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
 
 export default function useEmakiQuizController({
   data,
@@ -171,7 +175,32 @@ export default function useEmakiQuizController({
     (linkId, spotId, currentQuestion) => {
       stopPlayMode();
       setQuizUi("minimized");
-      const target = currentQuestion?.target;
+      let target = currentQuestion?.target;
+      if (
+        process.env.NODE_ENV === "development" &&
+        data?.titleen &&
+        currentQuestion?.id
+      ) {
+        const pendingTarget = getPendingQuizTargetForQuestion(
+          data.titleen,
+          currentQuestion.id,
+        );
+        if (pendingTarget === null) {
+          target = undefined;
+        } else if (pendingTarget) {
+          target = { ...(target || {}), ...pendingTarget };
+        } else {
+          const savedTarget = getSavedQuizTargetForQuestion(
+            data.titleen,
+            currentQuestion.id,
+          );
+          if (savedTarget === null) {
+            target = undefined;
+          } else if (savedTarget) {
+            target = { ...(target || {}), ...savedTarget };
+          }
+        }
+      }
       const hasPanoramaTarget =
         target &&
         Number.isFinite(target.x) &&

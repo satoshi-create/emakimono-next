@@ -7,7 +7,15 @@ import { DEV_API_ROUTES } from "@/libs/dev/apiRoutes";
 import {
   clearPendingForSlug,
   getPendingUpdatesForSlug,
+  recordSavedQuizTarget,
 } from "./spotPinsEditStore";
+
+const DEBUG_COORD_SYNC = false;
+function logCoordSync(tag, ...args) {
+  if (!DEBUG_COORD_SYNC) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
 
 function normalizeStoreSlug(slug) {
   return String(slug || "")
@@ -126,6 +134,19 @@ export async function savePendingUpdatesToApi(
 
   try {
     if (quizUpdates.length > 0) {
+      for (const item of quizUpdates) {
+        if (item.clearTarget) {
+          logCoordSync("COORD_API_POST", {
+            questionId: item.questionId,
+            clearTarget: true,
+          });
+        } else {
+          logCoordSync("COORD_API_POST", {
+            questionId: item.questionId,
+            target: item.target,
+          });
+        }
+      }
       const quizRes = await fetch(DEV_API_ROUTES.UPDATE_QUIZ_TARGET, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -195,6 +216,14 @@ export async function savePendingUpdatesToApi(
           error: `save failed (${res.status})`,
           meta,
         };
+      }
+    }
+
+    for (const item of quizUpdates) {
+      if (item.clearTarget) {
+        recordSavedQuizTarget(key, item.questionId, null);
+      } else if (item.target) {
+        recordSavedQuizTarget(key, item.questionId, item.target);
       }
     }
 

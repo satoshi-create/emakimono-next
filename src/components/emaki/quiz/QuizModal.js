@@ -15,7 +15,6 @@ import { sendQuizAnalyticsCompletion } from "@/libs/api/quizSessionStore";
 import styles from "@/styles/QuizModal.module.css";
 import quizStats from "@/data/quiz/quizStats";
 import {
-  hasQuizTargetCoords,
   isQuizQuestionSceneJumpable,
   resolveQuizJump,
 } from "@/utils/resolveQuizJump";
@@ -228,7 +227,12 @@ const QuizModal = ({
   const handleJump = () => {
     if (!isQuizQuestionSceneJumpable(question)) return;
 
-    if (hasQuizTargetCoords(question?.target) && !question?.jump) {
+    const target = question?.target;
+    if (
+      target &&
+      Number.isFinite(target.x) &&
+      Number.isFinite(target.y)
+    ) {
       const nextJumpCount = jumpCount + 1;
       patchSession({ jumpCount: nextJumpCount });
       onMinimizeAndJumpLocal?.(undefined, undefined, question);
