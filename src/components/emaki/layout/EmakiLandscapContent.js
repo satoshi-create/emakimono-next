@@ -129,11 +129,31 @@ const EmakiLandscapContent = ({
   // 紹介文を「。」/「.」で段落分割して複数 <p> で表示（HTML を含む desc は分割しない）
   const descToParagraphs = (text) => {
     if (!text || text.includes("<")) return null;
-    return text
-      .split(/(?<=[。.])/)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((p, i) => <p key={i}>{p}</p>);
+    const paragraphs = [];
+    let current = "";
+    let depth = 0;
+
+    for (let i = 0; i < text.length; i += 1) {
+      const ch = text[i];
+      current += ch;
+      if (ch === "（" || ch === "(") {
+        depth += 1;
+      } else if ((ch === "）" || ch === ")") && depth > 0) {
+        depth -= 1;
+      } else if (depth === 0 && (ch === "。" || ch === ".")) {
+        const nextCh = text[i + 1];
+        if (ch === "。" || !nextCh || /\s/.test(nextCh)) {
+          const trimmed = current.trim();
+          if (trimmed) paragraphs.push(trimmed);
+          current = "";
+        }
+      }
+    }
+
+    const rest = current.trim();
+    if (rest) paragraphs.push(rest);
+
+    return paragraphs.map((p, i) => <p key={i}>{p}</p>);
   };
 
   const editionLinks = alldata.filter(

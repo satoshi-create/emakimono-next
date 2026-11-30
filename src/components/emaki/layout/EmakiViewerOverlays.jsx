@@ -82,6 +82,7 @@ export function EmakiViewerOverlays({
       {scroll && isHelpModalOpen && <HelpModal />}
       {scroll && isPolaroidModalOpen && (
         <PolaroidModal
+          isLtr={isLtr}
           scenes={processedEmakis ?? []}
           emakiTitle={data?.title}
           initialIndex={polaroidSceneIndex}

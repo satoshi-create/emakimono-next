@@ -11,6 +11,7 @@ import {
 import { loadCrossOriginImage } from "./usePolaroidPanZoom";
 
 export function usePolaroidExport({
+  isLtr = false,
   scenes = [],
   selectedIndex = 0,
   src,
@@ -97,6 +98,7 @@ export function usePolaroidExport({
         sceneUrlText,
         format,
         isEn,
+        isLtr,
       });
     },
     [
@@ -110,6 +112,7 @@ export function usePolaroidExport({
       displayChapter,
       message,
       isEn,
+      isLtr,
     ]
   );
 

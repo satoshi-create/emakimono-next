@@ -10,6 +10,7 @@ import emakisData from "@/data/scroll-metadata";
 export function PolaroidModalFooter({
   isOpen,
   isEn,
+  isLtr = false,
   src,
   scrollId,
   selectedIndex,
