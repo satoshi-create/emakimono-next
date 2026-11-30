@@ -52,6 +52,7 @@ const sliceSpotIdsBySlug = new Map();
 
 const pendingListeners = new Set();
 const discardListeners = new Set();
+const saveSuccessListeners = new Set();
 const placeModeListeners = new Set();
 const editModeTypeListeners = new Set();
 
@@ -114,6 +115,29 @@ export function subscribeEditModeType(listener) {
 export function subscribeDiscard(listener) {
   discardListeners.add(listener);
   return () => discardListeners.delete(listener);
+}
+
+/** API 保存成功を購読 — (slug, spotIds[]) */
+export function subscribeSaveSuccess(listener) {
+  saveSuccessListeners.add(listener);
+  return () => saveSuccessListeners.delete(listener);
+}
+
+function notifySaveSuccess(slug, spotIds) {
+  saveSuccessListeners.forEach((fn) => {
+    fn(slug, spotIds);
+  });
+}
+
+/** 保存成功時: dragOverrides 通知のあと pending をクリア */
+export function commitSaveSuccessForSlug(slug, spotIds) {
+  const key = normalizeStoreSlug(slug);
+  if (!key) return;
+  notifySaveSuccess(
+    key,
+    Array.isArray(spotIds) ? spotIds : [...(spotIds || [])],
+  );
+  clearPendingForSlug(key);
 }
 
 // =============================================================================
@@ -375,6 +399,7 @@ export function registerQuizTargetPlacement(
     stripBounds,
     readingDirection = "rtl",
     emakis,
+    inputIsStripLocalPercent = false,
   },
 ) {
   const key = normalizeStoreSlug(slug);
@@ -401,22 +426,26 @@ export function registerQuizTargetPlacement(
     );
     if (computed) effectiveStripBounds = computed;
   }
-  const panoramaCoords =
-    isPanorama === true &&
-    !(
-      effectiveStripBounds?.spanPct &&
-      Number.isFinite(effectiveStripBounds.leftPct)
-    )
-      ? {
-          x: Math.round(x * 100) / 100,
-          y: Math.round(y * 100) / 100,
-          rect: initialRect,
-        }
-      : quizPlacementStripToPanorama(x, y, initialRect, {
-          stripBounds: effectiveStripBounds,
-          isPanorama: isPanorama === true,
-          readingDirection,
-        });
+  const hasStripBounds =
+    effectiveStripBounds?.spanPct &&
+    Number.isFinite(effectiveStripBounds.leftPct);
+  const coordsAreFullPanorama =
+    isPanorama === true || inputIsStripLocalPercent !== true;
+  const panoramaCoords = coordsAreFullPanorama
+    ? {
+        x: Math.round(x * 100) / 100,
+        y: Math.round(y * 100) / 100,
+        rect: {
+          w: Math.round((initialRect.w ?? 0) * 100) / 100,
+          h: Math.round((initialRect.h ?? 0) * 100) / 100,
+        },
+      }
+    : quizPlacementStripToPanorama(x, y, initialRect, {
+        stripBounds: hasStripBounds ? effectiveStripBounds : undefined,
+        isPanorama: isPanorama === true,
+        readingDirection,
+        inputIsStripLocalPercent: Boolean(inputIsStripLocalPercent),
+      });
   logCoordSync("COORD_SAVE_CONVERT", {
     questionId: qid,
     sliceIndex,
@@ -447,8 +476,7 @@ export function registerQuizTargetPlacement(
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
     ...(sliceImageName ? { sliceImageName } : {}),
     ...(isPanorama === true ? { isPanorama: true } : {}),
-    ...(effectiveStripBounds?.spanPct &&
-    Number.isFinite(effectiveStripBounds.leftPct)
+    ...(hasStripBounds && inputIsStripLocalPercent === true
       ? { stripBounds: effectiveStripBounds }
       : {}),
   });

@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T14:53:30.208Z",
+  "updatedAt": "2026-11-30T09:45:37.975Z",
   "quizzes": {
     "eshi-no-soshi_tohaku-quiz": {
       "summary": {
-        "totalCompletions": 10,
+        "totalCompletions": 11,
         "scoreDistribution": {
+          "0": 1,
           "1": 1,
           "2": 2,
           "3": 2,
@@ -15,23 +16,23 @@
       },
       "questions": {
         "q1": {
-          "attempts": 10,
+          "attempts": 11,
           "correctCount": 8
         },
         "q2": {
-          "attempts": 10,
+          "attempts": 11,
           "correctCount": 9
         },
         "q3": {
-          "attempts": 10,
+          "attempts": 11,
           "correctCount": 7
         },
         "q4": {
-          "attempts": 10,
+          "attempts": 11,
           "correctCount": 5
         },
         "q5": {
-          "attempts": 10,
+          "attempts": 11,
           "correctCount": 4
         }
       }

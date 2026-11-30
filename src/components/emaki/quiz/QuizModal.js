@@ -15,6 +15,10 @@ import { sendQuizAnalyticsCompletion } from "@/libs/api/quizSessionStore";
 import styles from "@/styles/QuizModal.module.css";
 import quizStats from "@/data/quiz/quizStats";
 import {
+  resolveEffectiveQuizQuestionTarget,
+  normalizeEditSlug,
+} from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
+import {
   isQuizQuestionSceneJumpable,
   resolveQuizJump,
 } from "@/utils/resolveQuizJump";
@@ -88,6 +92,22 @@ const QuizModal = ({
   const done = session.done;
 
   const question = quiz.questions[index];
+  const editSlug = normalizeEditSlug(emakiId);
+  const questionForJump = (() => {
+    if (!question?.id) return question;
+    const effective = resolveEffectiveQuizQuestionTarget(
+      editSlug,
+      question.id,
+      question.target,
+    );
+    if (effective === null) {
+      return { ...question, target: undefined };
+    }
+    if (effective) {
+      return { ...question, target: { ...question.target, ...effective } };
+    }
+    return question;
+  })();
   const total = quiz.questions.length;
   const score = answers.filter((a) => a.correct).length;
   const rank = getQuizRank(score, quiz);
@@ -225,9 +245,10 @@ const QuizModal = ({
   };
 
   const handleJump = () => {
-    if (!isQuizQuestionSceneJumpable(question)) return;
+    const jumpQuestion = questionForJump ?? question;
+    if (!isQuizQuestionSceneJumpable(jumpQuestion)) return;
 
-    const target = question?.target;
+    const target = jumpQuestion?.target;
     if (
       target &&
       Number.isFinite(target.x) &&
@@ -235,11 +256,11 @@ const QuizModal = ({
     ) {
       const nextJumpCount = jumpCount + 1;
       patchSession({ jumpCount: nextJumpCount });
-      onMinimizeAndJumpLocal?.(undefined, undefined, question);
+      onMinimizeAndJumpLocal?.(undefined, undefined, jumpQuestion);
       return;
     }
 
-    const resolved = resolveQuizJump(emakis, question.jump, emakiId);
+    const resolved = resolveQuizJump(emakis, jumpQuestion.jump, emakiId);
     if (!resolved) return;
 
     const nextJumpCount = jumpCount + 1;
@@ -398,7 +419,9 @@ const QuizModal = ({
               onSelect={handleSelect}
               onNext={handleNext}
               onJump={
-                isQuizQuestionSceneJumpable(question) ? handleJump : undefined
+                isQuizQuestionSceneJumpable(questionForJump)
+                  ? handleJump
+                  : undefined
               }
             />
             </>

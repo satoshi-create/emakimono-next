@@ -5,7 +5,7 @@
 import { DEV_API_ROUTES } from "@/libs/dev/apiRoutes";
 
 import {
-  clearPendingForSlug,
+  commitSaveSuccessForSlug,
   getPendingUpdatesForSlug,
   recordSavedQuizTarget,
 } from "./spotPinsEditStore";
@@ -227,7 +227,7 @@ export async function savePendingUpdatesToApi(
       }
     }
 
-    clearPendingForSlug(key);
+    commitSaveSuccessForSlug(key, [...bySpot.keys()]);
 
     const savedCount = quizUpdates.length + spotUpdates.length;
     logSavePipeline("success", { savedCount, meta });

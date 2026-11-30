@@ -16,10 +16,12 @@ import {
   RECT_BADGE_GAP,
   DEFAULT_SLICE_EDIT_RECT,
   clampRectWithinSlice,
+  editLayerUsesStripLocalPercent,
+  mapPanoramaCoordToStrip,
   resolveImageSliceStripBounds,
 } from "./spotEditGeometry";
 import { extractSliceImageName } from "./spotPinsGeometry";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "next-i18next";
 import { useSpotDragResize } from "./useSpotDragResize";
 
@@ -54,7 +56,8 @@ export default function SpotEditOverlay({
   setDragOverrides,
   resizingSpotId,
   setResizingSpotId,
-  layerRef: _layerRef,
+  layerRef,
+  stripBoundsForPointer,
   masterSpots,
   placedSpotIds,
   spotLabel: _spotLabel,
@@ -65,9 +68,10 @@ export default function SpotEditOverlay({
   quizQuestions = [],
   readingDirection = "rtl",
   emakis,
+  activeSpotId,
+  setActiveSpotId,
 }) {
   const { t } = useTranslation("common");
-  const [activeSpotId, setActiveSpotId] = useState(null);
   const pendingBySpot = editSlug ? getPendingUpdatesForSlug(editSlug) : undefined;
 
   const resolveQuizFrameLayout = (spot) => {
@@ -117,6 +121,8 @@ export default function SpotEditOverlay({
       ? resolveImageSliceStripBounds(emakis, sliceIndex, readingDirection)
       : null;
   const stripBoundsForPlacement = sliceStripBounds ?? undefined;
+  const placementStripBounds =
+    stripBoundsForPlacement ?? stripBoundsForPointer ?? undefined;
 
   const placedQuestionIds = new Set();
   (mergedSpots || []).forEach((s) => {
@@ -145,9 +151,12 @@ export default function SpotEditOverlay({
     dragOverrides,
     setDragOverrides,
     setResizingSpotId,
+    layerRef,
+    stripBoundsForPointer: placementStripBounds,
   });
 
-  const stopBubble = {
+  /** pointer は各要素の onPointerDown で止める（後置 spread で上書きしない） */
+  const stopBubbleNoPointer = {
     onMouseDown: (e) => e.stopPropagation(),
     onTouchStart: (e) => e.stopPropagation(),
   };
@@ -168,6 +177,10 @@ export default function SpotEditOverlay({
             : (Number(imageSliceCount) || 0) > 1
               ? DEFAULT_SLICE_EDIT_RECT
               : { w: 20, h: 10 };
+          const inputIsStripLocalPercent = editLayerUsesStripLocalPercent(
+            layerRef?.current,
+            { isPanorama, stripBounds: placementStripBounds },
+          );
           registerQuizTargetPlacement(editSlug, {
             questionId,
             name,
@@ -178,18 +191,43 @@ export default function SpotEditOverlay({
             isPanorama,
             imageSliceCount,
             rect: pickerRect,
-            stripBounds: stripBoundsForPlacement,
+            stripBounds: placementStripBounds,
             readingDirection,
             emakis,
+            inputIsStripLocalPercent,
           });
           const spotId = `quiz_target_${questionId}`;
+          const pendingPatch = getPendingUpdatesForSlug(editSlug)?.get(spotId);
+          const savedTarget = {
+            x: pendingPatch?.x ?? placeDraft.x,
+            y: pendingPatch?.y ?? placeDraft.y,
+            rect: pendingPatch?.rect ?? pickerRect,
+          };
+          let displayOverride = {
+            x: placeDraft.x,
+            y: placeDraft.y,
+            rect: pickerRect,
+          };
+          if (isPanorama && placementStripBounds?.spanPct) {
+            const displayed = mapPanoramaCoordToStrip(
+              savedTarget,
+              placementStripBounds,
+              {
+                includeRightEdge: true,
+                skipPanoramaBoundsCheck: true,
+              },
+            );
+            if (displayed) {
+              displayOverride = {
+                x: displayed.x,
+                y: displayed.y,
+                rect: displayed.rect ?? pickerRect,
+              };
+            }
+          }
           setDragOverrides((prev) => ({
             ...prev,
-            [spotId]: {
-              x: placeDraft.x,
-              y: placeDraft.y,
-              rect: pickerRect,
-            },
+            [spotId]: displayOverride,
           }));
           setPlaceDraft(null);
           setPlaceModeEnabled(true);
@@ -312,8 +350,12 @@ export default function SpotEditOverlay({
               touchAction: "none",
               zIndex: 50,
             }}
+            {...stopBubbleNoPointer}
             {...anchorHandlers}
-            {...stopBubble}
+            onPointerDown={(e) => {
+              setActiveSpotId(spot.id);
+              anchorHandlers.onPointerDown?.(e);
+            }}
           >
             <span
               style={{
@@ -393,9 +435,8 @@ export default function SpotEditOverlay({
 
   const resizeFrames = spotsForOverlay.map((spot) => {
     const { currentX, currentY, currentRect } = resolveQuizFrameLayout(spot);
-    const isActive =
-      activeSpotId === spot.id ||
-      resizingSpotId === spot.id;
+    const isResizing = resizingSpotId === spot.id;
+    const isActive = activeSpotId === spot.id || isResizing;
     const frameHandlers = makeRectFrameHandlers(spot);
     const resizeHandlers = makeResizeHandlers(spot, {
       currentX,
@@ -429,17 +470,18 @@ export default function SpotEditOverlay({
           pointerEvents: "auto",
           cursor: "move",
           touchAction: "none",
-          zIndex: isActive ? 52 : 40,
+          zIndex: isResizing ? 62 : isActive ? 52 : 40,
           opacity: isActive ? 1 : 0.45,
         }}
         onPointerDown={(e) => {
+          e.stopPropagation();
           setActiveSpotId(spot.id);
           frameHandlers.onPointerDown?.(e);
         }}
         onPointerMove={frameHandlers.onPointerMove}
         onPointerUp={frameHandlers.onPointerUp}
         onPointerCancel={frameHandlers.onPointerCancel}
-        {...stopBubble}
+        {...stopBubbleNoPointer}
       >
         <svg
           width="100%"
@@ -561,30 +603,32 @@ export default function SpotEditOverlay({
           </div>
         )}
         <div
+          data-spot-resize-handle="1"
           role="button"
           tabIndex={-1}
           style={{
             position: "absolute",
             right: -6,
             bottom: -6,
-            width: 12,
-            height: 12,
+            width: Math.max(14, 14 * invZoom),
+            height: Math.max(14, 14 * invZoom),
             background: "#e11",
             cursor: "nwse-resize",
             pointerEvents: "auto",
             touchAction: "none",
-            zIndex: 60,
+            zIndex: isResizing ? 64 : 60,
             transform: `scale(${invZoom})`,
             transformOrigin: "100% 100%",
           }}
           onPointerDown={(e) => {
+            e.stopPropagation();
             setActiveSpotId(spot.id);
             resizeHandlers.onPointerDown?.(e);
           }}
           onPointerMove={resizeHandlers.onPointerMove}
           onPointerUp={resizeHandlers.onPointerUp}
           onPointerCancel={resizeHandlers.onPointerCancel}
-          {...stopBubble}
+          {...stopBubbleNoPointer}
         />
       </div>
     );
@@ -599,7 +643,7 @@ export default function SpotEditOverlay({
           position: "absolute",
           inset: 0,
           pointerEvents: "none",
-          zIndex: 45,
+          zIndex: 50,
         }}
       >
         {resizeFrames}

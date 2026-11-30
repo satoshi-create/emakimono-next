@@ -5,6 +5,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -24,7 +25,13 @@ import {
   subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
+  subscribeSaveSuccess,
 } from "./spotPinsEditStore";
+import {
+  mapPanoramaCoordToStrip,
+  percentFromPointerInEditLayer,
+  resolveImageSliceStripBounds,
+} from "./spotEditGeometry";
 
 function isQuizEditSpot(spot) {
   return Boolean(
@@ -73,6 +80,7 @@ export function useSpotPinsEditor({
   const [dragOverrides, setDragOverrides] = useState({});
   const [draggingSpotId, setDraggingSpotId] = useState(null);
   const [resizingSpotId, setResizingSpotId] = useState(null);
+  const [activeSpotId, setActiveSpotId] = useState(null);
   const draggingRef = useRef(null);
   const suppressClickRef = useRef(false);
   const [, pendingBump] = useState(0);
@@ -122,6 +130,24 @@ export function useSpotPinsEditor({
     return subscribeDiscard(fn);
   }, [isEditMode, editSlug, effectiveSliceIndex]);
 
+  useEffect(() => {
+    if (!isEditMode || !editSlug) return undefined;
+    const normalized = String(editSlug).trim().replace(/-/g, "_");
+    const fn = (slug, spotIds) => {
+      if (slug !== normalized && slug !== editSlug) return;
+      setDragOverrides((prev) => {
+        if (!spotIds?.length) return {};
+        const next = { ...prev };
+        for (const id of spotIds) {
+          delete next[id];
+        }
+        return next;
+      });
+      pendingBump((n) => n + 1);
+    };
+    return subscribeSaveSuccess(fn);
+  }, [isEditMode, editSlug]);
+
   // スライス上の既存 spotId をストアに登録（追加・削除の差分管理の基準）。
   useEffect(() => {
     if (isPanorama || !editSlug || !Number.isInteger(effectiveSliceIndex)) {
@@ -156,8 +182,34 @@ export function useSpotPinsEditor({
         getPendingUpdatesForSlug(String(editSlug).trim().replace(/-/g, "_"))
       : undefined;
 
+  const activeQuizTargetIds = new Set();
+  if (isEditMode && pendingBySpot) {
+    for (const [spotId, patch] of pendingBySpot.entries()) {
+      if (patch?.quizQuestionId && patch.clearTarget !== true) {
+        activeQuizTargetIds.add(String(patch.quizQuestionId));
+      }
+      if (
+        patch?.quizQuestionId &&
+        patch.clearTarget !== true &&
+        spotId.startsWith("quiz_target_")
+      ) {
+        activeQuizTargetIds.add(String(patch.quizQuestionId));
+      }
+    }
+  }
+
   const baseMerged = [
-    ...(spots || []),
+    ...(spots || []).filter((s) => {
+      if (!isEditMode || editModeType !== "quiz" || !s?.quizQuestionId) {
+        return true;
+      }
+      const qid = String(s.quizQuestionId);
+      const canonicalId = `quiz_target_${qid}`;
+      if (!activeQuizTargetIds.has(qid)) return true;
+      if (s.id === canonicalId) return true;
+      if (pendingBySpot?.has(canonicalId)) return false;
+      return true;
+    }),
     ...addedForSlice.map((a) => ({
       id: a.spotId,
       name: a.name,
@@ -254,27 +306,99 @@ export function useSpotPinsEditor({
             quizQuestionId: quizId,
           }
         : { ...spot, ...(quizId ? { quizQuestionId: quizId } : {}) };
+
+      const override = dragOverrides[spot.id];
+      const stripBounds =
+        next.stripBounds ??
+        spot.stripBounds ??
+        (!isPanorama &&
+        Number.isInteger(effectiveSliceIndex) &&
+        Array.isArray(emakis)
+          ? resolveImageSliceStripBounds(
+              emakis,
+              effectiveSliceIndex,
+              readingDirection,
+            )
+          : undefined);
+
+      const quizOnSlice =
+        !isPanorama && isEditMode && isQuizEditSpot(next);
+      const mapPanoramaSourceToStrip =
+        !override &&
+        stripBounds?.spanPct &&
+        Number.isFinite(next.x) &&
+        (isPanorama || quizOnSlice);
+
+      if (mapPanoramaSourceToStrip) {
+        const panoSource =
+          isPanorama && patch && Number.isFinite(patch.x)
+            ? { x: patch.x, y: patch.y, rect: patch.rect }
+            : { x: next.x, y: next.y, rect: next.rect };
+        const displayed = mapPanoramaCoordToStrip(panoSource, stripBounds, {
+          includeRightEdge: true,
+          skipPanoramaBoundsCheck: isPanorama,
+        });
+        if (!displayed) {
+          if (quizOnSlice) return null;
+        } else {
+          next = {
+            ...next,
+            x: displayed.x,
+            y: displayed.y,
+            ...(displayed.rect ? { rect: displayed.rect } : {}),
+          };
+        }
+      }
+
+      if (stripBounds?.spanPct) {
+        next = { ...next, stripBounds };
+      }
+
       if (isEditMode && editModeType === "quiz" && isQuizEditSpot(next)) {
         next = { ...next, hidden: false, clearTarget: false };
       }
       return next;
-    });
+    })
+    .filter(Boolean);
 
-  // レイヤ矩形内の client 座標をスライス % に丸める（ドラッグ・配置の共通変換）。
+  const stripBoundsForPointer = useMemo(() => {
+    if (!isPanorama) {
+      if (
+        !Number.isInteger(effectiveSliceIndex) ||
+        !Array.isArray(emakis)
+      ) {
+        return null;
+      }
+      return resolveImageSliceStripBounds(
+        emakis,
+        effectiveSliceIndex,
+        readingDirection,
+      );
+    }
+    const withBounds = (spots || []).find(
+      (s) => s?.stripBounds && Number.isFinite(s.stripBounds.spanPct),
+    );
+    return withBounds?.stripBounds ?? null;
+  }, [isPanorama, spots, emakis, effectiveSliceIndex, readingDirection]);
+
   const percentFromPointer = useCallback(
-    (clientX, clientY) => {
-      const layer = layerRef.current;
-      if (!layer) return null;
-      const rect = layer.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const x = ((clientX - rect.left) / rect.width) * 100;
-      const y = ((clientY - rect.top) / rect.height) * 100;
-      return {
-        x: Math.round(Math.min(250, Math.max(-150, x)) * 10) / 10,
-        y: Math.round(Math.min(250, Math.max(-150, y)) * 10) / 10,
-      };
-    },
-    [layerRef],
+    (clientX, clientY) =>
+      percentFromPointerInEditLayer({
+        clientX,
+        clientY,
+        layerEl: layerRef.current,
+        isPanorama,
+        readingDirection,
+        stripBounds: stripBoundsForPointer ?? undefined,
+        zoomScale,
+      }),
+    [
+      isPanorama,
+      layerRef,
+      readingDirection,
+      stripBoundsForPointer,
+      zoomScale,
+    ],
   );
 
   const percentFromPointerEvent = useCallback(
@@ -295,7 +419,7 @@ export function useSpotPinsEditor({
     if (!(target instanceof Element)) return true;
     return Boolean(
       target.closest(
-        '[role="dialog"], [data-spot-edit-rect], [data-spot-edit-anchor], [data-spot-pin]',
+        '[role="dialog"], [data-spot-edit-rect], [data-spot-edit-anchor], [data-spot-resize-handle], [data-spot-pin]',
       ),
     );
   }, []);
@@ -323,6 +447,7 @@ export function useSpotPinsEditor({
         });
         console.groupEnd();
       }
+      setActiveSpotId(null);
       setPlaceDraft({ x: pos.x, y: pos.y });
     },
     [
@@ -348,12 +473,13 @@ export function useSpotPinsEditor({
     [commitPlaceDraftFromPointer],
   );
 
-  /** 全画面ヒット面用（e.target チェックなし） */
   const handlePlaceSurfacePointerDown = useCallback(
     (e) => {
+      if (isBlockedPlaceTarget(e.target)) return;
+      e.stopPropagation();
       commitPlaceDraftFromPointer(e);
     },
-    [commitPlaceDraftFromPointer],
+    [commitPlaceDraftFromPointer, isBlockedPlaceTarget],
   );
 
   const handleDeleteSpot = useCallback(
@@ -484,7 +610,7 @@ export function useSpotPinsEditor({
 
   // ドラッグまたは配置ドラフト中はピン層を前面に（ズーム下でも操作可能に）。
   const layerNeedsFront =
-    draggingSpotId != null || placeDraft != null;
+    draggingSpotId != null || resizingSpotId != null || placeDraft != null;
 
   return {
     mergedSpots,
@@ -497,7 +623,10 @@ export function useSpotPinsEditor({
     draggingSpotId,
     resizingSpotId,
     setResizingSpotId,
+    activeSpotId,
+    setActiveSpotId,
     layerNeedsFront,
+    stripBoundsForPointer,
     percentFromPointer,
     handleLayerPointerDown,
     handlePlaceSurfacePointerDown,

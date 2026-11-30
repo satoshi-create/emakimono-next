@@ -19,9 +19,8 @@ import {
 import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
 import { runAfterPaint } from "@/utils/runAfterPaint";
 import {
-  getPendingQuizTargetForQuestion,
-  getSavedQuizTargetForQuestion,
   normalizeEditSlug,
+  resolveEffectiveQuizQuestionTarget,
   subscribePendingUpdates,
 } from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
 
@@ -234,32 +233,16 @@ export default function useEmakiQuizController({
     (linkId, spotId, currentQuestion) => {
       stopPlayMode();
       setQuizUi("minimized");
-      let target = currentQuestion?.target;
-      if (
-        process.env.NODE_ENV === "development" &&
-        editSlug &&
-        currentQuestion?.id
-      ) {
-        const pendingTarget = getPendingQuizTargetForQuestion(
-          editSlug,
-          currentQuestion.id,
-        );
-        if (pendingTarget === null) {
-          target = undefined;
-        } else if (pendingTarget) {
-          target = { ...(target || {}), ...pendingTarget };
-        } else {
-          const savedTarget = getSavedQuizTargetForQuestion(
-            editSlug,
-            currentQuestion.id,
-          );
-          if (savedTarget === null) {
-            target = undefined;
-          } else if (savedTarget) {
-            target = { ...(target || {}), ...savedTarget };
-          }
-        }
-      }
+      const effective =
+        editSlug && currentQuestion?.id
+          ? resolveEffectiveQuizQuestionTarget(
+              editSlug,
+              currentQuestion.id,
+              currentQuestion.target,
+            )
+          : currentQuestion?.target;
+      let target =
+        effective === null ? undefined : effective ?? currentQuestion?.target;
       const hasPanoramaTarget =
         target &&
         Number.isFinite(target.x) &&

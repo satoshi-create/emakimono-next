@@ -204,5 +204,12 @@ export function hasQuizTargetCoords(target) {
 export function isQuizQuestionSceneJumpable(question) {
   if (!question) return false;
   if (question.jump) return true;
-  return hasQuizTargetCoords(question.target);
+  if (hasQuizTargetCoords(question.target)) return true;
+  const t = question.target;
+  return Boolean(
+    t &&
+      typeof t === "object" &&
+      Number.isFinite(t.x) &&
+      Number.isFinite(t.y),
+  );
 }

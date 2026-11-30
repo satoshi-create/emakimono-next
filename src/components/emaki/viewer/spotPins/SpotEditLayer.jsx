@@ -132,6 +132,9 @@ export default function SpotEditLayer({
     handleLayerPointerDown,
     handlePlaceSurfacePointerDown,
     getPinEditHandlers,
+    activeSpotId,
+    setActiveSpotId,
+    stripBoundsForPointer,
   } = useSpotPinsEditor({
     isEditMode,
     isPanorama,
@@ -190,7 +193,7 @@ export default function SpotEditLayer({
           position: "absolute",
           inset: 0,
           overflow: "visible",
-          zIndex: placeModeOn ? 58 : layerNeedsFront ? 56 : 55,
+          zIndex: placeModeOn ? 58 : layerNeedsFront ? 57 : 55,
           ...(placeModeOn
             ? { pointerEvents: "auto", cursor: "crosshair" }
             : { pointerEvents: "auto" }),
@@ -208,7 +211,7 @@ export default function SpotEditLayer({
             style={{
               position: "absolute",
               inset: 0,
-              zIndex: 1,
+              zIndex: 0,
               cursor: "crosshair",
               pointerEvents: "auto",
             }}
@@ -374,6 +377,7 @@ export default function SpotEditLayer({
           dragOverrides={dragOverrides}
           setDragOverrides={setDragOverrides}
           layerRef={layerRef}
+          stripBoundsForPointer={stripBoundsForPointer}
           masterSpots={masterSpots}
           placedSpotIds={getPlacedSpotIdsForSlug(editSlug)}
           percentFromPointer={percentFromPointer}
@@ -388,6 +392,8 @@ export default function SpotEditLayer({
           }
           emakis={data?.emakis}
           spotLabel={spotLabel}
+          activeSpotId={activeSpotId}
+          setActiveSpotId={setActiveSpotId}
         />
       </div>
     </>

@@ -4,6 +4,7 @@ import { mergePendingUpdate } from "./spotPinsEditStore";
 import {
   buildSpotCommitPayload,
   computeBottomRightResize,
+  editLayerUsesStripLocalPercent,
   isPanoramaSpot,
 } from "./spotEditGeometry";
 
@@ -29,6 +30,8 @@ export function useSpotDragResize({
   dragOverrides,
   setDragOverrides,
   setResizingSpotId,
+  layerRef,
+  stripBoundsForPointer,
 }) {
   const anchorDraggingRef = useRef(null);
   const rectFrameDraggingRef = useRef(null);
@@ -53,6 +56,14 @@ export function useSpotDragResize({
     (spot, { px, py, saveRect, mode, manualBadgePos, badgeCommit }) => {
       const badgePosSnapshot =
         dragOverrides[spot.id]?.badgePos ?? spot.badgePos ?? null;
+      const stripBounds =
+        spot?.stripBounds ?? stripBoundsForPointer ?? undefined;
+      const inputIsStripLocalPercent = editLayerUsesStripLocalPercent(
+        layerRef?.current,
+        { isPanorama, stripBounds },
+      );
+      const commitStripBounds =
+        spot?.stripBounds ?? stripBoundsForPointer ?? undefined;
       const { patch, dragOverride } = buildSpotCommitPayload({
         spot,
         sliceIndex,
@@ -63,6 +74,8 @@ export function useSpotDragResize({
         manualBadgePos: Boolean(manualBadgePos),
         badgePosSnapshot,
         mode,
+        inputIsStripLocalPercent,
+        stripBounds: commitStripBounds,
         badgeCommit: badgeCommit ?? "manual",
       });
       setDragOverrides((prev) => ({
@@ -74,7 +87,15 @@ export function useSpotDragResize({
       }));
       mergePendingUpdate(editSlug, spot.id, patch);
     },
-    [dragOverrides, editSlug, isPanorama, setDragOverrides, sliceIndex],
+    [
+      dragOverrides,
+      editSlug,
+      isPanorama,
+      layerRef,
+      setDragOverrides,
+      sliceIndex,
+      stripBoundsForPointer,
+    ],
   );
 
   const releaseDrag = useCallback(
