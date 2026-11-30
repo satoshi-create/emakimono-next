@@ -1,4 +1,11 @@
-import { unmapStripCoordToPanorama } from "@/hooks/emaki/usePanoramaSpots";
+import {
+  buildPanoramaLayout,
+  getSliceStripBounds,
+  panoramaPercentToStripLocalWithBounds,
+  panoramaXInStripBounds,
+  stripLayerPercentToPanoramaPercent,
+  stripLocalPercentToPanoramaPercent,
+} from "@/libs/viewer/emakiCameraEngine";
 
 const DEBUG_COORD_SYNC = false;
 function logCoordSync(tag, ...args) {
@@ -108,38 +115,9 @@ export function resolveImageSliceStripBounds(
   emakiSliceIndex,
   readingDirection = "rtl",
 ) {
-  const list = Array.isArray(emakis) ? emakis : [];
-  const imageEntries = [];
-  list.forEach((item, emakiIndex) => {
-    if (item?.cat === "image") {
-      const w =
-        Number.isFinite(Number(item.srcWidth)) && Number(item.srcWidth) > 0
-          ? Number(item.srcWidth)
-          : 1;
-      imageEntries.push({ emakiIndex, width: w });
-    }
-  });
-  if (
-    imageEntries.length === 0 ||
-    !Number.isInteger(emakiSliceIndex)
-  ) {
-    return null;
-  }
-  const totalWidth = imageEntries.reduce((sum, e) => sum + e.width, 0) || 1;
-  const isLtr = readingDirection === "ltr";
-  let acc = 0;
-  for (const entry of imageEntries) {
-    const spanPct = (entry.width / totalWidth) * 100;
-    if (entry.emakiIndex === emakiSliceIndex) {
-      const leftPct = isLtr ? acc : 100 - acc - spanPct;
-      return {
-        leftPct: round2(leftPct),
-        spanPct: round2(spanPct),
-      };
-    }
-    acc += spanPct;
-  }
-  return null;
+  if (!Number.isInteger(emakiSliceIndex)) return null;
+  const layout = buildPanoramaLayout(emakis, readingDirection);
+  return getSliceStripBounds(layout, emakiSliceIndex);
 }
 
 /**
@@ -167,26 +145,18 @@ export function quizPlacementStripToPanorama(
     Number.isFinite(stripBounds.leftPct)
   ) {
     out = panoramaStorePatch(stripX, stripY, rectObj, { stripBounds });
-  } else if (isPanorama && readingDirection !== "ltr") {
-    const rect =
-      rectObj != null
-        ? { w: round2(rectObj.w), h: round2(rectObj.h) }
-        : undefined;
-    out = {
-      x: round2(100 - stripX),
-      y: round2(stripY),
-      ...(rect ? { rect } : {}),
-    };
   } else {
+    const base = stripLayerPercentToPanoramaPercent(
+      stripX,
+      stripY,
+      readingDirection,
+      { isFullWidthPanorama: isPanorama },
+    );
     const rect =
       rectObj != null
         ? { w: round2(rectObj.w), h: round2(rectObj.h) }
         : undefined;
-    out = {
-      x: round2(stripX),
-      y: round2(stripY),
-      ...(rect ? { rect } : {}),
-    };
+    out = { ...base, ...(rect ? { rect } : {}) };
   }
   logCoordSync("COORD_GEOM:quizPlacementStripToPanorama:out", out);
   return out;
@@ -196,17 +166,8 @@ export function quizPlacementStripToPanorama(
  * パノラマ x% が stripBounds の水平レンジに属するか（クランプ前判定）。
  * includeRightEdge: 最終スライス右端（x === rightPct）を含める。
  */
-export function panoramaXBelongsToStrip(panoramaX, stripBounds, { includeRightEdge = false } = {}) {
-  if (!stripBounds || !Number.isFinite(stripBounds.spanPct) || !Number.isFinite(stripBounds.leftPct)) {
-    return false;
-  }
-  if (!Number.isFinite(panoramaX)) return false;
-  const leftPct = stripBounds.leftPct;
-  const rightPct = leftPct + stripBounds.spanPct;
-  if (includeRightEdge) {
-    return panoramaX >= leftPct && panoramaX <= rightPct;
-  }
-  return panoramaX >= leftPct && panoramaX < rightPct;
+export function panoramaXBelongsToStrip(panoramaX, stripBounds, options = {}) {
+  return panoramaXInStripBounds(panoramaX, stripBounds, options);
 }
 
 /** 全巻パノラマ % → 当該スライス内ローカル %（表示・赤枠描画用） */
@@ -235,7 +196,6 @@ export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds, options = {
     });
     return passthrough;
   }
-  const { leftPct, spanPct } = stripBounds;
   if (
     !skipPanoramaBoundsCheck &&
     !allowOutOfStripClamp &&
@@ -246,20 +206,19 @@ export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds, options = {
     logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true, panoramaX: x });
     return null;
   }
-  const stripX = ((x - leftPct) / spanPct) * 100;
-  const stripRect =
-    rect != null
-      ? {
-          ...rect,
-          ...(Number.isFinite(rect.w)
-            ? { w: round2((rect.w / spanPct) * 100) }
-            : {}),
-        }
-      : undefined;
-  const localY = round2(Math.max(0, Math.min(100, y)));
-  let localX = round2(stripX);
+  const core = panoramaPercentToStripLocalWithBounds(x, y, stripBounds, rect);
+  if (!core) {
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true });
+    return null;
+  }
+  let localX = core.localX;
+  let localY = core.localY;
+  const stripRect = core.rect;
   if (!allowOutOfStripClamp && (localX < 0 || localX > 100)) {
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true, localX, stripX });
+    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", {
+      rejected: true,
+      localX,
+    });
     return null;
   }
   localX = round2(Math.max(0, Math.min(100, localX)));
@@ -281,9 +240,10 @@ export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds, options = {
 /** stripBounds あり旧パノラマのみ unmap。panels 系は strip % を round2 でそのまま保存 */
 export function panoramaStorePatch(px, py, rectObj, spot) {
   if (spot?.stripBounds && Number.isFinite(spot.stripBounds.spanPct)) {
-    const unmapped = unmapStripCoordToPanorama(
-      { x: px, w: rectObj?.w },
+    const unmapped = stripLocalPercentToPanoramaPercent(
+      px,
       spot.stripBounds,
+      rectObj?.w,
     );
     const fullX = Math.max(0, Math.min(100, round1(unmapped.x)));
     const fullY = Math.max(0, Math.min(100, round1(py)));

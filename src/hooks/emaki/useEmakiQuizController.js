@@ -325,6 +325,8 @@ export default function useEmakiQuizController({
         window.setTimeout(() => {
           const deep = resolveSpotDeepLink(data.emakis, spotId);
           if (!deep) return;
+          const readingDirection =
+            data?.readingDirection === "ltr" ? "ltr" : "rtl";
           zoomToSlicePercentRef?.current?.({
             sliceIndex: deep.sliceIndex,
             centerX: deep.centerX,
@@ -332,6 +334,7 @@ export default function useEmakiQuizController({
             targetScale: deep.targetScale ?? 4.6,
             rectW: deep.rectW,
             rectH: deep.rectH,
+            readingDirection,
           });
         }, 300);
       }

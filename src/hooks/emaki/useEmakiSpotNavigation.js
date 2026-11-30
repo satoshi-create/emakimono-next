@@ -6,6 +6,12 @@ import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { isSpotGuideScroll } from "@/utils/isByobuScroll";
 import { buildPanoramaSpots } from "@/hooks/emaki/usePanoramaSpots";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
+import {
+  buildPanoramaLayout,
+  findSliceByPanoramaU,
+  panoramaPercentToUV,
+  panoramaUVToSlicePercent,
+} from "@/libs/viewer/emakiCameraEngine";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -56,91 +62,53 @@ export function resolvePanoramaCoordToSlice(
   readingDirection = "rtl",
 ) {
   const list = Array.isArray(emakis) ? emakis : [];
-  const imageEntries = [];
-  list.forEach((item, emakisIndex) => {
-    if (item && item.cat === "image") {
-      const width =
-        Number.isFinite(Number(item.srcWidth)) && Number(item.srcWidth) > 0
-          ? Number(item.srcWidth)
-          : 1;
-      imageEntries.push({ emakisIndex, item, width });
-    }
-  });
-  if (
-    imageEntries.length === 0 ||
-    !Number.isFinite(panoramaX) ||
-    !Number.isFinite(panoramaY)
-  ) {
+  if (!Number.isFinite(panoramaX) || !Number.isFinite(panoramaY)) {
     return null;
   }
 
-  const totalWidth =
-    imageEntries.reduce((sum, e) => sum + e.width, 0) || 1;
+  const layout = buildPanoramaLayout(list, readingDirection);
+  if (!layout.slices?.length) return null;
 
-  const isLtr = readingDirection === "ltr";
   const clampedX = Math.max(0, Math.min(100, panoramaX));
+  const uv = panoramaPercentToUV(
+    { x: clampedX, y: panoramaY },
+    readingDirection,
+  );
+  const split = panoramaUVToSlicePercent(layout, uv);
+  if (!split) return null;
 
-  let accPercent = 0;
-  let imageSliceIndex = imageEntries.length - 1;
-  let emakisIndex = imageEntries[imageSliceIndex].emakisIndex;
-  let localX = 50;
-  let targetLeftPct = null;
-  let targetSpanPct = null;
-
-  for (let i = 0; i < imageEntries.length; i += 1) {
-    const sliceSpanPercent = (imageEntries[i].width / totalWidth) * 100;
-    const leftPct = isLtr ? accPercent : 100 - accPercent - sliceSpanPercent;
-    const rightPct = leftPct + sliceSpanPercent;
-    const isLast = i === imageEntries.length - 1;
-    if (
-      (clampedX >= leftPct && clampedX < rightPct) ||
-      (isLast && clampedX >= leftPct)
-    ) {
-      imageSliceIndex = i;
-      emakisIndex = imageEntries[i].emakisIndex;
-      targetLeftPct = leftPct;
-      targetSpanPct = sliceSpanPercent;
-      const offsetFromSliceLeft = clampedX - leftPct;
-      const ratioFromLeft =
-        sliceSpanPercent > 0 ? offsetFromSliceLeft / sliceSpanPercent : 0.5;
-      localX = Math.max(
-        0,
-        Math.min(100, Math.round(ratioFromLeft * 1000) / 10),
-      );
-      break;
-    }
-    accPercent += sliceSpanPercent;
-  }
-
+  const panoSlice = findSliceByPanoramaU(layout, uv.u);
+  const emakisIndex = split.emakiIndex;
   const slice = list[emakisIndex];
   const navLinkId =
     typeof slice?.linkId === "number" ? slice.linkId : emakisIndex;
   const linkId = `scene-${emakisIndex}`;
+  const offsetPercent = scrollOffsetPercentFromCenterX(
+    split.localX,
+    readingDirection,
+  );
 
-  const localY = Math.max(0, Math.min(100, Math.round(panoramaY * 100) / 100));
-
-  const offsetPercent = scrollOffsetPercentFromCenterX(localX, readingDirection);
   const jumpSlicePayload = {
     sliceIndex: emakisIndex,
     emakisIndex,
-    imageSliceIndex,
+    imageSliceIndex: split.imageSliceIndex,
     linkId,
     navLinkId,
-    centerX: localX,
-    centerY: localY,
-    localX,
-    localY,
+    centerX: split.localX,
+    centerY: split.localY,
+    localX: split.localX,
+    localY: split.localY,
     offsetPercent,
   };
   logDebug("JUMP_2_SLICE", {
-    emakisTotalWidth: totalWidth,
-    imageSliceCount: imageEntries.length,
+    emakisTotalWidth: layout.totalLogicalWidth,
+    imageSliceCount: layout.slices.length,
     panoramaX: clampedX,
     panoramaY,
-    imageSliceIndex,
+    imageSliceIndex: split.imageSliceIndex,
     emakisIndex,
-    leftPct: targetLeftPct,
-    spanPct: targetSpanPct,
+    leftPct: panoSlice?.leftPct,
+    spanPct: panoSlice?.spanPct,
     resolved: jumpSlicePayload,
   });
   return jumpSlicePayload;

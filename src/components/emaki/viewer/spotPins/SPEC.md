@@ -67,7 +67,7 @@ graph TD
 | **状態（SSOT）** | `spotPinsEditStore.js` | 未保存差分（`pendingUpdates`）、配置モード（`placeMode`）、編集種別 `editModeType: "spot" \| "quiz"`、直近配置クリック（`lastPlaceClick`）を slug 単位で保持・Pub-Sub 通知。API 通信は持たない | `getEditModeType`, `setEditModeType`, `ensurePlaceModeOnEditEnter`, `reportPlaceClick`, `registerQuizTargetPlacement`, `mergePendingUpdate`, … |
 | **API 保存** | `spotPinsSaveClient.js` | pending を spot / quiz に分割し `POST`、成功時 `clearPendingForSlug`。開発時は `console.groupCollapsed('[spotPinsSave]')` と JSON 相対パスを出力 | `savePendingUpdatesToApi`, `scrollMetadataJsonPath`, `quizManagedJsonPath` |
 | **計算・定数** | `spotPinsGeometry.js` | バッジ余白、エッジマージン、スライス画像名抽出、フォールバックオフセット、slug 解決、transform-origin | `BADGE_GAP`, `EDGE_MARGIN`, `extractSliceImageName`, `fallbackOffset`, `getSlugFromPath`, `transformOriginFor` |
-| **編集ジオメトリ** | `spotEditGeometry.js` | 編集専用の座標変換・右下リサイズ（左上固定）・パノラマ保存パッチ組み立て | `computeBottomRightResize`, `panoramaStorePatch`, `buildSpotCommitPayload`, `resolveCrossSliceTarget` |
+| **編集ジオメトリ** | `spotEditGeometry.js` | 編集専用のリサイズ・保存パッチ組み立て。**パノラマ↔スライス % 変換は `emakiCameraEngine` に委譲** | `computeBottomRightResize`, `panoramaStorePatch`, `buildSpotCommitPayload`, `resolveCrossSliceTarget` |
 | **編集ポインタ** | `useSpotDragResize.js` | 十字／枠ドラッグの掴みオフセット、リサイズ、ドロップ時 `commitSpotTransform` → `mergePendingUpdate` | `useSpotDragResize`, `makeAnchorHandlers`, `makeRectFrameHandlers`, `makeResizeHandlers` |
 | **設定リゾルバ** | `resolveScrollSpotConfig.js` | `data` から `usePanoramaStrip` / `masterSpots` / `getSpotKindClass` を解決。ビューア親はここだけ import する | `resolveScrollSpotConfig(data)` |
 | **プリセット（洛中洛外のみ）** | `rakuchuSpotPreset.js` | 洛中洛外向け名所マスター・種別スタイル。`resolveScrollSpotConfig` 経由でのみ `SpotPins` へ届く | `DEFAULT_SPOT_MASTERS`, `getRakuchuSpotKindClass` |
@@ -239,5 +239,5 @@ const { isEditSpotsMode } = useSpotEditQueryMode();
 |------|------|
 | **右下リサイズ** | 枠の左上（中心 − 半幅/半高）を固定。`minW` はパノラマ 0.3%・通常 2%、`minH` 1.5%。右下ハンドルはポインタに 1:1 追従（中心基準 2 倍伸びは廃止）。 |
 | **枠・十字移動** | ポインタダウン時の `(pointer − spot中心)` をオフセット保持し、ドラッグ中も枠がカーソル下に飛ばない。 |
-| **パノラマ保存** | `spot.stripBounds` がある旧パノラマのみ `unmapStripCoordToPanorama`。`panels` 全体ストリップ（バイユー等）は strip % を `round2` でそのまま `pendingUpdates` / `dragOverrides` に保存。 |
+| **パノラマ保存** | `spot.stripBounds` ありは `stripLocalPercentToPanoramaPercent`（`emakiCameraEngine`）。全幅 RTL ストリップは `stripLayerPercentToPanoramaPercent`。表示側は `panoramaPercentToStripLocalWithBounds` / `buildPanoramaLayout`+`getSliceStripBounds`。`panels` 系は strip % を `round2` でそのまま保存。 |
 | **確定** | `onPointerUp` の patch 生成は `buildSpotCommitPayload` → `commitSpotTransform` に一元化。 |

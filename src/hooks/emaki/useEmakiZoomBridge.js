@@ -18,6 +18,14 @@ import {
   ZOOM_STRIP_MIN_SLICES_BYOBU,
 } from "@/libs/constants/viewerPlayback";
 import { findSceneIndexAtViewportCenter } from "@/utils/emakiSceneDom";
+import {
+  buildPanoramaLayout,
+  computeContentPanYFromV,
+  computeFitScaleFromRectPercent,
+  findSliceByEmakiIndex,
+  panoramaUToStripXContentPx,
+  slicePercentToPanoramaUV,
+} from "@/libs/viewer/emakiCameraEngine";
 
 // =============================================================================
 // デバッグスイッチ
@@ -303,6 +311,17 @@ export default function useEmakiZoomBridge({
       const rowH = measuredHeight;
       const cx = Number.isFinite(centerX) ? centerX : 50;
       const cy = Number.isFinite(centerY) ? centerY : 50;
+      const readingRd = scrollLtr ? "ltr" : "rtl";
+      const layout = buildPanoramaLayout(data?.emakis ?? [], readingRd);
+      const targetUV = slicePercentToPanoramaUV(layout, {
+        emakiIndex: rawIdx,
+        x: cx,
+        y: cy,
+      });
+      const initialPanY = computeContentPanYFromV(
+        targetUV?.v ?? cy / 100,
+        measuredHeight
+      );
 
       if (rowH > 0 && items?.length) {
         for (let i = 0; i < items.length; i += 1) {
@@ -310,7 +329,12 @@ export default function useEmakiZoomBridge({
         }
       }
 
-      if (rowH > 0 && items?.length && Number.isFinite(centerIndex)) {
+      if (
+        rowH > 0 &&
+        items?.length &&
+        Number.isFinite(centerIndex) &&
+        targetUV
+      ) {
         const { from, to } = computeZoomStripRange(
           items,
           centerIndex,
@@ -324,38 +348,36 @@ export default function useEmakiZoomBridge({
         for (let i = from; i <= to; i += 1) {
           stripWidth += renderedSliceWidth(items[i]);
         }
-        let offsetFromStripStart = 0;
-        if (scrollLtr) {
-          for (let i = from; i < centerIndex; i += 1) {
-            offsetFromStripStart += renderedSliceWidth(items[i]);
+        const fromSlice = findSliceByEmakiIndex(layout, from);
+        const toSlice = findSliceByEmakiIndex(layout, to);
+        if (fromSlice && toSlice && stripWidth > 0) {
+          const stripRange = {
+            stripWidthPx: stripWidth,
+            stripHeightPx: rowH,
+            uStripStart: fromSlice.uStart,
+            uStripEnd: toSlice.uEnd,
+          };
+          let xFromStripStart = panoramaUToStripXContentPx(
+            targetUV.u,
+            stripRange
+          );
+          // ZoomLayer strip は RTL 時 row-reverse のため u→x を左右反転
+          if (!scrollLtr) {
+            xFromStripStart = stripWidth - xFromStripStart;
           }
-        } else {
-          for (let i = centerIndex + 1; i <= to; i += 1) {
-            offsetFromStripStart += renderedSliceWidth(items[i]);
-          }
+          initialPanX = stripWidth / 2 - xFromStripStart;
         }
-        const sliceW = renderedSliceWidth(items[centerIndex]);
-        const xFromStripStart = offsetFromStripStart + sliceW * (cx / 100);
-        initialPanX = stripWidth / 2 - xFromStripStart;
       }
 
-      const initialPanY = -measuredHeight * ((cy - 50) / 100);
-
-      // ターゲット枠の広さ（w%, h%）から画面内に80%の余白で収まる最適倍率を自動算出
       const rw = Number(rectW ?? targetRect?.w);
       const rh = Number(rectH ?? targetRect?.h);
-      let fitScale;
-      if (Number.isFinite(rh) && rh > 0) {
-        const fitY = 80 / rh;
-        const fitX =
-          Number.isFinite(rw) && rw > 0 && totalFullWidthPx > 0 && measuredWidth > 0
-            ? (measuredWidth * 0.8) / (totalFullWidthPx * (rw / 100))
-            : Infinity;
-        const rawFit = Math.min(fitX, fitY);
-        if (Number.isFinite(rawFit)) {
-          fitScale = Math.max(1.2, Math.min(5.5, Math.round(rawFit * 10) / 10));
-        }
-      }
+      const fitScale = computeFitScaleFromRectPercent(
+        rw,
+        rh,
+        measuredWidth,
+        measuredHeight,
+        totalFullWidthPx
+      );
 
       const startScale =
         typeof fitScale === "number"
@@ -389,6 +411,7 @@ export default function useEmakiZoomBridge({
       articleRef,
       entryContainerRef,
       data?.readingDirection,
+      data?.emakis,
     ]
   );
 
