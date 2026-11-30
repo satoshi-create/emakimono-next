@@ -111,10 +111,11 @@ function buildScrollPanelsMap() {
 
 const scrollPanelsMap = buildScrollPanelsMap();
 
-function panelEmbroideredMark(panel) {
+function panelDisplayId(panel) {
   const mark = panel?.embroidered_mark;
   if (mark != null && String(mark).trim() !== "") return String(mark).trim();
   if (panel?.panel_number != null) return String(panel.panel_number);
+  if (panel?.id != null && panel.id !== "") return String(panel.id);
   return "";
 }
 
@@ -174,10 +175,10 @@ function maybeAppendPanelRange(titleen, chapter, textField, titleValue, panelsOv
 
   const sorted = [...chapterPanels].sort(
     (a, b) =>
-      Number(a.panel_number ?? a.id ?? 0) - Number(b.panel_number ?? b.id ?? 0)
+      Number(a.id ?? a.panel_number ?? 0) - Number(b.id ?? b.panel_number ?? 0)
   );
-  const first = panelEmbroideredMark(sorted[0]);
-  const last = panelEmbroideredMark(sorted[sorted.length - 1]);
+  const first = panelDisplayId(sorted[0]);
+  const last = panelDisplayId(sorted[sorted.length - 1]);
   if (!first) return titleValue;
 
   if (titleAlreadyHasPanelRange(titleValue, first, last || first, textField)) {

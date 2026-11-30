@@ -21,6 +21,7 @@ export function usePolaroidChapterMetadata({
   titleEn = "",
   scrollTitleEn = "",
   isEn = false,
+  data,
 }) {
   const currentLinkId = currentScene?.linkId ?? 0;
 
@@ -73,7 +74,8 @@ export function usePolaroidChapterMetadata({
           scrollTitle,
           ekotoba.chapter,
           isEn ? "titleen" : "title",
-          ekotoba.genji_chapter
+          ekotoba.genji_chapter,
+          data?.panels
         );
         if (typeof rawTitle === "string") {
           chapterTitleStr = rawTitle.trim();
@@ -84,7 +86,7 @@ export function usePolaroidChapterMetadata({
     return {
       resolvedChapterTitle: safeString(chapterTitleStr),
     };
-  }, [scenes, currentLinkId, scrollId, scrollTitle, isEn]);
+  }, [scenes, currentLinkId, scrollId, scrollTitle, isEn, data?.panels]);
 
   const rawTitleEn =
     safeString(titleen) ||

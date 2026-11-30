@@ -10,8 +10,6 @@ export interface BayeuxInscriptionSpot {
 
 export interface BayeuxPanelItem {
   id: number;
-  panel_number?: number;
-  /** 開始・終了スライス番号（JSON  import は number[] になるためタプルではなく配列） */
   slice_range?: number[];
   [key: string]: unknown;
 }
@@ -23,14 +21,14 @@ export interface BayeuxPanelsAndInscriptions {
   inscriptions?: BayeuxInscriptionSpot[];
 }
 
-/** メタ JSON と場面解説 JSON を結合し、slice_range に基づいて画像スライスの panel_id / panel_number を同期する */
+/** メタ JSON と場面解説 JSON を結合し、slice_range に基づいて画像スライスの panel_id を同期する */
 export function mergeBayeuxScrollMetadata(
   data: EmakiMetadata,
   extra: BayeuxPanelsAndInscriptions
 ): EmakiMetadata {
   const sliceToPanelId = new Map<number, number>();
   for (const p of extra.panels ?? []) {
-    const pid = Number(p.id ?? p.panel_number);
+    const pid = Number(p.id);
     const range = p.slice_range;
     if (!Number.isFinite(pid) || !Array.isArray(range) || range.length < 2) continue;
     for (let s = Number(range[0]); s <= Number(range[1]); s++) {
@@ -47,7 +45,6 @@ export function mergeBayeuxScrollMetadata(
     return {
       ...item,
       panel_id: mappedId,
-      panel_number: mappedId,
     };
   });
 
