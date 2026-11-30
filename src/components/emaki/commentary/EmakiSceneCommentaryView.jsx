@@ -23,7 +23,11 @@ function resolveActivePanel(panels, activeSliceNumber) {
   const sliceNum = Number(activeSliceNumber);
   if (!Number.isFinite(sliceNum)) return null;
   const byId = panels.find(
-    (p) => p.id === sliceNum || p.panel_number === sliceNum
+    (p) =>
+      p.id === sliceNum ||
+      p.panel_id === sliceNum ||
+      Number(p.id) === sliceNum ||
+      Number(p.panel_id) === sliceNum
   );
   if (byId) return byId;
   return (
@@ -33,6 +37,21 @@ function resolveActivePanel(panels, activeSliceNumber) {
       return range[0] <= sliceNum && sliceNum <= range[1];
     }) ?? null
   );
+}
+
+function formatPanelSceneTitle(title, panelId, locale) {
+  if (!title || panelId == null) return title;
+  const id = String(panelId);
+  const t = String(title).trim();
+  if (
+    /^(?:場面|场面)\s*\d+\s*[：:]/i.test(t) ||
+    /^Panel\s+\d+\s*:/i.test(t)
+  ) {
+    return t;
+  }
+  if (locale === "en") return `Panel ${id}: ${t}`;
+  if (locale === "zh-Hans") return `场面${id}：${t}`;
+  return `場面${id}：${t}`;
 }
 
 function panelLocalizedStrings(panel, locale) {
@@ -330,7 +349,9 @@ export function EmakiSceneBodyContent({
     return (
       <span className={styles.bodyText}>
         {panelCopy.title ? (
-          <span className={styles.panelSceneTitle}>{panelCopy.title}</span>
+          <span className={styles.panelSceneTitle}>
+            {formatPanelSceneTitle(panelCopy.title, activePanel.id, locale)}
+          </span>
         ) : null}
         {summaryText ? (
           <>

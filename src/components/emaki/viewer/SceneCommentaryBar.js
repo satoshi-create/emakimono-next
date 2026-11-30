@@ -229,7 +229,8 @@ const SceneCommentaryBar = ({
     const emakis = data?.emakis;
     if (!Array.isArray(emakis)) {
       return (
-        emaki.current?.panel_number ??
+        emaki.current?.panel_id ??
+        emaki.current?.id ??
         emaki.current?.index ??
         (typeof navIndex === "number" ? navIndex + 1 : 1)
       );
@@ -239,7 +240,8 @@ const SceneCommentaryBar = ({
       .filter((e) => e.cat === "image").length;
     if (currentSliceItem?.cat === "image") {
       const direct =
-        currentSliceItem.panel_number ??
+        currentSliceItem.panel_id ??
+        currentSliceItem.id ??
         currentSliceItem.scene_id ??
         currentSliceItem.index;
       if (direct != null && Number.isFinite(Number(direct))) {
@@ -251,13 +253,14 @@ const SceneCommentaryBar = ({
       const nextImage = emakis.slice(navIndex + 1).find((e) => e.cat === "image");
       if (nextImage) {
         const n =
-          nextImage.panel_number ?? nextImage.scene_id ?? nextImage.index;
+          nextImage.panel_id ?? nextImage.id ?? nextImage.scene_id ?? nextImage.index;
         if (n != null && Number.isFinite(Number(n))) return Number(n);
       }
       return imageOrdinal > 0 ? imageOrdinal : 1;
     }
     return (
-      emaki.current?.panel_number ??
+      emaki.current?.panel_id ??
+      emaki.current?.id ??
       emaki.current?.index ??
       (imageOrdinal > 0 ? imageOrdinal : 1)
     );

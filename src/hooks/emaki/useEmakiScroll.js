@@ -114,10 +114,37 @@ const useEmakiScroll = ({
       return;
     }
 
+    if (palmActiveRef?.current) return;
+
+    const list = emakisRef.current;
+    const isLtr = readingDirection === "ltr";
+    const maxScrollLeft = el.scrollWidth - el.clientWidth;
+    const atEndByScroll =
+      maxScrollLeft > 0 &&
+      el.scrollLeft + el.clientWidth >= el.scrollWidth - 5;
+    if (isLtr && (isAtEndRef.current === true || atEndByScroll)) {
+      const len = list?.length ?? 0;
+      let lastSceneIndex = len > 0 ? len - 1 : -1;
+      if (len > 0) {
+        for (let i = len - 1; i >= 0; i--) {
+          if (list[i]?.cat === "image") {
+            lastSceneIndex = i;
+            break;
+          }
+        }
+      }
+      if (lastSceneIndex >= 0) {
+        lastDetectedSceneRef.current = lastSceneIndex;
+        if (navIndex !== lastSceneIndex) {
+          setnavIndex(lastSceneIndex);
+        }
+      }
+      return;
+    }
+
     const closestId = findSceneIndexAtViewportCenter(el);
     if (closestId === null || isNaN(closestId)) return;
     if (closestId === lastDetectedSceneRef.current) return;
-    if (palmActiveRef?.current) return;
 
     const playing = isAutoScrolling || playModeAnimationRef.current;
 
@@ -150,6 +177,9 @@ const useEmakiScroll = ({
     playModeAnimationRef,
     palmActiveRef,
     lastDetectedSceneRef,
+    readingDirection,
+    isAtEndRef,
+    navIndex,
   ]);
 
   if (detectCurrentSceneRef) {
