@@ -25,6 +25,17 @@ import {
   subscribePendingUpdates,
 } from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
 
+// =============================================================================
+// デバッグスイッチ（検証完了後は false にして一括停止）
+// =============================================================================
+const DEBUG_QUIZ_JUMP = false;
+
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_JUMP) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export default function useEmakiQuizController({
   data,
   scroll,
@@ -257,6 +268,17 @@ export default function useEmakiQuizController({
       if (hasPanoramaTarget && data?.emakis) {
         const readingDirection =
           data?.readingDirection === "ltr" ? "ltr" : "rtl";
+        logDebug("JUMP_1_INPUT", {
+          questionId: currentQuestion?.id,
+          target: {
+            x: target.x,
+            y: target.y,
+            w: target.w ?? target.rect?.w,
+            h: target.h ?? target.rect?.h,
+            scale: target.scale,
+          },
+          readingDirection,
+        });
         const resolved = resolvePanoramaCoordToSlice(
           data.emakis,
           target.x,
@@ -266,11 +288,15 @@ export default function useEmakiQuizController({
         if (resolved) {
           const rectW = target.w ?? target.rect?.w;
           const rectH = target.h ?? target.rect?.h;
+          const emakisIndex =
+            typeof resolved.emakisIndex === "number"
+              ? resolved.emakisIndex
+              : resolved.sliceIndex;
           const navLinkId =
             typeof resolved.navLinkId === "number"
               ? resolved.navLinkId
-              : typeof resolved.sliceIndex === "number"
-                ? resolved.sliceIndex
+              : typeof emakisIndex === "number"
+                ? emakisIndex
                 : Number(String(resolved.linkId ?? "").replace(/^scene-/, ""));
           if (Number.isFinite(navLinkId)) {
             handleToId(navLinkId, {
@@ -281,7 +307,7 @@ export default function useEmakiQuizController({
           }
           window.setTimeout(() => {
             zoomToSlicePercentRef?.current?.({
-              sliceIndex: resolved.sliceIndex,
+              sliceIndex: emakisIndex,
               centerX: resolved.centerX,
               centerY: resolved.centerY,
               targetScale: target.scale ?? 4.6,

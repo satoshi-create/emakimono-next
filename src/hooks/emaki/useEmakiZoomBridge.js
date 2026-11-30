@@ -31,6 +31,17 @@ function logBridge(tag, ...args) {
   console.log(`%c[${time}ms][Bridge:${tag}]`, "color: #10b981; font-weight: bold;", ...args);
 }
 
+// =============================================================================
+// デバッグスイッチ（検証完了後は false にして一括停止）
+// =============================================================================
+const DEBUG_QUIZ_JUMP = false;
+
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_JUMP) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export default function useEmakiZoomBridge({
   data,
   processedEmakis,
@@ -352,6 +363,23 @@ export default function useEmakiZoomBridge({
           : typeof targetScale === "number" && Number.isFinite(targetScale)
             ? targetScale
             : undefined;
+      logDebug("JUMP_3_PAN", {
+        sliceIndex: rawIdx,
+        centerIndex,
+        centerX: cx,
+        centerY: cy,
+        targetScale,
+        fitScale,
+        appliedScale: startScale,
+        readingDirection: scrollLtr ? "ltr" : "rtl",
+        containerWidth: measuredWidth,
+        containerHeight: measuredHeight,
+        totalFullWidthPx,
+        initialPanX,
+        initialPanY,
+        rectW: rw,
+        rectH: rh,
+      });
       openZoom(undefined, undefined, initialPanX, startScale, initialPanY);
     },
     [

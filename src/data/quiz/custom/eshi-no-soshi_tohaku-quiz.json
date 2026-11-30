@@ -31,10 +31,10 @@
       "explanationJa": "縁の破れに足を入れて倒れた使者は酒をこぼしてしまい、仕方なく水を加えて薄めた酒を出しましたが、皆酔っていたため気づかず朝から飲み続けたと描かれています。",
       "explanationEn": "After tripping on a broken spot on the veranda and spilling the sake, the messenger diluted the remaining wine with water, though everyone was too drunk to notice.",
       "target": {
-        "x": 66.9,
-        "y": 45.1,
-        "w": 1.8,
-        "h": 86.4,
+        "x": 66.8,
+        "y": 47.8,
+        "w": 1.4,
+        "h": 91.6,
         "scale": 4.6
       }
     },
@@ -171,5 +171,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-29T14:33:27.948Z"
+  "updatedAt": "2026-11-29T14:54:57.196Z"
 }
