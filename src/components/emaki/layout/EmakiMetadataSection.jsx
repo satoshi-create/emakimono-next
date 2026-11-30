@@ -98,20 +98,29 @@ const EmakiMetadataSection = ({
     };
   }, [hubSlugs]);
 
+  const introTitleByType = {
+    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介" },
+    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介" },
+    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介" },
+    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介" },
+  };
+  const fallbackIntroTitle = {
+    ja: type ? `${type}の紹介` : "作品の紹介",
+    en: "About This Work",
+    "zh-Hans": "作品简介",
+  };
+  const currentIntroTitles = introTitleByType[typeen] || fallbackIntroTitle;
+
   return (
     <div className={styles.metadataB}>
-      {/* 絵巻の紹介 */}
+      {/* 作品の紹介（タイプ別） */}
       <h4
         className={styles.metaBtitle}
         style={{
           "--border-color": eraColor(era) || "black", // カスタムプロパティを渡す
         }}
       >
-        {locale === "zh-Hans"
-          ? "绘卷简介"
-          : locale === "en"
-            ? "Introduction to Emaki"
-            : "絵巻の紹介"}
+        {currentIntroTitles[locale] || currentIntroTitles.ja}
       </h4>
       <div className={styles.desc}>{descContent}</div>
       {/*カテゴリー・時代タグ（紹介文の直後に置く）*/}

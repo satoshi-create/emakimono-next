@@ -51,6 +51,7 @@ import {
 export function PolaroidModal({
   isOpen,
   onClose,
+  isLtr = false,
   scenes = [],
   initialIndex = 0,
   initialZoom,
@@ -188,6 +189,7 @@ export function PolaroidModal({
     handleGenerateVideo,
     handleShareVideo,
   } = usePolaroidExport({
+    isLtr,
     scenes,
     selectedIndex,
     src,
@@ -244,8 +246,8 @@ export function PolaroidModal({
   const cropCy = Math.round(Math.min(100, Math.max(0, rawCy)) * 10) / 10;
   const cropCz = Math.round(Math.min(4.6, Math.max(1.2, z)) * 100) / 100;
 
-  // 前後画像の幅差による中央補正量（絵巻は右から左に進むため）
-  const stripNudgeX = (prevDw - nextDw) / 2;
+  // 前後画像の幅差による中央補正量（RTLは右から左、LTRは左から右）
+  const stripNudgeX = isLtr ? (nextDw - prevDw) / 2 : (prevDw - nextDw) / 2;
 
   // ストリップ全体の配置（中央基準 + Pan移動 + 幅差補正）
   const stripTransform =
@@ -422,6 +424,7 @@ export function PolaroidModal({
           handlePointerMove={handlePointerMove}
           handlePointerUp={handlePointerUp}
           isEn={isEn}
+          isLtr={isLtr}
           layoutMode={layoutMode}
           nextDh={nextDh}
           nextDw={nextDw}
@@ -664,6 +667,7 @@ export function PolaroidModal({
           layoutMode={layoutMode}
           displayTitle={displayTitle}
           isEn={isEn}
+          isLtr={isLtr}
           isOpen={isOpen}
           message={message}
           nextSlot={nextSlot}

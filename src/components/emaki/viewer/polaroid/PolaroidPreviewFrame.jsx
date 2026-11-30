@@ -30,6 +30,7 @@ export function PolaroidPreviewFrame({
   stripTransform,
   currentScene,
   isEn,
+  isLtr = false,
 }) {
   // ===========================================================================
   // 1. 扇面（senmen）SVG 逆抜きマスク＆扇骨ジオメトリ計算
@@ -189,39 +190,70 @@ export function PolaroidPreviewFrame({
       ) : null}
 
       {src && curSlot && curDw > 0 ? (
-        /* パノラマストリップ（RTL順: next -> cur -> prev） */
         <div className={styles.panoramaStrip} style={stripTransform}>
-          {/* 絵巻の進行方向（左側: 次スライス） */}
-          {nextSlot ? (
-            <img
-              crossOrigin="anonymous"
-              src={nextSlot.src}
-              alt=""
-              className={styles.photoImage}
-              style={{ width: `${nextDw}px`, height: `${nextDh}px`, flexShrink: 0 }}
-              draggable={false}
-            />
-          ) : null}
-          {/* 中央スライス */}
-          <img
-            crossOrigin="anonymous"
-            src={curSlot.src}
-            alt={currentScene?.name || currentScene?.title || "Emaki Scene"}
-            className={styles.photoImage}
-            style={{ width: `${curDw}px`, height: `${curDh}px`, flexShrink: 0, pointerEvents: "none" }}
-            draggable={false}
-          />
-          {/* 絵巻の進行方向（右側: 前スライス） */}
-          {prevSlot ? (
-            <img
-              crossOrigin="anonymous"
-              src={prevSlot.src}
-              alt=""
-              className={styles.photoImage}
-              style={{ width: `${prevDw}px`, height: `${prevDh}px`, flexShrink: 0 }}
-              draggable={false}
-            />
-          ) : null}
+          {isLtr ? (
+            <>
+              {prevSlot ? (
+                <img
+                  crossOrigin="anonymous"
+                  src={prevSlot.src}
+                  alt=""
+                  className={styles.photoImage}
+                  style={{ width: `${prevDw}px`, height: `${prevDh}px`, flexShrink: 0 }}
+                  draggable={false}
+                />
+              ) : null}
+              <img
+                crossOrigin="anonymous"
+                src={curSlot.src}
+                alt={currentScene?.name || currentScene?.title || "Emaki Scene"}
+                className={styles.photoImage}
+                style={{ width: `${curDw}px`, height: `${curDh}px`, flexShrink: 0, pointerEvents: "none" }}
+                draggable={false}
+              />
+              {nextSlot ? (
+                <img
+                  crossOrigin="anonymous"
+                  src={nextSlot.src}
+                  alt=""
+                  className={styles.photoImage}
+                  style={{ width: `${nextDw}px`, height: `${nextDh}px`, flexShrink: 0 }}
+                  draggable={false}
+                />
+              ) : null}
+            </>
+          ) : (
+            <>
+              {nextSlot ? (
+                <img
+                  crossOrigin="anonymous"
+                  src={nextSlot.src}
+                  alt=""
+                  className={styles.photoImage}
+                  style={{ width: `${nextDw}px`, height: `${nextDh}px`, flexShrink: 0 }}
+                  draggable={false}
+                />
+              ) : null}
+              <img
+                crossOrigin="anonymous"
+                src={curSlot.src}
+                alt={currentScene?.name || currentScene?.title || "Emaki Scene"}
+                className={styles.photoImage}
+                style={{ width: `${curDw}px`, height: `${curDh}px`, flexShrink: 0, pointerEvents: "none" }}
+                draggable={false}
+              />
+              {prevSlot ? (
+                <img
+                  crossOrigin="anonymous"
+                  src={prevSlot.src}
+                  alt=""
+                  className={styles.photoImage}
+                  style={{ width: `${prevDw}px`, height: `${prevDh}px`, flexShrink: 0 }}
+                  draggable={false}
+                />
+              ) : null}
+            </>
+          )}
         </div>
       ) : (
         /* ローディングスピナー */

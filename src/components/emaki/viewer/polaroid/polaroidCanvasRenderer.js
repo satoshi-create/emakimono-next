@@ -352,6 +352,7 @@ export function renderPolaroidCanvas({
   sceneUrlText,
   format = "polaroid",
   isEn = false,
+  isLtr = false,
 }) {
   const isFanLayout = layoutMode === "senmen" || currentTheme === "senmen";
   const resolvedFormat =
@@ -420,15 +421,17 @@ export function renderPolaroidCanvas({
   ctx.fillRect(fmt.photoDx, fmt.photoDy, fmt.photoDw, fmt.photoDh);
 
   ctx.drawImage(img, curX, curY, curW, curH);
-  if (next?.naturalWidth) {
-    const nw = next.naturalWidth * cs * z;
-    const nh = next.naturalHeight * cs * z;
-    ctx.drawImage(next, curX - nw, cy - nh / 2, nw, nh);
+  const leftImg = isLtr ? prev : next;
+  const rightImg = isLtr ? next : prev;
+  if (leftImg?.naturalWidth) {
+    const lw = leftImg.naturalWidth * cs * z;
+    const lh = leftImg.naturalHeight * cs * z;
+    ctx.drawImage(leftImg, curX - lw, cy - lh / 2, lw, lh);
   }
-  if (prev?.naturalWidth) {
-    const pw = prev.naturalWidth * cs * z;
-    const ph = prev.naturalHeight * cs * z;
-    ctx.drawImage(prev, curX + curW, cy - ph / 2, pw, ph);
+  if (rightImg?.naturalWidth) {
+    const rw = rightImg.naturalWidth * cs * z;
+    const rh = rightImg.naturalHeight * cs * z;
+    ctx.drawImage(rightImg, curX + curW, cy - rh / 2, rw, rh);
   }
   ctx.restore();
 
