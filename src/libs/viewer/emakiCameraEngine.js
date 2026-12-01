@@ -3,6 +3,20 @@
  * DOM・React・副作用なし。ZoomLayer の translate(pan) scale(s)（origin: center center）と同一前提。
  */
 
+const DEBUG_QUIZ_JUMP_VERIFY = false;
+
+function logJumpVerify(tag, payload) {
+  if (!DEBUG_QUIZ_JUMP_VERIFY) return;
+  if (typeof performance === "undefined") return;
+  const time = performance.now().toFixed(1);
+  // eslint-disable-next-line no-console
+  console.log(
+    `%c[${time}ms][${tag}]`,
+    "color: #ef4444; font-weight: bold;",
+    JSON.stringify(payload)
+  );
+}
+
 // =============================================================================
 // 1. 定数・型契約
 // =============================================================================
@@ -45,6 +59,16 @@
 const DEFAULT_MIN_FIT_SCALE = 1.2;
 const DEFAULT_MAX_FIT_SCALE = 5.5;
 const VIEWPORT_MARGIN_RATIO = 0.8;
+
+const DEBUG_QUIZ_COORD = false;
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  const flatArgs = args.map((a) =>
+    typeof a === "object" && a !== null ? JSON.stringify(a) : a
+  );
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...flatArgs);
+}
 
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v));
@@ -201,7 +225,13 @@ export function panoramaPercentToUV(input, readingDirection = "rtl") {
       h: isFiniteNumber(rect.h) ? rect.h / 100 : undefined,
     };
   }
-  return { u: round4(u), v: round4(v), rectUV };
+  const result = { u: round4(u), v: round4(v), rectUV };
+  logJumpVerify("QUIZ_JUMP_VERIFY", {
+    phase: "panoramaPercentToUV",
+    input: { x: isFiniteNumber(x) ? x : null, y: isFiniteNumber(y) ? y : null, readingDirection: rd },
+    output: result,
+  });
+  return result;
 }
 
 /**
@@ -445,13 +475,36 @@ export function panoramaUToStripXContentPx(u, stripRange) {
 }
 
 /**
- * useEmakiZoomBridge.zoomToSlicePercent の initialPanX 相当（コンテンツ座標・scale 前）
+ * useEmakiZoomBridge.zoomToSlicePercent の initialPanX 相当（コンテンツ座標・scale 前）。
+ * row-reverse は strip 要素のコンテンツ座標系に含まれるため、RTL 時の左右反転は不要
+ * （編集保存の viewportClientToPanoramaUV と同一の逆写像）。
  */
 export function computeContentPanXFromU(u, stripRange) {
   const { stripWidthPx } = stripRange || {};
-  if (!(stripWidthPx > 0)) return 0;
+  if (!(stripWidthPx > 0)) {
+    logJumpVerify("QUIZ_JUMP_VERIFY", {
+      phase: "computeContentPanXFromU",
+      input: { u, stripWidthPx },
+      output: { panX: 0 },
+    });
+    return 0;
+  }
   const xFromStripStart = panoramaUToStripXContentPx(u, stripRange);
-  return stripWidthPx / 2 - xFromStripStart;
+  const panX = stripWidthPx / 2 - xFromStripStart;
+  logJumpVerify("QUIZ_JUMP_VERIFY", {
+    phase: "computeContentPanXFromU",
+    input: {
+      u,
+      stripRange: {
+        stripWidthPx: stripRange.stripWidthPx,
+        stripHeightPx: stripRange.stripHeightPx,
+        uStripStart: stripRange.uStripStart,
+        uStripEnd: stripRange.uStripEnd,
+      },
+    },
+    output: { panX, xFromStripStart },
+  });
+  return panX;
 }
 
 /**
@@ -572,7 +625,7 @@ export function computeCameraForUV({
     scale
   );
 
-  return {
+  const camera = {
     panX: clamped.panX,
     panY: clamped.panY,
     scale: round2(scale),
@@ -580,6 +633,19 @@ export function computeCameraForUV({
     panYContent: round2(panYContent),
     fitScale: fit,
   };
+  logDebug("QUIZ_COORD_JUMP", {
+    phase: "computeCameraForUV",
+    targetUV: { u, v },
+    rectPercent: { w: rwPct, h: rhPct },
+    rectUV,
+    viewportWidth,
+    viewportHeight,
+    explicitScale,
+    stripRange,
+    camera,
+    scrollLeftEquivalent: panXContent,
+  });
+  return camera;
 }
 
 // =============================================================================

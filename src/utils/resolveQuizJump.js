@@ -4,6 +4,16 @@
 
 import { resolveSpotDeepLink } from "@/hooks/emaki/useEmakiSpotNavigation";
 
+const DEBUG_QUIZ_COORD = false;
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  const flatArgs = args.map((a) =>
+    typeof a === "object" && a !== null ? JSON.stringify(a) : a
+  );
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...flatArgs);
+}
+
 /**
  * @param {{ chapter?: string|number, linkId: number, cat?: string }[]} emakis
  * @param {string|number} chapter
@@ -49,6 +59,10 @@ export function resolveLinkIdByChapter(emakis, chapter, opts = {}) {
  */
 export function resolveEbikiScrollTarget(emakis, item) {
   if (!item || !Array.isArray(emakis)) return null;
+  logDebug("QUIZ_COORD_JUMP", {
+    phase: "resolveEbikiScrollTarget.input",
+    item,
+  });
 
   const rawOffset = Number(item.offset_percent);
   const offset = Number.isFinite(rawOffset)
@@ -63,7 +77,12 @@ export function resolveEbikiScrollTarget(emakis, item) {
         ? Number(rawLink)
         : NaN;
   if (Number.isFinite(explicit)) {
-    return { linkId: explicit, offsetPercent: offset };
+    const out = { linkId: explicit, offsetPercent: offset };
+    logDebug("QUIZ_COORD_JUMP", {
+      phase: "resolveEbikiScrollTarget.result",
+      result: out,
+    });
+    return out;
   }
 
   const key = String(item.scene_id ?? "");
@@ -150,6 +169,11 @@ export function resolveEbikiScrollTarget(emakis, item) {
  */
 export function resolveQuizJump(emakis, jump, currentTitleen) {
   if (!jump) return null;
+  logDebug("QUIZ_COORD_JUMP", {
+    phase: "resolveQuizJump.input",
+    jump,
+    currentTitleen,
+  });
 
   if (jump.type === "scroll" && jump.titleen) {
     // 同一巻への scroll 指定はローカルジャンプに畳む
@@ -189,7 +213,37 @@ export function resolveQuizJump(emakis, jump, currentTitleen) {
     return { kind: "local", linkId, chapter: jump.chapter };
   }
 
+  logDebug("QUIZ_COORD_JUMP", {
+    phase: "resolveQuizJump.result",
+    result: null,
+  });
   return null;
+}
+
+/**
+ * パノラマ X%（0=左端, 100=右端）の中心がビューポート中央に来る scrollLeft を返す。
+ * @param {number} targetX
+ * @param {"ltr"|"rtl"} readingDirection
+ * @param {number} scrollWidth
+ * @param {number} clientWidth
+ */
+export function computeScrollLeftForPanoramaCenter(
+  targetX,
+  readingDirection,
+  scrollWidth,
+  clientWidth,
+) {
+  const x = Math.min(100, Math.max(0, Number(targetX) || 0));
+  const maxScroll = scrollWidth - clientWidth;
+  if (maxScroll <= 0) return 0;
+  if (readingDirection === "ltr") {
+    const targetCenterPx = (x / 100) * scrollWidth;
+    return Math.max(0, Math.min(maxScroll, targetCenterPx - clientWidth / 2));
+  }
+  const distFromRightPx = ((100 - x) / 100) * scrollWidth;
+  const rawScrollLeft = -(distFromRightPx - clientWidth / 2);
+  const minScrollLeft = -maxScroll;
+  return Math.max(minScrollLeft, Math.min(0, rawScrollLeft));
 }
 
 /** @param {unknown} target */

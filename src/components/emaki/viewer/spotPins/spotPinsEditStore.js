@@ -21,6 +21,28 @@ function logCoordSync(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function sampleScrollContainerMetrics() {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+  };
+}
+
 /** 編集ストアキー用 — ハイフン/アンダースコア表記ゆれを吸収 */
 export function normalizeEditSlug(slug) {
   return String(slug || "")
@@ -300,6 +322,38 @@ export function mergePendingUpdate(slug, spotId, patch) {
     patch: cleanPatch,
     after: merged,
   });
+  const isQuizPending =
+    String(spotId).startsWith("quiz_target_") ||
+    typeof cleanPatch.quizQuestionId === "string";
+  if (isQuizPending) {
+    const qid =
+      cleanPatch.quizQuestionId ||
+      String(spotId).replace(/^quiz_target_/, "");
+    logQuizCoordDebug("QUIZ_COORD_SAVE", {
+      questionId: qid,
+      slug: key,
+      rawRect: cleanPatch.rect ?? prev.rect ?? null,
+      rawPointer:
+        Number.isFinite(cleanPatch.x) && Number.isFinite(cleanPatch.y)
+          ? { x: cleanPatch.x, y: cleanPatch.y }
+          : null,
+      normalizedOrSavedTarget: merged.clearTarget
+        ? { clearTarget: true }
+        : {
+            x: merged.x,
+            y: merged.y,
+            ...(merged.rect
+              ? { w: merged.rect.w, h: merged.rect.h }
+              : {}),
+            ...(Number.isFinite(merged.scale) ? { scale: merged.scale } : {}),
+            ...(Number.isInteger(merged.sliceIndex)
+              ? { sliceIndex: merged.sliceIndex }
+              : {}),
+          },
+      naturalOrScrollSize: sampleScrollContainerMetrics(),
+      source: "spotPinsEditStore.mergePendingUpdate",
+    });
+  }
   notifyPending();
 }
 
@@ -479,6 +533,31 @@ export function registerQuizTargetPlacement(
     ...(hasStripBounds && inputIsStripLocalPercent === true
       ? { stripBounds: effectiveStripBounds }
       : {}),
+  });
+  logQuizCoordDebug("QUIZ_COORD_SAVE", {
+    questionId: qid,
+    slug: key,
+    rawRect: {
+      sliceLocal: { x, y, rect: initialRect },
+      stripBounds: hasStripBounds
+        ? {
+            leftPct: effectiveStripBounds.leftPct,
+            spanPct: effectiveStripBounds.spanPct,
+          }
+        : null,
+      inputIsStripLocalPercent,
+    },
+    normalizedOrSavedTarget: {
+      x: panoramaCoords.x,
+      y: panoramaCoords.y,
+      ...(panoramaCoords.rect
+        ? { w: panoramaCoords.rect.w, h: panoramaCoords.rect.h }
+        : {}),
+      scale,
+      ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
+    },
+    naturalOrScrollSize: sampleScrollContainerMetrics(),
+    source: "spotPinsEditStore.registerQuizTargetPlacement",
   });
 }
 

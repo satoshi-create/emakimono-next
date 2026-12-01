@@ -17,6 +17,31 @@ function logCoordSync(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  const flatArgs = args.map((a) =>
+    typeof a === "object" && a !== null ? JSON.stringify(a) : a
+  );
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...flatArgs);
+}
+
+function sampleScrollContainerMetrics() {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+  };
+}
+
 function normalizeStoreSlug(slug) {
   return String(slug || "")
     .trim()
@@ -140,10 +165,26 @@ export async function savePendingUpdatesToApi(
             questionId: item.questionId,
             clearTarget: true,
           });
+          logQuizCoordDebug("QUIZ_COORD_SAVE", {
+            questionId: item.questionId,
+            slug: key,
+            normalizedOrSavedTarget: { clearTarget: true },
+            naturalOrScrollSize: sampleScrollContainerMetrics(),
+            source: "spotPinsSaveClient.preQuizApiPost",
+            api: DEV_API_ROUTES.UPDATE_QUIZ_TARGET,
+          });
         } else {
           logCoordSync("COORD_API_POST", {
             questionId: item.questionId,
             target: item.target,
+          });
+          logQuizCoordDebug("QUIZ_COORD_SAVE", {
+            questionId: item.questionId,
+            slug: key,
+            normalizedOrSavedTarget: item.target,
+            naturalOrScrollSize: sampleScrollContainerMetrics(),
+            source: "spotPinsSaveClient.preQuizApiPost",
+            api: DEV_API_ROUTES.UPDATE_QUIZ_TARGET,
           });
         }
       }
@@ -182,6 +223,18 @@ export async function savePendingUpdatesToApi(
           meta,
         };
       }
+      quizUpdates.forEach((item) => {
+        if (item.clearTarget) return;
+        logQuizCoordDebug("QUIZ_COORD_SAVE", {
+          questionId: item.questionId,
+          slug: key,
+          normalizedOrSavedTarget: item.target,
+          naturalOrScrollSize: sampleScrollContainerMetrics(),
+          source: "spotPinsSaveClient.quizApiSuccess",
+          api: DEV_API_ROUTES.UPDATE_QUIZ_TARGET,
+          httpStatus: quizRes.status,
+        });
+      });
     }
 
     if (spotUpdates.length > 0) {

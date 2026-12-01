@@ -39,6 +39,18 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_JUMP_VERIFY = false;
+
+function logJumpVerify(tag, payload) {
+  if (!DEBUG_QUIZ_JUMP_VERIFY) return;
+  const time = performance.now().toFixed(1);
+  console.log(
+    `%c[${time}ms][${tag}]`,
+    "color: #ef4444; font-weight: bold;",
+    JSON.stringify(payload)
+  );
+}
+
 const ZoomLayer = ({
   isZoomed,
   scale,
@@ -115,8 +127,38 @@ const ZoomLayer = ({
 
     const rafId = requestAnimationFrame(() => {
       const stripEl = stripRef.current;
+      const stageEl = stageRef?.current;
       const pinLayerEl = stripEl?.querySelector?.("[data-spotpins-layer]");
       const firstSliceEl = stripEl?.querySelector?.("[data-scene-index]");
+      const appliedScale =
+        Number.isFinite(scale) && scale > 0 ? scale : 1;
+      const appliedPanX = Number.isFinite(panX) ? panX : 0;
+      const appliedPanY = Number.isFinite(panY) ? panY : 0;
+      logJumpVerify("QUIZ_JUMP_VERIFY", {
+        phase: "zoomLayerDomApply",
+        cssTransform: {
+          scale: appliedScale,
+          panX: appliedPanX,
+          panY: appliedPanY,
+          transform: stripEl?.style?.transform ?? null,
+        },
+        stripBoundingRect: stripEl?.getBoundingClientRect
+          ? {
+              x: stripEl.getBoundingClientRect().x,
+              y: stripEl.getBoundingClientRect().y,
+              width: stripEl.getBoundingClientRect().width,
+              height: stripEl.getBoundingClientRect().height,
+            }
+          : null,
+        stageBoundingRect: stageEl?.getBoundingClientRect
+          ? {
+              x: stageEl.getBoundingClientRect().x,
+              y: stageEl.getBoundingClientRect().y,
+              width: stageEl.getBoundingClientRect().width,
+              height: stageEl.getBoundingClientRect().height,
+            }
+          : null,
+      });
       logDebug("ZOOM:panSync", {
         scale,
         panX,
@@ -139,7 +181,7 @@ const ZoomLayer = ({
 
     prevTransformRef.current = { scale, panX, panY };
     return () => cancelAnimationFrame(rafId);
-  }, [isZoomed, scale, panX, panY, mappedStripSpots, stripRef]);
+  }, [isZoomed, scale, panX, panY, mappedStripSpots, stripRef, stageRef]);
 
   const panoramaLinkId = data?.linkId ?? slices[0]?.linkId;
 

@@ -16,7 +16,10 @@ import {
   resolvePanoramaCoordToSlice,
   resolveSpotDeepLink,
 } from "@/hooks/emaki/useEmakiSpotNavigation";
-import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
+import {
+  computeScrollLeftForPanoramaCenter,
+  resolveLinkIdByChapter,
+} from "@/utils/resolveQuizJump";
 import { runAfterPaint } from "@/utils/runAfterPaint";
 import {
   normalizeEditSlug,
@@ -27,12 +30,101 @@ import {
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
 // =============================================================================
-const DEBUG_QUIZ_JUMP = false;
+const DEBUG_QUIZ_COORD = false;
+const DEBUG_QUIZ_JUMP_VERIFY = false;
+
+function logJumpVerify(tag, payload) {
+  if (!DEBUG_QUIZ_JUMP_VERIFY) return;
+  const time = performance.now().toFixed(1);
+  console.log(
+    `%c[${time}ms][${tag}]`,
+    "color: #ef4444; font-weight: bold;",
+    JSON.stringify(payload)
+  );
+}
 
 function logDebug(tag, ...args) {
-  if (!DEBUG_QUIZ_JUMP) return;
+  if (!DEBUG_QUIZ_COORD) return;
   const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+  const flatArgs = args.map((a) =>
+    typeof a === "object" && a !== null ? JSON.stringify(a) : a
+  );
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...flatArgs);
+}
+
+function sampleScrollContainerMetrics() {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomAttr = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomAttr ? Number(zoomAttr.getAttribute("data-zoom-scale")) : null,
+  };
+}
+
+function sampleZoomLayerState() {
+  if (typeof document === "undefined") return null;
+  const strip = document.querySelector('[data-zoom-strip="true"]');
+  if (!strip) {
+    return { isZoomed: false, scale: null, panX: null, panY: null };
+  }
+  const transform = strip.style?.transform ?? "";
+  const m = transform.match(
+    /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/
+  );
+  return {
+    isZoomed: true,
+    scale: m ? Number(m[3]) : null,
+    panX: m ? Number(m[1]) : null,
+    panY: m ? Number(m[2]) : null,
+    stripTransform: transform,
+  };
+}
+
+function getScrollbarElement() {
+  if (typeof document === "undefined") return null;
+  return document.querySelector(".scrollbar");
+}
+
+/** ズーム中なら Reset ボタンで通常ビューアへ戻す */
+function ensureViewerNotZoomed(onDone) {
+  const zoom = sampleZoomLayerState();
+  if (!zoom?.isZoomed) {
+    onDone?.();
+    return;
+  }
+  const btn = document.querySelector('[aria-label="Reset zoom"]');
+  if (btn && typeof btn.click === "function") btn.click();
+  window.setTimeout(() => onDone?.(), 180);
+}
+
+/**
+ * パノラマ target.x の中心を .scrollbar ビューポート中央へ smooth スクロール。
+ * @param {number} targetX
+ * @param {"ltr"|"rtl"} readingDirection
+ */
+function scrollScrollbarToPanoramaCenterX(
+  targetX,
+  readingDirection,
+  behavior = "smooth",
+) {
+  const el = getScrollbarElement();
+  if (!el) return null;
+  const { scrollWidth, clientWidth } = el;
+  if (scrollWidth <= clientWidth) return null;
+  const targetScrollLeft = computeScrollLeftForPanoramaCenter(
+    targetX,
+    readingDirection,
+    scrollWidth,
+    clientWidth,
+  );
+  el.scrollTo({ left: targetScrollLeft, behavior });
+  return { targetScrollLeft, scrollWidth, clientWidth };
 }
 
 export default function useEmakiQuizController({
@@ -84,6 +176,15 @@ export default function useEmakiQuizController({
       const body = await res.json();
       if (Array.isArray(body?.questions)) {
         setDevQuizQuestions(body.questions);
+        body.questions.forEach((q) => {
+          if (!q?.target) return;
+          logDebug("QUIZ_COORD_SAVE", {
+            questionId: q.id,
+            normalizedOrSavedTarget: q.target,
+            source: "useEmakiQuizController.devApiSync",
+            slug: editSlug,
+          });
+        });
       }
     } catch {
       /* dev-only */
@@ -233,6 +334,13 @@ export default function useEmakiQuizController({
     (linkId, spotId, currentQuestion) => {
       stopPlayMode();
       setQuizUi("minimized");
+      logDebug("QUIZ_COORD_JUMP", {
+        phase: "button",
+        linkId,
+        spotId,
+        questionId: currentQuestion?.id,
+        scrollContainer: sampleScrollContainerMetrics(),
+      });
       const effective =
         editSlug && currentQuestion?.id
           ? resolveEffectiveQuizQuestionTarget(
@@ -248,12 +356,31 @@ export default function useEmakiQuizController({
         Number.isFinite(target.x) &&
         Number.isFinite(target.y);
 
+      logJumpVerify("QUIZ_JUMP_VERIFY", {
+        phase: "quizAnswerButton",
+        questionId: currentQuestion?.id,
+        linkId,
+        spotId,
+        target: target
+          ? {
+              x: target.x,
+              y: target.y,
+              w: target.w ?? target.rect?.w,
+              h: target.h ?? target.rect?.h,
+              scale: target.scale,
+            }
+          : null,
+        scrollbar: sampleScrollContainerMetrics(),
+        zoomState: sampleZoomLayerState(),
+      });
+
       if (hasPanoramaTarget && data?.emakis) {
         const readingDirection =
           data?.readingDirection === "ltr" ? "ltr" : "rtl";
-        logDebug("JUMP_1_INPUT", {
+        logDebug("QUIZ_COORD_JUMP", {
+          phase: "input",
           questionId: currentQuestion?.id,
-          target: {
+          targetRaw: {
             x: target.x,
             y: target.y,
             w: target.w ?? target.rect?.w,
@@ -261,6 +388,7 @@ export default function useEmakiQuizController({
             scale: target.scale,
           },
           readingDirection,
+          scrollContainer: sampleScrollContainerMetrics(),
         });
         const resolved = resolvePanoramaCoordToSlice(
           data.emakis,
@@ -268,37 +396,36 @@ export default function useEmakiQuizController({
           target.y,
           readingDirection,
         );
+        logDebug("QUIZ_COORD_JUMP", {
+          phase: "resolvePanoramaCoordToSlice",
+          questionId: currentQuestion?.id,
+          resolved,
+        });
         if (resolved) {
-          const rectW = target.w ?? target.rect?.w;
-          const rectH = target.h ?? target.rect?.h;
-          const emakisIndex =
-            typeof resolved.emakisIndex === "number"
-              ? resolved.emakisIndex
-              : resolved.sliceIndex;
-          const navLinkId =
-            typeof resolved.navLinkId === "number"
-              ? resolved.navLinkId
-              : typeof emakisIndex === "number"
-                ? emakisIndex
-                : Number(String(resolved.linkId ?? "").replace(/^scene-/, ""));
-          if (Number.isFinite(navLinkId)) {
-            handleToId(navLinkId, {
-              realign: true,
-              offsetPercent: resolved.offsetPercent ?? 50,
-              behavior: "auto",
-            });
-          }
-          window.setTimeout(() => {
-            zoomToSlicePercentRef?.current?.({
-              sliceIndex: emakisIndex,
-              centerX: resolved.centerX,
-              centerY: resolved.centerY,
-              targetScale: target.scale ?? 4.6,
-              rectW,
-              rectH,
+          ensureViewerNotZoomed(() => {
+            const scrollResult = scrollScrollbarToPanoramaCenterX(
+              target.x,
               readingDirection,
+              "smooth",
+            );
+            logDebug("QUIZ_COORD_JUMP", {
+              phase: "panoramaScrollCenter",
+              questionId: currentQuestion?.id,
+              targetX: target.x,
+              readingDirection,
+              scrollResult,
+              scrollContainer: sampleScrollContainerMetrics(),
             });
-          }, 300);
+            logJumpVerify("QUIZ_JUMP_VERIFY", {
+              phase: "panoramaScrollCenter",
+              questionId: currentQuestion?.id,
+              targetX: target.x,
+              readingDirection,
+              scrollResult,
+              scrollbar: sampleScrollContainerMetrics(),
+              zoomState: sampleZoomLayerState(),
+            });
+          });
           return;
         }
       }
@@ -306,23 +433,33 @@ export default function useEmakiQuizController({
       handleToId(linkId);
       if (spotId && data?.emakis) {
         window.setTimeout(() => {
-          const deep = resolveSpotDeepLink(data.emakis, spotId);
-          if (!deep) return;
-          const readingDirection =
-            data?.readingDirection === "ltr" ? "ltr" : "rtl";
-          zoomToSlicePercentRef?.current?.({
-            sliceIndex: deep.sliceIndex,
-            centerX: deep.centerX,
-            centerY: deep.centerY,
-            targetScale: deep.targetScale ?? 4.6,
-            rectW: deep.rectW,
-            rectH: deep.rectH,
-            readingDirection,
+          ensureViewerNotZoomed(() => {
+            const deep = resolveSpotDeepLink(data.emakis, spotId);
+            logDebug("QUIZ_COORD_JUMP", {
+              phase: "resolveSpotDeepLink",
+              spotId,
+              deep,
+              scrollContainer: sampleScrollContainerMetrics(),
+            });
+            if (!deep) return;
+            handleToId(deep.linkId, {
+              realign: true,
+              offsetPercent: deep.offsetPercent,
+              behavior: "smooth",
+            });
+            logJumpVerify("QUIZ_JUMP_VERIFY", {
+              phase: "spotRealignScroll",
+              spotId,
+              offsetPercent: deep.offsetPercent,
+              linkId: deep.linkId,
+              scrollbar: sampleScrollContainerMetrics(),
+              zoomState: sampleZoomLayerState(),
+            });
           });
         }, 300);
       }
     },
-    [stopPlayMode, handleToId, data?.emakis, data?.titleen, editSlug, zoomToSlicePercentRef]
+    [stopPlayMode, handleToId, data?.emakis, data?.titleen, editSlug]
   );
 
   const handleQuizJumpScroll = useCallback(

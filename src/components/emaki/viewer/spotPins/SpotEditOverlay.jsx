@@ -44,6 +44,34 @@ function logQuizDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function sampleScrollContainerMetrics(layerEl) {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+    ...(layerEl
+      ? {
+          layerClientWidth: layerEl.clientWidth,
+          layerClientHeight: layerEl.clientHeight,
+        }
+      : {}),
+  };
+}
+
 export default function SpotEditOverlay({
   editSlug,
   sliceIndex,
@@ -229,6 +257,34 @@ export default function SpotEditOverlay({
             ...prev,
             [spotId]: displayOverride,
           }));
+          logQuizCoordDebug("QUIZ_COORD_SAVE", {
+            questionId,
+            slug: editSlug,
+            rawRect: {
+              placeDraft,
+              pickerRect,
+              displayOverride,
+            },
+            normalizedOrSavedTarget: pendingPatch
+              ? {
+                  x: pendingPatch.x,
+                  y: pendingPatch.y,
+                  ...(pendingPatch.rect
+                    ? { w: pendingPatch.rect.w, h: pendingPatch.rect.h }
+                    : {}),
+                  ...(Number.isFinite(pendingPatch.scale)
+                    ? { scale: pendingPatch.scale }
+                    : {}),
+                  ...(Number.isInteger(pendingPatch.sliceIndex)
+                    ? { sliceIndex: pendingPatch.sliceIndex }
+                    : {}),
+                }
+              : savedTarget,
+            naturalOrScrollSize: sampleScrollContainerMetrics(
+              layerRef?.current,
+            ),
+            source: "SpotEditOverlay.quizPlacementConfirm",
+          });
           setPlaceDraft(null);
           setPlaceModeEnabled(true);
         }}

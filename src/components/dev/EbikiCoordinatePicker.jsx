@@ -15,6 +15,13 @@ import {
   useEbikiCoordinatePicker,
 } from "@/hooks/dev/useDevEbikiPicker";
 
+const DEBUG_QUIZ_COORD = false;
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export { calcOffsetPercentFromClick, isEbikiPickerQuery, useEbikiCoordinatePicker };
 
 /** セクション上の透明オーバーレイ（SwitcherEmaki 内にマウント） */
@@ -26,6 +33,41 @@ export function EbikiPickerOverlay({ linkId, onPick }) {
     if (!section) return;
     const coords = calcOffsetPercentFromClick(e.clientX, section);
     if (!coords) return;
+    const rawRect = section.getBoundingClientRect();
+    const scrollParent = section.closest(".scrollbar");
+    const zoomLayer = section.closest("[data-zoom-scale]");
+    logDebug("QUIZ_COORD_SAVE", {
+      rawRect: {
+        left: rawRect.left,
+        top: rawRect.top,
+        width: rawRect.width,
+        height: rawRect.height,
+        clickClientX: e.clientX,
+        clickClientY: e.clientY,
+      },
+      normalizedOrSavedTarget: {
+        linkId,
+        offsetPercent: coords.offsetPercent,
+        leftPct: coords.leftPct,
+      },
+      containerSize: {
+        clientWidth: section.clientWidth,
+        clientHeight: section.clientHeight,
+      },
+      naturalOrScrollSize: scrollParent
+        ? {
+            clientWidth: scrollParent.clientWidth,
+            scrollWidth: scrollParent.scrollWidth,
+            scrollLeft: scrollParent.scrollLeft,
+          }
+        : null,
+      zoomScale: zoomLayer
+        ? Number(zoomLayer.getAttribute("data-zoom-scale"))
+        : null,
+      isRtlOrDir: scrollParent
+        ? getComputedStyle(scrollParent).direction
+        : null,
+    });
     onPick?.({
       linkId,
       offsetPercent: coords.offsetPercent,

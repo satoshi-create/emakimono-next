@@ -23,6 +23,28 @@ import {
 import { getSlugFromPath } from "./spotPinsGeometry";
 import { savePendingUpdatesToApi } from "./spotPinsSaveClient";
 
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function sampleScrollContainerMetrics() {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+  };
+}
+
 /**
  * @param {object} props
  * @param {string} [props.slugOverride]
@@ -153,6 +175,29 @@ export default function SpotPinsEditSaveBar({
     }
     const saveCount = pendingBySpot ? pendingBySpot.size : 0;
     if (!slug || !pendingBySpot?.size || saving) return;
+    pendingBySpot.forEach((patch, spotId) => {
+      if (!String(spotId).startsWith("quiz_target_")) return;
+      const questionId =
+        patch.quizQuestionId || String(spotId).replace(/^quiz_target_/, "");
+      logQuizCoordDebug("QUIZ_COORD_SAVE", {
+        questionId,
+        slug: normalizedSlug,
+        rawRect: patch.rect ?? null,
+        normalizedOrSavedTarget: patch.clearTarget
+          ? { clearTarget: true }
+          : {
+              x: patch.x,
+              y: patch.y,
+              ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
+              ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
+              ...(Number.isInteger(patch.sliceIndex)
+                ? { sliceIndex: patch.sliceIndex }
+                : {}),
+            },
+        naturalOrScrollSize: sampleScrollContainerMetrics(),
+        source: "SpotPinsEditSaveBar.onSaveAll",
+      });
+    });
     setSaving(true);
     const result = await savePendingUpdatesToApi(normalizedSlug, apiEndpoint);
     if (result.meta) {

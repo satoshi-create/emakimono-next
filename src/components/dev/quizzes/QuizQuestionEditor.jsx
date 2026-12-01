@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   cardStyle,
   cardTitleStyle,
@@ -12,6 +12,13 @@ import {
   metaStyle,
 } from "@/components/dev/quizzes/quizzesStyles";
 import { emptyChoice } from "@/libs/dev/quizzes/quizDevForm";
+
+const DEBUG_QUIZ_COORD = false;
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
 
 function ChoiceRow({
   groupName,
@@ -64,15 +71,42 @@ function QuestionBlock({
   onRemove,
   onMove,
 }) {
+  useEffect(() => {
+    if (!question?.target) return;
+    logDebug("QUIZ_COORD_SAVE", {
+      questionId: question.id,
+      normalizedOrSavedTarget: question.target,
+      source: "QuizQuestionEditor.hydrate",
+    });
+  }, [
+    question.id,
+    question.target?.x,
+    question.target?.y,
+    question.target?.w,
+    question.target?.h,
+    question.target?.scale,
+  ]);
+
+  const patchQuestionWithLog = (patch) => {
+    if (patch?.target) {
+      logDebug("QUIZ_COORD_SAVE", {
+        questionId: question.id,
+        normalizedOrSavedTarget: patch.target,
+        source: "QuizQuestionEditor.onPatch",
+      });
+    }
+    onPatch(patch);
+  };
+
   const patchChoice = (ci, patch) => {
     const choices = question.choices.map((c, i) =>
       i === ci ? { ...c, ...patch } : c,
     );
-    onPatch({ choices });
+    patchQuestionWithLog({ choices });
   };
 
   const addChoice = () => {
-    onPatch({
+    patchQuestionWithLog({
       choices: [...question.choices, emptyChoice(question.choices.length)],
     });
   };
@@ -83,7 +117,7 @@ function QuestionBlock({
     let correctIndex = question.correctIndex;
     if (correctIndex === ci) correctIndex = 0;
     else if (correctIndex > ci) correctIndex -= 1;
-    onPatch({ choices, correctIndex });
+    patchQuestionWithLog({ choices, correctIndex });
   };
 
   return (
@@ -129,13 +163,13 @@ function QuestionBlock({
       <label style={labelStyle}>問題文（日本語）</label>
       <textarea
         value={question.promptJa}
-        onChange={(e) => onPatch({ promptJa: e.target.value })}
+        onChange={(e) => patchQuestionWithLog({ promptJa: e.target.value })}
         style={textareaStyle}
       />
       <label style={labelStyle}>Prompt (English)</label>
       <textarea
         value={question.promptEn}
-        onChange={(e) => onPatch({ promptEn: e.target.value })}
+        onChange={(e) => patchQuestionWithLog({ promptEn: e.target.value })}
         style={textareaStyle}
       />
 
@@ -148,7 +182,7 @@ function QuestionBlock({
             choiceIndex={ci}
             correctIndex={question.correctIndex}
             onChange={(patch) => patchChoice(ci, patch)}
-            onCorrect={(idx) => onPatch({ correctIndex: idx })}
+            onCorrect={(idx) => patchQuestionWithLog({ correctIndex: idx })}
           />
           {question.choices.length > 2 ? (
             <button
@@ -168,13 +202,13 @@ function QuestionBlock({
       <label style={{ ...labelStyle, marginTop: "0.75rem" }}>解説（日本語）</label>
       <textarea
         value={question.explanationJa}
-        onChange={(e) => onPatch({ explanationJa: e.target.value })}
+        onChange={(e) => patchQuestionWithLog({ explanationJa: e.target.value })}
         style={textareaStyle}
       />
       <label style={labelStyle}>Explanation (English)</label>
       <textarea
         value={question.explanationEn}
-        onChange={(e) => onPatch({ explanationEn: e.target.value })}
+        onChange={(e) => patchQuestionWithLog({ explanationEn: e.target.value })}
         style={textareaStyle}
       />
 
