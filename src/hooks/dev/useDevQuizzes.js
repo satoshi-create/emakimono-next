@@ -8,6 +8,7 @@ import {
   newEditorQuestion,
   quizToEditorState,
 } from "@/libs/dev/quizzes/quizDevForm";
+import { isTypescriptQuizId } from "@/data/quiz/quizSourceRegistry";
 
 function findQuizForScroll(quizzes, titleen) {
   if (!titleen) return null;
@@ -219,7 +220,7 @@ export function useDevQuizzes(scrolls = []) {
   }, [selectedScrollSlug, syncEditorFromScroll]);
 
   const persistEditor = useCallback(
-    async (editorState) => {
+    async (editorState, options = {}) => {
       const payload = buildSavePayload(editorState);
       if (!payload.id || !payload.titleen) {
         const msg = !payload.id
@@ -250,6 +251,7 @@ export function useDevQuizzes(scrolls = []) {
           body: JSON.stringify({
             quiz: payload,
             custom: editorState.isCustom,
+            metadataOnly: options.metadataOnly === true,
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -359,7 +361,11 @@ export function useDevQuizzes(scrolls = []) {
         return false;
       }
     }
-    const ok = await persistEditor(editorForSave);
+    const quizIdForPatch =
+      editorForSave.quizId?.trim() || catalogQuiz?.id || "";
+    const metadataOnly =
+      Boolean(quizIdForPatch) && isTypescriptQuizId(quizIdForPatch);
+    const ok = await persistEditor(editorForSave, { metadataOnly });
     if (ok) {
       setMessage((prev) =>
         prev?.includes("titleen")

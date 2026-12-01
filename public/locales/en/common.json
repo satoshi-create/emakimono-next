@@ -86,6 +86,13 @@
     "zoomOutTitle": "Zoom out (Ctrl + Wheel down)",
     "zoomResetTitle": "Reset zoom and exit",
     "zoomWheelHint": "You can also zoom with Ctrl + wheel or pinch",
+    "devDeleteScroll": {
+      "label": "Dev: delete scroll 🗑",
+      "ariaLabel": "Dev: delete scroll",
+      "confirm": "Dev only: Delete local JSON, images, and thumbnail for “{{label}}” ({{titleen}})?",
+      "fail": "Delete failed",
+      "error": "Delete failed"
+    },
     "spotEditDev": {
       "toolbarAria": "Save all spot edits (JSON & quiz TS)",
       "modeSpot": "Spot badge edit",
@@ -125,6 +132,8 @@
     "scoreLabel": "{{score}} / {{total}} correct",
     "questionProgress": "Question {{current}} / {{total}}",
     "seeScene": "See this scene",
+    "expandDocked": "Expand",
+    "dockedAriaLabel": "Quiz explanation mini card",
     "exploreMore": "Explore more scrolls",
     "hideFab": "Hide quiz button",
     "showFab": "Show quiz button again"

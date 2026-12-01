@@ -86,6 +86,13 @@
     "zoomOutTitle": "縮小（Ctrl + 下ホイール）",
     "zoomResetTitle": "等倍に戻して終了",
     "zoomWheelHint": "Ctrl + ホイールやピンチでも拡大・縮小できます",
+    "devDeleteScroll": {
+      "label": "開発用: 作品削除 🗑",
+      "ariaLabel": "開発用: 作品削除",
+      "confirm": "開発環境: 「{{label}}」（{{titleen}}）のローカルJSON・画像・サムネイルを削除しますか？",
+      "fail": "削除に失敗しました",
+      "error": "削除に失敗しました"
+    },
     "spotEditDev": {
       "toolbarAria": "スポット編集のすべて保存（JSON・クイズTS）",
       "modeSpot": "スポットバッジ編集",
@@ -125,6 +132,8 @@
     "scoreLabel": "{{score}} / {{total}} 問正解",
     "questionProgress": "{{current}} / {{total}} 問",
     "seeScene": "その場面を見る",
+    "expandDocked": "通常表示に戻す",
+    "dockedAriaLabel": "クイズ解説ミニカード",
     "exploreMore": "ほかの絵巻も見てみよう",
     "hideFab": "クイズボタンを非表示",
     "showFab": "クイズボタンを再表示"

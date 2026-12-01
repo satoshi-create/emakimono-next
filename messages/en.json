@@ -5,6 +5,10 @@
     "chapterTab": "Chapter",
     "panelTab": "Scene"
   },
+  "viewerQuiz": {
+    "openChapterQuiz": "Quiz for this section",
+    "openChapterQuizAria": "Open the comprehension quiz for the current section"
+  },
   "devQuizApi": {
     "developmentOnly": "Available in development only",
     "methodNotAllowed": "Method not allowed",
@@ -16,6 +20,7 @@
     "deleteFailed": "Failed to delete quiz data",
     "notFound": "Quiz not found",
     "invalidPayload": "Invalid request payload",
+    "typescriptSourceReadonly": "TypeScript quiz definitions cannot be fully saved via the dev API. Edit *Quiz.ts in the repo for questions and coordinates, or use the update-quiz-target API for targets only. Publish status can be updated via Save status.",
     "unknown": "An error occurred"
   },
   "devUploadScroll": {

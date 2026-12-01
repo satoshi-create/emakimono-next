@@ -5,6 +5,10 @@
     "chapterTab": "章の解説",
     "panelTab": "場面の解説"
   },
+  "viewerQuiz": {
+    "openChapterQuiz": "この段のクイズ",
+    "openChapterQuizAria": "現在の段の理解度クイズを開く"
+  },
   "devQuizApi": {
     "developmentOnly": "開発環境でのみ利用できます",
     "methodNotAllowed": "許可されていないメソッドです",
@@ -16,6 +20,7 @@
     "deleteFailed": "クイズデータの削除に失敗しました",
     "notFound": "クイズが見つかりません",
     "invalidPayload": "リクエスト内容が不正です",
+    "typescriptSourceReadonly": "TypeScript 定義クイズは開発 API からの全文保存に対応していません。設問・座標はリポジトリ内の *Quiz.ts を直接編集するか、座標のみ update-quiz-target API を使用してください。公開状態のみ「状態を保存」から更新できます。",
     "unknown": "エラーが発生しました"
   },
   "devUploadScroll": {

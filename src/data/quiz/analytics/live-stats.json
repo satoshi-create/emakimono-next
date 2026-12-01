@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T01:18:16.858Z",
+  "updatedAt": "2026-12-01T05:49:37.568Z",
   "quizzes": {
     "eshi-no-soshi_tohaku-quiz": {
       "summary": {
@@ -64,6 +64,72 @@
         },
         "q5": {
           "attempts": 2,
+          "correctCount": 0
+        }
+      }
+    },
+    "jigokusoushi_anzyuin-quiz": {
+      "summary": {
+        "totalCompletions": 3,
+        "scoreDistribution": {
+          "1": 2,
+          "2": 1
+        }
+      },
+      "questions": {
+        "q1": {
+          "attempts": 3,
+          "correctCount": 1
+        },
+        "q2": {
+          "attempts": 3,
+          "correctCount": 1
+        },
+        "q3": {
+          "attempts": 3,
+          "correctCount": 1
+        },
+        "q4": {
+          "attempts": 3,
+          "correctCount": 1
+        }
+      }
+    },
+    "gakisoushi_kawamoto-quiz": {
+      "summary": {
+        "totalCompletions": 3,
+        "scoreDistribution": {
+          "1": 1,
+          "4": 2
+        }
+      },
+      "questions": {
+        "q1": {
+          "attempts": 4,
+          "correctCount": 3
+        },
+        "q2": {
+          "attempts": 4,
+          "correctCount": 3
+        },
+        "q3": {
+          "attempts": 3,
+          "correctCount": 2
+        },
+        "q4": {
+          "attempts": 3,
+          "correctCount": 0
+        },
+        "q5": {
+          "attempts": 3,
+          "correctCount": 0
+        },
+        "q6": {
+          "attempts": 3,
+          "correctCount": 1
+        },
+        "q7": {
+          "attempts": 3,
           "correctCount": 0
         }
       }

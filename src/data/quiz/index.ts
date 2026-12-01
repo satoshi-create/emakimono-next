@@ -1,6 +1,7 @@
 import type { QuizDefinition, QuizId } from "@/types/quiz";
 import { isQuizVisibleInProduction } from "@/libs/quiz/mergeQuizDefinitions";
 import { ESHI_NO_SOSHI_TOHAKU_QUIZ } from "./eshiNoSoshiTohakuQuiz";
+import { JIGOKUSOUSHI_ANZYUIN_QUIZ } from "./jigokusoushiAnzyuinQuiz";
 import { CHOJU_GIGA_KOU_QUIZ } from "./choujuGigaKouQuiz";
 import { CHOJU_GIGA_OTSU_QUIZ } from "./choujuGigaOtsuQuiz";
 import { CHOJU_GIGA_HEI_QUIZ } from "./choujuGigaHeiQuiz";
@@ -16,6 +17,7 @@ import { RAKUCHU_RAKUGAI_FUNAKI_QUIZ } from "./rakuchuRakugaiFunakiQuiz";
 import { RAKUCHU_RAKUGAI_FUKUOKA_QUIZ } from "./rakuchuRakugaiFukuokaQuiz";
 import { RAKUCHU_RAKUGAI_MET_QUIZ } from "./rakuchuRakugaiMetQuiz";
 
+import { GAKISOUSHI_KAWAMOTO_QUIZ } from "./gakisoushiKawamotoQuiz";
 export { getQuizRank } from "./choujuGigaKouQuiz";
 
 export { getQuizNavigation } from "./recommendation";
@@ -128,6 +130,8 @@ const BASE_ALL_QUIZZES: QuizDefinition[] = [
   RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   RAKUCHU_RAKUGAI_MET_QUIZ,
   ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  GAKISOUSHI_KAWAMOTO_QUIZ,
 ];
 
 function buildMergedQuizzes(includeUnpublished: boolean): QuizDefinition[] {
@@ -160,6 +164,8 @@ export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "rakuchu-rakugai-fukuoka-quiz": RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   "rakuchu-rakugai-met-quiz": RAKUCHU_RAKUGAI_MET_QUIZ,
   "eshi-no-soshi_tohaku-quiz": ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  "jigokusoushi_anzyuin-quiz": JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  "gakisoushi_kawamoto-quiz": GAKISOUSHI_KAWAMOTO_QUIZ,
 };
 
 export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
@@ -179,6 +185,8 @@ export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
   [RAKUCHU_RAKUGAI_MET_QUIZ.titleen]: RAKUCHU_RAKUGAI_MET_QUIZ,
   eshi_no_soshi_tohaku: ESHI_NO_SOSHI_TOHAKU_QUIZ,
   "eshi-no-soshi_tohaku": ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  jigokusoushi_anzyuin: JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  "gakisoushi_kawamoto": GAKISOUSHI_KAWAMOTO_QUIZ,
 };
 
 function findProductionQuizByTitleen(titleen: string): QuizDefinition | null {

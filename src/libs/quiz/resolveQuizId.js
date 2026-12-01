@@ -26,10 +26,14 @@ const QUIZ_ID_ALIASES = {
   "eshi-no-soshi_tohaku-quiz": "eshi-no-soshi_tohaku-quiz",
   "eshi-no-soshi_tohaku": "eshi-no-soshi_tohaku-quiz",
   eshi_no_soshi_tohaku: "eshi-no-soshi_tohaku-quiz",
+  "jigokusoushi_anzyuin-quiz": "jigokusoushi_anzyuin-quiz",
+  jigokusoushi_anzyuin: "jigokusoushi_anzyuin-quiz",
   "Chōjū-jinbutsu-giga_first": "chouju_giga_kou_observe_v1",
   "Chōjū-jinbutsu-giga_second": "chouju-giga-otsu",
   "Chōjū-jinbutsu-giga_third": "chouju-giga-hei",
   "Chōjū-jinbutsu-giga_fourth": "chouju-giga-tei",
+  "gakisoushi_kawamoto-quiz": "gakisoushi_kawamoto-quiz",
+  "gakisoushi_kawamoto": "gakisoushi_kawamoto-quiz",
 };
 
 export function resolveQuizId(raw) {

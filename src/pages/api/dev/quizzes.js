@@ -5,9 +5,14 @@ import {
   getQuizRecordStorage,
   getQuizTargetSourcePath,
   resolveQuizId,
-  writeQuizRecord,
 } from "@/libs/quiz/quizJsonStore";
 import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
+import { applyQuizMetadataUpdatesToTypescript } from "@/libs/quiz/quizTsTargetPatch";
+import {
+  applyQuizDefinitionUpdatesToTypescript,
+  createTypescriptQuizFromPayload,
+  quizDefinitionFromPayload,
+} from "@/libs/quiz/quizTsCodegen";
 
 const DEBUG_QUIZ_JSON = true;
 
@@ -106,36 +111,88 @@ export default function handler(req, res) {
       });
     }
 
-    if (isTypescriptQuizId(payload.id)) {
-      return res.status(400).json({
-        error: devQuizApiMessage(locale, "saveFailed"),
-        code: "typescript_source_readonly",
-        details: [
-          "TypeScript 定義クイズは開発 API からの全文保存に対応していません。設問・座標はリポジトリ内の *Quiz.ts を直接編集するか、座標のみ update-quiz-target API を使用してください。",
-        ],
-      });
-    }
-    const write = writeQuizRecord(payload.id, payload);
-    if (!write.ok) {
-      debugQuizJson("write", { code: write.error, quizId: payload.id }, "error");
-      return res.status(400).json({
-        error: devQuizApiMessage(locale, "saveFailed"),
-        code: write.error,
-        details: [
-          write.error === "invalid_quiz_id"
-            ? "quiz.id がファイル名として保存できません"
-            : String(write.error),
-        ],
-      });
-    }
-    debugQuizJson("write", { quizId: write.id, code: write.error });
+    const metadataOnly = req.body?.metadataOnly === true;
 
-    const savedRecord = getQuizByIdForDev(write.id);
+    if (isTypescriptQuizId(payload.id)) {
+      if (metadataOnly) {
+        const patch = applyQuizMetadataUpdatesToTypescript(payload.id, {
+          status: payload.status,
+          publishAt: payload.publishAt,
+        });
+        if (!patch.ok) {
+          debugQuizJson("write-ts-metadata", { code: patch.error, quizId: payload.id }, "error");
+          return res.status(400).json({
+            error: devQuizApiMessage(locale, "saveFailed"),
+            code: patch.error,
+            details: [String(patch.error)],
+          });
+        }
+        debugQuizJson("write-ts-metadata", { quizId: patch.id, path: patch.path });
+
+        const diskRecord = getQuizByIdForDev(payload.id);
+        const quiz = diskRecord
+          ? {
+              ...diskRecord,
+              status: payload.status,
+              ...(payload.status === "scheduled" && payload.publishAt
+                ? { publishAt: payload.publishAt }
+                : {}),
+            }
+          : quizDefinitionFromPayload(payload, diskRecord);
+        if (quiz && payload.status !== "scheduled") {
+          delete quiz.publishAt;
+        }
+
+        return res.status(200).json({
+          ok: true,
+          quizId: payload.id,
+          quiz,
+          storage: getQuizRecordStorage(payload.id),
+          metadataPatched: true,
+        });
+      }
+
+      const update = applyQuizDefinitionUpdatesToTypescript(payload.id, payload);
+      if (!update.ok) {
+        debugQuizJson("write-ts-quiz", { code: update.error, quizId: payload.id }, "error");
+        return res.status(400).json({
+          error: devQuizApiMessage(locale, "saveFailed"),
+          code: update.error,
+          details: [String(update.error)],
+        });
+      }
+      debugQuizJson("write-ts-quiz", { quizId: update.id, path: update.path });
+
+      const saved = quizDefinitionFromPayload(payload, getQuizByIdForDev(payload.id));
+      return res.status(200).json({
+        ok: true,
+        quizId: payload.id,
+        quiz: saved,
+        storage: getQuizRecordStorage(payload.id),
+      });
+    }
+
+    const created = createTypescriptQuizFromPayload(payload);
+    if (!created.ok) {
+      debugQuizJson("write-ts-create", { code: created.error, quizId: payload.id }, "error");
+      return res.status(400).json({
+        error: devQuizApiMessage(locale, "saveFailed"),
+        code: created.error,
+        details: [String(created.error)],
+      });
+    }
+    debugQuizJson("write-ts-create", {
+      quizId: created.id,
+      path: created.path,
+      fileName: created.fileName,
+    });
+
     return res.status(200).json({
       ok: true,
-      quizId: write.id,
-      quiz: savedRecord,
-      storage: getQuizRecordStorage(write.id),
+      quizId: created.id,
+      quiz: created.quiz,
+      storage: "typescript",
+      created: true,
     });
   }
 
