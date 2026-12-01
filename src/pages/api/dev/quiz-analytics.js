@@ -1,25 +1,10 @@
-import fs from "fs";
-import path from "path";
 import { getAllQuizzesForDev } from "@/data/quiz";
 import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
 import {
   mergeQuizAnalyticsMasterAndLive,
+  readQuizLiveStatsFile,
   resolveCanonicalQuizStatKey,
 } from "@/libs/quiz/quizAnalyticsStats";
-
-const LIVE_STATS_PATH = path.join(
-  process.cwd(),
-  "src/data/quiz/analytics/live-stats.json"
-);
-
-function readLiveStats() {
-  try {
-    const raw = fs.readFileSync(LIVE_STATS_PATH, "utf8");
-    return JSON.parse(raw);
-  } catch {
-    return { version: 1, quizzes: {} };
-  }
-}
 
 export default function handler(req, res) {
   const locale = pickLocale(req);
@@ -34,13 +19,17 @@ export default function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const live = readLiveStats();
+  const live = readQuizLiveStatsFile();
   const mergedByKey = mergeQuizAnalyticsMasterAndLive(live);
   const catalog = getAllQuizzesForDev();
 
   const byQuizId = {};
   for (const quiz of catalog) {
-    const canonicalKey = resolveCanonicalQuizStatKey(quiz.id, quiz.titleen);
+    if (!quiz?.id || byQuizId[quiz.id]) continue;
+    const canonicalKey = resolveCanonicalQuizStatKey(
+      quiz.id,
+      quiz.emakiId || quiz.slug || quiz.titleen
+    );
     const merged = mergedByKey[canonicalKey];
     byQuizId[quiz.id] = {
       quizId: quiz.id,
@@ -72,6 +61,7 @@ export default function handler(req, res) {
     };
   }
 
+  res.setHeader("Cache-Control", "no-store, max-age=0");
   return res.status(200).json({
     ok: true,
     liveUpdatedAt: live?.updatedAt ?? null,

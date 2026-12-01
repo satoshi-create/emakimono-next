@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T07:00:03.479Z",
+  "updatedAt": "2026-12-01T08:33:38.252Z",
   "quizzes": {
     "eshi-no-soshi_tohaku-quiz": {
       "summary": {
@@ -39,32 +39,33 @@
     },
     "choju-giga-ko": {
       "summary": {
-        "totalCompletions": 2,
+        "totalCompletions": 3,
         "scoreDistribution": {
           "1": 1,
-          "2": 1
+          "2": 1,
+          "5": 1
         }
       },
       "questions": {
         "q1": {
-          "attempts": 2,
-          "correctCount": 0
-        },
-        "q2": {
-          "attempts": 2,
-          "correctCount": 2
-        },
-        "q3": {
-          "attempts": 2,
+          "attempts": 3,
           "correctCount": 1
         },
+        "q2": {
+          "attempts": 3,
+          "correctCount": 3
+        },
+        "q3": {
+          "attempts": 3,
+          "correctCount": 2
+        },
         "q4": {
-          "attempts": 2,
-          "correctCount": 0
+          "attempts": 3,
+          "correctCount": 1
         },
         "q5": {
-          "attempts": 2,
-          "correctCount": 0
+          "attempts": 3,
+          "correctCount": 1
         }
       }
     },
@@ -181,31 +182,32 @@
     },
     "kusouzu_wellcome_noble_lady-quiz": {
       "summary": {
-        "totalCompletions": 2,
+        "totalCompletions": 3,
         "scoreDistribution": {
+          "4": 1,
           "5": 2
         }
       },
       "questions": {
         "q1": {
-          "attempts": 2,
-          "correctCount": 2
+          "attempts": 3,
+          "correctCount": 3
         },
         "q2": {
-          "attempts": 2,
+          "attempts": 3,
           "correctCount": 2
         },
         "q3": {
-          "attempts": 2,
-          "correctCount": 2
+          "attempts": 3,
+          "correctCount": 3
         },
         "q4": {
-          "attempts": 2,
-          "correctCount": 2
+          "attempts": 3,
+          "correctCount": 3
         },
         "q5": {
-          "attempts": 2,
-          "correctCount": 2
+          "attempts": 3,
+          "correctCount": 3
         }
       }
     }

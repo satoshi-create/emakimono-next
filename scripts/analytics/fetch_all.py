@@ -768,6 +768,11 @@ def main(argv: list[str] | None = None) -> int:
             merged_path = report_dir / "merged.json"
             merged_path.write_text(json.dumps(merge_payload, indent=2, ensure_ascii=False), encoding="utf-8")
             manifest["merge"] = {"rows": merge_payload["row_count"], "path": "merged.json"}
+            try:
+                from sync_quiz_stats import sync_from_merged
+                sync_from_merged(merged_path)
+            except Exception as sync_exc:
+                print(f"Warning: sync_quiz_stats skipped: {sync_exc}", file=sys.stderr)
 
     except Exception as exc:
         print(f"Pipeline failed:\n{format_google_api_error(exc, service='gsc')}", file=sys.stderr)

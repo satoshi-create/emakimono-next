@@ -1,17 +1,54 @@
+import fs from "fs";
+import path from "path";
 import QUIZ_STATS from "@/data/quiz/quizStats";
+
+const EXTRA_STAT_KEY_ALIASES = {
+  chojujinbutsugiga_first: "choju-giga-ko",
+  "chojujinbutsugiga-first": "choju-giga-ko",
+};
 
 /** マスター＋エイリアスから集計用 canonical キーを解決 */
 export function resolveCanonicalQuizStatKey(quizId, slug) {
   const quizzes = QUIZ_STATS?.quizzes ?? {};
-  const aliases = QUIZ_STATS?.canonicalQuizStatKeys ?? {};
-  const candidates = [quizId, slug].filter(Boolean);
-  for (const key of candidates) {
-    if (quizzes[key]) return key;
-  }
+  const aliases = {
+    ...(QUIZ_STATS?.canonicalQuizStatKeys ?? {}),
+    ...EXTRA_STAT_KEY_ALIASES,
+  };
+  const candidates = [quizId, slug]
+    .filter((v) => typeof v === "string" && v.trim())
+    .map((v) => v.trim());
   for (const key of candidates) {
     if (aliases[key]) return aliases[key];
   }
-  return quizId || slug || "unknown";
+  for (const key of candidates) {
+    if (quizzes[key]) return key;
+  }
+  return candidates[0] || "unknown";
+}
+
+/** サーバー側で live-stats.json を安全に読み取る */
+export function readQuizLiveStatsFile() {
+  const liveStatsPath = path.join(
+    process.cwd(),
+    "src/data/quiz/analytics/live-stats.json"
+  );
+  try {
+    const raw = fs.readFileSync(liveStatsPath, "utf8");
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      return {
+        version: parsed.version ?? 1,
+        updatedAt: parsed.updatedAt ?? null,
+        quizzes:
+          parsed.quizzes && typeof parsed.quizzes === "object"
+            ? parsed.quizzes
+            : {},
+      };
+    }
+  } catch {
+    // ファイル未作成時は空のライブ統計を返す
+  }
+  return { version: 1, updatedAt: null, quizzes: {} };
 }
 
 function masterCorrectCount(qStat) {
@@ -49,6 +86,9 @@ export function mergeQuizAnalyticsMasterAndLive(liveStats = {}) {
 
   const merged = {};
   for (const key of allKeys) {
+    if (masterQuizzes[key] && resolveCanonicalQuizStatKey(key) !== key) {
+      continue;
+    }
     const master = masterQuizzes[key];
     const live = liveQuizzes[key];
     const masterSummary = master?.summary ?? {
