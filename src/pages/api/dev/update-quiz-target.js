@@ -1,8 +1,10 @@
 import {
   applyQuestionTargetUpdates,
-  readQuizRecord,
+  getQuizRecordStorage,
+  getQuizTargetSourcePath,
   resolveQuizRecordId,
 } from "@/libs/quiz/quizJsonStore";
+import { getQuizByIdForDev } from "@/data/quiz";
 import { devQuizApiMessage, pickLocale } from "@/libs/dev/devApiMessages";
 
 function clampAndRound(val) {
@@ -49,8 +51,8 @@ export default function handler(req, res) {
         details: { field: "slug", rawSlug },
       });
     }
-    const record = readQuizRecord(canonicalId);
-    if (!record) {
+    const quiz = getQuizByIdForDev(canonicalId);
+    if (!quiz) {
       return res.status(404).json({
         error: devQuizApiMessage(locale, "invalidQuizId"),
         details: { field: "slug", canonicalId },
@@ -58,7 +60,9 @@ export default function handler(req, res) {
     }
     return res.status(200).json({
       slug: canonicalId,
-      questions: Array.isArray(record.questions) ? record.questions : [],
+      storage: getQuizRecordStorage(canonicalId),
+      sourcePath: getQuizTargetSourcePath(canonicalId),
+      questions: Array.isArray(quiz.questions) ? quiz.questions : [],
     });
   }
 
@@ -151,5 +155,7 @@ export default function handler(req, res) {
     ok: true,
     quizId: result.id,
     updatedCount: result.updatedCount,
+    storage: getQuizRecordStorage(result.id),
+    sourcePath: getQuizTargetSourcePath(result.id),
   });
 }

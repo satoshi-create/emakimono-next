@@ -1,10 +1,5 @@
 import type { QuizDefinition, QuizPublishStatus } from "@/types/quiz";
 
-export interface QuizManagedBundle {
-  version?: number;
-  quizzes: Record<string, Partial<QuizDefinition>>;
-}
-
 export function resolveQuizStatus(
   quiz: QuizDefinition | Partial<QuizDefinition>,
 ): QuizPublishStatus {
@@ -48,36 +43,6 @@ export function mergeQuizOverride(
       byId.set(oq.id, prev ? { ...prev, ...oq } : { ...oq });
     }
     merged.questions = Array.from(byId.values());
-  }
-
-  return merged;
-}
-
-function isFullCustomQuiz(partial: Partial<QuizDefinition>): partial is QuizDefinition {
-  return (
-    typeof partial.id === "string" &&
-    typeof partial.titleen === "string" &&
-    Array.isArray(partial.questions) &&
-    partial.questions.length > 0
-  );
-}
-
-export function applyManagedQuizzes(
-  baseQuizzes: QuizDefinition[],
-  bundle: QuizManagedBundle,
-): QuizDefinition[] {
-  const entries = bundle?.quizzes ?? {};
-  const baseById = new Map(baseQuizzes.map((q) => [q.id, q]));
-  const merged = baseQuizzes.map((base) => {
-    const override = entries[base.id];
-    return override ? mergeQuizOverride(base, override) : base;
-  });
-
-  for (const [id, override] of Object.entries(entries)) {
-    if (baseById.has(id)) continue;
-    if (isFullCustomQuiz(override)) {
-      merged.push(override);
-    }
   }
 
   return merged;

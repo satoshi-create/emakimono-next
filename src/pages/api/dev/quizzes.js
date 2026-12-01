@@ -1,8 +1,9 @@
 import { getAllQuizzesForDev, getQuizByIdForDev } from "@/data/quiz";
+import { isTypescriptQuizId } from "@/data/quiz/quizSourceRegistry";
 import {
   deleteQuizRecord,
   getQuizRecordStorage,
-  readQuizRecord,
+  getQuizTargetSourcePath,
   resolveQuizId,
   writeQuizRecord,
 } from "@/libs/quiz/quizJsonStore";
@@ -75,8 +76,7 @@ export default function handler(req, res) {
     const quizId = resolveQuizId(req.query?.quizId ?? req.query?.id);
     if (quizId) {
       const merged = getQuizByIdForDev(quizId);
-      const managed = readQuizRecord(quizId);
-      if (!merged && !managed) {
+      if (!merged) {
         return res.status(404).json({
           error: devQuizApiMessage(locale, "notFound"),
         });
@@ -85,9 +85,10 @@ export default function handler(req, res) {
       return res.status(200).json({
         ok: true,
         quiz: merged,
-        managed,
+        diskRecord: null,
         storage,
-        isCustom: storage === "custom",
+        sourcePath: getQuizTargetSourcePath(quizId),
+        isCustom: false,
       });
     }
     return res.status(200).json({
@@ -105,8 +106,16 @@ export default function handler(req, res) {
       });
     }
 
-    const isCustom = req.body?.custom === true;
-    const write = writeQuizRecord(payload.id, payload, { custom: isCustom });
+    if (isTypescriptQuizId(payload.id)) {
+      return res.status(400).json({
+        error: devQuizApiMessage(locale, "saveFailed"),
+        code: "typescript_source_readonly",
+        details: [
+          "TypeScript 定義クイズは開発 API からの全文保存に対応していません。設問・座標はリポジトリ内の *Quiz.ts を直接編集するか、座標のみ update-quiz-target API を使用してください。",
+        ],
+      });
+    }
+    const write = writeQuizRecord(payload.id, payload);
     if (!write.ok) {
       debugQuizJson("write", { code: write.error, quizId: payload.id }, "error");
       return res.status(400).json({
@@ -119,9 +128,9 @@ export default function handler(req, res) {
         ],
       });
     }
-    debugQuizJson("write", { quizId: write.id, path: write.path, custom: isCustom });
+    debugQuizJson("write", { quizId: write.id, code: write.error });
 
-    const savedRecord = readQuizRecord(write.id) ?? getQuizByIdForDev(write.id);
+    const savedRecord = getQuizByIdForDev(write.id);
     return res.status(200).json({
       ok: true,
       quizId: write.id,

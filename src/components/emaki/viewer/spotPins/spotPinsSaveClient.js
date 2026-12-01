@@ -3,6 +3,7 @@
  * 状態は spotPinsEditStore、通信・パス表示は本モジュールに集約。
  */
 import { DEV_API_ROUTES } from "@/libs/dev/apiRoutes";
+import { quizTypescriptRelativePath } from "@/data/quiz/quizSourceRegistry";
 
 import {
   commitSaveSuccessForSlug,
@@ -56,9 +57,15 @@ export function scrollMetadataJsonPath(rawSlug) {
   return `src/data/scroll-metadata/scrolls/${titleen}.json`;
 }
 
-export function quizManagedJsonPath(quizId) {
+export function quizTargetSourcePath(quizId) {
   const id = String(quizId ?? "").trim();
-  return id ? `src/data/quiz/managed/${id}.json` : "";
+  if (!id) return "";
+  return quizTypescriptRelativePath(id) ?? "";
+}
+
+/** @deprecated use quizTargetSourcePath */
+export function quizManagedJsonPath(quizId) {
+  return quizTargetSourcePath(quizId);
 }
 
 function splitPendingPatches(bySpot) {
@@ -138,7 +145,7 @@ export async function savePendingUpdatesToApi(
 
   const { quizUpdates, spotUpdates } = splitPendingPatches(bySpot);
   const spotJsonPath = scrollMetadataJsonPath(rawSlug);
-  const quizJsonPath = quizManagedJsonPath(key);
+  const quizJsonPath = quizTargetSourcePath(key);
 
   const meta = {
     spotApi: spotUpdates.length ? endpoint || DEV_API_ROUTES.UPDATE_SPOT : undefined,

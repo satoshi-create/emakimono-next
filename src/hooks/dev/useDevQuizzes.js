@@ -18,10 +18,10 @@ function findQuizForScroll(quizzes, titleen) {
   );
 }
 
-/** GET /api/dev/quizzes?quizId= — ディスク上の managed を merged より優先 */
+/** GET /api/dev/quizzes?quizId= — マージ済み定義を正とする（custom JSON は全文保存時のみ diskRecord） */
 function resolveQuizDetailFromApi(data, fallback) {
   if (!data) return fallback ?? null;
-  const managed = data.managed;
+  const diskRecord = data.diskRecord;
   const merged = data.quiz;
   const withQuestions = (q) =>
     q &&
@@ -30,14 +30,10 @@ function resolveQuizDetailFromApi(data, fallback) {
     q.questions.length > 0
       ? q
       : null;
-  return (
-    withQuestions(managed) ??
-    withQuestions(merged) ??
-    managed ??
-    merged ??
-    fallback ??
-    null
-  );
+  if (data?.isCustom && withQuestions(diskRecord)) {
+    return diskRecord;
+  }
+  return withQuestions(merged) ?? merged ?? fallback ?? null;
 }
 
 function editorStateFromQuizDetail(detail, { isCustom = false } = {}) {

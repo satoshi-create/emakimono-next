@@ -1,10 +1,6 @@
 import type { QuizDefinition, QuizId } from "@/types/quiz";
-import managedBundle from "./managed/_bundle.json";
-import {
-  applyManagedQuizzes,
-  isQuizVisibleInProduction,
-  type QuizManagedBundle,
-} from "@/libs/quiz/mergeQuizDefinitions";
+import { isQuizVisibleInProduction } from "@/libs/quiz/mergeQuizDefinitions";
+import { ESHI_NO_SOSHI_TOHAKU_QUIZ } from "./eshiNoSoshiTohakuQuiz";
 import { CHOJU_GIGA_KOU_QUIZ } from "./choujuGigaKouQuiz";
 import { CHOJU_GIGA_OTSU_QUIZ } from "./choujuGigaOtsuQuiz";
 import { CHOJU_GIGA_HEI_QUIZ } from "./choujuGigaHeiQuiz";
@@ -131,15 +127,12 @@ const BASE_ALL_QUIZZES: QuizDefinition[] = [
   RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   RAKUCHU_RAKUGAI_MET_QUIZ,
+  ESHI_NO_SOSHI_TOHAKU_QUIZ,
 ];
 
 function buildMergedQuizzes(includeUnpublished: boolean): QuizDefinition[] {
-  const merged = applyManagedQuizzes(
-    BASE_ALL_QUIZZES,
-    managedBundle as QuizManagedBundle,
-  );
-  if (includeUnpublished) return merged;
-  return merged.filter((quiz) => isQuizVisibleInProduction(quiz));
+  if (includeUnpublished) return BASE_ALL_QUIZZES;
+  return BASE_ALL_QUIZZES.filter((quiz) => isQuizVisibleInProduction(quiz));
 }
 
 const PRODUCTION_QUIZZES = buildMergedQuizzes(false);
@@ -166,6 +159,7 @@ export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "rakuchu-rakugai-funaki": RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   "rakuchu-rakugai-fukuoka-quiz": RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   "rakuchu-rakugai-met-quiz": RAKUCHU_RAKUGAI_MET_QUIZ,
+  "eshi-no-soshi_tohaku-quiz": ESHI_NO_SOSHI_TOHAKU_QUIZ,
 };
 
 export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
@@ -183,6 +177,8 @@ export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
   rakuchu_rakugai_funaki: RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   [RAKUCHU_RAKUGAI_FUKUOKA_QUIZ.titleen]: RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   [RAKUCHU_RAKUGAI_MET_QUIZ.titleen]: RAKUCHU_RAKUGAI_MET_QUIZ,
+  eshi_no_soshi_tohaku: ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  "eshi-no-soshi_tohaku": ESHI_NO_SOSHI_TOHAKU_QUIZ,
 };
 
 function findProductionQuizByTitleen(titleen: string): QuizDefinition | null {

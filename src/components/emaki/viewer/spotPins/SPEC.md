@@ -156,7 +156,7 @@ sequenceDiagram
 
 - 配置クリック〜 `SpotQuizTargetPicker` 確定までは 3.1 と同一（`editModeType=quiz`、赤枠は `quizQuestionId` 付きスポット）。
 - pending は `registerQuizTargetPlacement` / `markQuizTargetCleared` で Store に蓄積。
-- Save all 時、`spotPinsSaveClient` がクイズ分のみ `POST /api/dev/update-quiz-target` → `src/data/quiz/managed/{quizId}.json`（`quizManagedJsonPath`）。スポット差分が混在する場合は spot API も続けて呼ぶ。
+- Save all 時、`spotPinsSaveClient` がクイズ分のみ `POST /api/dev/update-quiz-target` → `src/data/quiz/*Quiz.ts`（`quizTargetSourcePath`）。スポット差分が混在する場合は spot API も続けて呼ぶ。
 - クイズ・スポットとも編集 UI の座標は **全巻ストリップ基準の `{ x, y, w, h }`**。`emakis[].spots` へ保存するときは `update-spot.js` が全巻 `x%` から `sliceIndex` とスライス内 `%` を一度だけ解決する。
 
 ---
