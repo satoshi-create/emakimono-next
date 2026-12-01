@@ -1,5 +1,6 @@
-// 1. クイズモジュールの遅延ロードとセッション復元
-// LocalStorage 上のセッションと ?quiz= クエリに応じて UI 状態を同期する。
+// useEmakiQuizController — クイズ UI・セッション・ジャンプ排他ディスパッチ
+// 責務: Zoom/Polaroid は useEmakiZoomBridge / useEmakiPolaroidBridge。
+// 本フックはセッション・FAB・回答ジャンプ（パノラマ x vs シーン/チャプター）のみ。
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -103,10 +104,72 @@ function ensureViewerNotZoomed(onDone) {
   window.setTimeout(() => onDone?.(), 180);
 }
 
+// -----------------------------------------------------------------------------
+// 3. 座標・スクロールジャンプ制御 — 純粋ヘルパー（副作用なし）
+// -----------------------------------------------------------------------------
+
 /**
- * パノラマ target.x の中心を .scrollbar ビューポート中央へ smooth スクロール。
- * @param {number} targetX
- * @param {"ltr"|"rtl"} readingDirection
+ * LTR / RTL 共通: パノラマ target.x (0–100) → .scrollbar scrollLeft (px)。
+ * @returns {number|null} スクロール不要時は null
+ */
+function computePanoramaCenterScrollLeftPx(
+  targetX,
+  readingDirection,
+  scrollWidth,
+  clientWidth,
+) {
+  if (scrollWidth <= clientWidth) return null;
+  return computeScrollLeftForPanoramaCenter(
+    targetX,
+    readingDirection,
+    scrollWidth,
+    clientWidth,
+  );
+}
+
+/** 編集ストア反映後の effective target */
+function resolveQuestionJumpTarget(editSlug, currentQuestion) {
+  const effective =
+    editSlug && currentQuestion?.id
+      ? resolveEffectiveQuizQuestionTarget(
+          editSlug,
+          currentQuestion.id,
+          currentQuestion.target,
+        )
+      : currentQuestion?.target;
+  return effective === null ? undefined : effective ?? currentQuestion?.target;
+}
+
+/**
+ * パノラマ座標ジャンプ vs シーン/チャプタージャンプの排他分類。
+ * @returns {{ kind: "panorama-x"|"scene-chapter", resolved: object|null }}
+ */
+function resolveQuizJumpDispatch({ target, emakis, readingDirection }) {
+  const hasPanoramaTarget =
+    target &&
+    Number.isFinite(target.x) &&
+    Number.isFinite(target.y);
+  if (!hasPanoramaTarget || !emakis) {
+    return { kind: "scene-chapter", resolved: null };
+  }
+  const resolved = resolvePanoramaCoordToSlice(
+    emakis,
+    target.x,
+    target.y,
+    readingDirection,
+  );
+  return {
+    kind: resolved ? "panorama-x" : "scene-chapter",
+    resolved,
+  };
+}
+
+// -----------------------------------------------------------------------------
+// 3. 座標・スクロールジャンプ制御 — 実行（DOM 副作用）
+// -----------------------------------------------------------------------------
+
+/**
+ * パノラマ target.x の中心を .scrollbar ビューポート中央へスクロール（1 回のみ）。
  */
 function scrollScrollbarToPanoramaCenterX(
   targetX,
@@ -116,15 +179,77 @@ function scrollScrollbarToPanoramaCenterX(
   const el = getScrollbarElement();
   if (!el) return null;
   const { scrollWidth, clientWidth } = el;
-  if (scrollWidth <= clientWidth) return null;
-  const targetScrollLeft = computeScrollLeftForPanoramaCenter(
+  const targetScrollLeft = computePanoramaCenterScrollLeftPx(
     targetX,
     readingDirection,
     scrollWidth,
     clientWidth,
   );
+  if (targetScrollLeft == null) return null;
   el.scrollTo({ left: targetScrollLeft, behavior });
   return { targetScrollLeft, scrollWidth, clientWidth };
+}
+
+function runPanoramaXScrollJump({
+  targetX,
+  readingDirection,
+  questionId,
+  behavior = "smooth",
+}) {
+  ensureViewerNotZoomed(() => {
+    const scrollResult = scrollScrollbarToPanoramaCenterX(
+      targetX,
+      readingDirection,
+      behavior,
+    );
+    logDebug("QUIZ_COORD_JUMP", {
+      phase: "panoramaScrollCenter",
+      questionId,
+      targetX,
+      readingDirection,
+      scrollResult,
+      scrollContainer: sampleScrollContainerMetrics(),
+    });
+    logJumpVerify("QUIZ_JUMP_VERIFY", {
+      phase: "panoramaScrollCenter",
+      questionId,
+      targetX,
+      readingDirection,
+      scrollResult,
+      scrollbar: sampleScrollContainerMetrics(),
+      zoomState: sampleZoomLayerState(),
+    });
+  });
+}
+
+function runSceneChapterJump({ linkId, spotId, emakis, handleToId }) {
+  handleToId(linkId);
+  if (!spotId || !emakis) return;
+  window.setTimeout(() => {
+    ensureViewerNotZoomed(() => {
+      const deep = resolveSpotDeepLink(emakis, spotId);
+      logDebug("QUIZ_COORD_JUMP", {
+        phase: "resolveSpotDeepLink",
+        spotId,
+        deep,
+        scrollContainer: sampleScrollContainerMetrics(),
+      });
+      if (!deep) return;
+      handleToId(deep.linkId, {
+        realign: true,
+        offsetPercent: deep.offsetPercent,
+        behavior: "smooth",
+      });
+      logJumpVerify("QUIZ_JUMP_VERIFY", {
+        phase: "spotRealignScroll",
+        spotId,
+        offsetPercent: deep.offsetPercent,
+        linkId: deep.linkId,
+        scrollbar: sampleScrollContainerMetrics(),
+        zoomState: sampleZoomLayerState(),
+      });
+    });
+  }, 300);
 }
 
 export default function useEmakiQuizController({
@@ -136,6 +261,9 @@ export default function useEmakiQuizController({
   push,
   zoomToSlicePercentRef,
 }) {
+  // ---------------------------------------------------------------------------
+  // 1. 状態管理
+  // ---------------------------------------------------------------------------
   const [quizModule, setQuizModule] = useState(null);
   const [quizSession, setQuizSession] = useState(null);
   const [quizUi, setQuizUi] = useState("closed");
@@ -143,7 +271,11 @@ export default function useEmakiQuizController({
   const quizHydratedRef = useRef(false);
   const pendingJumpAppliedRef = useRef(false);
   const quizOpenedFromQueryRef = useRef(false);
+  void zoomToSlicePercentRef;
 
+  // ---------------------------------------------------------------------------
+  // 2. クイズデータ・進捗同期
+  // ---------------------------------------------------------------------------
   useEffect(() => {
     let cancelled = false;
     import("@/data/quiz").then((mod) => {
@@ -257,16 +389,9 @@ export default function useEmakiQuizController({
     });
   }, [quizModule, data?.titleen, query.quiz]);
 
-  // 2. FAB 再表示イベントと pendingJump によるシーンジャンプ
-  useEffect(() => {
-    const onShowFab = () => {
-      setQuizFabHidden(false);
-      setQuizFabHiddenState(false);
-    };
-    window.addEventListener("emaki-quiz-show-fab", onShowFab);
-    return () => window.removeEventListener("emaki-quiz-show-fab", onShowFab);
-  }, []);
-
+  // ---------------------------------------------------------------------------
+  // 3. 座標・スクロールジャンプ制御（pendingJump = チャプター経路のみ）
+  // ---------------------------------------------------------------------------
   useEffect(() => {
     if (!scroll || !quizSession?.pendingJump || pendingJumpAppliedRef.current) {
       return;
@@ -294,6 +419,105 @@ export default function useEmakiQuizController({
     stopPlayMode,
     handleToId,
   ]);
+
+  const handleQuizJumpLocal = useCallback(
+    (linkId, spotId, currentQuestion) => {
+      stopPlayMode();
+      setQuizUi("minimized");
+      logDebug("QUIZ_COORD_JUMP", {
+        phase: "button",
+        linkId,
+        spotId,
+        questionId: currentQuestion?.id,
+        scrollContainer: sampleScrollContainerMetrics(),
+      });
+      const target = resolveQuestionJumpTarget(editSlug, currentQuestion);
+      const readingDirection =
+        data?.readingDirection === "ltr" ? "ltr" : "rtl";
+      const { kind: dispatchKind, resolved: panoramaResolved } =
+        resolveQuizJumpDispatch({
+          target,
+          emakis: data?.emakis,
+          readingDirection,
+        });
+
+      logJumpVerify("QUIZ_JUMP_VERIFY", {
+        phase: "quizAnswerButton",
+        dispatchKind,
+        questionId: currentQuestion?.id,
+        linkId,
+        spotId,
+        target: target
+          ? {
+              x: target.x,
+              y: target.y,
+              w: target.w ?? target.rect?.w,
+              h: target.h ?? target.rect?.h,
+              scale: target.scale,
+            }
+          : null,
+        scrollbar: sampleScrollContainerMetrics(),
+        zoomState: sampleZoomLayerState(),
+      });
+
+      if (dispatchKind === "panorama-x") {
+        logDebug("QUIZ_COORD_JUMP", {
+          phase: "input",
+          questionId: currentQuestion?.id,
+          targetRaw: {
+            x: target.x,
+            y: target.y,
+            w: target.w ?? target.rect?.w,
+            h: target.h ?? target.rect?.h,
+            scale: target.scale,
+          },
+          readingDirection,
+          scrollContainer: sampleScrollContainerMetrics(),
+        });
+        logDebug("QUIZ_COORD_JUMP", {
+          phase: "resolvePanoramaCoordToSlice",
+          questionId: currentQuestion?.id,
+          resolved: panoramaResolved,
+        });
+        runPanoramaXScrollJump({
+          targetX: target.x,
+          readingDirection,
+          questionId: currentQuestion?.id,
+        });
+        return;
+      }
+
+      runSceneChapterJump({
+        linkId,
+        spotId,
+        emakis: data?.emakis,
+        handleToId,
+      });
+    },
+    [stopPlayMode, handleToId, data?.emakis, data?.readingDirection, editSlug],
+  );
+
+  const handleQuizJumpScroll = useCallback(
+    (titleen) => {
+      stopPlayMode();
+      setQuizUi("minimized");
+      pendingJumpAppliedRef.current = false;
+      push(`/${titleen}`);
+    },
+    [stopPlayMode, push],
+  );
+
+  // ---------------------------------------------------------------------------
+  // 4. 回答・モーダル操作ハンドラ
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    const onShowFab = () => {
+      setQuizFabHidden(false);
+      setQuizFabHiddenState(false);
+    };
+    window.addEventListener("emaki-quiz-show-fab", onShowFab);
+    return () => window.removeEventListener("emaki-quiz-show-fab", onShowFab);
+  }, []);
 
   const openQuizUi = useCallback(() => {
     if (!quizModule) return;
@@ -330,149 +554,7 @@ export default function useEmakiQuizController({
     setQuizSession(next);
   }, []);
 
-  const handleQuizJumpLocal = useCallback(
-    (linkId, spotId, currentQuestion) => {
-      stopPlayMode();
-      setQuizUi("minimized");
-      logDebug("QUIZ_COORD_JUMP", {
-        phase: "button",
-        linkId,
-        spotId,
-        questionId: currentQuestion?.id,
-        scrollContainer: sampleScrollContainerMetrics(),
-      });
-      const effective =
-        editSlug && currentQuestion?.id
-          ? resolveEffectiveQuizQuestionTarget(
-              editSlug,
-              currentQuestion.id,
-              currentQuestion.target,
-            )
-          : currentQuestion?.target;
-      let target =
-        effective === null ? undefined : effective ?? currentQuestion?.target;
-      const hasPanoramaTarget =
-        target &&
-        Number.isFinite(target.x) &&
-        Number.isFinite(target.y);
-
-      logJumpVerify("QUIZ_JUMP_VERIFY", {
-        phase: "quizAnswerButton",
-        questionId: currentQuestion?.id,
-        linkId,
-        spotId,
-        target: target
-          ? {
-              x: target.x,
-              y: target.y,
-              w: target.w ?? target.rect?.w,
-              h: target.h ?? target.rect?.h,
-              scale: target.scale,
-            }
-          : null,
-        scrollbar: sampleScrollContainerMetrics(),
-        zoomState: sampleZoomLayerState(),
-      });
-
-      if (hasPanoramaTarget && data?.emakis) {
-        const readingDirection =
-          data?.readingDirection === "ltr" ? "ltr" : "rtl";
-        logDebug("QUIZ_COORD_JUMP", {
-          phase: "input",
-          questionId: currentQuestion?.id,
-          targetRaw: {
-            x: target.x,
-            y: target.y,
-            w: target.w ?? target.rect?.w,
-            h: target.h ?? target.rect?.h,
-            scale: target.scale,
-          },
-          readingDirection,
-          scrollContainer: sampleScrollContainerMetrics(),
-        });
-        const resolved = resolvePanoramaCoordToSlice(
-          data.emakis,
-          target.x,
-          target.y,
-          readingDirection,
-        );
-        logDebug("QUIZ_COORD_JUMP", {
-          phase: "resolvePanoramaCoordToSlice",
-          questionId: currentQuestion?.id,
-          resolved,
-        });
-        if (resolved) {
-          ensureViewerNotZoomed(() => {
-            const scrollResult = scrollScrollbarToPanoramaCenterX(
-              target.x,
-              readingDirection,
-              "smooth",
-            );
-            logDebug("QUIZ_COORD_JUMP", {
-              phase: "panoramaScrollCenter",
-              questionId: currentQuestion?.id,
-              targetX: target.x,
-              readingDirection,
-              scrollResult,
-              scrollContainer: sampleScrollContainerMetrics(),
-            });
-            logJumpVerify("QUIZ_JUMP_VERIFY", {
-              phase: "panoramaScrollCenter",
-              questionId: currentQuestion?.id,
-              targetX: target.x,
-              readingDirection,
-              scrollResult,
-              scrollbar: sampleScrollContainerMetrics(),
-              zoomState: sampleZoomLayerState(),
-            });
-          });
-          return;
-        }
-      }
-
-      handleToId(linkId);
-      if (spotId && data?.emakis) {
-        window.setTimeout(() => {
-          ensureViewerNotZoomed(() => {
-            const deep = resolveSpotDeepLink(data.emakis, spotId);
-            logDebug("QUIZ_COORD_JUMP", {
-              phase: "resolveSpotDeepLink",
-              spotId,
-              deep,
-              scrollContainer: sampleScrollContainerMetrics(),
-            });
-            if (!deep) return;
-            handleToId(deep.linkId, {
-              realign: true,
-              offsetPercent: deep.offsetPercent,
-              behavior: "smooth",
-            });
-            logJumpVerify("QUIZ_JUMP_VERIFY", {
-              phase: "spotRealignScroll",
-              spotId,
-              offsetPercent: deep.offsetPercent,
-              linkId: deep.linkId,
-              scrollbar: sampleScrollContainerMetrics(),
-              zoomState: sampleZoomLayerState(),
-            });
-          });
-        }, 300);
-      }
-    },
-    [stopPlayMode, handleToId, data?.emakis, data?.titleen, editSlug]
-  );
-
-  const handleQuizJumpScroll = useCallback(
-    (titleen) => {
-      stopPlayMode();
-      setQuizUi("minimized");
-      pendingJumpAppliedRef.current = false;
-      push(`/${titleen}`);
-    },
-    [stopPlayMode, push]
-  );
-
-  // 3. ?quiz= クエリによる自動オープン
+  // ?quiz= クエリによる自動オープン
   useEffect(() => {
     if (!scroll || !activeQuiz || quizOpenedFromQueryRef.current) return;
     if (query.quiz === "true" || query.quiz === "1") {

@@ -1,6 +1,24 @@
 /**
  * emakiCameraEngine — 絵巻ビューア共通の正規化パノラマ UV とカメラ（pan / scale）純粋計算。
  * DOM・React・副作用なし。ZoomLayer の translate(pan) scale(s)（origin: center center）と同一前提。
+ *
+ * --- 本エンジンで扱う 4 つの座標系（混同防止の正本） ---
+ *
+ * 1. **PanoramaUV** (`u`, `v` ∈ `[0, 1]`)
+ *    絵巻全体の物理左端 `u=0` 〜 物理右端 `u=1`、上端 `v=0` 〜 下端 `v=1` の正規化座標。
+ *    RTL 閲覧でも `u`/`v` の向きは反転しない統一基準。既存 JSON の横位置 % はアダプタ経由で UV へ写像する。
+ *
+ * 2. **ContentPx** (`panXContent`, `panYContent`, ストリップ内 `contentX`/`contentY`)
+ *    ズーム `scale` を掛ける**前**のストリップ論理ピクセル座標。
+ *    `ZoomLayer` の transform 入力のうち translate の「コンテンツ側」相当、`openZoom` / `computeContentPanXFromU` の戻り値。
+ *
+ * 3. **ScreenPx** (`panXScreen`, `panYScreen`; `computeCameraForUV` の `panX`/`panY`)
+ *    `scale` 適用**後**のビューポート物理ピクセル移動量。関係: `ScreenPx ≈ ContentPx * scale`（origin: center center）。
+ *    `clampPanPx` の入出力 pan は ScreenPx。
+ *
+ * 4. **ScrollLeftPx** (`scrollLeft`)
+ *    通常ビューア（`.scrollbar`）の横スクロール位置（本ファイルは値を算出しないが、UV ジャンプ検証ログ等で参照）。
+ *    LTR: `0` 〜 `+(scrollWidth - clientWidth)` / RTL: `-(scrollWidth - clientWidth)` 〜 `0`。
  */
 
 const DEBUG_QUIZ_JUMP_VERIFY = false;
@@ -18,7 +36,7 @@ function logJumpVerify(tag, payload) {
 }
 
 // =============================================================================
-// 1. 定数・型契約
+// 0. 定数・型契約（座標系はファイル冒頭の 4 系を正本とする）
 // =============================================================================
 
 /** @typedef {"rtl" | "ltr"} ReadingDirection */
@@ -43,8 +61,8 @@ function logJumpVerify(tag, payload) {
 
 /**
  * @typedef {object} NormalizedUV
- * @property {number} u 0..1（rtl: 右端=0・左端=1 / ltr: 左=0・右=1）
- * @property {number} v 0..1（上=0・下=1）
+ * @property {number} u PanoramaUV: 物理左 0 〜 物理右 1
+ * @property {number} v PanoramaUV: 上 0 〜 下 1
  * @property {{ u: number, v: number, w?: number, h?: number } | undefined} [rectUV]
  */
 
@@ -107,12 +125,14 @@ function isImageSlice(item) {
 }
 
 // =============================================================================
-// 2. スライス幾何学・UV 空間構築
+// 1. レイアウト構築
 // =============================================================================
 
 /**
  * emakis から全巻パノラマ UV レイアウトを構築する。
- * rtl: 巻頭（右端）u=0 → 巻末（左端）u=1。ltr: 左 u=0 → 右 u=1。
+ * 出力スライスの `uStart`/`uEnd` は PanoramaUV（物理左→右の累積幅比）。
+ * `leftPct`/`spanPct` は既存 spots JSON 互換の保存用 %（ReadingDirection に依存）。
+ *
  * @param {Array<object>} emakis
  * @param {ReadingDirection} [readingDirection]
  * @returns {PanoramaLayout}
@@ -160,7 +180,11 @@ export function buildPanoramaLayout(emakis, readingDirection = "rtl") {
   return { readingDirection: rd, slices, totalLogicalWidth: total };
 }
 
-/** パノラマ u から含有スライスを探す（uEnd は右端スライスのみ閉じる） */
+/**
+ * PanoramaUV `u` から含有スライスを探す（`uEnd` は最終スライスのみ閉区間）。
+ * @param {PanoramaLayout} layout
+ * @param {number} u PanoramaUV
+ */
 export function findSliceByPanoramaU(layout, u) {
   if (!layout?.slices?.length || !isFiniteNumber(u)) return null;
   const uu = clamp(u, 0, 1);
@@ -185,12 +209,12 @@ export function findSliceByEmakiIndex(layout, emakiIndex) {
 }
 
 // =============================================================================
-// 3. 既存座標フォーマット → 正規化 UV(0.0〜1.0) 変換アダプタ
+// 2. UV・パーセント変換
 // =============================================================================
 
 /**
- * パノラマ横位置 %（0..100, 既存 spots JSON）を u へ。
- * rtl データ座標: x 大=右（巻頭）→ u 小。
+ * パノラマ横位置 %（0..100, 既存 spots JSON）→ PanoramaUV `u`。
+ * 入力は保存形式の %（ReadingDirection により x の意味が異なる）。出力は統一 PanoramaUV。
  */
 export function panoramaPercentXToU(xPercent, readingDirection = "rtl") {
   const x = clamp(Number(xPercent) || 0, 0, 100);
@@ -198,7 +222,10 @@ export function panoramaPercentXToU(xPercent, readingDirection = "rtl") {
   return rd === "ltr" ? x / 100 : (100 - x) / 100;
 }
 
-/** u → パノラマ % x（保存形式への逆写像） */
+/**
+ * PanoramaUV `u` → パノラマ横位置 %（保存形式への逆写像）。
+ * @param {number} u PanoramaUV
+ */
 export function panoramaUToPercentX(u, readingDirection = "rtl") {
   const uu = clamp(Number(u) || 0, 0, 1);
   const rd = normalizeReadingDirection(readingDirection);
@@ -207,9 +234,10 @@ export function panoramaUToPercentX(u, readingDirection = "rtl") {
 }
 
 /**
- * @param {{ x?: number, y?: number, rect?: { w?: number, h?: number } }} input パノラマ % 座標
+ * パノラマ % 座標 → PanoramaUV。
+ * @param {{ x?: number, y?: number, rect?: { w?: number, h?: number } }} input パノラマ %（spots JSON 系）
  * @param {ReadingDirection} [readingDirection]
- * @returns {NormalizedUV}
+ * @returns {NormalizedUV} PanoramaUV（`u`,`v`）+ 任意 `rectUV`（全巻幅比）
  */
 export function panoramaPercentToUV(input, readingDirection = "rtl") {
   const rd = normalizeReadingDirection(readingDirection);
@@ -235,10 +263,10 @@ export function panoramaPercentToUV(input, readingDirection = "rtl") {
 }
 
 /**
- * スライスローカル % → パノラマ UV。
+ * スライスローカル % → PanoramaUV。
  * @param {PanoramaLayout} layout
- * @param {{ sliceIndex?: number, emakiIndex?: number, x?: number, y?: number, rect?: { w?: number, h?: number } }} input
- * @returns {NormalizedUV | null}
+ * @param {{ sliceIndex?: number, emakiIndex?: number, x?: number, y?: number, rect?: { w?: number, h?: number } }} input スライス内 %
+ * @returns {NormalizedUV | null} PanoramaUV
  */
 export function slicePercentToPanoramaUV(layout, input) {
   if (!layout) return null;
@@ -415,11 +443,14 @@ function round4(v) {
 }
 
 // =============================================================================
-// 4. 正規化 UV → カメラ変換(panX, panY, scale) 算出
+// 3. パン・スケール・クランプ計算
 // =============================================================================
 
 /**
- * transform-origin: center center 前提の pan 可動域（useEmakiZoomPan.getPanBounds と同一）
+ * transform-origin: center center 前提の pan 可動域（useEmakiZoomPan.getPanBounds と同一）。
+ * 返却 `maxX`/`maxY` は ScreenPx 側の上限（内部で `content * scale` を使用）。
+ *
+ * @returns {{ maxX: number, maxY: number } | null}
  */
 export function computePanBoundsPx(contentW, contentH, viewportW, viewportH, scale) {
   if (!(contentW > 0) || !(viewportW > 0) || !(scale > 0)) return null;
@@ -430,6 +461,12 @@ export function computePanBoundsPx(contentW, contentH, viewportW, viewportH, sca
   };
 }
 
+/**
+ * ScreenPx の pan をビューポート内にクランプ。
+ * @param {number} panX ScreenPx
+ * @param {number} panY ScreenPx
+ * @returns {{ panX: number, panY: number }} ScreenPx
+ */
 export function clampPanPx(panX, panY, contentW, contentH, viewportW, viewportH, scale) {
   const bounds = computePanBoundsPx(
     contentW,
@@ -448,8 +485,12 @@ export function clampPanPx(panX, panY, contentW, contentH, viewportW, viewportH,
 }
 
 /**
- * コンテンツ高さに対する縦位置 % からの panY（コンテンツ座標・scale 乗算前）。
- * useEmakiZoomBridge.zoomToSlicePercent: -height * ((cy - 50) / 100)
+ * PanoramaUV `v` → ContentPx `panYContent`（scale 乗算前）。
+ * useEmakiZoomBridge.zoomToSlicePercent: `-height * ((cy - 50) / 100)`
+ *
+ * @param {number} v PanoramaUV 縦（0=上, 1=下）
+ * @param {number} stripHeightPx ストリップ論理高さ
+ * @returns {number} ContentPx
  */
 export function computeContentPanYFromV(v, stripHeightPx) {
   if (!(stripHeightPx > 0)) return 0;
@@ -459,7 +500,10 @@ export function computeContentPanYFromV(v, stripHeightPx) {
 }
 
 /**
- * ズーム帯内のパノラマ u を strip 左端からの px へ（帯が [uStripStart,uStripEnd] をカバー）
+ * PanoramaUV `u` → ストリップ左端からの ContentPx 横位置（`uStripStart`〜`uStripEnd` を帯幅に線形写像）。
+ *
+ * @param {number} u PanoramaUV
+ * @returns {number} ContentPx（ストリップ X、scale 前）
  */
 export function panoramaUToStripXContentPx(u, stripRange) {
   const {
@@ -475,9 +519,13 @@ export function panoramaUToStripXContentPx(u, stripRange) {
 }
 
 /**
- * useEmakiZoomBridge.zoomToSlicePercent の initialPanX 相当（コンテンツ座標・scale 前）。
- * row-reverse は strip 要素のコンテンツ座標系に含まれるため、RTL 時の左右反転は不要
- * （編集保存の viewportClientToPanoramaUV と同一の逆写像）。
+ * PanoramaUV `u` → ContentPx `panXContent`（scale 乗算前）。
+ * useEmakiZoomBridge.zoomToSlicePercent の `initialPanX` 相当。
+ * row-reverse は strip DOM 側の前提のため、ここでは RTL 反転を行わない
+ * （`viewportClientToPanoramaUV` との逆写像ペア）。
+ *
+ * @param {number} u PanoramaUV
+ * @returns {number} ContentPx
  */
 export function computeContentPanXFromU(u, stripRange) {
   const { stripWidthPx } = stripRange || {};
@@ -508,12 +556,15 @@ export function computeContentPanXFromU(u, stripRange) {
 }
 
 /**
- * 枠（スライス高さ基準の %）から推奨倍率。bridge の fitScale と同式。
+ * 枠（スライス高さ基準の %）から推奨ズーム倍率（無次元 `scale`）。bridge の fitScale と同式。
+ * 座標系には属さないが、ContentPx → ScreenPx 変換の係数。
+ *
  * @param {number} rectWPercent パノラマまたはスライス幅に対する %
  * @param {number} rectHPercent スライス高さに対する %
- * @param {number} viewportWidthPx
- * @param {number} viewportHeightPx
- * @param {number} totalPanoramaWidthPx 全巻論理幅（px）
+ * @param {number} viewportWidthPx ビューポート ScreenPx
+ * @param {number} viewportHeightPx ビューポート ScreenPx
+ * @param {number} totalPanoramaWidthPx 全巻論理幅 ContentPx
+ * @returns {number | undefined} scale
  */
 export function computeFitScaleFromRectPercent(
   rectWPercent,
@@ -546,20 +597,24 @@ export function computeFitScaleFromRectPercent(
 }
 
 /**
- * UV 焦点とズーム帯からカメラを算出する単一エンジン。
- * 返却 panX/panY は ZoomLayer 描画値（= コンテンツ pan × scale）に合わせる。
+ * PanoramaUV 焦点とズーム帯からカメラを算出する単一エンジン。
+ *
+ * - 入力 `targetUV`: PanoramaUV
+ * - 出力 `panXContent` / `panYContent`: ContentPx（scale 前）
+ * - 出力 `panX` / `panY`: ScreenPx（ZoomLayer translate 用 = ContentPx × scale 後にクランプ）
+ * - 出力 `scale`: ズーム倍率
  *
  * @param {object} params
  * @param {PanoramaLayout} params.layout
- * @param {StripRangeSpec} params.stripRange
- * @param {{ u: number, v: number }} params.targetUV
+ * @param {StripRangeSpec} params.stripRange ContentPx 空間の帯寸法
+ * @param {{ u: number, v: number }} params.targetUV PanoramaUV
  * @param {{ w?: number, h?: number }} [params.rectUV] 全巻幅・帯高さに対する比率
- * @param {number} params.viewportWidth
- * @param {number} params.viewportHeight
+ * @param {number} params.viewportWidth ScreenPx
+ * @param {number} params.viewportHeight ScreenPx
  * @param {number} [params.explicitScale]
  * @param {number} [params.minScale]
  * @param {number} [params.maxScale]
- * @param {number} [params.totalPanoramaWidthPx] fitScale 用
+ * @param {number} [params.totalPanoramaWidthPx] fitScale 用（ContentPx 全幅）
  * @param {{ w?: number, h?: number }} [params.rectPercent] rectUV の代わりに % 指定（高さ=スライス%）
  */
 export function computeCameraForUV({
@@ -648,13 +703,11 @@ export function computeCameraForUV({
   return camera;
 }
 
-// =============================================================================
-// 5. 逆変換（ポインタ/画面座標 → 正規化 UV）
-// =============================================================================
-
 /**
- * ステージ client 座標 → ズーム帯ローカル px（左上原点）
- * ZoomLayer: ステージ中心 + translate(pan) scale(s), origin 要素中心
+ * ステージ client 座標 → ズーム帯ローカル ContentPx（左上原点）。
+ * 入力 `panX`/`panY`: ScreenPx。ZoomLayer: ステージ中心 + translate(pan) scale(s), origin 要素中心。
+ *
+ * @returns {{ x: number, y: number }} ContentPx（ストリップ内）
  */
 export function viewportClientToStripContentPx({
   clientX,
@@ -683,7 +736,7 @@ export function viewportClientToStripContentPx({
 }
 
 /**
- * ズーム帯ローカル px → パノラマ UV
+ * ContentPx（ストリップ内）→ PanoramaUV。
  */
 export function stripContentPxToPanoramaUV(
   contentX,
@@ -704,7 +757,7 @@ export function stripContentPxToPanoramaUV(
 }
 
 /**
- * client 座標から直接パノラマ UV へ（カメラ状態が既知のとき）
+ * client 座標 → PanoramaUV（カメラ ScreenPx + scale が既知のとき）。
  */
 export function viewportClientToPanoramaUV(params) {
   const { x, y } = viewportClientToStripContentPx(params);
@@ -721,7 +774,8 @@ export function viewportClientToPanoramaUV(params) {
 }
 
 /**
- * クリック着地点をステージ中央へ寄せるための pan 調整（useEmakiZoomPan.applyScaleCenteringFocus）
+ * クリック着地点をステージ中央へ寄せるための pan 調整（useEmakiZoomPan.applyScaleCenteringFocus）。
+ * 入出力 pan: ScreenPx。
  */
 export function panDeltaToCenterClientFocus(panX, panY, focusClientX, focusClientY, stageCenterX, stageCenterY) {
   return {
@@ -731,7 +785,8 @@ export function panDeltaToCenterClientFocus(panX, panY, focusClientX, focusClien
 }
 
 /**
- * カーソル固定ズーム時の pan 再計算（useEmakiZoomPan.applyScaleAtPoint の純粋版）
+ * カーソル固定ズーム時の pan 再計算（useEmakiZoomPan.applyScaleAtPoint の純粋版）。
+ * 入出力 pan: ScreenPx。
  */
 export function computePanForScaleAtClientPoint({
   prevPanX,
