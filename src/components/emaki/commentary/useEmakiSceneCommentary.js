@@ -189,7 +189,7 @@ export function useEmakiSceneCommentary({
     }));
   }, [viewMode, filterEkotobas, chapterThumbMap, locale, titleen, title, data?.panels]);
 
-  const [textMode, setTextMode] = useState("gendaibun");
+  const [textMode, setTextMode] = useState("desc");
   const [selectedMotifId, setSelectedMotifId] = useState(null);
   const [contentTab, setContentTab] = useState("scene");
   const prevSelectedSpotIdRef = useRef(null);
@@ -310,7 +310,9 @@ export function useEmakiSceneCommentary({
   useEffect(() => {
     if (availableModes.length === 0) return;
     if (!availableModes.includes(textMode)) {
-      setTextMode(availableModes[0]);
+      setTextMode(
+        availableModes.includes("desc") ? "desc" : availableModes[0]
+      );
     }
   }, [availableModes, textMode]);
 
@@ -343,7 +345,9 @@ export function useEmakiSceneCommentary({
 
   const activeMode = availableModes.includes(textMode)
     ? textMode
-    : availableModes[0] || "desc";
+    : availableModes.includes("desc")
+      ? "desc"
+      : availableModes[0] || "desc";
 
   const handleTextMode = (mode) => {
     if (

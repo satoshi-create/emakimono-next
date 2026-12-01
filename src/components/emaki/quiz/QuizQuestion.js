@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import styles from "@/styles/QuizModal.module.css";
 import { isQuizQuestionSceneJumpable } from "@/utils/resolveQuizJump";
 import { useTranslation } from "next-i18next";
@@ -14,6 +15,19 @@ const QuizQuestion = ({
 }) => {
   const { t } = useTranslation("common");
   const answered = selectedIndex !== null;
+  const feedbackRef = useRef(null);
+
+  useEffect(() => {
+    if (!answered) return;
+    const id = requestAnimationFrame(() => {
+      feedbackRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [answered, index]);
+
   const isLast = index >= total - 1;
   const prompt = isEn ? question.promptEn : question.promptJa;
   const explanation = isEn ? question.explanationEn : question.explanationJa;
@@ -32,11 +46,17 @@ const QuizQuestion = ({
         <h3 className={styles.prompt}>{prompt}</h3>
         <ul className={styles.choices}>
           {question.choices.map((choice, i) => {
+            if (
+              answered &&
+              i !== question.correctIndex &&
+              i !== selectedIndex
+            ) {
+              return null;
+            }
             let cls = styles.choice;
             if (answered) {
               if (i === question.correctIndex) cls += ` ${styles.choiceCorrect}`;
               else if (i === selectedIndex) cls += ` ${styles.choiceWrong}`;
-              else cls += ` ${styles.choiceMuted}`;
             }
             const label = isEn ? choice.labelEn : choice.labelJa;
             return (
@@ -54,7 +74,7 @@ const QuizQuestion = ({
           })}
         </ul>
         {answered && (
-          <div className={styles.feedback}>
+          <div ref={feedbackRef} className={styles.feedback}>
             <p
               className={`${styles.feedbackLabel} ${
                 selectedIndex === question.correctIndex

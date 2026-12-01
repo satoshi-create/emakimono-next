@@ -46,8 +46,8 @@ export function useCommentaryBarShell({
   isLtr = false,
 }) {
   // 2. バー開閉・展開・段/スポット目次モード
-  const [expanded, setExpanded] = useState(false);
-  const [closed, setClosed] = useState(true);
+  const [expanded, setExpanded] = useState(true);
+  const [closed, setClosed] = useState(false);
   const initializedCompactKeyRef = useRef(null);
   const [viewMode, setViewMode] = useState("commentary");
 
@@ -55,13 +55,12 @@ export function useCommentaryBarShell({
   const barRef = useRef(null);
   const prevOrientationRef = useRef(orientation);
 
-  // 2b. 作品遷移時は解説バーを閉じた状態で開始（同一作品内でユーザーが開いた状態は維持）
+  // 2b. 作品遷移を記録（デフォルトは開いた状態のまま；× で閉じた状態のみユーザー操作で維持）
   useEffect(() => {
     const key = `${workKey ?? ""}`.trim();
     if (!key || typeof window === "undefined") return;
     if (initializedCompactKeyRef.current === key) return;
     initializedCompactKeyRef.current = key;
-    setClosed(true);
   }, [workKey]);
 
   // 3. スマホ横向き時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
@@ -71,8 +70,6 @@ export function useCommentaryBarShell({
     if (typeof window === "undefined") return;
     if (!window.matchMedia("(max-width: 1023px)").matches) return;
     if (orientation === "landscape") {
-      setClosed(true);
-      setExpanded(false);
       setViewMode("commentary");
       setIsFolkloreOpen?.(false);
     }
