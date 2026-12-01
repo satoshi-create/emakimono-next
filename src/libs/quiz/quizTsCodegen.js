@@ -320,10 +320,11 @@ function patchIndexTs(constName, moduleBase, quizId, titleen) {
     changed = true;
   }
 
-  if (!source.includes(`  ${constName},\n];`)) {
+  const baseListLine = `  ${constName},`;
+  if (!source.includes(baseListLine)) {
     const listReplaced = source.replace(
-      /(  JIGOKUSOUSHI_ANZYUIN_QUIZ,\n)(\];)/,
-      `$1  ${constName},\n$2`,
+      /(];)(\n\nfunction buildMergedQuizzes\(includeUnpublished: boolean\))/,
+      `  ${constName},\n$1$2`,
     );
     if (listReplaced !== source) {
       source = listReplaced;
@@ -333,20 +334,26 @@ function patchIndexTs(constName, moduleBase, quizId, titleen) {
 
   const byIdLine = `  ${JSON.stringify(quizId)}: ${constName},`;
   if (!source.includes(byIdLine)) {
-    source = source.replace(
-      /(  "jigokusoushi_anzyuin-quiz": JIGOKUSOUSHI_ANZYUIN_QUIZ,\n)(\};)/,
-      `$1${byIdLine}\n$2`,
+    const byIdReplaced = source.replace(
+      /(};)(\n\nexport const QUIZ_BY_TITLEEN: Record<string, QuizDefinition>)/,
+      `${byIdLine}\n$1$2`,
     );
-    changed = true;
+    if (byIdReplaced !== source) {
+      source = byIdReplaced;
+      changed = true;
+    }
   }
 
   const byTitleLine = `  ${JSON.stringify(titleen)}: ${constName},`;
   if (!source.includes(byTitleLine)) {
-    source = source.replace(
-      /(  jigokusoushi_anzyuin: JIGOKUSOUSHI_ANZYUIN_QUIZ,\n)(\};)/,
-      `$1${byTitleLine}\n$2`,
+    const byTitleReplaced = source.replace(
+      /(};)(\n\nfunction findProductionQuizByTitleen)/,
+      `${byTitleLine}\n$1$2`,
     );
-    changed = true;
+    if (byTitleReplaced !== source) {
+      source = byTitleReplaced;
+      changed = true;
+    }
   }
 
   if (changed) fs.writeFileSync(INDEX_PATH, source, "utf8");

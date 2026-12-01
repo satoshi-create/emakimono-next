@@ -4,7 +4,7 @@ export const GAKISOUSHI_KAWAMOTO_QUIZ: QuizDefinition = {
   id: "gakisoushi_kawamoto-quiz",
   titleen: "gakisoushi_kawamoto",
   titleJa: "餓鬼草紙（河本家本）",
-  status: "draft",
+  status: "published",
   version: 1,
   ranks: [
     {

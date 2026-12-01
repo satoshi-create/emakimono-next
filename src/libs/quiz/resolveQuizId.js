@@ -34,6 +34,12 @@ const QUIZ_ID_ALIASES = {
   "Chōjū-jinbutsu-giga_fourth": "chouju-giga-tei",
   "gakisoushi_kawamoto-quiz": "gakisoushi_kawamoto-quiz",
   "gakisoushi_kawamoto": "gakisoushi_kawamoto-quiz",
+  "naomoto_moushibumi_ekotoba-quiz": "naomoto_moushibumi_ekotoba-quiz",
+  "naomoto_moushibumi_ekotoba": "naomoto_moushibumi_ekotoba-quiz",
+  "jigokusoushi_masuda_kou-quiz": "jigokusoushi_masuda_kou-quiz",
+  "jigokusoushi_masuda_kou": "jigokusoushi_masuda_kou-quiz",
+  "kusouzu_wellcome_noble_lady-quiz": "kusouzu_wellcome_noble_lady-quiz",
+  "kusouzu_wellcome_noble_lady": "kusouzu_wellcome_noble_lady-quiz",
 };
 
 export function resolveQuizId(raw) {

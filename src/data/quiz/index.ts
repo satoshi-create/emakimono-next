@@ -18,6 +18,9 @@ import { RAKUCHU_RAKUGAI_FUKUOKA_QUIZ } from "./rakuchuRakugaiFukuokaQuiz";
 import { RAKUCHU_RAKUGAI_MET_QUIZ } from "./rakuchuRakugaiMetQuiz";
 
 import { GAKISOUSHI_KAWAMOTO_QUIZ } from "./gakisoushiKawamotoQuiz";
+import { NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ } from "./naomotoMoushibumiEkotobaQuiz";
+import { JIGOKUSOUSHI_MASUDA_KOU_QUIZ } from "./jigokusoushiMasudaKouQuiz";
+import { KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ } from "./kusouzuWellcomeNobleLadyQuiz";
 export { getQuizRank } from "./choujuGigaKouQuiz";
 
 export { getQuizNavigation } from "./recommendation";
@@ -132,6 +135,9 @@ const BASE_ALL_QUIZZES: QuizDefinition[] = [
   ESHI_NO_SOSHI_TOHAKU_QUIZ,
   JIGOKUSOUSHI_ANZYUIN_QUIZ,
   GAKISOUSHI_KAWAMOTO_QUIZ,
+  NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 ];
 
 function buildMergedQuizzes(includeUnpublished: boolean): QuizDefinition[] {
@@ -166,6 +172,9 @@ export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "eshi-no-soshi_tohaku-quiz": ESHI_NO_SOSHI_TOHAKU_QUIZ,
   "jigokusoushi_anzyuin-quiz": JIGOKUSOUSHI_ANZYUIN_QUIZ,
   "gakisoushi_kawamoto-quiz": GAKISOUSHI_KAWAMOTO_QUIZ,
+  "naomoto_moushibumi_ekotoba-quiz": NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  "jigokusoushi_masuda_kou-quiz": JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  "kusouzu_wellcome_noble_lady-quiz": KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 };
 
 export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
@@ -187,6 +196,9 @@ export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
   "eshi-no-soshi_tohaku": ESHI_NO_SOSHI_TOHAKU_QUIZ,
   jigokusoushi_anzyuin: JIGOKUSOUSHI_ANZYUIN_QUIZ,
   "gakisoushi_kawamoto": GAKISOUSHI_KAWAMOTO_QUIZ,
+  "naomoto_moushibumi_ekotoba": NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  "jigokusoushi_masuda_kou": JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  "kusouzu_wellcome_noble_lady": KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 };
 
 function findProductionQuizByTitleen(titleen: string): QuizDefinition | null {

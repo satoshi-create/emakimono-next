@@ -17,6 +17,9 @@ export const QUIZ_TYPESCRIPT_SOURCE_FILE: Record<string, string> = {
   "eshi-no-soshi_tohaku-quiz": "eshiNoSoshiTohakuQuiz.ts",
   "jigokusoushi_anzyuin-quiz": "jigokusoushiAnzyuinQuiz.ts",
   "gakisoushi_kawamoto-quiz": "gakisoushiKawamotoQuiz.ts",
+  "naomoto_moushibumi_ekotoba-quiz": "naomotoMoushibumiEkotobaQuiz.ts",
+  "jigokusoushi_masuda_kou-quiz": "jigokusoushiMasudaKouQuiz.ts",
+  "kusouzu_wellcome_noble_lady-quiz": "kusouzuWellcomeNobleLadyQuiz.ts",
 };
 
 export function isTypescriptQuizId(quizId: string): boolean {
