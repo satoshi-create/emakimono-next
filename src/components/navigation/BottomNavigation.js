@@ -8,7 +8,7 @@ import {
 } from "@chakra-ui/react";
 import { useRouter } from "next/router";
 import { useContext, useState } from "react";
-import { FaCrown, FaHome, FaScroll, FaSearch } from "react-icons/fa";
+import { FaHome, FaScroll, FaSearch } from "react-icons/fa";
 
 const BottomNavigation = () => {
   const { locale } = useRouter();
@@ -42,12 +42,6 @@ const BottomNavigation = () => {
       labelen: "Emaki List",
       icon: <FaScroll />,
       path: "/type/emaki",
-    },
-    {
-      label: "絵巻物ランキング",
-      labelen: "Emaki Ranking",
-      icon: <FaCrown />,
-      path: "/ranking",
     },
   ];
 

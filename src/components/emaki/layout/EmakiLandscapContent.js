@@ -281,7 +281,7 @@ const EmakiLandscapContent = ({
                         </span>
                       )}
                       {rankInfo && (
-                        <Link href="/ranking">
+                        <Link href="/type/emaki?sort=views">
                           <a className={styles.rankTag}>
                             <FontAwesomeIcon
                               icon={faTrophy}

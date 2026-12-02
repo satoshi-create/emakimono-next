@@ -380,7 +380,7 @@ const ViewerDiscoveryRail = ({
           )}
         </ul>
       )}
-      <Link href="/ranking" prefetch={false}>
+      <Link href="/type/emaki?sort=views" prefetch={false}>
         <a className={styles.rankingLink} onClick={stopRailAsideBubble}>
           {t("discovery.ctaRanking")}
         </a>

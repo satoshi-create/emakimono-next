@@ -52,6 +52,7 @@ export const legalLinks = [
 export const relatedSiteLinks = [
   { labelKey: "nav.items.about.label", path: "/about" },
   { labelKey: "nav.items.timeline.label", path: "/timeline" },
+  { labelKey: "nav.items.faq.label", path: "/faq" },
   ...legalLinks,
 ];
 
@@ -64,7 +65,6 @@ export const navGroups = [
       { labelKey: "nav.items.emaki.label", path: "/type/emaki" },
       { labelKey: "nav.items.byobu.label", path: BYOBU_HUB_PATH },
       { labelKey: "nav.items.themeHubs.label", path: "/hub" },
-      { labelKey: "nav.items.ranking.label", path: "/ranking" },
       {
         labelKey: "nav.items.personalBoard.label",
         path: "/board/personal",
@@ -81,6 +81,7 @@ export const navGroups = [
       },
       { labelKey: "nav.items.timeline.label", path: "/timeline" },
       { labelKey: "nav.items.guide.label", path: "/guide" },
+      { labelKey: "nav.items.faq.label", path: "/faq" },
     ],
   },
   {
@@ -101,12 +102,6 @@ export const primaryNavLinks = [
     labelKey: "nav.items.emaki.label",
     id: "emaki",
     path: "/type/emaki",
-    submenu: "",
-  },
-  {
-    labelKey: "nav.items.ranking.label",
-    id: "ranking",
-    path: "/ranking",
     submenu: "",
   },
   {

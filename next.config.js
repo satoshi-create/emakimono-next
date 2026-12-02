@@ -193,6 +193,17 @@ const nextConfig = {
         destination: "/hub/rakuchu-rakugai",
         permanent: true,
       },
+      {
+        source: "/:locale(en|ja)/ranking",
+        destination: "/:locale/type/emaki?sort=views",
+        permanent: true,
+        locale: false,
+      },
+      {
+        source: "/ranking",
+        destination: "/type/emaki?sort=views",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

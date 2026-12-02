@@ -650,4 +650,73 @@
   .desc {
     display: none;
   }
+
+  .listItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .listThumb {
+    width: 88px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  .listBody {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .listItem .listRowTags,
+  .listItem .listBadges,
+  .listItem .listKeywords,
+  .listItem .keywordChip {
+    display: none;
+  }
+
+  .listRowTitle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .listTitle {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .listAuthor {
+    font-size: 0.76rem;
+    color: #555;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .listRowMeta,
+  .listFooterMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .listViewCount {
+    font-size: 0.74rem;
+    color: #666;
+  }
 }

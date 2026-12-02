@@ -22,19 +22,26 @@ const CardA = ({
   variant,
   listChrome = "full",
   forceLtrGrid = false,
+  defaultViewMode = "card",
+  hideToolbar = false,
 }) => {
   const { locale } = useRouter();
   const isEn = locale === "en";
   const { rankingData = [] } = useContext(AppContext) || {};
   const sectionRef = useRef(null);
-  const [viewMode, setViewMode] = useState("card");
+  const [viewMode, setViewMode] = useState(defaultViewMode);
   const [selectedHubSlug, setSelectedHubSlug] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
   const [selectedEra, setSelectedEra] = useState("all");
   const showListChrome = listChrome !== "contentOnly";
-  const showToggle = showListChrome && columns !== "searchbox";
+  const showToggle =
+    !hideToolbar && showListChrome && columns !== "searchbox";
   const showControlBar =
-    showListChrome && showToggle && Array.isArray(emakis) && emakis.length >= 4;
+    !hideToolbar &&
+    showListChrome &&
+    showToggle &&
+    Array.isArray(emakis) &&
+    emakis.length >= 4;
   const isList = viewMode === "list";
 
   const hubFilterOptions = useMemo(() => {

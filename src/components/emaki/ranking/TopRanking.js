@@ -1,7 +1,6 @@
 import CardA from "@/components/ui/CardA";
-import styles from "@/styles/HomeSectionLink.module.css";
+import HomeGalleryLink from "@/components/home/HomeGalleryLink";
 import sectionStyles from "@/styles/TopRanking.module.css";
-import Link from "next/link";
 import { useTranslation } from "next-i18next";
 
 /**
@@ -32,19 +31,7 @@ const TopRanking = ({ emakis = [], bcg = "var(--clr-surface)" }) => {
           forceLtrGrid
         />
       </div>
-      <div
-        className={`section-grid ${styles.wrap} ${
-          isSurface ? styles.wrapSurface : ""
-        }`}
-      >
-        <Link href="/ranking">
-          <a>
-            <button type="button" className={styles.btn}>
-              {t("home.popularMoreLink")}
-            </button>
-          </a>
-        </Link>
-      </div>
+      <HomeGalleryLink surface={isSurface} />
     </section>
   );
 };

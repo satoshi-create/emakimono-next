@@ -150,7 +150,7 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
               </a>
             </Link>
             {rankInfo && (
-              <Link href="/ranking">
+              <Link href="/type/emaki?sort=views">
                 <a className={styles.rankBadge}>
                   <FontAwesomeIcon icon={faTrophy} className={styles.rankBadgeIcon} />
                   {locale === "en" ? `#${rankInfo.rank}` : `${rankInfo.rank}位`}

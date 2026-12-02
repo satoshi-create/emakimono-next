@@ -1,4 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/router";
+
+export function getEmakiListInitialSortBy(query) {
+  return query?.sort === "views" ? "views" : "newest";
+}
 
 export const PAGE_SIZE = 12;
 
@@ -25,6 +30,9 @@ export function useEmakiListQuery({
   hubFilterOptions,
   preserveOrder = false,
 }) {
+  const router = useRouter();
+  const effectiveSortBy =
+    router.isReady && router.query.sort === "views" ? "views" : sortBy;
   const [currentPage, setCurrentPage] = useState(1);
 
   const pageViewMap = useMemo(() => {
@@ -60,7 +68,7 @@ export function useEmakiListQuery({
       });
     }
     if (!preserveOrder) {
-      if (sortBy === "views") {
+      if (effectiveSortBy === "views") {
         list.sort(
           (a, b) =>
             (pageViewMap.get(b.titleen) || 0) - (pageViewMap.get(a.titleen) || 0)
@@ -70,7 +78,14 @@ export function useEmakiListQuery({
       }
     }
     return list.map(({ _idx, ...rest }) => rest);
-  }, [displayedEmakis, selectedEra, sortBy, pageViewMap, isEn, preserveOrder]);
+  }, [
+    displayedEmakis,
+    selectedEra,
+    effectiveSortBy,
+    pageViewMap,
+    isEn,
+    preserveOrder,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(processedEmakis.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -82,7 +97,7 @@ export function useEmakiListQuery({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [sortBy, selectedEra, selectedHubSlug]);
+  }, [effectiveSortBy, selectedEra, selectedHubSlug]);
 
   return {
     eraOptions,
