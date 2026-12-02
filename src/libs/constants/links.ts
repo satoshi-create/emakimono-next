@@ -75,13 +75,13 @@ export const navGroups = [
     id: "learn",
     labelKey: "nav.groupLearn",
     links: [
+      { labelKey: "nav.items.faq.label", path: "/faq" },
       {
         labelKey: "nav.items.mangaRoots.label",
         path: "/manga-roots",
       },
       { labelKey: "nav.items.timeline.label", path: "/timeline" },
       { labelKey: "nav.items.guide.label", path: "/guide" },
-      { labelKey: "nav.items.faq.label", path: "/faq" },
     ],
   },
   {
