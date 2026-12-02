@@ -1,3 +1,18 @@
 .popularSection {
   background: var(--clr-surface);
+  direction: ltr;
+}
+
+.popularGrid {
+  direction: ltr;
+}
+
+.popularGrid > section {
+  direction: ltr;
+  padding-top: 1.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.popularGrid > section > div:first-child {
+  margin-bottom: 0.65rem;
 }

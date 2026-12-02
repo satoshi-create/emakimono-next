@@ -32,6 +32,7 @@ Flags:
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import shutil
@@ -126,6 +127,14 @@ def upsert_cache_entry(new_entry: dict, dry_run: bool = False) -> None:
         order_note = " and append _order.json" if order_append else ""
         print(f"  [dry-run] Would {action} scrolls/{titleen}.json{order_note}")
         return
+
+    if scroll_path.is_file():
+        with scroll_path.open("r", encoding="utf-8") as handle:
+            existing = json.load(handle)
+        if existing.get("publishedAt"):
+            cache_entry["publishedAt"] = existing["publishedAt"]
+    if not cache_entry.get("publishedAt"):
+        cache_entry["publishedAt"] = datetime.date.today().isoformat()
 
     SCROLLS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     with scroll_path.open("w", encoding="utf-8") as handle:

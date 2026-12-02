@@ -91,6 +91,17 @@ function Top3Hero({ items, locale }) {
                 {locale === "en" ? first.titleen : first.title}
                 {locale === "ja" && first.edition && ` ${first.edition}`}
               </Text>
+              {(locale === "en" ? first.descen : first.desc) && (
+                <Text
+                  color="whiteAlpha.900"
+                  fontSize={{ base: "sm", md: "xs" }}
+                  lineHeight="1.5"
+                  mt={{ base: 1, md: 1.5 }}
+                  noOfLines={{ base: 1, md: 2 }}
+                >
+                  {locale === "en" ? first.descen : first.desc}
+                </Text>
+              )}
               <HStack mt={1} color="whiteAlpha.800" fontSize="sm">
                 <ViewIcon />
                 <Text>
@@ -174,6 +185,17 @@ function Top3Hero({ items, locale }) {
                         {locale === "en" ? item.titleen : item.title}
                         {locale === "ja" && item.edition && ` ${item.edition}`}
                       </Text>
+                      {(locale === "en" ? item.descen : item.desc) && (
+                        <Text
+                          color="whiteAlpha.900"
+                          fontSize="xs"
+                          lineHeight="1.4"
+                          mt={{ base: 1, md: 1 }}
+                          noOfLines={{ base: 1, md: 2 }}
+                        >
+                          {locale === "en" ? item.descen : item.desc}
+                        </Text>
+                      )}
                       <HStack mt={1} color="whiteAlpha.800" fontSize="xs">
                         <ViewIcon />
                         <Text>
@@ -236,7 +258,7 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                 />
                 {/* タイトル + 時代タグ（タグはタイトル下部に改行配置） */}
                 <Box flex={1} minW={0}>
-                  <Box mb={1}>
+                  <Box mb={1.5}>
                     <Text
                       fontSize="sm"
                       fontWeight="600"
@@ -247,21 +269,41 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                       {locale === "en" ? item.titleen : item.title}
                       {locale === "ja" && item.edition && ` ${item.edition}`}
                     </Text>
-                    <Badge
-                      mt={1}
-                      bg={eraColor(item.era) || "gray.200"}
-                      color={eraColor(item.era) ? "white" : "gray.600"}
-                      textTransform="none"
-                      borderRadius="full"
-                      px={2}
-                      fontSize="0.6rem"
-                      flexShrink={0}
-                      whiteSpace="nowrap"
-                    >
-                      {locale === "en"
-                        ? `${eraNameEn(item.eraen)}`
-                        : `${item.era}`}
-                    </Badge>
+                    <HStack flexWrap="wrap" mt={1} spacing={1.5}>
+                      <Badge
+                        bg={eraColor(item.era) || "gray.200"}
+                        color={eraColor(item.era) ? "white" : "gray.600"}
+                        textTransform="none"
+                        borderRadius="full"
+                        px={2}
+                        fontSize="0.6rem"
+                        flexShrink={0}
+                        whiteSpace="nowrap"
+                      >
+                        {locale === "en"
+                          ? `${eraNameEn(item.eraen)}`
+                          : `${item.era}`}
+                      </Badge>
+                      {Array.isArray(item.keyword) &&
+                        item.keyword.slice(0, 2).map((kw) => (
+                          <Badge
+                            key={kw.id || kw.name}
+                            variant="outline"
+                            colorScheme="gray"
+                            borderRadius="full"
+                            px={2}
+                            fontSize="0.6rem"
+                            textTransform="none"
+                          >
+                            {locale === "en" ? kw.id : kw.name}
+                          </Badge>
+                        ))}
+                    </HStack>
+                    {(locale === "en" ? item.descen : item.desc) && (
+                      <Text color="gray.600" fontSize="xs" mt={1.5} noOfLines={1}>
+                        {locale === "en" ? item.descen : item.desc}
+                      </Text>
+                    )}
                   </Box>
                   {/* プログレスバー */}
                   <Flex align="center" gap={2}>

@@ -21,13 +21,17 @@ const TopRanking = ({ emakis = [], bcg = "var(--clr-surface)" }) => {
       className={sectionStyles.popularSection}
       style={!isSurface ? { backgroundColor: bcg } : undefined}
     >
-      <CardA
-        emakis={top4}
-        columns="four"
-        sectiontitle={t("home.popularSectionTitle")}
-        sectiontitleen={t("home.popularSectionTitle")}
-        bcg={bcg}
-      />
+      <div className={sectionStyles.popularGrid}>
+        <CardA
+          emakis={top4}
+          columns="four"
+          sectiontitle={t("home.popularSectionTitle")}
+          sectiontitleen={t("home.popularSectionTitle")}
+          bcg={bcg}
+          listChrome="contentOnly"
+          forceLtrGrid
+        />
+      </div>
       <div
         className={`section-grid ${styles.wrap} ${
           isSurface ? styles.wrapSurface : ""

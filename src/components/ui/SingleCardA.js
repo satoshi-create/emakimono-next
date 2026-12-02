@@ -178,28 +178,6 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
               <div className={styles.authorSpacer} aria-hidden="true" />
             )}
           </div>
-          {needdesc && (
-            <div className={styles.desc}>
-              {desc ? `${filterDesc}...` : descTemp}
-            </div>
-          )}
-          {variant !== "editionlink" && (
-            <div
-              className={styles.viewemaki}
-              style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}
-            >
-              <Link href={viewerHref}>
-                <a>
-                  <button className={styles.viewemakiBtn}>
-                    {locale === "en"
-                      ? "Enjoy by right to left scroll !!"
-                      : "横スクロールで見る"}
-                  </button>
-                </a>
-              </Link>
-            </div>
-          )}
-
           <div className={styles.keywordRow}>
             {rankInfo && (
               <span className={styles.viewCount}>

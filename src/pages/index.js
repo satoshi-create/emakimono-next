@@ -1,6 +1,8 @@
 import HomeGalleryLink from "@/components/home/HomeGalleryLink";
 import HomeHubSection from "@/components/home/HomeHubSection";
-import HomeLatestScrolls from "@/components/home/HomeLatestScrolls";
+import HomeLatestScrolls, {
+  getLatestScrollTitleens,
+} from "@/components/home/HomeLatestScrolls";
 import HomePublicBoards from "@/components/home/HomePublicBoards";
 import TopRanking from "@/components/emaki/ranking/TopRanking";
 import Footer from "@/components/layout/Footer";
@@ -15,7 +17,6 @@ import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { buildLocaleUrl, SITE_ORIGIN } from "@/libs/constants/dataSiteMeta";
 import {
   CHOUJU_GIGA_HUB_PATH,
-  HOME_LATEST_TITLEEN,
   KUSOUZU_HUB_PATH,
 } from "@/libs/constants/links";
 import { filterEmakisForHub, getAllHubPages } from "@/libs/hubPages";
@@ -112,15 +113,20 @@ const Home = ({ popularEmakis = [], themeHubs = [] }) => {
   const { locale, defaultLocale } = useRouter();
   const removeNestedArrayObj = ExtractingListData();
 
+  const latestTitleenSet = useMemo(
+    () => new Set(getLatestScrollTitleens(removeNestedArrayObj)),
+    [removeNestedArrayObj]
+  );
+
   const featuredEmakis = useMemo(
     () =>
       removeNestedArrayObj.filter(
         (e) =>
           !isChoujuScroll(e) &&
           !isKusouzuScroll(e) &&
-          !HOME_LATEST_TITLEEN.includes(e.titleen)
+          !latestTitleenSet.has(e.titleen)
       ),
-    [removeNestedArrayObj]
+    [removeNestedArrayObj, latestTitleenSet]
   );
 
   const allKeywords = useMemo(
@@ -151,15 +157,22 @@ const Home = ({ popularEmakis = [], themeHubs = [] }) => {
         jsonLd={jsonLd}
       />
       <Header fixed={false} />
-      <section className="section-grid section-padding">
+      <section
+        className="section-grid section-padding"
+        style={{ paddingTop: "1.25rem", paddingBottom: "1rem" }}
+      >
         <div className="hero">
-          <h1 className="heroTitle">{tCommon("home.hero.title")}</h1>
-          <p className="heroDesc">{tCommon("home.hero.desc")}</p>
+          <h1 className="heroTitle" style={{ marginBottom: "0.5rem" }}>
+            {tCommon("home.hero.title")}
+          </h1>
+          <p className="heroDesc" style={{ marginBottom: 0 }}>
+            {tCommon("home.hero.desc")}
+          </p>
         </div>
       </section>
+      <TopRanking bcg="var(--clr-surface)" emakis={popularEmakis} />
       <HomeLatestScrolls />
       <HomePublicBoards />
-      <TopRanking bcg="#fff" emakis={popularEmakis} />
       <HomeHubSection hubs={themeHubs} surface />
       {allKeywords.length > 0 && (
         <section className="section-grid section-padding">

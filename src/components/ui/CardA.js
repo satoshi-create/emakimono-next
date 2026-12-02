@@ -1,12 +1,15 @@
+import EmakiListToolbar from "@/components/emaki/list/EmakiListToolbar";
 import SingleCardA from "@/components/ui/SingleCardA";
 import Title from "@/components/ui/Title";
+import { useEmakiListQuery, PAGE_SIZE } from "@/hooks/useEmakiListQuery";
 import { filterEmakisForHub, getAllHubPages } from "@/libs/hubPages";
 import styles from "@/styles/CardA.module.css";
 import emakiStyles from "@/styles/Emakis.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useMemo, useState } from "react";
+import { AppContext } from "@/context/AppContext";
+import { useContext, useMemo, useRef, useState } from "react";
 
 const CardA = ({
   emakis,
@@ -17,12 +20,21 @@ const CardA = ({
   sectiontitleen,
   bcg,
   variant,
+  listChrome = "full",
+  forceLtrGrid = false,
 }) => {
   const { locale } = useRouter();
   const isEn = locale === "en";
+  const { rankingData = [] } = useContext(AppContext) || {};
+  const sectionRef = useRef(null);
   const [viewMode, setViewMode] = useState("card");
   const [selectedHubSlug, setSelectedHubSlug] = useState("all");
-  const showToggle = columns !== "searchbox";
+  const [sortBy, setSortBy] = useState("newest");
+  const [selectedEra, setSelectedEra] = useState("all");
+  const showListChrome = listChrome !== "contentOnly";
+  const showToggle = showListChrome && columns !== "searchbox";
+  const showControlBar =
+    showListChrome && showToggle && Array.isArray(emakis) && emakis.length >= 4;
   const isList = viewMode === "list";
 
   const hubFilterOptions = useMemo(() => {
@@ -35,126 +47,97 @@ const CardA = ({
       .filter((entry) => entry.count > 0 && entry.count < emakis.length);
   }, [emakis, showToggle]);
 
-  const displayedEmakis = useMemo(() => {
-    if (selectedHubSlug === "all") return emakis;
-    const target = hubFilterOptions.find((opt) => opt.hub.slug === selectedHubSlug);
-    if (!target) return emakis;
-    return emakis.filter((it) => target.matchedIds.has(it.titleen || it.id));
-  }, [emakis, selectedHubSlug, hubFilterOptions]);
+  const {
+    eraOptions,
+    processedEmakis,
+    paginatedEmakis,
+    totalPages,
+    safePage,
+    setCurrentPage,
+    showPagination,
+    pageViewMap,
+  } = useEmakiListQuery({
+    emakis,
+    rankingData,
+    isEn,
+    sortBy,
+    selectedEra,
+    selectedHubSlug,
+    hubFilterOptions,
+    preserveOrder: listChrome === "contentOnly",
+  });
+
+  const goToPage = (page) => {
+    setCurrentPage(page);
+    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section
+      ref={sectionRef}
       className={columns !== "searchbox" && "section-grid section-padding"}
       style={{ background: bcg }}
     >
       <div className={emakiStyles.listHeader}>
         <Title sectiontitle={sectiontitle} sectiontitleen={sectiontitleen} />
-        {showToggle && (
-          <div
-            className={emakiStyles.viewToggle}
-            role="tablist"
-            aria-label={isEn ? "View mode" : "表示切替"}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "card"}
-              className={`${emakiStyles.viewToggleButton} ${
-                viewMode === "card" ? emakiStyles.viewToggleActive : ""
-              }`}
-              onClick={() => setViewMode("card")}
-            >
-              {isEn ? "Cards" : "カード"}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isList}
-              className={`${emakiStyles.viewToggleButton} ${
-                isList ? emakiStyles.viewToggleActive : ""
-              }`}
-              onClick={() => setViewMode("list")}
-            >
-              {isEn ? "List" : "リスト"}
-            </button>
+        {(showToggle || showControlBar) && (
+          <div className={emakiStyles.listHeaderControls}>
+            {showToggle && (
+              <div
+                className={emakiStyles.viewToggle}
+                role="tablist"
+                aria-label={isEn ? "View mode" : "表示切替"}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === "card"}
+                  className={`${emakiStyles.viewToggleButton} ${
+                    viewMode === "card" ? emakiStyles.viewToggleActive : ""
+                  }`}
+                  onClick={() => setViewMode("card")}
+                >
+                  {isEn ? "Cards" : "カード"}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isList}
+                  className={`${emakiStyles.viewToggleButton} ${
+                    isList ? emakiStyles.viewToggleActive : ""
+                  }`}
+                  onClick={() => setViewMode("list")}
+                >
+                  {isEn ? "List" : "リスト"}
+                </button>
+              </div>
+            )}
+            {showControlBar && (
+              <EmakiListToolbar
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                selectedEra={selectedEra}
+                onEraChange={setSelectedEra}
+                eraOptions={eraOptions}
+                isEn={isEn}
+                workCount={processedEmakis.length}
+              />
+            )}
           </div>
         )}
       </div>
 
-      {hubFilterOptions.length > 0 && (
-        <div
-          role="group"
-          aria-label={isEn ? "Filter by Polaroid Board theme" : "ボード貼り付け候補テーマで絞り込み"}
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: 8,
-            margin: "0 auto 20px",
-            padding: "10px 14px",
-            borderRadius: 12,
-            background: "#fffbeb",
-            border: "1px solid #fde68a",
-          }}
-        >
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#92400e",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 4,
-              marginRight: 4,
-            }}
-          >
-            <span aria-hidden="true">📷</span>
-            <span>{isEn ? "Board Pin Candidates:" : "ボード貼り付け候補:"}</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => setSelectedHubSlug("all")}
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              padding: "4px 12px",
-              borderRadius: 999,
-              border: selectedHubSlug === "all" ? "1.5px solid #92400e" : "1px solid #fcd34d",
-              background: selectedHubSlug === "all" ? "#92400e" : "#ffffff",
-              color: selectedHubSlug === "all" ? "#ffffff" : "#78350f",
-              cursor: "pointer",
-            }}
-          >
-            {isEn ? `All (${emakis.length})` : `すべて (${emakis.length})`}
-          </button>
-          {hubFilterOptions.map(({ hub, count }) => {
-            const active = selectedHubSlug === hub.slug;
-            return (
-              <button
-                key={hub.slug}
-                type="button"
-                onClick={() => setSelectedHubSlug(active ? "all" : hub.slug)}
-                style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  padding: "4px 12px",
-                  borderRadius: 999,
-                  border: active ? "1.5px solid #047857" : "1px solid #6ee7b7",
-                  background: active ? "#047857" : "#ecfdf5",
-                  color: active ? "#ffffff" : "#065f46",
-                  cursor: "pointer",
-                }}
-              >
-                {isEn ? `${hub.titleEn || hub.titleJa} (${count})` : `${hub.titleJa || hub.titleEn} (${count})`}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       {sectiondesc && <p className={styles.sectiondesc}>{sectiondesc}</p>}
-      <div className={isList ? emakiStyles.listView : styles[columns]}>
-        {displayedEmakis.map((item, i) => {
+      <div
+        className={
+          isList
+            ? emakiStyles.listView
+            : `${styles[columns] || ""} ${
+                forceLtrGrid ? styles.forceLtrGrid : ""
+              }`.trim()
+        }
+      >
+        {paginatedEmakis.map((item, i) => {
           if (!isList) {
             return (
               <SingleCardA
@@ -182,10 +165,15 @@ const CardA = ({
             : keywords
               ? [keywords]
               : [];
-          const viewCount = item.viewCount ?? item.views ?? item.page_views;
+          const viewCount =
+            pageViewMap.get(item.titleen) ??
+            item.viewCount ??
+            item.views ??
+            item.page_views;
           const rank =
-            item.rank ?? (variant === "ranking" || sectiontitleen === "ranking"
-              ? i + 1
+            item.rank ??
+            (variant === "ranking" || sectiontitleen === "ranking"
+              ? (safePage - 1) * PAGE_SIZE + i + 1
               : null);
 
           return (
@@ -251,6 +239,45 @@ const CardA = ({
           );
         })}
       </div>
+      {showPagination && (
+        <nav
+          className={styles.pagination}
+          aria-label={isEn ? "Emaki list pagination" : "絵巻一覧ページ送り"}
+        >
+          <button
+            type="button"
+            className={styles.pageBtn}
+            disabled={safePage <= 1}
+            onClick={() => goToPage(safePage - 1)}
+          >
+            {isEn ? "Prev" : "前へ"}
+          </button>
+          {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
+            <button
+              key={page}
+              type="button"
+              className={`${styles.pageBtn} ${page === safePage ? styles.pageBtnActive : ""}`}
+              aria-current={page === safePage ? "page" : undefined}
+              onClick={() => goToPage(page)}
+            >
+              {page}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={styles.pageBtn}
+            disabled={safePage >= totalPages}
+            onClick={() => goToPage(safePage + 1)}
+          >
+            {isEn ? "Next" : "次へ"}
+          </button>
+          <span className={styles.pageInfo}>
+            {isEn
+              ? `Page ${safePage} / ${totalPages}`
+              : `${safePage} / ${totalPages} ページ`}
+          </span>
+        </nav>
+      )}
     </section>
   );
 };

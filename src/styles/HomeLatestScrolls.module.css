@@ -2,23 +2,84 @@
   background: var(--clr-bg);
 }
 
+.carouselWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.navBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid rgb(20 20 20 / 0.12);
+  border-radius: 6px;
+  background: var(--clr-surface, #f9fbff);
+  color: var(--clr-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-ui);
+}
+
+.navBtn:hover,
+.navBtn:focus-visible {
+  border-color: var(--clr-accent);
+  color: var(--clr-text);
+}
+
+.scroller {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.scroller::-webkit-scrollbar {
+  height: 4px;
+}
+
+.scroller::-webkit-scrollbar-thumb {
+  background: rgb(20 20 20 / 0.15);
+  border-radius: 999px;
+}
+
 .track {
   display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: max-content;
+  direction: ltr;
 }
 
 .card {
   display: flex;
-  gap: 0.875rem;
-  padding: 0.875rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  flex: 0 0 min(72vw, 240px);
+  scroll-snap-align: start;
+  padding: 0.6rem;
   border: 1px solid rgb(20 20 20 / 0.08);
   border-radius: 6px;
   background: var(--clr-surface);
   text-decoration: none;
   color: var(--clr-text);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  width: 100%;
 }
 
 .card:hover,
@@ -30,8 +91,8 @@
 .thumbWrap {
   position: relative;
   flex-shrink: 0;
-  width: 120px;
-  height: 68px;
+  width: 100%;
+  height: 64px;
   border-radius: 4px;
   overflow: hidden;
   background: #7c7c7cc9;
@@ -44,7 +105,7 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
   min-width: 0;
   flex: 1;
 }
@@ -85,10 +146,17 @@
 
 .title {
   font-family: var(--font-ui);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.typeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .era {
@@ -97,15 +165,47 @@
   color: var(--clr-text-muted);
 }
 
+.typeBadgeEmaki {
+  font-size: 0.65rem;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #5c5348;
+  background: #f5f0e6;
+  border: 1px solid rgba(92, 83, 72, 0.25);
+}
+
+.typeBadgeByobu {
+  font-size: 0.65rem;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #c9a227;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+}
+
 @media screen and (min-width: 768px) {
-  .track {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
+  .card {
+    flex: 0 0 min(290px, calc((100vw - 5rem) / 3));
+    padding: 0.55rem 0.65rem;
   }
 
+  .thumbWrap {
+    height: 72px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
   .card {
-    flex: 1 1 calc(33.333% - 0.75rem);
-    min-width: 280px;
+    flex: 0 0 min(290px, calc((min(75rem, 100vw) - 5rem) / 4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller {
+    scroll-behavior: auto;
   }
 }
