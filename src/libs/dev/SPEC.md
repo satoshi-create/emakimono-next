@@ -9,7 +9,7 @@
 | ビューア上オーバーレイ（スポットピン・編集モード） | `src/components/emaki/viewer/spotPins/` に維持（本番コードパスと同居、クエリで ON） |
 | 開発ハブ・独立画面 | `src/pages/dev/*` |
 | 開発専用 React 部品 | `src/components/dev/` |
-| 開発専用ロジック・定数 | `src/lib/dev/`（本書）および関連 `src/lib/scroll-pipeline/` |
+| 開発専用ロジック・定数 | `src/libs/dev/`（本書）および関連 `src/libs/scroll-pipeline/` |
 | 開発専用 API | `src/pages/api/dev/*` |
 
 各 `src/pages/dev/*` は `getServerSideProps` で `NODE_ENV !== "development"` 時に `notFound: true` を返し、本番デプロイではルート自体を露出しない。
@@ -21,7 +21,7 @@
 | URL / 契約 | 実装（主） | 責務 |
 |------------|------------|------|
 | `/dev` | `src/pages/dev/index.js` | 開発ツールハブ。共有スラッグ入力、各ツールへの導線、`noindex` |
-| `/dev/upload-scroll` | `src/pages/dev/upload-scroll.js` + `src/lib/dev/uploadScroll/*` + `src/hooks/dev/*` + `src/components/dev/uploadScroll/*` | YAML・スライス・ローカル検証・R2 同期 UI（責務分離後の構成は下記「`/dev/upload-scroll` アーキテクチャ」） |
+| `/dev/upload-scroll` | `src/pages/dev/upload-scroll.js` + `src/libs/dev/uploadScroll/*` + `src/hooks/dev/*` + `src/components/dev/uploadScroll/*` | YAML・スライス・ローカル検証・R2 同期 UI（責務分離後の構成は下記「`/dev/upload-scroll` アーキテクチャ」） |
 | `/dev/spot-picker` | `src/pages/dev/spot-picker.js` | CSV ベースのスポット座標ピッカー（旧スタンドアロン HTML の Next 移植） |
 | `/{slug}?editSpots=1` | ビューア + `spotPins/` + dev API | ビューア上でスポット・クイズ枠をドラッグ編集し、開発 API 経由で JSON 更新 |
 | `/{slug}?ebikiPicker=1` | ビューア + `src/components/dev/`（Ebiki ピッカー） | 絵引エリア座標の取得・調整 |
@@ -30,7 +30,7 @@
 | `POST /api/dev/update-spot` | `src/pages/api/dev/update-spot.js` | スポット座標・メタのファイル更新 |
 | `POST /api/dev/update-quiz-target` | `src/pages/api/dev/update-quiz-target.js` | クイズ枠座標のファイル更新 |
 
-**ストレージ（参照先の例）:** `src/data/scroll-metadata/`, `src/data/scroll-texts/`, ローカル `scrolls/{titleen}/`, Cloudflare R2（画像）。パイプライン詳細は `src/lib/scroll-pipeline/SPEC.md`。
+**ストレージ（参照先の例）:** `src/data/scroll-metadata/`, `src/data/scroll-texts/`, ローカル `scrolls/{titleen}/`, Cloudflare R2（画像）。パイプライン詳細は `src/libs/scroll-pipeline/SPEC.md`（FS 境界: `scrollMetadataFs.ts`）。
 
 ---
 
@@ -41,8 +41,8 @@
 | パス | 責務 |
 |------|------|
 | `src/pages/dev/upload-scroll.js` | メインコンテナ。開発 SSR ガード、`useScrollFormState` / `useScrollSlicer` / `useScrollUploadSubmit` の配線、子セクション UI オーケストレーション |
-| `src/lib/dev/uploadScroll/sliceGeometry.js` | 画像・`File` 変換、スライス座標計算、Canvas による JPEG スライス生成 |
-| `src/lib/dev/uploadScroll/yamlValidator.js` | `scroll_config.yaml` バリデーション、メタ抽出、検証用定数 |
+| `src/libs/dev/uploadScroll/sliceGeometry.ts` | 画像・`File` 変換、スライス座標計算、Canvas による JPEG スライス生成 |
+| `src/libs/dev/uploadScroll/yamlValidator.ts` | `scroll_config.yaml` バリデーション、メタ抽出、検証用定数 |
 | `src/hooks/dev/useScrollFormState.js` | テンプレート読込・YAML/画像 D&D 状態・リアルタイムバリデーション |
 | `src/hooks/dev/useScrollSlicer.js` | スライス状態、カット操作、プレビュー Object URL の生成・解放 |
 | `src/hooks/dev/useScrollUploadSubmit.js` | `sessionStorage` への結果永続化、`POST /api/dev/upload-scroll` 送信、実行ログ管理 |
@@ -59,8 +59,8 @@
 ```mermaid
 graph TD
   Page["pages/dev/upload-scroll.js<br/>メインコンテナ・SSRガード"]
-  SliceGeo["lib/dev/uploadScroll/sliceGeometry.js"]
-  YamlVal["lib/dev/uploadScroll/yamlValidator.js"]
+  SliceGeo["libs/dev/uploadScroll/sliceGeometry.ts"]
+  YamlVal["libs/dev/uploadScroll/yamlValidator.ts"]
   HookForm["hooks/dev/useScrollFormState.js<br/>テンプレート・YAML/画像状態・RTバリデーション"]
   HookSlicer["hooks/dev/useScrollSlicer.js"]
   HookSubmit["hooks/dev/useScrollUploadSubmit.js"]
@@ -71,7 +71,7 @@ graph TD
   Styles["components/dev/uploadScroll/uploadScrollStyles.js"]
   ApiUp["pages/api/dev/upload-scroll.js<br/>mode: local | r2"]
   ApiDel["pages/api/dev/delete-scroll.js"]
-  Pipe["src/lib/scroll-pipeline/"]
+  Pipe["src/libs/scroll-pipeline/"]
   LocalFs["scrolls/ + scroll-metadata"]
   R2["Cloudflare R2"]
 
@@ -148,8 +148,8 @@ graph TD
   ApiUpload["POST /api/dev/upload-scroll"]
   ApiSpot["POST /api/dev/update-spot"]
   ApiQuiz["POST /api/dev/update-quiz-target"]
-  LibDev["src/lib/dev/"]
-  LibPipe["src/lib/scroll-pipeline/"]
+  LibDev["src/libs/dev/"]
+  LibPipe["src/libs/scroll-pipeline/"]
   MetaFs["scroll-metadata / scroll-texts JSON"]
   R2["R2 オブジェクトストレージ"]
 
@@ -174,6 +174,30 @@ graph TD
 
 ---
 
+## スポット座標編集: `/dev/spot-picker` と `?editSpots=1` の役割分担
+
+二重管理・誤用を防ぐため、**データの正本と更新経路が異なる**ことに注意する。
+
+| 観点 | `/dev/spot-picker` | `/{slug}?editSpots=1` |
+|------|-------------------|------------------------|
+| 画面 | 開発ハブ独立ページ（`src/pages/dev/spot-picker.js`） | 本番絵巻ビューア上オーバーレイ（`spotPins/`） |
+| 主用途 | CSV 一括作成・下書き・座標の表計算ワークフロー | ビューア上でドラッグ編集し **本番メタ JSON を直接更新** |
+| データ経路 | CSV / ローカル編集 →（手動またはパイプライン）→ `scroll-metadata` へ反映 | `POST /api/dev/update-spot` / `update-quiz-target` → `src/data/scroll-metadata/` 等へ即時書込 |
+| 正本の想定 | 作業用バッファ（本番 JSON へマージする前の準備） | **運用上の正本**（鑑賞に使う JSON をその場で更新） |
+| クイズ枠 | スポット座標中心（ページ仕様に従う） | スポット＋クイズターゲット枠の両方 |
+
+**運用指針**
+
+1. 本番と同じ座標を「確定」する編集は `?editSpots=1` を優先する。
+2. 複数巻・一括下書きは `/dev/spot-picker` で CSV を組み、レビュー後にメタへ取り込む（upload-scroll / 手動 sync と併用可）。
+3. 両方で同じ `link_id` を別値で編集しない。取り込み前に diff を確認する。
+
+**関連（絵引座標）:** `?ebikiPicker=1` は絵引 `offset_percent` 用の別契約。ロジックは `src/hooks/dev/useDevEbikiPicker.js`、UI は `src/components/dev/EbikiCoordinatePicker.jsx`。本番オーケストレータは開発フックのみ接続する。
+
+**公開ボード開発ハブ:** `/dev/public-boards` は 4 層分離後 — パース `src/libs/dev/publicBoards/`、状態/API `src/hooks/dev/useDevPublicBoards.js`、UI `src/components/dev/publicBoards/`、ページ `src/pages/dev/public-boards.js`（薄いオーケストレータ）。
+
+---
+
 ## レガシー移行・整理済み
 
 | 項目 | 移行前 | 移行後 |
@@ -181,8 +205,6 @@ graph TD
 | 絵引座標ピッカー | ビューア配下に散在していた `EbikiCoordinatePicker.jsx` | `src/components/dev/` に集約し、`?ebikiPicker=1` でビューアから起動 |
 | CSV スポットピッカー | `tools/spot_picker.html`（スタンドアロン） | `src/pages/dev/spot-picker.js`（`/dev/spot-picker`）。ハブからリンク |
 | 開発ツール入口 | 個別 URL・HTML の直リンク | `/dev` ハブ（`src/pages/dev/index.js`）に一元化 |
-
-**残置参考:** `tools/spot_picker.html` は移行期の参照用として残る場合があるが、運用の正本は `/dev/spot-picker` とする。
 
 ---
 

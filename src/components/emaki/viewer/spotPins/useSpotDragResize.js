@@ -4,10 +4,39 @@ import { mergePendingUpdate } from "./spotPinsEditStore";
 import {
   buildSpotCommitPayload,
   computeBottomRightResize,
+  editLayerUsesStripLocalPercent,
   isPanoramaSpot,
 } from "./spotEditGeometry";
 
 const DEFAULT_RECT = { w: 24, h: 20 };
+
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function sampleScrollContainerMetrics(layerEl) {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+    ...(layerEl
+      ? {
+          layerClientWidth: layerEl.clientWidth,
+          layerClientHeight: layerEl.clientHeight,
+        }
+      : {}),
+  };
+}
 
 function readPointerPercent(percentFromPointer, clientX, clientY) {
   const pos = percentFromPointer(clientX, clientY);
@@ -29,6 +58,8 @@ export function useSpotDragResize({
   dragOverrides,
   setDragOverrides,
   setResizingSpotId,
+  layerRef,
+  stripBoundsForPointer,
 }) {
   const anchorDraggingRef = useRef(null);
   const rectFrameDraggingRef = useRef(null);
@@ -53,6 +84,14 @@ export function useSpotDragResize({
     (spot, { px, py, saveRect, mode, manualBadgePos, badgeCommit }) => {
       const badgePosSnapshot =
         dragOverrides[spot.id]?.badgePos ?? spot.badgePos ?? null;
+      const stripBounds =
+        spot?.stripBounds ?? stripBoundsForPointer ?? undefined;
+      const inputIsStripLocalPercent = editLayerUsesStripLocalPercent(
+        layerRef?.current,
+        { isPanorama, stripBounds },
+      );
+      const commitStripBounds =
+        spot?.stripBounds ?? stripBoundsForPointer ?? undefined;
       const { patch, dragOverride } = buildSpotCommitPayload({
         spot,
         sliceIndex,
@@ -63,6 +102,8 @@ export function useSpotDragResize({
         manualBadgePos: Boolean(manualBadgePos),
         badgePosSnapshot,
         mode,
+        inputIsStripLocalPercent,
+        stripBounds: commitStripBounds,
         badgeCommit: badgeCommit ?? "manual",
       });
       setDragOverrides((prev) => ({
@@ -73,8 +114,37 @@ export function useSpotDragResize({
         },
       }));
       mergePendingUpdate(editSlug, spot.id, patch);
+      if (String(spot.id).startsWith("quiz_target_")) {
+        const questionId = String(spot.id).replace(/^quiz_target_/, "");
+        logQuizCoordDebug("QUIZ_COORD_SAVE", {
+          questionId,
+          slug: editSlug,
+          dragMode: mode,
+          rawRect: saveRect,
+          rawPointer: { x: px, y: py },
+          normalizedOrSavedTarget: {
+            x: patch.x,
+            y: patch.y,
+            ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
+            ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
+            ...(Number.isInteger(patch.sliceIndex)
+              ? { sliceIndex: patch.sliceIndex }
+              : {}),
+          },
+          naturalOrScrollSize: sampleScrollContainerMetrics(layerRef?.current),
+          source: "useSpotDragResize.commitSpotTransform",
+        });
+      }
     },
-    [dragOverrides, editSlug, isPanorama, setDragOverrides, sliceIndex],
+    [
+      dragOverrides,
+      editSlug,
+      isPanorama,
+      layerRef,
+      setDragOverrides,
+      sliceIndex,
+      stripBoundsForPointer,
+    ],
   );
 
   const releaseDrag = useCallback(

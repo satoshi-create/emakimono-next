@@ -11,9 +11,17 @@ import {
   loadCompletedQuizIds,
   markQuizCompleted,
 } from "@/libs/api/quizCompletionStore";
+import { sendQuizAnalyticsCompletion } from "@/libs/api/quizSessionStore";
 import styles from "@/styles/QuizModal.module.css";
 import quizStats from "@/data/quiz/quizStats";
-import { resolveQuizJump } from "@/utils/resolveQuizJump";
+import {
+  resolveEffectiveQuizQuestionTarget,
+  normalizeEditSlug,
+} from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
+import {
+  isQuizQuestionSceneJumpable,
+  resolveQuizJump,
+} from "@/utils/resolveQuizJump";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
@@ -84,6 +92,22 @@ const QuizModal = ({
   const done = session.done;
 
   const question = quiz.questions[index];
+  const editSlug = normalizeEditSlug(emakiId);
+  const questionForJump = (() => {
+    if (!question?.id) return question;
+    const effective = resolveEffectiveQuizQuestionTarget(
+      editSlug,
+      question.id,
+      question.target,
+    );
+    if (effective === null) {
+      return { ...question, target: undefined };
+    }
+    if (effective) {
+      return { ...question, target: { ...question.target, ...effective } };
+    }
+    return question;
+  })();
   const total = quiz.questions.length;
   const score = answers.filter((a) => a.correct).length;
   const rank = getQuizRank(score, quiz);
@@ -221,16 +245,22 @@ const QuizModal = ({
   };
 
   const handleJump = () => {
-    if (!question?.jump && !question?.target) return;
+    const jumpQuestion = questionForJump ?? question;
+    if (!isQuizQuestionSceneJumpable(jumpQuestion)) return;
 
-    if (question?.target && !question?.jump) {
+    const target = jumpQuestion?.target;
+    if (
+      target &&
+      Number.isFinite(target.x) &&
+      Number.isFinite(target.y)
+    ) {
       const nextJumpCount = jumpCount + 1;
       patchSession({ jumpCount: nextJumpCount });
-      onMinimizeAndJumpLocal?.(undefined, undefined, question);
+      onMinimizeAndJumpLocal?.(undefined, undefined, jumpQuestion);
       return;
     }
 
-    const resolved = resolveQuizJump(emakis, question.jump, emakiId);
+    const resolved = resolveQuizJump(emakis, jumpQuestion.jump, emakiId);
     if (!resolved) return;
 
     const nextJumpCount = jumpCount + 1;
@@ -277,6 +307,18 @@ const QuizModal = ({
         total,
         rank: finalRank.id,
         jumpCount,
+      });
+      sendQuizAnalyticsCompletion({
+        quizId: quiz.id,
+        slug: emakiId,
+        score,
+        totalQuestions: total,
+        answers: answers.map((a) => ({
+          questionId: a.questionId,
+          isCorrect: Boolean(a.correct),
+          selectedIndex:
+            typeof a.choiceIndex === "number" ? a.choiceIndex : -1,
+        })),
       });
       patchSession({ done: true });
       const quizId = quiz?.id || session?.quizId;
@@ -377,7 +419,9 @@ const QuizModal = ({
               onSelect={handleSelect}
               onNext={handleNext}
               onJump={
-                Boolean(question?.jump || question?.target) ? handleJump : undefined
+                isQuizQuestionSceneJumpable(questionForJump)
+                  ? handleJump
+                  : undefined
               }
             />
             </>

@@ -85,7 +85,38 @@
     "zoomInTitle": "拡大（Ctrl + 上ホイール）",
     "zoomOutTitle": "縮小（Ctrl + 下ホイール）",
     "zoomResetTitle": "等倍に戻して終了",
-    "zoomWheelHint": "Ctrl + ホイールやピンチでも拡大・縮小できます"
+    "zoomWheelHint": "Ctrl + ホイールやピンチでも拡大・縮小できます",
+    "devDeleteScroll": {
+      "label": "開発用: 作品削除 🗑",
+      "ariaLabel": "開発用: 作品削除",
+      "confirm": "開発環境: 「{{label}}」（{{titleen}}）のローカルJSON・画像・サムネイルを削除しますか？",
+      "fail": "削除に失敗しました",
+      "error": "削除に失敗しました"
+    },
+    "spotEditDev": {
+      "toolbarAria": "スポット編集のすべて保存（JSON・クイズTS）",
+      "modeSpot": "スポットバッジ編集",
+      "modeQuiz": "クイズ枠編集",
+      "placeSpotToggle": "＋ クリックでスポット配置（{{state}}）",
+      "placeQuizToggle": "＋ クリックでクイズ枠を配置（{{state}}）",
+      "guideSpot": "絵巻上のスポットを追加したい場所をクリックしてください",
+      "guideQuiz": "配置したい場所を絵巻上でクリックし、対象の設問（Q1〜Qn）を選択してください",
+      "saveAll": "すべて保存（{{count}}件）",
+      "discard": "変更を破棄",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "すべて保存完了（JSON・クイズTS、{{count}}件）",
+      "saveFailed": "すべて保存失敗",
+      "saveFailedStatus": "すべて保存失敗 ({{status}})",
+      "quizPickerAria": "クイズ設問を選択",
+      "quizPickerHint": "配置する設問を選択",
+      "quizPlaced": "配置済",
+      "quizUnplaced": "未配置",
+      "cancel": "キャンセル",
+      "clearQuizFrame": "枠を削除（未配置に戻す）",
+      "clearQuizFrameShort": "削除",
+      "quizFrameBadge": "Q{{n}}"
+    }
   },
   "quiz": {
     "fabLabel": "観察力クイズ（2分）",
@@ -101,6 +132,8 @@
     "scoreLabel": "{{score}} / {{total}} 問正解",
     "questionProgress": "{{current}} / {{total}} 問",
     "seeScene": "その場面を見る",
+    "expandDocked": "通常表示に戻す",
+    "dockedAriaLabel": "クイズ解説ミニカード",
     "exploreMore": "ほかの絵巻も見てみよう",
     "hideFab": "クイズボタンを非表示",
     "showFab": "クイズボタンを再表示"

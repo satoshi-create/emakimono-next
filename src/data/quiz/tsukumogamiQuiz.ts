@@ -40,6 +40,7 @@ export const TSUKUMOGAMI_QUIZ: QuizDefinition = {
         { id: "c3", labelJa: "三百年", labelEn: "300 years" },
         { id: "c4", labelJa: "千年", labelEn: "1000 years" },
       ],
+      target: { x: 94.5, y: 49.1, w: 0.9, h: 79.7, scale: 4.6 },
       correctIndex: 1,
       explanationJa: "『陰陽雑記』によれば、百年を経た器物に魂が宿り、人の心を惑わすものが「付喪神」と呼ばれます。",
       explanationEn: "According to the Onmyō Zakki, tools that reach one hundred years of age acquire souls and are known as tsukumogami.",

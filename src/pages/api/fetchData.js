@@ -16,6 +16,9 @@ export default async function handler(req, res) {
     }));
     res.status(200).json(rankingData);
   } catch (error) {
+    if (process.env.NODE_ENV !== "production") {
+      return res.status(200).json([]);
+    }
     res.status(500).json({ statusCode: 500, message: error.message });
   }
 }

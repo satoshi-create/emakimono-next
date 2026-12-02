@@ -1,4 +1,7 @@
 import type { QuizDefinition, QuizId } from "@/types/quiz";
+import { isQuizVisibleInProduction } from "@/libs/quiz/mergeQuizDefinitions";
+import { ESHI_NO_SOSHI_TOHAKU_QUIZ } from "./eshiNoSoshiTohakuQuiz";
+import { JIGOKUSOUSHI_ANZYUIN_QUIZ } from "./jigokusoushiAnzyuinQuiz";
 import { CHOJU_GIGA_KOU_QUIZ } from "./choujuGigaKouQuiz";
 import { CHOJU_GIGA_OTSU_QUIZ } from "./choujuGigaOtsuQuiz";
 import { CHOJU_GIGA_HEI_QUIZ } from "./choujuGigaHeiQuiz";
@@ -14,6 +17,10 @@ import { RAKUCHU_RAKUGAI_FUNAKI_QUIZ } from "./rakuchuRakugaiFunakiQuiz";
 import { RAKUCHU_RAKUGAI_FUKUOKA_QUIZ } from "./rakuchuRakugaiFukuokaQuiz";
 import { RAKUCHU_RAKUGAI_MET_QUIZ } from "./rakuchuRakugaiMetQuiz";
 
+import { GAKISOUSHI_KAWAMOTO_QUIZ } from "./gakisoushiKawamotoQuiz";
+import { NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ } from "./naomotoMoushibumiEkotobaQuiz";
+import { JIGOKUSOUSHI_MASUDA_KOU_QUIZ } from "./jigokusoushiMasudaKouQuiz";
+import { KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ } from "./kusouzuWellcomeNobleLadyQuiz";
 export { getQuizRank } from "./choujuGigaKouQuiz";
 
 export { getQuizNavigation } from "./recommendation";
@@ -54,7 +61,7 @@ HYAKKI_YAGYO_QUIZ.seriesOrder = 1;
 HYAKKI_YAGYO_QUIZ.shortTitleJa = "東大本";
 HYAKKI_YAGYO_QUIZ.shortTitleEn = "UTokyo";
 
-export const ALL_QUIZZES: QuizDefinition[] = [
+const BASE_ALL_QUIZZES: QuizDefinition[] = [
   CHOJU_GIGA_KOU_QUIZ,
   CHOJU_GIGA_OTSU_QUIZ,
   CHOJU_GIGA_HEI_QUIZ,
@@ -125,7 +132,27 @@ export const ALL_QUIZZES: QuizDefinition[] = [
   RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   RAKUCHU_RAKUGAI_MET_QUIZ,
+  ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  GAKISOUSHI_KAWAMOTO_QUIZ,
+  NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 ];
+
+function buildMergedQuizzes(includeUnpublished: boolean): QuizDefinition[] {
+  if (includeUnpublished) return BASE_ALL_QUIZZES;
+  return BASE_ALL_QUIZZES.filter((quiz) => isQuizVisibleInProduction(quiz));
+}
+
+const PRODUCTION_QUIZZES = buildMergedQuizzes(false);
+const ALL_QUIZZES_FOR_DEV = buildMergedQuizzes(true);
+
+export const ALL_QUIZZES: QuizDefinition[] = PRODUCTION_QUIZZES;
+
+export function getAllQuizzesForDev(): QuizDefinition[] {
+  return ALL_QUIZZES_FOR_DEV;
+}
 
 export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "chouju_giga_kou_observe_v1": CHOJU_GIGA_KOU_QUIZ,
@@ -142,6 +169,12 @@ export const QUIZ_BY_ID: Record<QuizId, QuizDefinition> = {
   "rakuchu-rakugai-funaki": RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   "rakuchu-rakugai-fukuoka-quiz": RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   "rakuchu-rakugai-met-quiz": RAKUCHU_RAKUGAI_MET_QUIZ,
+  "eshi-no-soshi_tohaku-quiz": ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  "jigokusoushi_anzyuin-quiz": JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  "gakisoushi_kawamoto-quiz": GAKISOUSHI_KAWAMOTO_QUIZ,
+  "naomoto_moushibumi_ekotoba-quiz": NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  "jigokusoushi_masuda_kou-quiz": JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  "kusouzu_wellcome_noble_lady-quiz": KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 };
 
 export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
@@ -159,18 +192,91 @@ export const QUIZ_BY_TITLEEN: Record<string, QuizDefinition> = {
   rakuchu_rakugai_funaki: RAKUCHU_RAKUGAI_FUNAKI_QUIZ,
   [RAKUCHU_RAKUGAI_FUKUOKA_QUIZ.titleen]: RAKUCHU_RAKUGAI_FUKUOKA_QUIZ,
   [RAKUCHU_RAKUGAI_MET_QUIZ.titleen]: RAKUCHU_RAKUGAI_MET_QUIZ,
+  eshi_no_soshi_tohaku: ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  "eshi-no-soshi_tohaku": ESHI_NO_SOSHI_TOHAKU_QUIZ,
+  jigokusoushi_anzyuin: JIGOKUSOUSHI_ANZYUIN_QUIZ,
+  "gakisoushi_kawamoto": GAKISOUSHI_KAWAMOTO_QUIZ,
+  "naomoto_moushibumi_ekotoba": NAOMOTO_MOUSHIBUMI_EKOTOBA_QUIZ,
+  "jigokusoushi_masuda_kou": JIGOKUSOUSHI_MASUDA_KOU_QUIZ,
+  "kusouzu_wellcome_noble_lady": KUSOUZU_WELLCOME_NOBLE_LADY_QUIZ,
 };
+
+function findProductionQuizByTitleen(titleen: string): QuizDefinition | null {
+  return PRODUCTION_QUIZZES.find((q) => q.titleen === titleen) ?? null;
+}
+
+function findProductionQuizById(id: string): QuizDefinition | null {
+  const direct =
+    PRODUCTION_QUIZZES.find((q) => q.id === id) ??
+    (QUIZ_BY_ID as Record<string, QuizDefinition>)[id];
+  return direct ?? null;
+}
 
 export function getQuizForTitleen(
   titleen: string | undefined,
 ): QuizDefinition | null {
   if (!titleen) return null;
-  return QUIZ_BY_TITLEEN[titleen] ?? null;
+  return findProductionQuizByTitleen(titleen) ?? QUIZ_BY_TITLEEN[titleen] ?? null;
 }
 
 export function getQuizById(
   id: QuizId | string | undefined,
 ): QuizDefinition | null {
   if (!id) return null;
-  return (QUIZ_BY_ID as Record<string, QuizDefinition>)[id] ?? null;
+  return findProductionQuizById(String(id));
+}
+
+export function getQuizByIdForDev(
+  id: QuizId | string | undefined,
+): QuizDefinition | null {
+  if (!id) return null;
+  const key = String(id);
+  return (
+    ALL_QUIZZES_FOR_DEV.find((q) => q.id === key) ??
+    (QUIZ_BY_ID as Record<string, QuizDefinition>)[key] ??
+    null
+  );
+}
+
+function collectScrollQuizLookupKeys(
+  scrollKey: string | undefined,
+  titleen: string | undefined,
+): Set<string> {
+  const candidates = new Set<string>();
+  for (const raw of [scrollKey, titleen]) {
+    if (!raw) continue;
+    const s = String(raw).trim();
+    if (!s) continue;
+    candidates.add(s);
+    candidates.add(s.replace(/-/g, "_"));
+    candidates.add(s.replace(/_/g, "-"));
+    if (!s.endsWith("-quiz")) {
+      candidates.add(`${s}-quiz`);
+      candidates.add(`${s.replace(/_/g, "-")}-quiz`);
+    }
+  }
+  return candidates;
+}
+
+/** scroll_id / titleen / `-quiz` 接尾辞 / ハイフン↔アンダースコアを許容して解決する */
+export function findQuizForScrollKey(
+  data: { scroll_id?: string; titleen?: string } | undefined,
+  quizzes: QuizDefinition[],
+): QuizDefinition | null {
+  if (!data) return null;
+  const scrollKey = data.scroll_id ?? data.titleen;
+  const candidates = collectScrollQuizLookupKeys(scrollKey, data.titleen);
+  if (!candidates.size) return null;
+  return (
+    quizzes.find((q) => {
+      const qt = q.titleen ?? "";
+      const qi = q.id ?? "";
+      return (
+        candidates.has(qt) ||
+        candidates.has(qi) ||
+        candidates.has(qt.replace(/-/g, "_")) ||
+        candidates.has(qi.replace(/-/g, "_"))
+      );
+    }) ?? null
+  );
 }

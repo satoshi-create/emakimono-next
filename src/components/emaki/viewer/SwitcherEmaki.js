@@ -97,10 +97,14 @@ const SwitcherEmaki = forwardRef(
         id={sceneSectionId(index)}
         className={sectionClass}
         style={sectionWithChapterStyle}
-        onPointerDownCapture={() => setActiveSliceIdx(index)}
+        onPointerDownCapture={() => {
+          setActiveSliceIdx(index);
+        }}
       >
         {item?.src ? (
-          <div style={{ position: "relative", zIndex: 1 }}>
+          <div
+            style={{ position: "relative", zIndex: isEditSpotsMode ? 0 : 1 }}
+          >
             <EmakiImage
               key={index}
               item={{
@@ -132,9 +136,7 @@ const SwitcherEmaki = forwardRef(
           />
         ) : null}
 
-        {isImage &&
-        !usePanoramaStripSpots &&
-        (spots?.length || isEditSpotsMode) ? (
+        {isImage && !usePanoramaStripSpots && spots?.length ? (
           <SpotPins
             spots={spots ?? []}
             sliceIndex={index}
@@ -143,7 +145,6 @@ const SwitcherEmaki = forwardRef(
             ebikiPickerEnabled={ebikiPickerEnabled}
             onSelectSpot={onSelectSpot}
             selectedSpotId={selectedSpotId}
-            masterSpots={spotConfig.masterSpots}
             getSpotKindClass={spotConfig.getSpotKindClass}
           />
         ) : null}

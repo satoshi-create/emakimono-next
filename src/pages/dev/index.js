@@ -2,7 +2,19 @@ import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
 
-const DEFAULT_SLUG = "kyoto-birdseye-1947";
+function countRegisteredSpots(meta) {
+  if (!meta || typeof meta !== "object") return 0;
+  let n = Array.isArray(meta.spots) ? meta.spots.length : 0;
+  const slices = Array.isArray(meta.emakis)
+    ? meta.emakis
+    : Array.isArray(meta.scenes)
+      ? meta.scenes
+      : [];
+  for (const scene of slices) {
+    if (Array.isArray(scene?.spots)) n += scene.spots.length;
+  }
+  return n;
+}
 
 const pageStyle = {
   minHeight: "100vh",
@@ -13,7 +25,7 @@ const pageStyle = {
 };
 
 const innerStyle = {
-  maxWidth: "720px",
+  maxWidth: "880px",
   margin: "0 auto",
 };
 
@@ -84,11 +96,23 @@ const externalLinkStyle = {
   background: "#2d6a4f",
 };
 
-export default function DevHubPage() {
-  const [slug, setSlug] = useState(DEFAULT_SLUG);
-  const trimmed = (slug || "").trim() || DEFAULT_SLUG;
-  const editSpotsHref = `/${trimmed}?editSpots=1`;
-  const ebikiHref = `/${trimmed}?ebikiPicker=1`;
+function optionLabel(row) {
+  return `${row.titleJa}（${row.slug}） [${row.spotCount}]`;
+}
+
+export default function DevHubPage({ scrolls = [] }) {
+  const [selectedSlug, setSelectedSlug] = useState(() => scrolls[0]?.slug ?? "");
+  const [selectedQuizSlug, setSelectedQuizSlug] = useState(() => scrolls[0]?.slug ?? "");
+
+  const openEditSpotsTab = () => {
+    if (!selectedSlug) return;
+    window.open(`/${selectedSlug}?editSpots=1`, "_blank", "noopener,noreferrer");
+  };
+
+  const openEditQuizTab = () => {
+    if (!selectedQuizSlug) return;
+    window.open(`/${selectedQuizSlug}?editQuiz=1`, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <>
@@ -100,22 +124,8 @@ export default function DevHubPage() {
         <div style={innerStyle}>
           <h1 style={titleStyle}>開発ツール ハブ</h1>
           <p style={subStyle}>
-            本番では表示されません（development のみ）。作品スラッグは下の入力で共有します。
+            本番では表示されません（development のみ）。
           </p>
-
-          <label style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-            対象作品スラッグ
-          </label>
-          <div style={slugRowStyle}>
-            <input
-              type="text"
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder={DEFAULT_SLUG}
-              style={inputStyle}
-              aria-label="対象作品スラッグ"
-            />
-          </div>
 
           <section style={cardStyle}>
             <h2 style={cardTitleStyle}>① 絵巻一発登録・R2アップロード</h2>
@@ -128,57 +138,125 @@ export default function DevHubPage() {
           </section>
 
           <section style={cardStyle}>
-            <h2 style={cardTitleStyle}>
-              ② CSV スポットピッカー（旧 tools/spot_picker.html）
-            </h2>
+            <h2 style={cardTitleStyle}>② ビューア上スポットバッジ編集</h2>
             <p style={cardDescStyle}>
-              CSV からスポット座標を読み込み、ピン配置を編集します。
+              全作品から <code>?editSpots=1</code>{" "}
+              付きビューアを開き、通常スポットのピン位置・領域・バッジ座標のみを調整します（保存は開発
+              API 経由）。
             </p>
-            <Link href="/dev/spot-picker">
-              <a style={linkButtonStyle}>/dev/spot-picker を開く</a>
-            </Link>
-          </section>
-
-          <section style={cardStyle}>
-            <h2 style={cardTitleStyle}>③ ビューア上スポット・クイズ枠編集</h2>
-            <p style={cardDescStyle}>
-              ビューアで <code>?editSpots=1</code>{" "}
-              を付けて表示。スポットとクイズ枠をドラッグで調整し、保存は開発 API
-              経由で行います。
-            </p>
-            <a
-              href={editSpotsHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={externalLinkStyle}
+            <label
+              htmlFor="dev-edit-spots-select"
+              style={{ fontSize: "0.85rem", fontWeight: 600, display: "block" }}
             >
-              {editSpotsHref} を新しいタブで開く
-            </a>
+              作品を選択
+            </label>
+            <div style={slugRowStyle}>
+              <select
+                id="dev-edit-spots-select"
+                value={selectedSlug}
+                onChange={(e) => setSelectedSlug(e.target.value)}
+                style={{ ...inputStyle, flex: "1 1 280px", cursor: "pointer" }}
+                aria-label="スポット編集対象の作品を選択"
+              >
+                {scrolls.length === 0 ? (
+                  <option value="">（作品がありません）</option>
+                ) : (
+                  scrolls.map((row) => (
+                    <option key={row.slug} value={row.slug}>
+                      {optionLabel(row)}
+                    </option>
+                  ))
+                )}
+              </select>
+              <button
+                type="button"
+                onClick={openEditSpotsTab}
+                disabled={!selectedSlug}
+                style={{
+                  ...externalLinkStyle,
+                  border: "none",
+                  cursor: selectedSlug ? "pointer" : "not-allowed",
+                  opacity: selectedSlug ? 1 : 0.55,
+                }}
+              >
+                {selectedSlug
+                  ? `/${selectedSlug}?editSpots=1 を新しいタブで開く`
+                  : "作品を選択してください"}
+              </button>
+            </div>
+            {scrolls.length === 0 ? (
+              <p style={{ ...cardDescStyle, marginBottom: 0 }}>
+                メタデータを読み込めませんでした（scrolls が空です）。
+              </p>
+            ) : null}
           </section>
 
           <section style={cardStyle}>
-            <h2 style={cardTitleStyle}>④ 絵引（Ebiki）座標ピッカー</h2>
+            <h2 style={cardTitleStyle}>⑤ ビューア上クイズ枠編集</h2>
             <p style={cardDescStyle}>
-              ビューアで <code>?ebikiPicker=1</code>{" "}
-              を付けて表示。絵引エリアの座標を拾います。
+              全作品から <code>?editQuiz=1</code>{" "}
+              付きビューアを開き、クイズ対象枠（クイズスポット）の配置・リサイズ・設問紐付けのみを独立して調整します。
             </p>
-            <a
-              href={ebikiHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={externalLinkStyle}
+            <label
+              htmlFor="dev-edit-quiz-select"
+              style={{ fontSize: "0.85rem", fontWeight: 600, display: "block" }}
             >
-              {ebikiHref} を新しいタブで開く
-            </a>
+              作品を選択
+            </label>
+            <div style={slugRowStyle}>
+              <select
+                id="dev-edit-quiz-select"
+                value={selectedQuizSlug}
+                onChange={(e) => setSelectedQuizSlug(e.target.value)}
+                style={{ ...inputStyle, flex: "1 1 280px", cursor: "pointer" }}
+                aria-label="クイズ枠編集対象の作品を選択"
+              >
+                {scrolls.length === 0 ? (
+                  <option value="">（作品がありません）</option>
+                ) : (
+                  scrolls.map((row) => (
+                    <option key={row.slug} value={row.slug}>
+                      {optionLabel(row)}
+                    </option>
+                  ))
+                )}
+              </select>
+              <button
+                type="button"
+                onClick={openEditQuizTab}
+                disabled={!selectedQuizSlug}
+                style={{
+                  ...externalLinkStyle,
+                  background: "#6b21a8",
+                  border: "none",
+                  cursor: selectedQuizSlug ? "pointer" : "not-allowed",
+                  opacity: selectedQuizSlug ? 1 : 0.55,
+                }}
+              >
+                {selectedQuizSlug
+                  ? `/${selectedQuizSlug}?editQuiz=1 を新しいタブで開く`
+                  : "作品を選択してください"}
+              </button>
+            </div>
           </section>
 
           <section style={cardStyle}>
-            <h2 style={cardTitleStyle}>⑤ 公開ポラロイドボード作成・管理</h2>
+            <h2 style={cardTitleStyle}>③ 公開ポラロイドボード作成・管理</h2>
             <p style={cardDescStyle}>
               効果測定用の公開ボード（歌合お題・テーマボード）の新規作成と管理を行います。
             </p>
             <Link href="/dev/public-boards">
               <a style={linkButtonStyle}>/dev/public-boards を開く</a>
+            </Link>
+          </section>
+
+          <section style={cardStyle}>
+            <h2 style={cardTitleStyle}>④ クイズ作成・編集・定期更新</h2>
+            <p style={cardDescStyle}>
+              全作品のクイズを新規作成・設問編集し、公開ステータスと予約公開日時で差し替えを管理します。
+            </p>
+            <Link href="/dev/quizzes">
+              <a style={linkButtonStyle}>/dev/quizzes を開く</a>
             </Link>
           </section>
         </div>
@@ -191,5 +269,14 @@ export async function getServerSideProps() {
   if (process.env.NODE_ENV !== "development") {
     return { notFound: true };
   }
-  return { props: {} };
+  const { loadEmakiMetadataFresh } = await import(
+    "@/data/scroll-metadata/loadFresh"
+  );
+  const emakiMetadataList = loadEmakiMetadataFresh();
+  const scrolls = emakiMetadataList.map((meta) => ({
+    slug: meta.titleen,
+    titleJa: meta.title || meta.titleja || meta.titleen,
+    spotCount: countRegisteredSpots(meta),
+  }));
+  return { props: { scrolls } };
 }

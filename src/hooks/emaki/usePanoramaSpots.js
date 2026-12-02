@@ -2,7 +2,64 @@
  * Panorama spot list: merge data.spots with quiz targets, dedupe by spot id / quizQuestionId.
  */
 
-export function buildPanoramaSpots(data, quizQuestions = []) {
+import { useEffect, useMemo, useState } from "react";
+import {
+  resolveEffectiveQuizQuestionTarget,
+  subscribePendingUpdates,
+  normalizeEditSlug,
+} from "@/components/emaki/viewer/spotPins/spotPinsEditStore";
+
+function applyDevQuizTargetOverrides(byId, quizQuestionIds, slug, quizQuestions) {
+  if (process.env.NODE_ENV !== "development" || !slug) return;
+
+  const questions = Array.isArray(quizQuestions) ? quizQuestions : [];
+  for (const q of questions) {
+    if (!q?.id) continue;
+    const effective = resolveEffectiveQuizQuestionTarget(slug, q.id, q?.target);
+    const qSpotId = `quiz_target_${q.id}`;
+
+    if (effective === null) {
+      for (const [id, spot] of [...byId.entries()]) {
+        if (spot.quizQuestionId === q.id || id === qSpotId) {
+          byId.delete(id);
+        }
+      }
+      quizQuestionIds.delete(q.id);
+      continue;
+    }
+
+    if (
+      !effective ||
+      typeof effective.x !== "number" ||
+      typeof effective.y !== "number"
+    ) {
+      continue;
+    }
+
+    for (const [id, spot] of [...byId.entries()]) {
+      if (spot.quizQuestionId === q.id || id === qSpotId) {
+        byId.delete(id);
+      }
+    }
+
+    const order = q.order ?? "";
+    const label = q.jumpLabelJa || q.id;
+    byId.set(qSpotId, {
+      id: qSpotId,
+      quizQuestionId: q.id,
+      name: `【Q${order}】${label}`,
+      x: effective.x,
+      y: effective.y,
+      rect: { w: effective.w ?? 6, h: effective.h ?? 12 },
+      scale: effective.scale ?? 4.6,
+      hidden: true,
+      isPanorama: true,
+    });
+    quizQuestionIds.add(q.id);
+  }
+}
+
+export function buildPanoramaSpots(data, quizQuestions = [], slug = "") {
   const byId = new Map();
   const quizQuestionIds = new Set();
 
@@ -103,6 +160,14 @@ export function buildPanoramaSpots(data, quizQuestions = []) {
     }
   }
 
+  const editSlug =
+    process.env.NODE_ENV === "development"
+      ? normalizeEditSlug(slug || data?.titleen || "")
+      : "";
+  if (editSlug) {
+    applyDevQuizTargetOverrides(byId, quizQuestionIds, editSlug, quizQuestions);
+  }
+
   const panoramaSpots = Array.from(byId.values());
   return {
     panoramaSpots,
@@ -110,8 +175,19 @@ export function buildPanoramaSpots(data, quizQuestions = []) {
   };
 }
 
-export function usePanoramaSpots(data, quizQuestions = []) {
-  return buildPanoramaSpots(data, quizQuestions);
+export function usePanoramaSpots(data, quizQuestions = [], slug = "") {
+  const editSlug = normalizeEditSlug(slug || data?.titleen || "");
+  const [storeTick, setStoreTick] = useState(0);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development" || !editSlug) return undefined;
+    return subscribePendingUpdates(() => setStoreTick((n) => n + 1));
+  }, [editSlug]);
+
+  return useMemo(
+    () => buildPanoramaSpots(data, quizQuestions, editSlug),
+    [data, quizQuestions, editSlug, storeTick],
+  );
 }
 
 // =============================================================================

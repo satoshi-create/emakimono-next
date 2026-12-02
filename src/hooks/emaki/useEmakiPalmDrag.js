@@ -9,6 +9,7 @@
  * 抽出元: EmakiConteiner.js の「手のひらモード」useEffect。
  */
 import { useEffect, useRef, useState } from "react";
+import { isSpotEditQueryActiveFromWindow } from "@/hooks/emaki/useSpotEditQueryMode";
 
 const useEmakiPalmDrag = (articleRef) => {
   const [isPalmMode, setIsPalmMode] = useState(false); // UI用: バッジ・カーソル表示
@@ -34,11 +35,7 @@ const useEmakiPalmDrag = (articleRef) => {
     const handlePointerDown = (e) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      if (
-        process.env.NODE_ENV === "development" &&
-        typeof window !== "undefined" &&
-        new URLSearchParams(window.location.search).get("editSpots") === "1"
-      ) {
+      if (isSpotEditQueryActiveFromWindow()) {
         return;
       }
       if (isInteractive(e.target)) return;

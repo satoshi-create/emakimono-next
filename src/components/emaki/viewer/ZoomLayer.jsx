@@ -15,9 +15,8 @@
  */
 import styles from "@/styles/ZoomLayer.module.css";
 import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { ALL_QUIZZES } from "@/data/quiz/index";
+import { ALL_QUIZZES, findQuizForScrollKey } from "@/data/quiz/index";
 import {
   usePanoramaSpots,
   mapPanoramaSpotsToStrip,
@@ -25,7 +24,9 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCamera } from "@fortawesome/free-solid-svg-icons";
 import SpotPins from "./SpotPins";
+import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -36,6 +37,18 @@ function logDebug(tag, ...args) {
   if (!DEBUG_ZOOM_PAN_SYNC) return;
   const time = performance.now().toFixed(1);
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+const DEBUG_QUIZ_JUMP_VERIFY = false;
+
+function logJumpVerify(tag, payload) {
+  if (!DEBUG_QUIZ_JUMP_VERIFY) return;
+  const time = performance.now().toFixed(1);
+  console.log(
+    `%c[${time}ms][${tag}]`,
+    "color: #ef4444; font-weight: bold;",
+    JSON.stringify(payload)
+  );
 }
 
 const ZoomLayer = ({
@@ -61,12 +74,10 @@ const ZoomLayer = ({
   isLtr = false,
 }) => {
   const { t } = useTranslation("common");
-  const router = useRouter();
   const stripClassName = isLtr
     ? `${styles.strip} ${styles.stripLtr}`
     : styles.strip;
-  const isEditSpotsMode =
-    process.env.NODE_ENV === "development" && router.query.editSpots === "1";
+  const { isEditSpotsMode } = useSpotEditQueryMode();
 
   // [1] 状態管理 (State)
   const [showHint, setShowHint] = useState(true);
@@ -88,18 +99,14 @@ const ZoomLayer = ({
 
   // [3] パノラマ座標写像 (Pure Logic)
   const quizQuestions = useMemo(() => {
-    const scrollKey = data?.scroll_id ?? data?.titleen;
-    const quizDef =
-      scrollKey &&
-      ALL_QUIZZES.find(
-        (q) => q.titleen === scrollKey || q.id === scrollKey
-      );
+    const quizDef = findQuizForScrollKey(data, ALL_QUIZZES);
     return Boolean(quizDef) && quizDef?.questions ? quizDef.questions : [];
   }, [data]);
 
   const { panoramaSpots } = usePanoramaSpots(
     data,
-    quizQuestions
+    quizQuestions,
+    data?.titleen,
   );
   const spotConfig = useMemo(
     () => resolveScrollSpotConfig(data),
@@ -120,8 +127,38 @@ const ZoomLayer = ({
 
     const rafId = requestAnimationFrame(() => {
       const stripEl = stripRef.current;
+      const stageEl = stageRef?.current;
       const pinLayerEl = stripEl?.querySelector?.("[data-spotpins-layer]");
       const firstSliceEl = stripEl?.querySelector?.("[data-scene-index]");
+      const appliedScale =
+        Number.isFinite(scale) && scale > 0 ? scale : 1;
+      const appliedPanX = Number.isFinite(panX) ? panX : 0;
+      const appliedPanY = Number.isFinite(panY) ? panY : 0;
+      logJumpVerify("QUIZ_JUMP_VERIFY", {
+        phase: "zoomLayerDomApply",
+        cssTransform: {
+          scale: appliedScale,
+          panX: appliedPanX,
+          panY: appliedPanY,
+          transform: stripEl?.style?.transform ?? null,
+        },
+        stripBoundingRect: stripEl?.getBoundingClientRect
+          ? {
+              x: stripEl.getBoundingClientRect().x,
+              y: stripEl.getBoundingClientRect().y,
+              width: stripEl.getBoundingClientRect().width,
+              height: stripEl.getBoundingClientRect().height,
+            }
+          : null,
+        stageBoundingRect: stageEl?.getBoundingClientRect
+          ? {
+              x: stageEl.getBoundingClientRect().x,
+              y: stageEl.getBoundingClientRect().y,
+              width: stageEl.getBoundingClientRect().width,
+              height: stageEl.getBoundingClientRect().height,
+            }
+          : null,
+      });
       logDebug("ZOOM:panSync", {
         scale,
         panX,
@@ -144,7 +181,7 @@ const ZoomLayer = ({
 
     prevTransformRef.current = { scale, panX, panY };
     return () => cancelAnimationFrame(rafId);
-  }, [isZoomed, scale, panX, panY, mappedStripSpots, stripRef]);
+  }, [isZoomed, scale, panX, panY, mappedStripSpots, stripRef, stageRef]);
 
   const panoramaLinkId = data?.linkId ?? slices[0]?.linkId;
 
@@ -245,8 +282,7 @@ const ZoomLayer = ({
                     ...aspectStyle,
                   }}
                 />
-                {!usePanoramaStripSpots &&
-                  (s.spots?.length > 0 || isEditSpotsMode) && (
+                {!usePanoramaStripSpots && s.spots?.length > 0 && !isEditSpotsMode && (
                   <SpotPins
                     spots={s.spots ?? []}
                     linkId={s.linkId}
@@ -255,21 +291,31 @@ const ZoomLayer = ({
                     ebikiPickerEnabled={ebikiPickerEnabled}
                     onSelectSpot={onSelectSpot}
                     selectedSpotId={selectedSpotId}
-                    masterSpots={spotConfig.masterSpots}
                     getSpotKindClass={spotConfig.getSpotKindClass}
                   />
                 )}
               </div>
             );
           })}
-          {(usePanoramaStripSpots || isEditSpotsMode) && (
+          {usePanoramaStripSpots && !isEditSpotsMode && (
             <SpotPins
               spots={mappedStripSpots}
-              isPanorama
               linkId={panoramaLinkId}
               zoomScale={safeScale}
               data={data}
               ebikiPickerEnabled={ebikiPickerEnabled}
+              onSelectSpot={onSelectSpot}
+              selectedSpotId={selectedSpotId}
+              getSpotKindClass={spotConfig.getSpotKindClass}
+            />
+          )}
+          {isEditSpotsMode && (
+            <SpotEditLayer
+              spots={mappedStripSpots.length ? mappedStripSpots : panoramaSpots}
+              isPanorama
+              linkId={panoramaLinkId}
+              zoomScale={safeScale}
+              data={data}
               onSelectSpot={onSelectSpot}
               selectedSpotId={selectedSpotId}
               masterSpots={spotConfig.masterSpots}

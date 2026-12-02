@@ -20,7 +20,10 @@ import ScrollSightseeingMapDrawer from "../viewer/ScrollSightseeingMapDrawer";
 export function EmakiViewerChrome({
   scroll,
   isEditSpotsMode,
+  isSpotEditMode,
+  isQuizEditMode,
   handleToggleEditSpots,
+  handleToggleEditQuiz,
   isUIVisible,
   commentaryFloating,
   showWheelToast,
@@ -129,24 +132,46 @@ export function EmakiViewerChrome({
           )}
           {process.env.NODE_ENV === "development" && (
             <>
-              <button
-                type="button"
-                onClick={handleToggleEditSpots}
-                style={{
-                  padding: "6px 10px",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  borderRadius: 6,
-                  border: "1px solid rgba(255, 255, 255, 0.35)",
-                  background: isEditSpotsMode
-                    ? "rgba(255, 140, 119, 0.92)"
-                    : "rgba(20, 20, 20, 0.75)",
-                  color: "#fff",
-                  cursor: "pointer",
-                }}
-              >
-                {isEditSpotsMode ? "編集終了（通常表示へ）" : "スポット編集"}
-              </button>
+              {!isQuizEditMode && (
+                <button
+                  type="button"
+                  onClick={handleToggleEditSpots}
+                  style={{
+                    padding: "6px 10px",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: "1px solid rgba(255, 255, 255, 0.35)",
+                    background: isSpotEditMode
+                      ? "rgba(255, 140, 119, 0.92)"
+                      : "rgba(45, 106, 79, 0.88)",
+                    color: "#fff",
+                    cursor: "pointer",
+                  }}
+                >
+                  {isSpotEditMode ? "スポット編集終了" : "スポット編集"}
+                </button>
+              )}
+              {!isSpotEditMode && (
+                <button
+                  type="button"
+                  onClick={handleToggleEditQuiz}
+                  style={{
+                    padding: "6px 10px",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: "1px solid rgba(255, 255, 255, 0.35)",
+                    background: isQuizEditMode
+                      ? "rgba(255, 140, 119, 0.92)"
+                      : "rgba(107, 33, 168, 0.88)",
+                    color: "#fff",
+                    cursor: "pointer",
+                  }}
+                >
+                  {isQuizEditMode ? "クイズ編集終了" : "クイズ編集"}
+                </button>
+              )}
             </>
           )}
         </div>

@@ -5,6 +5,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -13,22 +14,37 @@ import {
   getAddedSpotsForSlug,
   getPendingUpdatesForSlug,
   getPlaceModeEnabled,
-  getQuizOnlyEdit,
+  getEditModeType,
   isSpotMarkedDeleted,
   markSpotDeleted,
+  ensurePlaceModeOnEditEnter,
   mergePendingUpdate,
   registerSliceSpotIds,
+  reportPlaceClick,
   subscribeDiscard,
+  subscribeEditModeType,
   subscribePendingUpdates,
   subscribePlaceMode,
-  subscribeQuizOnly,
-  toggleQuizOnlyEdit,
+  subscribeSaveSuccess,
 } from "./spotPinsEditStore";
+import {
+  mapPanoramaCoordToStrip,
+  percentFromPointerInEditLayer,
+  resolveImageSliceStripBounds,
+} from "./spotEditGeometry";
+
+function isQuizEditSpot(spot) {
+  return Boolean(
+    spot?.quizQuestionId ||
+      String(spot?.id || "").startsWith("quiz_target_"),
+  );
+}
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
 // =============================================================================
 const DEBUG_SPOT_EDIT_SAVE= false;
+const DEBUG_COORD_SYNC = false;
 
 function logDebug(tag, ...args) {
   if (!DEBUG_SPOT_EDIT_SAVE) return;
@@ -36,7 +52,14 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+function logCoordSync(tag, ...args) {
+  if (!DEBUG_COORD_SYNC) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 export function useSpotPinsEditor({
+  isPanorama = false,
   isEditMode,
   spots,
   sliceIndex,
@@ -45,6 +68,9 @@ export function useSpotPinsEditor({
   sliceImageName,
   zoomScale,
   layerRef,
+  quizQuestions = [],
+  emakis,
+  readingDirection = "rtl",
 }) {
   // ---------------------------------------------------------------------------
   // 1. 状態（State）
@@ -54,17 +80,17 @@ export function useSpotPinsEditor({
   const [dragOverrides, setDragOverrides] = useState({});
   const [draggingSpotId, setDraggingSpotId] = useState(null);
   const [resizingSpotId, setResizingSpotId] = useState(null);
+  const [activeSpotId, setActiveSpotId] = useState(null);
   const draggingRef = useRef(null);
   const suppressClickRef = useRef(false);
   const [, pendingBump] = useState(0);
   // 配置モードはグローバルストアと同期し、ドラフトはレイヤクリックで一度だけ置く。
   const [placeModeOn, setPlaceModeOn] = useState(() => getPlaceModeEnabled());
   const [placeDraft, setPlaceDraft] = useState(null);
-  // クイズ専用編集フィルタは外部ストアが正本（複数コンポーネント間で共有）。
-  const quizOnlyEdit = useSyncExternalStore(
-    subscribeQuizOnly,
-    getQuizOnlyEdit,
-    getQuizOnlyEdit,
+  const editModeType = useSyncExternalStore(
+    subscribeEditModeType,
+    getEditModeType,
+    getEditModeType,
   );
 
   // ---------------------------------------------------------------------------
@@ -74,7 +100,9 @@ export function useSpotPinsEditor({
   // 配置モードの ON/OFF をストアから購読（保存バー等との整合）。
   useEffect(() => {
     if (!isEditMode) return undefined;
+    ensurePlaceModeOnEditEnter();
     const syncPlace = () => setPlaceModeOn(getPlaceModeEnabled());
+    syncPlace();
     return subscribePlaceMode(syncPlace);
   }, [isEditMode]);
 
@@ -102,26 +130,50 @@ export function useSpotPinsEditor({
     return subscribeDiscard(fn);
   }, [isEditMode, editSlug, effectiveSliceIndex]);
 
+  useEffect(() => {
+    if (!isEditMode || !editSlug) return undefined;
+    const normalized = String(editSlug).trim().replace(/-/g, "_");
+    const fn = (slug, spotIds) => {
+      if (slug !== normalized && slug !== editSlug) return;
+      setDragOverrides((prev) => {
+        if (!spotIds?.length) return {};
+        const next = { ...prev };
+        for (const id of spotIds) {
+          delete next[id];
+        }
+        return next;
+      });
+      pendingBump((n) => n + 1);
+    };
+    return subscribeSaveSuccess(fn);
+  }, [isEditMode, editSlug]);
+
   // スライス上の既存 spotId をストアに登録（追加・削除の差分管理の基準）。
   useEffect(() => {
-    if (!editSlug || !Number.isInteger(effectiveSliceIndex)) return;
+    if (isPanorama || !editSlug || !Number.isInteger(effectiveSliceIndex)) {
+      return;
+    }
     registerSliceSpotIds(
       editSlug,
       effectiveSliceIndex,
       (spots || []).map((s) => s.id).filter(Boolean),
     );
-  }, [editSlug, effectiveSliceIndex, spots]);
+  }, [isPanorama, editSlug, effectiveSliceIndex, spots]);
 
   // ---------------------------------------------------------------------------
-  // 3. 計算・ハンドラ（Pure Logic & Handlers）
+  // 3. 計算・定数（Pure Logic）
   // ---------------------------------------------------------------------------
 
   // 本番 spots にストア由来の追加スポットを合成し、閲覧／編集で異なる hidden・削除フィルタを適用。
   const addedForSlice =
-    isEditMode && editSlug && sliceImageName
-      ? getAddedSpotsForSlug(editSlug).filter(
-          (a) => a.sliceImageName && a.sliceImageName === sliceImageName,
-        )
+    isEditMode && editSlug
+      ? isPanorama
+        ? getAddedSpotsForSlug(editSlug)
+        : sliceImageName
+          ? getAddedSpotsForSlug(editSlug).filter(
+              (a) => a.sliceImageName && a.sliceImageName === sliceImageName,
+            )
+          : []
       : [];
 
   const pendingBySpot =
@@ -130,72 +182,223 @@ export function useSpotPinsEditor({
         getPendingUpdatesForSlug(String(editSlug).trim().replace(/-/g, "_"))
       : undefined;
 
-  const mergedSpots = (
-    [
-      ...(spots || []),
-      ...addedForSlice.map((a) => ({
-        id: a.spotId,
-        name: a.name,
-        nameen: a.nameen,
-        ...(a.description ? { description: a.description } : {}),
-        x: a.x,
-        y: a.y,
-        rect: a.rect,
-        badgePos: a.badgePos ?? null,
-      })),
-    ]
-  )
+  const activeQuizTargetIds = new Set();
+  if (isEditMode && pendingBySpot) {
+    for (const [spotId, patch] of pendingBySpot.entries()) {
+      if (patch?.quizQuestionId && patch.clearTarget !== true) {
+        activeQuizTargetIds.add(String(patch.quizQuestionId));
+      }
+      if (
+        patch?.quizQuestionId &&
+        patch.clearTarget !== true &&
+        spotId.startsWith("quiz_target_")
+      ) {
+        activeQuizTargetIds.add(String(patch.quizQuestionId));
+      }
+    }
+  }
+
+  const baseMerged = [
+    ...(spots || []).filter((s) => {
+      if (!isEditMode || editModeType !== "quiz" || !s?.quizQuestionId) {
+        return true;
+      }
+      const qid = String(s.quizQuestionId);
+      const canonicalId = `quiz_target_${qid}`;
+      if (!activeQuizTargetIds.has(qid)) return true;
+      if (s.id === canonicalId) return true;
+      if (pendingBySpot?.has(canonicalId)) return false;
+      return true;
+    }),
+    ...addedForSlice.map((a) => ({
+      id: a.spotId,
+      name: a.name,
+      nameen: a.nameen,
+      ...(a.description ? { description: a.description } : {}),
+      x: a.x,
+      y: a.y,
+      rect: a.rect,
+      badgePos: a.badgePos ?? null,
+    })),
+  ];
+
+  if (isEditMode && pendingBySpot) {
+    for (const [spotId, patch] of pendingBySpot.entries()) {
+      if (!patch.quizQuestionId || patch.clearTarget) continue;
+      if (
+        !isPanorama &&
+        patch.sliceImageName &&
+        patch.sliceImageName !== sliceImageName
+      ) {
+        continue;
+      }
+      if (!Number.isFinite(patch.x) || !Number.isFinite(patch.y)) continue;
+      const existingIdx = baseMerged.findIndex((s) => s.id === spotId);
+      const quizStripBounds = patch.stripBounds ?? undefined;
+      if (existingIdx !== -1) {
+        const existing = baseMerged[existingIdx];
+        baseMerged[existingIdx] = {
+          ...existing,
+          quizQuestionId: patch.quizQuestionId ?? existing.quizQuestionId,
+          name: patch.name || existing.name || patch.quizQuestionId,
+          x: patch.x,
+          y: patch.y,
+          rect: patch.rect ?? existing.rect ?? { w: 6, h: 12 },
+          scale: patch.scale ?? existing.scale ?? 4.6,
+          hidden: true,
+          ...(patch.isPanorama ? { isPanorama: true } : {}),
+          ...(quizStripBounds ? { stripBounds: quizStripBounds } : {}),
+        };
+        continue;
+      }
+      baseMerged.push({
+        id: spotId,
+        quizQuestionId: patch.quizQuestionId,
+        name: patch.name || patch.quizQuestionId,
+        x: patch.x,
+        y: patch.y,
+        rect: patch.rect ?? { w: 6, h: 12 },
+        scale: patch.scale ?? 4.6,
+        hidden: true,
+        ...(patch.isPanorama ? { isPanorama: true } : {}),
+        ...(quizStripBounds ? { stripBounds: quizStripBounds } : {}),
+      });
+    }
+  }
+
+  const mergedSpots = baseMerged
     .filter((s) => {
-      const passesHidden = !isEditMode
-        ? !s.hidden
-        : quizOnlyEdit
-          ? Boolean(s.hidden)
-          : true;
+      const pendingClear = pendingBySpot?.get(s.id)?.clearTarget === true;
+      if (pendingClear) return false;
       const passesDeleted =
         !isEditMode ||
         !editSlug ||
-        !isSpotMarkedDeleted(editSlug, s.id, sliceImageName);
-      return passesHidden && passesDeleted;
+        !isSpotMarkedDeleted(
+          editSlug,
+          s.id,
+          isPanorama ? null : sliceImageName,
+        );
+      if (!passesDeleted) return false;
+      if (!isEditMode) return !s.hidden;
+      const pendingQuizId = pendingBySpot?.get(s.id)?.quizQuestionId;
+      const spotQuizId =
+        s.quizQuestionId ||
+        pendingQuizId ||
+        (String(s.id || "").startsWith("quiz_target_")
+          ? String(s.id).slice("quiz_target_".length)
+          : undefined);
+      return editModeType === "quiz"
+        ? Boolean(spotQuizId) && pendingBySpot?.get(s.id)?.clearTarget !== true
+        : !spotQuizId;
     })
     .map((spot) => {
       const patch = pendingBySpot?.get(spot.id);
-      if (!patch) return spot;
-      const b = spot.stripBounds;
-      const mappedPatchX =
-        b && Number.isFinite(patch.x)
-          ? ((patch.x - b.leftPct) / b.spanPct) * 100
-          : patch.x;
-      const mappedPatchRect = patch.rect
+      const quizId =
+        patch?.quizQuestionId ??
+        spot.quizQuestionId ??
+        (String(spot.id || "").startsWith("quiz_target_")
+          ? String(spot.id).slice("quiz_target_".length)
+          : undefined);
+      let next = patch
         ? {
-            ...patch.rect,
-            ...(b && Number.isFinite(patch.rect.w)
-              ? { w: (patch.rect.w / b.spanPct) * 100 }
-              : {}),
+            ...spot,
+            ...patch,
+            quizQuestionId: quizId,
           }
-        : undefined;
-      return {
-        ...spot,
-        ...patch,
-        ...(patch.x !== undefined ? { x: mappedPatchX } : {}),
-        ...(mappedPatchRect !== undefined ? { rect: mappedPatchRect } : {}),
-      };
-    });
+        : { ...spot, ...(quizId ? { quizQuestionId: quizId } : {}) };
 
-  // レイヤ矩形内の client 座標をスライス % に丸める（ドラッグ・配置の共通変換）。
+      const override = dragOverrides[spot.id];
+      const stripBounds =
+        next.stripBounds ??
+        spot.stripBounds ??
+        (!isPanorama &&
+        Number.isInteger(effectiveSliceIndex) &&
+        Array.isArray(emakis)
+          ? resolveImageSliceStripBounds(
+              emakis,
+              effectiveSliceIndex,
+              readingDirection,
+            )
+          : undefined);
+
+      const quizOnSlice =
+        !isPanorama && isEditMode && isQuizEditSpot(next);
+      const mapPanoramaSourceToStrip =
+        !override &&
+        stripBounds?.spanPct &&
+        Number.isFinite(next.x) &&
+        (isPanorama || quizOnSlice);
+
+      if (mapPanoramaSourceToStrip) {
+        const panoSource =
+          isPanorama && patch && Number.isFinite(patch.x)
+            ? { x: patch.x, y: patch.y, rect: patch.rect }
+            : { x: next.x, y: next.y, rect: next.rect };
+        const displayed = mapPanoramaCoordToStrip(panoSource, stripBounds, {
+          includeRightEdge: true,
+          skipPanoramaBoundsCheck: isPanorama,
+        });
+        if (!displayed) {
+          if (quizOnSlice) return null;
+        } else {
+          next = {
+            ...next,
+            x: displayed.x,
+            y: displayed.y,
+            ...(displayed.rect ? { rect: displayed.rect } : {}),
+          };
+        }
+      }
+
+      if (stripBounds?.spanPct) {
+        next = { ...next, stripBounds };
+      }
+
+      if (isEditMode && editModeType === "quiz" && isQuizEditSpot(next)) {
+        next = { ...next, hidden: false, clearTarget: false };
+      }
+      return next;
+    })
+    .filter(Boolean);
+
+  const stripBoundsForPointer = useMemo(() => {
+    if (!isPanorama) {
+      if (
+        !Number.isInteger(effectiveSliceIndex) ||
+        !Array.isArray(emakis)
+      ) {
+        return null;
+      }
+      return resolveImageSliceStripBounds(
+        emakis,
+        effectiveSliceIndex,
+        readingDirection,
+      );
+    }
+    const withBounds = (spots || []).find(
+      (s) => s?.stripBounds && Number.isFinite(s.stripBounds.spanPct),
+    );
+    return withBounds?.stripBounds ?? null;
+  }, [isPanorama, spots, emakis, effectiveSliceIndex, readingDirection]);
+
   const percentFromPointer = useCallback(
-    (clientX, clientY) => {
-      const layer = layerRef.current;
-      if (!layer) return null;
-      const rect = layer.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const x = ((clientX - rect.left) / rect.width) * 100;
-      const y = ((clientY - rect.top) / rect.height) * 100;
-      return {
-        x: Math.round(Math.min(250, Math.max(-150, x)) * 10) / 10,
-        y: Math.round(Math.min(250, Math.max(-150, y)) * 10) / 10,
-      };
-    },
-    [layerRef],
+    (clientX, clientY) =>
+      percentFromPointerInEditLayer({
+        clientX,
+        clientY,
+        layerEl: layerRef.current,
+        isPanorama,
+        readingDirection,
+        stripBounds: stripBoundsForPointer ?? undefined,
+        zoomScale,
+      }),
+    [
+      isPanorama,
+      layerRef,
+      readingDirection,
+      stripBoundsForPointer,
+      zoomScale,
+    ],
   );
 
   const percentFromPointerEvent = useCallback(
@@ -203,17 +406,80 @@ export function useSpotPinsEditor({
     [percentFromPointer],
   );
 
-  // 配置モード：レイヤ空白クリックでドラフト起点を置く（子要素クリックは無視）。
-  const handleLayerPointerDown = useCallback(
+  const placeLayerLabel = useCallback(() => {
+    if (isPanorama) return "panorama";
+    if (sliceImageName) return sliceImageName;
+    if (Number.isInteger(effectiveSliceIndex)) {
+      return `slice#${effectiveSliceIndex}`;
+    }
+    return "layer";
+  }, [isPanorama, sliceImageName, effectiveSliceIndex]);
+
+  const isBlockedPlaceTarget = useCallback((target) => {
+    if (!(target instanceof Element)) return true;
+    return Boolean(
+      target.closest(
+        '[role="dialog"], [data-spot-edit-rect], [data-spot-edit-anchor], [data-spot-resize-handle], [data-spot-pin]',
+      ),
+    );
+  }, []);
+
+  const commitPlaceDraftFromPointer = useCallback(
     (e) => {
       if (!isEditMode || !placeModeOn || placeDraft) return;
-      if (e.target !== e.currentTarget) return;
+      if (isBlockedPlaceTarget(e.target)) return;
       e.stopPropagation();
       const pos = percentFromPointerEvent(e);
       if (!pos) return;
+      reportPlaceClick({
+        x: pos.x,
+        y: pos.y,
+        layer: placeLayerLabel(),
+      });
+      if (process.env.NODE_ENV === "development") {
+        console.groupCollapsed("[spotPins] place click");
+        console.log({
+          mode: editModeType,
+          placeModeOn,
+          layer: placeLayerLabel(),
+          x: pos.x,
+          y: pos.y,
+        });
+        console.groupEnd();
+      }
+      setActiveSpotId(null);
       setPlaceDraft({ x: pos.x, y: pos.y });
     },
-    [isEditMode, placeModeOn, placeDraft, percentFromPointerEvent],
+    [
+      isEditMode,
+      placeModeOn,
+      placeDraft,
+      percentFromPointerEvent,
+      isBlockedPlaceTarget,
+      placeLayerLabel,
+      editModeType,
+    ],
+  );
+
+  // ---------------------------------------------------------------------------
+  // 4. ハンドラ・返却（Handlers）
+  // ---------------------------------------------------------------------------
+
+  // 配置モード：既存ピン・枠・ポップアップ以外のクリックでドラフト起点を置く。
+  const handleLayerPointerDown = useCallback(
+    (e) => {
+      commitPlaceDraftFromPointer(e);
+    },
+    [commitPlaceDraftFromPointer],
+  );
+
+  const handlePlaceSurfacePointerDown = useCallback(
+    (e) => {
+      if (isBlockedPlaceTarget(e.target)) return;
+      e.stopPropagation();
+      commitPlaceDraftFromPointer(e);
+    },
+    [commitPlaceDraftFromPointer, isBlockedPlaceTarget],
   );
 
   const handleDeleteSpot = useCallback(
@@ -344,12 +610,11 @@ export function useSpotPinsEditor({
 
   // ドラッグまたは配置ドラフト中はピン層を前面に（ズーム下でも操作可能に）。
   const layerNeedsFront =
-    draggingSpotId != null || placeDraft != null;
+    draggingSpotId != null || resizingSpotId != null || placeDraft != null;
 
   return {
     mergedSpots,
-    quizOnlyEdit,
-    toggleQuizOnlyEdit,
+    editModeType,
     placeModeOn,
     placeDraft,
     setPlaceDraft,
@@ -358,9 +623,13 @@ export function useSpotPinsEditor({
     draggingSpotId,
     resizingSpotId,
     setResizingSpotId,
+    activeSpotId,
+    setActiveSpotId,
     layerNeedsFront,
+    stripBoundsForPointer,
     percentFromPointer,
     handleLayerPointerDown,
+    handlePlaceSurfacePointerDown,
     getPinEditHandlers,
   };
 }

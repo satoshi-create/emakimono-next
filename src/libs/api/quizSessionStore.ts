@@ -81,3 +81,34 @@ export function createQuizSession(
     pendingJump: null,
   };
 }
+
+export type QuizAnalyticsAnswerPayload = {
+  questionId: string;
+  isCorrect: boolean;
+  selectedIndex: number;
+};
+
+export type QuizAnalyticsCompletionPayload = {
+  quizId: string;
+  slug: string;
+  score: number;
+  totalQuestions: number;
+  answers: QuizAnalyticsAnswerPayload[];
+};
+
+/** 本番クイズ完了時の集計送信（失敗しても UI をブロックしない） */
+export function sendQuizAnalyticsCompletion(
+  payload: QuizAnalyticsCompletionPayload
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    void fetch("/api/quiz/analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // quota / private mode — ignore
+  }
+}

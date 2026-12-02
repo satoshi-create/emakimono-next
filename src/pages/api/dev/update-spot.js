@@ -5,6 +5,7 @@ import {
   writeScrollMetadata,
 } from "@/libs/scroll-pipeline/scrollMetadataFs";
 import { mergeBayeuxScrollMetadata, inscriptionsFromEmakis } from "@/data/bayeux-tapestry/mergeBayeuxMetadata";
+import { resolvePanoramaCoordToSlice } from "@/hooks/emaki/useEmakiSpotNavigation";
 
 const BAYEUX_INSCRIPTIONS_PATH = path.join(
   process.cwd(),
@@ -23,6 +24,68 @@ function clampAndRoundBadge(val) {
   if (Number.isNaN(n)) return null;
   const clamped = Math.min(250, Math.max(-150, n));
   return Math.round(clamped * 10) / 10;
+}
+
+/** 統合編集レイヤの全巻 x% を emakis[].spots 用のスライス内座標へ変換 */
+function panoramaSpotFieldsForEmakis(emakis, readingDirection, roundedX, roundedY, roundedRect, roundedBadgePos) {
+  const resolved = resolvePanoramaCoordToSlice(
+    emakis,
+    roundedX,
+    roundedY,
+    readingDirection,
+  );
+  if (!resolved) {
+    return {
+      sliceIndex: undefined,
+      x: roundedX,
+      y: roundedY,
+      rect: roundedRect,
+      badgePos: roundedBadgePos,
+    };
+  }
+  const imageSlices = emakis.filter((item) => item?.cat === "image");
+  const target = imageSlices[resolved.sliceIndex] ?? emakis[resolved.sliceIndex];
+  const sliceIdx = target ? emakis.indexOf(target) : resolved.sliceIndex;
+  const widths = imageSlices.map((s) =>
+    Number.isFinite(Number(s.srcWidth)) && Number(s.srcWidth) > 0
+      ? Number(s.srcWidth)
+      : 1,
+  );
+  const totalWidth = widths.reduce((sum, w) => sum + w, 0) || 1;
+  const sliceSpan =
+    (Number.isFinite(Number(target?.srcWidth)) && Number(target.srcWidth) > 0
+      ? Number(target.srcWidth)
+      : 1) /
+    totalWidth *
+    100;
+  let rect = roundedRect;
+  if (rect && Number.isFinite(rect.w) && sliceSpan > 0) {
+    rect = {
+      ...rect,
+      w: Math.round(Math.min(100, Math.max(1, (rect.w / sliceSpan) * 100)) * 10) / 10,
+    };
+  }
+  let badgePos = roundedBadgePos;
+  if (badgePos && Number.isFinite(badgePos.x) && sliceSpan > 0) {
+    const badgeResolved = resolvePanoramaCoordToSlice(
+      emakis,
+      badgePos.x,
+      roundedY,
+      readingDirection,
+    );
+    const localBadgeX =
+      badgeResolved?.centerX != null
+        ? badgeResolved.centerX
+        : resolved.centerX;
+    badgePos = { ...badgePos, x: localBadgeX };
+  }
+  return {
+    sliceIndex: sliceIdx,
+    x: resolved.centerX,
+    y: roundedY,
+    rect,
+    badgePos,
+  };
 }
 
 export default function handler(req, res) {
@@ -206,12 +269,14 @@ export default function handler(req, res) {
     return res.status(400).json({ error: "Invalid metadata" });
   }
 
+  const readingDirection = data?.readingDirection === "ltr" ? "ltr" : "rtl";
+
   for (const p of prepared) {
     const hasPanelsPipeline =
       Array.isArray(data.panels) && data.panels.length > 0;
     const usePanorama =
       !isBayeux &&
-      (Array.isArray(data.spots) || hasPanelsPipeline || p.isPanorama === true);
+      (Array.isArray(data.spots) || hasPanelsPipeline);
     if (usePanorama) {
       data.spots = Array.isArray(data.spots) ? data.spots : [];
       const panoIdx = data.spots.findIndex((s) => s && s.id === p.spotId);
@@ -307,6 +372,29 @@ export default function handler(req, res) {
       return res.status(404).json({ error: "Spot not found", spotId: p.spotId });
     }
 
+    let storeX = p.roundedX;
+    let storeY = p.roundedY;
+    let storeRect = p.roundedRect;
+    let storeBadgePos = p.roundedBadgePos;
+    let resolvedSliceIdx = p.sliceIndex;
+    if (p.isPanorama && !p.deleted) {
+      const converted = panoramaSpotFieldsForEmakis(
+        emakis,
+        readingDirection,
+        p.roundedX,
+        p.roundedY,
+        p.roundedRect,
+        p.roundedBadgePos,
+      );
+      storeX = converted.x;
+      storeY = converted.y;
+      storeRect = converted.rect;
+      storeBadgePos = converted.badgePos;
+      if (Number.isInteger(converted.sliceIndex)) {
+        resolvedSliceIdx = converted.sliceIndex;
+      }
+    }
+
     const spot = findSpot(emakis, p.spotId);
     if (spot) {
       const imageSlices = emakis.filter((item) => item?.cat === "image");
@@ -321,28 +409,29 @@ export default function handler(req, res) {
           break;
         }
       }
-      const tsi = p.targetSliceIndex;
+      const tsi =
+        Number.isInteger(p.targetSliceIndex) ? p.targetSliceIndex : resolvedSliceIdx;
       if (
         Number.isInteger(tsi) &&
-        imageSlices[tsi] &&
-        imageSlices[tsi] !== currentSlice &&
+        emakis[tsi]?.cat === "image" &&
+        emakis[tsi] !== currentSlice &&
         currentSlice &&
         currentIdx !== -1
       ) {
         currentSlice.spots.splice(currentIdx, 1);
-        const targetSlice = imageSlices[tsi];
+        const targetSlice = emakis[tsi];
         targetSlice.spots = Array.isArray(targetSlice.spots)
           ? targetSlice.spots
           : [];
         targetSlice.spots.push(spot);
       }
-      spot.x = p.roundedX;
-      spot.y = p.roundedY;
-      if (p.roundedRect) {
-        spot.rect = p.roundedRect;
+      spot.x = storeX;
+      spot.y = storeY;
+      if (storeRect) {
+        spot.rect = storeRect;
       }
-      if (p.roundedBadgePos) {
-        spot.badgePos = p.roundedBadgePos;
+      if (storeBadgePos) {
+        spot.badgePos = storeBadgePos;
       }
       if (p.name != null && p.name !== "") {
         spot.name = p.name;
@@ -377,6 +466,13 @@ export default function handler(req, res) {
         );
       });
     }
+    if (
+      !slice &&
+      Number.isInteger(resolvedSliceIdx) &&
+      emakis[resolvedSliceIdx]?.cat === "image"
+    ) {
+      slice = emakis[resolvedSliceIdx];
+    }
     if (!slice && Number.isInteger(sliceIdx) && imageSlices[sliceIdx]) {
       slice = imageSlices[sliceIdx];
     }
@@ -389,10 +485,10 @@ export default function handler(req, res) {
         name: p.name || p.spotId,
         ...(p.nameen ? { nameen: p.nameen } : {}),
         ...(p.description ? { description: p.description } : {}),
-        x: p.roundedX,
-        y: p.roundedY,
-        ...(p.roundedRect ? { rect: p.roundedRect } : {}),
-        ...(p.roundedBadgePos ? { badgePos: p.roundedBadgePos } : {}),
+        x: storeX,
+        y: storeY,
+        ...(storeRect ? { rect: storeRect } : {}),
+        ...(storeBadgePos ? { badgePos: storeBadgePos } : {}),
       });
       continue;
     }

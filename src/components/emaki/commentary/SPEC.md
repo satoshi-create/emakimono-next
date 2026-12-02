@@ -6,15 +6,29 @@
 graph TD
   SCB["SceneCommentaryBar.js<br/>オーケストレーター"]
   Shell["useCommentaryBarShell.js<br/>共通枠・DnD・CSS変数"]
+  Sync["useSceneCommentaryBarSync.js<br/>小画面収納・ズーム外タップ"]
+  DerH["useSceneCommentaryBarDerived.js<br/>派生値 useMemo"]
+  Pure["sceneCommentaryBarDerived.js / sceneCommentaryBarShareTitle.js<br/>Pure Logic"]
   ByobuH["useByobuSpotCommentary.js<br/>屏風ロジック"]
   ByobuV["ByobuSpotCommentaryView.jsx<br/>屏風 UI"]
   EmakiH["useEmakiSceneCommentary.js<br/>絵巻ロジック"]
   EmakiV["EmakiSceneCommentaryView.jsx<br/>絵巻 UI"]
+  Reopen["sceneCommentary/SceneCommentaryReopenView.jsx"]
+  HeadV["sceneCommentary/SceneCommentaryBarHeaderView.jsx"]
+  BodyV["sceneCommentary/SceneCommentaryBarBodyView.jsx"]
+  UtilV["sceneCommentary/SceneCommentaryUtilityView.jsx"]
   SCB --> Shell
+  SCB --> Sync
+  SCB --> DerH
+  DerH --> Pure
   SCB --> ByobuH
-  SCB --> ByobuV
   SCB --> EmakiH
-  SCB --> EmakiV
+  SCB --> Reopen
+  SCB --> HeadV
+  SCB --> BodyV
+  SCB --> UtilV
+  BodyV --> ByobuV
+  BodyV --> EmakiV
   Shell --> CSS["SceneCommentaryBar.module.css"]
   SCB --> CSS
 ```
@@ -23,7 +37,15 @@ graph TD
 
 | ファイル | 責務 |
 |----------|------|
-| `SceneCommentaryBar.js` | Props 不変の default export。ヘッダー（Like/Share）、共通カード枠、モード分岐、Folklore シート配置 |
+| `SceneCommentaryBar.js` | Props 不変の default export。フック配線・`.header` DnD 枠・Folklore シート配置（〜300行のオーケストレーター） |
+| `useSceneCommentaryBarSync.js` | 小画面 `closeBarIfCompact`、スポット選択・バッジイベント同期、ズーム時バー外タップ収納 |
+| `useSceneCommentaryBarDerived.js` | `activeSliceNumber` / share 基底タイトル / geo spot / 章タイトル等の派生値 |
+| `sceneCommentaryBarDerived.js` | スライス番号・本文プレーン・hasBody 等の Pure 関数 |
+| `sceneCommentaryBarShareTitle.js` | ShareButtons 用 `resolveCommentaryShareTitle` |
+| `sceneCommentary/SceneCommentaryReopenView.jsx` | 閉じ状態ピル + quizFab スロット |
+| `sceneCommentary/SceneCommentaryBarHeaderView.jsx` | `.titleLine`（Like/Share/地図） |
+| `sceneCommentary/SceneCommentaryBarBodyView.jsx` | 目次・絵引・モードタブ・屏風/絵巻本文 |
+| `sceneCommentary/SceneCommentaryUtilityView.jsx` | quizFab・屏風フッターナビ・絵引トグル・目次・年表・閉じる |
 | `useCommentaryBarShell.js` | `closed` / `expanded` / `viewMode` / `cardPos`、向き連動、フローティング DnD、Esc、`useCommentaryBarMetrics`（`--commentary-bar-full-h` / `--folklore-sheet-bottom`） |
 | `useByobuSpotCommentary.js` | `isByobuSpotMode`、`activeByobuSpot*`、`spotLikeSceneIndex`（`1000 + index`）、`spotIndexRows`、`spotDisplay`、`prevSpot` / `nextSpot`、`handleNavigateSpot`、`crossEditionLinks` / `hubComparisonLink`（解説文・カテゴリは下記2層フォールバック） |
 | `ByobuSpotCommentaryView.jsx` | スポット目次、カテゴリ行、未選択ガイド・詳細本文、他伝本ワープ＋比較ハブ（`#motif-<masterId>`）の1行ピルチップ、前後スポット名付きナビ |

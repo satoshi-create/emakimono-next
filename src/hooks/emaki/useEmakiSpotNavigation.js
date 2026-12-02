@@ -6,6 +6,23 @@ import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { isSpotGuideScroll } from "@/utils/isByobuScroll";
 import { buildPanoramaSpots } from "@/hooks/emaki/usePanoramaSpots";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
+import {
+  buildPanoramaLayout,
+  findSliceByPanoramaU,
+  panoramaPercentToUV,
+  panoramaUVToSlicePercent,
+} from "@/libs/viewer/emakiCameraEngine";
+
+// =============================================================================
+// デバッグスイッチ（検証完了後は false にして一括停止）
+// =============================================================================
+const DEBUG_QUIZ_JUMP = false;
+
+function logDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_JUMP) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
 
 /** 鑑賞者向け通し番号（1始まり）の算出: 詞書ありは段数(activeIndex+1)、詞書なしはスライス通し番号 */
 export function getVisitorSceneNumber(emakis, navIndex) {
@@ -44,61 +61,57 @@ export function resolvePanoramaCoordToSlice(
   panoramaY,
   readingDirection = "rtl",
 ) {
-  const imageSlices = (Array.isArray(emakis) ? emakis : []).filter(
-    (item) => item && item.cat === "image",
-  );
-  if (imageSlices.length === 0 || !Number.isFinite(panoramaX) || !Number.isFinite(panoramaY)) {
+  const list = Array.isArray(emakis) ? emakis : [];
+  if (!Number.isFinite(panoramaX) || !Number.isFinite(panoramaY)) {
     return null;
   }
 
-  // 各スライスの幅比率を srcWidth ベース（未指定時は均等 1）で算出
-  const widths = imageSlices.map((s) =>
-    Number.isFinite(Number(s.srcWidth)) && Number(s.srcWidth) > 0 ? Number(s.srcWidth) : 1,
-  );
-  const totalWidth = widths.reduce((sum, w) => sum + w, 0);
+  const layout = buildPanoramaLayout(list, readingDirection);
+  if (!layout.slices?.length) return null;
 
-  const isLtr = readingDirection === "ltr";
   const clampedX = Math.max(0, Math.min(100, panoramaX));
+  const uv = panoramaPercentToUV(
+    { x: clampedX, y: panoramaY },
+    readingDirection,
+  );
+  const split = panoramaUVToSlicePercent(layout, uv);
+  if (!split) return null;
 
-  let accPercent = 0;
-  let targetSliceIndex = imageSlices.length - 1;
-  let localX = 50;
+  const panoSlice = findSliceByPanoramaU(layout, uv.u);
+  const emakisIndex = split.emakiIndex;
+  const slice = list[emakisIndex];
+  const navLinkId =
+    typeof slice?.linkId === "number" ? slice.linkId : emakisIndex;
+  const linkId = `scene-${emakisIndex}`;
+  const offsetPercent = scrollOffsetPercentFromCenterX(
+    split.localX,
+    readingDirection,
+  );
 
-  for (let i = 0; i < imageSlices.length; i += 1) {
-    const sliceSpanPercent = (widths[i] / totalWidth) * 100;
-    const nextAcc = accPercent + sliceSpanPercent;
-  if (isLtr) {
-      if (clampedX < nextAcc || i === imageSlices.length - 1) {
-        targetSliceIndex = i;
-        const offsetFromSliceLeft = clampedX - accPercent;
-        const ratioFromLeft =
-          sliceSpanPercent > 0 ? offsetFromSliceLeft / sliceSpanPercent : 0.5;
-        localX = Math.max(0, Math.min(100, Math.round(ratioFromLeft * 1000) / 10));
-        break;
-      }
-    } else if (100 - clampedX <= nextAcc || i === imageSlices.length - 1) {
-      targetSliceIndex = i;
-      const distFromRight = 100 - clampedX;
-      const offsetFromSliceRight = distFromRight - accPercent;
-      const ratioFromRight =
-        sliceSpanPercent > 0 ? offsetFromSliceRight / sliceSpanPercent : 0.5;
-      localX = Math.max(0, Math.min(100, Math.round((1 - ratioFromRight) * 1000) / 10));
-      break;
-    }
-    accPercent = nextAcc;
-  }
-
-  const targetSliceObj = imageSlices[targetSliceIndex];
-  const fullIndex = emakis.indexOf(targetSliceObj);
-  const resolvedIndex = fullIndex >= 0 ? fullIndex : targetSliceIndex;
-  const linkId = `scene-${resolvedIndex}`;
-
-  return {
-    sliceIndex: resolvedIndex,
+  const jumpSlicePayload = {
+    sliceIndex: emakisIndex,
+    emakisIndex,
+    imageSliceIndex: split.imageSliceIndex,
     linkId,
-    centerX: localX,
-    centerY: Math.max(0, Math.min(100, Math.round(panoramaY * 10) / 10)),
+    navLinkId,
+    centerX: split.localX,
+    centerY: split.localY,
+    localX: split.localX,
+    localY: split.localY,
+    offsetPercent,
   };
+  logDebug("JUMP_2_SLICE", {
+    emakisTotalWidth: layout.totalLogicalWidth,
+    imageSliceCount: layout.slices.length,
+    panoramaX: clampedX,
+    panoramaY,
+    imageSliceIndex: split.imageSliceIndex,
+    emakisIndex,
+    leftPct: panoSlice?.leftPct,
+    spanPct: panoSlice?.spanPct,
+    resolved: jumpSlicePayload,
+  });
+  return jumpSlicePayload;
 }
 
 function scrollOffsetPercentFromCenterX(centerX, readingDirection = "rtl") {

@@ -14,6 +14,12 @@
  * を下限とし、上下に背景（黒帯）が露出しないようにする。
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  clampPanPx,
+  computePanBoundsPx,
+  computePanForScaleAtClientPoint,
+  panDeltaToCenterClientFocus,
+} from "@/libs/viewer/emakiCameraEngine";
 
 const DEFAULT_SCALE = 2;
 // ズーム上限。屏風は 800%、細密画（洛中洛外図等）は 1200〜1600% まで拡張可能。
@@ -123,24 +129,38 @@ export default function useEmakiZoomPan({
     const contentW = strip.offsetWidth || 0;
     const contentH = strip.offsetHeight || 0;
     if (!(stageW > 0) || !(contentW > 0)) return null;
-    return {
-      maxX: Math.max(0, (contentW * nextScale - stageW) / 2),
-      maxY: Math.max(0, (contentH * nextScale - stageH) / 2),
-    };
+    return computePanBoundsPx(
+      contentW,
+      contentH,
+      stageW,
+      stageH,
+      nextScale
+    );
   }, []);
 
   const clampPan = useCallback(
     (nextX, nextY, nextScale) => {
       const x = isFiniteNumber(nextX) ? nextX : 0;
       const y = isFiniteNumber(nextY) ? nextY : 0;
-      const bounds = getPanBounds(nextScale);
-      if (!bounds) return [x, y]; // 実測不能時は現在の値を温存
-      return [
-        clamp(x, -bounds.maxX, bounds.maxX),
-        clamp(y, -bounds.maxY, bounds.maxY),
-      ];
+      const stage = stageRef.current;
+      const strip = stripRef.current;
+      if (!stage || !strip) return [x, y];
+      const stageW = stage.clientWidth || 0;
+      const stageH = stage.clientHeight || 0;
+      const contentW = strip.offsetWidth || 0;
+      const contentH = strip.offsetHeight || 0;
+      const { panX, panY } = clampPanPx(
+        x,
+        y,
+        contentW,
+        contentH,
+        stageW,
+        stageH,
+        nextScale
+      );
+      return [panX, panY];
     },
-    [getPanBounds]
+    []
   );
 
   // --- Android Chrome ラスタ固着対策 -------------------------------------------
@@ -316,15 +336,20 @@ export default function useEmakiZoomPan({
       const originY = stripRect
         ? stripRect.top + stripRect.height / 2 - panRef.current.y
         : rect.top + rect.height / 2;
-      const fx = focusX - originX;
-      const fy = focusY - originY;
       const prevScale =
         isFiniteNumber(scaleRef.current) && scaleRef.current > 0
           ? scaleRef.current
           : 1;
-      // カーソル直下のコンテンツ座標 p = (focus - pan) / prevScale を固定する pan
-      const nextX = fx - ((fx - panRef.current.x) / prevScale) * targetScale;
-      const nextY = fy - ((fy - panRef.current.y) / prevScale) * targetScale;
+      const { panX: nextX, panY: nextY } = computePanForScaleAtClientPoint({
+        prevPanX: panRef.current.x,
+        prevPanY: panRef.current.y,
+        prevScale,
+        nextScale: targetScale,
+        focusClientX: focusX,
+        focusClientY: focusY,
+        originClientX: originX,
+        originClientY: originY,
+      });
       return commitScale(targetScale, nextX, nextY);
     },
     [commitScale, containerRef, getFitScale, maxScale]
@@ -342,8 +367,14 @@ export default function useEmakiZoomPan({
       const rect = stage.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      const nextX = panRef.current.x + (cx - focusX);
-      const nextY = panRef.current.y + (cy - focusY);
+      const { panX: nextX, panY: nextY } = panDeltaToCenterClientFocus(
+        panRef.current.x,
+        panRef.current.y,
+        focusX,
+        focusY,
+        cx,
+        cy
+      );
       return commitScale(targetScale, nextX, nextY);
     },
     [commitScale, containerRef, getFitScale, maxScale]

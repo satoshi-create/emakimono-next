@@ -1,55 +1,79 @@
 /**
- * SpotPinsEditSaveBar — 開発モード（?editSpots=1）時の上部固定一括保存ツールバー。
- * spotPinsEditStore / spotPinsGeometry 経由で slug・pending・配置モードを共有し、
- * 他コンテンツの update API にも apiEndpoint で差し替え可能。
+ * SpotPinsEditSaveBar — 開発モード（?editSpots=1 / ?editQuiz=1）時の上部固定一括保存ツールバー。
  */
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "next-i18next";
 
-// =============================================================================
-// 1. 編集ストア — pending 件数・配置モード・ホスト排他・API 一括保存
-// =============================================================================
 import {
   claimEditBarHost,
   discardPendingForSlug,
+  getEditModeType,
+  getLastPlaceClick,
   getPendingUpdatesForSlug,
   getPlaceModeEnabled,
   releaseEditBarHost,
-  savePendingUpdatesToApi,
   setPlaceModeEnabled,
+  subscribeEditModeType,
   subscribePendingUpdates,
+  subscribePlaceClick,
   subscribePlaceMode,
 } from "./spotPinsEditStore";
-
-// =============================================================================
-// 2. slug 解決 — pathname 末尾セグメント（props 未指定時のフォールバック）
-// =============================================================================
 import { getSlugFromPath } from "./spotPinsGeometry";
+import { savePendingUpdatesToApi } from "./spotPinsSaveClient";
+
+const DEBUG_QUIZ_COORD = false;
+function logQuizCoordDebug(tag, ...args) {
+  if (!DEBUG_QUIZ_COORD) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
+function sampleScrollContainerMetrics() {
+  if (typeof document === "undefined") return null;
+  const el = document.querySelector(".scrollbar");
+  if (!el) return null;
+  const zoomLayer = el
+    .closest("[data-viewer-mode]")
+    ?.querySelector("[data-zoom-scale]");
+  return {
+    clientWidth: el.clientWidth,
+    scrollWidth: el.scrollWidth,
+    scrollLeft: el.scrollLeft,
+    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
+  };
+}
 
 /**
  * @param {object} props
- * @param {string} [props.slugOverride] 絵巻 slug を明示指定（未指定時は現在 pathname）
- * @param {string} [props.apiEndpoint] 一括保存 POST 先（既定: /api/dev/update-spot）
- * @param {boolean} [props.quizOnlyEdit] クイズ枠のみ編集表示
- * @param {() => void} [props.onToggleQuizOnlyEdit] クイズ枠のみ切替
+ * @param {string} [props.slugOverride]
+ * @param {string} [props.apiEndpoint]
+ * @param {boolean} [props.isPanorama]
+ * @param {string | null} [props.sliceImageName]
  */
 export default function SpotPinsEditSaveBar({
   slugOverride,
   apiEndpoint = "/api/dev/update-spot",
-  quizOnlyEdit = false,
-  onToggleQuizOnlyEdit,
+  isPanorama = false,
+  sliceImageName = null,
 }) {
-  const router = useRouter();
-  const isEditMode =
-    process.env.NODE_ENV === "development" && router.query.editSpots === "1";
+  const { t } = useTranslation("common");
+  const { isEditSpotsMode: isEditMode } = useSpotEditQueryMode();
   const [isHost, setIsHost] = useState(false);
   const [, bump] = useState(0);
   const [saveStatus, setSaveStatus] = useState(null);
   const [saving, setSaving] = useState(false);
   const [, placeModeBump] = useState(0);
+  const [, placeClickBump] = useState(0);
+  const [lastSaveMeta, setLastSaveMeta] = useState(null);
 
-  // 複数 SpotPins インスタンスのうち、ツールバーは1ホストのみ表示
+  const editModeType = useSyncExternalStore(
+    subscribeEditModeType,
+    getEditModeType,
+    getEditModeType,
+  );
+
   useEffect(() => {
     if (!isEditMode) return undefined;
     if (!claimEditBarHost()) return undefined;
@@ -71,9 +95,14 @@ export default function SpotPinsEditSaveBar({
   }, [isEditMode, isHost]);
 
   useEffect(() => {
+    if (!isEditMode || !isHost) return undefined;
+    return subscribePlaceClick(() => placeClickBump((n) => n + 1));
+  }, [isEditMode, isHost]);
+
+  useEffect(() => {
     if (!saveStatus) return undefined;
-    const t = setTimeout(() => setSaveStatus(null), 4000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setSaveStatus(null), 4000);
+    return () => clearTimeout(timer);
   }, [saveStatus]);
 
   if (!isEditMode || !isHost) return null;
@@ -93,6 +122,48 @@ export default function SpotPinsEditSaveBar({
   }
   const count = bySpot ? bySpot.size : 0;
   const placeModeEnabled = getPlaceModeEnabled();
+  const isQuizMode = editModeType === "quiz";
+  const lastPlaceClick = getLastPlaceClick();
+  const pendingQuizTargets = bySpot
+    ? [...bySpot.values()]
+        .filter(
+          (p) =>
+            p.quizQuestionId &&
+            p.clearTarget !== true &&
+            Number.isFinite(p.x) &&
+            Number.isFinite(p.y),
+        )
+        .map((p) => ({
+          id: p.quizQuestionId,
+          x: p.x,
+          y: p.y,
+          w: p.rect?.w,
+          h: p.rect?.h,
+          scale: p.scale,
+        }))
+    : [];
+  const devVerifyHud =
+    process.env.NODE_ENV === "development"
+      ? {
+          mode: editModeType,
+          place: placeModeEnabled ? "ON" : "OFF",
+          layer: isPanorama
+            ? "panorama"
+            : sliceImageName || "slice",
+          click: lastPlaceClick
+            ? `${lastPlaceClick.x}% / ${lastPlaceClick.y}% @ ${lastPlaceClick.layer}`
+            : "—",
+          quizPending:
+            pendingQuizTargets.length > 0
+              ? pendingQuizTargets
+                  .map(
+                    (p) =>
+                      `${p.id}:{x:${p.x},y:${p.y},w:${p.w ?? "—"},h:${p.h ?? "—"},scale:${p.scale ?? "—"}}`,
+                  )
+                  .join(" · ")
+              : "—",
+        }
+      : null;
 
   const onSaveAll = async () => {
     let pendingBySpot = getPendingUpdatesForSlug(normalizedSlug);
@@ -104,15 +175,44 @@ export default function SpotPinsEditSaveBar({
     }
     const saveCount = pendingBySpot ? pendingBySpot.size : 0;
     if (!slug || !pendingBySpot?.size || saving) return;
-    const n = saveCount;
+    pendingBySpot.forEach((patch, spotId) => {
+      if (!String(spotId).startsWith("quiz_target_")) return;
+      const questionId =
+        patch.quizQuestionId || String(spotId).replace(/^quiz_target_/, "");
+      logQuizCoordDebug("QUIZ_COORD_SAVE", {
+        questionId,
+        slug: normalizedSlug,
+        rawRect: patch.rect ?? null,
+        normalizedOrSavedTarget: patch.clearTarget
+          ? { clearTarget: true }
+          : {
+              x: patch.x,
+              y: patch.y,
+              ...(patch.rect ? { w: patch.rect.w, h: patch.rect.h } : {}),
+              ...(Number.isFinite(patch.scale) ? { scale: patch.scale } : {}),
+              ...(Number.isInteger(patch.sliceIndex)
+                ? { sliceIndex: patch.sliceIndex }
+                : {}),
+            },
+        naturalOrScrollSize: sampleScrollContainerMetrics(),
+        source: "SpotPinsEditSaveBar.onSaveAll",
+      });
+    });
     setSaving(true);
     const result = await savePendingUpdatesToApi(normalizedSlug, apiEndpoint);
+    if (result.meta) {
+      setLastSaveMeta(result.meta);
+    }
     if (result.ok) {
-      setSaveStatus(`すべて保存完了（JSON・クイズTS、${n}件）`);
+      setSaveStatus(
+        t("viewer.spotEditDev.saveSuccess", { count: saveCount }),
+      );
     } else if (result.status) {
-      setSaveStatus(`すべて保存失敗 (${result.status})`);
+      setSaveStatus(
+        t("viewer.spotEditDev.saveFailedStatus", { status: result.status }),
+      );
     } else {
-      setSaveStatus("すべて保存失敗");
+      setSaveStatus(t("viewer.spotEditDev.saveFailed"));
     }
     setSaving(false);
   };
@@ -128,11 +228,41 @@ export default function SpotPinsEditSaveBar({
     setPlaceModeEnabled(!placeModeEnabled);
   };
 
+  const placeButtonLabel = isQuizMode
+    ? t("viewer.spotEditDev.placeQuizToggle", {
+        state: placeModeEnabled
+          ? t("viewer.spotEditDev.on")
+          : t("viewer.spotEditDev.off"),
+      })
+    : t("viewer.spotEditDev.placeSpotToggle", {
+        state: placeModeEnabled
+          ? t("viewer.spotEditDev.on")
+          : t("viewer.spotEditDev.off"),
+      });
+
+  const placeGuide = placeModeEnabled
+    ? isQuizMode
+      ? t("viewer.spotEditDev.guideQuiz")
+      : t("viewer.spotEditDev.guideSpot")
+    : null;
+
+  const modeBtn = (mode, label) => ({
+    padding: "4px 10px",
+    borderRadius: 6,
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+    border: "1px solid rgba(255,255,255,0.25)",
+    backgroundColor:
+      editModeType === mode ? "#54896a" : "rgba(255,255,255,0.12)",
+    color: "#fff",
+  });
+
   return typeof document !== "undefined"
     ? createPortal(
         <div
           role="toolbar"
-          aria-label="スポット編集のすべて保存（JSON・クイズTS）"
+          aria-label={t("viewer.spotEditDev.toolbarAria")}
           style={{
             position: "fixed",
             top: 12,
@@ -156,6 +286,20 @@ export default function SpotPinsEditSaveBar({
             </span>
           ) : (
             <>
+              <span
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: 6,
+                  background: isQuizMode ? "#6b21a8" : "#2d6a4f",
+                  color: "#fff",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                {isQuizMode
+                  ? t("viewer.spotEditDev.modeQuiz")
+                  : t("viewer.spotEditDev.modeSpot")}
+              </span>
               <button
                 type="button"
                 disabled={saving}
@@ -173,32 +317,44 @@ export default function SpotPinsEditSaveBar({
                   fontWeight: 600,
                 }}
               >
-                ＋ クリックで配置（{placeModeEnabled ? "ON" : "OFF"}）
+                {placeButtonLabel}
               </button>
-              {onToggleQuizOnlyEdit && (
-                <button
-                  type="button"
-                  onClick={onToggleQuizOnlyEdit}
+              {placeGuide ? (
+                <span style={{ fontSize: 12, color: "#ccc", maxWidth: 280 }}>
+                  {placeGuide}
+                </span>
+              ) : null}
+              {devVerifyHud ? (
+                <div
                   style={{
-                    padding: "4px 10px",
-                    borderRadius: "4px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    backgroundColor: quizOnlyEdit
-                      ? "#2563eb"
-                      : "rgba(255,255,255,0.12)",
-                    color: "#fff",
-                    border: "1px solid rgba(255,255,255,0.25)",
-                    cursor: "pointer",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                    fontSize: 10,
+                    fontFamily:
+                      'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+                    color: "#9ae6b4",
+                    lineHeight: 1.35,
+                    maxWidth: 360,
                   }}
                 >
-                  {quizOnlyEdit ? "クイズ枠のみ: ON" : "クイズ枠のみ: OFF"}
-                </button>
-              )}
-              {placeModeEnabled ? (
-                <span style={{ fontSize: 12, color: "#ccc", maxWidth: 220 }}>
-                  絵巻上の追加したい場所をクリックしてください
-                </span>
+                  <span>
+                    verify · mode:{devVerifyHud.mode} · place:
+                    {devVerifyHud.place} · layer:{devVerifyHud.layer}
+                  </span>
+                  <span>click: {devVerifyHud.click}</span>
+                  {isQuizMode ? (
+                    <span>quiz target (panorama %): {devVerifyHud.quizPending}</span>
+                  ) : null}
+                  {lastSaveMeta ? (
+                    <span style={{ color: "#fcd34d" }}>
+                      last save · spot:{lastSaveMeta.spotUpdateCount} →{" "}
+                      {lastSaveMeta.spotJsonPath || "—"} · quiz:
+                      {lastSaveMeta.quizUpdateCount} →{" "}
+                      {lastSaveMeta.quizJsonPath || "—"}
+                    </span>
+                  ) : null}
+                </div>
               ) : null}
               <button
                 type="button"
@@ -215,7 +371,7 @@ export default function SpotPinsEditSaveBar({
                   opacity: count === 0 ? 0.5 : 1,
                 }}
               >
-                すべて保存（{count}件）
+                {t("viewer.spotEditDev.saveAll", { count })}
               </button>
               <button
                 type="button"
@@ -230,7 +386,7 @@ export default function SpotPinsEditSaveBar({
                   cursor: "pointer",
                 }}
               >
-                変更を破棄
+                {t("viewer.spotEditDev.discard")}
               </button>
             </>
           )}
