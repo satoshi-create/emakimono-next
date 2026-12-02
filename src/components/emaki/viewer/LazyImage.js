@@ -261,7 +261,7 @@ const LazyImage = ({
     const requestWidth = isByobu
       ? loaderWidth
       : Math.min(loaderWidth, EMAKI_IMAGE_MAX_WIDTH);
-    return buildCloudinaryUrl(
+    let url = buildCloudinaryUrl(
       loaderSrc,
       [
         "c_limit",
@@ -274,6 +274,10 @@ const LazyImage = ({
         r2Key: src?.r2Key,
       }
     );
+    if (retryCount > 0) {
+      url += url.includes("?") ? `&retry=${retryCount}` : `?retry=${retryCount}`;
+    }
+    return url;
   };
 
   const ratioStr = (width / height).toFixed(4);
@@ -292,7 +296,7 @@ const LazyImage = ({
   const isEager = evaluateIsEager();
 
   const imageSrc =
-    retryCount > 0 && src?.src
+    config !== "cloudinary" && retryCount > 0 && src?.src
       ? `${src.src}${src.src.includes("?") ? "&" : "?"}retry=${retryCount}`
       : src?.src;
 
