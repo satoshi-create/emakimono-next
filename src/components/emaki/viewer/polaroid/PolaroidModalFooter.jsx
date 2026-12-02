@@ -30,6 +30,7 @@ export function PolaroidModalFooter({
   onOpenSaveSheet,
   onOpenShareSheet,
   onCloseModal,
+  preferBoardDrawerOpen = false,
 }) {
   const router = useRouter();
   const isDevEnv = process.env.NODE_ENV === "development";
@@ -39,6 +40,19 @@ export function PolaroidModalFooter({
   const [isPostingPublic, setIsPostingPublic] = useState(false);
   const [authorNameInput, setAuthorNameInput] = useState("");
   const [postAsAdmin, setPostAsAdmin] = useState(false);
+  const [boardDrawerOpen, setBoardDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    if (preferBoardDrawerOpen) {
+      setBoardDrawerOpen(true);
+    }
+  }, [preferBoardDrawerOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setBoardDrawerOpen(false);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -234,9 +248,58 @@ export function PolaroidModalFooter({
 
   const effectiveMode = hasPublicBoards ? boardTargetMode : "personal";
 
+  const boardDrawerToggleLabel = isEn
+    ? "📌 Pin to community board"
+    : "📌 みんなのボードに貼る";
+
   return (
-    <div className={styles.footer} style={{ gap: 6, paddingTop: 6 }}>
-      {/* 1行目：🌐公開 / 🔒個人 切替ピル ＋ 選択に応じた投稿・保存ボタン */}
+    <div className={`${styles.footer} ${styles.cardActionsZone}`}>
+      <div className={styles.primaryActionsRow}>
+        <button
+          type="button"
+          className={styles.saveBtn}
+          onClick={onOpenSaveSheet}
+          disabled={!src}
+          style={{ flex: 1, height: 38, fontSize: 12, padding: "0 10px" }}
+        >
+          {isEn ? "Save Image / Video" : "画像・動画保存"}
+        </button>
+        <button
+          type="button"
+          className={styles.shareBtn}
+          onClick={onOpenShareSheet}
+          disabled={!src}
+          style={{ flex: 1, height: 38, fontSize: 12, padding: "0 10px" }}
+        >
+          {isEn ? "Share to SNS" : "SNS共有"}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className={styles.boardDrawerToggle}
+        aria-expanded={boardDrawerOpen}
+        aria-controls="polaroid-board-drawer"
+        onClick={() => setBoardDrawerOpen((open) => !open)}
+      >
+        <span>{boardDrawerToggleLabel}</span>
+        <span
+          className={`${styles.boardDrawerChevron} ${
+            boardDrawerOpen ? styles.boardDrawerChevronOpen : ""
+          }`}
+          aria-hidden="true"
+        >
+          ▾
+        </span>
+      </button>
+
+      <div
+        id="polaroid-board-drawer"
+        className={`${styles.boardDrawerPanel} ${
+          boardDrawerOpen ? styles.boardDrawerPanelOpen : ""
+        }`}
+        hidden={!boardDrawerOpen}
+      >
       <div className={styles.footerRow} style={{ gap: 6, alignItems: "center" }}>
         {hasPublicBoards && (
           <div
@@ -357,34 +420,6 @@ export function PolaroidModalFooter({
           </button>
         )}
       </div>
-
-      {/* 2行目：画像保存 ＋ SNS共有 */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
-          width: "100%",
-        }}
-      >
-        <button
-          type="button"
-          className={styles.saveBtn}
-          onClick={onOpenSaveSheet}
-          disabled={!src}
-          style={{ flex: 1, height: 32, fontSize: 12, padding: "0 10px" }}
-        >
-          {isEn ? "Save Image / Video" : "画像・動画保存"}
-        </button>
-        <button
-          type="button"
-          className={styles.shareBtn}
-          onClick={onOpenShareSheet}
-          disabled={!src}
-          style={{ flex: 1, height: 32, fontSize: 12, padding: "0 10px" }}
-        >
-          {isEn ? "Share to SNS" : "SNS共有"}
-        </button>
       </div>
     </div>
   );

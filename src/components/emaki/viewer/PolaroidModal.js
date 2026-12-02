@@ -21,6 +21,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
 import styles from "@/styles/PolaroidModal.module.css";
+import reactionStyles from "./PolaroidModal.module.css";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
 
 // --- レンダリング定数・カラーテーマ ---
@@ -48,6 +49,36 @@ import {
   trackPolaroidSheetOpen,
 } from "@/libs/api/measurementUtils";
 
+const MESSAGE_REACTIONS = {
+  ja: [
+    { emoji: "❤️", label: "この場面が好き", text: "❤️ この場面が好き" },
+    { emoji: "✨", label: "描き込みがすごい", text: "✨ 描き込みがすごい" },
+    { emoji: "👏", label: "お気に入りの一場面", text: "👏 お気に入りの一場面" },
+    { emoji: "😂", label: "表情がたまらない", text: "😂 表情がたまらない" },
+    { emoji: "👀", label: "細部まで見入ってしまう", text: "👀 細部まで見入ってしまう" },
+  ],
+  en: [
+    { emoji: "❤️", label: "Love this scene", text: "❤️ Love this scene" },
+    { emoji: "✨", label: "Incredible detail", text: "✨ Incredible detail" },
+    { emoji: "👏", label: "Favorite moment", text: "👏 Favorite moment" },
+    { emoji: "😂", label: "Such expressive faces", text: "😂 Such expressive faces" },
+    { emoji: "👀", label: "Can't stop looking", text: "👀 Can't stop looking" },
+  ],
+  "zh-Hans": [
+    { emoji: "❤️", label: "喜欢这一幕", text: "❤️ 喜欢这一幕" },
+    { emoji: "✨", label: "细节真精美", text: "✨ 细节真精美" },
+    { emoji: "👏", label: "最爱的一幕", text: "👏 最爱的一幕" },
+    { emoji: "😂", label: "表情太有趣了", text: "😂 表情太有趣了" },
+    { emoji: "👀", label: "让人看得入迷", text: "👀 让人看得入迷" },
+  ],
+};
+
+function resolveMessageLocale(locale) {
+  if (locale === "en") return "en";
+  if (locale === "zh-Hans" || locale === "zh") return "zh-Hans";
+  return "ja";
+}
+
 export function PolaroidModal({
   isOpen,
   onClose,
@@ -73,6 +104,25 @@ export function PolaroidModal({
   const router = useRouter();
   const locale = router.locale ?? "ja";
   const isEn = locale === "en";
+  const messageLocale = resolveMessageLocale(locale);
+  const messageReactions =
+    MESSAGE_REACTIONS[messageLocale] ?? MESSAGE_REACTIONS.ja;
+  const messagePlaceholder =
+    messageLocale === "en"
+      ? "Add a short note (printed on card)"
+      : messageLocale === "zh-Hans"
+        ? "添加简短寄语（将印在卡片上）"
+        : "一言メモを添える（カードに印字されます）";
+  const presetGroupAriaLabel =
+    messageLocale === "en"
+      ? "One-tap message presets"
+      : messageLocale === "zh-Hans"
+        ? "一键寄语"
+        : "一言プリセット";
+
+  const handleMessagePresetToggle = (text) => {
+    setMessage((prev) => (prev === text ? "" : text));
+  };
 
   // モバイル端末判定（navigator.share を利用可能か判断）
   useEffect(() => {
@@ -466,7 +516,7 @@ export function PolaroidModal({
 
         {/* --- D. キャプション & ひとこと入力エリア --- */}
         <div
-          className={styles.captionArea}
+          className={`${styles.captionArea} ${styles.captionEditZone}`}
           style={
             layoutMode === "senmen"
               ? {
@@ -500,59 +550,48 @@ export function PolaroidModal({
             </p>
           )}
 
-          {/* メッセージ ＆ 投稿者名 入力フォーム（横並び） */}
           <div
-            style={{
-              margin: "8px auto 2px",
-              width: "100%",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-            }}
+            className={reactionStyles.messagePresetRow}
+            role="group"
+            aria-label={presetGroupAriaLabel}
           >
-            <div
-              style={{
-                flex: "1 1 62%",
-                minWidth: 0,
-                display: "flex",
-                alignItems: "center",
-                background: message ? "rgba(255, 255, 255, 0.85)" : "#f7f6f2",
-                border: message ? "1px solid #d0ccc0" : "1.5px dashed #b8b2a5",
-                borderRadius: "8px",
-                padding: "5px 8px",
-                transition: "all 0.2s ease",
-                boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.04)",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "12px",
-                  marginRight: "5px",
-                  opacity: 0.65,
-                  userSelect: "none",
-                  flexShrink: 0,
-                }}
+            {messageReactions.map((item) => (
+              <button
+                key={item.text}
+                type="button"
+                className={`${reactionStyles.messagePresetEmojiBtn} ${
+                  message === item.text
+                    ? reactionStyles.messagePresetEmojiBtnActive
+                    : ""
+                }`}
+                title={item.label}
+                aria-label={item.label}
+                aria-pressed={message === item.text}
+                onClick={() => handleMessagePresetToggle(item.text)}
               >
+                {item.emoji}
+              </button>
+            ))}
+          </div>
+
+          {/* メッセージ ＆ 投稿者名 入力フォーム（横並び） */}
+          <div className={styles.messageComposerRow}>
+            <div
+              className={`${styles.messageInputWrap} ${
+                message ? styles.messageInputWrapFilled : styles.messageInputWrapEmpty
+              }`}
+            >
+              <span className={styles.messageInputIcon} aria-hidden="true">
                 ✏️
               </span>
               <input
                 type="text"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder={
-                  isEn
-                    ? "Note (max 40 chars)"
-                    : "ひとこと添える（40字まで）"
-                }
+                placeholder={messagePlaceholder}
                 maxLength={MESSAGE_MAX}
+                className={styles.messageInputField}
                 style={{
-                  flex: 1,
-                  minWidth: 0,
-                  border: "none",
-                  outline: "none",
-                  background: "transparent",
-                  fontFamily: "'Noto Serif JP', serif",
-                  fontSize: "12px",
                   color: THEMES[currentTheme]?.msgColor || "#333",
                   fontStyle: message ? "italic" : "normal",
                 }}
@@ -561,17 +600,21 @@ export function PolaroidModal({
                 <button
                   type="button"
                   onClick={() => setMessage("")}
-                  style={{
-                    border: "none",
-                    background: "transparent",
-                    cursor: "pointer",
-                    fontSize: "11px",
-                    color: "#999",
-                    padding: "0 2px",
-                    lineHeight: 1,
-                    flexShrink: 0,
-                  }}
-                  title="クリア"
+                  className={styles.messageClearBtn}
+                  title={
+                    messageLocale === "en"
+                      ? "Clear"
+                      : messageLocale === "zh-Hans"
+                        ? "清除"
+                        : "クリア"
+                  }
+                  aria-label={
+                    messageLocale === "en"
+                      ? "Clear message"
+                      : messageLocale === "zh-Hans"
+                        ? "清除寄语"
+                        : "メッセージをクリア"
+                  }
                 >
                   ✕
                 </button>
@@ -677,6 +720,7 @@ export function PolaroidModal({
           selectedIndex={selectedIndex}
           src={src}
           zoom={zoom}
+          preferBoardDrawerOpen={Boolean(copiedStep || feedbackMessage)}
           onOpenSaveSheet={() => {
             trackPolaroidSheetOpen({
               sheetMode: "save",
