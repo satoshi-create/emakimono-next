@@ -15,16 +15,12 @@ import SwitcherEmaki from "@/components/emaki/viewer/SwitcherEmaki";
 import { EmakiViewerOverlays } from "@/components/emaki/layout/EmakiViewerOverlays";
 import { EbikiCoordinatePickerHud } from "@/components/dev/EbikiCoordinatePicker";
 import { resolveScrollSpotConfig } from "@/components/emaki/viewer/spotPins/resolveScrollSpotConfig";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import useEmakiViewerOrchestrator from "@/hooks/emaki/useEmakiViewerOrchestrator";
 import styles from "@/styles/EmakiConteiner.module.css";
 import commentaryStyles from "@/styles/SceneCommentaryBar.module.css";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
 
-const QuizFab = dynamic(
-  () => import("@/components/emaki/quiz/QuizFab"),
-  { ssr: false }
-);
 const EndNudgeCard = dynamic(
   () => import("@/components/emaki/viewer/EndNudgeCard"),
   { ssr: false }
@@ -46,8 +42,6 @@ const EmakiContainer = ({
   showRakuchuRakugaiHubLink = false,
   onUserScrollStart,
   onReachStartBoundary,
-  isTheaterMode,
-  onToggleTheater,
   theaterSuppressRef,
   railPinFromExpandRef,
   railPinScrollLeftRef,
@@ -78,8 +72,6 @@ const EmakiContainer = ({
     showRakuchuRakugaiHubLink,
     onUserScrollStart,
     onReachStartBoundary,
-    isTheaterMode,
-    onToggleTheater,
     theaterSuppressRef,
     railPinFromExpandRef,
     railPinScrollLeftRef,
@@ -87,22 +79,7 @@ const EmakiContainer = ({
 
   const { backgroundImage } = data;
 
-  const [isMapDrawerOpen, setIsMapDrawerOpen] = useState(false);
-  useEffect(() => {
-    const body = document.body;
-    const syncMapDrawerOpen = () => {
-      setIsMapDrawerOpen(body?.dataset?.mapDrawerOpen === "true");
-    };
-    syncMapDrawerOpen();
-    const observer = new MutationObserver(syncMapDrawerOpen);
-    observer.observe(body, {
-      attributes: true,
-      attributeFilter: ["data-map-drawer-open"],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  const stageTouchAction = isMapDrawerOpen ? "none" : "pan-x pan-y";
+  const stageTouchAction = "pan-x pan-y";
 
   const spotConfig = useMemo(
     () => resolveScrollSpotConfig(data),
@@ -165,7 +142,6 @@ const EmakiContainer = ({
             "--screen-width": width,
             "--overflow-x": overflowX,
             "--box-shadow": boxshadow,
-            touchAction: isMapDrawerOpen ? "none" : undefined,
           }}
           onPointerDown={stageProps.handleRailPointerDown}
           {...stageProps.stageHandlers}
@@ -258,22 +234,8 @@ const EmakiContainer = ({
         )}
         {layoutState.hasCommentaryData &&
           !layoutState.ebikiPickerEnabled &&
-          !layoutState.isEditSpotsMode &&
-          ((layoutState.isSpotGuide && layoutState.allSpots.length > 0) ||
-            (!layoutState.isZoomed || Boolean(layoutState.selectedSpot))) && (
-            <SceneCommentaryBar
-              {...commentaryBarProps}
-              quizFab={
-                commentaryBarProps.canShowQuizChrome ? (
-                  <QuizFab
-                    onOpen={commentaryBarProps.openQuizUi}
-                    isUIVisible={commentaryBarProps.isUIVisible}
-                    mode={commentaryBarProps.fabMode}
-                    variant="bar"
-                  />
-                ) : null
-              }
-            />
+          !layoutState.isEditSpotsMode && (
+            <SceneCommentaryBar {...commentaryBarProps} />
           )}
       </div>
     </div>

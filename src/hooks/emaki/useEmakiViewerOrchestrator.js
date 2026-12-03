@@ -50,8 +50,6 @@ export default function useEmakiViewerOrchestrator({
   showRakuchuRakugaiHubLink = false,
   onUserScrollStart,
   onReachStartBoundary,
-  isTheaterMode,
-  onToggleTheater,
   theaterSuppressRef,
   railPinFromExpandRef,
   railPinScrollLeftRef,
@@ -121,10 +119,6 @@ export default function useEmakiViewerOrchestrator({
   const [isScrolling, setIsScrolling] = useState(false);
   const isScrollingRef = useRef(false);
   const [idlePaused, setIdlePaused] = useState(false);
-  const [isMapDrawerOpen, setIsMapDrawerOpen] = useState(false);
-  const openMapDrawer = useCallback(() => setIsMapDrawerOpen(true), []);
-  const closeMapDrawer = useCallback(() => setIsMapDrawerOpen(false), []);
-
   // =============================================================================
   // 2. 再生・スクロール・ナビゲーション同期
   //    自動再生、クイズ制御、パームドラッグ、横スクロール検出、スポット遷移、
@@ -545,8 +539,6 @@ export default function useEmakiViewerOrchestrator({
       setShowWheelToast,
       indicatorElRef,
       isScrolling,
-      onToggleTheater,
-      isTheaterMode,
       t,
       toggleFullscreen,
       isZoomed,
@@ -554,20 +546,10 @@ export default function useEmakiViewerOrchestrator({
       entryContainerRef,
       handleToId,
       data,
-      titleen: data?.titleen,
-      scrollTitle: data?.title,
-      selectedSpotId,
-      selectedSpot,
-      allSpots,
-      onSelectSpot,
-      locale,
       isPlayMode,
       isAutoScrolling,
       startPlayMode,
       stopPlayMode,
-      isMapDrawerOpen,
-      openMapDrawer,
-      closeMapDrawer,
       isLtr,
     },
     overlaysProps: {
@@ -659,8 +641,6 @@ export default function useEmakiViewerOrchestrator({
       openQuizUi,
       isUIVisible,
       fabMode,
-      canShowQuizChrome,
-      onOpenMapDrawer: openMapDrawer,
       isLtr,
     },
     ebikiHudProps: {

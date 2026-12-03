@@ -1,5 +1,5 @@
 /**
- * コメントバー下部 — quizFab・屏風ナビ・絵引・目次・年表・閉じる。
+ * コメントバー下部 — 屏風ナビ・絵引・目次・年表・閉じる。
  */
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
@@ -15,7 +15,6 @@ const EmakiEraTimeline = dynamic(
 );
 
 export function SceneCommentaryUtilityView({
-  quizFab,
   byobu,
   allSpots,
   locale,
@@ -31,7 +30,6 @@ export function SceneCommentaryUtilityView({
 }) {
   return (
     <div className={styles.utilityActions}>
-      {quizFab}
       <ByobuSpotFooterNav
         isByobuSpotMode={byobu.isByobuSpotMode}
         activeByobuSpot={byobu.activeByobuSpot}

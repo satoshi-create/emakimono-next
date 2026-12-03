@@ -40,11 +40,9 @@ import {
 import {
   faBookOpen,
   faList,
-  faLocationDot,
   faTimeline,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { findGeoSpotByScrollSpot } from "@/data/hub/rakuchuRakugaiGeoSpots";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
@@ -63,7 +61,6 @@ const SceneCommentaryBar = ({
   isFullscreen = false,
   commentaryFloating = false,
   entryContainerRef,
-  quizFab = null,
   isPlayMode = false,
   onIdlePauseChange,
   onIdleActivity,
@@ -73,7 +70,6 @@ const SceneCommentaryBar = ({
   allSpots = [],
   onSelectSpot,
   isZoomed = false,
-  onOpenMapDrawer,
 }) => {
   const { handleToId, orientation } = useContext(AppContext);
   const router = useRouter();
@@ -173,20 +169,6 @@ const SceneCommentaryBar = ({
     setViewMode: shell.setViewMode,
     setIsFolkloreOpen,
   });
-
-  const activeSpotId =
-    byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
-      ? String(byobu.activeByobuSpot.id)
-      : selectedSpot?.id
-        ? String(selectedSpot.id)
-        : null;
-  const activeGeoSpot = useMemo(
-    () =>
-      titleen && activeSpotId
-        ? findGeoSpotByScrollSpot(titleen, activeSpotId)
-        : null,
-    [titleen, activeSpotId]
-  );
 
   const emaki = useEmakiSceneCommentary({
     data,
@@ -300,7 +282,6 @@ const SceneCommentaryBar = ({
         data-orientation={orientation}
         data-fullscreen={shell.cardFloats ? "true" : "false"}
       >
-        {quizFab}
         <button
           type="button"
           className={styles.reopenBtn}
@@ -575,31 +556,6 @@ const SceneCommentaryBar = ({
                   />
                 );
               })()}
-              {activeGeoSpot && onOpenMapDrawer && (
-                <button
-                  type="button"
-                  className={styles.timelineBtn}
-                  onClick={() => {
-                    onIdleActivity?.();
-                    onOpenMapDrawer();
-                  }}
-                  aria-label={
-                    locale === "en"
-                      ? `View ${activeGeoSpot.nameEn || activeGeoSpot.nameJa} on Kyoto Map`
-                      : `${activeGeoSpot.nameJa}を京都マップで見る`
-                  }
-                  title={
-                    locale === "en"
-                      ? `View ${activeGeoSpot.nameEn || activeGeoSpot.nameJa} on Kyoto Map`
-                      : `${activeGeoSpot.nameJa}を京都マップで見る`
-                  }
-                >
-                  <FontAwesomeIcon
-                    icon={faLocationDot}
-                    style={{ color: "#c2410c" }}
-                  />
-                </button>
-              )}
             </div>
           </div>
           {shell.viewMode === "index" ? (
@@ -799,7 +755,6 @@ const SceneCommentaryBar = ({
             </>
           )}
           <div className={styles.utilityActions}>
-            {quizFab}
             <ByobuSpotFooterNav
               isByobuSpotMode={byobu.isByobuSpotMode}
               activeByobuSpot={byobu.activeByobuSpot}

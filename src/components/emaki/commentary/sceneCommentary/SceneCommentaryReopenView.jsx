@@ -1,5 +1,5 @@
 /**
- * コメントバー閉じ状態 — 再表示ピル + quizFab スロット。
+ * コメントバー閉じ状態 — 再表示ピル。
  */
 import styles from "@/styles/SceneCommentaryBar.module.css";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
@@ -10,7 +10,6 @@ export function SceneCommentaryReopenView({
   orientation,
   isLtr,
   showLabel,
-  quizFab,
   folkloreChrome,
 }) {
   return (
@@ -20,7 +19,6 @@ export function SceneCommentaryReopenView({
       data-orientation={orientation}
       data-fullscreen={shell.cardFloats ? "true" : "false"}
     >
-      {quizFab}
       <button
         type="button"
         className={styles.reopenBtn}

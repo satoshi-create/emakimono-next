@@ -6,7 +6,7 @@ const EmakiHeader = () => {
     <header className={`${styles.header} emaki-page-landscape-grid`}>
       <SiteHeaderControls
         styles={styles}
-        showDevLink={false}
+        showDevLink
         homeLinkPrefetch
         menuIconVariant="fontawesome"
         mobileToolbarVariant="langMobile"

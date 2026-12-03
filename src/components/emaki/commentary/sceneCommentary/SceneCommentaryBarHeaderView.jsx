@@ -1,5 +1,5 @@
 /**
- * コメントバー ヘッダー（タイトル・Like・Share・地図ピル）。
+ * コメントバー ヘッダー（タイトル・Like・Share）。
  */
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
@@ -8,9 +8,6 @@ import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import styles from "@/styles/SceneCommentaryBar.module.css";
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 export function SceneCommentaryBarHeaderView({
   shell,
   chapterTitle,
@@ -25,9 +22,6 @@ export function SceneCommentaryBarHeaderView({
   locale,
   navIndex,
   openPolaroidModal,
-  activeGeoSpot,
-  onOpenMapDrawer,
-  onIdleActivity,
 }) {
   const currentShareTitle = resolveCommentaryShareTitle({
     baseShareTitle,
@@ -110,31 +104,6 @@ export function SceneCommentaryBarHeaderView({
                 : undefined
             }
           />
-          {activeGeoSpot && onOpenMapDrawer ? (
-            <button
-              type="button"
-              className={styles.timelineBtn}
-              onClick={() => {
-                onIdleActivity?.();
-                onOpenMapDrawer();
-              }}
-              aria-label={
-                locale === "en"
-                  ? `View ${activeGeoSpot.nameEn || activeGeoSpot.nameJa} on Kyoto Map`
-                  : `${activeGeoSpot.nameJa}を京都マップで見る`
-              }
-              title={
-                locale === "en"
-                  ? `View ${activeGeoSpot.nameEn || activeGeoSpot.nameJa} on Kyoto Map`
-                  : `${activeGeoSpot.nameJa}を京都マップで見る`
-              }
-            >
-              <FontAwesomeIcon
-                icon={faLocationDot}
-                style={{ color: "#c2410c" }}
-              />
-            </button>
-          ) : null}
         </div>
       </div>
   );
