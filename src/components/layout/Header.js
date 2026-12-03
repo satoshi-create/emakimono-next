@@ -66,6 +66,31 @@ const Header = ({ slug, fixed }) => {
           <LanguageSwitcher />
           <SearchBoxButton variant="iconOnly" />
         </div>
+        {(process.env.NODE_ENV === "development" ||
+          (typeof window !== "undefined" &&
+            Boolean(process.env.NEXT_PUBLIC_BOARD_ADMIN_KEY) &&
+            localStorage.getItem("emakimono_board_admin_key") ===
+              process.env.NEXT_PUBLIC_BOARD_ADMIN_KEY)) && (
+          <Link href="/dev" prefetch={false}>
+            <a
+              style={{
+                padding: "4px 8px",
+                fontSize: 12,
+                fontWeight: 600,
+                borderRadius: 6,
+                border: "1px solid #d1d5db",
+                background: "#111827",
+                color: "#fff",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Dev (/dev)
+            </a>
+          </Link>
+        )}
         <a
           href={getContactUrl(locale)}
           target="_blank"
