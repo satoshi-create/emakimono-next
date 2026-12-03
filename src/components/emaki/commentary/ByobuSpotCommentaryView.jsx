@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySectionIndex";
 import { resolveByobuSpotLinkChips } from "@/components/emaki/commentary/useByobuSpotCommentary";
+import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 
 export const BYOBU_TEXT_LINK = {
   padding: 0,
@@ -256,9 +257,9 @@ export function ByobuSpotPersistentActions({
           onSelectSpot?.(allSpots[0].spot);
         }}
       >
-        {locale === "en"
-          ? `View the first highlight “${allSpots[0].spot.nameen || allSpots[0].spot.name}” →`
-          : `最初の見どころ「${allSpots[0].spot.name}」を見る →`}
+        {locale === "ja"
+          ? `最初の見どころ「${getLocalizedSpotName(allSpots[0].spot, locale)}」を見る →`
+          : `View the first highlight “${getLocalizedSpotName(allSpots[0].spot, locale)}” →`}
       </span>
     );
   }
@@ -295,7 +296,7 @@ function resolveAdjacentSpots(allSpots, spotActiveIndex, locale, prevSpot, nextS
   const titleForRow = (row) => {
     const spot = row?.spot;
     if (!spot) return "";
-    return locale === "en" ? spot.nameen || spot.name : spot.name;
+    return getLocalizedSpotName(spot, locale);
   };
   const prev =
     prevSpot ??

@@ -1,6 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { toCloudinaryUploadRedirect } from "@/utils/cloudinaryUrl";
 
+const VALID_LOCALES = new Set(["ja", "en", "zh-Hans"]);
+const DEFAULT_LOCALE = "en";
+
+function resolveLocaleFromCookie(request: NextRequest): string | null {
+  const value = request.cookies.get("NEXT_LOCALE")?.value;
+  return value && VALID_LOCALES.has(value) ? value : null;
+}
+
+function resolveLocaleFromAcceptLanguage(acceptLanguage: string): string {
+  const preferred =
+    acceptLanguage.split(",")[0]?.split(";")[0]?.trim().toLowerCase() || "";
+  if (preferred.startsWith("ja")) return "ja";
+  if (preferred.startsWith("zh")) return "zh-Hans";
+  return DEFAULT_LOCALE;
+}
+
+/** LanguageSwitcher と同様: defaultLocale (en) は URL プレフィックスなし */
+function pathnameForLocale(locale: string): string {
+  return locale === DEFAULT_LOCALE ? "/" : `/${locale}`;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname, locale } = request.nextUrl;
 
@@ -11,11 +32,16 @@ export function middleware(request: NextRequest) {
 
   // ルートURLかつロケール未指定（= default のときだけ実行）
   if (pathname === "/" && locale === "default") {
+    const cookieLocale = resolveLocaleFromCookie(request);
     const acceptLang = request.headers.get("accept-language") || "";
-    const preferredLang = acceptLang.split(",")[0];
-    const detectedLocale = preferredLang.startsWith("ja") ? "ja" : "en";
+    const detectedLocale =
+      cookieLocale ?? resolveLocaleFromAcceptLanguage(acceptLang);
+    const targetPath = pathnameForLocale(detectedLocale);
+    if (targetPath === pathname) {
+      return NextResponse.next();
+    }
     const url = request.nextUrl.clone();
-    url.pathname = `/${detectedLocale}`;
+    url.pathname = targetPath;
     return NextResponse.redirect(url);
   }
 

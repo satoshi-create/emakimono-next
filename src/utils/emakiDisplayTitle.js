@@ -9,6 +9,65 @@ export function isJa(locale) {
 }
 
 /**
+ * @param {string} [locale]
+ * @returns {boolean}
+ */
+export function isZhLocale(locale) {
+  return (
+    locale === "zh-Hans" ||
+    locale === "zh-Hant" ||
+    (typeof locale === "string" && locale.startsWith("zh"))
+  );
+}
+
+/**
+ * Locale-aware spot display name (name / nameen / zh variants).
+ *
+ * @param {{ name?: string, nameen?: string, name_en?: string, name_zh?: string, name_zhHans?: string, namezh?: string }} spot
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function getLocalizedSpotName(spot, locale) {
+  if (!spot) return "";
+  if (locale === "ja") {
+    return spot.name || "";
+  }
+  if (isZhLocale(locale)) {
+    return (
+      spot.name_zhHans ||
+      spot.name_zh ||
+      spot.namezh ||
+      spot.nameen ||
+      spot.name_en ||
+      spot.name ||
+      ""
+    );
+  }
+  return spot.nameen || spot.name_en || spot.name || "";
+}
+
+/**
+ * Quiz choice / rank label with locale fallback (ja vs non-ja).
+ *
+ * @param {{ labelJa?: string, labelEn?: string, label_zh?: string, label_zhHans?: string }} item
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function getLocalizedQuizLabel(item, locale) {
+  if (!item) return "";
+  if (locale === "ja") {
+    return item.labelJa || item.labelEn || item.label_zh || "";
+  }
+  return (
+    item.label_zh ||
+    item.label_zhHans ||
+    item.labelEn ||
+    item.labelJa ||
+    ""
+  );
+}
+
+/**
  * Resolves a localized field from an object with English fallback for non-Japanese locales.
  *
  * @param {Record<string, any>} item

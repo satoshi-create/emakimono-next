@@ -19,7 +19,8 @@ import {
 export const useLocale = () => {
   const router = useRouter();
   const locale = router?.locale || "ja";
-  const t = locale === "en" ? en : ja;
+  const localeStatic = { ja, en }[locale];
+  const t = localeStatic ?? en ?? ja;
   return { locale, t };
 };
 export const useLocaleMeta = () => {

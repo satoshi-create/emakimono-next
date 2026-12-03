@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import styles from "@/styles/QuizModal.module.css";
 import { isQuizQuestionSceneJumpable } from "@/utils/resolveQuizJump";
 import { useTranslation } from "next-i18next";
+import { getLocalizedQuizLabel } from "@/utils/emakiDisplayTitle";
 
 const QuizQuestion = ({
   question,
@@ -9,6 +10,7 @@ const QuizQuestion = ({
   total,
   selectedIndex,
   isEn,
+  locale = "ja",
   onSelect,
   onNext,
   onJump,
@@ -58,7 +60,7 @@ const QuizQuestion = ({
               if (i === question.correctIndex) cls += ` ${styles.choiceCorrect}`;
               else if (i === selectedIndex) cls += ` ${styles.choiceWrong}`;
             }
-            const label = isEn ? choice.labelEn : choice.labelJa;
+            const label = getLocalizedQuizLabel(choice, locale);
             return (
               <li key={choice.id}>
                 <button

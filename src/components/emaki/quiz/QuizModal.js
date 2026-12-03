@@ -27,6 +27,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { useEffect, useRef, useState } from "react";
+import { getLocalizedQuizLabel } from "@/utils/emakiDisplayTitle";
 
 function resolveQuizStatGroup(quiz, emakiId) {
   const quizzes = quizStats?.quizzes;
@@ -111,7 +112,7 @@ const QuizModal = ({
   const total = quiz.questions.length;
   const score = answers.filter((a) => a.correct).length;
   const rank = getQuizRank(score, quiz);
-  const rankLabel = isEn ? rank.labelEn : rank.labelJa;
+  const rankLabel = getLocalizedQuizLabel(rank, locale);
 
   useEffect(() => {
     if (startedRef.current) return;
@@ -416,6 +417,7 @@ const QuizModal = ({
               total={total}
               selectedIndex={selectedIndex}
               isEn={isEn}
+              locale={locale}
               onSelect={handleSelect}
               onNext={handleNext}
               onJump={

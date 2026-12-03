@@ -13,6 +13,7 @@ import {
   isCrossLinkableMaster,
 } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
 import { RAKUCHU_RAKUGAI_HUB_PATH } from "@/libs/constants/links";
+import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
 
@@ -238,7 +239,7 @@ export function useByobuSpotCommentary({
     const isEn = locale === "en";
     return allSpots.map((row) => {
       const spot = row.spot;
-      const rowTitle = isEn ? spot.nameen || spot.name : spot.name;
+      const rowTitle = getLocalizedSpotName(spot, locale);
       const master =
         typeof titleen === "string" && titleen.startsWith("rakuchu_rakugai")
           ? getMasterByRawSpotId(spot.id)
@@ -292,7 +293,7 @@ export function useByobuSpotCommentary({
     const spot = effectiveSpot;
     if (!spot) return null;
     const isEn = locale === "en";
-    const spotTitle = isEn ? spot.nameen || spot.name : spot.name;
+    const spotTitle = getLocalizedSpotName(spot, locale);
     const spotBody = resolveByobuSpotSummary(spot, rakuchuSpotMaster, isEn);
     const categoryLabel = resolveByobuSpotCategoryLabel(
       spot,
@@ -309,8 +310,7 @@ export function useByobuSpotCommentary({
   const resolveSpotTitle = (row) => {
     const spot = row?.spot;
     if (!spot) return "";
-    const isEn = locale === "en";
-    return isEn ? spot.nameen || spot.name : spot.name;
+    return getLocalizedSpotName(spot, locale);
   };
 
   const prevSpot = useMemo(() => {

@@ -16,7 +16,7 @@ import {
 } from "@/theme/colorMode";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { getMotifDefinition } from "@/utils/motifNetwork";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 import {
   useCommentaryBarShell,
   useCommentaryBarMetrics,
@@ -270,10 +270,9 @@ const SceneCommentaryBar = ({
     });
     const spot = byobu.activeByobuSpot;
     if (byobu.isByobuSpotMode && spot) {
-      const name =
-        locale === "en" ? spot.nameen || spot.name : spot.name;
+      const name = getLocalizedSpotName(spot, locale);
       showLabel =
-        locale === "en" ? `Show: ${name}` : `${name}の解説`;
+        locale === "ja" ? `${name}の解説` : `Show: ${name}`;
     }
     return (
       <div

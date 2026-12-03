@@ -13,6 +13,7 @@ import useFolkloreForScroll from "@/hooks/emaki/useFolkloreForScroll";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
 import { resolveEbikiScrollTarget } from "@/utils/resolveQuizJump";
 import { triggerEbikiSpotlight } from "@/utils/triggerEbikiSpotlight";
+import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 import { getMasterByRawSpotId } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -328,9 +329,7 @@ export function useEmakiSceneCommentary({
   const emakiSpotDisplay = useMemo(() => {
     if (isByobuSpotMode || !selectedSpot) return null;
     const isEn = locale === "en";
-    const spotTitle = isEn
-      ? selectedSpot.nameen || selectedSpot.name
-      : selectedSpot.name;
+    const spotTitle = getLocalizedSpotName(selectedSpot, locale);
     let spotBody = selectedSpot.description || selectedSpot.summary || "";
     if (!spotBody && emakiRakuchuMaster) {
       spotBody = isEn

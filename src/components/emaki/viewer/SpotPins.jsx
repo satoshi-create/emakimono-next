@@ -22,6 +22,7 @@ import {
 } from "./spotPins/spotPinsGeometry";
 import { useSpotLayout } from "./spotPins/useSpotLayout";
 import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
+import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 
 const SpotPins = ({
   spots,
@@ -65,7 +66,7 @@ const SpotPins = ({
   const layerRef = useRef(null);
 
   const spotLabel = useCallback(
-    (spot) => (locale === "en" && spot.nameen ? spot.nameen : spot.name),
+    (spot) => getLocalizedSpotName(spot, locale),
     [locale],
   );
 
@@ -209,11 +210,7 @@ const SpotPins = ({
                   <SceneLikeButton
                     titleen={emakiId}
                     title={emakiTitle}
-                    chapter={
-                      locale === "en"
-                        ? spot.nameen || spot.name
-                        : spot.name
-                    }
+                    chapter={getLocalizedSpotName(spot, locale)}
                     index={spotLikeIndexById[String(spot.id)]}
                     variant="bar"
                   />
