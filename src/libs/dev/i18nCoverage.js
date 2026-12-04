@@ -12,15 +12,27 @@ import {
   resolveFaqLocale,
 } from "@/data/faq/emakiFaq";
 
-/** FAQ が直接キーを持つロケール（emakiFaq.js の LOCALES と同期） */
-const FAQ_DIRECT_LOCALES = new Set(["ja", "en", "zh-Hans", "fr"]);
-
 const LOCALE_LABELS = {
   ja: "日本語",
   en: "English",
   "zh-Hans": "简体中文",
   fr: "Français (fr)",
 };
+
+/** @param {string} code */
+function languageSwitcherNsKey(code) {
+  if (code === "zh-Hans") return "zhHans";
+  return code.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+/** @param {string} code */
+function resolveLocaleLabel(code) {
+  if (LOCALE_LABELS[code]) return LOCALE_LABELS[code];
+  const json = loadCommonJson(code);
+  const entry = json?.languageSwitcher?.[languageSwitcherNsKey(code)];
+  if (entry?.ariaLabel) return `${entry.ariaLabel} (${code})`;
+  return code;
+}
 
 const LOCALE_BTN_COLORS = {
   en: "#1e40af",
@@ -175,7 +187,7 @@ export function buildLocaleDefinitions() {
   const { locales, defaultLocale } = getI18nRuntimeConfig();
   return locales.map((code) => ({
     code,
-    label: LOCALE_LABELS[code] ?? code,
+    label: resolveLocaleLabel(code),
     btnColor: LOCALE_BTN_COLORS[code] ?? "#475569",
     defaultLocale,
     titleKeys: resolveMetaFieldKeys(code, "title"),
@@ -197,7 +209,7 @@ function hubFieldKeysForLocale(locale) {
 // Shared string utilities
 // =============================================================================
 
-function firstNonemptyString(obj, keys) {
+export function firstNonemptyString(obj, keys) {
   if (!obj || typeof obj !== "object") return "";
   for (const key of keys) {
     const v = obj[key];
@@ -206,11 +218,11 @@ function firstNonemptyString(obj, keys) {
   return "";
 }
 
-function hasAnyNonempty(obj, keys) {
+export function hasAnyNonempty(obj, keys) {
   return Boolean(firstNonemptyString(obj, keys));
 }
 
-function collectAllSpots(meta) {
+export function collectAllSpots(meta) {
   const spots = [];
   if (!meta || typeof meta !== "object") return spots;
   if (Array.isArray(meta.spots)) spots.push(...meta.spots);
@@ -225,7 +237,7 @@ function collectAllSpots(meta) {
   return spots;
 }
 
-function flattenLeafStrings(value, prefix = "") {
+export function flattenLeafStrings(value, prefix = "") {
   const out = {};
   if (value === null || value === undefined) return out;
   if (typeof value === "string") {
@@ -256,6 +268,30 @@ function isSameAsEnAllowed(value) {
   return false;
 }
 
+function isSameAsEnAllowedForKey(key, value) {
+  if (isSameAsEnAllowed(value)) return true;
+  return SAME_AS_EN_KEY_PATTERNS.some((re) => re.test(key));
+}
+
+/**
+ * common.json 葉キーの未翻訳状態（export / coverage と同一基準）
+ * @returns {"missing"|"empty"|"sameAsEn"|"ok"}
+ */
+export function classifyCommonLeaf(locale, key, enVal, locVal) {
+  if (locVal === undefined) return "missing";
+  if (typeof locVal === "string" && locVal.trim() === "") return "empty";
+  if (
+    locale !== "en" &&
+    typeof locVal === "string" &&
+    typeof enVal === "string" &&
+    locVal.trim() === enVal.trim() &&
+    !isSameAsEnAllowedForKey(key, locVal)
+  ) {
+    return "sameAsEn";
+  }
+  return "ok";
+}
+
 function readJsonFile(filePath) {
   try {
     const raw = fs.readFileSync(filePath, "utf8");
@@ -265,7 +301,7 @@ function readJsonFile(filePath) {
   }
 }
 
-function getSceneTitleDesc(scene, locale) {
+export function getSceneTitleDesc(scene, locale) {
   const titleKeys = resolveMetaFieldKeys(locale, "title");
   const descKeys = resolveMetaFieldKeys(locale, "desc");
   let title = firstNonemptyString(scene, titleKeys);
@@ -280,7 +316,7 @@ function getSceneTitleDesc(scene, locale) {
 // Surface aggregators
 // =============================================================================
 
-function loadCommonJson(locale) {
+export function loadCommonJson(locale) {
   const filePath = path.join(
     process.cwd(),
     "public",
@@ -311,21 +347,16 @@ function buildCommonCoverage(locales, defaultLocale) {
       for (const key of sectionEnKeys) {
         const enVal = enFlat[key];
         const locVal = flat[key];
-        if (locVal === undefined) {
+        const status = classifyCommonLeaf(locale, key, enVal, locVal);
+        if (status === "missing") {
           missingKeys.push(key);
           continue;
         }
-        if (typeof locVal === "string" && locVal.trim() === "") {
+        if (status === "empty") {
           emptyKeys.push(key);
           continue;
         }
-        if (
-          locale !== "en" &&
-          typeof locVal === "string" &&
-          typeof enVal === "string" &&
-          locVal.trim() === enVal.trim() &&
-          !isSameAsEnAllowed(locVal)
-        ) {
+        if (status === "sameAsEn") {
           sameAsEnKeys.push(key);
           continue;
         }
@@ -353,21 +384,16 @@ function buildCommonCoverage(locales, defaultLocale) {
     for (const key of enKeys) {
       const enVal = enFlat[key];
       const locVal = flat[key];
-      if (locVal === undefined) {
+      const status = classifyCommonLeaf(locale, key, enVal, locVal);
+      if (status === "missing") {
         missingKeys += 1;
         continue;
       }
-      if (typeof locVal === "string" && locVal.trim() === "") {
+      if (status === "empty") {
         emptyKeys += 1;
         continue;
       }
-      if (
-        locale !== "en" &&
-        typeof locVal === "string" &&
-        typeof enVal === "string" &&
-        locVal.trim() === enVal.trim() &&
-        !isSameAsEnAllowed(locVal)
-      ) {
+      if (status === "sameAsEn") {
         sameAsEnKeys += 1;
         if (untranslatedSample.length < 30) untranslatedSample.push(key);
       }
@@ -411,7 +437,7 @@ function buildFaqCoverage(locales, defaultLocale) {
 
   const blocks = ["meta", "guideSections", "faqItems"];
   const perLocale = locales.map((locale) => {
-    const inDirect = FAQ_DIRECT_LOCALES.has(locale);
+    const inDirect = resolveFaqLocale(locale) === locale;
     const resolved = resolveFaqLocale(locale);
     const meta = getFaqMeta(locale);
     const guide = getGuideSections(locale);
@@ -604,7 +630,7 @@ function buildScrollMetadataCoverage(localeDefs, emakiMetadataList) {
   };
 }
 
-function loadScrollTextScenes(titleen) {
+export function loadScrollTextScenes(titleen) {
   const filePath = path.join(
     process.cwd(),
     "src",

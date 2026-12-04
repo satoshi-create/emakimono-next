@@ -149,3 +149,61 @@ def set_yaml_field_by_path(config: dict, field: str, value: str) -> bool:
             return True
         return False
     return False
+
+LOCALE_TO_SUFFIX: dict[str, str] = {
+    "zh-Hans": "_zh",
+    "zh-Hant": "_zh-Hant",
+    "fr": "_fr",
+}
+
+MERGE_PROTECTED_BASES: tuple[str, ...] = (
+    "title",
+    "desc",
+    "author",
+    "era",
+    "type",
+    "edition",
+    "sourceImage",
+    "sourceAuthor",
+    "name",
+    "gendaibun",
+    "kobun",
+)
+
+
+def locale_to_suffix(locale: str) -> str:
+    if locale in LOCALE_TO_SUFFIX:
+        return LOCALE_TO_SUFFIX[locale]
+    return f"_{locale}"
+
+
+def is_empty_i18n_merge_value(value: object) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    if isinstance(value, (list, dict)):
+        return len(value) == 0
+    return False
+
+
+def is_merge_protected_i18n_key(key: str) -> bool:
+    for base in MERGE_PROTECTED_BASES:
+        if any(key == f"{base}{suffix}" for suffix in EXTRA_LOCALE_SUFFIXES):
+            return True
+        if key.startswith(f"{base}_") and len(key) > len(base) + 1:
+            return True
+    return False
+
+
+def merge_preserve_i18n_fields(target: dict, existing: dict) -> dict:
+    if not isinstance(existing, dict):
+        return target
+    for key, value in existing.items():
+        if not is_merge_protected_i18n_key(key):
+            continue
+        if is_empty_i18n_merge_value(value):
+            continue
+        if key not in target or is_empty_i18n_merge_value(target.get(key)):
+            target[key] = value
+    return target

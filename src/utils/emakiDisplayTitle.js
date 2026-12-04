@@ -21,6 +21,50 @@ export function isZhLocale(locale) {
 }
 
 /**
+ * @param {string} [locale]
+ * @returns {string[]}
+ */
+function localeFieldSuffixes(locale) {
+  if (!locale || locale === "ja" || locale === "en") return [];
+  const out = [];
+  if (isZhLocale(locale)) {
+    out.push("_zhHans", "_zh", "zh");
+  }
+  const underscore = locale.includes("-")
+    ? `_${locale.replace(/-/g, "_")}`
+    : `_${locale}`;
+  out.push(underscore, `_${locale}`);
+  const camel = locale.replace(/-([a-z])/gi, (_, c) => c.toUpperCase());
+  out.push(camel);
+  const cap =
+    locale.charAt(0).toUpperCase() +
+    locale.slice(1).replace(/-([a-z])/gi, (_, c) => c.toUpperCase());
+  out.push(cap);
+  return [...new Set(out)];
+}
+
+/**
+ * @param {Record<string, any>} item
+ * @param {string} baseKey
+ * @param {string} [locale]
+ * @returns {string}
+ */
+function pickLocalizedBaseKey(item, baseKey, locale) {
+  if (!item) return "";
+  for (const suf of localeFieldSuffixes(locale)) {
+    const keys = [
+      `${baseKey}${suf}`,
+      `${baseKey}${suf.replace(/^_/, "")}`,
+    ];
+    for (const k of keys) {
+      const v = item[k];
+      if (typeof v === "string" && v.trim()) return v.trim();
+    }
+  }
+  return "";
+}
+
+/**
  * Locale-aware spot display name (name / nameen / zh variants).
  *
  * @param {{ name?: string, nameen?: string, name_en?: string, name_zh?: string, name_zhHans?: string, namezh?: string }} spot
@@ -32,20 +76,13 @@ export function getLocalizedSpotName(spot, locale) {
   if (locale === "ja") {
     return spot.name || "";
   }
+  const localized = pickLocalizedBaseKey(spot, "name", locale);
+  if (localized) return localized;
   if (isZhLocale(locale)) {
     return (
       spot.name_zhHans ||
       spot.name_zh ||
       spot.namezh ||
-      spot.nameen ||
-      spot.name_en ||
-      spot.name ||
-      ""
-    );
-  }
-  if (locale === "fr") {
-    return (
-      spot.name_fr ||
       spot.nameen ||
       spot.name_en ||
       spot.name ||
@@ -89,20 +126,13 @@ export function getLocalizedField(item, baseKey, locale) {
   if (locale === "ja") {
     return item[baseKey] || item[`${baseKey}_en`] || item[`${baseKey}en`] || "";
   }
+  const localized = pickLocalizedBaseKey(item, baseKey, locale);
+  if (localized) return localized;
   if (locale === "zh-Hans") {
     return (
       item[`${baseKey}_zhHans`] ||
       item[`${baseKey}_zh`] ||
       item[`${baseKey}zh`] ||
-      item[`${baseKey}_en`] ||
-      item[`${baseKey}en`] ||
-      item[baseKey] ||
-      ""
-    );
-  }
-  if (locale === "fr") {
-    return (
-      item[`${baseKey}_fr`] ||
       item[`${baseKey}_en`] ||
       item[`${baseKey}en`] ||
       item[baseKey] ||
@@ -125,20 +155,13 @@ export function emakiDisplayTitle(data, locale) {
   if (locale === "ja") {
     return data.title || "";
   }
+  const localized = pickLocalizedBaseKey(data, "title", locale);
+  if (localized) return localized;
   if (locale === "zh-Hans") {
     return (
       data.title_zhHans ||
       data.title_zh ||
       data.titlezh ||
-      data.title_en ||
-      data.titleen ||
-      data.title ||
-      ""
-    );
-  }
-  if (locale === "fr") {
-    return (
-      data.title_fr ||
       data.title_en ||
       data.titleen ||
       data.title ||

@@ -137,6 +137,326 @@ function tabButtonStyle(active) {
   };
 }
 
+const primaryBtnStyle = {
+  padding: "0.5rem 1rem",
+  borderRadius: "8px",
+  border: "1px solid #1e40af",
+  background: "#1e40af",
+  color: "#fff",
+  fontSize: "0.875rem",
+  fontWeight: 600,
+  cursor: "pointer",
+};
+
+const secondaryBtnStyle = {
+  ...primaryBtnStyle,
+  background: "#fff",
+  color: "#1e3a8a",
+};
+
+const resultBoxStyle = {
+  marginTop: "0.75rem",
+  padding: "0.75rem 1rem",
+  borderRadius: "8px",
+  background: "#f8fafc",
+  border: "1px solid #e2e6ec",
+  fontSize: "0.8125rem",
+  whiteSpace: "pre-wrap",
+};
+
+const BATCH_TARGETS = [
+  { id: "common", label: "common.json（UI辞書）" },
+  { id: "scrollMetadata", label: "絵巻メタデータ" },
+  { id: "scrollTexts", label: "絵巻シーン本文" },
+];
+
+function AddLocalePanel({ localeDefs }) {
+  const [locale, setLocale] = useState("");
+  const [label, setLabel] = useState("");
+  const [shortCode, setShortCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+
+  const existing = useMemo(
+    () => new Set(localeDefs.map((d) => d.code)),
+    [localeDefs]
+  );
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    setResult(null);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/dev/i18n/add-locale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ locale: locale.trim(), label: label.trim(), shortCode: shortCode.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "セットアップに失敗しました");
+        return;
+      }
+      setResult(data);
+      window.setTimeout(() => window.location.reload(), 1200);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>＋ 新規言語を追加</h2>
+      <p style={{ fontSize: "0.8125rem", color: "#555", margin: "0 0 0.75rem 0" }}>
+        next-i18next・common.json（英語コピー）・FAQ プレースホルダ・i18n_keys.py を一括セットアップします。
+      </p>
+      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "0.65rem" }}>
+          <label style={{ fontSize: "0.8125rem" }}>
+            言語コード
+            <input
+              type="text"
+              placeholder="ko"
+              value={locale}
+              onChange={(e) => setLocale(e.target.value)}
+              style={{ ...inputStyle, flex: "unset", width: "100%", marginTop: "0.25rem" }}
+              required
+            />
+          </label>
+          <label style={{ fontSize: "0.8125rem" }}>
+            母語表示名
+            <input
+              type="text"
+              placeholder="한국어"
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              style={{ ...inputStyle, flex: "unset", width: "100%", marginTop: "0.25rem" }}
+              required
+            />
+          </label>
+          <label style={{ fontSize: "0.8125rem" }}>
+            短縮コード
+            <input
+              type="text"
+              placeholder="KO"
+              value={shortCode}
+              onChange={(e) => setShortCode(e.target.value)}
+              style={{ ...inputStyle, flex: "unset", width: "100%", marginTop: "0.25rem" }}
+              required
+            />
+          </label>
+        </div>
+        {existing.has(locale.trim()) && (
+          <p style={{ fontSize: "0.78rem", color: "#b45309", margin: 0 }}>
+            この言語コードは既に next-i18next に登録されています（上書きはしません）。
+          </p>
+        )}
+        <div>
+          <button type="submit" style={primaryBtnStyle} disabled={busy}>
+            {busy ? "セットアップ中…" : "新規言語をセットアップ"}
+          </button>
+        </div>
+      </form>
+      {error ? <div style={{ ...resultBoxStyle, borderColor: "#fecaca", background: "#fef2f2" }}>{error}</div> : null}
+      {result ? (
+        <div style={resultBoxStyle}>
+          <strong>完了:</strong> {result.locale}
+          {"\n"}
+          更新: {(result.updatedFiles || []).join(", ") || "（なし）"}
+          {"\n"}
+          スキップ: {(result.skipped || []).join(", ") || "（なし）"}
+          {"\n\n"}
+          <strong>手動フォローアップ:</strong>
+          {"\n"}
+          {(result.manualFollowUps || []).map((line) => `• ${line}`).join("\n")}
+          {"\n\n"}
+          ページを再読み込みします…
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function BatchExportImportPanel({ localeDefs }) {
+  const [targetLocale, setTargetLocale] = useState(localeDefs[0]?.code ?? "en");
+  const [targets, setTargets] = useState(() => new Set(BATCH_TARGETS.map((t) => t.id)));
+  const [mode, setMode] = useState("missing");
+  const [importJson, setImportJson] = useState(null);
+  const [importSummary, setImportSummary] = useState(null);
+  const [importError, setImportError] = useState("");
+  const [importBusy, setImportBusy] = useState(false);
+
+  function toggleTarget(id) {
+    setTargets((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next.size > 0 ? next : new Set([id]);
+    });
+  }
+
+  function downloadExport() {
+    const targetList = [...targets].join(",");
+    const url = `/api/dev/i18n/export?locale=${encodeURIComponent(targetLocale)}&mode=${mode}&targets=${encodeURIComponent(targetList)}`;
+    window.open(url, "_blank");
+  }
+
+  async function runImport(dryRun) {
+    if (!importJson) {
+      setImportError("JSON ファイルを選択してください");
+      return;
+    }
+    setImportError("");
+    setImportSummary(null);
+    setImportBusy(true);
+    try {
+      const res = await fetch(
+        `/api/dev/i18n/import?dryRun=${dryRun ? "true" : "false"}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...importJson, dryRun }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        setImportError(data.error || "インポートに失敗しました");
+        return;
+      }
+      setImportSummary(data);
+      if (!dryRun) {
+        window.setTimeout(() => window.location.reload(), 1500);
+      }
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : "Network error");
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
+  function onFileChange(e) {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setImportJson(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        setImportJson(JSON.parse(String(reader.result)));
+        setImportError("");
+      } catch {
+        setImportJson(null);
+        setImportError("JSON のパースに失敗しました");
+      }
+    };
+    reader.readAsText(file, "utf8");
+  }
+
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>翻訳バッチ Export / Import</h2>
+      <div style={{ display: "grid", gap: "0.75rem" }}>
+        <div style={filterRowStyle}>
+          <label style={{ fontSize: "0.8125rem" }}>
+            対象ロケール
+            <select
+              value={targetLocale}
+              onChange={(e) => setTargetLocale(e.target.value)}
+              style={{
+                display: "block",
+                marginTop: "0.25rem",
+                padding: "0.4rem 0.5rem",
+                border: "1px solid #c8ccd4",
+                borderRadius: "8px",
+              }}
+            >
+              {localeDefs.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.label} ({l.code})
+                </option>
+              ))}
+            </select>
+          </label>
+          <fieldset style={{ border: "none", margin: 0, padding: 0 }}>
+            <legend style={{ fontSize: "0.8125rem", marginBottom: "0.35rem" }}>対象データ</legend>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              {BATCH_TARGETS.map((t) => (
+                <label key={t.id} style={{ fontSize: "0.8125rem", display: "flex", gap: "0.35rem", alignItems: "center" }}>
+                  <input
+                    type="checkbox"
+                    checked={targets.has(t.id)}
+                    onChange={() => toggleTarget(t.id)}
+                  />
+                  {t.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label style={{ fontSize: "0.8125rem" }}>
+            エクスポートモード
+            <select
+              value={mode}
+              onChange={(e) => setMode(e.target.value)}
+              style={{
+                display: "block",
+                marginTop: "0.25rem",
+                padding: "0.4rem 0.5rem",
+                border: "1px solid #c8ccd4",
+                borderRadius: "8px",
+              }}
+            >
+              <option value="missing">未翻訳のみ</option>
+              <option value="all">全件</option>
+            </select>
+          </label>
+          <button type="button" style={primaryBtnStyle} onClick={downloadExport}>
+            JSONをダウンロード
+          </button>
+        </div>
+        <div style={{ borderTop: "1px solid #eef1f5", paddingTop: "0.75rem" }}>
+          <label style={{ fontSize: "0.8125rem", display: "block", marginBottom: "0.5rem" }}>
+            翻訳済み JSON ファイル
+            <input type="file" accept="application/json,.json" onChange={onFileChange} style={{ display: "block", marginTop: "0.35rem" }} />
+          </label>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+            <button
+              type="button"
+              style={secondaryBtnStyle}
+              disabled={importBusy}
+              onClick={() => runImport(true)}
+            >
+              Dry-run（事前確認）
+            </button>
+            <button
+              type="button"
+              style={primaryBtnStyle}
+              disabled={importBusy}
+              onClick={() => runImport(false)}
+            >
+              本番インポート反映
+            </button>
+          </div>
+        </div>
+      </div>
+      {importError ? (
+        <div style={{ ...resultBoxStyle, borderColor: "#fecaca", background: "#fef2f2" }}>{importError}</div>
+      ) : null}
+      {importSummary ? (
+        <div style={resultBoxStyle}>
+          <strong>{importSummary.dryRun ? "Dry-run 結果" : "インポート完了"}</strong>
+          {"\n"}
+          {JSON.stringify(importSummary, null, 2)}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 function ProgressMini({ ok, total, percent }) {
   return (
     <div style={{ fontSize: "0.8rem", lineHeight: 1.5 }}>
@@ -757,6 +1077,9 @@ export default function DevI18nPage({ report }) {
           <p style={subStyle}>
             development のみ。ロケールは next-i18next.config.js を正本とし、UI辞書・静的データ・絵巻メタ・シーン本文を一元表示します。
           </p>
+
+          <AddLocalePanel localeDefs={localeDefs} />
+          <BatchExportImportPanel localeDefs={localeDefs} />
 
           <div style={summaryGridStyle}>
             {dashboardSummary.map((row) => (

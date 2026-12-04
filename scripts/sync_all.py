@@ -47,6 +47,9 @@ import preflight_scroll as pf
 import sync_scroll as ss  # noqa: N812
 from scroll_checks.i18n_keys import (
     copy_spot_i18n_fields,
+    is_empty_i18n_merge_value,
+    is_spot_name_i18n_key,
+    merge_preserve_i18n_fields,
     metadata_i18n_keys,
     scene_has_any_title_i18n,
     scene_title_i18n_keys,
@@ -121,6 +124,85 @@ def _write_order_list(order: list[str]) -> None:
         handle.write("\n")
 
 
+def _load_scroll_cache_entry(titleen: str) -> dict | None:
+    scroll_path = SCROLLS_CACHE_DIR / f"{titleen}.json"
+    if not scroll_path.is_file():
+        return None
+    with scroll_path.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    return data if isinstance(data, dict) else None
+
+
+def _merge_spots_i18n(new_spots: list[dict], old_spots: list[dict]) -> list[dict]:
+    by_id = {
+        str(spot["id"]): spot
+        for spot in old_spots
+        if isinstance(spot, dict) and spot.get("id")
+    }
+    merged_spots: list[dict] = []
+    for idx, spot in enumerate(new_spots):
+        if not isinstance(spot, dict):
+            merged_spots.append(spot)
+            continue
+        out = dict(spot)
+        old = by_id.get(str(spot.get("id")))
+        if old is None and idx < len(old_spots) and isinstance(old_spots[idx], dict):
+            old = old_spots[idx]
+        if isinstance(old, dict):
+            for key, value in old.items():
+                if not is_spot_name_i18n_key(key):
+                    continue
+                if is_empty_i18n_merge_value(value):
+                    continue
+                if key not in out or is_empty_i18n_merge_value(out.get(key)):
+                    out[key] = value
+        merged_spots.append(out)
+    return merged_spots
+
+
+def _merge_emakis_i18n(new_emakis: list[dict], old_emakis: list[dict]) -> list[dict]:
+    if not old_emakis:
+        return new_emakis
+    by_name: dict[str, dict] = {}
+    for slot in old_emakis:
+        if isinstance(slot, dict) and slot.get("name"):
+            by_name[str(slot["name"])] = slot
+    merged: list[dict] = []
+    for idx, slot in enumerate(new_emakis):
+        if not isinstance(slot, dict):
+            merged.append(slot)
+            continue
+        out = dict(slot)
+        old_slot: dict | None = old_emakis[idx] if idx < len(old_emakis) else None
+        if not isinstance(old_slot, dict):
+            old_slot = None
+        name = out.get("name")
+        if isinstance(name, str) and name and name in by_name:
+            old_slot = by_name[name]
+        if isinstance(old_slot, dict):
+            merge_preserve_i18n_fields(out, old_slot)
+            new_spots = out.get("spots")
+            old_spots = old_slot.get("spots")
+            if isinstance(new_spots, list) and isinstance(old_spots, list):
+                out["spots"] = _merge_spots_i18n(new_spots, old_spots)
+        merged.append(out)
+    return merged
+
+
+def _merge_text_json_entries(new_entries: list[dict], existing_entries: list[dict]) -> list[dict]:
+    by_chapter = {
+        str(row.get("chapter")): row for row in existing_entries if isinstance(row, dict)
+    }
+    merged: list[dict] = []
+    for entry in new_entries:
+        out = dict(entry)
+        old = by_chapter.get(str(entry.get("chapter")))
+        if isinstance(old, dict):
+            merge_preserve_i18n_fields(out, old)
+        merged.append(out)
+    return merged
+
+
 def upsert_cache_entry(new_entry: dict, dry_run: bool = False) -> None:
     """Insert or replace one scroll in scrolls/{titleen}.json; append titleen to _order.json if new."""
     cache_entry = data_entry_to_cache_entry(new_entry)
@@ -139,8 +221,16 @@ def upsert_cache_entry(new_entry: dict, dry_run: bool = False) -> None:
     if scroll_path.is_file():
         with scroll_path.open("r", encoding="utf-8") as handle:
             existing = json.load(handle)
-        if existing.get("publishedAt"):
-            cache_entry["publishedAt"] = existing["publishedAt"]
+        if isinstance(existing, dict):
+            if existing.get("publishedAt"):
+                cache_entry["publishedAt"] = existing["publishedAt"]
+            merge_preserve_i18n_fields(cache_entry, existing)
+            if isinstance(cache_entry.get("emakis"), list) and isinstance(
+                existing.get("emakis"), list
+            ):
+                cache_entry["emakis"] = _merge_emakis_i18n(
+                    cache_entry["emakis"], existing["emakis"]
+                )
     if not cache_entry.get("publishedAt"):
         cache_entry["publishedAt"] = datetime.date.today().isoformat()
 
@@ -257,6 +347,12 @@ def write_text_json(config: dict, dry_run: bool = False) -> list[dict]:
             preview = (e.get("gendaibun") or "")[:40].replace("\n", " ")
             print(f"    chapter {e['chapter']}: {e.get('title', '')[:50]} … {preview!r}")
         return entries
+
+    if path.is_file():
+        with open(path, "r", encoding="utf-8") as handle:
+            existing_rows = json.load(handle)
+        if isinstance(existing_rows, list):
+            entries = _merge_text_json_entries(entries, existing_rows)
 
     EMAKI_TEXT_DIR.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -645,9 +741,20 @@ def build_emaki_entry(config: dict, image_rows: list[dict], existing_entry: dict
     # character / ebiki は旧ビューア注釈フラグ（廃止）。preserve しない。
     _drop_legacy = {"character", "ebiki"}
     if existing_entry:
+        merge_preserve_i18n_fields(entry, existing_entry)
         for key, value in existing_entry.items():
             if key not in entry and key not in _drop_legacy:
                 entry[key] = value
+        if isinstance(entry.get("emakis"), list) and isinstance(
+            existing_entry.get("emakis"), list
+        ):
+            entry["emakis"] = _merge_emakis_i18n(entry["emakis"], existing_entry["emakis"])
+
+    scroll_cache = _load_scroll_cache_entry(meta["titleen"])
+    if scroll_cache:
+        merge_preserve_i18n_fields(entry, scroll_cache)
+        if isinstance(entry.get("emakis"), list) and isinstance(scroll_cache.get("emakis"), list):
+            entry["emakis"] = _merge_emakis_i18n(entry["emakis"], scroll_cache["emakis"])
 
     return entry
 
