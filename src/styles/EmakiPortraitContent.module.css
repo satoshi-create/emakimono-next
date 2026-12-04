@@ -169,7 +169,7 @@
   font-size: 1rem;
   color: var(--clr-black);
   font-family: var(--font-ui);
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .authorLink {
@@ -189,7 +189,7 @@
   font-size: 0.9rem;
   color: var(--clr-black);
   font-family: var(--font-ui);
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .linkedbutton {

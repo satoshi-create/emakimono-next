@@ -45,14 +45,18 @@ const EmakiMetadataSection = ({
     eraen,
     era,
     era_zh,
+    era_fr,
     type_zh,
+    type_fr,
     title,
     titleen,
     sourceImage,
     sourceImage_zh,
+    sourceImage_fr,
     sourceImageUrl,
     sourceAuthor,
     sourceAuthor_zh,
+    sourceAuthor_fr,
     sourceCollection,
     sourceLicense,
     reference,
@@ -99,15 +103,16 @@ const EmakiMetadataSection = ({
   }, [hubSlugs]);
 
   const introTitleByType = {
-    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介" },
-    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介" },
-    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介" },
-    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介" },
+    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki" },
+    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介", fr: "Présentation du byōbu" },
+    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介", fr: "Présentation de la vue aérienne" },
+    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介", fr: "Présentation de la tapisserie" },
   };
   const fallbackIntroTitle = {
     ja: type ? `${type}の紹介` : "作品の紹介",
     en: "About This Work",
     "zh-Hans": "作品简介",
+    fr: "À propos de cette œuvre",
   };
   const currentIntroTitles = introTitleByType[typeen] || fallbackIntroTitle;
 
@@ -138,18 +143,22 @@ const EmakiMetadataSection = ({
           >
             {locale === "zh-Hans"
               ? era_zh || era
-              : locale === "en"
-                ? `${eraen} period`
-                : `${era}`}
+              : locale === "fr"
+                ? era_fr || `${eraen} period`
+                : locale === "en"
+                  ? `${eraen} period`
+                  : `${era}`}
           </a>
         </Link>
         <Link href={`/type/${typeen}`} className={styles.type}>
           <a>
             {locale === "zh-Hans"
               ? type_zh || type
-              : locale === "en"
-                ? typeen
-                : type}
+              : locale === "fr"
+                ? type_fr || typeen
+                : locale === "en"
+                  ? typeen
+                  : type}
           </a>
         </Link>
       </div>
@@ -196,21 +205,29 @@ const EmakiMetadataSection = ({
         <summary className={styles.authoritySummary}>
           {locale === "zh-Hans"
             ? "出处与参考文献"
-            : locale === "en"
-              ? "Source & References"
-              : "出典・参考文献"}
+            : locale === "fr"
+              ? "Source et références"
+              : locale === "en"
+                ? "Source & References"
+                : "出典・参考文献"}
         </summary>
         <SourceAttribution
           sourceImageUrl={sourceImageUrl}
           sourceImage={
-            locale === "zh-Hans" ? sourceImage_zh || sourceImage : sourceImage
+            locale === "zh-Hans"
+              ? sourceImage_zh || sourceImage
+              : locale === "fr"
+                ? sourceImage_fr || sourceImage
+                : sourceImage
           }
           sourceTitle={title}
           sourceTitleen={titleen}
           sourceAuthor={
             locale === "zh-Hans"
               ? sourceAuthor_zh || sourceAuthor
-              : sourceAuthor
+              : locale === "fr"
+                ? sourceAuthor_fr || sourceAuthor
+                : sourceAuthor
           }
           sourceCollection={sourceCollection}
           license={sourceLicense}

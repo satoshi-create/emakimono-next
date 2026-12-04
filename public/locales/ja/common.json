@@ -1,4 +1,14 @@
 {
+  "breadcrumbs": {
+    "home": "トップ"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "{{name}}一覧",
+    "typePageDesc": "{{name}}一覧のページです。絵巻物を横スクロールで楽しめます。",
+    "eraGalleryTitle": "{{name}}時代の絵巻一覧",
+    "eraPageDesc": "{{name}}時代の絵巻物一覧ページです。横スクロールで鑑賞できます。",
+    "authorGalleryTitle": "{{name}}の作品一覧"
+  },
   "search": "検索",
   "source": "出典",
   "sourceAttribution": {
@@ -269,7 +279,8 @@
       "desc": "絵巻物（えまきもの）は、本来「読むもの」ではなく「繰り展げて追うもの」。風刺・地獄・無常——平安〜鎌倉時代の絵巻を、横スクロールで全シーンにわたって追いかけられます。"
     },
     "keywords": {
-      "sectionTitle": "キーワード一覧"
+      "sectionTitle": "キーワード一覧",
+      "viewAll": "キーワード一覧を見る"
     },
     "jsonLd": {
       "hubs": {
@@ -297,7 +308,9 @@
       "published": "{{year}}年{{month}}月公開",
       "eraPeriod": "{{era}}時代",
       "typeEmaki": "絵巻",
-      "typeByobu": "屏風"
+      "typeByobu": "屏風",
+      "prevWork": "前の作品",
+      "nextWork": "次の作品"
     }
   },
   "hubIndex": {
@@ -1016,6 +1029,31 @@
     "zhHans": {
       "short": "简体",
       "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
     }
+  },
+  "rank": {
+    "badge": "{{rank}}位"
+  },
+  "list": {
+    "viewMode": "表示切替",
+    "cards": "カード",
+    "list": "リスト",
+    "sortAndFilterAria": "絵巻一覧の並べ替えと絞り込み",
+    "sort": "並べ替え",
+    "sortOrderAria": "並べ替え順",
+    "newest": "新着順",
+    "byViews": "鑑賞数順",
+    "era": "時代",
+    "eraFilterAria": "時代で絞り込み",
+    "allEras": "すべて",
+    "workCount": "{{count}}件",
+    "paginationAria": "絵巻一覧ページ送り",
+    "prev": "前へ",
+    "next": "次へ",
+    "pageStatus": "{{page}} / {{totalPages}} ページ（全{{total}}件）"
   }
 }

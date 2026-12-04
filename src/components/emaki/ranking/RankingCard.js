@@ -30,6 +30,9 @@ function rankingEraLabel(item, locale, { withPeriod = true } = {}) {
   if (locale === "zh-Hans") {
     return item.era_zh || `${item.era}时代`;
   }
+  if (locale === "fr") {
+    return item.era_fr || `${eraNameEn(item.eraen)} period`;
+  }
   return withPeriod ? `${item.era}時代` : item.era;
 }
 
@@ -413,7 +416,9 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
                   ? eraNameEn(eraen)
                   : locale === "zh-Hans"
                     ? `${era}时代`
-                    : `${era}時代`}
+                    : locale === "fr"
+                      ? `${eraNameEn(eraen)} period`
+                      : `${era}時代`}
               </Tag>
             </WrapItem>
           );
@@ -510,7 +515,10 @@ function CompactList({ data, locale }) {
                             textTransform="none"
                             borderRadius={10}
                           >
-                            {rankingEraLabel({ era, eraen, era_zh: item.era_zh }, locale)}
+                            {rankingEraLabel(
+                              { era, eraen, era_zh: item.era_zh, era_fr: item.era_fr },
+                              locale
+                            )}
                           </Badge>
                         </HStack>
                         <Text fontSize="md" fontWeight="bold">

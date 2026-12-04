@@ -4,10 +4,12 @@ import { TagCloud } from "react-tagcloud";
 import { ArrowForwardIcon } from "@chakra-ui/icons";
 import { Box, Button, Link as ChakraLink } from "@chakra-ui/react";
 import Link from "next/link";
+import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 
 const CustomTagCloud = ({ tags, emakiPage, compact }) => {
   const { locale } = useRouter();
+  const { t } = useTranslation("common");
   const [hoveredTag, setHoveredTag] = useState(null);
 
   // compact（SP等）ではフォントサイズの範囲を縮小して小さく表示する
@@ -133,9 +135,11 @@ const CustomTagCloud = ({ tags, emakiPage, compact }) => {
         >
           {locale === "zh-Hans"
             ? tag.name_zh || tag.name || tag.id
-            : locale === "en"
-              ? tag.id
-              : tag.name}
+            : locale === "fr"
+              ? tag.name_fr || tag.id || tag.name
+              : locale === "en"
+                ? tag.id
+                : tag.name}
         </a>
       </Link>
     );

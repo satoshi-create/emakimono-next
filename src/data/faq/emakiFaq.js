@@ -1,4 +1,4 @@
-const LOCALES = ["ja", "en", "zh-Hans"];
+const LOCALES = ["ja", "en", "zh-Hans", "fr"];
 
 const meta = {
   ja: {
@@ -59,6 +59,26 @@ const meta = {
     hubsCtaHref: "/hub",
     faqHeading: "常见问题（FAQ）",
     ctaLabel: "按浏览量与时代查看全部作品",
+    ctaHref: "/type/emaki?sort=views",
+  },
+  fr: {
+    pagetitle: "Guide des emakimono | Emakimono Viewer",
+    pageDesc:
+      "Qu’est-ce qu’un emakimono, les œuvres célèbres, l’ordre de déroulement, les kotobagaki (légendes) et la différence avec les byōbu — avec des liens vers les pages thématiques et le lecteur horizontal.",
+    breadcrumb: "Guide des emakimono",
+    heroTitle: "Guide des emakimono",
+    heroLead:
+      "Les fondamentaux des rouleaux peints, les chefs-d’œuvre, le sens du défilement et les pages thématiques — une porte d’entrée concise pour les nouveaux visiteurs.",
+    tocLabel: "Sur cette page",
+    tocToggleLabel: "Sommaire (appuyer pour ouvrir)",
+    tocOpenLabel: "Ouvrir le sommaire",
+    guideHeading: "Bases, œuvres célèbres et manière de regarder",
+    hubsHeading: "Explorer par thème",
+    relatedHeading: "Aller plus loin (contenus connexes)",
+    hubsCtaLabel: "Voir toutes les pages thématiques",
+    hubsCtaHref: "/hub",
+    faqHeading: "Questions fréquentes (FAQ)",
+    ctaLabel: "Parcourir toutes les œuvres par vues ou par époque",
     ctaHref: "/type/emaki?sort=views",
   },
 };
@@ -177,6 +197,45 @@ const guideSections = {
       icon: "scroll",
       paragraphs: [
         "将故事与城市风光沿长幅横向串联的手法，不限于日本。中世纪欧洲以约70米刺绣讲述诺曼征服的《贝叶挂毯》，以及北宋张择端描绘开封繁华的《清明上河图》，都是可通过横向滚动逐景欣赏的名作。",
+      ],
+      targetSlugs: ["bayeux_tapestry", "along_the_river_during_the_qingming_festival"],
+    },
+  ],
+  fr: [
+    {
+      id: "basics",
+      title: "Qu’est-ce qu’un emakimono ? — Déroulement, sens de lecture et kotobagaki",
+      icon: "scroll",
+      paragraphs: [
+        "Les emakimono sont des rouleaux peints japonais : récit et image se déploient sur une longue bande de papier ou de soie que l’on déroule peu à peu. Faire avancer la scène de droite à gauche permet de suivre le temps et le lieu presque comme un film.",
+        "De nombreux rouleaux alternent kotobagaki (textes explicatifs) et images — comme l’Eshi no Sōshi (絵師草紙), où la vie des peintres se déroule par alternance de texte et de peinture — si bien que l’on entre dans le récit par les mots comme par l’image.",
+      ],
+      targetSlugs: ["eshi-no-soshi_tohaku"],
+    },
+    {
+      id: "famous",
+      title: "Emaki célèbres — les quatre grands rouleaux et quelques chefs-d’œuvre",
+      icon: "crown",
+      paragraphs: [
+        "Quatre sommets — l’emaki du Genji, l’emaki de Shigisan, l’emaki du Ban Dainagon et les Chōjū-jinbutsu-giga — sont souvent appelés les « quatre grands emaki » du Japon. Des scènes d’animaux espiègles aux romans de cour et aux réflexions bouddhistes sur l’impermanence, vous pouvez choisir une œuvre et suivre chaque scène dans notre lecteur horizontal.",
+      ],
+      targetSlugs: ["choju_jinbutsu_giga_ko"],
+    },
+    {
+      id: "formats",
+      title: "Emaki et byōbu : d’autres formes de la peinture japonaise",
+      icon: "compare",
+      paragraphs: [
+        "Emaki et byōbu (paravents) comptent parmi les formes majeures de la peinture japonaise, mais on les apprécie différemment. L’emaki se déroule entre les mains au fil du temps ; le byōbu se dresse dans l’espace comme un vaste panorama — rues de Kyoto, saisons et fêtes vues d’un seul regard.",
+      ],
+      targetSlugs: ["choju_jinbutsu_giga_ko", "rakuchu_rakugai_funaki"],
+    },
+    {
+      id: "overseas-scrolls",
+      title: "Rouleaux narratifs et panoramas au-delà du Japon",
+      icon: "scroll",
+      paragraphs: [
+        "Aligner récits et paysages urbains sur une longue surface horizontale n’est pas propre au Japon. La tapisserie de Bayeux (environ 70 mètres de broderie sur la conquête normande) ou le Qingming shanghe tu de Zhang Zeduan, avec sa vue minutieuse de Kaifeng aux Song du Nord, sont des chefs-d’œuvre que l’on peut savourer scène après scène en défilement horizontal.",
       ],
       targetSlugs: ["bayeux_tapestry", "along_the_river_during_the_qingming_festival"],
     },
@@ -310,6 +369,48 @@ const linkedHubs = {
         "俯瞰战国至江户京都街景与祭礼的名作群",
     },
   ],
+  fr: [
+    {
+      id: "chouju",
+      title: "Chōjū-jinbutsu-giga",
+      href: "/hub/chouju-giga",
+      volumeNote: "4 rouleaux · 4 œuvres",
+      description:
+        "Lapins, grenouilles et singes anthropomorphes dans l’emaki humoristique emblématique du Japon",
+    },
+    {
+      id: "genji",
+      title: "L’univers du Genji",
+      href: "/hub/genji-world",
+      volumeNote: "Ensemble des emaki du Genji",
+      description:
+        "Rouleaux classés trésors nationaux : la cour de Heian, l’élégance et les passions humaines",
+    },
+    {
+      id: "kusouzu",
+      title: "Kusōzu",
+      href: "/hub/kusouzu",
+      volumeNote: "4 rouleaux · 4 œuvres",
+      description:
+        "Peintures bouddhistes : du corps vivant aux neuf stades de décomposition",
+    },
+    {
+      id: "hyakki",
+      title: "Hyakki yagyō et tsukumogami",
+      href: "/hub/hyakki",
+      volumeNote: "5 rouleaux · 5 œuvres",
+      description:
+        "Cortèges nocturnes de démons et rouleaux de tsukumogami",
+    },
+    {
+      id: "rakuchu",
+      title: "Paravents Rakuchū-Rakugai",
+      href: "/hub/rakuchu-rakugai",
+      volumeNote: "4 œuvres · 4 entrées",
+      description:
+        "Panoramas des rues et des fêtes de Kyoto, de l’époque Sengoku à l’Edo",
+    },
+  ],
 };
 
 const relatedContent = {
@@ -374,6 +475,29 @@ const relatedContent = {
       title: "使用指南",
       href: "/guide",
       description: "横向滚动浏览器的操作与鉴赏技巧",
+    },
+  ],
+  fr: [
+    {
+      id: "manga",
+      title: "Les racines du manga",
+      href: "/manga-roots",
+      description:
+        "Comment les scènes successives des emaki relient la lecture des bandes dessinées modernes",
+    },
+    {
+      id: "timeline",
+      title: "Chronologie",
+      href: "/timeline",
+      description:
+        "Grandes époques et rouleaux emblématiques, de Heian à l’Edo",
+    },
+    {
+      id: "guide",
+      title: "Guide du lecteur",
+      href: "/guide",
+      description:
+        "Commandes du défilement horizontal et conseils de regard",
     },
   ],
 };
@@ -505,6 +629,55 @@ const faqItems = {
       relatedLinks: [
         { label: "九相图特集", href: "/hub/kusouzu" },
         { label: "九相图（绘卷）", href: "/kusouzu_emaki" },
+      ],
+    },
+  ],
+  fr: [
+    {
+      id: "q1",
+      question:
+        "Lit-on les emaki de droite à gauche ou de gauche à droite ?",
+      answer:
+        "Déroulés, les emaki japonais avancent le long du rouleau ; notre lecteur imite cela par un défilement horizontal. Certaines dispositions du Genji emaki diffèrent entre texte et image — consultez le guide affiché pour chaque œuvre.",
+      relatedLinks: [
+        { label: "Guide du lecteur", href: "/guide" },
+        { label: "Galerie des emaki", href: "/type/emaki" },
+      ],
+    },
+    {
+      id: "q2",
+      question:
+        "Qu’est-ce que le kotobagaki (詞書) et quel lien avec les images ?",
+      answer:
+        "Les kotobagaki sont des légendes en prose ou en poème qui expliquent qui et quoi apparaît dans chaque scène. Dans les emaki de Heian à Muromachi, texte et image alternent souvent ; lorsque c’est disponible, notre lecteur affiche des traductions à côté de la scène.",
+      relatedLinks: [
+        { label: "Guide du lecteur", href: "/guide" },
+        {
+          label: "Genji emaki (Tokugawa)",
+          href: "/genjimonogatari-emaki-tokugawa",
+        },
+      ],
+    },
+    {
+      id: "q3",
+      question:
+        "Puis-je voir en ligne toutes les scènes des rouleaux A et B des Chōjū-jinbutsu-giga ?",
+      answer:
+        "Oui. Chaque rouleau est publié sur ce site comme une œuvre horizontale continue. Ouvrez la page thématique Chōjū ou accédez directement au rouleau A (Kō) ou B (Otsu), puis avancez scène par scène.",
+      relatedLinks: [
+        { label: "Rouleau A", href: "/choju_jinbutsu_giga_ko" },
+        { label: "Rouleau B", href: "/choju_jinbutsu_giga_otsu" },
+        { label: "Page Chōjū", href: "/hub/chouju-giga" },
+      ],
+    },
+    {
+      id: "q4",
+      question: "Qu’est-ce qu’un kusōzu et où peut-on en voir un ?",
+      answer:
+        "Un kusōzu représente neuf stades de décomposition du corps pour enseigner l’impermanence bouddhiste. Les originaux subsistent dans les temples et les collections ; sur ce site, utilisez la page thématique Kusōzu et les lecteurs dédiés en mode horizontal.",
+      relatedLinks: [
+        { label: "Page Kusōzu", href: "/hub/kusouzu" },
+        { label: "Kusōzu emaki", href: "/kusouzu_emaki" },
       ],
     },
   ],

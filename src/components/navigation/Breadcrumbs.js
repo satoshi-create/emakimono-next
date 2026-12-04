@@ -2,9 +2,11 @@ import styles from "@/styles/Breadcrumbs.module.css";
 import { getHubBySlug } from "@/libs/hubPages";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 
 const Breadcrumbs = ({ name, test, testen, items }) => {
   const { locale, asPath } = useRouter();
+  const { t } = useTranslation("common");
   const isEn = locale === "en";
   const cleanPath = (asPath || "").split(/[?#]/)[0];
 
@@ -49,7 +51,7 @@ const Breadcrumbs = ({ name, test, testen, items }) => {
     <section className={styles.container}>
       <ul className={styles.breadcrumbs}>
         <Link href="/">
-          <a>Top</a>
+          <a>{t("breadcrumbs.home")}</a>
         </Link>
 
         {resolvedTrails.map((trail) => (

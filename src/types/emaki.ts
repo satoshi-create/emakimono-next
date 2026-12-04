@@ -129,6 +129,11 @@ export interface EmakiMetadata {
   era_zh?: string;
   type_zh?: string;
   desc_zh?: string;
+  title_fr?: string;
+  author_fr?: string;
+  era_fr?: string;
+  type_fr?: string;
+  desc_fr?: string;
   /** 拡張フィールド許容 */
   [key: string]: unknown;
 }

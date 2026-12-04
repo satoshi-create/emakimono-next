@@ -51,24 +51,30 @@ function formatPanelSceneTitle(title, panelId, locale) {
   }
   if (locale === "en") return `Panel ${id}: ${t}`;
   if (locale === "zh-Hans") return `场面${id}：${t}`;
+  if (locale === "fr") return `Scène ${id} : ${t}`;
   return `場面${id}：${t}`;
 }
 
 function panelLocalizedStrings(panel, locale) {
   const isEn = locale === "en";
   const isZh = locale === "zh-Hans";
+  const isFr = locale === "fr";
   const title = isZh
     ? panel.title_zh || panel.titleen || panel.title
-    : isEn
-      ? panel.titleen || panel.title
-      : panel.title || panel.titleen;
+    : isFr
+      ? panel.title_fr || panel.titleen || panel.title
+      : isEn
+        ? panel.titleen || panel.title
+        : panel.title || panel.titleen;
   const summaryObj = panel.summary;
   const summary = summaryObj
     ? isZh
       ? summaryObj.desc_zh || summaryObj.descen || summaryObj.desc
-      : isEn
-        ? summaryObj.descen || summaryObj.desc
-        : summaryObj.desc || summaryObj.descen
+      : isFr
+        ? summaryObj.desc_fr || summaryObj.descen || summaryObj.desc
+        : isEn
+          ? summaryObj.descen || summaryObj.desc
+          : summaryObj.desc || summaryObj.descen
     : "";
   return { title, summary };
 }

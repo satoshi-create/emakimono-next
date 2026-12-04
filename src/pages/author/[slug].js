@@ -8,37 +8,29 @@ import {
   default as jaData,
 } from "@/data/scroll-metadata";
 import { authorItem, removeNestedEmakisObj } from "@/utils/func";
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { useRouter } from "next/router";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from "next-i18next";
 
-const Author = ({ name, nameen, posts, slug }) => {
+const Author = ({ taxonomyMeta, posts, slug }) => {
   const { locale } = useRouter();
-  const tPageDesc =
-    locale === "en"
-      ? `This is the ${nameen} list page.This site pursues the enjoyment of picture scrolls by scrolling from right to left!`
-      : `${name}のページです。縦書き、横スクロールで、絵巻物本来の見方を楽しむことを追求しているサイトです。`;
+  const { t } = useTranslation("common");
+  const name = getLocalizedField(taxonomyMeta, "author", locale);
+  const pageTitle = t("taxonomy.authorGalleryTitle", { name });
+  const pageDesc = t("taxonomy.typePageDesc", { name });
 
   return (
     <>
-      <Head
-        pagetitle={
-          locale === "en" ? `List of ${nameen}'s Works` : `${name}の作品一覧`
-        }
-        pageDesc={tPageDesc}
-      />
+      <Head pagetitle={pageTitle} pageDesc={pageDesc} />
       <Header />
-      <Breadcrumbs name={locale === "en" ? nameen : name} />
+      <Breadcrumbs name={name} />
       <CardA
         emakis={posts}
         columns={"three"}
         sectionname={"recommend"}
-        sectiontitle={
-          locale === "en" ? `List of ${nameen}'s Works` : `${name}の作品一覧`
-        }
-        sectiontitleen={
-          locale === "en" ? `${name}の作品一覧` : `List of Works of${nameen}`
-        }
+        sectiontitle={pageTitle}
       />
       <Footer />
     </>
@@ -61,9 +53,14 @@ export const getStaticProps = async (context) => {
   const authorslug = context.params.slug;
   const { locale, locales } = context;
   const tEmakisData = locale === "en" ? enData : jaData;
-  const authorObj = authorItem(tEmakisData).find(
-    ({ authoren }) => authoren === authorslug
-  );
+  const sample =
+    tEmakisData.find(({ authoren }) => authoren === authorslug) || {};
+  const taxonomyMeta = {
+    author: sample.author,
+    authoren: sample.authoren,
+    author_zh: sample.author_zh,
+    author_fr: sample.author_fr,
+  };
 
   const removeNestedArrayObj = tEmakisData.map((item) => {
     return removeNestedEmakisObj(item);
@@ -76,8 +73,7 @@ export const getStaticProps = async (context) => {
   return {
     props: {
       ...(await serverSideTranslations(locale, ["common"])),
-      name: authorObj.author,
-      nameen: authorObj.authoren,
+      taxonomyMeta,
       posts: filterdEmakisData,
       slug: authorslug,
     },

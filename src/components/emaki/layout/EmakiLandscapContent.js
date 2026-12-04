@@ -94,6 +94,7 @@ const EmakiLandscapContent = ({
     author,
     authoren,
     author_zh,
+    author_fr,
     desc,
     descen,
     keyword,
@@ -326,9 +327,11 @@ const EmakiLandscapContent = ({
                         <h2 className={styles.author}>
                           {locale === "zh-Hans"
                             ? author_zh || authoren
-                            : locale === "ja"
-                              ? author
-                              : authoren}
+                            : locale === "fr"
+                              ? author_fr || authoren
+                              : locale === "ja"
+                                ? author
+                                : authoren}
                         </h2>
                       </a>
                     </Link>
@@ -343,9 +346,11 @@ const EmakiLandscapContent = ({
                     const activeDesc =
                       locale === "zh-Hans"
                         ? data?.desc_zh || descEn || descJa
-                        : locale === "en"
-                          ? descEn
-                          : descJa;
+                        : locale === "fr"
+                          ? data?.desc_fr || descEn || descJa
+                          : locale === "en"
+                            ? descEn
+                            : descJa;
                     return descToParagraphs(activeDesc) ?? parse(activeDesc);
                   })()}
                   eraTagTextColor

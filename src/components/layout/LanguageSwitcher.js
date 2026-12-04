@@ -24,7 +24,14 @@ const stripLocalePrefix = (asPath, locales) => {
   return `${stripped}${queryPart}${hashPart}`;
 };
 
-const LOCALE_ORDER = ["en", "ja", "zh-Hans"];
+const LOCALE_ORDER = ["en", "ja", "zh-Hans", "fr"];
+
+const languageSwitcherNs = (locale) => {
+  if (locale === "en") return "en";
+  if (locale === "zh-Hans") return "zhHans";
+  if (locale === "fr") return "fr";
+  return "ja";
+};
 
 const LanguageSwitcher = () => {
   const router = useRouter();
@@ -67,19 +74,11 @@ const LanguageSwitcher = () => {
             }`}
             onClick={() => handleLanguageChange(locale)}
             aria-pressed={locale === activeLocale}
-            aria-label={
-              locale === "en"
-                ? t("languageSwitcher.en.ariaLabel")
-                : locale === "zh-Hans"
-                  ? t("languageSwitcher.zhHans.ariaLabel")
-                  : t("languageSwitcher.ja.ariaLabel")
-            }
+            aria-label={t(
+              `languageSwitcher.${languageSwitcherNs(locale)}.ariaLabel`
+            )}
           >
-            {locale === "en"
-              ? t("languageSwitcher.en.short")
-              : locale === "zh-Hans"
-                ? t("languageSwitcher.zhHans.short")
-                : t("languageSwitcher.ja.short")}
+            {t(`languageSwitcher.${languageSwitcherNs(locale)}.short`)}
           </button>
         </Fragment>
       ))}

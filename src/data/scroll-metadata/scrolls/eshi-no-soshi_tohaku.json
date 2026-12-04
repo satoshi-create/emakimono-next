@@ -7,8 +7,8 @@
   "edition": "",
   "encodeUrl": "",
   "backgroundImage": "/washi-pattern-01.webp",
-  "thumb": "/eshi-no-soshi_tohaku_14-375.webp",
-  "thumb2": "/eshi-no-soshi_tohaku_14-375.webp",
+  "thumb": "/thumb/eshi-no-soshi_tohaku_thumb.webp",
+  "thumb2": "/thumb/eshi-no-soshi_tohaku_thumb.webp",
   "video": "",
   "era": "鎌倉",
   "eraen": "kamakura",
@@ -214,5 +214,10 @@
   "type_zh": "绘卷",
   "sourceImage_zh": "江三（东京国立博物馆）",
   "sourceAuthor_zh": "江三（东京国立博物馆）",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_fr": "Eshi no Sōshi (Histoire illustrée d'un peintre)",
+  "author_fr": "Fujiwara no Nobuzane (copie de Ryokueisai Michi)",
+  "era_fr": "Kamakura",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Eshi no Sōshi (Musée national de Tokyo)"
 }

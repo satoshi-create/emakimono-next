@@ -162,7 +162,24 @@ export function useEmakiSceneCommentary({
               item.genji_chapter,
               panelsArg
             )
-          : ChaptersTitle(
+          : locale === "fr"
+            ? ChaptersTitle(
+                titleen,
+                title,
+                item.chapter,
+                "title_fr",
+                item.genji_chapter,
+                panelsArg
+              ) ||
+              ChaptersTitle(
+                titleen,
+                title,
+                item.chapter,
+                "titleen",
+                item.genji_chapter,
+                panelsArg
+              )
+            : ChaptersTitle(
               titleen,
               title,
               item.chapter,
@@ -175,8 +192,18 @@ export function useEmakiSceneCommentary({
           titleen,
           title,
           item.chapter,
-          isEn ? "descen" : "desc",
-          item.desc,
+          locale === "zh-Hans"
+            ? "desc_zh"
+            : locale === "fr"
+              ? "desc_fr"
+              : isEn
+                ? "descen"
+                : "desc",
+          locale === "zh-Hans"
+            ? item.desc_zh || item.descen || item.desc
+            : locale === "fr"
+              ? item.desc_fr || item.descen || item.desc
+              : item.desc,
           item.genji_chapter
         )
       ),
@@ -220,13 +247,22 @@ export function useEmakiSceneCommentary({
     }
     const isEn = locale === "en";
     const isZh = locale === "zh-Hans";
+    const isFr = locale === "fr";
     const genjiCh = current.genji_chapter;
-    const descField = isZh ? "desc_zh" : isEn ? "descen" : "desc";
+    const descField = isZh
+      ? "desc_zh"
+      : isFr
+        ? "desc_fr"
+        : isEn
+          ? "descen"
+          : "desc";
     const descFallback = isZh
       ? current.desc_zh || current.descen || current.desc
-      : isEn
-        ? current.descen
-        : current.desc;
+      : isFr
+        ? current.desc_fr || current.descen || current.desc
+        : isEn
+          ? current.descen
+          : current.desc;
     const descRaw =
       getChapterFieldRaw(
         titleen,
@@ -236,7 +272,7 @@ export function useEmakiSceneCommentary({
         descFallback,
         genjiCh
       ) ||
-      (isZh
+      (isZh || isFr
         ? getChapterFieldRaw(
             titleen,
             title,
@@ -446,6 +482,26 @@ export function useEmakiSceneCommentary({
           title,
           current.chapter,
           "title_zh",
+          current.genji_chapter,
+          panelsArg
+        ) ||
+        ChaptersTitle(
+          titleen,
+          title,
+          current.chapter,
+          "titleen",
+          current.genji_chapter,
+          panelsArg
+        )
+      );
+    }
+    if (locale === "fr") {
+      return (
+        ChaptersTitle(
+          titleen,
+          title,
+          current.chapter,
+          "title_fr",
           current.genji_chapter,
           panelsArg
         ) ||

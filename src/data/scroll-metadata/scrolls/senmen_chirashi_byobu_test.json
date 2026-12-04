@@ -7,7 +7,7 @@
   "edition": "東京国立博物館所蔵（テスト1扇）",
   "encodeUrl": "",
   "backgroundImage": "",
-  "thumb": "/thumb/senmen_chirashi_byobu_test_thumb.webp",
+  "thumb": "/thumb/senmen_chirashi_byobu_thumb.webp",
   "thumb2": "",
   "video": "",
   "era": "安土桃山",
@@ -81,5 +81,12 @@
   "sourceAuthor_zh": "俵屋宗达",
   "sourceAuthor": "俵屋宗達",
   "sourceCollection": "東京国立博物館",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_fr": "Paravents aux éventails dispersés (Test haute résolution)",
+  "desc_fr": "Données de test en haute résolution pour la Paire de paravents aux éventails dispersés de Tawaraya Sōtatsu (Musée national de Tokyo, ColBase A-12329-1).",
+  "author_fr": "Tawaraya Sōtatsu",
+  "era_fr": "Azuchi-Momoyama",
+  "type_fr": "Byōbu",
+  "sourceImage_fr": "Paravents aux éventails dispersés (Musée national de Tokyo / ColBase A-12329-1)",
+  "sourceAuthor_fr": "Tawaraya Sōtatsu"
 }

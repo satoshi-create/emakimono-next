@@ -7,6 +7,7 @@ import styles from "@/styles/CardA.module.css";
 import emakiStyles from "@/styles/Emakis.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { AppContext } from "@/context/AppContext";
 import {
@@ -30,7 +31,7 @@ const CardA = ({
   hideToolbar = false,
 }) => {
   const { locale } = useRouter();
-  const isEn = locale === "en";
+  const { t } = useTranslation("common");
   const { rankingData = [] } = useContext(AppContext) || {};
   const sectionRef = useRef(null);
   const [viewMode, setViewMode] = useState(defaultViewMode);
@@ -70,7 +71,7 @@ const CardA = ({
   } = useEmakiListQuery({
     emakis,
     rankingData,
-    isEn,
+    locale,
     sortBy,
     selectedEra,
     selectedHubSlug,
@@ -97,7 +98,7 @@ const CardA = ({
               <div
                 className={emakiStyles.viewToggle}
                 role="tablist"
-                aria-label={isEn ? "View mode" : "表示切替"}
+                aria-label={t("list.viewMode")}
               >
                 <button
                   type="button"
@@ -108,7 +109,7 @@ const CardA = ({
                   }`}
                   onClick={() => setViewMode("card")}
                 >
-                  {isEn ? "Cards" : "カード"}
+                  {t("list.cards")}
                 </button>
                 <button
                   type="button"
@@ -119,7 +120,7 @@ const CardA = ({
                   }`}
                   onClick={() => setViewMode("list")}
                 >
-                  {isEn ? "List" : "リスト"}
+                  {t("list.list")}
                 </button>
               </div>
             )}
@@ -130,7 +131,6 @@ const CardA = ({
                 selectedEra={selectedEra}
                 onEraChange={setSelectedEra}
                 eraOptions={eraOptions}
-                isEn={isEn}
                 workCount={processedEmakis.length}
               />
             )}
@@ -165,16 +165,9 @@ const CardA = ({
 
           const title = emakiDisplayTitle(item, locale);
           const author = getLocalizedField(item, "author", locale);
-          const era =
-            locale === "en"
-              ? item.eraen || item.era
-              : locale === "zh-Hans"
-                ? item.era_zh || `${item.era}时代`
-                : item.era;
+          const era = getLocalizedField(item, "era", locale);
           const typeLabel =
-            locale === "en"
-              ? item.typeen || item.type || "Emaki"
-              : item.type || "絵巻";
+            getLocalizedField(item, "type", locale) || "Emaki";
           const keywords = locale === "en" ? item.keyworden : item.keyword;
           const keywordList = Array.isArray(keywords)
             ? keywords
@@ -258,7 +251,7 @@ const CardA = ({
       {showPagination && (
         <nav
           className={styles.pagination}
-          aria-label={isEn ? "Emaki list pagination" : "絵巻一覧ページ送り"}
+          aria-label={t("list.paginationAria")}
         >
           <button
             type="button"
@@ -266,7 +259,7 @@ const CardA = ({
             disabled={safePage <= 1}
             onClick={() => goToPage(safePage - 1)}
           >
-            {isEn ? "Prev" : "前へ"}
+            {t("list.prev")}
           </button>
           {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => (
             <button
@@ -285,12 +278,10 @@ const CardA = ({
             disabled={safePage >= totalPages}
             onClick={() => goToPage(safePage + 1)}
           >
-            {isEn ? "Next" : "次へ"}
+            {t("list.next")}
           </button>
           <span className={styles.pageInfo}>
-            {isEn
-              ? `Page ${safePage} / ${totalPages}`
-              : `${safePage} / ${totalPages} ページ`}
+            {t("list.pageStatus", { page: safePage, totalPages, total: processedEmakis.length })}
           </span>
         </nav>
       )}

@@ -7,7 +7,7 @@
   "edition": "安住院本",
   "encodeUrl": "",
   "backgroundImage": "",
-  "thumb": "/jigokusoushi-anzyuin_thumb.webp",
+  "thumb": "/thumb/jigokusoushi_anzyuin_thumb.webp",
   "thumb2": "",
   "video": "",
   "era": "平安",
@@ -133,5 +133,10 @@
   "type_zh": "绘卷",
   "sourceImage_zh": "地狱搜士 (ColBase)",
   "sourceAuthor_zh": "地狱搜士 (ColBase)",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_fr": "Jigoku-zōshi (Rouleau des Enfers, version Anjū-in)",
+  "desc_fr": "Version d'Anjū-in du Jigoku-zōshi (Rouleau des Enfers), conservée au Musée national de Tokyo, illustrant les impitoyables supplices des différents compartiments de l'Enfer des Hurlements (Kyōkan Jigoku).",
+  "era_fr": "Heian",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Jigoku-zōshi (ColBase)"
 }

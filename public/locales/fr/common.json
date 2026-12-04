@@ -1,0 +1,1059 @@
+{
+  "breadcrumbs": {
+    "home": "Accueil"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "Galerie {{name}}",
+    "typePageDesc": "Parcourez les œuvres de type {{name}} en défilement horizontal.",
+    "eraGalleryTitle": "Rouleaux de l'époque {{name}}",
+    "eraPageDesc": "Découvrez les rouleaux peints de l'époque {{name}} en défilement horizontal.",
+    "authorGalleryTitle": "Œuvres de {{name}}"
+  },
+  "search": "Rechercher",
+  "source": "Source",
+  "sourceAttribution": {
+    "labelSource": "Source",
+    "labelLicense": "Licence",
+    "labelModified": "Adaptation",
+    "colbaseSource": "Source : ColBase — Base de données intégrée des collections des Instituts nationaux pour le patrimoine culturel",
+    "colbaseModified": "Créé à partir d’images ColBase modifiées",
+    "britishMuseumSource": "Source : © The Trustees of the British Museum",
+    "britishMuseumLicense": "Licence : CC BY-NC-SA 4.0",
+    "britishMuseumModified": "Adaptation : redimensionnement et conversion (p. ex. WebP) à partir de l’image ci-dessus. Diffusion sous CC BY-NC-SA 4.0 à usage non commercial.",
+    "wikimediaSource": "Source : {{title}} ({{collection}}) — Photo : {{author}} / Wikimedia Commons",
+    "wikimediaLicense": "Licence : CC0 1.0",
+    "wikimediaModified": "Adaptation : redimensionnement et conversion (p. ex. WebP) à partir du fichier ci-dessus.",
+    "byLicense": "Licence : {{license}}",
+    "byModified": "Adaptation : redimensionnement et conversion (p. ex. WebP) à partir de l’image ci-dessus. Diffusion sous {{license}}.",
+    "genericSource": "Source : {{label}}",
+    "genericModified": "Créé à partir d’images {{label}} modifiées",
+    "ndlSource": "Source : Collections numériques de la Bibliothèque nationale de la Diète ({{label}})",
+    "ndlModified": "Adapté à partir d’images des collections numériques NDL (redimensionnement / WebP, etc.). Utilisé conformément à la mise à disposition sur Internet : droits expirés.",
+    "badgeLabels": {
+      "colbase": "Conditions d’utilisation NICH",
+      "ndl": "Conditions de reproduction NDL (droits expirés)"
+    },
+    "badgeTitles": {
+      "cc0": "Libre pour tout usage, sans condition",
+      "cc": "Libre si vous respectez les conditions (p. ex. attribution)",
+      "terms": "Respectez les conditions de l’institution conservatrice"
+    },
+    "seeGuide": "Comprendre droits d’auteur et licences (/copyright)"
+  },
+  "viewer": {
+    "next": "Suivant",
+    "previous": "Précédent",
+    "showChapterTitles": "Afficher les titres de scènes",
+    "hideChapterTitles": "Masquer les titres de scènes",
+    "like": "J’aime",
+    "unlike": "Retirer le j’aime",
+    "liked": "Aimé",
+    "likeEmaki": "Aimer ce rouleau",
+    "likeScene": "Aimer cette scène",
+    "likeSceneShort": "Scène",
+    "unlikeScene": "Ne plus aimer cette scène",
+    "goToEnd": "Aller à la fin",
+    "goToStart": "Retour au début",
+    "howToView": "Mode d’emploi",
+    "stop": "Arrêter",
+    "stopAutoPlay": "Arrêter la lecture automatique",
+    "autoPlay": "Lecture automatique",
+    "copied": "Copié",
+    "copySceneUrl": "Copier l’URL de cette scène",
+    "copySceneUrlShort": "Copier le lien",
+    "enterFullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "viewImage": "Voir l’image",
+    "seeDetailsOfSection": "Détails de cette section",
+    "closeDetails": "Fermer le commentaire",
+    "sectionList": "Sections",
+    "seeMore": "Voir les détails",
+    "closeCommentaryBar": "Fermer la barre de commentaire",
+    "showCommentary": "Afficher le commentaire",
+    "backToCommentary": "Retour au commentaire",
+    "folkloreToggle": "Tags folklore (vie quotidienne et outils)",
+    "folkloreToggleCount": "Tags folklore ({{count}})",
+    "folkloreOverview": "Aperçu",
+    "folklorePortalLink": "Détails et commentaires sur le portail Ebiki →",
+    "folkloreClose": "Fermer",
+    "folkloreListAria": "Tags folklore (vie quotidienne et outils)",
+    "folkloreChipLabel": "Ebiki",
+    "currentSection": "En cours",
+    "textMode": {
+      "desc": "Commentaire",
+      "gendaibun": "Moderne",
+      "kobun": "Classique",
+      "label": "Type de texte",
+      "tansaku": "Explorer",
+      "sou": "Explorer"
+    },
+    "horizontalScrollHint": "Défilez horizontalement pour naviguer",
+    "verticalScrollHint": "Défilement vertical : placez le curseur hors du rouleau",
+    "fullscreeBtn": "Admirer le rouleau peint en plein écran",
+    "zoomToggleIn": "Cliquer pour zoomer (ou Ctrl + molette / pincement)",
+    "zoomToggleOut": "Cliquer pour revenir à 100 % (ou Ctrl + molette / pincement)",
+    "zoomInTitle": "Zoom avant (Ctrl + molette vers le haut)",
+    "zoomOutTitle": "Zoom arrière (Ctrl + molette vers le bas)",
+    "zoomResetTitle": "Réinitialiser le zoom et quitter",
+    "zoomWheelHint": "Vous pouvez aussi zoomer avec Ctrl + molette ou un pincement",
+    "devDeleteScroll": {
+      "label": "Dev : supprimer le rouleau 🗑",
+      "ariaLabel": "Dev : supprimer le rouleau",
+      "confirm": "Dev uniquement : supprimer le JSON local, les images et la vignette pour « {{label}} » ({{titleen}}) ?",
+      "fail": "Échec de la suppression",
+      "error": "Échec de la suppression"
+    },
+    "spotEditDev": {
+      "toolbarAria": "Enregistrer toutes les modifications de repères (JSON et quiz TS)",
+      "modeSpot": "Édition des badges repère",
+      "modeQuiz": "Édition du cadre du quiz",
+      "placeSpotToggle": "+ Cliquer pour placer un repère ({{state}})",
+      "placeQuizToggle": "+ Cliquer pour placer le cadre du quiz ({{state}})",
+      "guideSpot": "Cliquez sur le rouleau là où vous voulez ajouter un repère",
+      "guideQuiz": "Cliquez sur le rouleau, puis choisissez la question (Q1–Qn) pour placer le cadre",
+      "saveAll": "Tout enregistrer ({{count}})",
+      "discard": "Annuler les modifications",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "Enregistré (JSON et quiz TS, {{count}} éléments)",
+      "saveFailed": "Échec de l’enregistrement",
+      "saveFailedStatus": "Échec de l’enregistrement ({{status}})",
+      "quizPickerAria": "Choisir une question du quiz",
+      "quizPickerHint": "Choisissez une question à placer",
+      "quizPlaced": "Placé",
+      "quizUnplaced": "Non placé",
+      "cancel": "Annuler",
+      "clearQuizFrame": "Retirer le cadre (réinitialiser)",
+      "clearQuizFrameShort": "Retirer",
+      "quizFrameBadge": "Q{{n}}"
+    }
+  },
+  "quiz": {
+    "fabLabel": "Quiz d’observation (2 min)",
+    "resumeLabel": "Retour au quiz",
+    "title": "Quiz d’observation",
+    "close": "Fermer le quiz",
+    "next": "Suivant",
+    "seeResult": "Voir les résultats",
+    "retry": "Réessayer",
+    "backToViewer": "Retour au lecteur",
+    "correct": "Exact !",
+    "incorrect": "Pas tout à fait",
+    "scoreLabel": "{{score}} / {{total}} correctes",
+    "questionProgress": "Question {{current}} / {{total}}",
+    "seeScene": "Voir cette scène",
+    "expandDocked": "Développer",
+    "dockedAriaLabel": "Mini carte explicative du quiz",
+    "exploreMore": "Explorer d’autres rouleaux",
+    "hideFab": "Masquer le bouton du quiz",
+    "showFab": "Réafficher le bouton du quiz"
+  },
+  "help": {
+    "title": "Comment regarder le rouleau",
+    "closeHelp": "Fermer l’aide",
+    "swipeToScroll": "Glissez à gauche ou à droite pour faire défiler",
+    "useArrowKeys": "Utilisez les flèches pour naviguer",
+    "useArrowKeysAlso": "Vous pouvez aussi utiliser les flèches",
+    "useMouseWheel": "Utilisez la molette pour défiler horizontalement",
+    "useScrollbar": "Ou la barre de défilement horizontale",
+    "palmModeHint": "Saisissez et tirez le rouleau pour le déplacer",
+    "fullscreenShortcut": "Appuyez sur F ou double-cliquez pour le plein écran",
+    "useZoom": "Zoomez avec Ctrl + molette ou pincement",
+    "fullGuide": "Guide complet sur ce site"
+  },
+  "header": {
+    "siteTitle": "Emakimono Viewer",
+    "feedback": "Envoyez-nous vos retours"
+  },
+  "nav": {
+    "home": "Accueil",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "languageSwitch": "Langue",
+    "groupExplore": "Explorer",
+    "groupLearn": "Apprendre",
+    "groupSite": "Site",
+    "contact": "Contact",
+    "choujuHub": "Chōjū-jinbutsu-giga",
+    "kusouzuHub": "Galerie Kusōzu",
+    "hyakkiHub": "Hyakki Yagyō et Tsukumogami",
+    "rakuchuHub": "Rakuchū-rakugai-zu",
+    "mangaRoots": "Racines du manga",
+    "items": {
+      "home": {
+        "label": "Accueil"
+      },
+      "emaki": {
+        "label": "Galerie d’emaki"
+      },
+      "byobu": {
+        "label": "Paravents (byōbu)"
+      },
+      "themeHubs": {
+        "label": "Hubs thématiques"
+      },
+      "ranking": {
+        "label": "Classements"
+      },
+      "personalBoard": {
+        "label": "Tableau Polaroid personnel"
+      },
+      "timeline": {
+        "label": "Chronologie"
+      },
+      "about": {
+        "label": "À propos"
+      },
+      "guide": {
+        "label": "Guide"
+      },
+      "faq": {
+        "label": "Guide et FAQ"
+      },
+      "copyright": {
+        "label": "Droits d’auteur"
+      },
+      "privacy": {
+        "label": "Confidentialité"
+      },
+      "terms": {
+        "label": "Conditions"
+      },
+      "mangaRoots": {
+        "label": "Racines du manga"
+      }
+    }
+  },
+  "home": {
+    "metaTitle": "Emakimono Viewer",
+    "metaDesc": "Admirez les rouleaux peints des époques Heian–Kamakura par défilement horizontal — Chōjū-jinbutsu-giga, rouleaux des Enfers, des Esprits affamés, Kusōzu et bien d’autres. Explorez par thème.",
+    "themeSectionTitle": "Explorer par thème",
+    "latestSectionTitle": "Dernières œuvres ajoutées",
+    "popularSectionTitle": "Emaki populaires",
+    "popularMoreLink": "Voir plus d’emaki populaires",
+    "latestNewBadge": "NOUVEAU",
+    "latestOrderBadge": "n° {{order}}",
+    "featuredSectionTitle": "Autres rouleaux",
+    "galleryLink": "Voir la galerie d’emaki",
+    "hubTeaserSectionTitle": "Hubs classiques",
+    "themes": {
+      "satire": {
+        "title": "Satire et humour",
+        "desc": "Chōjū-jinbutsu-giga — des animaux qui se comportent comme des humains, souvent considérés comme les plus anciens mangas du Japon",
+        "cta": "Voir les 4 rouleaux"
+      },
+      "darkFantasy": {
+        "title": "Enfers et dark fantasy",
+        "desc": "Rouleaux des Enfers et des Esprits affamés — supplices et visions grotesques",
+        "cta": "Explorer sur la carte de Kyoto",
+        "warning": "Contient des représentations de supplices. À consulter à votre discrétion."
+      },
+      "kusouzu": {
+        "title": "Impermanence",
+        "desc": "Kusōzu — suivez les dix étapes de la vie jusqu’aux cendres",
+        "cta": "Galerie Kusōzu"
+      },
+      "mangaRoots": {
+        "title": "Racines du manga",
+        "desc": "Filiation visuelle des rouleaux médiévaux aux mangas et animés modernes",
+        "cta": "Explorer les liens"
+      },
+      "genji": {
+        "title": "Beauté courtoise et littérature de cour",
+        "desc": "Le Dit du Genji — amours et intrigues au cœur du raffinement de la cour de Heian. Parcourez les 54 chapitres.",
+        "cta": "Explorer Le Dit du Genji"
+      }
+    },
+    "choujuTeaser": {
+      "title": "Chōjū-jinbutsu-giga",
+      "desc": "Les quatre rouleaux (A–D) en défilement horizontal",
+      "cta": "Galerie Chōjū-jinbutsu-giga"
+    },
+    "kusouzuTeaser": {
+      "title": "Kusōzu",
+      "desc": "Les dix étapes expliquées, avec les rouleaux associés",
+      "cta": "Galerie Kusōzu"
+    },
+    "hero": {
+      "title": "Admirez les emaki par défilement horizontal",
+      "desc": "Un emaki est conçu pour être déroulé et suivi du regard — non lu comme un livre. De la satire aux rouleaux des Enfers et aux kusōzu, explorez scène par scène les rouleaux peints des époques Heian–Kamakura."
+    },
+    "keywords": {
+      "sectionTitle": "Mots-clés",
+      "viewAll": "Voir tous les mots-clés"
+    },
+    "jsonLd": {
+      "hubs": {
+        "chouju": {
+          "name": "Chōjū-jinbutsu-giga"
+        },
+        "kusouzu": {
+          "name": "Kusōzu"
+        },
+        "darkFantasy": {
+          "name": "Enfers et dark fantasy"
+        },
+        "mangaRoots": {
+          "name": "Racines du manga"
+        }
+      }
+    },
+    "hubSection": {
+      "sectionTitle": "Hubs thématiques sélectionnés",
+      "workCount": "{{count}} œuvres",
+      "viewTheme": "Voir le thème →",
+      "viewAll": "Voir tous les hubs thématiques"
+    },
+    "latest": {
+      "published": "{{month}} {{year}}",
+      "eraPeriod": "Époque {{era}}",
+      "typeEmaki": "Emaki",
+      "typeByobu": "Byōbu",
+      "prevWork": "Œuvre précédente",
+      "nextWork": "Œuvre suivante"
+    }
+  },
+  "hubIndex": {
+    "badge": "THÈMES SÉLECTIONNÉS",
+    "pageTitle": "Répertoire des thèmes et hubs",
+    "pageDesc": "Explorez des collections thématiques de rouleaux peints et de paravents japonais — du Chōjū-jinbutsu-giga et des Kusōzu aux Hyakki et Rakuchū-rakugai-zu.",
+    "exploreTheme": "Explorer le thème →",
+    "newBadge": "Nouveau"
+  },
+  "keywordList": {
+    "pageTitle": "Liste des mots-clés",
+    "pageDesc": "Parcourez les mots-clés associés aux rouleaux peints sur ce site dédié à l’expérience originale du défilement horizontal de droite à gauche.",
+    "breadcrumb": "Liste des mots-clés",
+    "sectionTitle": "Liste des mots-clés"
+  },
+  "keywordDetail": {
+    "metaTitleWithCount": "{{name}} — Rouleaux peints japonais ({{count}} œuvres)",
+    "metaTitleEmpty": "Liste des œuvres sur « {{name}} »",
+    "metaDescWithCount": "Découvrez {{count}} rouleaux peints japonais classiques (emakimono) associés à « {{name}} »{{samples}}. Admirez les rouleaux en entier avec zoom haute résolution et commentaires.",
+    "metaDescEmpty": "Admirez les rouleaux peints et paravents liés à « {{name}} » en défilement vertical et horizontal.",
+    "sectionTitle": "Liste des œuvres sur « {{name}} »"
+  },
+  "about": {
+    "metaDesc": "Projet open source permettant d’admirer les emaki des époques Heian–Kamakura par défilement horizontal : Chōjū-jinbutsu-giga, rouleaux des Enfers, Kusōzu, etc.",
+    "pagetitle": "À propos",
+    "breadcrumb": "À propos",
+    "sectionTitle": "À propos de ce projet",
+    "introHtml": "<p>\n      Les rouleaux peints (emaki) ne sont pas faits pour être « lus » au sens habituel, mais lentement déroulés et suivis du regard.\n      À mesure que le rouleau se déploie vers la gauche, les scènes apparaissent et s’effacent, plongeant le spectateur dans l’univers du récit.\n      Cette expérience s’apparente moins à la contemplation d’un tableau figé qu’à celle d’un film d’animation.\n    </p>\n    <br/>\n    <p>\n      Malheureusement, les occasions d’observer d’authentiques emaki restent rares. Dans les livres ou catalogues, ils ne sont souvent présentés que par fragments.\n      Même au format numérique, le défilement vertical ou les listes d’images statiques dominent, rendant difficile la restitution du déroulé horizontal d’origine.\n    </p>\n    <br/>\n    <p>\n      C’est pourquoi nous avons entrepris de <strong>recréer l’expérience du déroulement d’un emaki grâce au défilement horizontal sur le web</strong>.\n    </p>\n    <br/>\n    <p>\n      Ce site vous permet d’explorer par thème les emaki des époques Heian–Kamakura en défilement horizontal.\n      Des chefs-d’œuvre tels que le Chōjū-jinbutsu-giga, les rouleaux des Enfers, des Esprits affamés ou les Kusōzu\n      sont rarement exposés dans leur intégralité hors des musées — ici, vous pouvez suivre chaque scène dans l’ordre.\n    </p>\n    <br/>\n    <ul>\n      <li>\n        🐸 <strong>Satire et humour</strong> —\n        <a href=\"/hub/chouju-giga\">Galerie Chōjū-jinbutsu-giga</a>\n      </li>\n      <li>\n        🔥 <strong>Enfers et dark fantasy</strong> —\n        <a href=\"/emaki-hub?theme=dark-fantasy\">Rouleaux des Enfers et des Esprits affamés</a>\n      </li>\n      <li>\n        💀 <strong>Impermanence</strong> —\n        <a href=\"/hub/kusouzu\">Galerie Kusōzu</a>\n      </li>\n      <li>\n        📺 <strong>Racines du manga et de l’animation</strong> —\n        <a href=\"/manga-roots\">Liens avec les œuvres modernes</a>\n      </li>\n    </ul>\n    <br/>\n    <p>\n      Faites défiler chaque œuvre horizontalement comme une animation.\n      La collection s’enrichit régulièrement.\n    </p>\n    <br/><br/>",
+    "contributorHeading": "Pour les contributeurs",
+    "contributorHtml": "<p>\n      Ce projet fait actuellement l’objet d’une <strong>refactorisation en vue de son ouverture en open source (OSS)</strong>.\n      À partir d’une architecture légère, nous souhaitons améliorer progressivement les points suivants :\n    </p>\n    <br/>\n    <ul>\n      <li>- Migration vers TypeScript et mise à jour vers une version plus récente de Next.js</li>\n      <li>- Structuration des données d’emaki (JSON, Supabase, etc.)</li>\n      <li>- Ajout d’une navigation par vignettes et d’indicateurs de défilement</li>\n      <li>- Enrichissement de la collection avec de nouveaux emaki et catégories thématiques</li>\n    </ul>\n    <br/>\n    <p>\n      Nous avons débuté avec le Chōjū-jinbutsu-giga et les Kusōzu comme MVP, et élargissons désormais le catalogue\n      aux rouleaux des Enfers, aux Esprits affamés et aux pages hubs thématiques.\n    </p>\n    <br/>\n    <p>\n      Si le croisement original <strong>« Emaki × Front-End »</strong> vous inspire,\n      rejoignez-nous pour faire grandir ce projet ensemble !\n    </p>\n    <p>\n      👉 Vous pouvez consulter le code source et contribuer sur notre\n         <a href=\"https://github.com/satoshi-create/emakimono-next\" target=\"_blank\" rel=\"noopener noreferrer\">\n        dépôt GitHub\n      </a>.\n    </p>"
+  },
+  "share": {
+    "groupLabel": "Partager",
+    "x": "Partager sur X",
+    "xDesc": "Partager cette URL sur X (Twitter)",
+    "line": "Partager sur LINE",
+    "lineDesc": "Partager cette URL sur LINE",
+    "native": "Partager",
+    "nativeDesc": "Partager via les applications"
+  },
+  "scrollFeedback": {
+    "buttonLabel": "Expérience de lecture",
+    "prompt": "Comment avez-vous trouvé le défilement ?",
+    "endPrompt": "Vous avez atteint la fin du rouleau",
+    "open": "Donner son avis",
+    "close": "Fermer",
+    "dismiss": "Ignorer",
+    "thanks": "Merci",
+    "error": "Impossible d’envoyer votre retour",
+    "choices": {
+      "smooth": "Défilement fluide",
+      "laggy": "Un peu lent",
+      "hard_to_read": "Difficile à lire",
+      "confusing": "Commandes peu claires",
+      "great": "Excellente expérience"
+    }
+  },
+  "pullPrompt": {
+    "shareText": "Copier l’URL de cette scène pour la partager",
+    "shareAction": "Copier",
+    "midFeedbackText": "Que pensez-vous du défilement ? En un geste",
+    "midFeedbackAction": "Répondre",
+    "dismiss": "Ignorer"
+  },
+  "legal": {
+    "relatedLinks": "Pages associées",
+    "contactButton": "Formulaire de contact",
+    "socialLinksTitle": "Liens de l’éditeur"
+  },
+  "guide": {
+    "pagetitle": "Mode d’emploi",
+    "metaDesc": "Découvrez comment profiter des rouleaux peints par défilement horizontal : choix d’une œuvre, navigation, fonctionnalités du lecteur et partage.",
+    "breadcrumb": "Guide",
+    "sectionTitle": "Comment utiliser ce site",
+    "tocTitle": "Sommaire",
+    "toc": {
+      "scroll": "Défiler horizontalement",
+      "features": "Fonctionnalités du lecteur",
+      "share": "Partager et contribuer"
+    },
+    "scroll": {
+      "title": "Défiler horizontalement",
+      "step1": "Choisissez un rouleau depuis les cartes thématiques de l’accueil, la galerie ou les pages hubs. Pour commencer, essayez le Chōjū-jinbutsu-giga (rouleau A) ou un rouleau des Enfers.",
+      "step2": "Parcourez le rouleau en glissant à gauche/droite, avec les touches fléchées, la molette de la souris ou la barre horizontale — comme si vous dérouliez un manuscrit.",
+      "step3": "Chaque rouleau est divisé en sections (scènes). Utilisez le sommaire, les ancres #numéro dans l’URL ou les boutons Suivant/Précédent pour suivre le récit."
+    },
+    "features": {
+      "title": "Fonctionnalités du lecteur",
+      "ekotoba": "Textes et traductions — basculez entre commentaire, texte moderne et texte classique dans la barre inférieure lorsqu’ils sont disponibles.",
+      "nav": "Sommaire — repérez votre position dans le rouleau.",
+      "playback": "Lecture automatique et plein écran — pour une contemplation continue ou une immersion totale.",
+      "zoom": "Zoom et vue détaillée — cliquez sur l’icône loupe (ou utilisez Ctrl + molette / pincement) pour observer la finesse du trait et des expressions. Ajustez ou réinitialisez le zoom via la barre flottante.",
+      "tips": "Conseils de lecture — faites une pause à chaque scène pour apprécier la peinture. Pour les Kusōzu (Neuf étapes de la décomposition), une observation lente et contemplative est recommandée."
+    },
+    "share": {
+      "title": "Partager et contribuer",
+      "url": "Copiez l’URL d’une scène pour la partager sur les réseaux sociaux ou en cours.",
+      "contact": "Envoyez-nous vos remarques via notre formulaire de contact.",
+      "github": "Ce site est open source — rejoignez-nous sur GitHub pour enrichir les commentaires et fonctionnalités."
+    },
+    "faq": [
+      {
+        "q": "Comment naviguer dans un rouleau peint ?",
+        "a": "Faites défiler horizontalement. Sur mobile, glissez du doigt ; sur ordinateur, utilisez la molette, les flèches ou la barre de défilement horizontale."
+      },
+      {
+        "q": "Pourquoi un défilement horizontal pour une écriture verticale ?",
+        "a": "Les rouleaux peints étaient traditionnellement déroulés et admirés section par section. Ce site restitue cette gestuelle grâce au défilement horizontal."
+      },
+      {
+        "q": "Puis-je accéder directement à une scène précise ?",
+        "a": "Oui — utilisez #numéro dans l’URL, le sommaire ou les boutons Suivant/Précédent pour naviguer par section."
+      },
+      {
+        "q": "Comment afficher les textes originaux ou la traduction moderne ?",
+        "a": "La barre inférieure affiche par défaut le titre et le commentaire de la scène. Lorsqu’ils sont disponibles, passez aux onglets Moderne / Classique et touchez la barre pour déployer le texte complet."
+      }
+    ]
+  },
+  "ranking": {
+    "pagetitle": "Classement des EMAKIMONO",
+    "metaDesc": "Découvrez les rouleaux peints classés par popularité et admirez-les par défilement horizontal sur emakimono.com.",
+    "breadcrumb": "Classement des EMAKIMONO",
+    "sectionTitle": "Classement des EMAKIMONO"
+  },
+  "kusouzuHub": {
+    "pagetitle": "Les Neuf étapes de la décomposition (Kusōzu) : liste des scènes et rouleaux interactifs",
+    "metaDesc": "Explorez les 9 étapes de la décomposition du corps dans l’art bouddhique. Comparez en haute résolution des chefs-d’œuvre des époques Kamakura, Edo et Meiji.",
+    "breadcrumb": "Neuf étapes de la décomposition",
+    "introTitle": "Kusōzu (Les Neuf étapes de la décomposition)",
+    "intro": "Art bouddhique représentant les neuf étapes de la décomposition corporelle après la forme vivante afin d’illustrer l’impermanence. Comparez côte à côte différentes versions historiques en défilement horizontal.",
+    "tips": "Conseils de lecture — faites une pause à chaque section pour contempler l’œuvre. Pour les rouleaux kusōzu, une observation lente et méditative est recommandée.",
+    "stageSectionTitle": "Toutes les scènes",
+    "scrollSectionTitle": "Explorer les rouleaux",
+    "stageNumber": "Phase {{stage}}",
+    "stageScrollCount": "Disponible dans {{count}} rouleau(x)",
+    "stageNoScrolls": "Aucun rouleau sur ce site",
+    "linkLabel": "Neuf étapes de la décomposition — Hub",
+    "hubGuide": "Hub Kusōzu",
+    "hubGuideTitle": "Hub des Neuf étapes de la décomposition — comparer toutes les scènes",
+    "linkDesc": "Explorez chaque étape et les rouleaux associés sur emakimono.com",
+    "otherScrollsTitle": "Autres rouleaux kusōzu",
+    "hubNudgeLabel": "Retour au hub des Neuf étapes de la décomposition — comparer toutes les scènes",
+    "peopleSectionTitle": "Figures associées",
+    "peopleIntro": "Personnages traditionnellement identifiés comme modèles des kusōzu.",
+    "modelLinkLabel": "Modèle de cette œuvre",
+    "representativeLinkLabel": "Voir le rouleau de référence — Kusōzu-maki (Kamakura)",
+    "stageViewIn": "Voir dans {{scroll}}",
+    "hubNudgeDesc": "Comparez côte à côte les kusōzu des époques Kamakura, Edo et Meiji",
+    "linkedPublicBoardsAria": "Tableaux publics liés à ce hub"
+  },
+  "choujuGigaHub": {
+    "pagetitle": "Chōjū-jinbutsu-giga — Hub",
+    "pagetitleEn": "Chōjū-jinbutsu-giga — Hub",
+    "metaDesc": "Parcourez les quatre rouleaux du Chōjū-jinbutsu-giga (Caricatures d’animaux et d’humains), souvent considérés comme les plus anciens mangas du Japon (époques Heian–Kamakura).",
+    "metaDescEn": "Parcourez les quatre rouleaux du Chōjū-jinbutsu-giga (Caricatures d’animaux et d’humains), souvent considérés comme les plus anciens mangas du Japon (époques Heian–Kamakura).",
+    "introTitle": "Chōjū-jinbutsu-giga",
+    "introTitleEn": "Chōjū-jinbutsu-giga",
+    "intro": "Chef-d’œuvre satirique en quatre rouleaux des époques Heian–Kamakura mettant en scène lapins, grenouilles et singes facétieux. Parcourez les quatre rouleaux horizontalement.",
+    "introEn": "Chef-d’œuvre satirique en quatre rouleaux des époques Heian–Kamakura mettant en scène lapins, grenouilles et singes facétieux. Parcourez les quatre rouleaux horizontalement.",
+    "breadcrumb": "Chōjū-jinbutsu-giga — Hub",
+    "scrollSectionTitle": "Explorer les rouleaux",
+    "scrollSectionTitleEn": "Explorer les rouleaux",
+    "hubNudgeLabel": "Voir le hub Chōjū-jinbutsu-giga",
+    "hubNudgeLabelEn": "Voir le hub Chōjū-jinbutsu-giga",
+    "linkLabel": "Chōjū-jinbutsu-giga — Hub",
+    "linkDesc": "Parcourir les 4 rouleaux du Chōjū-jinbutsu-giga",
+    "linkDescEn": "Parcourir les 4 rouleaux du Chōjū-jinbutsu-giga",
+    "linkedPublicBoardsAria": "Tableaux publics liés à ce hub",
+    "linkedPublicBoardLink": "Tableau public : {{title}}"
+  },
+  "hyakkiHub": {
+    "pagetitle": "Hyakki Yagyō et Tsukumogami",
+    "metaDesc": "Parcourez en défilement horizontal les rouleaux de la Parade nocturne des cent démons (Université de Tokyo, NDL A, Nichibunken) et le Tsukumogami Emaki.",
+    "introTitle": "Hyakki Yagyō et Tsukumogami",
+    "intro": "Rouleaux peints illustrant la Parade nocturne des cent démons et les vieux ustensiles animés d’un esprit. Comparez les versions classiques en défilement horizontal.",
+    "breadcrumb": "Hyakki Yagyō et Tsukumogami",
+    "scrollSectionTitle": "Explorer les rouleaux",
+    "hubNudgeLabel": "Voir le hub Hyakki et Tsukumogami",
+    "linkLabel": "Hyakki Yagyō et Tsukumogami",
+    "linkDesc": "Parcourir les rouleaux hyakki yagyō et tsukumogami horizontalement",
+    "linkedPublicBoardsTitle": "Tableaux Polaroid publics",
+    "linkedPublicBoardsAria": "Tableaux publics liés à ce hub",
+    "linkedPublicBoardUntitled": "Tableau public sans titre",
+    "linkedPublicBoardItemCount": " ({{count}})"
+  },
+  "rakuchuRakugaiHub": {
+    "pagetitle": "Paravents Rakuchū-rakugai-zu | Comparer 3 chefs-d’œuvre",
+    "metaDesc": "Explorez les paravents panoramiques dépeignant la ville de Kyoto, ses fêtes et sa vie quotidienne. Comparez les versions Funaki, Burke et Fukuoka en haute résolution.",
+    "introTitle": "Paravents Rakuchū-rakugai-zu",
+    "intro": "Paravents panoramiques capturant le paysage urbain de Kyoto, ses fêtes saisonnières et l’animation des rues des époques Sengoku à Edo. Comparez trois chefs-d’œuvre en défilement horizontal.",
+    "breadcrumb": "Rakuchū-rakugai-zu",
+    "scrollSectionTitle": "Explorer les œuvres",
+    "hubNudgeLabel": "Explorer les autres paravents Rakuchū-rakugai-zu",
+    "linkLabel": "Rakuchū-rakugai-zu (3 versions)",
+    "linkDesc": "Comparer les paravents Funaki, Burke et Fukuoka",
+    "motifsSectionTitle": "Types de composition et motifs clés",
+    "motifsSectionDesc": "Les paravents Rakuchū-rakugai-zu suivent des traditions compositionnelles distinctes selon leur époque et leurs commanditaires. Comparez les monuments et scènes urbaines présents dans chaque version.",
+    "filterAll": "Tous les types",
+    "filterFirstForm": "Premier type (Sengoku / Ancien)",
+    "filterSecondForm": "Second type (Standard Edo)",
+    "filterSecondVariant": "Second type (Variante de lignée ancienne)",
+    "wingRight": "Paravent droit (Est)",
+    "wingLeft": "Paravent gauche (Ouest)",
+    "presentLabel": "Représenté dans",
+    "absentLabel": "Non représenté"
+  },
+  "discovery": {
+    "sectionTitle": "Rouleaux recommandés à découvrir",
+    "sectionLead": "Depuis la galerie et les classements, accédez aux ensembles thématiques et vivez l’expérience originale du défilement de droite à gauche.",
+    "watchHint": "Voir en défilement horizontal",
+    "groupYokai": "Hyakki Yagyō et Tsukumogami",
+    "groupRokudo": "Six voies et contemplation (Enfers, Esprits affamés, Kusōzu)",
+    "groupMonogatari": "Rouleaux narratifs",
+    "ctaHyakkiHub": "Hub Hyakki",
+    "ctaKusouzuHub": "Hub Kusōzu",
+    "ctaGenjiHub": "Hub Genji",
+    "groupChoju": "Chōjū-jinbutsu-giga",
+    "ctaChojuHub": "Hub Chōjū",
+    "railTitle": "À voir ensuite",
+    "railLead": "Poursuivez avec des thèmes proches ou les ajouts récents — de droite à gauche.",
+    "railEmpty": "Aucune suggestion pour le moment.",
+    "railCollapse": "Fermer",
+    "railExpand": "Œuvres",
+    "railCollapseAria": "Fermer la liste des œuvres",
+    "railExpandAria": "Ouvrir la liste des œuvres",
+    "ctaGallery": "Galerie d’emaki",
+    "ctaRanking": "Voir les classements"
+  },
+  "timeline": {
+    "pagetitle": "Chronologie des emaki et de l’histoire du Japon",
+    "metaDesc": "Tableau chronologique des événements historiques japonais et des emaki créés à chaque époque. Découvrez les liens entre les rouleaux peints et l’histoire du Japon.",
+    "breadcrumb": "Chronologie des emaki et de l’histoire du Japon",
+    "sectionTitle": "Chronologie des emaki et de l’histoire du Japon",
+    "lead": "Les emaki sont nés au cœur de l’histoire japonaise. Mettez-les en regard des ères, des empereurs et des événements politiques pour comprendre quand et pourquoi ils ont été peints.",
+    "eraJump": "Aller à une époque",
+    "comingSoon": "Bientôt disponible",
+    "nextEra": "Époque suivante ({{era}})",
+    "viewToggle": {
+      "label": "Affichage de la chronologie",
+      "simple": "Vue rapide",
+      "full": "Chronologie complète"
+    },
+    "embedTitle": "Chronologie de cette époque",
+    "embedEraTitle": "Chronologie de l’époque {{era}}",
+    "viewFull": "Voir la chronologie complète",
+    "close": "Fermer",
+    "tableHead": {
+      "year": "Année",
+      "emperor": "Empereur",
+      "eraName": "Nom d’ère",
+      "politics": "Histoire",
+      "arts": "Emaki et littérature",
+      "regent": "Régent / Chancelier",
+      "culture": "Culture"
+    },
+    "note": "* Les datations peuvent varier selon les chercheurs. Sources : chronologie des emaki et ouvrages historiques de référence. Voir les Conditions d’utilisation pour l’avertissement relatif à l’exactitude."
+  },
+  "personname": {
+    "emakiSectionTitle": "Personnages représentés",
+    "worksTitle": "Rouleaux associés",
+    "worksTitleEn": "Rouleaux associés",
+    "noWorks": "Les rouleaux mettant en scène ce personnage sont en préparation.",
+    "noWorksEn": "Les rouleaux mettant en scène ce personnage sont en préparation.",
+    "listPagetitle": "Index des personnages",
+    "listDesc": "Présentation des personnages apparaissant dans les rouleaux peints. Ce site vous invite à savourer les emaki en défilant de droite à gauche."
+  },
+  "privacy": {
+    "pagetitle": "Politique de confidentialité",
+    "metaDesc": "Comment emakimono.com traite les données personnelles et les journaux d’accès.",
+    "breadcrumb": "Politique de confidentialité",
+    "sectionTitle": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 6 novembre 2026",
+    "intro": "emakimono.com (« ce site ») respecte votre vie privée. Cette politique explique les informations que nous recueillons et comment nous les utilisons.",
+    "sections": {
+      "collected": {
+        "title": "Informations recueillies",
+        "body": "Afin d’améliorer le site, nous pouvons recueillir :",
+        "items": [
+          "Google Analytics 4 (GA4) — pages consultées, type d’appareil/navigateur, région approximative",
+          "Microsoft Clarity — habitudes de navigation (clics, comportement de défilement)",
+          "Journaux d’accès du serveur web — adresse IP, référent, User-Agent, etc."
+        ]
+      },
+      "location": {
+        "title": "Données de localisation",
+        "body": "Ce site ne collecte aucune donnée de localisation précise (GPS, etc.)."
+      },
+      "thirdParty": {
+        "title": "Services tiers",
+        "body": "Nous faisons appel aux services suivants. Veuillez également consulter leurs politiques de confidentialité :",
+        "items": [
+          "Cloudinary — diffusion d’images",
+          "Notion — formulaire de contact",
+          "Google Analytics / Microsoft Clarity — mesure d’audience",
+          "Programme Partenaires d’Amazon — En tant que Partenaire Amazon, ce site réalise un bénéfice sur les achats remplissant les conditions requises."
+        ]
+      },
+      "purpose": {
+        "title": "Finalité et conservation",
+        "body": "Les données sont utilisées pour le fonctionnement, l’amélioration du service et la prévention des abus. Leur durée de conservation suit la politique de chaque prestataire et reste limitée au strict nécessaire."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Pour toute question relative à cette politique, veuillez utiliser le formulaire de contact du site."
+      }
+    }
+  },
+  "terms": {
+    "pagetitle": "Conditions d’utilisation",
+    "metaDesc": "Conditions d’utilisation, actes interdits et clauses de non-responsabilité d’emakimono.com.",
+    "breadcrumb": "Conditions d’utilisation",
+    "sectionTitle": "Conditions d’utilisation",
+    "updated": "Dernière mise à jour : 25 juillet 2026",
+    "intro": "Les présentes conditions régissent l’utilisation d’emakimono.com (« ce site »). En utilisant ce site, vous acceptez ces conditions.",
+    "sections": {
+      "definitions": {
+        "title": "Définitions",
+        "body": "« Ce site » désigne emakimono.com et ses sous-domaines. « Utilisateurs » désigne toute personne qui consulte ou utilise ce site."
+      },
+      "service": {
+        "title": "Service",
+        "body": "Ce site propose des rouleaux peints consultables par défilement horizontal, accompagnés de commentaires et d’outils de recherche."
+      },
+      "prohibited": {
+        "title": "Actes interdits",
+        "body": "Il est interdit aux utilisateurs de :",
+        "items": [
+          "Reproduire ou redistribuer sans autorisation les contenus du site (images, textes)",
+          "Utiliser des outils automatisés pour des accès massifs (scraping, etc.)",
+          "Perturber le bon fonctionnement du site",
+          "Enfreindre les lois ou l’ordre public"
+        ]
+      },
+      "disclaimer": {
+        "title": "Exactitude des descriptions",
+        "body": "Les commentaires sont fournis à titre indicatif. Nous ne garantissons ni leur exactitude scientifique ni leur exhaustivité. Veuillez consulter les originaux et les sources académiques pour toute décision importante."
+      },
+      "sensitive": {
+        "title": "Contenus sensibles",
+        "body": "Certaines œuvres (comme les Neuf étapes de la décomposition) représentent la mort et la dégradation physique du corps (corruption, dissolution, etc.). Elles s’inscrivent dans un contexte religieux et culturel. Certaines images pouvant heurter la sensibilité, veuillez les consulter à votre discrétion."
+      },
+      "operator": {
+        "title": "Éditeur",
+        "body": "Pour toute demande concernant la gestion du site, veuillez nous contacter via le bouton ci-dessous."
+      }
+    }
+  },
+  "copyright": {
+    "pagetitle": "Droits d’auteur et licences",
+    "metaDesc": "Application du droit d’auteur, du domaine public et des licences CC aux images d’emaki, ainsi que recommandations pour leur utilisation avec des outils d’IA générative.",
+    "breadcrumb": "Droits d’auteur et licences",
+    "sectionTitle": "Droits d’auteur et licences — Recommandations pour l’IA générative",
+    "updated": "Dernière mise à jour : 9 août 2026",
+    "intro": "Lors de l’utilisation d’images d’emaki, beaucoup se demandent si les œuvres anciennes sont libres de droits ou comment diffèrent les licences entre institutions japonaises et étrangères. Cette page explique le cadre applicable et fournit des repères pratiques pour une réutilisation sereine. Elle a une vocation purement informative et ne constitue pas un avis juridique.",
+    "tocTitle": "Sommaire",
+    "toc": {
+      "copyright": "Droits d’auteur",
+      "cc": "Licences CC",
+      "ai": "Recommandations pour l’IA générative",
+      "sources": "Licences des principales institutions conservatrices"
+    },
+    "sections": {
+      "copyright": {
+        "title": "Droits d’auteur — les emaki anciens relèvent du domaine public",
+        "body": "La plupart des emaki présentés sur ce site ont été créés entre les époques Heian et Edo, et leurs auteurs sont décédés depuis des siècles. Au Japon, le droit d’auteur expire en principe 70 ans après le décès de l’auteur ; les œuvres originales appartiennent donc au domaine public.",
+        "points": [
+          "Il convient toutefois de distinguer l’œuvre originale de sa reproduction photographique ou numérique. Les conditions d’utilisation d’une image numérisée sont régies par la licence définie par l’institution qui conserve l’original (musée, bibliothèque ou archive numérique).",
+          "Autrement dit, « l’œuvre est dans le domaine public, donc l’image est librement utilisable » n’est pas toujours vrai. Veuillez vérifier la licence de l’institution source de l’image.",
+          "Ce site indique sur chaque page de rouleau la source et les traitements effectués (ajustement de résolution, conversion WebP, etc.). Veuillez vous conformer aux conditions de la source."
+        ],
+        "official": {
+          "title": "Pages officielles",
+          "links": [
+            {
+              "name": "Agence pour les affaires culturelles (Japon) — Présentation du droit d’auteur (en japonais)",
+              "url": "https://www.bunka.go.jp/seisaku/chosakuken/"
+            }
+          ]
+        }
+      },
+      "cc": {
+        "title": "Licences CC (Creative Commons)",
+        "body": "Les licences Creative Commons (CC) reposent sur la combinaison de quatre conditions. Familiarisez-vous d’abord avec ces quatre éléments, puis consultez le tableau ci-dessous pour vérifier si une licence correspond à votre usage. Les archives numériques étrangères (comme le MET ou la Wellcome Collection) utilisent fréquemment les licences CC.",
+        "conditionsTitle": "Les quatre conditions de base",
+        "conditions": [
+          {
+            "code": "BY",
+            "label": "Attribution",
+            "desc": "Utilisation autorisée sous réserve de mentionner l’auteur/la source"
+          },
+          {
+            "code": "NC",
+            "label": "Pas d’utilisation commerciale",
+            "desc": "L’usage commercial n’est pas autorisé"
+          },
+          {
+            "code": "ND",
+            "label": "Pas de modification",
+            "desc": "La modification ou le remixage n’est pas autorisé"
+          },
+          {
+            "code": "SA",
+            "label": "Partage dans les mêmes conditions",
+            "desc": "Les œuvres modifiées doivent être partagées sous la même licence"
+          }
+        ],
+        "tableTitle": "Combinaisons de licences",
+        "columns": [
+          "Licence",
+          "Attribution",
+          "Usage commercial",
+          "Modification",
+          "En bref"
+        ],
+        "rows": [
+          {
+            "name": "CC0",
+            "cells": [
+              "Non",
+              "◯",
+              "◯"
+            ],
+            "summary": "Aucune condition — totalement libre"
+          },
+          {
+            "name": "CC BY",
+            "cells": [
+              "Oui",
+              "◯",
+              "◯"
+            ],
+            "summary": "Libre avec mention de la source"
+          },
+          {
+            "name": "CC BY-SA",
+            "cells": [
+              "Oui",
+              "◯",
+              "◯ (même licence)"
+            ],
+            "summary": "Libre, partage sous la même licence"
+          },
+          {
+            "name": "CC BY-NC",
+            "cells": [
+              "Oui",
+              "✕",
+              "◯"
+            ],
+            "summary": "Libre pour un usage non commercial"
+          },
+          {
+            "name": "CC BY-ND",
+            "cells": [
+              "Oui",
+              "◯",
+              "✕"
+            ],
+            "summary": "Copies non modifiées uniquement"
+          }
+        ],
+        "note": "En règle générale, la mention doit indiquer le titre de l’œuvre, l’auteur, l’institution conservatrice, l’URL source et le nom de la licence (p. ex. CC BY 4.0). Les clauses variant selon la version de la licence, vérifiez toujours la notice de la page concernée avant utilisation.",
+        "official": {
+          "title": "Pages officielles Creative Commons",
+          "links": [
+            {
+              "name": "Creative Commons — À propos des licences CC",
+              "url": "https://creativecommons.org/about/cclicenses/"
+            },
+            {
+              "name": "CC0 1.0 Universel",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+              "name": "CC BY 4.0 (texte officiel en français)",
+              "url": "https://creativecommons.org/licenses/by/4.0/deed.fr"
+            },
+            {
+              "name": "Sélecteur de licence",
+              "url": "https://creativecommons.org/choose/"
+            }
+          ]
+        }
+      },
+      "ai": {
+        "title": "Recommandations pour la génération d’images par IA",
+        "body": "Repères par catégorie pour les créations dérivées réalisées avec Stable Diffusion, ControlNet, Midjourney et outils similaires.",
+        "points": [
+          "Images du domaine public / CC0 : l’entraînement IA, la génération, la publication et l’usage commercial sont autorisés. Indiquer l’œuvre et l’institution d’origine reste une bonne pratique.",
+          "Images CC BY : la génération et l’usage commercial sont autorisés, à condition d’attacher la mention d’attribution requise aux créations.",
+          "Images soumises aux conditions d’une institution (p. ex. ColBase) : vérifiez impérativement les clauses relatives à « l’usage commercial / la modification / la redistribution ». Certaines institutions interdisent explicitement l’entraînement d’IA.",
+          "Ne redistribuez pas les images brutes : évitez de redistribuer ou vendre les photographies ou leurs versions traitées sous forme de jeux de données d’entraînement.",
+          "Évitez toute fausse attribution : ne présentez pas une image générée comme étant l’œuvre originale conservée par une institution.",
+          "Vérifiez aussi les conditions de l’outil d’IA en vigueur au moment de l’utilisation."
+        ]
+      },
+      "sources": {
+        "title": "Licences des principales institutions conservatrices",
+        "body": "Informations de licence des principales institutions dont ce site référence les images. Consultez toujours les conditions les plus récentes de chaque institution avant usage.",
+        "links": [
+          {
+            "name": "ColBase (Base de données intégrée des collections des Instituts nationaux pour le patrimoine culturel)",
+            "url": "https://colbase.nich.go.jp/?locale=en"
+          },
+          {
+            "name": "ColBase — Conditions d’utilisation",
+            "url": "https://colbase.nich.go.jp/pages/term?locale=en"
+          },
+          {
+            "name": "The British Museum — Copyright and Permissions",
+            "url": "https://www.britishmuseum.org/terms-use/copyright-and-permissions"
+          },
+          {
+            "name": "Wellcome Collection — Accès à nos collections",
+            "url": "https://wellcomecollection.org/collections/accessing-our-collections"
+          },
+          {
+            "name": "The Metropolitan Museum of Art (MET) — Open Access",
+            "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"
+          },
+          {
+            "name": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/"
+          }
+        ]
+      },
+      "contact": {
+        "title": "Clause de non-responsabilité et contact",
+        "body": "Cette page fournit des informations générales et ne constitue pas un conseil juridique. Pour un usage précis, veuillez consulter les conditions de chaque institution et, si nécessaire, un spécialiste. Pour toute question relative à cette page, utilisez le bouton ci-dessous."
+      }
+    }
+  },
+  "byobuHub": {
+    "pagetitle": "Byōbu — Paravents japonais",
+    "pagetitleEn": "Byōbu — Paravents japonais",
+    "metaDesc": "Parcourez notre sélection de byōbu (paravents pliants) : le Trésor national Rakuchū-rakugai-zu Byōbu (version Funaki) et d’autres chefs-d’œuvre peints sur paires de paravents à six feuilles.",
+    "metaDescEn": "Parcourez notre sélection de byōbu (paravents pliants) : le Trésor national Rakuchū-rakugai-zu Byōbu (version Funaki) et d’autres chefs-d’œuvre peints sur paires de paravents à six feuilles.",
+    "breadcrumb": "Byōbu",
+    "introTitle": "Byōbu — Paravents japonais",
+    "introTitleEn": "Byōbu — Paravents japonais",
+    "intro": "Les byōbu sont des paravents pliants japonais — souvent composés d’une paire de panneaux à six feuilles que l’on peut déployer ou replier. Conçus pour être déplacés et admirés sous tous les angles, ils accueillent de vastes panoramas urbains et des paysages au fil des saisons.",
+    "introEn": "Les byōbu sont des paravents pliants japonais — souvent composés d’une paire de panneaux à six feuilles que l’on peut déployer ou replier. Conçus pour être déplacés et admirés sous tous les angles, ils accueillent de vastes panoramas urbains et des paysages au fil des saisons.",
+    "scrollSectionTitle": "Œuvres sur paravents",
+    "scrollSectionTitleEn": "Œuvres sur paravents",
+    "galleryLinkLabel": "Parcourir la galerie d’emaki",
+    "galleryLinkLabelEn": "Parcourir la galerie d’emaki"
+  },
+  "emakiHub": {
+    "pagetitle": "Carte touristique — Kyoto et Kamakura",
+    "pagetitleEn": "Carte touristique — Kyoto et Kamakura",
+    "metaDesc": "Visitez les lieux où furent créés les emaki. Parcourez des itinéraires touristiques à Kyoto et Kamakura, explorez le Chōjū-jinbutsu-giga, les rouleaux des Enfers et des Esprits affamés sur une carte, puis déroulez chaque œuvre horizontalement.",
+    "metaDescEn": "Visitez les lieux où furent créés les emaki. Explorez sur une carte touristique de Kyoto et Kamakura le Chōjū-jinbutsu-giga, les rouleaux des Enfers et des Esprits affamés, puis déroulez chaque œuvre horizontalement.",
+    "breadcrumb": "Carte touristique",
+    "topBannerTitle": "Explorez les emaki sur une carte touristique",
+    "topBannerCta": "Explorer la carte de Kyoto et Kamakura →",
+    "heroLead": "Suivez les rouleaux et les lieux qui les ont vus naître.",
+    "heroLeadEn": "Suivez les rouleaux et les lieux qui les ont vus naître.",
+    "viewerBtn": "Dérouler le rouleau",
+    "viewerBtnEn": "Dérouler le rouleau",
+    "comingSoon": "Bientôt disponible",
+    "comingSoonDesc": "Bientôt disponible. Restez à l’écoute.",
+    "comingSoonDescEn": "Bientôt disponible. Restez à l’écoute.",
+    "themeFilter": "Filtrer par thème",
+    "themeFilterEn": "Filtrer par thème",
+    "viewToggle": "Mode d’affichage",
+    "grid": "Cartes",
+    "gridEn": "Cartes",
+    "map": "Carte",
+    "mapEn": "Carte",
+    "openMap": "Ouvrir dans Google Maps",
+    "openMapEn": "Ouvrir dans Google Maps",
+    "spotLabel": "Lieu associé",
+    "spotLabelEn": "Lieu associé",
+    "sectionTitle": "Parcourir les rouleaux",
+    "sectionTitleEn": "Parcourir les rouleaux",
+    "sectionDesc": "Découvrez les rouleaux liés à la région sélectionnée, sous forme de cartes ou sur la carte.",
+    "sectionDescEn": "Découvrez les rouleaux liés à la région sélectionnée, sous forme de cartes ou sur la carte.",
+    "mapLinkLabel": "Voir les lieux associés à ce rouleau sur la carte touristique",
+    "mapLinkLabelEn": "Voir les lieux associés à ce rouleau sur la carte touristique",
+    "routesTitle": "Itinéraires recommandés",
+    "routesTitleEn": "Itinéraires recommandés",
+    "routesDesc": "Parcours sélectionnés reliant les lieux de création et de conservation des emaki.",
+    "routesDescEn": "Parcours sélectionnés reliant les lieux de création et de conservation des emaki.",
+    "routeDuration": "Durée",
+    "routeDurationEn": "Durée",
+    "routeViewOnMap": "Voir sur la carte",
+    "routeViewOnMapEn": "Voir sur la carte",
+    "mapFullscreenOpen": "Afficher la carte en plein écran",
+    "mapFullscreenClose": "Quitter le plein écran",
+    "mapFullscreenOpenEn": "Afficher la carte en plein écran",
+    "mapFullscreenCloseEn": "Quitter le plein écran",
+    "routesClose": "Fermer les itinéraires recommandés",
+    "routesCloseEn": "Fermer les itinéraires recommandés",
+    "routeStopEmaki": "Site lié aux emaki",
+    "routeStopEmakiEn": "Site lié aux emaki",
+    "routeStopSpot": "Point d’intérêt touristique",
+    "routeStopSpotEn": "Point d’intérêt touristique",
+    "mediaTitle": "Manga et animé × Emaki",
+    "mediaTitleEn": "Manga et animé × Emaki",
+    "mediaDesc": "L’imaginaire de nombreuses œuvres contemporaines plonge ses racines dans les rouleaux peints des époques Heian–Kamakura.",
+    "mediaDescEn": "L’imaginaire de nombreuses œuvres contemporaines plonge ses racines dans les rouleaux peints des époques Heian–Kamakura.",
+    "mediaViewEmaki": "Dérouler ce rouleau",
+    "mediaViewEmakiEn": "Dérouler ce rouleau",
+    "mediaOfficial": "Site officiel",
+    "mediaOfficialEn": "Site officiel",
+    "mediaTypeAnime": "Animé",
+    "mediaTypeAnimeEn": "Animé",
+    "mediaTypeManga": "Manga",
+    "mediaTypeMangaEn": "Manga"
+  },
+  "mangaRoots": {
+    "pagetitle": "Les racines antiques du manga et de l’animation",
+    "metaDesc": "Explorez comment les rouleaux peints du Kyoto du XIIe siècle ont posé les fondations d’œuvres modernes comme Jujutsu Kaisen, Ghibli et Berserk.",
+    "breadcrumb": "Racines du manga",
+    "heroTitle": "Découvrez les racines millénaires du manga et de la dark fantasy",
+    "heroLead": "Du « Chōjū-giga » à « Jujutsu Kaisen » et « Berserk » — explorez comment les rouleaux médiévaux japonais ont forgé l’ADN visuel de l’animation moderne.",
+    "ctaExplore": "Explorer les rouleaux interactifs",
+    "ctaExploreSub": "Découvrir les rouleaux peints de Kyoto",
+    "navThemes": "Hier et aujourd’hui",
+    "navNetwork": "Connexions",
+    "navMap": "Kyoto",
+    "navFeedback": "Avis",
+    "themesTitle": "Hier et aujourd’hui",
+    "themesDesc": "Trois filiations visuelles — des rouleaux peints de Kyoto aux mangas et animés célèbres. Ces rapprochements sont éditoriaux et ne constituent pas des collaborations officielles.",
+    "warning": "Les rouleaux des Enfers et les Kusōzu représentent des supplices et la décomposition du corps. À consulter à votre discrétion.",
+    "modernLabel": "Moderne",
+    "classicLabel": "Rouleau classique",
+    "originTitle": "Origine du manga et anthropomorphisme animalier",
+    "originModern": "Astro Boy, Studio Ghibli (Pompoko), BEASTARS, ODDTAXI",
+    "originStory": "Osamu Tezuka et Isao Takahata saluaient le mouvement fluide et la satire animale de ce rouleau — une grammaire visuelle toujours vivante dans le manga.",
+    "hellTitle": "Matrices des Enfers et de la dark fantasy",
+    "hellModern": "Chainsaw Man, Hell’s Paradise, Hozuki’s Coolheadedness",
+    "hellStory": "Démons oni grotesques et horreurs saisissantes des enfers bouddhiques — une esthétique médiévale qui nourrit encore la dark fantasy.",
+    "curseTitle": "Malédictions, yōkai et les 9 étapes de la décomposition",
+    "curseModern": "Jujutsu Kaisen (Fœtus maudits), Berserk, Tokyo Ghoul",
+    "curseStory": "Rendre visibles les malédictions invisibles et représenter les neuf étapes de la dégradation du corps — des motifs qui résonnent dans l’horreur contemporaine.",
+    "ctaChoju": "Ouvrir dans le lecteur : Chōjū-giga",
+    "ctaJigoku": "Ouvrir dans le lecteur : Jigoku-zōshi",
+    "ctaGaki": "Ouvrir dans le lecteur : Gaki-zōshi",
+    "ctaKusouzu": "Ouvrir dans le lecteur : Kusōzu",
+    "networkTitle": "Comment ils sont reliés",
+    "networkDesc": "Les rouleaux et les œuvres modernes sont reliés par des mots-clés communs. Touchez un mot-clé pour retracer ces correspondances.",
+    "networkAria": "Schéma en réseau reliant les emaki de Kyoto, des mots-clés communs et les mangas et animés modernes.",
+    "networkFullscreenOpen": "Agrandir le schéma",
+    "networkFullscreenClose": "Fermer le plein écran",
+    "networkHint": "Touchez un mot-clé pour suivre les liens.",
+    "emakiMetaTitle": "Liens avec le manga et l’animation",
+    "emakiMetaDesc": "Reliés par des mots-clés communs — rapprochement éditorial libre, sans collaboration officielle.",
+    "emakiMetaCta": "Voir le réseau complet",
+    "typeAnime": "Animé",
+    "typeManga": "Manga",
+    "mapTitle": "Kyoto — berceau de ces rouleaux",
+    "mapDesc": "Le temple Kōzan-ji, le Musée national de Kyoto et les sanctuaires associés conservent ces chefs-d’œuvre. Ouvrez la carte touristique pour les situer dans la ville.",
+    "mapCta": "Ouvrir la carte touristique de Kyoto",
+    "mapCtaHint": "Repères des temples et musées →",
+    "feedbackTitle": "Partagez vos impressions",
+    "feedbackDesc": "Dites-nous ce qui vous a semblé familier — ou surprenant — dans ces images millénaires.",
+    "feedbackCta": "Partager vos impressions"
+  },
+  "ebikiHub": {
+    "pagetitle": "Ebiki — La vie quotidienne dans les emaki",
+    "metaDesc": "Explorez les outils et coutumes populaires dans les rouleaux peints, en reliant l’histoire sociale de Tsuneichi Miyamoto à la base de données Ebiki de l’Université de Kanagawa.",
+    "breadcrumb": "Ebiki",
+    "introTitle": "La vie quotidienne dans les emaki — Histoire sociale de Miyamoto × Base de données Ebiki",
+    "intro": "Observez les échoppes, le portage, les jeux et les soins du corps tels qu’ils sont dessinés dans les emaki. Ouvrez une carte pour accéder à la scène correspondante et lire les notes de Miyamoto avec la bibliographie Ebiki.",
+    "filterLabel": "Filtrer par activité",
+    "empty": "Aucun élément correspondant.",
+    "attribution": "Sources : Tsuneichi Miyamoto, Emakimono ni miru Nihon jōmin seikatsushi ; Institut d’étude de la culture populaire japonaise de l’Université de Kanagawa, base Ebiki.",
+    "filters": {
+      "all": "Tout",
+      "labor_trade": "Commerce",
+      "dwell": "Habitat",
+      "carry": "Portage",
+      "eat": "Alimentation",
+      "play_ritual": "Jeux et rites",
+      "body_life": "Corps et vie",
+      "wear": "Vêtement"
+    }
+  },
+  "polaroid": {
+    "title": "Capturer la scène",
+    "adjustNotice": "Faites glisser horizontalement pour ajuster le cadrage",
+    "commentPlaceholder": "Ajouter un court message (40 car. max)...",
+    "creditSuffix": "emakimono-next",
+    "saveButton": "Télécharger l’image",
+    "closeButton": "Fermer",
+    "generating": "Génération en cours...",
+    "downloadSuccess": "Image enregistrée avec succès"
+  },
+  "meta": {
+    "siteTitle": "Emakimono Viewer",
+    "siteDesc": "Admirez les rouleaux peints des époques Heian–Kamakura par défilement horizontal — Chōjū-jinbutsu-giga, rouleaux des Enfers, des Esprits affamés, Kusōzu et bien d’autres.",
+    "siteLang": "fr",
+    "siteLocale": "fr_FR",
+    "siteType": "website",
+    "siteIcon": "/favicon.png"
+  },
+  "footer": {
+    "copyright": "© {{year}} emakimono.com. Tous droits réservés."
+  },
+  "notFound": {
+    "breadcrumb": "PAGE INTROUVABLE",
+    "title": "PAGE INTROUVABLE",
+    "ctaHome": "Retour à l’accueil"
+  },
+  "languageSwitcher": {
+    "en": {
+      "short": "EN",
+      "ariaLabel": "English"
+    },
+    "ja": {
+      "short": "JA",
+      "ariaLabel": "日本語"
+    },
+    "zhHans": {
+      "short": "简体",
+      "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
+    }
+  },
+  "rank": {
+    "badge": "n° {{rank}}"
+  },
+  "list": {
+    "viewMode": "Mode d’affichage",
+    "cards": "Cartes",
+    "list": "Liste",
+    "sortAndFilterAria": "Trier et filtrer la liste des emaki",
+    "sort": "Trier",
+    "sortOrderAria": "Ordre de tri",
+    "newest": "Plus récents",
+    "byViews": "Les plus vus",
+    "era": "Époque",
+    "eraFilterAria": "Filtrer par époque",
+    "allEras": "Toutes",
+    "workCount": "{{count}} œuvres",
+    "paginationAria": "Pagination de la liste des emaki",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageStatus": "Page {{page}} sur {{totalPages}} ({{total}} œuvres)"
+  }
+}

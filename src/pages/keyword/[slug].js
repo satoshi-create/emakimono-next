@@ -10,9 +10,12 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-function resolveKeywordDisplayName({ locale, name, nameen, name_zh }) {
+function resolveKeywordDisplayName({ locale, name, nameen, name_zh, name_fr }) {
   if (locale === "zh-Hans") {
     return name_zh || name || nameen || "";
+  }
+  if (locale === "fr") {
+    return name_fr || nameen || name || "";
   }
   if (locale === "en") {
     return nameen || name || "";
@@ -20,7 +23,7 @@ function resolveKeywordDisplayName({ locale, name, nameen, name_zh }) {
   return name || nameen || "";
 }
 
-const Emaki = ({ name, posts, nameen, name_zh, slug }) => {
+const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
   const { locale } = useRouter();
   const { t } = useTranslation("common");
   const keywordName = resolveKeywordDisplayName({
@@ -28,6 +31,7 @@ const Emaki = ({ name, posts, nameen, name_zh, slug }) => {
     name,
     nameen,
     name_zh,
+    name_fr,
   });
   const count = posts?.length ?? 0;
   const sampleItems = (posts ?? []).slice(0, 4);
@@ -36,6 +40,9 @@ const Emaki = ({ name, posts, nameen, name_zh, slug }) => {
       if (locale === "en") return item.titleen || item.title;
       if (locale === "zh-Hans") {
         return item.title_zh || item.title || item.titleen;
+      }
+      if (locale === "fr") {
+        return item.title_fr || item.titleen || item.title;
       }
       return item.title || item.titleen;
     })
@@ -125,6 +132,7 @@ export const getStaticProps = async (context) => {
       name: keyword.name ?? null,
       nameen: keyword.id ?? null,
       name_zh: keyword.name_zh ?? null,
+      name_fr: keyword.name_fr ?? null,
       posts: removeNestedArrayObj,
       slug: keywordslug,
     },

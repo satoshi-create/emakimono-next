@@ -71,11 +71,19 @@ const MESSAGE_REACTIONS = {
     { emoji: "😂", label: "表情太有趣了", text: "😂 表情太有趣了" },
     { emoji: "👀", label: "让人看得入迷", text: "👀 让人看得入迷" },
   ],
+  fr: [
+    { emoji: "❤️", label: "J’adore cette scène", text: "❤️ J’adore cette scène" },
+    { emoji: "✨", label: "Détails incroyables", text: "✨ Détails incroyables" },
+    { emoji: "👏", label: "Mon moment préféré", text: "👏 Mon moment préféré" },
+    { emoji: "😂", label: "Expressions hilarantes", text: "😂 Expressions hilarantes" },
+    { emoji: "👀", label: "On ne peut pas détacher les yeux", text: "👀 On ne peut pas détacher les yeux" },
+  ],
 };
 
 function resolveMessageLocale(locale) {
   if (locale === "en") return "en";
   if (locale === "zh-Hans" || locale === "zh") return "zh-Hans";
+  if (locale === "fr") return "fr";
   return "ja";
 }
 
@@ -112,13 +120,17 @@ export function PolaroidModal({
       ? "Add a short note (printed on card)"
       : messageLocale === "zh-Hans"
         ? "添加简短寄语（将印在卡片上）"
-        : "一言メモを添える（カードに印字されます）";
+        : messageLocale === "fr"
+          ? "Ajoutez un court message (imprimé sur la carte)"
+          : "一言メモを添える（カードに印字されます）";
   const presetGroupAriaLabel =
     messageLocale === "en"
       ? "One-tap message presets"
       : messageLocale === "zh-Hans"
         ? "一键寄语"
-        : "一言プリセット";
+        : messageLocale === "fr"
+          ? "Messages en un clic"
+          : "一言プリセット";
 
   const handleMessagePresetToggle = (text) => {
     setMessage((prev) => (prev === text ? "" : text));
@@ -606,14 +618,18 @@ export function PolaroidModal({
                       ? "Clear"
                       : messageLocale === "zh-Hans"
                         ? "清除"
-                        : "クリア"
+                        : messageLocale === "fr"
+                          ? "Effacer"
+                          : "クリア"
                   }
                   aria-label={
                     messageLocale === "en"
                       ? "Clear message"
                       : messageLocale === "zh-Hans"
                         ? "清除寄语"
-                        : "メッセージをクリア"
+                        : messageLocale === "fr"
+                          ? "Effacer le message"
+                          : "メッセージをクリア"
                   }
                 >
                   ✕

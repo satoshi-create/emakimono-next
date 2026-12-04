@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 
 export function getEmakiListInitialSortBy(query) {
   return query?.sort === "views" ? "views" : "newest";
@@ -23,6 +24,7 @@ const compareNewest = (a, b) => {
 export function useEmakiListQuery({
   emakis,
   rankingData = [],
+  locale,
   isEn,
   sortBy,
   selectedEra,
@@ -31,6 +33,7 @@ export function useEmakiListQuery({
   preserveOrder = false,
 }) {
   const router = useRouter();
+  const effectiveLocale = locale || router.locale || (isEn ? "en" : "ja");
   const effectiveSortBy =
     router.isReady && router.query.sort === "views" ? "views" : sortBy;
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,11 +49,11 @@ export function useEmakiListQuery({
   const eraOptions = useMemo(() => {
     const set = new Set();
     emakis.forEach((it) => {
-      const eraLabel = isEn ? it.eraen || it.era : it.era;
+      const eraLabel = getLocalizedField(it, "era", effectiveLocale);
       if (eraLabel) set.add(eraLabel);
     });
     return Array.from(set);
-  }, [emakis, isEn]);
+  }, [emakis, effectiveLocale]);
 
   const displayedEmakis = useMemo(() => {
     if (selectedHubSlug === "all") return emakis;
@@ -63,7 +66,7 @@ export function useEmakiListQuery({
     let list = displayedEmakis.map((item, _idx) => ({ ...item, _idx }));
     if (selectedEra !== "all") {
       list = list.filter((it) => {
-        const eraLabel = isEn ? it.eraen || it.era : it.era;
+        const eraLabel = getLocalizedField(it, "era", effectiveLocale);
         return eraLabel === selectedEra;
       });
     }
@@ -83,21 +86,27 @@ export function useEmakiListQuery({
     selectedEra,
     effectiveSortBy,
     pageViewMap,
-    isEn,
+    effectiveLocale,
     preserveOrder,
   ]);
 
   const totalPages = Math.max(1, Math.ceil(processedEmakis.length / PAGE_SIZE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedEmakis = processedEmakis.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
-  );
-  const showPagination = processedEmakis.length > PAGE_SIZE;
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const paginatedEmakis = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return processedEmakis.slice(start, start + PAGE_SIZE);
+  }, [processedEmakis, safePage]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [effectiveSortBy, selectedEra, selectedHubSlug]);
+  }, [selectedHubSlug, selectedEra, effectiveSortBy]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
+  const showPagination =
+    !preserveOrder && processedEmakis.length > PAGE_SIZE;
 
   return {
     eraOptions,
@@ -105,7 +114,6 @@ export function useEmakiListQuery({
     paginatedEmakis,
     totalPages,
     safePage,
-    currentPage,
     setCurrentPage,
     showPagination,
     pageViewMap,

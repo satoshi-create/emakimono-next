@@ -8,7 +8,9 @@
     "titleen": "The Noble Lady in Her Lifetime",
     "title_zh": "一生中的贵妇",
     "descen": "The first painting in a series of nine. A court lady identified with Ono no Komachi sits indoors at a low red table, holding in her left hand a scroll on which she has written her farewell poem. She is pallid, and her expression is preoccupied.",
-    "desc_zh": "九幅画系列中的第一幅画。一位被认为是小野小町的宫廷女士坐在室内一张红色矮桌旁，左手拿着一卷卷轴，上面写下了她的告别诗。她脸色苍白，表情专注。"
+    "desc_zh": "九幅画系列中的第一幅画。一位被认为是小野小町的宫廷女士坐在室内一张红色矮桌旁，左手拿着一卷卷轴，上面写下了她的告别诗。她脸色苍白，表情专注。",
+    "title_fr": "Scène 1 : La dame noble de son vivant",
+    "desc_fr": "Première peinture de la série des neuf étapes. Une dame de cour identifiée à Ono no Komachi est assise à l'intérieur devant une table basse vermillon, tenant de la main gauche un rouleau où est inscrit son poème d'adieu. Son teint pâle et son expression grave laissent présager sa fin prochaine."
   },
   {
     "chapter": "2",
@@ -19,7 +21,9 @@
     "titleen": "The Newly Deceased, Attended by Two Mourners",
     "title_zh": "刚去世的人，有两名哀悼者参加",
     "descen": "The second painting. She has died, and is laid out on the floor covered to her shoulders with a blanket, with a lady and a gentleman in attendance.",
-    "desc_zh": "第二幅画。她已经死了，躺在地板上，毯子盖到肩膀，旁边有一位女士和一位先生在场。"
+    "desc_zh": "第二幅画。她已经死了，躺在地板上，毯子盖到肩膀，旁边有一位女士和一位先生在场。",
+    "title_fr": "Scène 2 : La défunte nouvellement décédée",
+    "desc_fr": "Deuxième peinture. La dame noble vient d'expirer ; elle repose allongée sur le sol, recouverte d'une couverture jusqu'aux épaules, veillée par une femme et un homme."
   },
   {
     "chapter": "3",
@@ -30,7 +34,9 @@
     "titleen": "The Body Subject to Distension",
     "title_zh": "身体容易膨胀",
     "descen": "The third painting. Her body is out of doors, naked apart from a loincloth, laid on a mat, the lower part of which is folded up over her legs; her skin still has flesh tones.",
-    "desc_zh": "第三幅画。她的身体在户外，赤身裸体，只裹着一块缠腰布，躺在垫子上，垫子的下半部分折叠在她的腿上；她的皮肤仍然是肤色。"
+    "desc_zh": "第三幅画。她的身体在户外，赤身裸体，只裹着一块缠腰布，躺在垫子上，垫子的下半部分折叠在她的腿上；她的皮肤仍然是肤色。",
+    "title_fr": "Scène 3 : La distension du corps",
+    "desc_fr": "Troisième peinture. La dépouille a été transportée en plein air et repose sur une natte, vêtue d'un simple pagne ; la peau conserve encore une carnation naturelle avant que ne commence le gonflement initial."
   },
   {
     "chapter": "4",
@@ -41,7 +47,9 @@
     "titleen": "The Body Subject to Exudation of Blood",
     "title_zh": "身体容易渗出血液",
     "descen": "The fourth painting. Putrefaction has set in and blood exudes from the body; her lower body is covered with a loincloth.",
-    "desc_zh": "第四幅画。身体开始腐烂，渗出血液；她的下半身裹着缠腰布。"
+    "desc_zh": "第四幅画。身体开始腐烂，渗出血液；她的下半身裹着缠腰布。",
+    "title_fr": "Scène 4 : L'exsudation du sang",
+    "desc_fr": "Quatrième peinture. La putréfaction s'installe et du sang suinte du corps ; seul le bas-ventre demeure couvert d'un linge."
   },
   {
     "chapter": "5",
@@ -52,7 +60,9 @@
     "titleen": "The Body in Advanced Putrefaction",
     "title_zh": "严重腐烂的身体",
     "descen": "The fifth painting. Her body is decaying in the advanced stages of putrefaction, the flesh breaking down and the form of her lifetime lost.",
-    "desc_zh": "第五幅画。她的身体正处于腐烂的晚期，肉体分解，失去了生前的形态。"
+    "desc_zh": "第五幅画。她的身体正处于腐烂的晚期，肉体分解，失去了生前的形态。",
+    "title_fr": "Scène 5 : La putréfaction avancée",
+    "desc_fr": "Cinquième peinture. La décomposition progresse et les chairs commencent à se désagréger ; les traits de son vivant s'effacent, révélant la réalité de l'impermanence."
   },
   {
     "chapter": "6",
@@ -63,7 +73,9 @@
     "titleen": "The Body Consumed by Birds and Animals",
     "title_zh": "鸟类和动物消耗的身体",
     "descen": "The sixth painting. The putrefying body has become carrion for scavenging birds and small animals.",
-    "desc_zh": "第六幅画。腐烂的尸体变成了鸟类和小动物的腐肉。"
+    "desc_zh": "第六幅画。腐烂的尸体变成了鸟类和小动物的腐肉。",
+    "title_fr": "Scène 6 : Le corps dévoré par les oiseaux et les bêtes",
+    "desc_fr": "Sixième peinture. Le cadavre en décomposition devient la pâture des oiseaux charognards et des petits animaux, invitant à méditer sur le cycle des renaissances et l'impermanence."
   },
   {
     "chapter": "7",
@@ -74,7 +86,9 @@
     "titleen": "The Body Reduced to a Skeleton",
     "title_zh": "身体只剩下骷髅",
     "descen": "The seventh painting. The flesh has almost all decayed, revealing the skeleton; there are wistaria flowers in blossom in the background.",
-    "desc_zh": "第七幅画。肉身几乎全部腐烂，露出了骨架；背景中有盛开的紫藤花。"
+    "desc_zh": "第七幅画。肉身几乎全部腐烂，露出了骨架；背景中有盛开的紫藤花。",
+    "title_fr": "Scène 7 : La réduction à l'état de squelette",
+    "desc_fr": "Septième peinture. Les chairs ont presque entièrement disparu, mettant à nu le squelette ; des glycines fleurissent à l'arrière-plan, opposant l'éclat de la vie à la mort."
   },
   {
     "chapter": "8",
@@ -85,7 +99,9 @@
     "titleen": "The Disjointed Bones",
     "title_zh": "脱节的骨头",
     "descen": "The eighth painting. Only a few fragments of bone — including the skull and fragments of rib, hand, and vertebrae — remain visible, scattered and losing their original form.",
-    "desc_zh": "第八幅画。只有少数骨头碎片——包括头骨和肋骨、手和椎骨的碎片——仍然可见，散落在各处，失去了原来的形状。"
+    "desc_zh": "第八幅画。只有少数骨头碎片——包括头骨和肋骨、手和椎骨的碎片——仍然可见，散落在各处，失去了原来的形状。",
+    "title_fr": "Scène 8 : Les ossements dispersés",
+    "desc_fr": "Huitième peinture. Il ne subsiste plus que quelques fragments épars — crâne, côtes, os de la main et vertèbres — dispersés et privés de toute forme humaine."
   },
   {
     "chapter": "9",
@@ -96,6 +112,8 @@
     "titleen": "The Memorial Structure",
     "title_zh": "纪念结构",
     "descen": "The final painting. The remains have vanished entirely; only a memorial structure remains, upon which her Buddhist death-name is inscribed in Sanskrit. The series closes with the Buddhist teaching of impermanence.",
-    "desc_zh": "最后的画。遗骸完全消失了；只剩下一座纪念建筑，上面用梵文刻着她的佛号。该系列以佛教的无常教义结束。"
+    "desc_zh": "最后的画。遗骸完全消失了；只剩下一座纪念建筑，上面用梵文刻着她的佛号。该系列以佛教的无常教义结束。",
+    "title_fr": "Scène 9 : Le monument funéraire",
+    "desc_fr": "Dernière peinture. Tout vestige corporel s'est évanoui ; il ne demeure qu'un stūpa funéraire en bois (sotoba) portant son nom posthume bouddhique en caractères sanskrits, concluant la série sur l'enseignement de l'impermanence universelle."
   }
 ]

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { toCloudinaryUploadRedirect } from "@/utils/cloudinaryUrl";
 
-const VALID_LOCALES = new Set(["ja", "en", "zh-Hans"]);
+const VALID_LOCALES = new Set(["ja", "en", "zh-Hans", "fr"]);
 const DEFAULT_LOCALE = "en";
 
 function resolveLocaleFromCookie(request: NextRequest): string | null {
@@ -14,6 +14,7 @@ function resolveLocaleFromAcceptLanguage(acceptLanguage: string): string {
     acceptLanguage.split(",")[0]?.split(";")[0]?.trim().toLowerCase() || "";
   if (preferred.startsWith("ja")) return "ja";
   if (preferred.startsWith("zh")) return "zh-Hans";
+  if (preferred.startsWith("fr")) return "fr";
   return DEFAULT_LOCALE;
 }
 

@@ -54,6 +54,15 @@ metadata:
   type_zh: 绘卷
   sourceImage_zh: 嘎木宗志 (ColBase)
   sourceAuthor_zh: 嘎木宗志 (ColBase)
+  title_fr: Gaki-zōshi (Rouleau des Esprits affamés, version Kawamoto)
+  desc_fr: Version de la famille Kawamoto du Gaki-zōshi (Rouleau des Esprits affamés),
+    conservée au Musée national de Tokyo. Cet emaki dépourvu de texte calligraphié
+    (kotobagaki) dépeint les tourments karmiques des divers esprits affamés décrits
+    dans le Sūtra du Recueil de la Loi authentique (Shōbōnenjo-kyō), intégrés au cœur
+    de scènes de la vie quotidienne de l'époque de Heian.
+  era_fr: Heian
+  type_fr: Emaki
+  sourceImage_fr: Gaki-zōshi (ColBase)
 scenes:
 - id: 1
   title: 欲色餓鬼
@@ -75,7 +84,13 @@ scenes:
 
       '
     desc_zh: 此场景描绘了《正法年书经》第 21 章中描述的伽马（好色的）饿鬼。卷轴上没有文字说明，所以这篇注释是根据经文写的。人类看不见的鬼魂出没于宴会和妓院，将超凡脱俗与平安生活的日常习俗融为一体。
+    desc_fr: Cette scène représente l'esprit affamé Kāma (de désir) décrit au chapitre
+      21 du Shōbōnenjo-kyō. Le rouleau étant dépourvu de textes calligraphiés, ce
+      commentaire s'appuie sur le sūtra. Invisibles aux yeux des humains, ces esprits
+      hantent les banquets et les courtisanes jouant du biwa, superposant l'au-delà
+      aux mœurs de l'époque de Heian.
   title_zh: 极力柿
+  title_fr: Esprit affamé de désir et de sensualité (Yokujiki Gaki)
 - id: 2
   title: 伺嬰児便飢餓
   titleen: Shieijiben Kiga
@@ -97,7 +112,14 @@ scenes:
 
       '
     desc_zh: 这是《正法年书经》第20章的“至荣事本饿鬼”，据说是失去孩子的母亲发誓来世成为夜叉的报应。鬼魂守护着分娩，等待着夺走婴儿的生命——这提醒人们，饿鬼道就在人类的身边。画中，一名僧人坐在产房旁，将幽灵般的世界与日常的分娩事件融为一体。
+    desc_fr: Il s'agit de l'esprit affamé Shieijiben du chapitre 20 du Shōbōnenjo-kyō,
+      châtiment d'une mère dont l'enfant nouveau-né fut tué et qui jura de renaître
+      en yakṣa pour se venger. Rôdant près de la couche d'accouchement pour ôter la
+      vie au nourrisson, il rappelle que le monde des esprits affamés côtoie l'existence
+      humaine. Un moine assis près de la chambre natale met en regard l'événement
+      humain de la naissance et la présence spectrale.
   title_zh: 志荣二本木贺
+  title_fr: Esprit affamé guettant les nouveau-nés (Shieijiben Gaki)
 - id: 3
   title: 伺便飢餓
   titleen: Shiben Kiga
@@ -119,7 +141,14 @@ scenes:
 
       '
     desc_zh: 这就是《正法年经》第十六章的十本饿鬼，是生前诈骗、抢劫别人的人的报应。它饱受饥饿和口渴的折磨，在厕所附近徘徊寻找人类排泄物。从其毛孔中燃烧的火焰象征着贪爱的业力。肚子肿胀的鬼魂在厕所里挤在人们旁边，这是卷轴将平安日常习俗与业力报应分层的一个很好的例子。
+    desc_fr: Cet esprit affamé du chapitre 16 du Shōbōnenjo-kyō incarne le châtiment
+      de ceux qui amassèrent des biens par la fraude et le pillage. Tourmentés par
+      la faim et la soif, ils errent près des latrines en quête d'excréments humains,
+      tandis que des flammes jaillissent de leurs pores, symbole du karma de la convoitise.
+      Ces spectres au ventre ballonné entourant des passants illustrent l'art du rouleau
+      à superposer mœurs quotidiennes et rétribution karmique.
   title_zh: 十本木贺
+  title_fr: Esprit affamé guettant les latrines (Shiben Gaki)
 - id: 4
   title: 疾行飢餓
   titleen: Shikko Kiga
@@ -141,7 +170,14 @@ scenes:
 
       '
     desc_zh: 这是《正法年书经》第十五章的阿比查拉（敏捷）饿鬼。一名僧人违背戒律，流浪村庄，贪图不义之财，会受到刹那行十万由旬的惩罚，但任何距离都不能满足他的饥饿。画中，墓丘和佛塔林立，鬼魂在尸体和白骨周围徘徊，呈现出令人毛骨悚然的景象。
+    desc_fr: 'Cet esprit affamé du chapitre 15 du Shōbōnenjo-kyō est le châtiment
+      d''un moine ayant rompu ses vœux pour parcourir les villages en quête de gains
+      frauduleux : condamné à courir cent mille yojana en un instant, il ne peut jamais
+      apaiser sa faim et se nourrit d''impuretés. La peinture déploie une scène sinistre
+      dans une lande parsemée de tertres funéraires et de stūpas, où les spectres
+      rôdent autour des cadavres et des ossements.'
   title_zh: 木贺四子
+  title_fr: Esprit affamé à la course fulgurante (Shikkō Gaki)
 - id: 5
   title: 食糞飢餓
   titleen: Shokufun Kiga
@@ -163,7 +199,14 @@ scenes:
 
       '
     desc_zh: 这就是《正法年书经》第四章的食屎饿鬼。那些吝啬、不施舍、或供养不洁食物给比丘的人，注定要吃人的排泄物，求而不得，饥肠辘辘。由于没有字幕，卷轴完全依赖于图像。鬼沉入泥水中，将污秽带入其口，毫不留情地观想生活不布施的业果。
+    desc_fr: 'Cet esprit affamé du chapitre 4 du Shōbōnenjo-kyō châtie ceux qui, par
+      avarice, refusèrent l''aumône ou offrirent des mets impurs aux moines : condamnés
+      à se nourrir d''immondices humains qu''ils peinent même à trouver, ils brûlent
+      d''une faim inextinguible. Sans texte explicatif, l''image seule parle : immergé
+      dans une mare boueuse, le spectre porte des souillures à sa bouche, illustrant
+      sans pitié les conséquences de l''avarice.'
   title_zh: 食粉木贺
+  title_fr: Esprit affamé mangeur d'immondices (Shokufun Gaki)
 - id: 6
   title: 曠野飢餓
   titleen: Koya Kiga
@@ -185,7 +228,14 @@ scenes:
 
       '
     desc_zh: 这是《正法年书经》第三十二章中的荒野饿鬼。那些在路上抢劫行人、毁坏树木和水源的人将被迫在平原上徘徊，忍饥挨饿。当他们靠近时，水就会消失，荆棘刺穿他们的脚，巨大的秃鹰啄食他们的眼睛。画中大鸟攻击倒在田野里的鬼魂，场面残酷而又可怜。
+    desc_fr: 'Cet esprit affamé du chapitre 32 du Shōbōnenjo-kyō est le sort des brigands
+      qui détroussaient les voyageurs et détruisaient forêts et points d''eau : brûlés
+      par le feu de la faim, ils errent dans les plaines arides. L''eau s''évanouit
+      dès qu''ils s''en approchent, les épines leur déchirent les pieds et de grands
+      rapaces leur crèvent les yeux. La peinture montre de grands oiseaux s''acharnant
+      sur un spectre effondré, scène à la fois cruelle et poignante.'
   title_zh: 木贺高也
+  title_fr: Esprit affamé des landes désertes (Kōya Gaki)
 - id: 7
   title: 食火炭飢餓
   titleen: Shokukatan Kiga
@@ -207,4 +257,11 @@ scenes:
 
       '
     desc_zh: 这就是《正法年书经》第 30 章的 Onkara-hasha（吃火炭）饿鬼。那些让囚犯挨饿和虐待的官员被谴责在墓地里吃火化尸体的燃烧的煤炭。没有字幕，故事纯粹通过图像序列来讲述。带着火焰的鬼魂和被火落入口中受苦的人出现在一个连续的场景中，安静而无情地描绘着火与饥饿的报应。
+    desc_fr: 'Cet esprit affamé du chapitre 30 du Shōbōnenjo-kyō châtie les geôliers
+      qui affamaient et maltraitaient leurs prisonniers : ils sont condamnés à errer
+      dans les cimetières pour se nourrir des braises ardentes des bûchers funéraires.
+      Sans légende écrite, la continuité picturale porte seule le récit : spectres
+      brandissant des flammes ou recevant des escarbilles dans la bouche composent
+      une fresque implacable du supplice du feu et de la faim.'
   title_zh: 食化弹木贺
+  title_fr: Esprit affamé mangeur de braises (Shokukatan Gaki)

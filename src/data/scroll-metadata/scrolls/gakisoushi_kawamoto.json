@@ -21,32 +21,27 @@
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism",
-      "name_zh": "佛教"
+      "slug": "buddhism"
     },
     {
       "name": "鬼",
       "id": "demon",
-      "slug": "demon",
-      "name_zh": "鬼"
+      "slug": "demon"
     },
     {
       "name": "巫女",
       "id": "shrinemaiden",
-      "slug": "shrinemaiden",
-      "name_zh": "巫女"
+      "slug": "shrinemaiden"
     },
     {
       "name": "双六",
       "id": "sugoroku",
-      "slug": "sugoroku",
-      "name_zh": "双六"
+      "slug": "sugoroku"
     },
     {
       "name": "出産",
       "id": "childbirth",
-      "slug": "childbirth",
-      "name_zh": "出产"
+      "slug": "childbirth"
     }
   ],
   "kotobagaki": true,
@@ -78,7 +73,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_01__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_01__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 2978
@@ -96,7 +91,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_02__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_02__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_02__01",
       "srcHeight": 1080,
       "srcWidth": 1950
@@ -114,7 +109,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_03__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_03__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 1970
@@ -132,7 +127,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_04__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_04__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_04__01",
       "srcHeight": 1080,
       "srcWidth": 1976
@@ -150,7 +145,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_05__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_05__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_05__01",
       "srcHeight": 1080,
       "srcWidth": 1932
@@ -168,7 +163,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_06__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_06__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_06__01",
       "srcHeight": 1080,
       "srcWidth": 976
@@ -186,7 +181,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudinary",
-      "src": "emakimono/gakisoushi-kawamoto__gakisoushi-kawamoto_1_07__01.jpg",
+      "src": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_07__01.webp",
       "name": "gakisoushi-kawamoto__gakisoushi-kawamoto_1_07__01",
       "srcHeight": 1080,
       "srcWidth": 4922
@@ -199,5 +194,10 @@
   "type_zh": "绘卷",
   "sourceImage_zh": "嘎木宗志 (ColBase)",
   "sourceAuthor_zh": "嘎木宗志 (ColBase)",
+  "title_fr": "Gaki-zōshi (Rouleau des Esprits affamés, version Kawamoto)",
+  "desc_fr": "Version de la famille Kawamoto du Gaki-zōshi (Rouleau des Esprits affamés), conservée au Musée national de Tokyo. Cet emaki dépourvu de texte calligraphié (kotobagaki) dépeint les tourments karmiques des divers esprits affamés décrits dans le Sūtra du Recueil de la Loi authentique (Shōbōnenjo-kyō), intégrés au cœur de scènes de la vie quotidienne de l'époque de Heian.",
+  "era_fr": "Heian",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Gaki-zōshi (ColBase)",
   "publishedAt": "2026-12-04"
 }

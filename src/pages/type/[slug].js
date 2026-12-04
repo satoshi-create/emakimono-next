@@ -7,32 +7,30 @@ import {
   default as enData,
   default as jaData,
 } from "@/data/scroll-metadata";
-import { removeNestedEmakisObj, typeItem } from "@/utils/func";
+import { removeNestedEmakisObj } from "@/utils/func";
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { useRouter } from "next/router";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from "next-i18next";
 
-const Type = ({ name, nameen, posts, slug }) => {
+const Type = ({ taxonomyMeta, posts, slug }) => {
   const { locale } = useRouter();
-  const tPageDesc =
-    locale === "en"
-      ? `This is the ${nameen} list page.This site pursues the enjoyment of picture scrolls by scrolling from right to left!`
-      : `${name}一覧のページです。縦書き、横スクロールで、絵巻物本来の見方を楽しむことを追求しているサイトです。`;
+  const { t } = useTranslation("common");
+  const name = getLocalizedField(taxonomyMeta, "type", locale);
+  const pageTitle = t("taxonomy.typeGalleryTitle", { name });
+  const pageDesc = t("taxonomy.typePageDesc", { name });
 
   return (
     <>
-      <Head
-        pagetitle={locale === "en" ? `${nameen} gallary` : `${name}一覧`}
-        pageDesc={tPageDesc}
-      />
+      <Head pagetitle={pageTitle} pageDesc={pageDesc} />
       <Header />
-      <Breadcrumbs name={locale === "en" ? nameen : name} />
+      <Breadcrumbs name={name} />
       <CardA
         emakis={posts}
         columns={"three"}
         sectionname={"recommend"}
-        sectiontitle={locale === "en" ? `${nameen} gallary` : `${name}一覧`}
-        sectiontitleen={locale === "en" ? `${name}一覧` : `List of ${nameen}`}
+        sectiontitle={pageTitle}
       />
       <Footer />
     </>
@@ -47,7 +45,7 @@ export const getStaticPaths = async (context) => {
 
   const validSlugs = [
     ...new Set(
-      typeItem(tEmakisData)
+      tEmakisData
         .map(({ typeen }) => typeen)
         .filter((slug) => typeof slug === "string" && slug.trim().length > 0)
         .map((slug) => slug.trim())
@@ -65,9 +63,13 @@ export const getStaticProps = async (context) => {
   const { locale, locales } = context;
   const tEmakisData = locale === "en" ? enData : jaData;
 
-  const typeObj = typeItem(tEmakisData).find(
-    ({ typeen }) => typeen === catslug
-  );
+  const sample = tEmakisData.find(({ typeen }) => typeen === catslug) || {};
+  const taxonomyMeta = {
+    type: sample.type,
+    typeen: sample.typeen,
+    type_zh: sample.type_zh,
+    type_fr: sample.type_fr,
+  };
   const removeNestedArrayObj = tEmakisData.map((item) => {
     return removeNestedEmakisObj(item);
   });
@@ -78,8 +80,7 @@ export const getStaticProps = async (context) => {
   return {
     props: {
       ...(await serverSideTranslations(locale, ["common"])),
-      name: typeObj.type,
-      nameen: typeObj.typeen,
+      taxonomyMeta,
       posts: filterdEmakisData,
       slug: catslug,
     },

@@ -232,5 +232,12 @@
   "sourceAuthor_zh": "国立国会图书馆",
   "sourceAuthor": "国立国会図書館",
   "sourceCollection": "亥-106",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_fr": "Hyakki Yagyō Emaki (La Parade nocturne des cent démons, version NDL A)",
+  "desc_fr": "Rouleau de la Parade nocturne des cent démons (Hyakki Yagyō Emaki) conservé à la Bibliothèque nationale de la Diète (sans kotobagaki). Appartenant à la lignée du manuscrit de Shinju-an de l'époque de Muromachi tout en conservant une séquence iconographique canonique identique à la version B du Nichibunken, ce rouleau dépeint le cortège fantastique de démons et d'objets animés (tsukumogami) — menés par un spectre coiffé d'un bonnet et armé d'une hallebarde, suivis d'apparitions de dames de cour, de coffres anciens, d'instruments de musique et d'objets rituels — jusqu'à leur débandade devant une boule de feu écarlate.",
+  "author_fr": "Attribué à Tosa Mitsushige",
+  "era_fr": "Edo",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Collections numériques de la Bibliothèque nationale de la Diète",
+  "sourceAuthor_fr": "Bibliothèque nationale de la Diète"
 }

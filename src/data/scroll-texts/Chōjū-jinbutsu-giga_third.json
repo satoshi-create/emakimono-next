@@ -14,7 +14,9 @@
     "desc": "囲碁は中国で発達した盤上遊戯で、日本には奈良時代以前に伝わったとされます。貴族の間では教養の一つとして重んじられ、宮中にも碁の名手がいました。対局する人々の姿は、静かな勝負の駆け引きをユーモラスに描き出しています。",
     "descen": "Go developed in China and reached Japan before the Nara period, where it was prized among aristocrats as a mark of cultivation, with famous players at court. The players' concentrated play renders the quiet tension of the game with gentle humor.",
     "title_zh": "围棋——古棋盘上之智略",
-    "desc_zh": "围棋在中国发展，据信奈良以前传入日本，贵族以之为修养，宫中有棋名手。对局者凝神落子，以温和幽默写出静寂胜负之推敲。"
+    "desc_zh": "围棋在中国发展，据信奈良以前传入日本，贵族以之为修养，宫中有棋名手。对局者凝神落子，以温和幽默写出静寂胜负之推敲。",
+    "title_fr": "Le jeu de go, ancienne bataille stratégique",
+    "desc_fr": "Introduit de Chine avant l'époque de Nara et cultivé comme un art noble à la cour, le go réunit ici des joueurs concentrés dont les attitudes restituent avec humour la tension silencieuse de la partie."
   },
   {
     "chapter": "2",
@@ -32,7 +34,9 @@
     "desc": "双六はさいころの目で駒を進める遊戯で、運を左右に振り分ける面白さから広く親しまれました。宮廷では賭け事としても行われ、時に興行や儀礼にも結びつきました。運命という概念を遊びにした双六は、絵巻の時代から続く大衆娯楽の代表といえます。",
     "descen": "Sugoroku is a dice game in which pieces advance by the roll of the die, beloved for the thrill of chance. At court it was also played as gambling and was occasionally tied to performances and ceremonies. A game that turns fate into play, sugoroku was a leading pastime from the scroll's era onward.",
     "title_zh": "双六——命运与福运之道",
-    "desc_zh": "双六以骰子目数行棋，因赌运之刺激而广受欢迎。宫中亦作赌戏，有时与演出、仪礼相连。将命运化为游戏，为自绘卷时代延续的大众娱乐代表。"
+    "desc_zh": "双六以骰子目数行棋，因赌运之刺激而广受欢迎。宫中亦作赌戏，有时与演出、仪礼相连。将命运化为游戏，为自绘卷时代延续的大众娱乐代表。",
+    "title_fr": "Le sugoroku, chemin du hasard et de la fortune",
+    "desc_fr": "Jeu de plateau à dés très prisé à la cour comme dans le peuple, où chaque lancer décide du sort des pions dans une atmosphère animée."
   },
   {
     "chapter": "3",
@@ -49,7 +53,9 @@
     "desc": "将棋は駒を動かして相手の王を取る盤上遊戯で、もともとは軍略の訓練に由来するとされます。平安時代にはすでに貴族の間で行われていたことが、この絵巻の存在からもうかがえます。盤上の攻防に夢中になる人々の様子は、勝負の熱中ぶりをそのまま伝えています。",
     "descen": "Shogi, a board game in which pieces are moved to capture the opponent's king, is thought to derive from military strategy training. This scroll shows that it was already played among aristocrats in the Heian period. The players absorbed in the game display the intensity of the contest vividly.",
     "title_zh": "将棋——将军们的战略棋盘",
-    "desc_zh": "将棋为动子取对方王之盘戏，或源于军略训练。本卷存在显示平安贵族已玩将棋。沉迷攻防者如实传达胜负之热切。"
+    "desc_zh": "将棋为动子取对方王之盘戏，或源于军略训练。本卷存在显示平安贵族已玩将棋。沉迷攻防者如实传达胜负之热切。",
+    "title_fr": "Le shōgi, échiquier tactique des généraux",
+    "desc_fr": "Jeu de stratégie issu de l'art militaire déjà pratiqué par l'aristocratie de Heian, montrant l'ardeur des joueurs absorbés par la capture du roi adverse."
   },
   {
     "chapter": "4",
@@ -67,7 +73,9 @@
     "desc": "耳引きは二人が向かい合い、相手の耳を引いて体を動かした方の勝ちとする競技です。平安時代の宮廷や寺社の祭りで行われた庶民的な力比べで、文献に記録が残っています。苦悶の表情に、当時の遊びの素朴な活気が込められています。",
     "descen": "In the ear-pulling contest, two opponents pull each other's ears until one is forced to move. This folk test of strength was held at court and temple festivals in the Heian period and is recorded in contemporary documents. The pained expressions carry the plain vitality of the era's pastimes.",
     "title_zh": "拽耳——比力之竞技",
-    "desc_zh": "拽耳为二人相对互拉耳朵，迫使对方移动者为胜。平安宫廷与寺社祭典中的民俗比力，文献有载。苦痛表情中蕴含当时游戏之朴野活力。"
+    "desc_zh": "拽耳为二人相对互拉耳朵，迫使对方移动者为胜。平安宫廷与寺社祭典中的民俗比力，文献有载。苦痛表情中蕴含当时游戏之朴野活力。",
+    "title_fr": "Le tirage d'oreilles, épreuve de force",
+    "desc_fr": "Deux adversaires se tirent mutuellement l'oreille jusqu'à faire céder l'autre lors d'un jeu d'adresse populaire des fêtes de sanctuaires."
   },
   {
     "chapter": "5",
@@ -85,7 +93,9 @@
     "desc": "首引きは腕や首の力で相手を引きずる競技で、祭りの余興として行われました。勝負の行方には筋肉の強さだけでなく、体勢や根気も大きく影響します。絵巻は、ひたすら踏ん張る姿を描くことで、単純な競技の笑いと緊張を巧みに表現しています。",
     "descen": "Neck-pulling is a contest of pulling the opponent by strength of arms and neck, performed as festival entertainment. Victory depends not only on muscle but also on stance and endurance. The scroll captures both the comedy and tension of two people straining against each other.",
     "title_zh": "拽颈——忍耐之试炼",
-    "desc_zh": "拽颈以臂颈之力拖拉对手，为祭典余兴。胜负不单在筋力，亦恃体势与韧性。绘卷专描咬牙坚撑之姿，巧表单纯竞技的笑与紧张。"
+    "desc_zh": "拽颈以臂颈之力拖拉对手，为祭典余兴。胜负不单在筋力，亦恃体势与韧性。绘卷专描咬牙坚撑之姿，巧表单纯竞技的笑与紧张。",
+    "title_fr": "Le tirage de cou, épreuve d'endurance",
+    "desc_fr": "Divertissement festif où deux concurrents s'arc-boutent pour entraîner l'adversaire à la force de la nuque et des bras."
   },
   {
     "chapter": "6",
@@ -102,7 +112,9 @@
     "desc": "目比べ（めくらべ）は先に笑ったり目をそらしたりした方が負けという、精神力を試す遊びです。一見静かな遊びながら、我慢の限界を探る緊張感があります。じっと見つめ合う姿の描写は、表情豊かな人物たちの画力を最もストレートに示しています。",
     "descen": "The staring contest, where the first to laugh or look away loses, tests mental endurance. Though outwardly still, it carries the tension of probing the limit of one's patience. The unbroken gaze is a direct showcase of the scroll's expressive character drawing.",
     "title_zh": "对目——精神力之较量",
-    "desc_zh": "对目（瞪眼）为先笑或先移目者负，考验精神耐力。外表静默却充满探测忍耐极限的张力。对视描写最直白展现人物表情之画力。"
+    "desc_zh": "对目（瞪眼）为先笑或先移目者负，考验精神耐力。外表静默却充满探测忍耐极限的张力。对视描写最直白展现人物表情之画力。",
+    "title_fr": "Le concours de regards sans ciller",
+    "desc_fr": "Épreuve de maîtrise de soi où le premier qui rit ou détourne les yeux a perdu — prétexte à une étude expressive des visages."
   },
   {
     "chapter": "7",
@@ -120,7 +132,9 @@
     "desc": "腰引きは相手の帯や腰の部分をつかんで引っ張り、体勢を崩した方が負けとなる競技です。相撲のような立ち合いと、純粋な力の勝負が組み合わさっています。この絵巻にはこうした力比べの遊びが多く描かれており、当時の民衆の娯楽の広がりをうかがわせます。",
     "descen": "In the hip-pulling contest, opponents grasp each other's belts and pull until one loses balance. It combines the clash of sumo with a pure test of strength. This volume depicts many such contests, revealing the breadth of popular entertainment at the time.",
     "title_zh": "拽腰——意气之技艺",
-    "desc_zh": "拽腰为互抓腰带相拉，失衡者为负。兼有相扑式对峙与纯力量胜负。本卷多见此类比力游戏，可见当时民间娱乐之广。"
+    "desc_zh": "拽腰为互抓腰带相拉，失衡者为负。兼有相扑式对峙与纯力量胜负。本卷多见此类比力游戏，可见当时民间娱乐之广。",
+    "title_fr": "La lutte à la ceinture (koshibiki)",
+    "desc_fr": "Saisissant la ceinture de l'adversaire pour lui faire perdre l'équilibre, cette épreuve allie technique du sumo et pure vigueur physique."
   },
   {
     "chapter": "8",
@@ -138,7 +152,9 @@
     "desc": "闘鶏は、二羽の雄鶏を戦わせる行事で、宮中や神社の祭礼で行われました。戦いに備えて鶏を育てる人も現れ、その熱狂は貴族にも広がりました。この段は、鶏同士の躍動感と、それを見守る観客たちの熱気をいきいきと描いています。",
     "descen": "Cockfighting, in which two roosters are pitted against each other, was held at court and shrine festivals. Dedicated breeders emerged, and the craze spread even to aristocrats. This scene vividly captures the roosters' dynamism and the excitement of the crowd around them.",
     "title_zh": "斗鸡——仪礼之搏鸡",
-    "desc_zh": "斗鸡使二雄鸡相斗，于宫中神社祭礼举行。备戏鸡而养者出现，狂热亦及贵族。此段生动写出斗鸡动感与围观之热烈。"
+    "desc_zh": "斗鸡使二雄鸡相斗，于宫中神社祭礼举行。备戏鸡而养者出现，狂热亦及贵族。此段生动写出斗鸡动感与围观之热烈。",
+    "title_fr": "Les combats rituels de coqs",
+    "desc_fr": "Pratiqués à la cour et lors des fêtes de sanctuaires, ces combats de coqs suscitent ici l'enthousiasme fébrile des spectateurs."
   },
   {
     "chapter": "9",
@@ -156,7 +172,9 @@
     "desc": "闘犬も祭礼の余興として行われ、地方によっては豊作祈願などの意味を帯びました。犬はもともと狩猟に使われていましたが、その闘争心を娯楽に転用したものです。絵巻に描かれた闘犬は、動物の力を祭りの中で祝う当時の風習を伝えています。",
     "descen": "Dog fighting was also performed as festival entertainment and sometimes carried wishes for good harvests. Dogs, originally used for hunting, had their fighting spirit turned to amusement. The scene records a custom in which animal strength was celebrated within festivals.",
     "title_zh": "斗犬——神事中的犬斗",
-    "desc_zh": "斗犬亦为祭礼余兴，一些地方具祈丰之意。犬本用于狩猎，其斗性转为娱乐。绘卷中的斗犬传达当时于祭典中庆祝动物之力的风俗。"
+    "desc_zh": "斗犬亦为祭礼余兴，一些地方具祈丰之意。犬本用于狩猎，其斗性转为娱乐。绘卷中的斗犬传达当时于祭典中庆祝动物之力的风俗。",
+    "title_fr": "Les combats rituels de chiens",
+    "desc_fr": "Autre divertissement festif parfois associé aux prières pour de bonnes récoltes, mettant en scène la fougue des chiens de chasse."
   },
   {
     "chapter": "10",
@@ -174,7 +192,9 @@
     "desc": "競馬（くらべうま）は宮廷の行事で、貴族たちが馬の速さを競う見せ場でした。この段では、それを猿たちが行うという見立てで、真剣な競技が喜劇に変わっています。走る馬の姿勢や毛流れの表現には、画家の観察力が発揮されています。",
     "descen": "Horse racing was a court event in which nobles competed for speed, a highlight of the calendar. Here the monkeys stage their own version, turning a serious competition into comedy. The galloping postures and flowing manes display the artist's powers of observation.",
     "title_zh": "猿们的赛马祭",
-    "desc_zh": "赛马（竞马）为宫廷行事，贵族竞马速为观场要目。此段以猿扮演，使严肃竞技化为喜剧。奔马姿态与鬃毛流向显示画家观察力。"
+    "desc_zh": "赛马（竞马）为宫廷行事，贵族竞马速为观场要目。此段以猿扮演，使严肃竞技化为喜剧。奔马姿态与鬃毛流向显示画家观察力。",
+    "title_fr": "Le grand tournoi hippique des singes",
+    "desc_fr": "Transposition comique des courses de chevaux de la cour impériale (kurabeuma), où des singes lancent leurs montures au galop."
   },
   {
     "chapter": "11",
@@ -192,7 +212,9 @@
     "desc": "祭囃子は神事や祭礼で奏でられる音楽で、笛・太鼓・鉦（かね）などで構成されます。山車に乗って街を巡る形態は、後の祭礼文化へとつながります。動物たちの奏楽の姿は、神と人とが共に祝う祭りの原風景を思わせます。",
     "descen": "Festival music, played on flutes, drums, and gongs, accompanied Shinto rites and festivals. Floats carrying musicians through the streets connect directly to later festival culture. The animals' performance evokes the primal image of gods and people celebrating together.",
     "title_zh": "装饰花车之祭乐演奏者",
-    "desc_zh": "祭乐于神事祭礼演奏，笛鼓钲等组成。乘花车巡行之形与后世祭礼文化相连。动物奏乐之姿令人想起神人共贺之祭的原风景。"
+    "desc_zh": "祭乐于神事祭礼演奏，笛鼓钲等组成。乘花车巡行之形与后世祭礼文化相连。动物奏乐之姿令人想起神人共贺之祭的原风景。",
+    "title_fr": "Les musiciens sacrés du char de procession",
+    "desc_fr": "Flûtes, tambours et gongs accompagnent le défilé d'un char festif, évoquant l'origine des musiques rituelles matsuri-bayashi."
   },
   {
     "chapter": "12",
@@ -210,7 +232,9 @@
     "desc": "蹴鞠は貴族の間で行われた遊戯で、革の鞠を足で蹴って落とさないよう回し合うものです。勝ち負けよりも、いかに美しく鞠を続けられるかが重視されました。動物たちがその優雅な作法をまねる姿は、貴族文化への憧れをユーモラスに描き出しています。",
     "descen": "Kemari was a pastime of the nobility in which players keep a leather ball aloft with their feet. Grace mattered more than winning. The animals mimicking the elegant etiquette of the game humorously reflect the allure of aristocratic culture.",
     "title_zh": "猿与蛙之高雅蹴鞠",
-    "desc_zh": "蹴鞠为贵族以足颠皮球不落之戏，重美感胜于输赢。动物模仿其优雅礼法，幽默反映对贵族文化的向往。"
+    "desc_zh": "蹴鞠为贵族以足颠皮球不落之戏，重美感胜于输赢。动物模仿其优雅礼法，幽默反映对贵族文化的向往。",
+    "title_fr": "La noble partie de kemari entre singe et grenouille",
+    "desc_fr": "Imitant avec grâce l'étiquette du jeu de balle aristocratique kemari, singe et grenouille maintiennent le ballon de cuir dans les airs."
   },
   {
     "chapter": "13",
@@ -228,7 +252,9 @@
     "desc": "験くらべは、呪術や超常の力の優劣を競うことで、寺社の説話や物語によく登場します。この段では、その神秘的な勝負を動物たちが演じることで、神話と滑稽が交錯しています。絵巻の全体を通じて、こうした「神聖なものを笑いに変える」視線が一貫しています。",
     "descen": "A contest of mystical powers, trials of supernatural ability appear frequently in temple legends and tales. Here the animals perform such a mysterious duel, weaving myth together with comedy. Throughout the scroll, this gaze that turns the sacred into laughter remains consistent.",
     "title_zh": "猿与蛙之神秘验力比试",
-    "desc_zh": "验力比试为咒术、超常力之优劣竞赛，常见于寺社缘起与物语。动物演绎神秘胜负，使神话与滑稽交织。全卷一贯将神圣化为笑之视点。"
+    "desc_zh": "验力比试为咒术、超常力之优劣竞赛，常见于寺社缘起与物语。动物演绎神秘胜负，使神话与滑稽交织。全卷一贯将神圣化为笑之视点。",
+    "title_fr": "Le duel magique entre singe et grenouille",
+    "desc_fr": "Parodie pleine d'esprit des joutes de pouvoirs surnaturels fréquentes dans les légendes de temples et récits édifiants."
   },
   {
     "chapter": "14",
@@ -246,6 +272,8 @@
     "desc": "蛇は脱皮を繰り返して生まれ変わることから、再生や不死の象徴とされてきました。また水の神や豊穣の神として祀られることも多く、その出現は吉兆として語られることがありました。この段で蛇が登場することで、前段までの祝祭の物語に神話的な深みが加わります。",
     "descen": "Because it sheds its skin and is reborn, the serpent has long symbolized renewal and immortality. It was also worshipped as a deity of water and fertility, and its appearance was often narrated as an auspicious omen. The serpent's arrival here lends a mythic depth to the festive narrative that precedes it.",
     "title_zh": "吉兆之蛇显现",
-    "desc_zh": "蛇因蜕皮再生象征不死与复生，亦常祀为水神、丰穰神，出现或被述为吉兆。蛇登场为前段祝祭叙事增添神话深度。"
+    "desc_zh": "蛇因蜕皮再生象征不死与复生，亦常祀为水神、丰穰神，出现或被述为吉兆。蛇登场为前段祝祭叙事增添神话深度。",
+    "title_fr": "L'apparition propice du serpent",
+    "desc_fr": "Symbole de renouveau par sa mue et divinité des eaux et de la fertilité, le serpent clôt le rouleau sur une note mythique et faste."
   }
 ]

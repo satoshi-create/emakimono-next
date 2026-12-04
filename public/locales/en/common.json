@@ -1,4 +1,14 @@
 {
+  "breadcrumbs": {
+    "home": "Home"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "{{name}} Gallery",
+    "typePageDesc": "Browse {{name}} works with horizontal scrolling.",
+    "eraGalleryTitle": "{{name}} Period Scrolls",
+    "eraPageDesc": "Explore picture scrolls from the {{name}} period with horizontal scrolling.",
+    "authorGalleryTitle": "Works by {{name}}"
+  },
   "search": "Search",
   "source": "Source",
   "sourceAttribution": {
@@ -269,7 +279,8 @@
       "desc": "Emaki are meant to be unrolled and followed — not read like a book. From satire and hell scrolls to kusōzu, explore Heian–Kamakura picture scrolls scene by scene with horizontal scrolling."
     },
     "keywords": {
-      "sectionTitle": "Keywords"
+      "sectionTitle": "Keywords",
+      "viewAll": "View All Keywords"
     },
     "jsonLd": {
       "hubs": {
@@ -297,7 +308,9 @@
       "published": "{{month}} {{year}}",
       "eraPeriod": "{{era}} period",
       "typeEmaki": "Emaki",
-      "typeByobu": "Byobu"
+      "typeByobu": "Byobu",
+      "prevWork": "Previous work",
+      "nextWork": "Next work"
     }
   },
   "hubIndex": {
@@ -1016,6 +1029,31 @@
     "zhHans": {
       "short": "简体",
       "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
     }
+  },
+  "rank": {
+    "badge": "#{{rank}}"
+  },
+  "list": {
+    "viewMode": "View mode",
+    "cards": "Cards",
+    "list": "List",
+    "sortAndFilterAria": "Sort and filter emaki list",
+    "sort": "Sort",
+    "sortOrderAria": "Sort order",
+    "newest": "Newest",
+    "byViews": "By views",
+    "era": "Era",
+    "eraFilterAria": "Era filter",
+    "allEras": "All eras",
+    "workCount": "{{count}} works",
+    "paginationAria": "Emaki list pagination",
+    "prev": "Prev",
+    "next": "Next",
+    "pageStatus": "Page {{page}} of {{totalPages}} ({{total}} works)"
   }
 }

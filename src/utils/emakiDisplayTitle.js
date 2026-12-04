@@ -43,6 +43,15 @@ export function getLocalizedSpotName(spot, locale) {
       ""
     );
   }
+  if (locale === "fr") {
+    return (
+      spot.name_fr ||
+      spot.nameen ||
+      spot.name_en ||
+      spot.name ||
+      ""
+    );
+  }
   return spot.nameen || spot.name_en || spot.name || "";
 }
 
@@ -91,6 +100,15 @@ export function getLocalizedField(item, baseKey, locale) {
       ""
     );
   }
+  if (locale === "fr") {
+    return (
+      item[`${baseKey}_fr`] ||
+      item[`${baseKey}_en`] ||
+      item[`${baseKey}en`] ||
+      item[baseKey] ||
+      ""
+    );
+  }
   return item[`${baseKey}_en`] || item[`${baseKey}en`] || item[baseKey] || "";
 }
 
@@ -112,6 +130,15 @@ export function emakiDisplayTitle(data, locale) {
       data.title_zhHans ||
       data.title_zh ||
       data.titlezh ||
+      data.title_en ||
+      data.titleen ||
+      data.title ||
+      ""
+    );
+  }
+  if (locale === "fr") {
+    return (
+      data.title_fr ||
       data.title_en ||
       data.titleen ||
       data.title ||

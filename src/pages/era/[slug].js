@@ -13,7 +13,8 @@ import {
   default as enData,
   default as jaData,
 } from "@/data/scroll-metadata";
-import { eraItem, removeNestedEmakisObj } from "@/utils/func";
+import { removeNestedEmakisObj } from "@/utils/func";
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { getLiveSlugs } from "@/utils/getLiveSlugs";
 import { useRouter } from "next/router";
@@ -21,32 +22,24 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
 
 const Emaki = ({
-  name,
-  nameen,
+  taxonomyMeta,
   posts,
   slug,
   liveSlugs,
-  timelineEraName,
   hasTimeline,
 }) => {
   const { locale } = useRouter();
   const { t } = useTranslation("common");
-  const tPageDesc =
-    locale === "en"
-      ? `You can enjoy all the scenes of the ${nameen} Period in vertical and right to left scrolling mode.`
-      : `${name}時代に描かれた絵巻物を、縦書き、横スクロールで楽しむことができます。`;
+  const name = getLocalizedField(taxonomyMeta, "era", locale);
+  const pageTitle = t("taxonomy.eraGalleryTitle", { name });
+  const pageDesc = t("taxonomy.eraPageDesc", { name });
+  const timelineEraName = name;
+
   return (
     <>
-      <Head
-        pagetitle={
-          locale === "en"
-            ? `Picture scrolls from the ${nameen} Period`
-            : `${name}時代の作品`
-        }
-        pageDesc={tPageDesc}
-      />
+      <Head pagetitle={pageTitle} pageDesc={pageDesc} />
       <Header slug={`era/${slug}`} />
-      <Breadcrumbs name={locale === "en" ? `${nameen} Period` : name} />
+      <Breadcrumbs name={name} />
       {hasTimeline && (
         <section className="section-grid section-padding">
           <Title
@@ -60,16 +53,7 @@ const Emaki = ({
         columns={"three"}
         sectionname={"recommend"}
         pagetitle={name}
-        sectiontitle={
-          locale === "en"
-            ? `Picture scrolls from the ${nameen} Period`
-            : `${name}時代の作品`
-        }
-        sectiontitleen={
-          locale === "en"
-            ? `${name}時代の作品`
-            : `Picture scrolls from the ${nameen} Period`
-        }
+        sectiontitle={pageTitle}
       />
       <Footer />
     </>
@@ -83,7 +67,7 @@ export const getStaticPaths = async (context) => {
   const tEmakisData = locale === "en" ? enData : jaData;
   const slugs = [
     ...new Set(
-      eraItem(tEmakisData)
+      tEmakisData
         .map(({ eraen }) => eraen)
         .filter(
           (slug) => typeof slug === "string" && slug.trim().length > 0
@@ -102,7 +86,13 @@ export const getStaticProps = async (context) => {
   const { locale, locales } = context;
   const tEmakisData = locale === "en" ? enData : jaData;
 
-  const eraObj = eraItem(tEmakisData).find(({ eraen }) => eraen === eraslug);
+  const sample = tEmakisData.find(({ eraen }) => eraen === eraslug) || {};
+  const taxonomyMeta = {
+    era: sample.era,
+    eraen: sample.eraen,
+    era_zh: sample.era_zh,
+    era_fr: sample.era_fr,
+  };
   const removeNestedArrayObj = tEmakisData.map((item) => {
     return removeNestedEmakisObj(item);
   });
@@ -117,12 +107,10 @@ export const getStaticProps = async (context) => {
   return {
     props: {
       ...(await serverSideTranslations(locale, ["common"])),
-      name: eraObj.era,
-      nameen: eraObj.eraen,
+      taxonomyMeta,
       posts: filterdEmakisData,
       slug: eraslug,
       liveSlugs: getLiveSlugs(tEmakisData),
-      timelineEraName: matchedTimelineEra?.era || eraObj.era,
       hasTimeline: Boolean(matchedTimelineEra),
     },
   };

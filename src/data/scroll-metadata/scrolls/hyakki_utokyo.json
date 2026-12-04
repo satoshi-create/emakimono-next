@@ -205,5 +205,12 @@
   "sourceAuthor_zh": "东京大学总图书馆",
   "sourceAuthor": "東京大学総合図書館",
   "sourceCollection": "A00:6275",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_fr": "Hyakki Yagyō Zu (La Parade nocturne des cent démons, version Université de Tokyo)",
+  "desc_fr": "Hyakki Yagyō Zu conservé à la Bibliothèque générale de l'Université de Tokyo. Copie exécutée à l'époque d'Edo par Kageyama Gen Kōchō d'après Tosa Yukihide, illustrant le défilé nocturne des yōkai et des tsukumogami (objets anciens animés), qui se dissipe au lever du soleil dans la scène finale.",
+  "author_fr": "Tosa Yukihide (copie de Kageyama Gen Kōchō)",
+  "era_fr": "Edo",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Portail des archives numériques de l'Université de Tokyo",
+  "sourceAuthor_fr": "Bibliothèque générale de l'Université de Tokyo"
 }

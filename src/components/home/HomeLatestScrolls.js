@@ -207,12 +207,17 @@ const HomeLatestScrolls = () => {
                       <span className={styles.era}>
                         {locale === "zh-Hans"
                           ? item.era_zh || `${item.era}时代`
-                          : t("home.latest.eraPeriod", {
-                              era:
-                                locale === "ja"
-                                  ? item.era
-                                  : item.eraen || item.era,
-                            })}
+                          : locale === "fr"
+                            ? item.era_fr ||
+                              t("home.latest.eraPeriod", {
+                                era: item.eraen || item.era,
+                              })
+                            : t("home.latest.eraPeriod", {
+                                era:
+                                  locale === "ja"
+                                    ? item.era
+                                    : item.eraen || item.era,
+                              })}
                       </span>
                       <span
                         className={

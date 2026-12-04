@@ -1,4 +1,14 @@
 {
+  "breadcrumbs": {
+    "home": "首页"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "{{name}}一览",
+    "typePageDesc": "{{name}}作品列表页面，支持横向滚动欣赏。",
+    "eraGalleryTitle": "{{name}}时代绘卷一览",
+    "eraPageDesc": "{{name}}时代绘卷列表页面，支持横向滚动欣赏。",
+    "authorGalleryTitle": "{{name}}作品一览"
+  },
   "search": "搜索",
   "source": "来源",
   "sourceAttribution": {
@@ -269,7 +279,8 @@
       "desc": "绘卷本意是展开追随，而非像书一样阅读。从讽刺、地狱绘卷到九相图，以横向滚动逐场景欣赏平安至镰仓作品。"
     },
     "keywords": {
-      "sectionTitle": "关键词一览"
+      "sectionTitle": "关键词一览",
+      "viewAll": "查看全部关键词"
     },
     "jsonLd": {
       "hubs": {
@@ -297,7 +308,9 @@
       "published": "{{year}}年{{month}}月公开",
       "eraPeriod": "{{era}}时代",
       "typeEmaki": "绘卷",
-      "typeByobu": "屏风"
+      "typeByobu": "屏风",
+      "prevWork": "上一部作品",
+      "nextWork": "下一部作品"
     }
   },
   "hubIndex": {
@@ -1016,6 +1029,31 @@
     "zhHans": {
       "short": "简体",
       "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
     }
+  },
+  "rank": {
+    "badge": "第{{rank}}名"
+  },
+  "list": {
+    "viewMode": "显示切换",
+    "cards": "卡片",
+    "list": "列表",
+    "sortAndFilterAria": "绘卷列表排序与筛选",
+    "sort": "排序",
+    "sortOrderAria": "排序方式",
+    "newest": "最新上架",
+    "byViews": "按浏览量",
+    "era": "时代",
+    "eraFilterAria": "按时代筛选",
+    "allEras": "全部",
+    "workCount": "{{count}}件",
+    "paginationAria": "绘卷列表分页",
+    "prev": "上一页",
+    "next": "下一页",
+    "pageStatus": "第 {{page}} / {{totalPages}} 页（共 {{total}} 件）"
   }
 }

@@ -72,7 +72,7 @@
   font-size: .8rem;
   color: var(--clr-black);
   font-family: var(--title-font2);
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .authorLink {
@@ -88,7 +88,7 @@
   font-size: 0.8rem;
   color: var(--clr-black);
   font-family: var(--title-font2);
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .desc {

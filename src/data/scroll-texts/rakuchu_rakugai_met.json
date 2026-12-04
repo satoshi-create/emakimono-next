@@ -8,7 +8,9 @@
     "titleen": "Right Screen: Fushimi Castle, Toyokuni Mausoleum & Hoko-ji",
     "title_zh": "右屏：伏见城、丰国陵和宝光寺",
     "descen": "Monumental structures associated with Toyotomi Hideyoshi, including Fushimi Castle, Toyokuni Mausoleum, Hoko-ji Great Buddha Hall, and Mimizuka.",
-    "desc_zh": "与丰臣秀吉相关的纪念性建筑，包括伏见城、丰国陵、法光寺大佛殿和水冢。"
+    "desc_zh": "与丰臣秀吉相关的纪念性建筑，包括伏见城、丰国陵、法光寺大佛殿和水冢。",
+    "title_fr": "Paravent droit, feuilles 1–2 : Du château de Fushimi et du mausolée Toyokuni au Grand Bouddha du Hōkō-ji",
+    "desc_fr": "Ensemble des monuments liés à Toyotomi Hideyoshi : le château de Fushimi dans l'angle supérieur droit, le mausolée Toyokuni, le monumental pavillon du Grand Bouddha du Hōkō-ji, le tertre Mimizuka et le Sanjūsangen-dō.<br>[À observer au zoom] Le stūpa en pierre du Mimizuka devant le Grand Bouddha et les quartiers longeant les rivières Takase et Kamo."
   },
   {
     "chapter": "2",
@@ -19,7 +21,9 @@
     "titleen": "Right Screen: Spring in Higashiyama & Gion Festival",
     "title_zh": "右画面：东山的春天和祗园祭",
     "descen": "Cherry blossoms dotting Kiyomizu-dera and Yasaka Shrine in the eastern hills, contrasted with the summer Gion Festival procession below.",
-    "desc_zh": "东部山丘上的清水寺和八坂神社点缀着樱花，与下方夏季祗园祭游行形成鲜明对比。"
+    "desc_zh": "东部山丘上的清水寺和八坂神社点缀着樱花，与下方夏季祗园祭游行形成鲜明对比。",
+    "title_fr": "Paravent droit, feuilles 3–4 : Le printemps à Higashiyama, du Kiyomizu-dera à la fête de Gion",
+    "desc_fr": "Coexistence des cerisiers en fleurs du printemps à Higashiyama (Kiyomizu-dera, sanctuaire Yasaka, Chion-in) et du défilé estival des chars de la fête de Gion parcourant les rues de Shimogyō.<br>[À observer au zoom] La terrasse sur pilotis du Kiyomizu-dera et les citadins se penchant depuis leurs échoppes pour admirer les chars."
   },
   {
     "chapter": "3",
@@ -30,7 +34,9 @@
     "titleen": "Right Screen: Kamo River Entertainment & Imperial Palace",
     "title_zh": "右屏幕：鸭川娱乐和皇宫",
     "descen": "Okichi Kabuki and Noh performances along the Kamo River, alongside lively Ise odori dances at the Imperial Palace.",
-    "desc_zh": "鸭川沿岸有大吉歌舞伎和能剧表演，皇宫里还有热闹的伊势大舞。"
+    "desc_zh": "鸭川沿岸有大吉歌舞伎和能剧表演，皇宫里还有热闹的伊势大舞。",
+    "title_fr": "Paravent droit, feuilles 5–6 : Spectacles des berges de Shijō et Gojō et palais impérial",
+    "desc_fr": "L'effervescence du kabuki d'Okichi (wakashū kabuki) et d'une scène de nō sur les berges de la rivière Kamo, ainsi que la brillante danse collective Ise-odori exécutée dans l'enceinte du palais impérial au nord.<br>[À observer au zoom] Les spectateurs massés devant le théâtre des berges de Gojō et la ronde de danseurs au palais."
   },
   {
     "chapter": "4",
@@ -41,7 +47,9 @@
     "titleen": "Left Screen: Kamigamo Shrine & Okuni Kabuki at Kitano",
     "title_zh": "左屏：北野的上贺茂神社和奥国歌舞伎",
     "descen": "The traditional horse race at Kamigamo Shrine and a large crowd gathered at the Okuni Kabuki theater next to Kitano Shrine.",
-    "desc_zh": "上贺茂神社的传统赛马活动和北野神社旁边的大国歌舞伎剧场聚集了一大群人。"
+    "desc_zh": "上贺茂神社的传统赛马活动和北野神社旁边的大国歌舞伎剧场聚集了一大群人。",
+    "title_fr": "Paravent gauche, feuilles 1–2 : Les sanctuaires Kamigamo et Kitano et le kabuki d'Okuni",
+    "desc_fr": "Des courses rituelles de chevaux (kurabeuma) du sanctuaire Kamigamo à droite jusqu'au théâtre du kabuki d'Okuni attirant une foule immense devant le sanctuaire Kitano Tenman-gū.<br>[À observer au zoom] La scène d'Okuni accompagnée de ses musiciens dans l'enceinte palissadée et la ferveur du public."
   },
   {
     "chapter": "5",
@@ -52,7 +60,9 @@
     "titleen": "Left Screen: Nijo Castle & Shogunal Procession",
     "title_zh": "左屏：二条城和幕府游行",
     "descen": "Nijo Castle prior to its 1626 renovation, with a grand Tokugawa shogunal procession in an ox-drawn carriage heading toward the Imperial Palace.",
-    "desc_zh": "1626 年翻修前的二条城，德川幕府的盛大游行队伍乘坐牛车前往皇居。"
+    "desc_zh": "1626 年翻修前的二条城，德川幕府的盛大游行队伍乘坐牛车前往皇居。",
+    "title_fr": "Paravent gauche, feuilles 3–4 : Le château de Nijō et le cortège impérial du shogun",
+    "desc_fr": "Le château de Nijō dans son état antérieur à la rénovation de 1626, et le somptueux cortège du shogun Tokugawa (Hidetada) sortant par la porte Ōtemon en char à bœufs vers le palais impérial.<br>[À observer au zoom] Les tentures de garde déployées autour des douves, les palanquins suivant le char et la résidence du gouverneur (Kyōto Shoshidai) en face."
   },
   {
     "chapter": "6",
@@ -63,6 +73,8 @@
     "titleen": "Left Screen: Autumn in Arashiyama, To-ji & Katsura Villa",
     "title_zh": "左屏：岚山、东寺、桂别墅的秋天",
     "descen": "Autumn maple leaves along the Oi River and western hills, featuring Kokuzo temple with a picture-explainer (e-toki), To-ji's pagoda, and early Katsura Villa.",
-    "desc_zh": "秋天的枫叶沿着大井河和西山而下，以设有解说器 (e-toki) 的国藏寺、东寺宝塔和早期的桂别墅为特色。"
+    "desc_zh": "秋天的枫叶沿着大井河和西山而下，以设有解说器 (e-toki) 的国藏寺、东寺宝塔和早期的桂别墅为特色。",
+    "title_fr": "Paravent gauche, feuilles 5–6 : Érables d'automne à Nishiyama et Arashiyama, Tō-ji et villa Katsura",
+    "desc_fr": "Les érables flamboyants d'Arashiyama et de la rivière Ōi avec le temple Hōrin-ji (Kokūzō-dō), la pagode à cinq étages du Tō-ji au sud et les pavillons au toit de chaume de la première villa impériale de Katsura.<br>[À observer au zoom] Au pied de l'allée du Hōrin-ji, une conteuse (etoki-shi) commentant un grand rouleau suspendu bouddhique."
   }
 ]

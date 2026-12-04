@@ -10,11 +10,13 @@ import { faEye, faTrash, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { useContext, useMemo } from "react";
 
 const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
   const { locale } = useRouter();
+  const { t } = useTranslation("common");
   const { closeSearchModal, rankingData } = useContext(AppContext);
   const {
     titleen,
@@ -139,7 +141,7 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
         <div className={styles.footer}>
           <div className={styles.cat}>
             <Link href={`/type/${typeen}`}>
-              <a className={styles.type}>{locale === "en" ? typeen : type}</a>
+              <a className={styles.type}>{getLocalizedField(item, "type", locale) || type}</a>
             </Link>
             <Link href={`/era/${eraen}`}>
               <a
@@ -154,14 +156,16 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                   ? `${eraen} period`
                   : locale === "zh-Hans"
                     ? item.era_zh || `${era}时代`
-                    : `${era}時代`}
+                    : locale === "fr"
+                      ? item.era_fr || `${eraen} period`
+                      : `${era}時代`}
               </a>
             </Link>
             {rankInfo && (
               <Link href="/type/emaki?sort=views">
                 <a className={styles.rankBadge}>
                   <FontAwesomeIcon icon={faTrophy} className={styles.rankBadgeIcon} />
-                  {locale === "en" ? `#${rankInfo.rank}` : `${rankInfo.rank}位`}
+                  {t("rank.badge", { rank: rankInfo.rank })}
                 </a>
               </Link>
             )}
@@ -203,9 +207,11 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                       <a className={styles.keywordLink}>
                         {locale === "zh-Hans"
                           ? item.name_zh || name || id
-                          : locale === "en"
-                            ? id
-                            : name}
+                          : locale === "fr"
+                            ? item.name_fr || id || name
+                            : locale === "en"
+                              ? id
+                              : name}
                       </a>
                     </Link>
                   );

@@ -59,6 +59,7 @@ function buildDynamicHubJsonLd({
   const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
   const isEn = locale === "en";
   const isZh = locale === "zh-Hans";
+  const isFr = locale === "fr";
 
   const itemListElement = items
     .filter((item) => item.titleen)
@@ -69,7 +70,9 @@ function buildDynamicHubJsonLd({
         ? item.titleen
         : isZh
           ? item.title_zh || item.title || item.titleen
-          : item.title || item.titleen,
+          : isFr
+            ? item.title_fr || item.titleen || item.title
+            : item.title || item.titleen,
       url: buildLocaleUrl(locale, `/${item.titleen}`, defaultLocale),
     }));
 
@@ -130,6 +133,7 @@ export default function DynamicHubPage({
   const { t: meta } = useLocaleMeta();
   const isEn = locale === "en";
   const isZh = locale === "zh-Hans";
+  const isFr = locale === "fr";
   const [linkedBoard, setLinkedBoard] = useState(null);
   const [relatedBoards, setRelatedBoards] = useState([]);
 
@@ -435,7 +439,9 @@ export default function DynamicHubPage({
           ? s.titleen
           : isZh
             ? s.title_zh || s.title || s.titleen
-            : s.title || s.titleen,
+            : isFr
+              ? s.title_fr || s.titleen || s.title
+              : s.title || s.titleen,
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -549,7 +555,9 @@ export default function DynamicHubPage({
           ? s.titleen
           : isZh
             ? s.title_zh || s.title || s.titleen
-            : s.title || s.titleen,
+            : isFr
+              ? s.title_fr || s.titleen || s.title
+              : s.title || s.titleen,
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -783,7 +791,9 @@ export default function DynamicHubPage({
                   ? heroItem.titleen
                   : isZh
                     ? heroItem.title_zh || heroItem.title
-                    : heroItem.title
+                    : isFr
+                      ? heroItem.title_fr || heroItem.titleen || heroItem.title
+                      : heroItem.title
               }
               className={styles.heroImage}
               width={1600}

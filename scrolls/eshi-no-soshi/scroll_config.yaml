@@ -47,6 +47,11 @@ metadata:
   type_zh: 绘卷
   sourceImage_zh: 江三（东京国立博物馆）
   sourceAuthor_zh: 江三（东京国立博物馆）
+  title_fr: Eshi no Sōshi (Histoire illustrée d'un peintre)
+  author_fr: Fujiwara no Nobuzane (copie de Ryokueisai Michi)
+  era_fr: Kamakura
+  type_fr: Emaki
+  sourceImage_fr: Eshi no Sōshi (Musée national de Tokyo)
 scenes:
 - id: 1
   title: 絵師一家、知行の宣旨に喜ぶ
@@ -90,7 +95,15 @@ scenes:
       mixed in water before serving it, all were too drunk to tell good from bad,
       and that day they drank from morning on, it is said.
     desc_zh: 《Eshi Soshi》是一幅卷轴，被认为描绘了镰仓时期画家的贫困，是根据经验绘制的。在这里，艺术家和他的家人庆祝收到授予他封地的圣旨。然而，在接下来的场景中，这种喜悦却显得空洞。标题幽默地描述了醉酒的使者打翻了酒，预示着命运的逆转。该卷轴是罕见的记录了中世纪日本画家的地位和日常生活的作品。
+    desc_fr: L'Eshi no Sōshi est un rouleau peint qui dépeindrait, d'après une expérience
+      vécue, la précarité d'un peintre de l'époque de Kamakura. Dans cette scène,
+      l'artiste et sa maisonnée fêtent la réception d'un décret impérial lui accordant
+      un domaine. Cette joie se révélera pourtant illusoire dès l'épisode suivant.
+      Le texte calligraphié relate avec humour les maladresses du messager ivre renversant
+      du saké, annonçant le renversement de fortune. Ce rouleau constitue un témoignage
+      précieux sur la condition et la vie quotidienne des peintres du Japon médiéval.
   title_zh: 艺术家的家人为获得封地而感到高兴
+  title_fr: La famille du peintre se réjouit de l'octroi d'un fief
 - id: 2
   title: ぬか喜びの宣旨の内容
   titleen: The hollow joy of the imperial decree
@@ -134,7 +147,15 @@ scenes:
       husband—all enduring hunger and forgetting poverty. Seeing such people, one's
       eyes grow dim; the anguish within can only be imagined.
     desc_zh: 使者带回来的信揭示了真相：赐予的土地是一片荒地，根本不产生任何年贡。标题令人心酸地描述了一座已经停止烟雾的房子、一个空荡荡的花园、一位为儿子哭泣的母亲、以及一位为丈夫的离去而悲伤的妻子。这一场景将画家的绝望转化为日常生活的具体形象。皇室宠爱的形式与现实生活的严酷之间的差距是这幅画卷的中心主题。
+    desc_fr: 'Le document rapporté par l''envoyé révèle la vérité : la terre concédée
+      n''est qu''une friche stérile ne produisant aucun tribut annuel. Le texte décrit
+      avec émotion une maison d''où ne s''élève plus aucune fumée, un jardin désert,
+      une vieille mère pleurant sur son fils et une épouse se lamentant du départ
+      de son mari. La scène traduit le désespoir du peintre à travers des tableaux
+      concrets du quotidien. Le décalage entre l''apparence d''une faveur impériale
+      et la dureté de la vie réelle forme le thème central de l''œuvre.'
   title_zh: 圣旨空虚的喜悦
+  title_fr: La fausse joie du décret impérial
 - id: 3
   title: 絵師の愁訴①
   titleen: The artist's petition (1)
@@ -172,7 +193,16 @@ scenes:
       endure food like Yan Hui''s single bamboo bowl, and ought to be ashamed of a
       coat like Yuan Xian''s hundred patches."'
     desc_zh: 画家前往京城求情，发现自己的封地是一片偏僻的荒地。标题讲述了一个除了旧图画书和文件之外一无所有的家庭，并引用中国的俗语“甘回独竹碗、百花袄”来表达他的寒酸贫困。与今天的艺术家不同，镰仓时期的画家是为顾客服务的工匠，生计脆弱。该卷轴记录了提交书面请愿书和直接向当权者上诉的文化。
+    desc_fr: Découvrant que son domaine n'est qu'une terre inculte lointaine, le peintre
+      se rend à la capitale pour plaider sa cause. Le texte évoque un foyer ne possédant
+      plus que de vieux livres illustrés et d'anciens registres, citant des adages
+      chinois — l'unique bol de bambou de Yan Hui et le manteau aux cent pièces —
+      pour illustrer son dénuement. À la différence des artistes modernes, les peintres
+      de l'époque de Kamakura étaient des artisans attachés à des commanditaires,
+      aux revenus précaires. Le rouleau témoigne de la pratique des requêtes écrites
+      adressées directement aux puissants.
   title_zh: 艺术家的请愿书（1）
+  title_fr: La supplique du peintre (1)
 - id: 4
   title: 絵師の愁訴②
   titleen: The artist's petition (2)
@@ -214,7 +244,16 @@ scenes:
       means to develop it, travel is hard; at present I can hardly stake my life on
       serving there."'
     desc_zh: 画家辩称，他从小就接受绘画训练，并忠诚地服务了多年。标题表达了他的绝望，即失去皇帝的青睐将毁掉他家族的手艺。他含泪向首席部长发出呼吁，是这幅卷轴中最戏剧性的时刻之一。法庭动了怜悯之心，答应归还他原来的土地伊舒，但画家觉得距离太远，再次请求。这一场景揭示了当时地位束缚的社会中上访贵族的现实。
+    desc_fr: Le peintre rappelle qu'il s'exerce à la peinture depuis l'enfance et
+      sert fidèlement depuis de longues années. Le texte exprime son angoisse de voir
+      périr le métier familial s'il perd la grâce impériale. Sa supplique en larmes
+      devant le ministre constitue l'un des moments les plus dramatiques du rouleau.
+      Touchée de compassion, la cour promet de lui restituer son ancien domaine d'Iga,
+      mais le peintre, le jugeant trop éloigné, présente une nouvelle requête. La
+      scène reflète la réalité des requêtes adressées à l'aristocratie dans cette
+      société hiérarchisée.
   title_zh: 艺术家的请愿书（2）
+  title_fr: La supplique du peintre (2)
 - id: 5
   title: 絵師の愁訴③
   titleen: The artist's petition (3)
@@ -263,4 +302,12 @@ scenes:
       work of his Way, he will set the true state of affairs down for later ages and
       make it known.'
     desc_zh: 画家要求的不是遥远的封地，而是首都附近的一座小茅屋。随着标题的展开，希望逐渐消失：他意识到所有荣耀的转瞬即逝，切断了对家庭和财产的依恋，并送儿子到山中静修真言宗修行。最后，他表达了工匠的自豪感——希望将自己的艺术真理留给后人。因此，这幅卷轴不仅描绘了请愿书的故事，还描绘了画家对艺术的奉献以及他对结束修道院生活的平静的放弃。
+    desc_fr: 'Au lieu de ce fief lointain, le peintre demande seulement une modeste
+      demeure près de la capitale. Au fil d''une longue attente, l''espoir s''éteint
+      : il prend conscience de l''impermanence de toute gloire, renonce à l''attachement
+      aux siens et aux biens matériels, et décide d''envoyer son fils dans un lieu
+      saint de pratique Shingon. À la fin s''affirme la fierté de l''artisan désireux
+      de léguer la vérité de son art à la postérité. Le rouleau retrace ainsi autant
+      la ferveur artistique du peintre que son renoncement serein vers la vie monastique.'
   title_zh: 艺术家的请愿书（3）
+  title_fr: La supplique du peintre (3)

@@ -1,38 +1,15 @@
 import Head from "next/head";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
-const TARGET_LOCALES = [
-  {
-    code: "en",
-    label: "English",
-    titleKeys: ["titleen", "title_en", "titleEn"],
-    descKeys: ["descen", "desc_en", "descEn"],
-    spotKeys: ["nameen", "name_en", "nameEn"],
-    previewPath: (slug) => `/${slug}`,
-    btnColor: "#1e40af",
-  },
-  {
-    code: "zh-Hans",
-    label: "简体中文",
-    titleKeys: ["title_zh", "title_zhHans"],
-    descKeys: ["desc_zh", "desc_zhHans"],
-    spotKeys: ["name_zh", "name_zhHans"],
-    previewPath: (slug) => `/zh-Hans/${slug}`,
-    btnColor: "#0f766e",
-  },
+import { buildI18nCoverageReport } from "@/libs/dev/i18nCoverage";
+
+const TABS = [
+  { id: "metadata", label: "絵巻メタデータ（28作品）" },
+  { id: "scrollTexts", label: "絵巻シーン本文（28作品）" },
+  { id: "common", label: "UI共通辞書（common.json）" },
+  { id: "static", label: "静的データ（FAQ・Hub・年表）" },
 ];
-
-const PREVIEW_ONLY_LOCALES = [
-  {
-    code: "ja",
-    label: "日本語",
-    previewPath: (slug) => `/ja/${slug}`,
-    btnColor: "#6b21a8",
-  },
-];
-
-const TABLE_COL_COUNT = 2 + TARGET_LOCALES.length + 1;
 
 const pageStyle = {
   minHeight: "100vh",
@@ -42,37 +19,16 @@ const pageStyle = {
   padding: "2rem 1.5rem",
 };
 
-const innerStyle = {
-  maxWidth: "1280px",
-  margin: "0 auto",
-};
-
-const titleStyle = {
-  fontSize: "1.75rem",
-  fontWeight: 700,
-  margin: "0 0 0.5rem 0",
-};
-
-const subStyle = {
-  fontSize: "0.875rem",
-  color: "#5a5a5a",
-  margin: "0 0 1.25rem 0",
-};
-
-const navLinkStyle = {
-  color: "#1e40af",
-  fontSize: "0.875rem",
-  textDecoration: "none",
-  fontWeight: 500,
-};
-
+const innerStyle = { maxWidth: "1280px", margin: "0 auto" };
+const titleStyle = { fontSize: "1.75rem", fontWeight: 700, margin: "0 0 0.5rem 0" };
+const subStyle = { fontSize: "0.875rem", color: "#5a5a5a", margin: "0 0 1.25rem 0" };
+const navLinkStyle = { color: "#1e40af", fontSize: "0.875rem", textDecoration: "none", fontWeight: 500 };
 const summaryGridStyle = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
   gap: "1rem",
   marginBottom: "1.5rem",
 };
-
 const statCardStyle = {
   background: "#fff",
   border: "1px solid #e2e6ec",
@@ -80,13 +36,7 @@ const statCardStyle = {
   padding: "1rem 1.15rem",
   boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
 };
-
-const statValueStyle = {
-  fontSize: "1.5rem",
-  fontWeight: 700,
-  margin: "0.25rem 0 0 0",
-};
-
+const statValueStyle = { fontSize: "1.35rem", fontWeight: 700, margin: "0.35rem 0 0 0" };
 const sectionCardStyle = {
   background: "#fff",
   border: "1px solid #e2e6ec",
@@ -95,13 +45,7 @@ const sectionCardStyle = {
   boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
   marginBottom: "1.25rem",
 };
-
-const sectionTitleStyle = {
-  fontSize: "1.05rem",
-  fontWeight: 600,
-  margin: "0 0 0.75rem 0",
-};
-
+const sectionTitleStyle = { fontSize: "1.05rem", fontWeight: 600, margin: "0 0 0.75rem 0" };
 const filterRowStyle = {
   display: "flex",
   flexWrap: "wrap",
@@ -109,7 +53,6 @@ const filterRowStyle = {
   alignItems: "center",
   marginBottom: "1rem",
 };
-
 const inputStyle = {
   flex: "1 1 220px",
   minWidth: "180px",
@@ -118,17 +61,8 @@ const inputStyle = {
   borderRadius: "8px",
   fontSize: "0.9rem",
 };
-
-const tableWrapStyle = {
-  overflowX: "auto",
-};
-
-const tableStyle = {
-  width: "100%",
-  borderCollapse: "collapse",
-  fontSize: "0.8125rem",
-};
-
+const tableWrapStyle = { overflowX: "auto" };
+const tableStyle = { width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem" };
 const thStyle = {
   textAlign: "left",
   padding: "0.5rem 0.65rem",
@@ -137,13 +71,7 @@ const thStyle = {
   fontWeight: 600,
   whiteSpace: "nowrap",
 };
-
-const tdStyle = {
-  padding: "0.5rem 0.65rem",
-  borderBottom: "1px solid #eef1f5",
-  verticalAlign: "top",
-};
-
+const tdStyle = { padding: "0.5rem 0.65rem", borderBottom: "1px solid #eef1f5", verticalAlign: "top" };
 const badgeOkStyle = {
   display: "inline-block",
   minWidth: "1.5rem",
@@ -155,7 +83,6 @@ const badgeOkStyle = {
   fontWeight: 600,
   fontSize: "0.75rem",
 };
-
 const badgeNgStyle = {
   display: "inline-block",
   minWidth: "1.5rem",
@@ -164,6 +91,15 @@ const badgeNgStyle = {
   borderRadius: "6px",
   background: "#fee2e2",
   color: "#991b1b",
+  fontWeight: 600,
+  fontSize: "0.75rem",
+};
+const badgeWarnStyle = {
+  display: "inline-block",
+  padding: "2px 8px",
+  borderRadius: "6px",
+  background: "#fef3c7",
+  color: "#92400e",
   fontWeight: 600,
   fontSize: "0.75rem",
 };
@@ -181,75 +117,87 @@ const previewBtnStyle = (bg) => ({
   fontWeight: 500,
 });
 
-function collectAllSpots(meta) {
-  const spots = [];
-  if (!meta || typeof meta !== "object") return spots;
-  if (Array.isArray(meta.spots)) spots.push(...meta.spots);
-  const slices = Array.isArray(meta.emakis)
-    ? meta.emakis
-    : Array.isArray(meta.scenes)
-      ? meta.scenes
-      : [];
-  for (const scene of slices) {
-    if (Array.isArray(scene?.spots)) spots.push(...scene.spots);
-  }
-  return spots;
-}
+const tabBarStyle = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "0.5rem",
+  marginBottom: "1.25rem",
+};
 
-function firstNonemptyString(obj, keys) {
-  if (!obj || typeof obj !== "object") return "";
-  for (const key of keys) {
-    const v = obj[key];
-    if (typeof v === "string" && v.trim().length > 0) return v.trim();
-  }
-  return "";
-}
-
-function hasAnyNonempty(obj, keys) {
-  return Boolean(firstNonemptyString(obj, keys));
-}
-
-function buildCoverageRow(meta) {
-  const spots = collectAllSpots(meta);
-  const totalSpots = spots.length;
-  const locales = {};
-  for (const locale of TARGET_LOCALES) {
-    const titleValue = firstNonemptyString(meta, locale.titleKeys);
-    const hasTitle = Boolean(titleValue);
-    const hasDesc = hasAnyNonempty(meta, locale.descKeys);
-    const spotTranslated = spots.filter((spot) =>
-      hasAnyNonempty(spot, locale.spotKeys)
-    ).length;
-    const isComplete =
-      hasTitle &&
-      hasDesc &&
-      (totalSpots === 0 || spotTranslated === totalSpots);
-    locales[locale.code] = {
-      titleValue,
-      hasTitle,
-      hasDesc,
-      spotTranslated,
-      totalSpots,
-      isComplete,
-    };
-  }
-  const missingLocales = TARGET_LOCALES.filter(
-    (l) => !locales[l.code].isComplete
-  ).map((l) => l.code);
-  const isAllComplete = missingLocales.length === 0;
+function tabButtonStyle(active) {
   return {
-    slug: meta.titleen,
-    titleJa: meta.title || meta.titleja || meta.titleen,
-    locales,
-    missingLocales,
-    isAllComplete,
-    totalSpots,
+    padding: "0.45rem 0.85rem",
+    borderRadius: "8px",
+    border: active ? "1px solid #1e40af" : "1px solid #c8ccd4",
+    background: active ? "#eff6ff" : "#fff",
+    color: active ? "#1e3a8a" : "#334155",
+    fontSize: "0.8125rem",
+    fontWeight: active ? 600 : 500,
+    cursor: "pointer",
   };
 }
 
-export default function DevI18nPage({ coverageRows = [], summary = {} }) {
+function ProgressMini({ ok, total, percent }) {
+  return (
+    <div style={{ fontSize: "0.8rem", lineHeight: 1.5 }}>
+      <strong>{percent}%</strong>
+      <span style={{ color: "#64748b" }}>
+        {" "}
+        ({ok}/{total})
+      </span>
+    </div>
+  );
+}
+
+function DashboardSummaryCard({ row }) {
+  return (
+    <div style={statCardStyle}>
+      <div style={{ fontSize: "0.8rem", color: "#555" }}>
+        {row.label} ({row.locale})
+      </div>
+      <div style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "#444" }}>
+        <div>
+          UI辞書:{" "}
+          <ProgressMini
+            ok={row.common.ok}
+            total={row.common.total}
+            percent={row.common.percent}
+          />
+        </div>
+        <div>
+          静的データ:{" "}
+          <ProgressMini
+            ok={row.staticContents.faqOk + row.staticContents.hubOk}
+            total={row.staticContents.faqTotal + row.staticContents.hubTotal}
+            percent={row.staticContents.percent}
+          />
+        </div>
+        <div>
+          絵巻メタ:{" "}
+          <ProgressMini
+            ok={row.scrollMetadata.ok}
+            total={row.scrollMetadata.total}
+            percent={row.scrollMetadata.percent}
+          />
+        </div>
+        <div>
+          絵巻本文:{" "}
+          <ProgressMini
+            ok={row.scrollTexts.ok}
+            total={row.scrollTexts.total}
+            percent={row.scrollTexts.percent}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MetadataTab({ localeDefs, scrollMetadata }) {
+  const { rows: coverageRows, summary } = scrollMetadata;
   const [filterMode, setFilterMode] = useState("all");
   const [query, setQuery] = useState("");
+  const tableColCount = 2 + localeDefs.length + 1;
 
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -263,7 +211,7 @@ export default function DevI18nPage({ coverageRows = [], summary = {} }) {
         return false;
       }
       if (!q) return true;
-      const localeTitles = TARGET_LOCALES.map(
+      const localeTitles = localeDefs.map(
         (l) => row.locales[l.code]?.titleValue || ""
       );
       return (
@@ -272,12 +220,530 @@ export default function DevI18nPage({ coverageRows = [], summary = {} }) {
         localeTitles.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [coverageRows, filterMode, query]);
+  }, [coverageRows, filterMode, query, localeDefs]);
+
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>作品別 多言語カバレッジ＆実画面プレビュー</h2>
+      <div style={summaryGridStyle}>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>全作品数</div>
+          <p style={statValueStyle}>{summary.totalWorks ?? 0}</p>
+        </div>
+        {localeDefs.map((l) => (
+          <div key={l.code} style={statCardStyle}>
+            <div style={{ fontSize: "0.8rem", color: "#555" }}>
+              {l.label} 完了（タイトル・概要・スポット）
+            </div>
+            <p style={statValueStyle}>{summary.localeComplete?.[l.code] ?? 0}</p>
+          </div>
+        ))}
+      </div>
+      <div style={filterRowStyle}>
+        <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
+          <span>表示フィルタ</span>
+          <select
+            value={filterMode}
+            onChange={(e) => setFilterMode(e.target.value)}
+            style={{
+              padding: "0.4rem 0.5rem",
+              border: "1px solid #c8ccd4",
+              borderRadius: "8px",
+              fontSize: "0.875rem",
+            }}
+            aria-label="未対応言語フィルタ"
+          >
+            <option value="all">すべて表示</option>
+            <option value="any_missing">いずれかの言語で未対応あり</option>
+            {localeDefs.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label} ({l.code}) 未対応ありのみ
+              </option>
+            ))}
+          </select>
+        </label>
+        <input
+          type="search"
+          placeholder="作品名・slug で検索"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          style={inputStyle}
+          aria-label="作品名または slug で検索"
+        />
+      </div>
+      <div style={tableWrapStyle}>
+        <table style={tableStyle}>
+          <thead>
+            <tr>
+              <th style={thStyle}>作品名 / slug</th>
+              <th style={thStyle}>総合状況</th>
+              {localeDefs.map((l) => (
+                <th key={l.code} style={thStyle}>
+                  {l.label} ({l.code})
+                </th>
+              ))}
+              <th style={thStyle}>実画面プレビュー</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredRows.length === 0 ? (
+              <tr>
+                <td colSpan={tableColCount} style={{ ...tdStyle, color: "#666" }}>
+                  該当する作品がありません。
+                </td>
+              </tr>
+            ) : (
+              filteredRows.map((row) => (
+                <tr key={row.slug}>
+                  <td style={tdStyle}>
+                    <strong>{row.titleJa}</strong>
+                    <br />
+                    <code style={{ fontSize: "0.75rem" }}>{row.slug}</code>
+                  </td>
+                  <td style={tdStyle}>
+                    <span style={row.isAllComplete ? badgeOkStyle : badgeNgStyle}>
+                      {row.isAllComplete
+                        ? "全言語完了"
+                        : `未対応（${row.missingLocales.join(", ")}）`}
+                    </span>
+                  </td>
+                  {localeDefs.map((l) => {
+                    const loc = row.locales[l.code];
+                    const spotsComplete =
+                      loc.totalSpots === 0 || loc.spotTranslated === loc.totalSpots;
+                    return (
+                      <td key={l.code} style={tdStyle}>
+                        <div>タイトル: <span style={loc.hasTitle ? badgeOkStyle : badgeNgStyle}>{loc.hasTitle ? "○" : "×"}</span></div>
+                        <div>概要: <span style={loc.hasDesc ? badgeOkStyle : badgeNgStyle}>{loc.hasDesc ? "○" : "×"}</span></div>
+                        <div>
+                          {loc.totalSpots === 0 ? (
+                            <span style={{ color: "#888", fontSize: "0.75rem" }}>スポット未設定</span>
+                          ) : (
+                            <>
+                              スポット:{" "}
+                              <span style={spotsComplete ? badgeOkStyle : badgeNgStyle}>
+                                {loc.spotTranslated} / {loc.totalSpots}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    );
+                  })}
+                  <td style={tdStyle}>
+                    {row.previewLinks.map((link) => (
+                      <a
+                        key={link.locale}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={previewBtnStyle(link.btnColor)}
+                      >
+                        {link.locale}
+                      </a>
+                    ))}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: "0.75rem", color: "#666", margin: "0.75rem 0 0" }}>
+        表示 {filteredRows.length} / {coverageRows.length} 作品
+      </p>
+    </section>
+  );
+}
+
+function ScrollTextsTab({ localeDefs, scrollTexts }) {
+  const { rows, summary } = scrollTexts;
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>絵巻シーン本文（title + desc）</h2>
+      <p style={{ fontSize: "0.8rem", color: "#555", marginTop: 0 }}>
+        各シーンでタイトルと解説の両方がロケール別フィールドに存在する場合を「翻訳済み」とカウントします。
+      </p>
+      <div style={tableWrapStyle}>
+        <table style={tableStyle}>
+          <thead>
+            <tr>
+              <th style={thStyle}>作品</th>
+              <th style={thStyle}>JSON</th>
+              <th style={thStyle}>シーン数</th>
+              {localeDefs.map((l) => (
+                <th key={l.code} style={thStyle}>
+                  {l.code}
+                </th>
+              ))}
+              <th style={thStyle}>プレビュー</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.slug}>
+                <td style={tdStyle}>
+                  <strong>{row.titleJa}</strong>
+                  <br />
+                  <code style={{ fontSize: "0.75rem" }}>{row.slug}</code>
+                </td>
+                <td style={tdStyle}>
+                  <span style={row.fileFound ? badgeOkStyle : badgeNgStyle}>
+                    {row.fileFound ? "あり" : "なし"}
+                  </span>
+                </td>
+                <td style={tdStyle}>{row.totalScenes}</td>
+                {localeDefs.map((l) => {
+                  const loc = row.locales[l.code];
+                  const complete = loc.isComplete;
+                  return (
+                    <td key={l.code} style={tdStyle}>
+                      <span style={complete ? badgeOkStyle : badgeNgStyle}>
+                        {loc.translatedScenes} / {loc.totalScenes}
+                      </span>
+                      <div style={{ fontSize: "0.7rem", color: "#64748b" }}>
+                        {loc.percent}%
+                      </div>
+                    </td>
+                  );
+                })}
+                <td style={tdStyle}>
+                  {row.previewLinks.map((link) => (
+                    <a
+                      key={link.locale}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={previewBtnStyle(link.btnColor)}
+                    >
+                      {link.locale}
+                    </a>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: "0.75rem", color: "#666", margin: "0.75rem 0 0" }}>
+        全言語完了: {summary.allCompleteWorks} / {summary.totalWorks} 作品
+      </p>
+    </section>
+  );
+}
+
+function CommonTab({ common, localeDefs }) {
+  const [openLocale, setOpenLocale] = useState(null);
+  return (
+    <>
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>ロケール別サマリー（基準: en）</h2>
+        <div style={tableWrapStyle}>
+          <table style={tableStyle}>
+            <thead>
+              <tr>
+                <th style={thStyle}>ロケール</th>
+                <th style={thStyle}>達成</th>
+                <th style={thStyle}>欠損</th>
+                <th style={thStyle}>空文字</th>
+                <th style={thStyle}>未翻訳疑い</th>
+              </tr>
+            </thead>
+            <tbody>
+              {localeDefs.map((l) => {
+                const r = common.localeReports[l.code];
+                return (
+                  <tr key={l.code}>
+                    <td style={tdStyle}>{l.label}</td>
+                    <td style={tdStyle}>
+                      {r.ok} / {r.totalKeys} ({r.percent}%)
+                    </td>
+                    <td style={tdStyle}>{r.missingKeys}</td>
+                    <td style={tdStyle}>{r.emptyKeys}</td>
+                    <td style={tdStyle}>{r.sameAsEnKeys}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>セクション別達成率</h2>
+        <div style={tableWrapStyle}>
+          <table style={tableStyle}>
+            <thead>
+              <tr>
+                <th style={thStyle}>セクション</th>
+                {localeDefs.map((l) => (
+                  <th key={l.code} style={thStyle}>
+                    {l.code}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {common.sectionReports.map((section) => (
+                <tr key={section.sectionKey}>
+                  <td style={tdStyle}>
+                    <code>{section.sectionKey}</code>
+                  </td>
+                  {localeDefs.map((l) => {
+                    const s = section.locales[l.code];
+                    const pct =
+                      s.total > 0 ? Math.round((s.ok / s.total) * 1000) / 10 : 100;
+                    return (
+                      <td key={l.code} style={tdStyle}>
+                        {s.ok} / {s.total} ({pct}%)
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>未翻訳疑いキー（先頭30件）</h2>
+        {localeDefs
+          .filter((l) => l.code !== "en")
+          .map((l) => {
+            const sample = common.localeReports[l.code]?.untranslatedSample ?? [];
+            const isOpen = openLocale === l.code;
+            return (
+              <div key={l.code} style={{ marginBottom: "0.75rem" }}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenLocale(isOpen ? null : l.code)}
+                    style={{
+                      ...tabButtonStyle(isOpen),
+                      fontSize: "0.8rem",
+                    }}
+                  >
+                    {l.label} ({sample.length} 件表示)
+                  </button>
+                  {isOpen && (
+                    <ul style={{ margin: "0.5rem 0 0", paddingLeft: "1.25rem", fontSize: "0.78rem" }}>
+                      {sample.length === 0 ? (
+                        <li>なし</li>
+                      ) : (
+                        sample.map((key) => <li key={key}><code>{key}</code></li>)
+                      )}
+                    </ul>
+                  )}
+              </div>
+            );
+          })}
+      </section>
+
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>主要ページプレビュー</h2>
+        {common.pagePreviews.map((page) => (
+          <div key={page.path} style={{ marginBottom: "0.65rem" }}>
+            <strong>{page.label}</strong>{" "}
+            <code style={{ fontSize: "0.75rem" }}>{page.path}</code>
+            <div style={{ marginTop: "0.35rem" }}>
+              {page.links.map((link) => (
+                <a
+                  key={link.locale}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={previewBtnStyle(
+                    localeDefs.find((d) => d.code === link.locale)?.btnColor ?? "#475569"
+                  )}
+                >
+                  {link.locale}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </>
+  );
+}
+
+function StaticTab({ staticContents, localeDefs }) {
+  const { faq, hubs, timeline } = staticContents;
+  return (
+    <>
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>FAQ（emakiFaq.js）</h2>
+        <div style={tableWrapStyle}>
+          <table style={tableStyle}>
+            <thead>
+              <tr>
+                <th style={thStyle}>ロケール</th>
+                <th style={thStyle}>meta</th>
+                <th style={thStyle}>guideSections</th>
+                <th style={thStyle}>faqItems</th>
+                <th style={thStyle}>備考</th>
+              </tr>
+            </thead>
+            <tbody>
+              {faq.perLocale.map((row) => (
+                <tr key={row.locale}>
+                  <td style={tdStyle}>{row.locale}</td>
+                  {["meta", "guideSections", "faqItems"].map((block) => {
+                    const b = row.blocks[block];
+                    const ok = b.hasDirectLocale && b.differsFromEn;
+                    return (
+                      <td key={block} style={tdStyle}>
+                        <span style={ok ? badgeOkStyle : badgeNgStyle}>{ok ? "○" : "×"}</span>
+                      </td>
+                    );
+                  })}
+                  <td style={tdStyle}>
+                    {row.usesFallback ? (
+                      <span style={badgeWarnStyle}>→ {row.resolvedLocale} フォールバック</span>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ marginTop: "0.75rem" }}>
+            {faq.previewLinks.map((link) => (
+              <a
+                key={link.locale}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={previewBtnStyle(
+                  localeDefs.find((d) => d.code === link.locale)?.btnColor ?? "#475569"
+                )}
+              >
+                /faq ({link.locale})
+              </a>
+            ))}
+        </div>
+      </section>
+
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>テーマ Hub（hubPages.ts）</h2>
+        <div style={tableWrapStyle}>
+          <table style={tableStyle}>
+            <thead>
+              <tr>
+                <th style={thStyle}>Hub</th>
+                {localeDefs.map((l) => (
+                  <th key={l.code} style={thStyle}>
+                    {l.code}
+                  </th>
+                ))}
+                <th style={thStyle}>プレビュー</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hubs.hubs.map((hub) => (
+                <tr key={hub.slug}>
+                  <td style={tdStyle}>
+                    <code>{hub.slug}</code>
+                  </td>
+                  {localeDefs.map((l) => {
+                    const h = hub.perLocale[l.code];
+                    return (
+                      <td key={l.code} style={tdStyle}>
+                        <span style={h.isComplete ? badgeOkStyle : badgeNgStyle}>
+                          {h.hasTitle && h.hasDesc ? "○" : "×"}
+                        </span>
+                      </td>
+                    );
+                  })}
+                  <td style={tdStyle}>
+                    {hub.previewLinks.map((link) => (
+                      <a
+                        key={link.locale}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={previewBtnStyle(
+                          localeDefs.find((d) => d.code === link.locale)?.btnColor ?? "#475569"
+                        )}
+                      >
+                        {link.locale}
+                      </a>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style={sectionCardStyle}>
+        <h2 style={sectionTitleStyle}>年表（chronology）</h2>
+        {timeline.datasets.map((ds) => (
+          <Fragment key={ds.id}>
+            <h3 style={{ fontSize: "0.9rem", margin: "0.75rem 0 0.35rem" }}>{ds.label}</h3>
+            <p style={{ fontSize: "0.78rem", color: "#555", margin: "0 0 0.5rem" }}>{ds.fallbackNote}</p>
+            <div style={tableWrapStyle}>
+              <table style={tableStyle}>
+                <thead>
+                  <tr>
+                    <th style={thStyle}>ロケール</th>
+                    <th style={thStyle}>状態</th>
+                    <th style={thStyle}>行数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {localeDefs.map((l) => {
+                    const native = ds.nativeLocales[l.code];
+                    const rows = ds.rowCounts[l.code];
+                    return (
+                      <tr key={l.code}>
+                        <td style={tdStyle}>{l.code}</td>
+                        <td style={tdStyle}>
+                          <span style={native ? badgeOkStyle : badgeWarnStyle}>
+                            {native ? "native" : "ja-fallback"}
+                          </span>
+                        </td>
+                        <td style={tdStyle}>{rows ?? "—"}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </Fragment>
+        ))}
+        <div style={{ marginTop: "0.75rem" }}>
+          {timeline.previewLinks.map((link) => (
+            <a
+              key={link.locale}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={previewBtnStyle(
+                localeDefs.find((d) => d.code === link.locale)?.btnColor ?? "#475569"
+              )}
+            >
+              /timeline ({link.locale})
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function DevI18nPage({ report }) {
+  const [activeTab, setActiveTab] = useState("metadata");
+  const localeDefs = report?.config?.localeDefs ?? [];
+  const dashboardSummary = report?.dashboardSummary ?? [];
 
   return (
     <>
       <Head>
-        <title>多言語カバレッジ — Dev — emakimono</title>
+        <title>多言語ダッシュボード — Dev — emakimono</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <main style={pageStyle}>
@@ -287,212 +753,44 @@ export default function DevI18nPage({ coverageRows = [], summary = {} }) {
               <a style={navLinkStyle}>← 開発ツール ハブへ戻る</a>
             </Link>
           </p>
-          <h1 style={titleStyle}>多言語プレビュー＆翻訳カバレッジ</h1>
+          <h1 style={titleStyle}>サイト全体 多言語ダッシュボード</h1>
           <p style={subStyle}>
-            development のみ。作品メタの多言語（en / ja / zh-Hans）カバレッジを一覧します。
+            development のみ。ロケールは next-i18next.config.js を正本とし、UI辞書・静的データ・絵巻メタ・シーン本文を一元表示します。
           </p>
 
           <div style={summaryGridStyle}>
-            <div style={statCardStyle}>
-              <div style={{ fontSize: "0.8rem", color: "#555" }}>全作品数</div>
-              <p style={statValueStyle}>{summary.totalWorks ?? 0}</p>
-            </div>
-            {TARGET_LOCALES.map((l) => (
-              <div key={l.code} style={statCardStyle}>
-                <div style={{ fontSize: "0.8rem", color: "#555" }}>
-                  {l.label} ({l.code}) 完了作品数（タイトル・概要・スポット全揃い）
-                </div>
-                <p style={statValueStyle}>
-                  {summary.localeComplete?.[l.code] ?? 0}
-                </p>
-              </div>
+            {dashboardSummary.map((row) => (
+              <DashboardSummaryCard key={row.locale} row={row} />
             ))}
-            <div style={statCardStyle}>
-              <div style={{ fontSize: "0.8rem", color: "#555" }}>
-                全言語完了作品数
-              </div>
-              <p style={statValueStyle}>{summary.allCompleteWorks ?? 0}</p>
-            </div>
           </div>
 
-          <section style={sectionCardStyle}>
-            <h2 style={sectionTitleStyle}>
-              作品別 多言語カバレッジ＆実画面プレビュー
-            </h2>
-            <div style={filterRowStyle}>
-              <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
-                <span>表示フィルタ</span>
-                <select
-                  value={filterMode}
-                  onChange={(e) => setFilterMode(e.target.value)}
-                  style={{
-                    padding: "0.4rem 0.5rem",
-                    border: "1px solid #c8ccd4",
-                    borderRadius: "8px",
-                    fontSize: "0.875rem",
-                  }}
-                  aria-label="未対応言語フィルタ"
-                >
-                  <option value="all">すべて表示</option>
-                  <option value="any_missing">いずれかの言語で未対応あり</option>
-                  {TARGET_LOCALES.map((l) => (
-                    <option key={l.code} value={l.code}>
-                      {l.label} ({l.code}) 未対応ありのみ
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <input
-                type="search"
-                placeholder="作品名・slug で検索"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                style={inputStyle}
-                aria-label="作品名または slug で検索"
-              />
-            </div>
-            <div style={tableWrapStyle}>
-              <table style={tableStyle}>
-                <thead>
-                  <tr>
-                    <th style={thStyle}>作品名 / slug</th>
-                    <th style={thStyle}>総合状況</th>
-                    {TARGET_LOCALES.map((l) => (
-                      <th key={l.code} style={thStyle}>
-                        {l.label} ({l.code})
-                      </th>
-                    ))}
-                    <th style={thStyle}>実画面プレビュー</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredRows.length === 0 ? (
-                    <tr>
-                      <td
-                        colSpan={TABLE_COL_COUNT}
-                        style={{ ...tdStyle, color: "#666" }}
-                      >
-                        該当する作品がありません。
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredRows.map((row) => {
-                      const langItemStyle = {
-                        display: "block",
-                        marginBottom: "0.35rem",
-                      };
-                      const zhHansTitle = row.locales["zh-Hans"]?.titleValue;
-                      return (
-                        <tr key={row.slug}>
-                          <td style={tdStyle}>
-                            <strong>{row.titleJa}</strong>
-                            {zhHansTitle ? (
-                              <>
-                                <br />
-                                <span style={{ color: "#666" }}>{zhHansTitle}</span>
-                              </>
-                            ) : null}
-                            <br />
-                            <code style={{ fontSize: "0.75rem" }}>{row.slug}</code>
-                          </td>
-                          <td style={tdStyle}>
-                            <span
-                              style={
-                                row.isAllComplete ? badgeOkStyle : badgeNgStyle
-                              }
-                            >
-                              {row.isAllComplete
-                                ? "全言語完了"
-                                : `未対応あり（${row.missingLocales.join(", ")}）`}
-                            </span>
-                          </td>
-                          {TARGET_LOCALES.map((l) => {
-                            const loc = row.locales[l.code];
-                            const spotsComplete =
-                              loc.totalSpots === 0 ||
-                              loc.spotTranslated === loc.totalSpots;
-                            return (
-                              <td key={l.code} style={tdStyle}>
-                                <span style={langItemStyle}>
-                                  タイトル:{" "}
-                                  <span
-                                    style={
-                                      loc.hasTitle ? badgeOkStyle : badgeNgStyle
-                                    }
-                                  >
-                                    {loc.hasTitle ? "○" : "×"}
-                                  </span>
-                                </span>
-                                <span style={langItemStyle}>
-                                  概要:{" "}
-                                  <span
-                                    style={
-                                      loc.hasDesc ? badgeOkStyle : badgeNgStyle
-                                    }
-                                  >
-                                    {loc.hasDesc ? "○" : "×"}
-                                  </span>
-                                </span>
-                                <span style={langItemStyle}>
-                                  {loc.totalSpots === 0 ? (
-                                    <span
-                                      style={{ color: "#888", fontSize: "0.75rem" }}
-                                    >
-                                      スポット未設定
-                                    </span>
-                                  ) : (
-                                    <>
-                                      スポット:{" "}
-                                      <span
-                                        style={
-                                          spotsComplete
-                                            ? badgeOkStyle
-                                            : badgeNgStyle
-                                        }
-                                      >
-                                        {loc.spotTranslated} / {loc.totalSpots}
-                                      </span>
-                                    </>
-                                  )}
-                                </span>
-                              </td>
-                            );
-                          })}
-                          <td style={tdStyle}>
-                            {TARGET_LOCALES.map((l) => (
-                              <a
-                                key={l.code}
-                                href={l.previewPath(row.slug)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={previewBtnStyle(l.btnColor)}
-                              >
-                                {l.code}
-                              </a>
-                            ))}
-                            {PREVIEW_ONLY_LOCALES.map((l) => (
-                              <a
-                                key={l.code}
-                                href={l.previewPath(row.slug)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={previewBtnStyle(l.btnColor)}
-                              >
-                                {l.code}
-                              </a>
-                            ))}
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <p style={{ fontSize: "0.75rem", color: "#666", margin: "0.75rem 0 0" }}>
-              表示 {filteredRows.length} / {coverageRows.length} 作品
-            </p>
-          </section>
+          <div style={tabBarStyle} role="tablist" aria-label="多言語サーフェス">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                style={tabButtonStyle(activeTab === tab.id)}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === "metadata" && (
+            <MetadataTab localeDefs={localeDefs} scrollMetadata={report.scrollMetadata} />
+          )}
+          {activeTab === "scrollTexts" && (
+            <ScrollTextsTab localeDefs={localeDefs} scrollTexts={report.scrollTexts} />
+          )}
+          {activeTab === "common" && (
+            <CommonTab common={report.common} localeDefs={localeDefs} />
+          )}
+          {activeTab === "static" && (
+            <StaticTab staticContents={report.staticContents} localeDefs={localeDefs} />
+          )}
         </div>
       </main>
     </>
@@ -504,27 +802,10 @@ export async function getServerSideProps() {
     return { notFound: true };
   }
 
-  const { loadEmakiMetadataFresh } = await import(
-    "@/data/scroll-metadata/loadFresh"
-  );
-  const emakiMetadataList = loadEmakiMetadataFresh();
-  const coverageRows = emakiMetadataList.map(buildCoverageRow);
-  const localeComplete = {};
-  for (const l of TARGET_LOCALES) {
-    localeComplete[l.code] = coverageRows.filter(
-      (r) => r.locales[l.code].isComplete
-    ).length;
-  }
-  const allCompleteWorks = coverageRows.filter((r) => r.isAllComplete).length;
-
+  const report = await buildI18nCoverageReport();
   return {
     props: {
-      coverageRows,
-      summary: {
-        totalWorks: coverageRows.length,
-        localeComplete,
-        allCompleteWorks,
-      },
+      report: JSON.parse(JSON.stringify(report)),
     },
   };
 }
