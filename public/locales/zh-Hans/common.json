@@ -85,7 +85,38 @@
     "zoomInTitle": "放大（Ctrl + 上滚）",
     "zoomOutTitle": "缩小（Ctrl + 下滚）",
     "zoomResetTitle": "恢复原始比例并退出",
-    "zoomWheelHint": "也可用 Ctrl + 滚轮或捏合手势缩放"
+    "zoomWheelHint": "也可用 Ctrl + 滚轮或捏合手势缩放",
+    "devDeleteScroll": {
+      "label": "开发用: 删除作品 🗑",
+      "ariaLabel": "开发用: 删除作品",
+      "confirm": "开发环境：确定要删除「{{label}}」（{{titleen}}）的本地 JSON、图片和缩略图吗？",
+      "fail": "删除失败",
+      "error": "删除失败"
+    },
+    "spotEditDev": {
+      "toolbarAria": "保存所有标注点编辑（JSON 与问答 TS）",
+      "modeSpot": "标注点徽章编辑",
+      "modeQuiz": "问答框编辑",
+      "placeSpotToggle": "＋ 点击放置标注点（{{state}}）",
+      "placeQuizToggle": "＋ 点击放置问答框（{{state}}）",
+      "guideSpot": "请在画卷上点击想要添加标注点的位置",
+      "guideQuiz": "请在画卷上点击要放置的位置，然后选择对应的题目（Q1–Qn）",
+      "saveAll": "全部保存（{{count}}项）",
+      "discard": "放弃更改",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "全部保存完成（JSON 与问答 TS，共 {{count}} 项）",
+      "saveFailed": "全部保存失败",
+      "saveFailedStatus": "全部保存失败 ({{status}})",
+      "quizPickerAria": "选择问答题目",
+      "quizPickerHint": "选择要放置的题目",
+      "quizPlaced": "已配置",
+      "quizUnplaced": "未配置",
+      "cancel": "取消",
+      "clearQuizFrame": "删除框体（恢复为未配置）",
+      "clearQuizFrameShort": "删除",
+      "quizFrameBadge": "Q{{n}}"
+    }
   },
   "quiz": {
     "fabLabel": "观察力小测（约 2 分钟）",
@@ -103,7 +134,9 @@
     "seeScene": "查看该场景",
     "exploreMore": "探索更多绘卷",
     "hideFab": "隐藏测验按钮",
-    "showFab": "再次显示测验按钮"
+    "showFab": "再次显示测验按钮",
+    "expandDocked": "恢复正常显示",
+    "dockedAriaLabel": "问答解说迷你卡片"
   },
   "help": {
     "title": "如何观赏绘卷",
