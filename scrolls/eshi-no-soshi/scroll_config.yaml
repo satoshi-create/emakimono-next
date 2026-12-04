@@ -40,6 +40,13 @@ metadata:
   - name: 申文
     id: request
     slug: request
+  title_zh: 绘师草纸
+  desc_zh: 《绘师草纸》相传以镰仓时代画家自身经历为基础，描绘其贫困境遇的绘卷。通过朝廷宣旨赐予知行（领地）后的虚幻喜悦与随后破灭的对比， 幽默地揭示中世纪画家身份与生活实态，是研究日本绘卷与社会史的重要史料。
+  author_zh: 藤原信实（绿荣齐道模）
+  era_zh: 镰仓
+  type_zh: 绘卷
+  sourceImage_zh: 江三（东京国立博物馆）
+  sourceAuthor_zh: 江三（东京国立博物馆）
 scenes:
 - id: 1
   title: 絵師一家、知行の宣旨に喜ぶ
@@ -60,11 +67,30 @@ scenes:
     desc: '絵師草紙は、鎌倉時代の絵師の貧しい境遇を、みずからの体験にもとづいて描いたといわれる絵巻です。この段では、絵師が領地（知行）を与えられたという朝廷の宣旨を受けて、一家で祝杯をあげる喜びの場面が描かれます。しかし、この「喜び」は次の段で「ぬか喜び」だったことが明かされます。詞書は、酔った使いが酒をこぼすなどの滑稽な細部をユーモラスに描き、喜びの絶頂とその反転を予感させます。鎌倉時代の絵師の身分や暮らしを伝える貴重な資料です。
 
       '
-    descen: 'The Eshi Sōshi is a scroll thought to depict the poverty of a Kamakura-period painter, drawn from experience. Here the artist and his household celebrate receiving an imperial decree granting him a fief. The joy, however, is revealed in the next scene to be hollow. The caption humorously describes the tipsy messenger spilling sake, foreshadowing the reversal of fortune. The scroll is a rare record of the status and daily life of painters in medieval Japan.
+    descen: 'The Eshi Sōshi is a scroll thought to depict the poverty of a Kamakura-period
+      painter, drawn from experience. Here the artist and his household celebrate
+      receiving an imperial decree granting him a fief. The joy, however, is revealed
+      in the next scene to be hollow. The caption humorously describes the tipsy messenger
+      spilling sake, foreshadowing the reversal of fortune. The scroll is a rare record
+      of the status and daily life of painters in medieval Japan.
 
       '
-    gendaibunen: Granted a fief by imperial decree, the painter felt overwhelmed with honor and joy. At home his wife, children, and dependents gathered, even drafting receipts for unpaid land tax in high spirits; the messenger, drunk on celebratory sake, tripped on the broken veranda and spilled the wine.
-    kobunen: Because it was imperial favor, he felt humbly grateful, and his joy knew no bounds. When he returned home and told them, his wife, children, and dependents came running; as they set about drafting receipts for land tax not yet paid, laughter and jeering shook heaven and earth so that no other sound could be heard. Meanwhile his aged mother and those close to him drank congratulatory sake; once tipsy they broke into song and dance, kept drinking and scolding in turn, and sent for more wine. The messenger too grew drunk, caught his foot in a broken spot on the veranda, fell, and spilled the sake. Though he had earlier mixed in water before serving it, all were too drunk to tell good from bad, and that day they drank from morning on, it is said.
+    gendaibunen: Granted a fief by imperial decree, the painter felt overwhelmed with
+      honor and joy. At home his wife, children, and dependents gathered, even drafting
+      receipts for unpaid land tax in high spirits; the messenger, drunk on celebratory
+      sake, tripped on the broken veranda and spilled the wine.
+    kobunen: Because it was imperial favor, he felt humbly grateful, and his joy knew
+      no bounds. When he returned home and told them, his wife, children, and dependents
+      came running; as they set about drafting receipts for land tax not yet paid,
+      laughter and jeering shook heaven and earth so that no other sound could be
+      heard. Meanwhile his aged mother and those close to him drank congratulatory
+      sake; once tipsy they broke into song and dance, kept drinking and scolding
+      in turn, and sent for more wine. The messenger too grew drunk, caught his foot
+      in a broken spot on the veranda, fell, and spilled the sake. Though he had earlier
+      mixed in water before serving it, all were too drunk to tell good from bad,
+      and that day they drank from morning on, it is said.
+    desc_zh: 《Eshi Soshi》是一幅卷轴，被认为描绘了镰仓时期画家的贫困，是根据经验绘制的。在这里，艺术家和他的家人庆祝收到授予他封地的圣旨。然而，在接下来的场景中，这种喜悦却显得空洞。标题幽默地描述了醉酒的使者打翻了酒，预示着命运的逆转。该卷轴是罕见的记录了中世纪日本画家的地位和日常生活的作品。
+  title_zh: 艺术家的家人为获得封地而感到高兴
 - id: 2
   title: ぬか喜びの宣旨の内容
   titleen: The hollow joy of the imperial decree
@@ -82,11 +108,33 @@ scenes:
     desc: '使者が持ち帰った文書には、与えられた土地の実情——年貢がまったく納められない荒れ地であること——だけが記されており、絵師の喜びが無意味だったことが明かされます。煙の絶えた家、人の気配のない庭、子を想う老母の悲しみ、夫を慕う妻の別れの嘆きが、詞書に切々と綴られます。この段は、絵師の絶望を、具体的な生活の光景に落とし込んで描きます。形式どおりの「朝恩」の有難さと、現実の生活の厳しさの落差が、絵巻全体の主題です。
 
       '
-    descen: 'The letter the messenger brings back reveals the truth: the granted land is a wasteland that yields no annual tribute at all. The caption poignantly describes a house whose smoke has ceased, an empty garden, a mother weeping for her son, and a wife lamenting her husband''s departure. The scene translates the painter''s despair into concrete images of daily life. The gap between the formality of imperial favor and the harshness of real life is the central theme of the scroll.
+    descen: 'The letter the messenger brings back reveals the truth: the granted land
+      is a wasteland that yields no annual tribute at all. The caption poignantly
+      describes a house whose smoke has ceased, an empty garden, a mother weeping
+      for her son, and a wife lamenting her husband''s departure. The scene translates
+      the painter''s despair into concrete images of daily life. The gap between the
+      formality of imperial favor and the harshness of real life is the central theme
+      of the scroll.
 
       '
-    gendaibunen: The next day a messenger was sent to the countryside; the letter that returned said only that the land yielded no annual tribute. Cooking smoke faded from the house, the garden showed no visitors' tracks, dependents drifted away, and those who remained were an old mother grieving for her child and a wife mourning her husband's parting.
-    kobunen: The next day they hurriedly prepared someone and sent him down to the countryside. Time passed on the cloud-wrapped sea road, and anxiety grew. When the wild-goose messenger returned, they opened the letter with joy—yet it seemed only to describe local conditions, how the peasantry flaunted their force, and that the first envoy had written solely of the absence of annual tribute, with nothing else to be seen. With nothing solid to rely on, the house whose smoke dwindled further, the garden empty of footprints, offered no hold for life; retainers scattered, and those who stayed of their own accord were an old mother lost in grief for her child, or a humble wife sighing over parting from her husband—all enduring hunger and forgetting poverty. Seeing such people, one's eyes grow dim; the anguish within can only be imagined.
+    gendaibunen: The next day a messenger was sent to the countryside; the letter
+      that returned said only that the land yielded no annual tribute. Cooking smoke
+      faded from the house, the garden showed no visitors' tracks, dependents drifted
+      away, and those who remained were an old mother grieving for her child and a
+      wife mourning her husband's parting.
+    kobunen: The next day they hurriedly prepared someone and sent him down to the
+      countryside. Time passed on the cloud-wrapped sea road, and anxiety grew. When
+      the wild-goose messenger returned, they opened the letter with joy—yet it seemed
+      only to describe local conditions, how the peasantry flaunted their force, and
+      that the first envoy had written solely of the absence of annual tribute, with
+      nothing else to be seen. With nothing solid to rely on, the house whose smoke
+      dwindled further, the garden empty of footprints, offered no hold for life;
+      retainers scattered, and those who stayed of their own accord were an old mother
+      lost in grief for her child, or a humble wife sighing over parting from her
+      husband—all enduring hunger and forgetting poverty. Seeing such people, one's
+      eyes grow dim; the anguish within can only be imagined.
+    desc_zh: 使者带回来的信揭示了真相：赐予的土地是一片荒地，根本不产生任何年贡。标题令人心酸地描述了一座已经停止烟雾的房子、一个空荡荡的花园、一位为儿子哭泣的母亲、以及一位为丈夫的离去而悲伤的妻子。这一场景将画家的绝望转化为日常生活的具体形象。皇室宠爱的形式与现实生活的严酷之间的差距是这幅画卷的中心主题。
+  title_zh: 圣旨空虚的喜悦
 - id: 3
   title: 絵師の愁訴①
   titleen: The artist's petition (1)
@@ -101,11 +149,30 @@ scenes:
     desc: '絵師は、知行の地が遠方の荒れ地だったため、嘆願のために上洛します。詞書では、古絵本や旧記しか家に伝えるものがない貧しさが述べられ、『顔子一箪の食』『原生百結の衣』といった中国の故事を引いて、みすぼらしい暮らしを表現します。鎌倉時代の絵師は、今日の芸術家とは異なり、注文主に奉公する職人であり、その経済基盤は不安定でした。このような身の上を訴える「申文」をしたため、権力者に直訴する文化があったことを、この絵巻は伝えています。
 
       '
-    descen: 'The painter travels to the capital to plead his case, having discovered that his fief is a remote wasteland. The caption tells of a household that owns nothing but old picture books and documents, citing Chinese sayings—Gan Hui''s single bamboo bowl and the hundred-patched coat—to convey his shabby poverty. Unlike artists today, Kamakura-period painters were craftsmen in service to their patrons, with fragile livelihoods. The scroll documents the culture of submitting written petitions and appealing directly to those in power.
+    descen: 'The painter travels to the capital to plead his case, having discovered
+      that his fief is a remote wasteland. The caption tells of a household that owns
+      nothing but old picture books and documents, citing Chinese sayings—Gan Hui''s
+      single bamboo bowl and the hundred-patched coat—to convey his shabby poverty.
+      Unlike artists today, Kamakura-period painters were craftsmen in service to
+      their patrons, with fragile livelihoods. The scroll documents the culture of
+      submitting written petitions and appealing directly to those in power.
 
       '
-    gendaibunen: The painter raced back to the capital and petitioned the younger brother of a senior courtier then overseeing painting affairs. He said he had only His Lordship's pity to rely on, held no private fief at all, and at home possessed little but old picture books and records—enduring a poverty like Yan Hui's single bamboo bowl and Yuan Xian's hundred-patched coat.
-    kobunen: 'He rode back in haste; just then painting matters were being administered, which proved convenient, so he went to the younger brother of the temple''s senior courtier and declared: "Apart from His Lordship''s compassion, I have no one to rely on; I have received no imperial favor. Nor do I originally hold any private domain—not even land the size of a needle—as a fief. I only keep old picture books and old records at home. Thus from dawn to dusk I can hardly endure food like Yan Hui''s single bamboo bowl, and ought to be ashamed of a coat like Yuan Xian''s hundred patches."'
+    gendaibunen: The painter raced back to the capital and petitioned the younger
+      brother of a senior courtier then overseeing painting affairs. He said he had
+      only His Lordship's pity to rely on, held no private fief at all, and at home
+      possessed little but old picture books and records—enduring a poverty like Yan
+      Hui's single bamboo bowl and Yuan Xian's hundred-patched coat.
+    kobunen: 'He rode back in haste; just then painting matters were being administered,
+      which proved convenient, so he went to the younger brother of the temple''s
+      senior courtier and declared: "Apart from His Lordship''s compassion, I have
+      no one to rely on; I have received no imperial favor. Nor do I originally hold
+      any private domain—not even land the size of a needle—as a fief. I only keep
+      old picture books and old records at home. Thus from dawn to dusk I can hardly
+      endure food like Yan Hui''s single bamboo bowl, and ought to be ashamed of a
+      coat like Yuan Xian''s hundred patches."'
+    desc_zh: 画家前往京城求情，发现自己的封地是一片偏僻的荒地。标题讲述了一个除了旧图画书和文件之外一无所有的家庭，并引用中国的俗语“甘回独竹碗、百花袄”来表达他的寒酸贫困。与今天的艺术家不同，镰仓时期的画家是为顾客服务的工匠，生计脆弱。该卷轴记录了提交书面请愿书和直接向当权者上诉的文化。
+  title_zh: 艺术家的请愿书（1）
 - id: 4
   title: 絵師の愁訴②
   titleen: The artist's petition (2)
@@ -120,11 +187,34 @@ scenes:
     desc: '絵師は、少年の頃から絵の稽古を重ね、長く奉公してきた身の上を訴えます。詞書には、朝廷から与えられた「朝恩」を失えば、一家の家業が滅んでしまうという悲愴な思いが綴られます。上卿（しょうけい）に泣いて訴える姿は、絵巻の中で最も劇的な場面の一つです。結果、朝廷は哀れみ、もとの伊州（いしゅう）の地を返すことを約束しますが、絵師はそれが遠すぎるとして、再び陳情します。貴族に直接文を上げるという、当時の身分社会の現実がうかがえます。
 
       '
-    descen: 'The painter pleads that he has trained in painting since boyhood and served faithfully for years. The caption conveys his despair that losing the imperial favor would destroy his family''s craft. His tearful appeal to the chief minister is one of the most dramatic moments in the scroll. The court, moved to pity, promises to return his original land of Ishu—but the painter, finding it too distant, petitions again. The scene reveals the realities of petitioning the nobility in the status-bound society of the age.
+    descen: 'The painter pleads that he has trained in painting since boyhood and
+      served faithfully for years. The caption conveys his despair that losing the
+      imperial favor would destroy his family''s craft. His tearful appeal to the
+      chief minister is one of the most dramatic moments in the scroll. The court,
+      moved to pity, promises to return his original land of Ishu—but the painter,
+      finding it too distant, petitions again. The scene reveals the realities of
+      petitioning the nobility in the status-bound society of the age.
 
       '
-    gendaibunen: In tears he pleaded that, having trained and served since boyhood, to lose the imperial favor without cause would leave him no foothold in the capital and destroy his entire school of painting. When the senior courtier reported this, an imperial reply promised to restore his former land in Ishu—but the painter petitioned again, saying the place was too far away.
-    kobunen: '"This resolve—from my boyhood to my present prime—never rests, waking or sleeping. Yet though I piled up days of practice and years of service, and the former retired emperor treated me differently and employed me, how could my lord cast me aside? To have that occasional imperial favor revoked without cause is not only a loss of face; it also makes it hard to keep a foothold in the capital. If an innocent man sinks completely, an entire lineage of our craft will perish—how pitiful!" So he pleaded, faithfully shedding tears of grief; the senior courtier hurriedly reported it. In the imperial reply, perhaps from pity, he was told his original land of Ishu would be restored—at first he felt awed—but then he petitioned again: "That place is far too remote, and without means to develop it, travel is hard; at present I can hardly stake my life on serving there."'
+    gendaibunen: In tears he pleaded that, having trained and served since boyhood,
+      to lose the imperial favor without cause would leave him no foothold in the
+      capital and destroy his entire school of painting. When the senior courtier
+      reported this, an imperial reply promised to restore his former land in Ishu—but
+      the painter petitioned again, saying the place was too far away.
+    kobunen: '"This resolve—from my boyhood to my present prime—never rests, waking
+      or sleeping. Yet though I piled up days of practice and years of service, and
+      the former retired emperor treated me differently and employed me, how could
+      my lord cast me aside? To have that occasional imperial favor revoked without
+      cause is not only a loss of face; it also makes it hard to keep a foothold in
+      the capital. If an innocent man sinks completely, an entire lineage of our craft
+      will perish—how pitiful!" So he pleaded, faithfully shedding tears of grief;
+      the senior courtier hurriedly reported it. In the imperial reply, perhaps from
+      pity, he was told his original land of Ishu would be restored—at first he felt
+      awed—but then he petitioned again: "That place is far too remote, and without
+      means to develop it, travel is hard; at present I can hardly stake my life on
+      serving there."'
+    desc_zh: 画家辩称，他从小就接受绘画训练，并忠诚地服务了多年。标题表达了他的绝望，即失去皇帝的青睐将毁掉他家族的手艺。他含泪向首席部长发出呼吁，是这幅卷轴中最戏剧性的时刻之一。法庭动了怜悯之心，答应归还他原来的土地伊舒，但画家觉得距离太远，再次请求。这一场景揭示了当时地位束缚的社会中上访贵族的现实。
+  title_zh: 艺术家的请愿书（2）
 - id: 5
   title: 絵師の愁訴③
   titleen: The artist's petition (3)
@@ -143,9 +233,34 @@ scenes:
     desc: '絵師は、もとの地のかわりに、都に近い小さな小屋に住まわせてほしいと願います。詞書は、長く待たされるうちに希望が失われ、「盛者必衰」を悟り、妻子や財宝への執着を断ち、真言修行の霊場へ子を送る決意へと進みます。最後には、自分の芸道の真実を後世に残したいという、絵師としての矜持が述べられます。絵巻は、愁訴の物語を追いながらも、絵師の芸術への執念と、出家という結末への静かな諦念を描き出します。
 
       '
-    descen: 'The painter asks, instead of the distant fief, for only a small hut near the capital. As the caption unfolds, hope fades: he perceives the transience of all glory, cuts his attachments to family and possessions, and sends his son to a mountain retreat for Shingon practice. In the end he voices a craftsman''s pride—a wish to leave the truth of his art to posterity. The scroll thus traces not only the story of a petition but also the painter''s devotion to his art and his quiet resignation toward an ending in monastic life.
+    descen: 'The painter asks, instead of the distant fief, for only a small hut near
+      the capital. As the caption unfolds, hope fades: he perceives the transience
+      of all glory, cuts his attachments to family and possessions, and sends his
+      son to a mountain retreat for Shingon practice. In the end he voices a craftsman''s
+      pride—a wish to leave the truth of his art to posterity. The scroll thus traces
+      not only the story of a petition but also the painter''s devotion to his art
+      and his quiet resignation toward an ending in monastic life.
 
       '
-    gendaibunen: He asked instead for only a small hut nearer the capital, but the reply dragged on into mid-spring. Sensing that the prosperous must decline, he cut his attachment to wife and child, and sent his son to a Shingon practice site. Even after the new year, he closes his petition wishing to set down the true state of his craft for posterity.
-    kobunen: '"If it is the same either way, please exchange it for a small hut a little nearer," he said, listing many suitable places and submitting them. He was told only that the matter would be considered. From late autumn past until spring was already half gone, his tears of sorrow seemed to deepen; he felt he was sinking utterly. In his frail state he knew that the prosperous must decline, and hearing that wife, children, and treasures are companions neither in this world nor the next, he steeled himself: if this must be the end, he would draw the Dharma-water of the Three Mysteries and pour it upon the crown of the Five Wisdoms for calm—and he sent his only child to seek a sacred site of Shingon practice. As the bitter year ended and a new spring came, wind and waves knew their season; in a peaceful reign that should last long, and a flourishing land, one person ought not remain with lingering resentment. Though he leaves bird-tracks of writing and faintly states his thoughts, because
-      this is the work of his Way, he will set the true state of affairs down for later ages and make it known.'
+    gendaibunen: He asked instead for only a small hut nearer the capital, but the
+      reply dragged on into mid-spring. Sensing that the prosperous must decline,
+      he cut his attachment to wife and child, and sent his son to a Shingon practice
+      site. Even after the new year, he closes his petition wishing to set down the
+      true state of his craft for posterity.
+    kobunen: '"If it is the same either way, please exchange it for a small hut a
+      little nearer," he said, listing many suitable places and submitting them. He
+      was told only that the matter would be considered. From late autumn past until
+      spring was already half gone, his tears of sorrow seemed to deepen; he felt
+      he was sinking utterly. In his frail state he knew that the prosperous must
+      decline, and hearing that wife, children, and treasures are companions neither
+      in this world nor the next, he steeled himself: if this must be the end, he
+      would draw the Dharma-water of the Three Mysteries and pour it upon the crown
+      of the Five Wisdoms for calm—and he sent his only child to seek a sacred site
+      of Shingon practice. As the bitter year ended and a new spring came, wind and
+      waves knew their season; in a peaceful reign that should last long, and a flourishing
+      land, one person ought not remain with lingering resentment. Though he leaves
+      bird-tracks of writing and faintly states his thoughts, because this is the
+      work of his Way, he will set the true state of affairs down for later ages and
+      make it known.'
+    desc_zh: 画家要求的不是遥远的封地，而是首都附近的一座小茅屋。随着标题的展开，希望逐渐消失：他意识到所有荣耀的转瞬即逝，切断了对家庭和财产的依恋，并送儿子到山中静修真言宗修行。最后，他表达了工匠的自豪感——希望将自己的艺术真理留给后人。因此，这幅卷轴不仅描绘了请愿书的故事，还描绘了画家对艺术的奉献以及他对结束修道院生活的平静的放弃。
+  title_zh: 艺术家的请愿书（3）

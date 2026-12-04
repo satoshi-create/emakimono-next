@@ -1,6 +1,10 @@
 import { AppContext } from "@/context/AppContext";
 import { getAllHubPages, getHubSlugsForEmaki } from "@/libs/hubPages";
 import styles from "@/styles/CardA.module.css";
+import {
+  emakiDisplayTitle,
+  getLocalizedField,
+} from "@/utils/emakiDisplayTitle";
 import { eraColor } from "@/utils/func";
 import { faEye, faTrash, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -146,7 +150,11 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                   color: eraColor(era) ? "white" : "black",
                 }}
               >
-                {locale === "en" ? `${eraen} period` : `${era}時代`}
+                {locale === "en"
+                  ? `${eraen} period`
+                  : locale === "zh-Hans"
+                    ? item.era_zh || `${era}时代`
+                    : `${era}時代`}
               </a>
             </Link>
             {rankInfo && (
@@ -162,7 +170,8 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
             <Link href={viewerHref}>
               <a>
                 <h3 className={styles.title}>
-                  {locale === "ja" ? title : titleen} {locale === "ja" && edition}
+                  {emakiDisplayTitle(item, locale)}{" "}
+                  {locale === "ja" && edition}
                 </h3>
               </a>
             </Link>
@@ -170,7 +179,7 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
               <Link href={`/author/${authoren}`}>
                 <a className={styles.authorLink}>
                   <h4 className={styles.author}>
-                    {locale === "ja" ? author : authoren}
+                    {getLocalizedField(item, "author", locale)}
                   </h4>
                 </a>
               </Link>
@@ -192,7 +201,11 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                   return (
                     <Link href={`/keyword/${slug}`} key={index}>
                       <a className={styles.keywordLink}>
-                        {locale === "en" ? id : name}
+                        {locale === "zh-Hans"
+                          ? item.name_zh || name || id
+                          : locale === "en"
+                            ? id
+                            : name}
                       </a>
                     </Link>
                   );

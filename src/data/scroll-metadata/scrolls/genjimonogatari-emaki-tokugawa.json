@@ -21,12 +21,14 @@
     {
       "name": "源氏絵",
       "id": "picture-of-the-genji-monogatari",
-      "slug": "picture-of-the-genji-monogatari"
+      "slug": "picture-of-the-genji-monogatari",
+      "name_zh": "源氏绘"
     },
     {
       "name": "源氏物語",
       "id": "genji-monogatari",
-      "slug": "genji-monogatari"
+      "slug": "genji-monogatari",
+      "name_zh": "源氏物语"
     }
   ],
   "kotobagaki": true,
@@ -37,6 +39,23 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関",
+      "url": "https://dl.ndl.go.jp/pid/1685003",
+      "title": "源氏物語絵巻（国立国会図書館デジタルコレクション）"
+    },
+    {
+      "type": "ウェブサイト",
+      "url": "http://www.meijigakuin.ac.jp/~pmjs/resources/genji/genjichapters.pdf",
+      "title": "Chapters of Genji monogatari (The Tale of Genji)"
+    },
+    {
+      "type": "論文",
+      "url": "",
+      "title": "秋山光和「源氏物語繪卷についての新知見」（『美術研究』第174号、1954年3月）"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -324,6 +343,13 @@
       "srcWidth": 2460
     }
   ],
+  "title_zh": "源氏物语绘卷",
+  "desc_zh": "浏览国宝源氏物语卷轴的幸存部分。包括德川美术馆的绘画和存在图像文件的琴包，以及东京国立博物馆的若紫碎片（Yomogifu、Sekiya、Kashiwagi I-II、Yokobue、Takekawa、Hashihime、Sawarabi、Yadorigi、Azumaya）。不包括柏木 III。",
+  "author_zh": "不详",
+  "era_zh": "平安",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "源氏物语画卷（德川美术馆、国立国会图书馆等/若村崎残片为东京国立博物馆）",
+  "sourceAuthor_zh": "源氏物语画卷（德川美术馆、国立国会图书馆等/若村崎残片为东京国立博物馆）",
   "sourceCollection": "徳川美術館 / 国立国会図書館 / 東京国立博物館（若紫）",
   "personname": [],
   "genjieslug": [
@@ -388,5 +414,5 @@
       "path": "azumaya"
     }
   ],
-  "title_en": "Genji Monogatari Emaki (Illustrated Tale of Genji, Tokugawa Art Museum)"
+  "publishedAt": "2026-12-04"
 }

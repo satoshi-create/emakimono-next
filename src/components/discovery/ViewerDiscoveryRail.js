@@ -16,6 +16,7 @@ import { LinkedPublicBoards } from "@/components/hub/LinkedPublicBoards";
 import { fetchPublicBoards } from "@/libs/api/ugcApi";
 import { getHubBySlug, getHubSlugsForEmaki } from "@/libs/hubPages";
 import { filterBoardsForHubSlug } from "@/libs/hubPublicBoards";
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 
 /**
  * YouTube 風「次に見る」レール。クラスター／最新を優先（累計ランキングではない）。
@@ -245,7 +246,7 @@ const ViewerDiscoveryRail = ({
                   )}
                   <span className={styles.body}>
                     <span className={styles.itemTitle}>
-                      {locale === "en" ? item.titleen : item.title}
+                      {emakiDisplayTitle(item, locale)}
                       {locale === "ja" && item.edition
                         ? ` ${item.edition}`
                         : ""}
@@ -295,7 +296,7 @@ const ViewerDiscoveryRail = ({
                       )}
                       <span className={styles.body}>
                         <span className={styles.itemTitle}>
-                          {locale === "en" ? item.titleen : item.title}
+                          {emakiDisplayTitle(item, locale)}
                           {locale === "ja" && item.edition
                             ? ` ${item.edition}`
                             : ""}
@@ -350,7 +351,7 @@ const ViewerDiscoveryRail = ({
                       )}
                       <span className={styles.body}>
                         <span className={styles.itemTitle}>
-                          {locale === "en" ? item.titleen : item.title}
+                          {emakiDisplayTitle(item, locale)}
                           {locale === "ja" && item.edition
                             ? ` ${item.edition}`
                             : ""}

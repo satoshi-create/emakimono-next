@@ -30,27 +30,32 @@
     {
       "name": "無常",
       "id": "impermanence",
-      "slug": "impermanence"
+      "slug": "impermanence",
+      "name_zh": "无常"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
-      "slug": "lifeandodeath"
+      "slug": "lifeandodeath",
+      "name_zh": "生死观"
     },
     {
       "name": "解剖学",
       "id": "anatomy",
-      "slug": "anatomy"
+      "slug": "anatomy",
+      "name_zh": "解剖学"
     },
     {
       "name": "和歌",
       "id": "waka",
-      "slug": "waka"
+      "slug": "waka",
+      "name_zh": "和歌"
     }
   ],
   "kotobagaki": true,
@@ -250,5 +255,10 @@
     }
   ],
   "descen": "Kusōshi Emaki is a Muromachi-period variation of the nine stages of decay theme. Influenced by earlier kusōzu scrolls, it adds kotobagaki (inscriptions), waka poetry, and landscape elements, weaving impermanence with nature's beauty. A literary take on kusōzu — scroll through every scene.",
-  "title_en": "Kusōshi Emaki (Illustrated Poem of the Nine Stages of Decay)"
+  "title_en": "Kusōshi Emaki (Illustrated Poem of the Nine Stages of Decay)",
+  "title_zh": "九相诗绘卷",
+  "author_zh": "作者不详",
+  "era_zh": "室町时代",
+  "type_zh": "绘卷",
+  "desc_zh": "结合汉诗（九相诗）与绘画的《九相诗绘卷》，逐段对应咏叹人生无常的诗句与九相图像，兼具文学性与佛教观想意义。"
 }

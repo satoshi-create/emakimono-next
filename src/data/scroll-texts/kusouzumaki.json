@@ -3,80 +3,100 @@
     "chapter": "0",
     "title": "生前相",
     "titleen": "The Living Form",
-    "gendaibun": "生きているときのみずみずしいすがたです。血色のよい肌と、はなやかな衣をまとっています。",
+    "gendaibun": "",
     "desc": "これは、私たちが日常で目にする生きた身体の姿です。肌には血色が宿り、内臓や骨格は調和のうちに機能しています。「生前相（せいぜんそう）」とは、はかない生命の美しさと活力を映し出し、仏教の観想において命の無常を静かに思い起こさせます。",
-    "descen": "This is the living body as we commonly perceive it—vibrant complexion, with organs and skeleton functioning in harmony. This state, known as 'Seizensō,' represents the ephemeral beauty and vitality of mortal existence, a reminder of life's transient nature in Buddhist contemplation."
+    "descen": "This is the living body as we commonly perceive it—vibrant complexion, with organs and skeleton functioning in harmony. This state, known as 'Seizensō,' represents the ephemeral beauty and vitality of mortal existence, a reminder of life's transient nature in Buddhist contemplation.",
+    "title_zh": "生前相",
+    "desc_zh": "这是我们日常所见鲜活身体之姿。肌肤有血气色，内脏骨骼和谐运作。「生前相」映现生命的短暂之美与活力，于佛教观想中静静唤起命之无常。"
   },
   {
     "chapter": "1",
     "title": "脹相",
     "titleen": "The Swelling Stage",
-    "gendaibun": "死んだあと、身体がふくらみはじめました。みずみずしかった肌が、異様に張りつめていきます。",
+    "gendaibun": "",
     "desc": "生命が途絶えた後、身体は変容を始めます。内部にガスが溜まり、かつて親しんだ姿は不自然に膨らみます。「脹相（ちょうそう）」は、肉体の無常の第一歩を示し、生前抱いていた執着がやがて崩れ去ることを静かに告げています。",
-    "descen": "After life departs, the vessel begins its transformation as gases accumulate within, causing the once-familiar form to distend unnaturally. This first stage of corporeal impermanence, 'Chōsō,' marks the beginning of the body's return to the elements—a stark reminder that what we cherish in life soon becomes unrecognizable."
+    "descen": "After life departs, the vessel begins its transformation as gases accumulate within, causing the once-familiar form to distend unnaturally. This first stage of corporeal impermanence, 'Chōsō,' marks the beginning of the body's return to the elements—a stark reminder that what we cherish in life soon becomes unrecognizable.",
+    "title_zh": "胀相",
+    "desc_zh": "生命断绝后，身体开始变容。体内蓄气，昔日熟悉之形不自然地胀大。「胀相」示肉体无常之第一步，静静告说生前执恋终将瓦解。"
   },
   {
     "chapter": "2",
     "title": "壊相",
     "titleen": "The Rupturing Phase",
-    "gendaibun": "ふくらんだ身体が破れ、皮が裂けて崩れはじめています。もとの形をとどめない姿が描かれています。",
+    "gendaibun": "",
     "desc": "膨れた身体は次第に崩れ、皮膚は裂け、肉は形を失っていきます。「壊相（えそう）」は、保たれていた身体のまとまりが壊れていく様を示し、肉体への執着が一時の幻想であることを教えます。",
-    "descen": "The distended form now yields to further dissolution as the skin—once a boundary between self and world—ruptures and tears. In this 'Esō' phase, the flesh that was so carefully maintained in life begins to lose cohesion. The meditation on this stage reveals how our attachment to bodily integrity is but a temporary illusion."
+    "descen": "The distended form now yields to further dissolution as the skin—once a boundary between self and world—ruptures and tears. In this 'Esō' phase, the flesh that was so carefully maintained in life begins to lose cohesion. The meditation on this stage reveals how our attachment to bodily integrity is but a temporary illusion.",
+    "title_zh": "坏相",
+    "desc_zh": "胀大之躯渐崩，皮肤破裂，血肉失形。「坏相」示所保之身体一体性毁坏之过程，教导对肉体之执为一时的幻相。"
   },
   {
     "chapter": "3",
     "title": "血塗相",
     "titleen": "The Bloodied State",
-    "gendaibun": "裂け目から血が流れ出し、地面を赤く染めています。命の名残が大地へと還っていく場面です。",
+    "gendaibun": "",
     "desc": "裂け目から流れ出す血は、大地に広がり、生命の名残を鮮やかに染め上げます。「血塗相（けちずそう）」は、かつて命を育んでいた血が、大自然へと還っていく様を映し出します。",
-    "descen": "From the ruptured vessel flows blood—the vital essence that once sustained life, now returning to the earth. This 'Kechizusō' stage presents the vivid reality of our corporeal nature—the blood that once coursed with life's rhythm now stains the ground, a poignant symbol of the body's surrender to natural processes."
+    "descen": "From the ruptured vessel flows blood—the vital essence that once sustained life, now returning to the earth. This 'Kechizusō' stage presents the vivid reality of our corporeal nature—the blood that once coursed with life's rhythm now stains the ground, a poignant symbol of the body's surrender to natural processes.",
+    "title_zh": "血涂相",
+    "desc_zh": "裂口流血，漫染大地，命之余绪归还大地。「血涂相」映现曾孕育生命之血回归自然之貌。"
   },
   {
     "chapter": "4",
     "title": "膿爛相",
     "titleen": "The Purulent Dissolution",
-    "gendaibun": "身体はとろけるように融け、膿となってしたたっています。固かったかたちが、流れ崩れていく様子です。",
+    "gendaibun": "",
     "desc": "腐敗が進み、身体は融けはじめ、膿となって滲み出していきます。「膿爛相（のうらんそう）」は、固い肉体すら流れ、崩れていくさまを示し、形あるもののはかなさを静かに伝えます。",
-    "descen": "As decomposition advances, the body begins to liquefy—tissues breaking down into purulent matter that seeps away like a candle melting under flame. This 'Nōransō' stage reveals the impermanent nature of physical form, as what was once solid now flows and dissipates, teaching that even our most concrete perceptions of self are subject to profound transformation."
+    "descen": "As decomposition advances, the body begins to liquefy—tissues breaking down into purulent matter that seeps away like a candle melting under flame. This 'Nōransō' stage reveals the impermanent nature of physical form, as what was once solid now flows and dissipates, teaching that even our most concrete perceptions of self are subject to profound transformation.",
+    "title_zh": "脓烂相",
+    "desc_zh": "腐败进展，身体开始融化，化为脓液渗出。「脓烂相」示坚固肉体亦流散崩解，静静传达有形之物的短暂。"
   },
   {
     "chapter": "5",
     "title": "青瘀相",
     "titleen": "The Darkened Discoloration",
-    "gendaibun": "身体は青黒く変色し、腐敗がさらに進んでいます。かつての面影は、もう見る影もありません。",
+    "gendaibun": "",
     "desc": "肉体はさらに朽ち、青黒く変色していきます。「青瘀相（しょうおそう）」は、美しさや親しみの記憶が失われ、認識を越えて姿を変えていく無常を示します。",
-    "descen": "The once-familiar flesh now takes on unfamiliar hues—darkening to bluish-black as decay progresses. In this 'Shō'osō' phase, the body's appearance becomes increasingly alien, challenging our attachment to physical beauty and recognition. The meditation on this stage reveals how the qualities we identify with are merely temporary conditions, not our essential nature."
+    "descen": "The once-familiar flesh now takes on unfamiliar hues—darkening to bluish-black as decay progresses. In this 'Shō'osō' phase, the body's appearance becomes increasingly alien, challenging our attachment to physical beauty and recognition. The meditation on this stage reveals how the qualities we identify with are merely temporary conditions, not our essential nature.",
+    "title_zh": "青瘀相",
+    "desc_zh": "肉体进一步朽腐，呈青黑变色。「青瘀相」示美与亲近之记忆丧失，超越辨认而变形之无常。"
   },
   {
     "chapter": "6",
     "title": "噉相",
     "titleen": "The Dissolution and Decay",
-    "gendaibun": "身体の崩壊が進み、肉が融け落ちていきます。生前の面影はなく、崩れゆく姿を静かに見つめる場面です。",
+    "gendaibun": "",
     "desc": "腐敗が極限に達し、肉体は崩壊を深めていきます。「噉相（たんそう）」は、形あるものが崩れ、やがてすべてが失われていく無常の現実を静かに示しています。",
-    "descen": "As decay reaches a critical phase, the flesh breaks down and loses coherence. This 'Tansō' stage reveals the uncompromising reality of impermanence, as the once-cherished physical form continues its irreversible dissolution."
+    "descen": "As decay reaches a critical phase, the flesh breaks down and loses coherence. This 'Tansō' stage reveals the uncompromising reality of impermanence, as the once-cherished physical form continues its irreversible dissolution.",
+    "title_zh": "啖食相",
+    "desc_zh": "腐败至极，血肉崩解失序。「啖食相」静静示有形之物崩坏终将尽失之无常现实。"
   },
   {
     "chapter": "7",
     "title": "散相",
     "titleen": "The Feast of Beasts and Scattering",
-    "gendaibun": "烏や犬、狼などの鳥獣が遺体に群がり、肉片をついばんでいます。ひとつの命が、他の生き物たちの糧へと還っていく場面です。",
+    "gendaibun": "",
     "desc": "引き裂かれた遺体は野生の鳥獣たちの糧となります。烏や犬・狼が肉片を奪い合い、骨肉が散乱していきます。「散相（さんそう）」は、自己と執着していた肉体が他の命を養い、自然の循環へと還っていく様を映し出します。",
-    "descen": "Wild beasts and scavengers—crows, dogs, and wolves—gather around the remains to tear away and feast upon the flesh. In this 'Sansō' phase, the body that was once jealously guarded as 'self' is dismembered and scattered, returning as sustenance to the great cycle of nature."
+    "descen": "Wild beasts and scavengers—crows, dogs, and wolves—gather around the remains to tear away and feast upon the flesh. In this 'Sansō' phase, the body that was once jealously guarded as 'self' is dismembered and scattered, returning as sustenance to the great cycle of nature.",
+    "title_zh": "散相",
+    "desc_zh": "撕裂的遗体成为野鸟兽之食。鸦犬狼争肉片，骨肉四散。「散相」映现曾执为自我的肉体养育他命、归还自然循环之貌。"
   },
   {
     "chapter": "8",
     "title": "骨相",
     "titleen": "The Skeletal Remnants",
-    "gendaibun": "肉が失われ、骨だけが残っています。白く乾いた骨が、荒野のなかにさらされています。",
+    "gendaibun": "",
     "desc": "やがて肉は失われ、骨だけが残ります。脂をまとったもの、白く乾いたもの、散らばるもの――その姿はさまざまです。「骨相（こつそう）」は、最も耐えうる形すら、やがて塵へと帰すことを静かに語ります。",
-    "descen": "Now only the enduring framework remains—some bones still bearing traces of fat, others bleached white by time and elements. Whether clustered together or scattered by circumstance, these skeletal remnants in the 'Kotsusō' phase represent the most resilient aspects of our physical existence. Yet even these will eventually return to dust, teaching that nothing material, however seemingly permanent, escapes the cycle of transformation."
+    "descen": "Now only the enduring framework remains—some bones still bearing traces of fat, others bleached white by time and elements. Whether clustered together or scattered by circumstance, these skeletal remnants in the 'Kotsusō' phase represent the most resilient aspects of our physical existence. Yet even these will eventually return to dust, teaching that nothing material, however seemingly permanent, escapes the cycle of transformation.",
+    "title_zh": "骨相",
+    "desc_zh": "肉尽失后，仅骨残留。或带脂、或洁白干燥、或散逸。「骨相」静静述说最耐久之形亦终将归尘。"
   },
   {
     "chapter": "9",
     "title": "焼相",
     "titleen": "The Ashen Culmination",
-    "gendaibun": "最後に、骨は火で焼かれ、灰になっています。やがて土とひとつになる、最期のすがたです。",
+    "gendaibun": "",
     "desc": "最後には、骨すらも火に焼かれ、灰と燃え残った破片だけが残ります。「焼相（しょうそう）」は、物質的存在のすべてが大地へと還りゆくことを明らかにし、仏教の無常観を深く悟らせます。",
-    "descen": "In this final phase, 'Shōsō,' even the bones surrender to transformation—reduced by fire to ash and charred fragments that will ultimately merge with the earth. This culmination of the nine contemplations reveals the complete cycle of physical existence, from vibrant life to elemental dust. The meditation on this stage brings profound insight into the Buddha's teaching of impermanence, freeing the practitioner from attachment to the illusory permanence of form."
+    "descen": "In this final phase, 'Shōsō,' even the bones surrender to transformation—reduced by fire to ash and charred fragments that will ultimately merge with the earth. This culmination of the nine contemplations reveals the complete cycle of physical existence, from vibrant life to elemental dust. The meditation on this stage brings profound insight into the Buddha's teaching of impermanence, freeing the practitioner from attachment to the illusory permanence of form.",
+    "title_zh": "烧相",
+    "desc_zh": "最终连骨亦为火焚，仅存灰烬与焦骸。「烧相」揭示一切物质存在终将归还大地，深悟佛教无常观。"
   }
 ]

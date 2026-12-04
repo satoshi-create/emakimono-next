@@ -48,22 +48,26 @@
     {
       "name": "無常",
       "id": "impermanence",
-      "slug": "impermanence"
+      "slug": "impermanence",
+      "name_zh": "无常"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
-      "slug": "lifeandodeath"
+      "slug": "lifeandodeath",
+      "name_zh": "生死观"
     },
     {
       "name": "解剖学",
       "id": "anatomy",
-      "slug": "anatomy"
+      "slug": "anatomy",
+      "name_zh": "解剖学"
     }
   ],
   "kotobagaki": true,
@@ -244,5 +248,10 @@
     }
   ],
   "descen": "A unique kusōzu (nine stages of decay) by Meiji-era ukiyo-e artist Kobayashi Eitaku. Unlike traditional kusōzu featuring legendary beauties, this scroll models a modern-era courtesan, offering a raw and realistic portrayal of bodily decay. Scroll horizontally through all nine stages.",
-  "title_en": "Kusōzu (Nine Stages of Decay, Kobayashi Eitaku)"
+  "title_en": "Kusōzu (Nine Stages of Decay, Kobayashi Eitaku)",
+  "title_zh": "九相图（小林永濯）",
+  "author_zh": "小林永濯",
+  "era_zh": "明治时代",
+  "type_zh": "绘卷",
+  "desc_zh": "明治时期浮世绘师小林永濯所绘《九相图》，融合传统佛教九相观与近代写实表现手法，细腻刻画人体归于尘土的无常过程。"
 }

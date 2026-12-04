@@ -20,27 +20,32 @@
     {
       "name": "戯画",
       "id": "caricature",
-      "slug": "caricature"
+      "slug": "caricature",
+      "name_zh": "戏画"
     },
     {
       "name": "動物",
       "id": "animal",
-      "slug": "animal"
+      "slug": "animal",
+      "name_zh": "动物"
     },
     {
       "name": "霊獣",
       "id": "spiritualbeast",
-      "slug": "spiritualbeast"
+      "slug": "spiritualbeast",
+      "name_zh": "灵兽"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
-      "slug": "tobae"
+      "slug": "tobae",
+      "name_zh": "鸟羽绘"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     }
   ],
   "kotobagaki": false,
@@ -382,5 +387,10 @@
       "srcHeight": 1080
     }
   ],
-  "title_en": "Chōjū-jinbutsu-giga (Scroll of Frolicking Animals and Humans), Vol. 2"
+  "title_en": "Chōjū-jinbutsu-giga (Scroll of Frolicking Animals and Humans), Vol. 2",
+  "title_zh": "鸟兽人物戏画（乙卷）",
+  "author_zh": "作者不详",
+  "era_zh": "平安时代",
+  "type_zh": "绘卷",
+  "desc_zh": "国宝《鸟兽人物戏画》乙卷，描绘马、牛、鹰、犬等现实动物以及麒麟、龙、狮子等瑞兽灵禽的生态与姿态，笔致写实而充满动感。"
 }

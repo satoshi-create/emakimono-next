@@ -6,8 +6,10 @@
     "kobun": "",
     "desc": "東京国立博物館所蔵の若紫断簡。北山で幼い紫の上を垣間見る場面の一端が伝わります。",
     "titleen": "Chapter 5 Wakamurasaki",
+    "title_zh": "第5章 若紫",
     "genji_chapter": "5",
-    "descen": "A fragment of the Wakamurasaki scene held by Tokyo National Museum, showing Genji’s glimpse of the young Murasaki in the northern hills."
+    "descen": "A fragment of the Wakamurasaki scene held by Tokyo National Museum, showing Genji’s glimpse of the young Murasaki in the northern hills.",
+    "desc_zh": "东京国立博物馆收藏的若紫场景的片段，展示了源氏在北部山丘中瞥见年轻紫坂的情景。"
   },
   {
     "chapter": "2",
@@ -16,8 +18,10 @@
     "kobun": "",
     "desc": "光源氏二十九歳の初夏の夕暮。花散里へ向かう途中、常陸宮の荒れた邸に立ち寄り、草の露を惟光に払わせながら末摘花のもとへ進みます。",
     "titleen": "Chapter 15 Yomogifu",
+    "title_zh": "第15章 与莫吉夫",
     "genji_chapter": "15",
-    "descen": "Early summer dusk when Genji, age twenty-nine, pauses at the ruined Hitachi palace and advances through the weeds toward Suetsumuhana, with Koremitsu clearing the dew."
+    "descen": "Early summer dusk when Genji, age twenty-nine, pauses at the ruined Hitachi palace and advances through the weeds toward Suetsumuhana, with Koremitsu clearing the dew.",
+    "desc_zh": "初夏黄昏，二十九岁的源氏在破败的日立宫停下来，穿过杂草向末月花前进，是光清除了露水。"
   },
   {
     "chapter": "3",
@@ -26,8 +30,10 @@
     "kobun": "",
     "desc": "同年九月末、石山詣での源氏が逢坂山で空蝉の一行とすれ違う、現存諸段では珍しい風景表現の段です。",
     "titleen": "Chapter 16 Sekiya",
+    "title_zh": "第16章 关谷",
     "genji_chapter": "16",
-    "descen": "In late autumn, Genji crossing Ōsaka Pass on a pilgrimage to Ishiyama chances upon Utsusemi’s party—one of the few landscape-focused scenes among the survivors."
+    "descen": "In late autumn, Genji crossing Ōsaka Pass on a pilgrimage to Ishiyama chances upon Utsusemi’s party—one of the few landscape-focused scenes among the survivors.",
+    "desc_zh": "深秋，源氏穿越大阪关前往石山朝圣，偶然遇到了内濑美的一行人——这是幸存者中为数不多的以风景为中心的场景之一。"
   },
   {
     "chapter": "4",
@@ -36,9 +42,11 @@
     "kobun": "（前略）わづらひ給ふさま、ことに重き長病みにも侍らず。ただ弱り給へる御身に、あやしく、はかばかしく物など参ることの更になきに、かくものし給ふ有様聞え給ふ。（源氏）「かたはらいたき御座なれども」とて、御帳の前に、御茵参りて、入れ奉り給ふ。とかく人々繕ひ聞えて、床の下に降ろし奉る。御几帳少し押しやらせ給ひて、（朱雀院）「御加持の僧などの心地すれば、まだ験つくばかりの行ひにもあらぬに、かたはらいたし。ただ覚束なく思ふ給ふらん様を、さながら見給ふべきなり」とて、御目押し拭ひ給ふ。宮も、いとや弱げに泣い給ひて、（女三の宮）「生くべうも思ふ給へらぬに、かく渡りおはしまいたる序でに、尼になさせ給ひてよ」と聞え給ふ。（後略）",
     "desc": "柏木第一段。病の女三の宮を見舞う朱雀院と源氏。宮は尼になりたいと願います。",
     "titleen": "Chapter 36 Kashiwagi I",
+    "title_zh": "食戟之灵 36话 ① ② ③",
     "genji_chapter": "36",
     "kobunen": "(Earlier omitted.) Her illness is not, after all, a heavy lingering disease. Yet her weakened body strangely refuses even ordinary food, and word of this reaches him. (Genji:) \"Though this place is awkward for me,\" he says, and a cushion is brought before the curtains for him to enter. The attendants rearrange things and lower her from the raised bed. Pushing aside the standing screen a little, (Retired Emperor Suzaku:) \"When I think of the monks performing rites for her, their austerities have not yet brought clear effect—how painful. You should see for yourself how uncertain she feels,\" he says, wiping his eyes. The Princess, looking very frail, weeps and says, (Onna San no Miya:) \"I no longer feel I can live; since you have come, please let me take the tonsure and become a nun.\" (Later omitted.)",
-    "descen": "Kashiwagi I: Retired Emperor Suzaku and Genji visit the ailing Third Princess, who asks to take the tonsure."
+    "descen": "Kashiwagi I: Retired Emperor Suzaku and Genji visit the ailing Third Princess, who asks to take the tonsure.",
+    "desc_zh": "柏木一世：退休天皇朱雀和源氏探望生病的三公主，三公主要求剃度。"
   },
   {
     "chapter": "5",
@@ -47,9 +55,11 @@
     "kobun": "（前略）早うより、いささか隔て奉るふしなく、聞え交し睦びならひつる御中なれば、悲しく懸しかるべき歎き、親兄弟に劣らず思したりければ、よろこびとて、心地よげならましと思ふも、いと口惜しくかひなし。（夕霧）「など、かくかひなくはなり給へる。今日はかかる御よろこびに、いささかすくよかにとこそ思ひ侍りつれ」とて、いといたう泣き給ふ。（後略）",
     "desc": "柏木第二段。見舞いに来た夕霧に、病の柏木が後事を託す場面です。",
     "titleen": "Chapter 36 Kashiwagi II",
+    "title_zh": "食戟之灵 36话 ① ② ③",
     "genji_chapter": "36",
     "kobunen": "(Earlier omitted.) From early on they had been close without reserve, exchanging words and growing intimate, so Yūgiri's grief is no less than that of parents or siblings; even thinking this visit might cheer Kashiwagi feels bitterly futile. (Yūgiri:) \"Why have you become so helpless? Today I had hoped this joyous occasion might strengthen you a little,\" he says, weeping bitterly. (Later omitted.)",
-    "descen": "Kashiwagi II: The dying Kashiwagi confides his last wishes to his friend Yūgiri."
+    "descen": "Kashiwagi II: The dying Kashiwagi confides his last wishes to his friend Yūgiri.",
+    "desc_zh": "柏木 II：垂死的柏木向他的朋友夕雾吐露了他的遗愿。"
   },
   {
     "chapter": "6",
@@ -58,9 +68,11 @@
     "kobun": "この児君いたく怯えて、泣い給ひて、乳母も上も起き居て騒ぎ給ふ。つぶつぶと肥え、うつくしき御胸を開け給ひて、白くうつくしき御乳のかはらかなるを、心をやりてくくめ慰め給ふ。児君もをかしくうつくしき君なれば、男君も起き居給ひて、（夕霧）「如何なりつることぞ」など宣ふ。騒がしきに夢のあはれも覚めぬ。女君（雲井の雁）「今めかしく御歩きに憧れ給ひて、夜深き御月愛でに、例の物怪などの入り来たりつるならん」と、いと若き顔して、かしこだち、うち笑ひて、（夕霧）「あやしの物怪のしるべや。麻呂、格子上げずば、道なくて、げにえ入り来ざらまし。あまたの人の親になり給ふままに、思ひやり深く、物は宣ひたり」とて、見やり給へる目見の、はづかしければ、さすがに物宣はず、（雲井の雁）「出で給ひね。見苦し」とて、明らかなる火影を恥ぢ給へる、憎からず。",
     "desc": "横笛。夜更けに児君が泣き騒ぎ、夕霧と雲井の雁が物怪をたわむれに語らう閨中の一段です。",
     "titleen": "Chapter 37 Yokobue",
+    "title_zh": "第37章 横笛",
     "genji_chapter": "37",
     "kobunen": "The little prince is badly frightened and cries; both the wet nurse and his mother rise in alarm. Opening her plump, lovely breast, she soothes him by nursing him with her white, soft milk. Because the child is so charmingly lovely, the gentleman also sits up and asks, (Yūgiri:) \"What happened?\" Amid the bustle, the pathos of his dream fades. The lady (Kumoi no Kari), with a very youthful face, says knowingly with a smile: \"You must have longed for a fashionable outing and gone moon-viewing late at night—and one of those usual spirits followed you in.\" (Yūgiri:) \"What a strange guide for spirits I am! If I had not raised the lattice, they truly would have had no way in. Now that you are mother to many, you speak with such deep care,\" he says; but her glance makes him feel ashamed, and he says nothing more. (Kumoi no Kari:) \"Please leave. It looks unsightly,\" she says, shy of the bright lamplight—not unlovable.",
-    "descen": "Yokobue: At night the child cries; Yūgiri and Kumoi no Kari trade teasing words about a wandering spirit."
+    "descen": "Yokobue: At night the child cries; Yūgiri and Kumoi no Kari trade teasing words about a wandering spirit.",
+    "desc_zh": "横布江：晚上孩子会哭；夕雾和云井梨互相调侃着游魂的事。"
   },
   {
     "chapter": "7",
@@ -69,8 +81,10 @@
     "kobun": "",
     "desc": "竹河第一段。十五歳の薫が新春の夕暮、玉鬘邸の念誦堂東戸口で梅と初鶯を聞きながら女主人を待ちます。",
     "titleen": "Chapter 44 Takekawa I",
+    "title_zh": "食戟之灵 44话 ① ② ③",
     "genji_chapter": "44",
-    "descen": "Takekawa I: Fifteen-year-old Kaoru waits at Tamakazura’s hall on a New Year’s evening, listening to the first warbler in the plum."
+    "descen": "Takekawa I: Fifteen-year-old Kaoru waits at Tamakazura’s hall on a New Year’s evening, listening to the first warbler in the plum.",
+    "desc_zh": "竹川一：新年的晚上，十五岁的薰在玉镜的大厅里等待，听着梅花中的第一声莺鸣。"
   },
   {
     "chapter": "8",
@@ -79,8 +93,10 @@
     "kobun": "",
     "desc": "竹河第二段。三月、玉鬘邸の中庭の桜を賭けて姉妹が碁に興じ、蔵人少将が廊から垣間見る華やかな情景です。",
     "titleen": "Chapter 44 Takekawa II",
+    "title_zh": "食戟之灵 44话 ① ② ③",
     "genji_chapter": "44",
-    "descen": "Takekawa II: In the third month the sisters play go for the courtyard cherries while a young courtier peeps from the gallery."
+    "descen": "Takekawa II: In the third month the sisters play go for the courtyard cherries while a young courtier peeps from the gallery.",
+    "desc_zh": "竹川二世：第三个月，姐妹们在庭院里玩樱桃游戏，而一位年轻的朝臣则从画廊里偷看。"
   },
   {
     "chapter": "9",
@@ -89,9 +105,11 @@
     "kobun": "あなたに通ふべかめる透垣の戸を、少し押し開けて見たまへば、月をかしきほどに霧りわたれるをながめて、簾を低く巻き上げて人々ゐたり。簀子に、いと寒げに、身細く萎えばめる童一人、同じさまなる大人などゐたり。内なる人、一人は柱に少しゐ隠れて、琵琶を前に置きて、撥を手まさぐりにしつつゐたるに、雲隠れたりつる月のにはかにいと明かくさし出でたれば、（中の君）「扇ならで、これしても月は招きつべかりけり」とて、さしのぞきたる顔、いみじくらうたげににほひやかなるべし。添ひ臥したる人は、琴の上にかたぶきかかりて、（大君）「入る日をかへす撥こそありけれ、さま異にも思ひおよびたまふ御心かな」とて、うち笑ひたるけはひ、いま少し重りかによしづきたり。",
     "desc": "橋姫。晩秋の宇治、薫が透垣から大君・中の君の合奏を垣間見る段です。",
     "titleen": "Chapter 45 Hashihime",
+    "title_zh": "第45章桥姬",
     "genji_chapter": "45",
     "kobunen": "Opening a little the lattice gate that seemed to lead to the sisters' rooms, Kaoru looks out: through mist that makes the moonlight lovely, the blinds are rolled up and attendants sit there. On the veranda, a thin, cold-looking child and an older woman in similar dress. Inside, one sits partly hidden by a pillar, a biwa before her, idly turning the plectrum—when the moon, which had been behind clouds, suddenly shines bright. (Naka no Kimi:) \"Not with a fan, but even with this I could summon the moon,\" she says, peering out with a face of exquisite, radiant charm. Her companion, leaning over the koto, smiles: (Ōigimi:) \"There is a plectrum said to bring back the setting sun—what an unusual turn of mind.\" Her manner is a little more composed and elegant.",
-    "descen": "Hashihime: On a late-autumn night at Uji, Kaoru peeps through a fence to see the sisters making music."
+    "descen": "Hashihime: On a late-autumn night at Uji, Kaoru peeps through a fence to see the sisters making music.",
+    "desc_zh": "桥姫：在宇治的深秋之夜，薰透过栅栏看到姐妹俩正在演奏音乐。"
   },
   {
     "chapter": "10",
@@ -100,8 +118,10 @@
     "kobun": "",
     "desc": "早蕨。京へ移る準備の中の君と、宇治に残る弁の尼との別れ。女房たちは衣を整え、姫は涙にくれます。",
     "titleen": "Chapter 48 Sawarabi",
+    "title_zh": "第48章泽原",
     "genji_chapter": "48",
-    "descen": "Sawarabi: Naka no Kimi prepares to leave for the capital, grieving her parting from Ben no Ama who remains at Uji."
+    "descen": "Sawarabi: Naka no Kimi prepares to leave for the capital, grieving her parting from Ben no Ama who remains at Uji.",
+    "desc_zh": "泽原：中之君正准备前往首都，她因与留在宇治的弁之海分离而感到悲伤。"
   },
   {
     "chapter": "11",
@@ -110,9 +130,11 @@
     "kobun": "（前略）「中納言の朝臣こなたへ」と仰せ言ありて、参りたまへり。げに、かくとり分きて召し出づるもかひありて、遠くよりかをれる匂ひよりはじめ、人に異なるさましたまへり。（略）碁盤召し出でて、御碁の敵に召し寄す。いつもかやうに、け近くならしまつはしたまふにならひにたれば、さにこそはと思ふに、さて打たせたまふに、三番に数一つ負けさせたまひぬ。（後略）",
     "desc": "宿木第一段。帝が清涼殿で薫を碁の相手に召し、女二の宮降嫁の意を菊に託してほのめかします。",
     "titleen": "Chapter 49 Yadorigi I",
+    "title_zh": "食戟之灵 49话 ① ② ③",
     "genji_chapter": "49",
     "kobunen": "(Earlier omitted.) \"Come here, Lord Middle Counselor,\" the Emperor commands, and Kaoru presents himself. Indeed there is reason to single him out: from the fragrance that reaches even from afar, his whole presence is unlike any other. (Passage omitted.) A go board is brought out and he is summoned as the Emperor's opponent. Accustomed to being kept so close, he takes it as usual—and when they play, the Emperor loses by one game in three. (Later omitted.)",
-    "descen": "Yadorigi I: At the Seiryōden the emperor plays go with Kaoru and hints at marrying him to the Second Princess."
+    "descen": "Yadorigi I: At the Seiryōden the emperor plays go with Kaoru and hints at marrying him to the Second Princess.",
+    "desc_zh": "矢鸟一世：在青灵殿，天皇与薰下围棋，并暗示要将他嫁给二公主。"
   },
   {
     "chapter": "12",
@@ -121,8 +143,10 @@
     "kobun": "",
     "desc": "宿木第二段。匂宮と六の君の露顕翌朝。姫の顔を朝の光で見て満足する匂宮と、居並ぶ女房たちです。",
     "titleen": "Chapter 49 Yadorigi II",
+    "title_zh": "食戟之灵 49话 ① ② ③",
     "genji_chapter": "49",
-    "descen": "Yadorigi II: The morning after Niou’s marriage rite with Rokunokimi; he sees her face in daylight while ladies wait nearby."
+    "descen": "Yadorigi II: The morning after Niou’s marriage rite with Rokunokimi; he sees her face in daylight while ladies wait nearby.",
+    "desc_zh": "Yadorigi II：新王与六之君举行结婚典礼后的第二天早上；当女士们在附近等候时，他在白天看到了她的脸。"
   },
   {
     "chapter": "13",
@@ -131,8 +155,10 @@
     "kobun": "",
     "desc": "宿木第三段。身重の中の君をなぐさめ、匂宮が縁近くで琵琶を弾く晩秋の一段です。",
     "titleen": "Chapter 49 Yadorigi III",
+    "title_zh": "食戟之灵 49话 ① ② ③",
     "genji_chapter": "49",
-    "descen": "Yadorigi III: On an autumn evening Niou plays the biwa to comfort the pregnant Naka no Kimi."
+    "descen": "Yadorigi III: On an autumn evening Niou plays the biwa to comfort the pregnant Naka no Kimi.",
+    "desc_zh": "Yadorigi III：在一个秋天的夜晚，二王弹奏琵琶来安慰怀孕的中君。"
   },
   {
     "chapter": "14",
@@ -141,8 +167,10 @@
     "kobun": "",
     "desc": "東屋第一段。二条院で、右近が物語を読み、浮舟が絵に見入り、中の君は髪を梳かせながらその横顔を眺めます。",
     "titleen": "Chapter 50 Azumaya I",
+    "title_zh": "食戟之灵 50话 ① ② ③",
     "genji_chapter": "50",
-    "descen": "Azumaya I: At Nijō-in, Ukon reads a tale while Ukifune turns the pictures and Naka no Kimi has her hair combed."
+    "descen": "Azumaya I: At Nijō-in, Ukon reads a tale while Ukifune turns the pictures and Naka no Kimi has her hair combed.",
+    "desc_zh": "东屋 I：在二条院，右近读故事，浮船翻图，中君在梳理头发。"
   },
   {
     "chapter": "15",
@@ -151,7 +179,9 @@
     "kobun": "",
     "desc": "東屋第二段。時雨の三条の隠れ家。簀子縁で浮舟を待つ薫と、屋内で勧める弁の尼たち。現存絵巻の終段です。",
     "titleen": "Chapter 50 Azumaya II",
+    "title_zh": "食戟之灵 50话 ① ② ③",
     "genji_chapter": "50",
-    "descen": "Azumaya II: In the rain at a Sanjō hideaway, Kaoru waits on the veranda while Ben no Ama urges Ukifune to meet him—the last surviving scene."
+    "descen": "Azumaya II: In the rain at a Sanjō hideaway, Kaoru waits on the veranda while Ben no Ama urges Ukifune to meet him—the last surviving scene.",
+    "desc_zh": "东屋二世：雨中，在三条的一处隐秘处，薰在阳台上等待，而本海则催促浮船与他会面——这是最后一个幸存的场景。"
   }
 ]

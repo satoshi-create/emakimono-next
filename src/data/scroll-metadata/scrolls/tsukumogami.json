@@ -8,7 +8,7 @@
   "encodeUrl": "",
   "backgroundImage": "",
   "thumb": "/thumb/tsukumogami_thumb.webp",
-  "thumb2": "/thumb/tsukumogami_thumb.webp",
+  "thumb2": "",
   "video": "",
   "era": "室町",
   "eraen": "muromachi",
@@ -21,27 +21,32 @@
     {
       "name": "付喪神",
       "id": "tsukumogami",
-      "slug": "tsukumogami"
+      "slug": "tsukumogami",
+      "name_zh": "付丧神"
     },
     {
       "name": "妖怪",
       "id": "yokai",
-      "slug": "yokai"
+      "slug": "yokai",
+      "name_zh": "妖怪"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "御伽草子",
       "id": "otogizoshi",
-      "slug": "otogizoshi"
+      "slug": "otogizoshi",
+      "name_zh": "御伽草子"
     },
     {
       "name": "絵巻",
       "id": "emaki",
-      "slug": "emaki"
+      "slug": "emaki",
+      "name_zh": "绘卷"
     }
   ],
   "kotobagaki": true,
@@ -52,15 +57,46 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関（上巻）",
+      "url": "https://dl.ndl.go.jp/pid/2574271",
+      "title": "付喪神絵巻（上）| 国立国会図書館デジタルコレクション"
+    },
+    {
+      "type": "転載条件",
+      "url": "https://www.ndl.go.jp/use/reproduction",
+      "title": "国立国会図書館ウェブサイトからのコンテンツの転載"
+    },
+    {
+      "type": "あらすじ参考",
+      "url": "https://rmda.kulib.kyoto-u.ac.jp/item/rb00013599/explanation/otogi_05",
+      "title": "挿絵とあらすじで楽しむお伽草子 第5話 付喪神 | 京都大学"
+    },
+    {
+      "type": "所蔵機関（下巻）",
+      "url": "https://dl.ndl.go.jp/pid/2574272",
+      "title": "付喪神絵巻（下）| 国立国会図書館デジタルコレクション"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
       "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_01__01.jpg",
       "name": "tsukumogami__tsukumogami_1_01__01",
-      "srcHeight": "975",
-      "srcWidth": "2329"
+      "srcHeight": 975,
+      "srcWidth": 2329
     },
     {
       "cat": "image",
@@ -182,11 +218,20 @@
     {
       "cat": "ekotoba",
       "chapter": "7",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_07__01.jpg",
       "name": "tsukumogami__tsukumogami_1_07__01",
-      "srcHeight": "990",
-      "srcWidth": "4677"
+      "srcHeight": 990,
+      "srcWidth": 4677
     },
     {
       "cat": "image",
@@ -200,11 +245,20 @@
     {
       "cat": "ekotoba",
       "chapter": "8",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_08__01.jpg",
       "name": "tsukumogami__tsukumogami_1_08__01",
-      "srcHeight": "990",
-      "srcWidth": "1063"
+      "srcHeight": 990,
+      "srcWidth": 1063
     },
     {
       "cat": "image",
@@ -218,11 +272,20 @@
     {
       "cat": "ekotoba",
       "chapter": "9",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_09__01.jpg",
       "name": "tsukumogami__tsukumogami_1_09__01",
-      "srcHeight": "990",
-      "srcWidth": "1977"
+      "srcHeight": 990,
+      "srcWidth": 1977
     },
     {
       "cat": "image",
@@ -236,11 +299,20 @@
     {
       "cat": "ekotoba",
       "chapter": "10",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_10__01.jpg",
       "name": "tsukumogami__tsukumogami_1_10__01",
-      "srcHeight": "990",
-      "srcWidth": "2763"
+      "srcHeight": 990,
+      "srcWidth": 2763
     },
     {
       "cat": "image",
@@ -254,11 +326,20 @@
     {
       "cat": "ekotoba",
       "chapter": "11",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_11__01.jpg",
       "name": "tsukumogami__tsukumogami_1_11__01",
-      "srcHeight": "990",
-      "srcWidth": "4611"
+      "srcHeight": 990,
+      "srcWidth": 4611
     },
     {
       "cat": "image",
@@ -272,11 +353,20 @@
     {
       "cat": "ekotoba",
       "chapter": "12",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_12__01.jpg",
       "name": "tsukumogami__tsukumogami_1_12__01",
-      "srcHeight": "990",
-      "srcWidth": "2148"
+      "srcHeight": 990,
+      "srcWidth": 2148
     },
     {
       "cat": "image",
@@ -299,11 +389,20 @@
     {
       "cat": "ekotoba",
       "chapter": "13",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
       "config": "cloudinary",
       "src": "emakimono/tsukumogami__tsukumogami_1_13__01.jpg",
       "name": "tsukumogami__tsukumogami_1_13__01",
-      "srcHeight": "990",
-      "srcWidth": "1564"
+      "srcHeight": 990,
+      "srcWidth": 1564
     },
     {
       "cat": "image",
@@ -333,8 +432,15 @@
       "srcWidth": 3647
     }
   ],
+  "title_zh": "付丧神绘卷",
+  "desc_zh": "Tsukumogami emaki（国立国会图书馆）。年底Susuharai丢弃的家居用品变成了tsukumogami精神；忏悔后，他们开始修行佛法并获得开悟。",
+  "author_zh": "作者不详",
+  "era_zh": "室町",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "津云上绘卷（国立国会图书馆）",
+  "sourceAuthor_zh": "日本国立国会图书馆",
   "sourceAuthor": "National Diet Library, JAPAN",
   "sourceCollection": "国立国会図書館（請求記号 す-36）",
   "sourceLicense": "",
-  "title_en": "Tsukumogami Emaki (Scroll of Haunted Household Objects)"
+  "publishedAt": "2026-12-04"
 }

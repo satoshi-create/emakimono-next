@@ -19,6 +19,11 @@ import sys
 from pathlib import Path
 
 import sync_scroll as ss
+from scroll_checks.i18n_keys import (
+    scene_title_i18n_keys,
+    text_keys_for_checks,
+    text_layer_i18n_keys,
+)
 from scroll_checks.scene_mapping import (
     check_dual_csv_conflict,
     dual_csv_paths,
@@ -54,11 +59,13 @@ def _yaml_escape(text: str) -> str:
 
 def _format_text_fields(text: dict) -> list[str]:
     lines = ["    text:"]
-    for key in ("gendaibun", "gendaibunen", "kobun", "kobunen", "desc", "descen"):
+    core_keys = ("gendaibun", "gendaibunen", "kobun", "kobunen", "desc", "descen")
+    extra_keys = [k for k in text_layer_i18n_keys() if k not in core_keys]
+    for key in (*core_keys, *extra_keys):
         value = text.get(key, "")
         if value:
             lines.append(f"      {key}: '{_yaml_escape(value)}'")
-        else:
+        elif key in core_keys:
             lines.append(f'      {key}: ""')
     return lines
 
@@ -74,12 +81,29 @@ def enrich_scenes_from_text_json(scenes: list[dict], titleen: str) -> list[dict]
         row = by_chapter.get(str(scene["id"]))
         if not row:
             continue
+        prev_text = dict(scene.get("text") or {})
         scene["text"] = {
             "gendaibun": row.get("gendaibun", "") or "",
+            "gendaibunen": row.get("gendaibunen", "") or prev_text.get("gendaibunen", ""),
             "kobun": row.get("kobun", "") or "",
+            "kobunen": row.get("kobunen", "") or prev_text.get("kobunen", ""),
             "desc": row.get("desc", "") or "",
             "descen": row.get("descen", "") or "",
         }
+        preserve_keys = set(text_keys_for_checks()) | set(text_layer_i18n_keys())
+        for key in preserve_keys:
+            if key in scene["text"]:
+                continue
+            if row.get(key):
+                scene["text"][key] = row[key]
+            elif prev_text.get(key):
+                scene["text"][key] = prev_text[key]
+        for key, val in prev_text.items():
+            if key not in scene["text"] and val:
+                scene["text"][key] = val
+        for key in scene_title_i18n_keys():
+            if row.get(key) and not scene.get(key):
+                scene[key] = row[key]
     return scenes
 
 
@@ -92,6 +116,10 @@ def build_scenes_yaml_block(scenes: list[dict]) -> str:
         lines.append(f'    title: "{title}"')
         if titleen:
             lines.append(f'    titleen: "{titleen}"')
+        for i18n_key in scene_title_i18n_keys():
+            i18n_val = str(scene.get(i18n_key, "")).replace('"', '\\"')
+            if i18n_val:
+                lines.append(f'    {i18n_key}: "{i18n_val}"')
         start, end = scene["range"]
         lines.append(f"    range: [{start}, {end}]")
         slots = scene.get("slots") or []

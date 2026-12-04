@@ -21,27 +21,32 @@
     {
       "name": "戯画",
       "id": "caricature",
-      "slug": "caricature"
+      "slug": "caricature",
+      "name_zh": "戏画"
     },
     {
       "name": "動物",
       "id": "animal",
-      "slug": "animal"
+      "slug": "animal",
+      "name_zh": "动物"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
-      "slug": "tobae"
+      "slug": "tobae",
+      "name_zh": "鸟羽绘"
     },
     {
       "name": "年中行事",
       "id": "annualevent",
-      "slug": "annualevent"
+      "slug": "annualevent",
+      "name_zh": "年中行事"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     }
   ],
   "kotobagaki": false,
@@ -321,5 +326,10 @@
       "srcHeight": 1080
     }
   ],
-  "title_en": "Chōjū-jinbutsu-giga (Scroll of Frolicking Animals and Humans), Vol. 1"
+  "title_en": "Chōjū-jinbutsu-giga (Scroll of Frolicking Animals and Humans), Vol. 1",
+  "title_zh": "鸟兽人物戏画（甲卷）",
+  "author_zh": "传 鸟羽僧正（觉猷）",
+  "era_zh": "平安时代",
+  "type_zh": "绘卷",
+  "desc_zh": "国宝《鸟兽人物戏画》甲卷，以拟人化的兔子、青蛙、猴子等动物进行射箭、相扑、法会等活动的白描画作，被誉为日本漫画的鼻祖。"
 }

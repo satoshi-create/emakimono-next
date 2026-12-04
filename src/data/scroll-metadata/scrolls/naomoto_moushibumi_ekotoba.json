@@ -21,22 +21,26 @@
     {
       "name": "説話",
       "id": "story",
-      "slug": "story"
+      "slug": "story",
+      "name_zh": "说话"
     },
     {
       "name": "火事",
       "id": "fire",
-      "slug": "fire"
+      "slug": "fire",
+      "name_zh": "火灾"
     },
     {
       "name": "市場",
       "id": "market",
-      "slug": "market"
+      "slug": "market",
+      "name_zh": "市场"
     },
     {
       "name": "申文",
       "id": "request",
-      "slug": "request"
+      "slug": "request",
+      "name_zh": "申文"
     }
   ],
   "kotobagaki": true,
@@ -47,6 +51,13 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "書籍",
+      "url": "https://shorturl.at/nySUW",
+      "title": "『日本の絵巻十七 奈与竹物語絵巻 直幹申文絵詞』"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -229,22 +240,14 @@
       "srcWidth": 2068
     }
   ],
+  "title_zh": "直干申文绘词",
+  "desc_zh": "镰仓时代请愿学者立花直本手卷；村上天皇对这种措辞感到不满，然后在天德四宫火灾期间询问请愿书，而神圣的镜子在紫神殿的左近樱桃上被发现。图片来自国立国会图书馆副本。",
+  "author_zh": "不详",
+  "era_zh": "镰仓",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "直刊新闻图文（国立国会图书馆）",
+  "sourceAuthor_zh": "直刊新闻图文（国立国会图书馆）",
   "sourceCollection": "国立国会図書館",
-  "personname": [
-    {
-      "name": "橘直幹",
-      "id": "tachibananaomoto",
-      "slug": "tachibananaomoto",
-      "ruby": "たちばななおもと",
-      "portrait": ""
-    },
-    {
-      "name": "藤原実頼",
-      "id": "fujiwarasaneyori",
-      "slug": "fujiwarasaneyori",
-      "ruby": "ふじわらさねより",
-      "portrait": ""
-    }
-  ],
-  "title_en": "Naomoto Mōshibumi Ekotoba (Illustrated Petition of Naomoto)"
+  "personname": [],
+  "publishedAt": "2026-12-04"
 }

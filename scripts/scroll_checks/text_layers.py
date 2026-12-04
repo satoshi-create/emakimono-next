@@ -5,12 +5,14 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
+from scroll_checks.i18n_keys import text_keys_for_checks
+
 if TYPE_CHECKING:
     from preflight_scroll import PreflightReport
 
 GENDAIBUN_MAX_CHARS = 200
 GENDAIBUN_LONG_WARN = 120
-TEXT_KEYS = ("gendaibun", "gendaibunen", "kobun", "kobunen", "desc", "descen", "desc_zh")
+TEXT_KEYS = text_keys_for_checks()
 
 
 def _plain_text(value: str) -> str:

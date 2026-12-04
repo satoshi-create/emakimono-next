@@ -7,13 +7,13 @@
   "edition": "",
   "encodeUrl": "",
   "backgroundImage": "/washi-pattern-01.webp",
-  "thumb": "/thumb/eshi-no-soshi_tohaku_thumb.webp",
-  "thumb2": "/thumb/eshi-no-soshi_tohaku_thumb.webp",
+  "thumb": "/eshi-no-soshi_tohaku_14-375.webp",
+  "thumb2": "/eshi-no-soshi_tohaku_14-375.webp",
   "video": "",
   "era": "鎌倉",
   "eraen": "kamakura",
   "desc": "",
-  "descen": "",
+  "descen": "Eshi no Sōshi (Illustrated Tale of a Painter) is a Kamakura-period emakimono depicting the humorous yet poignant rise and fall of a poor court painter who is granted an estate that yields no income.",
   "readMore": false,
   "type": "絵巻",
   "typeen": "emaki",
@@ -21,26 +21,37 @@
     {
       "name": "絵師",
       "id": "artist",
-      "slug": "artist"
+      "slug": "artist",
+      "name_zh": "绘师"
     },
     {
       "name": "説話",
       "id": "story",
-      "slug": "story"
+      "slug": "story",
+      "name_zh": "说话"
     },
     {
       "name": "申文",
       "id": "request",
-      "slug": "request"
+      "slug": "request",
+      "name_zh": "申文"
     }
   ],
   "kotobagaki": true,
+  "sceneText": false,
   "favorite": true,
   "sourceImageUrl": "https://colbase.nich.go.jp/collection_items/tnm/A-1601",
   "sourceImage": "絵師草紙（東京国立博物館）",
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "書籍",
+      "url": "https://shorturl.at/CS007",
+      "title": "『中世のことばと絵: 絵巻は訴える 』"
+    }
+  ],
   "emakis": [
     {
       "cat": "image",
@@ -196,5 +207,12 @@
       "srcWidth": 1829
     }
   ],
-  "title_en": "Eshi no Sōshi (Illustrated Tale of a Painter)"
+  "title_zh": "绘师草纸",
+  "desc_zh": "《绘师草纸》相传以镰仓时代画家自身经历为基础，描绘其贫困境遇的绘卷。通过朝廷宣旨赐予知行（领地）后的虚幻喜悦与随后破灭的对比， 幽默地揭示中世纪画家身份与生活实态，是研究日本绘卷与社会史的重要史料。",
+  "author_zh": "藤原信实（绿荣齐道模）",
+  "era_zh": "镰仓",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "江三（东京国立博物馆）",
+  "sourceAuthor_zh": "江三（东京国立博物馆）",
+  "publishedAt": "2026-12-04"
 }

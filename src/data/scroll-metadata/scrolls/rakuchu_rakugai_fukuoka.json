@@ -21,22 +21,26 @@
     {
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
-      "slug": "rakuchu-rakugai"
+      "slug": "rakuchu-rakugai",
+      "name_zh": "洛中洛外图"
     },
     {
       "name": "狩野孝信",
       "id": "kano-takanobu",
-      "slug": "kano-takanobu"
+      "slug": "kano-takanobu",
+      "name_zh": "狩野孝信"
     },
     {
       "name": "京都",
       "id": "kyoto",
-      "slug": "kyoto"
+      "slug": "kyoto",
+      "name_zh": "京都"
     },
     {
       "name": "南蛮風俗",
       "id": "nanban",
-      "slug": "nanban"
+      "slug": "nanban",
+      "name_zh": "南蛮风俗"
     }
   ],
   "kotobagaki": false,
@@ -81,17 +85,10 @@
         {
           "id": "kanjin-zumo-teahouse",
           "name": "五条大橋付近の勧進相撲と茶屋",
-          "x": 0,
-          "y": 24.9,
+          "x": 62,
+          "y": 35.7,
           "nameen": "Kanjin-zumo Wrestling and Teahouse",
-          "rect": {
-            "w": 100,
-            "h": 39.4
-          },
-          "badgePos": {
-            "x": -13.1,
-            "y": 21.6
-          }
+          "name_zh": "观神相扑和茶馆"
         }
       ]
     },
@@ -125,47 +122,26 @@
         {
           "id": "gojo-bridge-barber",
           "name": "五条大橋と西詰の床屋",
-          "x": 100,
-          "y": 54,
+          "x": 77.6,
+          "y": 73,
           "nameen": "Gojo Bridge and Barber Shop",
-          "rect": {
-            "w": 100,
-            "h": 37.2
-          },
-          "badgePos": {
-            "x": 82.7,
-            "y": 48.6
-          }
+          "name_zh": "五条桥和理发店"
         },
         {
-          "id": "kiyomizudera",
+          "id": "kiyomizu-dera",
           "name": "清水寺",
-          "x": 52.1,
-          "y": 9.9,
+          "x": 55.1,
+          "y": 15.1,
           "nameen": "Kiyomizu-dera Temple",
-          "rect": {
-            "w": 96.2,
-            "h": 18.2
-          },
-          "badgePos": {
-            "x": 21.4,
-            "y": 2.7
-          }
+          "name_zh": "清水寺"
         },
         {
           "id": "teramachi-armor-shops",
           "name": "寺町通の刀研ぎ屋・武具屋",
-          "x": 0,
-          "y": 63.7,
+          "x": 30.2,
+          "y": 68.8,
           "nameen": "Sword Polisher and Armor Shop on Teramachi Street",
-          "rect": {
-            "w": 100,
-            "h": 44.2
-          },
-          "badgePos": {
-            "x": -51.8,
-            "y": 48.8
-          }
+          "name_zh": "寺町街上的磨剑店和盔甲店"
         }
       ]
     },
@@ -197,19 +173,12 @@
       "srcWidth": 1043,
       "spots": [
         {
-          "id": "gionsha",
+          "id": "yasaka-shrine",
           "name": "八坂神社（祇園社）",
-          "x": 0,
-          "y": 26.8,
+          "x": 7.3,
+          "y": 35.9,
           "nameen": "Yasaka Shrine (Gion Shrine)",
-          "rect": {
-            "w": 100,
-            "h": 30.8
-          },
-          "badgePos": {
-            "x": -34.6,
-            "y": 20.1
-          }
+          "name_zh": "八坂神社（只园神社）"
         }
       ]
     },
@@ -243,36 +212,18 @@
         {
           "id": "seigan-ji",
           "name": "誓願寺",
-          "x": 29,
-          "y": 16,
+          "x": 31.4,
+          "y": 28.8,
           "nameen": "Seigan-ji Temple",
-          "category": "寺社",
-          "categoryen": "Temples & Shrines",
-          "summary": "寺町通に面する浄土宗西山深草派の総本山。落語の祖・安楽庵策伝ゆかりの寺でもあり、多くの参詣者で賑わう。",
-          "summaryen": "Head temple of the Seizan Fukakusa Jodo sect facing Teramachi Street, bustling with worshippers and famous for its ties to early rakugo storytelling.",
-          "rect": {
-            "w": 100,
-            "h": 35.4
-          },
-          "badgePos": {
-            "x": 28.1,
-            "y": 30.1
-          }
+          "name_zh": "青岩寺"
         },
         {
           "id": "nanban-oharame-monkey-trainer",
           "name": "南蛮人・大原女・猿曳",
-          "x": 0,
-          "y": 67.1,
+          "x": 23.5,
+          "y": 87.2,
           "nameen": "Nanban Visitors, Oharame, and Monkey Trainer",
-          "rect": {
-            "w": 100,
-            "h": 40.8
-          },
-          "badgePos": {
-            "x": -53.2,
-            "y": 90.2
-          }
+          "name_zh": "南蛮游客、大原目、驯猴师"
         }
       ]
     },
@@ -306,21 +257,10 @@
         {
           "id": "artisan-shops-townspeople",
           "name": "職人の店々と町衆の賑わい",
-          "x": 0,
-          "y": 64,
+          "x": 72.7,
+          "y": 72.8,
           "nameen": "Artisan Shops and Townspeople",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "手工業の工房や商家が軒を連ねる京の町並み。働く職人と行き交う人々の生き生きとした描写が福岡本の魅力を凝縮する。",
-          "summaryen": "Kyoto streets lined with artisan workshops and merchant shops, capturing lively everyday labor and townspeople that define the Fukuoka screen.",
-          "rect": {
-            "w": 100,
-            "h": 54.4
-          },
-          "badgePos": {
-            "x": -8.4,
-            "y": 90.4
-          }
+          "name_zh": "工匠商店和城镇居民"
         }
       ]
     },
@@ -354,17 +294,10 @@
         {
           "id": "imperial-palace-shishinden",
           "name": "御所・紫宸殿の雅な花見",
-          "x": 0,
-          "y": 22.9,
+          "x": 41.3,
+          "y": 37,
           "nameen": "Cherry Blossom Viewing at the Imperial Palace (Shishinden)",
-          "rect": {
-            "w": 100,
-            "h": 34.2
-          },
-          "badgePos": {
-            "x": 36.1,
-            "y": 37.4
-          }
+          "name_zh": "皇居（紫心殿）赏花"
         }
       ]
     },
@@ -378,7 +311,14 @@
       "srcWidth": 1038
     }
   ],
+  "title_zh": "洛中洛外图屏风（福冈市博物馆藏）",
+  "desc_zh": "一对六屏屏风（重要文化财产，原为黑田家族收藏），描绘了桃山至江户时代初期（大约庆长时代中期）的京都市容和郊区，出自鹿野孝信之手。右侧屏幕拍摄了五条桥、寺町街、清水寺和祗园神社，左侧屏幕则横跨室町街、青岩寺和京都皇居。以其城镇居民、商人和南蛮（葡萄牙和非洲）游客的生动风俗场景而闻名。",
+  "author_zh": "嘉纳贵信",
+  "era_zh": "江户",
+  "type_zh": "屏风",
+  "sourceImage_zh": "洛中洛外图屏风（福冈书）",
+  "sourceAuthor_zh": "洛中洛外图屏风（福冈书）",
   "sourceCollection": "福岡市博物館",
   "sourceLicense": "Public Domain",
-  "title_en": "Rakuchū Rakugai Zu Byōbu (Scenes in and around the Capital, Fukuoka City Museum)"
+  "publishedAt": "2026-12-04"
 }

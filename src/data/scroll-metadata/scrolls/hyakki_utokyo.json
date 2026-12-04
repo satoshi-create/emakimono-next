@@ -21,22 +21,26 @@
     {
       "name": "百鬼夜行",
       "id": "hyakki-yakou",
-      "slug": "hyakki-yakou"
+      "slug": "hyakki-yakou",
+      "name_zh": "百鬼夜行"
     },
     {
       "name": "妖怪",
       "id": "yokai",
-      "slug": "yokai"
+      "slug": "yokai",
+      "name_zh": "妖怪"
     },
     {
       "name": "付喪神",
       "id": "tsukumogami",
-      "slug": "tsukumogami"
+      "slug": "tsukumogami",
+      "name_zh": "付丧神"
     },
     {
       "name": "絵巻",
       "id": "emaki",
-      "slug": "emaki"
+      "slug": "emaki",
+      "name_zh": "绘卷"
     }
   ],
   "kotobagaki": false,
@@ -47,6 +51,13 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関",
+      "url": "https://da.dl.itc.u-tokyo.ac.jp/portal/assets/fbd0479b-dbb4-4eaa-95b8-f27e1c423e4b",
+      "title": "百鬼夜行図 | 東京大学デジタルアーカイブポータル"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -184,7 +195,15 @@
       "srcWidth": 4069
     }
   ],
-  "title_en": "Hyakki Yagyō Zu (Night Parade of One Hundred Demons, UTokyo)",
+  "title_en": "Hyakki Yagyō Zu (UTokyo)",
+  "title_zh": "百鬼夜行图（东京大学本）",
+  "desc_zh": "百鬼八行图，东京大学总图书馆藏。影山玄浩町根据土佐幸英绘制的江户时代复制品，描绘了夜间游行的妖怪——其中包括“津云神”（动画家用物品）——在最后一幕日出时消失。",
+  "author_zh": "土佐幸英（摄影：源景山）",
+  "era_zh": "江户",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "东京大学数字档案门户",
+  "sourceAuthor_zh": "东京大学总图书馆",
   "sourceAuthor": "東京大学総合図書館",
-  "sourceCollection": "A00:6275"
+  "sourceCollection": "A00:6275",
+  "publishedAt": "2026-12-04"
 }

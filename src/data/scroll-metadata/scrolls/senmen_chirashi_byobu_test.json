@@ -1,0 +1,85 @@
+{
+  "id": 108,
+  "title": "扇面散屏風（高画質テスト）",
+  "titleen": "senmen_chirashi_byobu_test",
+  "author": "俵屋宗達",
+  "authoren": "tawaraya-sotatsu",
+  "edition": "東京国立博物館所蔵（テスト1扇）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/senmen_chirashi_byobu_test_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "安土桃山",
+  "eraen": "aduchimomoyama",
+  "desc": "俵屋宗達筆《扇面散屏風》（東京国立博物館所蔵・ColBase A-12329-1）の高精細画像テスト用データです。",
+  "descen": "High-resolution test entry for Pair of Screens with Scattered Fan Paintings by Tawaraya Sotatsu (Tokyo National Museum).",
+  "readMore": false,
+  "type": "屏風",
+  "typeen": "byobu",
+  "keyword": [
+    {
+      "name": "俵屋宗達",
+      "id": "tawaraya-sotatsu",
+      "slug": "tawaraya-sotatsu",
+      "name_zh": "俵屋宗达"
+    },
+    {
+      "name": "琳派",
+      "id": "rinpa",
+      "slug": "rinpa",
+      "name_zh": "琳派"
+    },
+    {
+      "name": "扇面画",
+      "id": "senmenga",
+      "slug": "senmenga",
+      "name_zh": "扇面画"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://colbase.nich.go.jp/collection_items/tnm/A-12329-1?locale=ja",
+  "sourceImage": "扇面散屏風（東京国立博物館所蔵 / ColBase A-12329-1）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関",
+      "url": "https://colbase.nich.go.jp/collection_items/tnm/A-12329-1?locale=ja",
+      "title": "ColBase：扇面散屏風（東京国立博物館）"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "",
+      "src": "",
+      "name": "senmen-chirashi-byobu-test__senmen-chirashi-byobu-test_1_01__01",
+      "srcHeight": 0,
+      "srcWidth": 0
+    }
+  ],
+  "title_zh": "扇面散屏风（高画质测试）",
+  "desc_zh": "Tawaraya Sotatsu（东京国立博物馆）的一对散落扇子画屏风的高分辨率测试条目。",
+  "author_zh": "俵屋宗达",
+  "era_zh": "安土桃山",
+  "type_zh": "屏风",
+  "sourceImage_zh": "扇面屏风（东京国立博物馆藏 / ColBase A-12329-1）",
+  "sourceAuthor_zh": "俵屋宗达",
+  "sourceAuthor": "俵屋宗達",
+  "sourceCollection": "東京国立博物館",
+  "publishedAt": "2026-12-04"
+}

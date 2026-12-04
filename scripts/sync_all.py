@@ -45,6 +45,14 @@ import yaml
 # We reuse sync_scroll's helpers
 import preflight_scroll as pf
 import sync_scroll as ss  # noqa: N812
+from scroll_checks.i18n_keys import (
+    copy_spot_i18n_fields,
+    metadata_i18n_keys,
+    scene_has_any_title_i18n,
+    scene_title_i18n_keys,
+    text_keys_for_scene_has_text,
+    text_layer_i18n_keys,
+)
 
 # ---------------------------------------------------------------------------
 # 1. 境界定義・定数（YAML自動アップロード契約）
@@ -158,21 +166,20 @@ def text_json_path(titleen: str) -> Path:
 
 def scene_has_text(scene: dict) -> bool:
     text = scene.get("text") or {}
-    return any(
-        str(text.get(k, "")).strip()
-        for k in ("gendaibun", "gendaibunen", "kobun", "kobunen", "desc", "descen", "desc_zh")
-    )
+    return any(str(text.get(k, "")).strip() for k in text_keys_for_scene_has_text())
 
 
 def scene_includes_text_json_entry(scene: dict) -> bool:
     """True when a scene should appear in scroll-texts (body text and/or chapter title)."""
     if scene_has_text(scene):
         return True
-    return bool(
+    if (
         str(scene.get("title", "")).strip()
         or str(scene.get("titleen", "")).strip()
-        or str(scene.get("title_zh", "")).strip()
-    )
+        or scene_has_any_title_i18n(scene)
+    ):
+        return True
+    return False
 
 
 def _normalize_text_value(value: str) -> str:
@@ -206,9 +213,10 @@ def build_text_json(config: dict) -> list[dict]:
         }
         if scene.get("titleen"):
             entry["titleen"] = scene["titleen"]
-        title_zh = _normalize_text_value(text.get("title_zh") or scene.get("title_zh", ""))
-        if title_zh:
-            entry["title_zh"] = title_zh
+        for key in scene_title_i18n_keys():
+            val = _normalize_text_value(text.get(key) or scene.get(key, ""))
+            if val:
+                entry[key] = val
         if scene.get("genji_chapter") is not None:
             entry["genji_chapter"] = str(scene["genji_chapter"])
         if text.get("gendaibunen"):
@@ -217,8 +225,9 @@ def build_text_json(config: dict) -> list[dict]:
             entry["kobunen"] = _normalize_text_value(text["kobunen"])
         if text.get("descen"):
             entry["descen"] = _normalize_text_value(text["descen"])
-        if text.get("desc_zh"):
-            entry["desc_zh"] = _normalize_text_value(text["desc_zh"])
+        for key in text_layer_i18n_keys():
+            if key.startswith("desc") and text.get(key):
+                entry[key] = _normalize_text_value(text[key])
         entries.append(entry)
     return entries
 
@@ -341,9 +350,7 @@ def _scene_spot_map(scene: dict, image_slot_rows: list[dict]) -> dict[int, list[
                 f"image slot (expected one of {sorted(valid_indexes)})"
             )
         spot_entry = {"id": str(spot_id), "name": str(name), "x": x, "y": y}
-        name_en = spot.get("nameen")
-        if isinstance(name_en, str) and name_en.strip():
-            spot_entry["nameen"] = name_en.strip()
+        copy_spot_i18n_fields(spot, spot_entry)
         out.setdefault(target, []).append(spot_entry)
     return out
 
@@ -606,8 +613,8 @@ def build_emaki_entry(config: dict, image_rows: list[dict], existing_entry: dict
     if reading_dir == "ltr":
         entry["readingDirection"] = "ltr"
 
-    # 簡体字中国語メタデータ（任意）
-    for key in ("title_zh", "author_zh", "era_zh", "type_zh", "desc_zh", "sourceImage_zh", "sourceAuthor_zh"):
+    # ロケール別メタデータ（任意; EXTRA_LOCALE_SUFFIXES 参照）
+    for key in metadata_i18n_keys():
         if meta.get(key):
             entry[key] = meta[key]
 

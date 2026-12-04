@@ -6,7 +6,9 @@
     "kobun": "",
     "desc": "鴨川に架かる五条大橋の西詰にある髪結い床や、橋のたもとで催される勧進相撲、茶屋で接客する女性や酔客など、洛南の活気ある日常を描く。",
     "titleen": "Right Screen Panels 1-2: Gojo Bridge and Kamo River",
-    "descen": "Lively everyday scenes in southern Kyoto, including a barber shop at the west end of Gojo Bridge, kanjin-zumo wrestling, and a bustling teahouse."
+    "title_zh": "右屏面板 1-2：五条桥和鸭川",
+    "descen": "Lively everyday scenes in southern Kyoto, including a barber shop at the west end of Gojo Bridge, kanjin-zumo wrestling, and a bustling teahouse.",
+    "desc_zh": "京都南部热闹的日常场景，包括五条桥西端的理发店、 Kanjin-zumo 摔跤和热闹的茶馆。"
   },
   {
     "chapter": "2",
@@ -15,7 +17,9 @@
     "kobun": "",
     "desc": "東山の山腹に構える清水寺の本堂・舞台と、豊臣秀吉の都市改造で整備された寺町通に軒を連ねる刀研ぎ屋や武具屋を描く。",
     "titleen": "Right Screen Panels 3-4: Kiyomizu-dera and Teramachi Street",
-    "descen": "Kiyomizu-dera Temple perched on the slopes of Higashiyama, alongside sword polishers and armor shops lining Teramachi Street."
+    "title_zh": "右屏面板 3-4：清水寺和寺町街",
+    "descen": "Kiyomizu-dera Temple perched on the slopes of Higashiyama, alongside sword polishers and armor shops lining Teramachi Street.",
+    "desc_zh": "清水寺坐落在东山的山坡上，寺町街上有磨剑店和盔甲店。"
   },
   {
     "chapter": "3",
@@ -24,7 +28,9 @@
     "kobun": "",
     "desc": "東山山麓に鎮座する八坂神社（祇園社）と、その門前を行き交う参拝客の賑わいを描く。",
     "titleen": "Right Screen Panels 5-6: Yasaka Shrine (Gion Shrine)",
-    "descen": "Yasaka Shrine (Gion Shrine) at the foot of Higashiyama and the lively crowds of worshippers at its gates."
+    "title_zh": "右画面5-6：八坂神社（祗园神社）",
+    "descen": "Yasaka Shrine (Gion Shrine) at the foot of Higashiyama and the lively crowds of worshippers at its gates.",
+    "desc_zh": "东山脚下的八坂神社（祗园神社）和神社门口热闹的参拜人群。"
   },
   {
     "chapter": "4",
@@ -33,7 +39,9 @@
     "kobun": "",
     "desc": "中京の繁華街に大きな伽藍を構える誓願寺と、その界隈を行き交う南蛮人や大原女、猿曳など多彩な人々の姿を描く。",
     "titleen": "Left Screen Panels 1-2: Seigan-ji Temple and Kyoto Street Life",
-    "descen": "The grand halls of Seigan-ji Temple in central Kyoto and diverse townspeople including Nanban visitors, Oharame, and a monkey trainer."
+    "title_zh": "左屏面板 1-2：青岩寺和京都街头生活",
+    "descen": "The grand halls of Seigan-ji Temple in central Kyoto and diverse townspeople including Nanban visitors, Oharame, and a monkey trainer.",
+    "desc_zh": "京都市中心青岩寺的宏伟殿堂和形形色色的城镇居民，包括南蛮游客、大原目和驯猴师。"
   },
   {
     "chapter": "5",
@@ -42,7 +50,9 @@
     "kobun": "",
     "desc": "職人の仕事場や商家が立ち並ぶ活気ある通りと、日常のドラマを繰り広げる市井の町衆を描く。",
     "titleen": "Left Screen Panels 3-4: Artisan Shops and Townspeople",
-    "descen": "Vibrant streets lined with artisan workshops and merchant houses, capturing lively everyday interactions among townspeople."
+    "title_zh": "左屏幕面板 3-4：工匠商店和城镇居民",
+    "descen": "Vibrant streets lined with artisan workshops and merchant houses, capturing lively everyday interactions among townspeople.",
+    "desc_zh": "充满活力的街道两旁遍布手工艺作坊和商人房屋，记录了镇民之间活跃的日常互动。"
   },
   {
     "chapter": "6",
@@ -51,6 +61,8 @@
     "kobun": "",
     "desc": "金雲の合間に広がる京都御所の正殿・紫宸殿と、その庭で催される雅な花見の情景を描く。",
     "titleen": "Left Screen Panels 5-6: Cherry Blossom Viewing at the Imperial Palace",
-    "descen": "The Shishinden hall of the Kyoto Imperial Palace framed by golden clouds, hosting an elegant cherry blossom viewing gathering."
+    "title_zh": "左屏5-6：故宫赏樱",
+    "descen": "The Shishinden hall of the Kyoto Imperial Palace framed by golden clouds, hosting an elegant cherry blossom viewing gathering.",
+    "desc_zh": "金云缭绕的京都御所紫心殿，举办一场优雅的赏樱聚会。"
   }
 ]

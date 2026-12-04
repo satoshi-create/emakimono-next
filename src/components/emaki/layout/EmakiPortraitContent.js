@@ -11,7 +11,10 @@ import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { isChojuGigaScroll } from "@/utils/buildChojuGigaHubData";
 import { isHyakkiClusterScroll } from "@/utils/buildHyakkiHubData";
 import { isByobuScroll } from "@/utils/isByobuScroll";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import {
+  emakiDisplayTitle,
+  getLocalizedField,
+} from "@/utils/emakiDisplayTitle";
 import {
   filterdKeywords,
   keywordItem,
@@ -196,7 +199,7 @@ const EmakiPortraitContent = ({
               <Link href={`/author/${authoren}`}>
                 <a className={styles.authorLink}>
                   <h4 className={styles.author}>
-                    {locale === "ja" ? author : authoren}
+                    {getLocalizedField(scrollMeta, "author", locale)}
                   </h4>
                 </a>
               </Link>

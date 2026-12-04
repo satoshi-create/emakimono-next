@@ -300,6 +300,26 @@
       "typeByobu": "屏风"
     }
   },
+  "hubIndex": {
+    "badge": "主题特集",
+    "pageTitle": "主题特集 hub 一览",
+    "pageDesc": "从鸟兽人物戏画、九相图、百鬼夜行、洛中洛外图到源氏物语，在各主题特集页横向滚动比较、欣赏绘卷与屏风作品。",
+    "exploreTheme": "查看专题 →",
+    "newBadge": "新作"
+  },
+  "keywordList": {
+    "pageTitle": "关键词一览",
+    "pageDesc": "本页为关键词一览。本站以横纵滚动再现绘卷原本的展开追随式观赏体验。",
+    "breadcrumb": "关键词一览",
+    "sectionTitle": "关键词一览"
+  },
+  "keywordDetail": {
+    "metaTitleWithCount": "「{{name}}」绘卷作品一览（共{{count}}件）",
+    "metaTitleEmpty": "与「{{name}}」相关的作品一览",
+    "metaDescWithCount": "收录以「{{name}}」为主题的日本绘卷与古典绘画共{{count}}件。{{samples}}全部场景均可高清横滚、放大鉴赏。",
+    "metaDescEmpty": "可纵滚、横滚欣赏与「{{name}}」相关的绘卷、屏风等作品。",
+    "sectionTitle": "与「{{name}}」相关的作品一览"
+  },
   "about": {
     "metaDesc": "以横向滚动观赏平安至镰仓绘卷的开源项目，正逐步扩展鸟兽人物戏画、地狱绘卷、九相图等主题藏品。",
     "pagetitle": "About",

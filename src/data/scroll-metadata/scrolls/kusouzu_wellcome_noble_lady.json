@@ -8,7 +8,7 @@
   "encodeUrl": "",
   "backgroundImage": "",
   "thumb": "/thumb/kusouzu_wellcome_noble_lady_thumb.webp",
-  "thumb2": "/thumb/kusouzu_wellcome_noble_lady_thumb.webp",
+  "thumb2": "",
   "video": "",
   "era": "江戸",
   "eraen": "edo",
@@ -21,27 +21,32 @@
     {
       "name": "小野小町",
       "id": "ononokomachi",
-      "slug": "ononokomachi"
+      "slug": "ononokomachi",
+      "name_zh": "小野小町"
     },
     {
       "name": "九相図",
       "id": "kusouzu",
-      "slug": "kusouzu"
+      "slug": "kusouzu",
+      "name_zh": "九相图"
     },
     {
       "name": "無常",
       "id": "impermanence",
-      "slug": "impermanence"
+      "slug": "impermanence",
+      "name_zh": "无常"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
-      "slug": "lifeandodeath"
+      "slug": "lifeandodeath",
+      "name_zh": "生死观"
     }
   ],
   "kotobagaki": true,
@@ -52,6 +57,13 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "ウェブサイト",
+      "url": "https://wellcomecollection.org/works/m4pnfgjd",
+      "title": "Kusōzu: the death of a noble lady and the decay of her body. Watercolours | Wellcome Collection"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -216,15 +228,17 @@
       "srcWidth": 1344
     }
   ],
-  "personname": [
-    {
-      "name": "小野小町",
-      "id": "ononokomachi",
-      "slug": "ononokomachi",
-      "ruby": "おののこまち",
-      "portrait": ""
-    }
-  ],
+  "title_zh": "小野小町九相图（韦尔科姆收藏）",
+  "desc_zh": "18 世纪（约 1700-1799 年）的 kusōzu 系列以女诗人小野小町为蓝本，以精致的水彩画通过九个阶段描绘了一位贵族女士的死亡和她身体的腐烂。伦敦威康收藏馆藏。",
+  "author_zh": "作者不详",
+  "era_zh": "江户",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "草津：贵妇的死亡和身体的腐烂。水彩画（维基共享资源/惠康收藏）",
+  "sourceAuthor_zh": "欢迎收藏",
+  "sourceAuthor": "Wellcome Collection",
+  "sourceCollection": "Wellcome Collection（reference 766666i）",
+  "sourceLicense": "CC BY 4.0",
+  "personname": [],
   "kusouzuslug": [
     {
       "id": "0"
@@ -248,6 +262,5 @@
       "id": "8"
     }
   ],
-  "sourceLicense": "CC BY 4.0",
-  "title_en": "Kusōzu: Nine Stages of Decay of Ono no Komachi (Wellcome Collection)"
+  "publishedAt": "2026-12-04"
 }

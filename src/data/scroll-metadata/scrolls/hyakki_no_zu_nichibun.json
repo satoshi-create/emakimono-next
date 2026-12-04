@@ -21,17 +21,20 @@
     {
       "name": "百鬼夜行",
       "id": "hyakki-yakou",
-      "slug": "hyakki-yakou"
+      "slug": "hyakki-yakou",
+      "name_zh": "百鬼夜行"
     },
     {
       "name": "妖怪",
       "id": "yokai",
-      "slug": "yokai"
+      "slug": "yokai",
+      "name_zh": "妖怪"
     },
     {
       "name": "絵巻",
       "id": "emaki",
-      "slug": "emaki"
+      "slug": "emaki",
+      "name_zh": "绘卷"
     }
   ],
   "kotobagaki": false,
@@ -42,6 +45,18 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関",
+      "url": "https://da.nichibun.ac.jp/item/004218673",
+      "title": "百鬼ノ圖 | 日文研デジタルアーカイブ"
+    },
+    {
+      "type": "利用規約",
+      "url": "https://da.nichibun.ac.jp/about",
+      "title": "このサイトについて | 日文研デジタルアーカイブ"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -134,7 +149,14 @@
       "srcWidth": 2954
     }
   ],
+  "title_zh": "百鬼图（日本文研所藏）",
+  "desc_zh": "《百鬼之组》（日文轩合集），又名《吉光百鬼之组》。描绘妖怪行列的水墨彩卷；带有花卉卷首插图的金色底漆装饰纸。",
+  "author_zh": "作者不详",
+  "era_zh": "镰仓",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "百鬼（日文轩数字档案馆）",
+  "sourceAuthor_zh": "国际日本研究中心（日文轩）",
   "sourceAuthor": "International Research Center for Japanese Studies (Nichibunken)",
   "sourceCollection": "日文研所蔵（BB10030851 / YR/1/Hy）",
-  "title_en": "Hyakki no Zu (Night Parade of One Hundred Demons, Nichibunken)"
+  "publishedAt": "2026-12-04"
 }

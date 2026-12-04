@@ -300,6 +300,26 @@
       "typeByobu": "Byobu"
     }
   },
+  "hubIndex": {
+    "badge": "CURATED THEMES",
+    "pageTitle": "Curated Themes & Hub Directory",
+    "pageDesc": "Explore curated themes and special collections of Japanese picture scrolls and folding screens—from Chōjū-jinbutsu-giga and Kusōzu to Hyakki and Rakuchū-rakugai.",
+    "exploreTheme": "Explore theme →",
+    "newBadge": "New"
+  },
+  "keywordList": {
+    "pageTitle": "Keyword list",
+    "pageDesc": "Browse keywords for picture scrolls on this site, which pursues the original right-to-left horizontal scroll experience.",
+    "breadcrumb": "Keyword list",
+    "sectionTitle": "Keyword list"
+  },
+  "keywordDetail": {
+    "metaTitleWithCount": "{{name}} — Japanese Picture Scrolls ({{count}} Works)",
+    "metaTitleEmpty": "List of works about \"{{name}}\"",
+    "metaDescWithCount": "Explore {{count}} classical Japanese picture scrolls (emakimono) tagged with \"{{name}}\"{{samples}}. View full scrolls with high-resolution horizontal zoom and commentary.",
+    "metaDescEmpty": "Enjoy picture scrolls and folding screens related to \"{{name}}\" in vertical and horizontal scrolling mode.",
+    "sectionTitle": "List of works about \"{{name}}\""
+  },
   "about": {
     "metaDesc": "An open-source project for viewing Heian–Kamakura emaki with horizontal scrolling. Expanding thematic collections including Chōjū-jinbutsu-giga, Hell Scrolls, and Kusōzu.",
     "pagetitle": "About",

@@ -3,66 +3,84 @@ import Header from "@/components/layout/Header";
 import Head from "@/components/meta/Meta";
 import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import CardA from "@/components/ui/CardA";
-import {
-  default as emakisData,
-  default as enData,
-  default as jaData,
-} from "@/data/scroll-metadata";
+import { default as emakisData } from "@/data/scroll-metadata";
 import { keywordItem, removeNestedEmakisObj } from "@/utils/func";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-const Emaki = ({ name, posts, nameen, slug }) => {
+function resolveKeywordDisplayName({ locale, name, nameen, name_zh }) {
+  if (locale === "zh-Hans") {
+    return name_zh || name || nameen || "";
+  }
+  if (locale === "en") {
+    return nameen || name || "";
+  }
+  return name || nameen || "";
+}
+
+const Emaki = ({ name, posts, nameen, name_zh, slug }) => {
   const { locale } = useRouter();
-  const isEn = locale === "en";
-  const keywordName = isEn ? nameen : name;
+  const { t } = useTranslation("common");
+  const keywordName = resolveKeywordDisplayName({
+    locale,
+    name,
+    nameen,
+    name_zh,
+  });
   const count = posts?.length ?? 0;
   const sampleItems = (posts ?? []).slice(0, 4);
   const sampleTitles = sampleItems
-    .map((item) => (isEn ? item.titleen || item.title : item.title))
+    .map((item) => {
+      if (locale === "en") return item.titleen || item.title;
+      if (locale === "zh-Hans") {
+        return item.title_zh || item.title || item.titleen;
+      }
+      return item.title || item.titleen;
+    })
     .filter(Boolean)
-    .join(isEn ? ", " : "・");
+    .join(locale === "en" ? ", " : locale === "zh-Hans" ? "、" : "・");
 
-  const pagetitle = isEn
-    ? count > 0
-      ? `${keywordName} — Japanese Picture Scrolls (${count} Works)`
-      : `List of works about " ${nameen} "`
-    : count > 0
-      ? `「${keywordName}」の絵巻物一覧（全${count}作品）`
-      : `「${name}」に関する作品一覧`;
+  const pagetitle =
+    count > 0
+      ? t("keywordDetail.metaTitleWithCount", { name: keywordName, count })
+      : t("keywordDetail.metaTitleEmpty", { name: keywordName });
 
-  const pageDesc = isEn
-    ? count > 0
-      ? `Explore ${count} classical Japanese picture scrolls (emakimono) tagged with "${keywordName}"${sampleTitles ? `, including ${sampleTitles}` : ""}. View full scrolls with high-resolution horizontal zoom and commentary.`
-      : `You can enjoy picture scrolls, folding screens, etc. related to "${name}" in vertical and horizontal scrolling mode.`
-    : count > 0
-      ? `「${keywordName}」をテーマにした日本の絵巻物・古典絵画全${count}作品を収録。${sampleTitles ? `『${sampleTitles}』などの` : ""}全場面を、高精細な横スクロール・拡大ズーム・現代語解説付きで鑑賞できます。`
-      : `「${name}」に関する絵巻物・屏風その他を、縦書き、横スクロールで楽しむことができます。`;
+  const samplesFragment = sampleTitles
+    ? locale === "en"
+      ? `, including ${sampleTitles}`
+      : locale === "zh-Hans"
+        ? `『${sampleTitles}』等`
+        : `『${sampleTitles}』などの`
+    : "";
+
+  const pageDesc =
+    count > 0
+      ? t("keywordDetail.metaDescWithCount", {
+          name: keywordName,
+          count,
+          samples: samplesFragment,
+        })
+      : t("keywordDetail.metaDescEmpty", { name: keywordName });
+
+  const sectionTitle = t("keywordDetail.sectionTitle", { name: keywordName });
 
   return (
     <>
       <Head pagetitle={pagetitle} pageDesc={pageDesc} />
       <Header slug={`keyword/${slug}`} />
       <Breadcrumbs
-        name={locale === "en" ? `${nameen}` : name}
-        test={locale === "en" ? "keyword list" : "キーワード一覧"}
+        name={keywordName}
+        test={t("keywordList.breadcrumb")}
         testen={"keyword/keywordlist"}
       />
       <CardA
         emakis={posts}
         columns={"three"}
         sectionname={"recommend"}
-        sectiontitle={
-          locale === "en"
-            ? `List of works about " ${nameen} "`
-            : `「${name}」に関する作品一覧`
-        }
-        sectiontitleen={
-          locale === "en"
-            ? `「${name}」に関する作品一覧`
-            : `List of works about " ${nameen} "`
-        }
+        sectiontitle={sectionTitle}
+        sectiontitleen={sectionTitle}
       />
       <Footer />
     </>
@@ -81,13 +99,16 @@ export const getStaticPaths = async () => {
 
 export const getStaticProps = async (context) => {
   const keywordslug = context.params.slug;
-  const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
-  const keyword = keywordItem(tEmakisData).find(
+  const { locale } = context;
+  const keyword = keywordItem(emakisData).find(
     ({ slug }) => slug === keywordslug
   );
 
-  const filterdEmakisData = tEmakisData.filter((x) => {
+  if (!keyword) {
+    return { notFound: true };
+  }
+
+  const filterdEmakisData = emakisData.filter((x) => {
     if (x.keyword) {
       const filterdTag = x.keyword.some((y) => y.slug === keywordslug);
       return filterdTag;
@@ -101,8 +122,9 @@ export const getStaticProps = async (context) => {
   return {
     props: {
       ...(await serverSideTranslations(locale, ["common"])),
-      name: keyword.name,
-      nameen: keyword.id,
+      name: keyword.name ?? null,
+      nameen: keyword.id ?? null,
+      name_zh: keyword.name_zh ?? null,
       posts: removeNestedArrayObj,
       slug: keywordslug,
     },

@@ -2,7 +2,6 @@
   "id": 102,
   "title": "百鬼夜行絵巻（国会A本）",
   "titleen": "hyakki_kokkai_a",
-  "title_en": "Hyakki Yagyō Emaki (Night Parade of One Hundred Demons, NDL A)",
   "author": "伝土佐光重",
   "authoren": "tosa-mitsushige",
   "edition": "国立国会図書館所蔵（玄本）",
@@ -22,22 +21,26 @@
     {
       "name": "百鬼夜行",
       "id": "hyakki-yakou",
-      "slug": "hyakki-yakou"
+      "slug": "hyakki-yakou",
+      "name_zh": "百鬼夜行"
     },
     {
       "name": "妖怪",
       "id": "yokai",
-      "slug": "yokai"
+      "slug": "yokai",
+      "name_zh": "妖怪"
     },
     {
       "name": "付喪神",
       "id": "tsukumogami",
-      "slug": "tsukumogami"
+      "slug": "tsukumogami",
+      "name_zh": "付丧神"
     },
     {
       "name": "絵巻",
       "id": "emaki",
-      "slug": "emaki"
+      "slug": "emaki",
+      "name_zh": "绘卷"
     }
   ],
   "kotobagaki": false,
@@ -48,6 +51,13 @@
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "所蔵機関",
+      "url": "https://dl.ndl.go.jp/pid/2541003",
+      "title": "百鬼夜行絵巻 | 国立国会図書館デジタルコレクション"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -212,6 +222,15 @@
       "srcWidth": 2869
     }
   ],
+  "title_en": "Hyakki Yagyō Emaki (NDL A)",
+  "title_zh": "百鬼夜行绘卷（国会图书馆A本）",
+  "desc_zh": "国立国会图书馆收藏的《百鬼夜行》（Hyakki Yagyo Emaki）。这个版本保留了真宗庵血统的真实图像序列，没有琴瓣垣，生动地描绘了恶魔和动画物体（tsukumogami）的怪诞游行——从持矛的先锋和宫女幽灵到觉醒的箱子、乐器和仪式工具——最终在他们从炽热的球体中疯狂飞行时达到高潮。",
+  "author_zh": "土佐光重传奇",
+  "era_zh": "江户",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "国立国会图书馆数字馆藏",
+  "sourceAuthor_zh": "国立国会图书馆",
   "sourceAuthor": "国立国会図書館",
-  "sourceCollection": "亥-106"
+  "sourceCollection": "亥-106",
+  "publishedAt": "2026-12-04"
 }

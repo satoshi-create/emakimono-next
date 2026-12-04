@@ -22,6 +22,7 @@ import {
 import { filterEmakisForHub, getAllHubPages } from "@/libs/hubPages";
 import { fetchRankingPageViews } from "@/libs/api/fetchRankingPageViews";
 import { buildRankingData } from "@/utils/buildRankingData";
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { removeNestedEmakisObj } from "@/utils/emakiList";
 import { keywordItem, useLocaleMeta } from "@/utils/func";
 import "lazysizes";
@@ -69,10 +70,7 @@ const buildHomeJsonLd = ({
   const scrollItems = featuredItems.map((item, index) => ({
     "@type": "ListItem",
     position: hubItems.length + index + 1,
-    name:
-      locale === "ja"
-        ? item.title || item.titleen
-        : item.titleen || item.title,
+    name: emakiDisplayTitle(item, locale) || item.titleen || item.title,
     url: buildLocaleUrl(locale, `/${item.titleen}`, defaultLocale),
   }));
 
@@ -222,8 +220,10 @@ export const getStaticProps = async ({ locale }) => {
       path: hub.path,
       titleJa: hub.titleJa,
       titleEn: hub.titleEn,
+      titleZh: hub.titleZh ?? null,
       descriptionJa: hub.descriptionJa,
       descriptionEn: hub.descriptionEn,
+      descriptionZh: hub.descriptionZh ?? null,
       workCount: matched.length,
       coverThumb: uniqueThumbs[0] || "",
       coverThumbs: uniqueThumbs,

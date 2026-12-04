@@ -9,6 +9,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { AppContext } from "@/context/AppContext";
+import {
+  emakiDisplayTitle,
+  getLocalizedField,
+} from "@/utils/emakiDisplayTitle";
 import { useContext, useMemo, useRef, useState } from "react";
 
 const CardA = ({
@@ -159,9 +163,14 @@ const CardA = ({
             );
           }
 
-          const title = locale === "en" ? item.titleen : item.title;
-          const author = locale === "en" ? item.authoren : item.author;
-          const era = locale === "en" ? item.eraen || item.era : item.era;
+          const title = emakiDisplayTitle(item, locale);
+          const author = getLocalizedField(item, "author", locale);
+          const era =
+            locale === "en"
+              ? item.eraen || item.era
+              : locale === "zh-Hans"
+                ? item.era_zh || `${item.era}时代`
+                : item.era;
           const typeLabel =
             locale === "en"
               ? item.typeen || item.type || "Emaki"

@@ -132,7 +132,7 @@ const CustomTagCloud = ({ tags, emakiPage, compact }) => {
           }}
         >
           {locale === "zh-Hans"
-            ? tag.name_zh || tag.id
+            ? tag.name_zh || tag.name || tag.id
             : locale === "en"
               ? tag.id
               : tag.name}

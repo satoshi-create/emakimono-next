@@ -4,6 +4,7 @@ import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
 import styles from "@/styles/HomeLatestScrolls.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -66,8 +67,7 @@ const formatPublishedAt = (publishedAt, locale, t) => {
   });
 };
 
-const scrollTitleForLocale = (item, locale) =>
-  locale === "ja" ? item.title : item.titleen || item.title;
+const scrollTitleForLocale = (item, locale) => emakiDisplayTitle(item, locale);
 
 const HomeLatestScrolls = () => {
   const { t } = useTranslation("common");
@@ -205,9 +205,14 @@ const HomeLatestScrolls = () => {
                     </h3>
                     <div className={styles.typeRow}>
                       <span className={styles.era}>
-                        {t("home.latest.eraPeriod", {
-                          era: locale === "ja" ? item.era : item.eraen || item.era,
-                        })}
+                        {locale === "zh-Hans"
+                          ? item.era_zh || `${item.era}时代`
+                          : t("home.latest.eraPeriod", {
+                              era:
+                                locale === "ja"
+                                  ? item.era
+                                  : item.eraen || item.era,
+                            })}
                       </span>
                       <span
                         className={

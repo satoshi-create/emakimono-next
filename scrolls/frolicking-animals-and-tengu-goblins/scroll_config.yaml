@@ -72,4 +72,14 @@
 #     title: "巻末"
 #     titleen: "End of Scroll"
 #     range: [8, 8]
-# 
+#
+# Locale fields only (scroll withdrawn; scenes above stay commented).
+scroll_id: frolicking-animals-and-tengu-goblins
+metadata:
+  title_zh: 鸟兽戏画与天狗（檀香山美术馆）
+  desc_zh: 檀香山美术馆所藏18世纪作品《嬉戏的动物与天狗》。前半描绘天狗行进，后半以鸟兽戏画风格绘出拟人化动物的嬉闹，为水墨淡彩绘卷。
+  author_zh: 作者不详
+  era_zh: 江户
+  type_zh: 绘卷
+  sourceImage_zh: 檀香山美术馆
+  sourceAuthor_zh: 檀香山美术馆

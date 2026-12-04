@@ -37,6 +37,17 @@
 #   kotobagaki: true
 #   kotobagaki_mode: "alternating"
 #   readMore: false
+#
+# Locale fields only (scroll withdrawn; scenes above stay commented).
+scroll_id: jigokusoushi-genke
+metadata:
+  title_zh: 地狱草纸（原家本）
+  desc_zh: 据阇那崛多汉译《起世经》所绘十六小地狱，奈良国立博物馆所藏重要文化财（原家旧藏本）。
+  author_zh: 不详
+  era_zh: 平安
+  type_zh: 绘卷
+  sourceImage_zh: 地狱草纸（ColBase）
+  sourceAuthor_zh: 奈良国立博物馆
 #   keywords:
 #     - { name: "地獄", id: "jigoku", slug: "jigoku" }
 #     - { name: "仏教", id: "buddhism", slug: "buddhism" }

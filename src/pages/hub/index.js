@@ -8,21 +8,26 @@ import emakisData from "@/data/scroll-metadata";
 import { useLocaleMeta } from "@/hooks/useLocale";
 import { buildLocaleUrl, SITE_ORIGIN } from "@/libs/constants/dataSiteMeta";
 import { filterEmakisForHub, getAllHubPages } from "@/libs/hubPages";
+import {
+  resolveHubDescription,
+  resolveHubTitle,
+} from "@/libs/hubLocale";
+import { useTranslation } from "next-i18next";
 
-function buildHubIndexJsonLd({ locale, defaultLocale, meta, hubs }) {
-  const isEn = locale === "en";
-  const pageTitle = isEn
-    ? "Curated Themes & Hub Directory"
-    : "テーマ・特集ハブ一覧";
-  const pageDesc = isEn
-    ? "Explore curated themes and special collections of Japanese picture scrolls and folding screens."
-    : "鳥獣戯画・九相図・百鬼夜行・洛中洛外図など、テーマ別の特集ハブ一覧から絵巻物・屏風を鑑賞できます。";
+function buildHubIndexJsonLd({
+  locale,
+  defaultLocale,
+  meta,
+  hubs,
+  pageTitle,
+  pageDesc,
+}) {
   const pageUrl = buildLocaleUrl(locale, "/hub", defaultLocale);
 
   const itemListElement = hubs.map((hub, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: isEn ? hub.titleEn || hub.titleJa : hub.titleJa,
+    name: resolveHubTitle(hub, locale),
     url: buildLocaleUrl(locale, hub.path, defaultLocale),
   }));
 
@@ -69,20 +74,18 @@ function buildHubIndexJsonLd({ locale, defaultLocale, meta, hubs }) {
 export default function HubIndexPage({ hubs }) {
   const { locale, defaultLocale } = useRouter();
   const { t: meta } = useLocaleMeta();
-  const isEn = locale === "en";
+  const { t } = useTranslation("common");
 
-  const pageTitle = isEn
-    ? "Curated Themes & Hub Directory"
-    : "テーマ・特集ハブ一覧";
-  const pageDesc = isEn
-    ? "Explore curated themes and special collections of Japanese picture scrolls and folding screens."
-    : "鳥獣戯画・九相図・百鬼夜行・洛中洛外図・源氏物語など、テーマごとの特集一覧ページから作品を比較・鑑賞できます。";
+  const pageTitle = t("hubIndex.pageTitle");
+  const pageDesc = t("hubIndex.pageDesc");
 
   const jsonLd = buildHubIndexJsonLd({
     locale,
     defaultLocale,
     meta,
     hubs,
+    pageTitle,
+    pageDesc,
   });
 
   const hero = (
@@ -107,7 +110,7 @@ export default function HubIndexPage({ hubs }) {
           marginBottom: 10,
         }}
       >
-        {isEn ? "CURATED THEMES" : "テーマ別特集"}
+        {t("hubIndex.badge")}
       </div>
       <h1
         style={{
@@ -149,10 +152,8 @@ export default function HubIndexPage({ hubs }) {
         }}
       >
         {hubs.map((hub) => {
-          const title = isEn ? hub.titleEn || hub.titleJa : hub.titleJa;
-          const desc = isEn
-            ? hub.descriptionEn || hub.descriptionJa
-            : hub.descriptionJa;
+          const title = resolveHubTitle(hub, locale);
+          const desc = resolveHubDescription(hub, locale);
 
           return (
             <Link href={hub.path} key={hub.slug} locale={locale} passHref>
@@ -218,9 +219,7 @@ export default function HubIndexPage({ hubs }) {
                         borderRadius: 999,
                       }}
                     >
-                      {isEn
-                        ? `${hub.workCount} works`
-                        : `${hub.workCount}作品収録`}
+                      {t("home.hubSection.workCount", { count: hub.workCount })}
                     </span>
                   )}
                 </div>
@@ -264,7 +263,7 @@ export default function HubIndexPage({ hubs }) {
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {isEn ? "New" : "新着"}
+                        {t("hubIndex.newBadge")}
                       </span>
                     )}
                   </div>
@@ -299,7 +298,7 @@ export default function HubIndexPage({ hubs }) {
                     }}
                   >
                     <span>
-                      {isEn ? "Explore theme →" : "特集ページを見る →"}
+                      {t("hubIndex.exploreTheme")}
                     </span>
                     {hub.linkedBoardId && (
                       <span

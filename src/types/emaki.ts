@@ -124,6 +124,11 @@ export interface EmakiMetadata {
   emakis: EmakiSceneItem[];
   /** パノラマ／panels パイプライン用の巻全体スポット */
   spots?: EmakiSpot[];
+  title_zh?: string;
+  author_zh?: string;
+  era_zh?: string;
+  type_zh?: string;
+  desc_zh?: string;
   /** 拡張フィールド許容 */
   [key: string]: unknown;
 }

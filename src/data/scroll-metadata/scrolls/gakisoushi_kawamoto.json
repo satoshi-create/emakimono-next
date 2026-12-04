@@ -8,7 +8,7 @@
   "encodeUrl": "",
   "backgroundImage": "/washi-pattern-01.webp",
   "thumb": "/thumb/gakisoushi_kawamoto_thumb.webp",
-  "thumb2": "/thumb/gakisoushi_kawamoto_thumb.webp",
+  "thumb2": "",
   "video": "",
   "era": "平安",
   "eraen": "heiann",
@@ -21,36 +21,49 @@
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "鬼",
       "id": "demon",
-      "slug": "demon"
+      "slug": "demon",
+      "name_zh": "鬼"
     },
     {
       "name": "巫女",
       "id": "shrinemaiden",
-      "slug": "shrinemaiden"
+      "slug": "shrinemaiden",
+      "name_zh": "巫女"
     },
     {
       "name": "双六",
       "id": "sugoroku",
-      "slug": "sugoroku"
+      "slug": "sugoroku",
+      "name_zh": "双六"
     },
     {
       "name": "出産",
       "id": "childbirth",
-      "slug": "childbirth"
+      "slug": "childbirth",
+      "name_zh": "出产"
     }
   ],
   "kotobagaki": true,
+  "sceneText": false,
   "favorite": false,
   "sourceImageUrl": "https://colbase.nich.go.jp/collection_items/tnm/A-10476?locale=ja",
   "sourceImage": "餓鬼草紙（ColBase）",
   "metadesc": "",
   "gif": "",
   "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "書籍",
+      "url": "https://rb.gy/r3nghf",
+      "title": "『餓鬼草紙 地獄草紙 病草紙 九相詩絵巻』（日本絵巻大成7 中央公論社）"
+    }
+  ],
   "emakis": [
     {
       "cat": "ekotoba",
@@ -179,5 +192,12 @@
       "srcWidth": 4922
     }
   ],
-  "title_en": "Gaki Sōshi (Scroll of Hungry Ghosts, former Kawamoto Collection)"
+  "title_zh": "饿鬼草纸（河本家本）",
+  "desc_zh": "河本家族的《饿鬼卷轴》文本，保存在东京国立博物馆。没有刀卷的纯绘画绘卷，描绘了平安时代生活场景中来自正法年宫的各种饿鬼。",
+  "author_zh": "不详",
+  "era_zh": "平安",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "嘎木宗志 (ColBase)",
+  "sourceAuthor_zh": "嘎木宗志 (ColBase)",
+  "publishedAt": "2026-12-04"
 }

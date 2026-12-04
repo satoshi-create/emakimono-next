@@ -13,6 +13,10 @@ import {
   getAllHubPages,
   getHubBySlug,
 } from "@/libs/hubPages";
+import {
+  resolveHubDescription,
+  resolveHubTitle,
+} from "@/libs/hubLocale";
 import { fetchCollabBoard, fetchPublicBoards } from "@/libs/api/ugcApi";
 import { removeNestedEmakisObj } from "@/utils/emakiList";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
@@ -42,20 +46,30 @@ import kusouzuStyles from "@/styles/KusouzuHub.module.css";
 
 const choujuHeroLoader = createCloudinaryHeroLoader("g_auto");
 
-function buildDynamicHubJsonLd({ locale, defaultLocale, meta, hub, items }) {
-  const isEn = locale === "en";
-  const pageTitle = isEn ? hub.titleEn || hub.titleJa : hub.titleJa;
-  const pageDesc = isEn
-    ? hub.descriptionEn || hub.descriptionJa
-    : hub.descriptionJa;
+function buildDynamicHubJsonLd({
+  locale,
+  defaultLocale,
+  meta,
+  hub,
+  items,
+  hubDirectoryTitle,
+}) {
+  const pageTitle = resolveHubTitle(hub, locale);
+  const pageDesc = resolveHubDescription(hub, locale);
   const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
+  const isEn = locale === "en";
+  const isZh = locale === "zh-Hans";
 
   const itemListElement = items
     .filter((item) => item.titleen)
     .map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: isEn ? item.titleen : item.title || item.titleen,
+      name: isEn
+        ? item.titleen
+        : isZh
+          ? item.title_zh || item.title || item.titleen
+          : item.title || item.titleen,
       url: buildLocaleUrl(locale, `/${item.titleen}`, defaultLocale),
     }));
 
@@ -85,7 +99,7 @@ function buildDynamicHubJsonLd({ locale, defaultLocale, meta, hub, items }) {
         {
           "@type": "ListItem",
           position: 2,
-          name: isEn ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          name: hubDirectoryTitle,
           item: buildLocaleUrl(locale, "/hub", defaultLocale),
         },
         {
@@ -115,6 +129,7 @@ export default function DynamicHubPage({
   const { locale, defaultLocale, query } = useRouter();
   const { t: meta } = useLocaleMeta();
   const isEn = locale === "en";
+  const isZh = locale === "zh-Hans";
   const [linkedBoard, setLinkedBoard] = useState(null);
   const [relatedBoards, setRelatedBoards] = useState([]);
 
@@ -167,10 +182,9 @@ export default function DynamicHubPage({
 
   if (!hub) return null;
 
-  const title = isEn ? hub.titleEn || hub.titleJa : hub.titleJa;
-  const description = isEn
-    ? hub.descriptionEn || hub.descriptionJa
-    : hub.descriptionJa;
+  const title = resolveHubTitle(hub, locale);
+  const description = resolveHubDescription(hub, locale);
+  const hubDirectoryTitle = t("hubIndex.pageTitle");
 
   const jsonLd = buildDynamicHubJsonLd({
     locale,
@@ -178,6 +192,7 @@ export default function DynamicHubPage({
     meta,
     hub,
     items,
+    hubDirectoryTitle,
   });
 
   const heroItem = items.find((item) => item.thumb);
@@ -304,7 +319,7 @@ export default function DynamicHubPage({
         }}
         breadcrumb={{
           name: t("choujuGigaHub.breadcrumb"),
-          test: locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          test: hubDirectoryTitle,
           testen: "hub",
         }}
         heroProps={{
@@ -370,7 +385,7 @@ export default function DynamicHubPage({
         }}
         breadcrumb={{
           name: t("kusouzuHub.breadcrumb"),
-          test: locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          test: hubDirectoryTitle,
           testen: "hub",
         }}
         heroProps={{
@@ -410,14 +425,17 @@ export default function DynamicHubPage({
     const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
     const pageTitle = t("hyakkiHub.pagetitle");
     const pageDesc = t("hyakkiHub.metaDesc");
-    const hubDirectoryName =
-      locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧";
+    const hubDirectoryName = hubDirectoryTitle;
     const itemListElement = (builtinHubData.scrolls || [])
       .filter((s) => s.titleen)
       .map((s, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: locale === "en" ? s.titleen : s.title || s.titleen,
+        name: isEn
+          ? s.titleen
+          : isZh
+            ? s.title_zh || s.title || s.titleen
+            : s.title || s.titleen,
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -478,7 +496,7 @@ export default function DynamicHubPage({
         }}
         breadcrumb={{
           name: t("hyakkiHub.breadcrumb"),
-          test: locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          test: hubDirectoryTitle,
           testen: "hub",
         }}
         heroProps={{
@@ -521,14 +539,17 @@ export default function DynamicHubPage({
     const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
     const pageTitle = t("rakuchuRakugaiHub.pagetitle");
     const pageDesc = t("rakuchuRakugaiHub.metaDesc");
-    const hubDirectoryName =
-      locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧";
+    const hubDirectoryName = hubDirectoryTitle;
     const itemListElement = (builtinHubData.scrolls || [])
       .filter((s) => s.titleen)
       .map((s, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: locale === "en" ? s.titleen : s.title || s.titleen,
+        name: isEn
+          ? s.titleen
+          : isZh
+            ? s.title_zh || s.title || s.titleen
+            : s.title || s.titleen,
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -697,7 +718,7 @@ export default function DynamicHubPage({
         }}
         breadcrumb={{
           name: t("rakuchuRakugaiHub.breadcrumb"),
-          test: locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          test: hubDirectoryTitle,
           testen: "hub",
         }}
         heroProps={{
@@ -744,7 +765,7 @@ export default function DynamicHubPage({
       }}
       breadcrumb={{
         name: title,
-        test: locale === "en" ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+        test: hubDirectoryTitle,
         testen: "hub",
       }}
       heroProps={{
@@ -757,7 +778,13 @@ export default function DynamicHubPage({
           <div className={styles.heroImageWrap}>
             <Image
               src={heroItem.thumb}
-              alt={isEn ? heroItem.titleen : heroItem.title}
+              alt={
+                isEn
+                  ? heroItem.titleen
+                  : isZh
+                    ? heroItem.title_zh || heroItem.title
+                    : heroItem.title
+              }
               className={styles.heroImage}
               width={1600}
               height={900}

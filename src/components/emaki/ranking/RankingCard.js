@@ -19,7 +19,19 @@ import {
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { useContext, useMemo, useState } from "react";
+
+function rankingEraLabel(item, locale, { withPeriod = true } = {}) {
+  if (locale === "en") {
+    const en = eraNameEn(item.eraen);
+    return withPeriod ? `${en} period` : en;
+  }
+  if (locale === "zh-Hans") {
+    return item.era_zh || `${item.era}时代`;
+  }
+  return withPeriod ? `${item.era}時代` : item.era;
+}
 
 /* ─── メダルカラー ─── */
 const medalColors = ["#FFD700", "#C0C0C0", "#CD7F32"]; // gold, silver, bronze
@@ -75,9 +87,7 @@ function Top3Hero({ items, locale }) {
                   flexShrink={0}
                   whiteSpace="nowrap"
                 >
-                  {locale === "en"
-                    ? `${eraNameEn(first.eraen)} period`
-                    : `${first.era}時代`}
+                  {rankingEraLabel(first, locale)}
                 </Badge>
               </HStack>
               <Text
@@ -88,7 +98,7 @@ function Top3Hero({ items, locale }) {
                 wordBreak="break-word"
                 overflowWrap="anywhere"
               >
-                {locale === "en" ? first.titleen : first.title}
+                {emakiDisplayTitle(first, locale)}
                 {locale === "ja" && first.edition && ` ${first.edition}`}
               </Text>
               {(locale === "en" ? first.descen : first.desc) && (
@@ -169,9 +179,7 @@ function Top3Hero({ items, locale }) {
                           flexShrink={0}
                           whiteSpace="nowrap"
                         >
-                          {locale === "en"
-                            ? `${eraNameEn(item.eraen)} period`
-                            : `${item.era}時代`}
+                          {rankingEraLabel(item, locale)}
                         </Badge>
                       </HStack>
                       <Text
@@ -182,7 +190,7 @@ function Top3Hero({ items, locale }) {
                         wordBreak="break-word"
                         overflowWrap="anywhere"
                       >
-                        {locale === "en" ? item.titleen : item.title}
+                        {emakiDisplayTitle(item, locale)}
                         {locale === "ja" && item.edition && ` ${item.edition}`}
                       </Text>
                       {(locale === "en" ? item.descen : item.desc) && (
@@ -266,7 +274,7 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                       wordBreak="break-word"
                       overflowWrap="anywhere"
                     >
-                      {locale === "en" ? item.titleen : item.title}
+                      {emakiDisplayTitle(item, locale)}
                       {locale === "ja" && item.edition && ` ${item.edition}`}
                     </Text>
                     <HStack flexWrap="wrap" mt={1} spacing={1.5}>
@@ -280,9 +288,7 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                         flexShrink={0}
                         whiteSpace="nowrap"
                       >
-                        {locale === "en"
-                          ? `${eraNameEn(item.eraen)}`
-                          : `${item.era}`}
+                        {rankingEraLabel(item, locale, { withPeriod: false })}
                       </Badge>
                       {Array.isArray(item.keyword) &&
                         item.keyword.slice(0, 2).map((kw) => (
@@ -403,7 +409,11 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
                   color: "white",
                 }}
               >
-                {locale === "en" ? eraNameEn(eraen) : `${era}時代`}
+                {locale === "en"
+                  ? eraNameEn(eraen)
+                  : locale === "zh-Hans"
+                    ? `${era}时代`
+                    : `${era}時代`}
               </Tag>
             </WrapItem>
           );
@@ -500,13 +510,11 @@ function CompactList({ data, locale }) {
                             textTransform="none"
                             borderRadius={10}
                           >
-                            {locale === "en"
-                              ? `${eraNameEn(eraen)} period`
-                              : `${era}時代`}
+                            {rankingEraLabel({ era, eraen, era_zh: item.era_zh }, locale)}
                           </Badge>
                         </HStack>
                         <Text fontSize="md" fontWeight="bold">
-                          {locale === "en" ? titleen : title}
+                          {emakiDisplayTitle(item, locale)}
                           {locale === "ja" && edition}
                         </Text>
                       </VStack>

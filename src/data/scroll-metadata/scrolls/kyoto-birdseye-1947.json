@@ -21,22 +21,26 @@
     {
       "name": "吉田初三郎",
       "id": "yoshida-hatsusaburo",
-      "slug": "yoshida-hatsusaburo"
+      "slug": "yoshida-hatsusaburo",
+      "name_zh": "吉田初三郎"
     },
     {
       "name": "鳥瞰図",
       "id": "birdseye-view",
-      "slug": "birdseye-view"
+      "slug": "birdseye-view",
+      "name_zh": "鸟瞰图"
     },
     {
       "name": "京都",
       "id": "kyoto",
-      "slug": "kyoto"
+      "slug": "kyoto",
+      "name_zh": "京都"
     },
     {
       "name": "昭和",
       "id": "showa",
-      "slug": "showa"
+      "slug": "showa",
+      "name_zh": "昭和"
     }
   ],
   "kotobagaki": false,
@@ -110,8 +114,15 @@
       "srcWidth": 1314
     }
   ],
+  "title_zh": "京都及其周边鸟瞰图（京都鸟瞰图绘）",
+  "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
+  "author_zh": "吉田初三郎",
+  "era_zh": "昭和",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "鸟瞰京都及其周边地区（列表编号：11110.002）",
+  "sourceAuthor_zh": "吉田初三郎",
   "sourceAuthor": "Yoshida, Hatsusaburo",
   "sourceCollection": "David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries",
   "sourceLicense": "CC BY-NC-SA 3.0",
-  "title_en": "Bird's-Eye View of Kyoto and Its Environs (1947)"
+  "publishedAt": "2026-12-04"
 }

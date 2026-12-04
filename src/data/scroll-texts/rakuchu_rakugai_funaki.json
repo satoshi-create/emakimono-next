@@ -6,7 +6,9 @@
     "kobun": "",
     "desc": "豊臣秀吉ゆかりの方広寺大仏殿と豊国社、そして三十三間堂。奈良の大仏をしのぐ巨大な大仏殿の威容と、門前町や茶屋に集う参詣者たちで賑わう光景です。<br>【ズーム注目】大仏殿の巨大な屋根構造と、門前町で寛ぐ町衆の生き生きとした表情。",
     "titleen": "Right Screen: Great Buddha & Toyokuni Shrine",
-    "descen": "The Great Buddha Hall of Hoko-ji and Toyokuni Shrine, showing the monumental architecture and bustling teahouses."
+    "title_zh": "右屏：大佛和丰国神社",
+    "descen": "The Great Buddha Hall of Hoko-ji and Toyokuni Shrine, showing the monumental architecture and bustling teahouses.",
+    "desc_zh": "宝光寺大佛殿和丰国神社展示了宏伟的建筑和熙熙攘攘的茶馆。"
   },
   {
     "chapter": "2",
@@ -15,7 +17,9 @@
     "kobun": "",
     "desc": "東山の清水寺や建仁寺、そして鴨川にかかる壮大な五条大橋。橋の上を行き交う武士や町人、僧侶、物乞いなど多様な階層の人々が生き生きと描かれています。<br>【ズーム注目】五条大橋のたもとにいる犬や、欄干を行き交う人々のリアルな仕草。",
     "titleen": "Right Screen: Kiyomizu-dera & Gojo Bridge",
-    "descen": "The pilgrimage path to Kiyomizu-dera and Gojo Bridge bustling with diverse travelers over the Kamo River."
+    "title_zh": "右画面：清水寺和五条桥",
+    "descen": "The pilgrimage path to Kiyomizu-dera and Gojo Bridge bustling with diverse travelers over the Kamo River.",
+    "desc_zh": "前往清水寺和五条桥的参拜道，鸭川上熙熙攘攘的游客络绎不绝。"
   },
   {
     "chapter": "3",
@@ -24,7 +28,9 @@
     "kobun": "",
     "desc": "鴨川の四条河原に立ち並ぶ小屋掛けの芝居や女歌舞伎、知恩院の門前、そして六条三筋町の遊里。京の人々が熱中した歓楽街の熱気とエネルギーが凝縮されています。<br>【ズーム注目】舞台で踊る女歌舞伎と、それを取り囲んで歓声をあげる観客たちの群衆表現。",
     "titleen": "Right Screen: Shijo Riverbed Entertainment Quarters",
-    "descen": "The lively entertainment quarters along the Shijo riverbed, featuring kabuki playhouses, street performances, and diverse crowds."
+    "title_zh": "右画面：四条河床娱乐区",
+    "descen": "The lively entertainment quarters along the Shijo riverbed, featuring kabuki playhouses, street performances, and diverse crowds.",
+    "desc_zh": "四条河沿岸热闹的娱乐区，以歌舞伎剧场、街头表演和形形色色的人群为特色。"
   },
   {
     "chapter": "4",
@@ -33,7 +39,9 @@
     "kobun": "",
     "desc": "京都の夏を彩る祇園祭の山鉾巡行。町屋が連なる通りを巨大な山鉾が練り歩き、三条大橋から寺町通にかけて神輿渡御の屈強な男たちや見物客が押し寄せています。<br>【ズーム注目】細部まで描き込まれた山鉾の装飾と、熱狂して見物する町衆の熱気。",
     "titleen": "Left Screen: Gion Festival Procession & Sanjo Bridge",
-    "descen": "The vibrant procession of Gion Festival floats and portable shrines winding through the streets of Kyoto."
+    "title_zh": "左屏：祗园祭游行和三条桥",
+    "descen": "The vibrant procession of Gion Festival floats and portable shrines winding through the streets of Kyoto.",
+    "desc_zh": "充满活力的祗园祭花车和神轿游行队伍蜿蜒穿过京都的街道。"
   },
   {
     "chapter": "5",
@@ -42,7 +50,9 @@
     "kobun": "",
     "desc": "静謐な佇まいの京都御所（内裏）と、軒を連ねる町屋で繰り広げられる庶民の日常生活。通り沿いでは機織りや鍛冶屋などの職人仕事、街頭の喧嘩などが展開します。<br>【ズーム注目】町屋の店先で食事をする人々や、通りで取っ組み合いの喧嘩をする男たち。",
     "titleen": "Left Screen: Imperial Palace & Townhouse Life",
-    "descen": "The serene Imperial Palace grounds juxtaposed with vibrant everyday life, craftsmen, and squabbles in the townhouses."
+    "title_zh": "左屏：皇宫和联排别墅生活",
+    "descen": "The serene Imperial Palace grounds juxtaposed with vibrant everyday life, craftsmen, and squabbles in the townhouses.",
+    "desc_zh": "宁静的皇宫庭院与充满活力的日常生活、工匠和联排别墅中的争吵并存。"
   },
   {
     "chapter": "6",
@@ -51,6 +61,8 @@
     "kobun": "",
     "desc": "徳川幕府の権力の象徴である二条城と、堀川通を威風堂々と進む格式高い武家行列。城門を出入りする武士たちや豪壮な牛車が描かれています。<br>【ズーム注目】厳格な武家行列の一方で、城門前で油断してあくびをする門番などのユーモラスな描写。",
     "titleen": "Left Screen: Nijo Castle & Samurai Procession",
-    "descen": "Nijo Castle symbolizing Tokugawa power, accompanied by stately samurai processions and ornate ox-drawn carriages."
+    "title_zh": "左屏：二条城和武士游行",
+    "descen": "Nijo Castle symbolizing Tokugawa power, accompanied by stately samurai processions and ornate ox-drawn carriages.",
+    "desc_zh": "象征德川权力的二条城，伴随着庄严的武士游行和华丽的牛车。"
   }
 ]

@@ -53,22 +53,26 @@
     {
       "name": "無常",
       "id": "impermanence",
-      "slug": "impermanence"
+      "slug": "impermanence",
+      "name_zh": "无常"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
-      "slug": "lifeandodeath"
+      "slug": "lifeandodeath",
+      "name_zh": "生死观"
     },
     {
       "name": "解剖学",
       "id": "anatomy",
-      "slug": "anatomy"
+      "slug": "anatomy",
+      "name_zh": "解剖学"
     }
   ],
   "personname": [
@@ -276,5 +280,10 @@
       "test": "hoge"
     }
   ],
-  "title_en": "Kusōzu-maki (Scroll of the Nine Stages of Decay)"
+  "title_en": "Kusōzu-maki (Scroll of the Nine Stages of Decay)",
+  "title_zh": "九相图卷",
+  "author_zh": "作者不详",
+  "era_zh": "镰仓时代",
+  "type_zh": "绘卷",
+  "desc_zh": "依佛教“不净观”思想绘制的《九相图卷》，按新死、肪胀、血涂、肪乱、啖食、青瘀、白骨、烧焦、古坟九个阶段描绘遗体变化，传达诸行无常之理。"
 }

@@ -1,0 +1,442 @@
+0	eshi-no-soshi	metadata.title_zh	TITLE	絵師草紙
+1	eshi-no-soshi	metadata.desc_zh	EMPTY	
+2	eshi-no-soshi	metadata.author_zh	AUTHOR	藤原信実（緑栄斉道模）
+3	eshi-no-soshi	metadata.era_zh	ERA	鎌倉
+4	eshi-no-soshi	metadata.type_zh	TYPE	絵巻
+5	eshi-no-soshi	metadata.sourceImage_zh	SRCIMG	絵師草紙（東京国立博物館）
+6	eshi-no-soshi	metadata.sourceAuthor_zh	EMPTY	
+7	eshi-no-soshi	scenes.1.title_zh	TITLE	絵師一家、知行の宣旨に喜ぶ
+8	eshi-no-soshi	scenes.1.text.desc_zh	DESC	絵師草紙は、鎌倉時代の絵師の貧しい境遇を、みずからの体験にもとづいて描いたといわれる絵巻です。この段では、絵師が領地（知行）を与えられたという朝廷の宣旨を受けて、一家で祝杯をあげる喜びの場面が描かれます。しかし、この「喜び」は次の段で「ぬか喜び」だったことが明かされます。詞書は、酔った使いが酒をこぼすなどの滑稽な細部をユーモラスに描き、喜びの絶頂とその反転を予感させます。鎌倉時代の絵師の身分や暮らしを伝える貴重な資料です。 
+9	eshi-no-soshi	scenes.2.title_zh	TITLE	ぬか喜びの宣旨の内容
+10	eshi-no-soshi	scenes.2.text.desc_zh	DESC	使者が持ち帰った文書には、与えられた土地の実情——年貢がまったく納められない荒れ地であること——だけが記されており、絵師の喜びが無意味だったことが明かされます。煙の絶えた家、人の気配のない庭、子を想う老母の悲しみ、夫を慕う妻の別れの嘆きが、詞書に切々と綴られます。この段は、絵師の絶望を、具体的な生活の光景に落とし込んで描きます。形式どおりの「朝恩」の有難さと、現実の生活の厳しさの落差が、絵巻全体の主題です。 
+11	eshi-no-soshi	scenes.3.title_zh	TITLE	絵師の愁訴①
+12	eshi-no-soshi	scenes.3.text.desc_zh	DESC	絵師は、知行の地が遠方の荒れ地だったため、嘆願のために上洛します。詞書では、古絵本や旧記しか家に伝えるものがない貧しさが述べられ、『顔子一箪の食』『原生百結の衣』といった中国の故事を引いて、みすぼらしい暮らしを表現します。鎌倉時代の絵師は、今日の芸術家とは異なり、注文主に奉公する職人であり、その経済基盤は不安定でした。このような身の上を訴える「申文」をしたため、権力者に直訴する文化があったことを、この絵巻は伝えています。 
+13	eshi-no-soshi	scenes.4.title_zh	TITLE	絵師の愁訴②
+14	eshi-no-soshi	scenes.4.text.desc_zh	DESC	絵師は、少年の頃から絵の稽古を重ね、長く奉公してきた身の上を訴えます。詞書には、朝廷から与えられた「朝恩」を失えば、一家の家業が滅んでしまうという悲愴な思いが綴られます。上卿（しょうけい）に泣いて訴える姿は、絵巻の中で最も劇的な場面の一つです。結果、朝廷は哀れみ、もとの伊州（いしゅう）の地を返すことを約束しますが、絵師はそれが遠すぎるとして、再び陳情します。貴族に直接文を上げるという、当時の身分社会の現実がうかがえます。 
+15	eshi-no-soshi	scenes.5.title_zh	TITLE	絵師の愁訴③
+16	eshi-no-soshi	scenes.5.text.desc_zh	DESC	絵師は、もとの地のかわりに、都に近い小さな小屋に住まわせてほしいと願います。詞書は、長く待たされるうちに希望が失われ、「盛者必衰」を悟り、妻子や財宝への執着を断ち、真言修行の霊場へ子を送る決意へと進みます。最後には、自分の芸道の真実を後世に残したいという、絵師としての矜持が述べられます。絵巻は、愁訴の物語を追いながらも、絵師の芸術への執念と、出家という結末への静かな諦念を描き出します。 
+17	frolicking-animals-and-tengu-goblins	metadata.title_zh	EMPTY	
+18	frolicking-animals-and-tengu-goblins	metadata.desc_zh	EMPTY	
+19	frolicking-animals-and-tengu-goblins	metadata.author_zh	EMPTY	
+20	frolicking-animals-and-tengu-goblins	metadata.era_zh	EMPTY	
+21	frolicking-animals-and-tengu-goblins	metadata.type_zh	EMPTY	
+22	frolicking-animals-and-tengu-goblins	metadata.sourceImage_zh	EMPTY	
+23	frolicking-animals-and-tengu-goblins	metadata.sourceAuthor_zh	EMPTY	
+24	gakisoushi-kawamoto	metadata.title_zh	TITLE	餓鬼草紙（河本家本）
+25	gakisoushi-kawamoto	metadata.desc_zh	DESC	東京国立博物館所蔵の河本家旧蔵本『餓鬼草紙』。词書を欠く絵のみの絵巻で、『正法念処経』に説かれる諸餓鬼の業苦を、現世の風俗場面に織り込んで描く。
+26	gakisoushi-kawamoto	metadata.author_zh	EMPTY	
+27	gakisoushi-kawamoto	metadata.era_zh	ERA	平安
+28	gakisoushi-kawamoto	metadata.type_zh	TYPE	絵巻
+29	gakisoushi-kawamoto	metadata.sourceImage_zh	SRCIMG	餓鬼草紙（ColBase）
+30	gakisoushi-kawamoto	metadata.sourceAuthor_zh	EMPTY	
+31	gakisoushi-kawamoto	scenes.1.title_zh	TITLE	欲色餓鬼
+32	gakisoushi-kawamoto	scenes.1.text.desc_zh	DESC	『正法念処経』第二十一に説かれる迦摩（欲色）餓鬼を描きます。この絵巻は詞書（こしき）を持たない絵のみの構成のため、解説は経典の記述に基づいています。画面では、琵琶を弾く遊女や宴の座のそばに、人の目に見えない餓鬼がひそむ様子が、現世の風俗と重ねて描かれます。 
+33	gakisoushi-kawamoto	scenes.2.title_zh	TITLE	伺嬰児便飢餓
+34	gakisoushi-kawamoto	scenes.2.text.desc_zh	DESC	『正法念処経』第二十に説かれる蚩陀羅（伺嬰児便）餓鬼を描きます。生まれた子を殺された母が、「来世は夜叉となって報いを受ける」と誓った報いとされます。産褥（さんじょく）の場をうかがい、赤子の命を断とうとする姿は、人間の営みのすぐ隣に存在する餓鬼の世界を暗示します。絵では、産室のそばに僧の姿が描かれ、出産という現世の出来事と餓鬼の世界が対置されます。 
+35	gakisoushi-kawamoto	scenes.3.title_zh	TITLE	伺便飢餓
+36	gakisoushi-kawamoto	scenes.3.text.desc_zh	DESC	『正法念処経』第十六に説かれる蚩陀邏（伺便）餓鬼を描きます。生前に詐欺で財を奪い、人の隙をうかがって略奪した者が、飢渇に苦しみながら人の排泄物を求めてさまよう姿が描かれます。全身の毛孔から火が出て自らを焼くという描写は、欲に焼かれる業を象徴します。路傍で用を足す人々のそばに、腹の膨れた餓鬼が群がる様子は、現世の風俗と業報を重ねるこの絵巻の手法をよく示しています。 
+37	gakisoushi-kawamoto	scenes.4.title_zh	TITLE	疾行飢餓
+38	gakisoushi-kawamoto	scenes.4.text.desc_zh	DESC	『正法念処経』第十五に説かれる阿毘遮羅（疾行）餓鬼を描きます。生前に出家して戒律を破り、欺瞞の財を求めて村々を巡った者が、一念の間に百千由旬を走る速さを与えられた報いとされます。しかし、いくら走っても飢えは満たされず、不浄の物を食うとされます。絵では、塚や卒塔婆のある野辺を舞台に、死体や骨をめぐって餓鬼がうろつく異様な光景が広がります。 
+39	gakisoushi-kawamoto	scenes.5.title_zh	TITLE	食糞飢餓
+40	gakisoushi-kawamoto	scenes.5.text.desc_zh	DESC	『正法念処経』第四に説かれる毘師咃（食糞）餓鬼を描きます。生前に物惜しみして布施をせず、僧に不浄な食物を施した者が、人の糞尿を食とし、求めても得られず飢えに焼かれるとされます。詞書を持たないこの絵巻では、経典の記述を絵だけで伝えます。泥水のたまりに身を沈め、穢物を口に運ぶ餓鬼の姿は、施しの精神の欠如がもたらす業の結果を、容赦なく見せます。 
+41	gakisoushi-kawamoto	scenes.6.title_zh	TITLE	曠野飢餓
+42	gakisoushi-kawamoto	scenes.6.text.desc_zh	DESC	『正法念処経』第三十二に説かれる阿吒毘（曠野）餓鬼を描きます。曠野で強盗を働き、林木や水源を壊して旅人の財を奪った者が、飢火に焼かれながら野原を奔走するとされます。水を呼んでも近づけば消え、荊棘（いばら）に足を刺され、雕鷲（ちょうじゅう）に目を啄まれるという記述が、その報いの苛烈さを物語ります。絵では、野に倒れた餓鬼の身上を大きな鳥たちが襲う、凄惨でありながら哀れを誘う場面が描かれます。 
+43	gakisoushi-kawamoto	scenes.7.title_zh	TITLE	食火炭飢餓
+44	gakisoushi-kawamoto	scenes.7.text.desc_zh	DESC	『正法念処経』第三十に説かれる鴦伽囉婆叉（食火炭）餓鬼を描きます。刑獄を司り、囚人を飢えさせて虐待した者が、塚墓に至り焼屍の火炭を食べて飢えをしのぐとされます。詞書を持たないため、絵の連続だけで物語が語られます。炎を携えた餓鬼や、口に火の粉を落とされて苦しむ餓鬼が一続きの画面に並び、火と飢えに苛まれる業報が静かに、しかし容赦なく描かれます。 
+45	genji-monogatari-emaki-tokugawa	metadata.title_zh	TITLE	源氏物語絵巻
+46	genji-monogatari-emaki-tokugawa	metadata.desc_zh	DESC	平安時代に制作された国宝・源氏物語絵巻の諸段を横スクロールで鑑賞できます。徳川美術館伝来の絵画・詞書（実画像がある段のみ詞書画像を収録）に加え、東京国立博物館所蔵の若紫断簡を含みます（蓬生・関屋・柏木一〜二・横笛・竹河・橋姫・早蕨・宿木・東屋）。柏木（三）の絵・詞は未収録です。
+47	genji-monogatari-emaki-tokugawa	metadata.author_zh	EMPTY	
+48	genji-monogatari-emaki-tokugawa	metadata.era_zh	ERA	平安
+49	genji-monogatari-emaki-tokugawa	metadata.type_zh	TYPE	絵巻
+50	genji-monogatari-emaki-tokugawa	metadata.sourceImage_zh	SRCIMG	源氏物語絵巻（徳川美術館・国立国会図書館ほか／若紫断簡は東京国立博物館）
+51	genji-monogatari-emaki-tokugawa	metadata.sourceAuthor_zh	EMPTY	
+52	genji-monogatari-emaki-tokugawa	scenes.1.title_zh	TITLE	第5帖 若紫
+53	genji-monogatari-emaki-tokugawa	scenes.1.text.desc_zh	DESC	東京国立博物館所蔵の若紫断簡。北山で幼い紫の上を垣間見る場面の一端が伝わります。
+54	genji-monogatari-emaki-tokugawa	scenes.2.title_zh	TITLE	第15帖 蓬生
+55	genji-monogatari-emaki-tokugawa	scenes.2.text.desc_zh	DESC	光源氏二十九歳の初夏の夕暮。花散里へ向かう途中、常陸宮の荒れた邸に立ち寄り、草の露を惟光に払わせながら末摘花のもとへ進みます。
+56	genji-monogatari-emaki-tokugawa	scenes.3.title_zh	TITLE	第16帖 関屋
+57	genji-monogatari-emaki-tokugawa	scenes.3.text.desc_zh	DESC	同年九月末、石山詣での源氏が逢坂山で空蝉の一行とすれ違う、現存諸段では珍しい風景表現の段です。
+58	genji-monogatari-emaki-tokugawa	scenes.4.title_zh	TITLE	第36帖 柏木（一）
+59	genji-monogatari-emaki-tokugawa	scenes.4.text.desc_zh	DESC	柏木第一段。病の女三の宮を見舞う朱雀院と源氏。宮は尼になりたいと願います。
+60	genji-monogatari-emaki-tokugawa	scenes.5.title_zh	TITLE	第36帖 柏木（二）
+61	genji-monogatari-emaki-tokugawa	scenes.5.text.desc_zh	DESC	柏木第二段。見舞いに来た夕霧に、病の柏木が後事を託す場面です。
+62	genji-monogatari-emaki-tokugawa	scenes.6.title_zh	TITLE	第37帖 横笛
+63	genji-monogatari-emaki-tokugawa	scenes.6.text.desc_zh	DESC	横笛。夜更けに児君が泣き騒ぎ、夕霧と雲井の雁が物怪をたわむれに語らう閨中の一段です。
+64	genji-monogatari-emaki-tokugawa	scenes.7.title_zh	TITLE	第44帖 竹河（一）
+65	genji-monogatari-emaki-tokugawa	scenes.7.text.desc_zh	DESC	竹河第一段。十五歳の薫が新春の夕暮、玉鬘邸の念誦堂東戸口で梅と初鶯を聞きながら女主人を待ちます。
+66	genji-monogatari-emaki-tokugawa	scenes.8.title_zh	TITLE	第44帖 竹河（二）
+67	genji-monogatari-emaki-tokugawa	scenes.8.text.desc_zh	DESC	竹河第二段。三月、玉鬘邸の中庭の桜を賭けて姉妹が碁に興じ、蔵人少将が廊から垣間見る華やかな情景です。
+68	genji-monogatari-emaki-tokugawa	scenes.9.title_zh	TITLE	第45帖 橋姫
+69	genji-monogatari-emaki-tokugawa	scenes.9.text.desc_zh	DESC	橋姫。晩秋の宇治、薫が透垣から大君・中の君の合奏を垣間見る段です。
+70	genji-monogatari-emaki-tokugawa	scenes.10.title_zh	TITLE	第48帖 早蕨
+71	genji-monogatari-emaki-tokugawa	scenes.10.text.desc_zh	DESC	早蕨。京へ移る準備の中の君と、宇治に残る弁の尼との別れ。女房たちは衣を整え、姫は涙にくれます。
+72	genji-monogatari-emaki-tokugawa	scenes.11.title_zh	TITLE	第49帖 宿木（一）
+73	genji-monogatari-emaki-tokugawa	scenes.11.text.desc_zh	DESC	宿木第一段。帝が清涼殿で薫を碁の相手に召し、女二の宮降嫁の意を菊に託してほのめかします。
+74	genji-monogatari-emaki-tokugawa	scenes.12.title_zh	TITLE	第49帖 宿木（二）
+75	genji-monogatari-emaki-tokugawa	scenes.12.text.desc_zh	DESC	宿木第二段。匂宮と六の君の露顕翌朝。姫の顔を朝の光で見て満足する匂宮と、居並ぶ女房たちです。
+76	genji-monogatari-emaki-tokugawa	scenes.13.title_zh	TITLE	第49帖 宿木（三）
+77	genji-monogatari-emaki-tokugawa	scenes.13.text.desc_zh	DESC	宿木第三段。身重の中の君をなぐさめ、匂宮が縁近くで琵琶を弾く晩秋の一段です。
+78	genji-monogatari-emaki-tokugawa	scenes.14.title_zh	TITLE	第50帖 東屋（一）
+79	genji-monogatari-emaki-tokugawa	scenes.14.text.desc_zh	DESC	東屋第一段。二条院で、右近が物語を読み、浮舟が絵に見入り、中の君は髪を梳かせながらその横顔を眺めます。
+80	genji-monogatari-emaki-tokugawa	scenes.15.title_zh	TITLE	第50帖 東屋（二）
+81	genji-monogatari-emaki-tokugawa	scenes.15.text.desc_zh	DESC	東屋第二段。時雨の三条の隠れ家。簀子縁で浮舟を待つ薫と、屋内で勧める弁の尼たち。現存絵巻の終段です。
+82	hyakki-kokkai-a	metadata.title_zh	TITLE	百鬼夜行絵巻（国会A本）
+83	hyakki-kokkai-a	metadata.desc_zh	DESC	国立国会図書館所蔵の『百鬼夜行絵巻』（詞書なし・玄本）。室町時代の真珠庵本と同系統に属しながら、日文研B本と同一の普遍的な図像配列を保つ重要な伝本。冠を被り矛を持つ妖怪を先導に、女房たちの化粧、古葛籠や唐櫃から逃げ出る妖怪、法具や楽器などの器物妖怪が行進し、最後は出現した真っ赤な火の玉に驚いて退散するまでの怪異のパレードを描く。
+84	hyakki-kokkai-a	metadata.author_zh	AUTHOR	伝土佐光重
+85	hyakki-kokkai-a	metadata.era_zh	ERA	江戸
+86	hyakki-kokkai-a	metadata.type_zh	TYPE	絵巻
+87	hyakki-kokkai-a	metadata.sourceImage_zh	SRCIMG	国立国会図書館デジタルコレクション
+88	hyakki-kokkai-a	metadata.sourceAuthor_zh	EMPTY	
+89	hyakki-kokkai-a	scenes.1.title_zh	TITLE	冠と矛の先導
+90	hyakki-kokkai-a	scenes.1.text.desc_zh	DESC	夜の帳が下りて百鬼夜行が始まる。冠を被り長大な矛を手にした青鬼を先頭に、松明や御幣を掲げて駆け抜ける小鬼たちが露払いとなって夜の闇を切り拓く。
+91	hyakki-kokkai-a	scenes.2.title_zh	TITLE	大布・赤塊と槌の妖怪
+92	hyakki-kokkai-a	scenes.2.text.desc_zh	DESC	巨大な布を翻して風を巻き起こす妖怪、槌を振り上げる異形、真っ赤な塊のような奇妙な化物が現れ、隊列の怪異さを一層引き立てる。
+93	hyakki-kokkai-a	scenes.3.title_zh	TITLE	女房の化粧と袋持ち
+94	hyakki-kokkai-a	scenes.3.text.desc_zh	DESC	物陰に集まり、鏡を覗きながらお歯黒をつけて身づくろいをする女房たちの妖怪。その背後からは大きな袋を担いだ女狐が駆けつけ、列に加わる。
+95	hyakki-kokkai-a	scenes.4.title_zh	TITLE	楽器の器物妖怪
+96	hyakki-kokkai-a	scenes.4.text.desc_zh	DESC	琵琶や琴、笙といった古びた楽器の数々が命を宿して化生となり、怪しげな囃子を奏でるように列を成して歩き出す。
+97	hyakki-kokkai-a	scenes.5.title_zh	TITLE	法具の器物妖怪
+98	hyakki-kokkai-a	scenes.5.text.desc_zh	DESC	鰐口や払子、如意などの仏具・法具が異形の姿へと化け、道具としての役割を脱ぎ捨てて練り歩く。
+99	hyakki-kokkai-a	scenes.6.title_zh	TITLE	道中の器物と巻物
+100	hyakki-kokkai-a	scenes.6.text.desc_zh	DESC	巻物を広げて掲げるもの、頭に銅拍子を乗せたもの、提灯や傘などの日常道具が連なり、夜行のパレードは一段と賑わいを増していく。
+101	hyakki-kokkai-a	scenes.7.title_zh	TITLE	唐櫃から逃げる妖怪
+102	hyakki-kokkai-a	scenes.7.text.desc_zh	DESC	赤鬼に脅かされた妖怪たちが、唐櫃（からびつ）の蓋を押し開けて次々と外へ飛び出し、逃げ惑うように隊列へと合流する。
+103	hyakki-kokkai-a	scenes.8.title_zh	TITLE	古葛籠の上の妖怪
+104	hyakki-kokkai-a	scenes.8.text.desc_zh	DESC	大きな古葛籠（ふるつづら）の周囲やその上を這い回る妖怪たち。鍋蓋や釜、鉦などの台所・生活道具の付喪神たちも加わり、狂乱は最高潮に達する。
+105	hyakki-kokkai-a	scenes.9.title_zh	TITLE	火の玉と退散
+106	hyakki-kokkai-a	scenes.9.text.desc_zh	DESC	暗雲の中に突如として真っ赤な巨大な火の玉（日輪）が現れる。夜明けの霊光に恐れ慄いた鬼や妖怪たちは背後を振り返りながら一目散に退散し、絵巻は静寂とともに幕を閉じる。
+107	hyakki-no-zu-nichibun	metadata.title_zh	TITLE	百鬼ノ図（日文研所蔵）
+108	hyakki-no-zu-nichibun	metadata.desc_zh	DESC	国際日本文化研究センター（日文研）所蔵の『百鬼ノ図』（別称：吉光百鬼ノ図）。紙本著色の絵巻で、百鬼夜行を描いたとされる作品。本紙料紙は金泥下絵、見返しは紙本金地著色草花図。
+109	hyakki-no-zu-nichibun	metadata.author_zh	AUTHOR	作者不詳
+110	hyakki-no-zu-nichibun	metadata.era_zh	ERA	鎌倉
+111	hyakki-no-zu-nichibun	metadata.type_zh	TYPE	絵巻
+112	hyakki-no-zu-nichibun	metadata.sourceImage_zh	SRCIMG	百鬼ノ図（日文研デジタルアーカイブ）
+113	hyakki-no-zu-nichibun	metadata.sourceAuthor_zh	EMPTY	
+114	hyakki-no-zu-nichibun	scenes.1.title_zh	TITLE	先駆けの妖怪たち
+115	hyakki-no-zu-nichibun	scenes.1.text.desc_zh	DESC	両手に持った骨から火炎を放ちながら駆ける鳥の妖怪（天狗）や、鉾を肩に担ぎ疾走する烏帽子の妖怪が、百鬼夜行の露払い（先導役）として飛び出す。続いて龍頭の亀に乗る烏帽子の蛙、如意の姿をしたトンボ、頭に貝をのせた妖怪の親子など、異様な先頭集団が勢いよく夜の通りを駆け抜けていく。
+116	hyakki-no-zu-nichibun	scenes.2.title_zh	TITLE	異形の行進と化生
+117	hyakki-no-zu-nichibun	scenes.2.text.desc_zh	DESC	長い白布を被って獣の手足を覗かせる得体の知れない妖怪や、紅の打袴を履いて耳まで裂けた口で叫ぶ半裸の女房妖怪が登場する。その後方では、笏（しゃく）の拍子木を手にした妖怪や、鏡を見ながら鬘（かつら）を被り、人間に化けようと身支度を整える狐の妖怪たちが続く。
+118	hyakki-no-zu-nichibun	scenes.3.title_zh	TITLE	宴曲と器物の妖怪
+119	hyakki-no-zu-nichibun	scenes.3.text.desc_zh	DESC	全身を赤く染めた赤鬼に続き、角盥（つのだらい）に満たされた血のような酒を柄杓で汲んで陽気に踊る妖怪が現れる。さらに猪に似た獣の引く車に乗る黒い妖怪、御幣を手にして軽快に舞う骸骨、五輪塔を模した器物の妖怪（付喪神）、僧衣をまとって扇子を手にした虎と狼など、賑やかな酒宴と狂乱の行進が繰り広げられる。
+120	hyakki-no-zu-nichibun	scenes.4.title_zh	TITLE	忍び寄る黒雲と狼狽
+121	hyakki-no-zu-nichibun	scenes.4.text.desc_zh	DESC	進行方向の異変に気づいた赤鬼が額に手をかざし、烏帽子の蛙が驚いて振り返る。上空から不穏な黒い煙が立ち込め、やがて火を吐く巨大な異形（怪獣の先祖のような姿）へと変化する。驚愕した兎や猿の妖怪たちが烏帽子を落とし、這いつくばって逃げ惑う中、逃げ遅れた妖怪たちが猛烈な黒雲に呑み込まれていく。
+122	hyakki-no-zu-nichibun	scenes.5.title_zh	TITLE	雷光と終幕の渦
+123	hyakki-no-zu-nichibun	scenes.5.text.desc_zh	DESC	激しい電光が走り、轟音のような雷鳴が響く中、漆黒の雲が巨大な渦を巻いて画面全体を覆い尽くす。百鬼夜行の終幕を告げる圧倒的な怪異の力によって、夜の闇がすべて吹き飛ばされ、絵巻は劇的な結末を迎える。
+124	hyakki-utokyo	metadata.title_zh	TITLE	百鬼夜行図（東大本）
+125	hyakki-utokyo	metadata.desc_zh	DESC	東京大学総合図書館所蔵の『百鬼夜行図』。江戸時代に土佐行秀の画を蔭山源広迢が写したもので、夜の行列に付喪神（古道具が化けた妖怪）や異形の妖怪が次々と登場し、巻末は朝日とともに百鬼が退散する場面で締めくくられます。
+126	hyakki-utokyo	metadata.author_zh	AUTHOR	土佐行秀（蔭山源広迢写）
+127	hyakki-utokyo	metadata.era_zh	ERA	江戸
+128	hyakki-utokyo	metadata.type_zh	TYPE	絵巻
+129	hyakki-utokyo	metadata.sourceImage_zh	SRCIMG	東京大学デジタルアーカイブポータル
+130	hyakki-utokyo	metadata.sourceAuthor_zh	EMPTY	
+131	hyakki-utokyo	scenes.1.title_zh	TITLE	宵闇の先駆けと夜行の始まり
+132	hyakki-utokyo	scenes.1.text.desc_zh	DESC	金泥で装飾された見返しの先から、夜の行進が始まります。扇を手にして宙を漂う妖怪や大きな袋を担ぐ姿を先頭に、幕の陰で化粧を整える者、舌を出す怪異、魚の鱗をまとった獣、そして大斧を担いだ赤鬼へと続きます。
+133	hyakki-utokyo	scenes.2.title_zh	TITLE	霧中の集結と隊列の膨張
+134	hyakki-utokyo	scenes.2.text.desc_zh	DESC	松や岩が霞む空間を舞台に、奇怪な姿の妖怪たちが次々と合流します。払子を手にした烏帽子姿の人物が見守る中、朱色の衣をまとった兎の妖怪や三つ目の怪異、編み笠をかぶる僧侶風の姿が通り過ぎ、太鼓の響きや黒雲状の塊を交えて隊列の厚みを増していきます。
+135	hyakki-utokyo	scenes.3.title_zh	TITLE	器物の化生と百鬼の跳梁
+136	hyakki-utokyo	scenes.3.text.desc_zh	DESC	笛や拍子木の音とともに、古道具が化けた付喪神や異形の跳梁が頂点を迎えます。高足に乗る者、大根頭の太鼓打ち、灯台の妖怪、ろくろ首、双頭の女妖怪に加え、破損した長持ちから溢れ出る妖怪たち、釜頭の怪異、天狗面、蓮の葉を掲げる蛙などが画面いっぱいに描かれます。
+137	hyakki-utokyo	scenes.4.title_zh	TITLE	夜明けの予兆と儀礼的行進
+138	hyakki-utokyo	scenes.4.text.desc_zh	DESC	巻物を広げて読み上げる妖怪、五色の幟を掲げる赤鬼、羽を持つ天狗、そして藁をまとって火のついた釜を運ぶ姿などが登場します。乱舞の様相から整然とした儀礼的な隊列へと変化し、夜の終わりが近いことを示唆します。
+139	hyakki-utokyo	scenes.5.title_zh	TITLE	日輪の出現と妖怪の退散
+140	hyakki-utokyo	scenes.5.text.desc_zh	DESC	編み箱の周りに集まっていた妖怪たちが、東の空に昇る赤い日輪に驚いて一斉に逃げ惑います。光の訪れによって百鬼の跳梁は終息し、奥書と朱印をもって絵巻物は静かに締めくくられます。
+141	jigokusoushi-anzyuin	metadata.title_zh	TITLE	地獄草紙（安住院本）
+142	jigokusoushi-anzyuin	metadata.desc_zh	DESC	東京国立博物館所蔵の安住院本『地獄草紙』。叫喚地獄の諸別所における過酷な責め苦を描いた絵巻物。
+143	jigokusoushi-anzyuin	metadata.author_zh	EMPTY	
+144	jigokusoushi-anzyuin	metadata.era_zh	ERA	平安
+145	jigokusoushi-anzyuin	metadata.type_zh	TYPE	絵巻
+146	jigokusoushi-anzyuin	metadata.sourceImage_zh	SRCIMG	地獄草紙（ColBase）
+147	jigokusoushi-anzyuin	metadata.sourceAuthor_zh	EMPTY	
+148	jigokusoushi-anzyuin	scenes.1.title_zh	TITLE	叫喚地獄第三別所・髪火流
+149	jigokusoushi-anzyuin	scenes.1.text.desc_zh	DESC	地獄草紙は、六道輪廻のうち地獄の責め苦を描いた絵巻です。この段は詞書の記述どおり、熱鉄の犬や鉄の嘴を持つ鷲が罪人を襲う場面を描いています。叫喚地獄は、生前の悪行（殺生・偸盗・邪淫・妄語など）に応じて堕ちる地獄で、経典ごとにその別所が細かく説かれました。詞書では、戒律を守る人に酒を勧めた者もここに堕ちるとされ、堕落の罪が強調されています。平安時代末期の絵巻に典型的な、時間が流れるように展開する構成が特徴です。 
+150	jigokusoushi-anzyuin	scenes.2.title_zh	TITLE	叫喚地獄第四別所・火末虫
+151	jigokusoushi-anzyuin	scenes.2.text.desc_zh	DESC	この段の詞書は、酒に水を混ぜて売り、不当な利益を得た者が堕ちる地獄と説明します。身体から無数の虫がわき、肉や骨の髄まで食われるという描写は、仏教の「業（ごう）の応報」を視覚化したものです。地獄草紙群は平安時代末期に盛んに制作され、死後の世界を目に見える形で示すことで、現世の戒めとしました。詞書は経典の説話に基づいており、絵と文が一体となって教えを伝えています。 
+152	jigokusoushi-anzyuin	scenes.3.title_zh	TITLE	叫喚地獄第十五別所・雲火霧
+153	jigokusoushi-anzyuin	scenes.3.text.desc_zh	DESC	詞書は、五戒を守る人に酒を飲ませて弄び、それを喜んだ者が堕ちる地獄と説きます。燃え盛る業火（ごうか）が二百肘の厚さに及ぶという表現は、経典由来の誇張で、地獄の恐ろしさを伝える定型句です。獄卒に火の中へ投げ込まれ、焼け切れては蘇り、また焼かれるという苦しみの繰り返しは、「焼けては再生する」という地獄思想の核心を描いています。叫び声が天に響くという結びは、文字では伝えきれない音の恐怖を想起させます。 
+154	jigokusoushi-anzyuin	scenes.4.title_zh	TITLE	叫喚地獄第六別所・雨炎火石
+155	jigokusoushi-anzyuin	scenes.4.text.desc_zh	DESC	この段の詞書は、旅人に酒を飲ませて酔わせ、財物を奪い、殺めた者が堕ちる地獄と説きます。燃える焼け石が降り注ぎ、熱沸河（ねっぷつか）という熱い湯と血の混じった川を泳がされるという描写は、経典に基づく「業火と業水」の象徴的な対比です。詞書には、酒にまつわる罪を特に重く扱う中世仏教の倫理観が表れています。責め苦を受ける罪人たちの叫びが聞こえてきそうな、緊迫した情景が描かれます。 
+156	jigokusoushi-genke	metadata.title_zh	EMPTY	
+157	jigokusoushi-genke	metadata.desc_zh	EMPTY	
+158	jigokusoushi-genke	metadata.author_zh	EMPTY	
+159	jigokusoushi-genke	metadata.era_zh	EMPTY	
+160	jigokusoushi-genke	metadata.type_zh	EMPTY	
+161	jigokusoushi-genke	metadata.sourceImage_zh	EMPTY	
+162	jigokusoushi-genke	metadata.sourceAuthor_zh	EMPTY	
+163	jigokusoushi_masuda_kou	metadata.title_zh	TITLE	地獄草紙（益田家甲本）
+164	jigokusoushi_masuda_kou	metadata.desc_zh	DESC	益田鈍翁旧蔵の沙門地獄草紙（益田家甲本）の断簡。仏法に背いた僧侶が堕ちる地獄を『馬頭羅刹経』に基づき描いた絵巻の一部。
+165	jigokusoushi_masuda_kou	metadata.author_zh	EMPTY	
+166	jigokusoushi_masuda_kou	metadata.era_zh	ERA	平安
+167	jigokusoushi_masuda_kou	metadata.type_zh	TYPE	絵巻
+168	jigokusoushi_masuda_kou	metadata.sourceImage_zh	SRCIMG	地獄草紙（ColBase）
+169	jigokusoushi_masuda_kou	metadata.sourceAuthor_zh	EMPTY	
+170	jigokusoushi_masuda_kou	scenes.1.title_zh	TITLE	火象地獄
+171	jigokusoushi_masuda_kou	scenes.1.text.desc_zh	DESC	この段は、『馬頭羅刹経』に説かれる火象地獄（かぞうじごく）を描きます。沙門（僧侶）でありながら戒律を破った者が堕ちるとされ、火の象のような猛獣に噛み砕かれる苦しみが詞書に記されます。益田家甲本は、本来は一巻の絵巻だったものの断簡が残る作品で、現存する場面から、僧侶の堕落を戒める主題だったと考えられています。詞書と絵が交互に配される構成は、経典の教えを絵と文で説く絵説法の形式をとります。 
+172	jigokusoushi_masuda_kou	scenes.2.title_zh	TITLE	咩声地獄
+173	jigokusoushi_masuda_kou	scenes.2.text.desc_zh	DESC	この段は、『馬頭羅刹経』に説かれる咩声地獄（めいしょうじごく）を描きます。こちらも、殺生・偸盗・邪淫を犯した僧侶が堕ちる地獄です。赤い鬼たちが罪人を追い立て、猛火の中へ投げ込む様子が詞書に記され、罪人は叫び声を上げるばかりで逃れる術もありません。「咩声」とは羊の鳴き声を表す字で、責め苦のうちにあげる叫びをたとえた名称とされます。詞書の語源と絵の迫真性が、経典説話を伝えるこの絵巻の性格をよく示しています。 
+174	kusouzu-wellcome-noble-lady	metadata.title_zh	TITLE	小野小町九相図（Wellcome コレクション）
+175	kusouzu-wellcome-noble-lady	metadata.desc_zh	DESC	18世紀（1700〜1799年頃）に制作された、小野小町をモデルとする九相図。貴婦人の死と肉体の朽ちていく9つの段階を、水彩で繊細に描き出します。ロンドンの Wellcome Collection 所蔵。
+176	kusouzu-wellcome-noble-lady	metadata.author_zh	AUTHOR	作者不詳
+177	kusouzu-wellcome-noble-lady	metadata.era_zh	ERA	江戸
+178	kusouzu-wellcome-noble-lady	metadata.type_zh	TYPE	絵巻
+179	kusouzu-wellcome-noble-lady	metadata.sourceImage_zh	SRCIMG	Kusōzu: the death of a noble lady and the decay of her body. Watercolours（Wikimedia Commons / Wellcome Collection）
+180	kusouzu-wellcome-noble-lady	metadata.sourceAuthor_zh	EMPTY	
+181	kusouzu-wellcome-noble-lady	scenes.1.title_zh	TITLE	第1段 生前の貴婦人
+182	kusouzu-wellcome-noble-lady	scenes.1.text.desc_zh	DESC	九相図の第1段。小野小町とされる貴婦人が朱の机に向かい、左手に辞世の歌を書いた巻物を持って座す。顔色の青白さと沈んだ表情が、迫り来る死を予感させる。 
+183	kusouzu-wellcome-noble-lady	scenes.2.title_zh	TITLE	第2段 新死
+184	kusouzu-wellcome-noble-lady	scenes.2.text.desc_zh	DESC	第2段。貴婦人は亡くなり、肩まで布団を掛けられて床に横たわる。婦人と男性の2人が遺体に付き添う。 
+185	kusouzu-wellcome-noble-lady	scenes.3.title_zh	TITLE	第3段 膨張
+186	kusouzu-wellcome-noble-lady	scenes.3.text.desc_zh	DESC	第3段。遺体は野外に運ばれ、ござの上に腰布一枚の姿で横たわる。皮膚は肉色を帯びており、腐敗初期の膨張が始まる前の段階を示す。 
+187	kusouzu-wellcome-noble-lady	scenes.4.title_zh	TITLE	第4段 血の滲出
+188	kusouzu-wellcome-noble-lady	scenes.4.text.desc_zh	DESC	第4段。腐敗が進み、遺体から血が滲み出る。腰布は下腹部のみに残される。 
+189	kusouzu-wellcome-noble-lady	scenes.5.title_zh	TITLE	第5段 腐敗
+190	kusouzu-wellcome-noble-lady	scenes.5.text.desc_zh	DESC	第5段。腐敗がさらに進行し、肉体が崩れ始める。生前の面影は失われ、無常の姿があらわになる。 
+191	kusouzu-wellcome-noble-lady	scenes.6.title_zh	TITLE	第6段 鳥獣に啄ばまれる
+192	kusouzu-wellcome-noble-lady	scenes.6.text.desc_zh	DESC	第6段。腐敗した遺体は、鳥や小動物に啄ばまれる餌となる。輪廻と無常を観ずる段。 
+193	kusouzu-wellcome-noble-lady	scenes.7.title_zh	TITLE	第7段 白骨化
+194	kusouzu-wellcome-noble-lady	scenes.7.text.desc_zh	DESC	第7段。肉はほぼ朽ち果て骨格があらわになる。背景に藤の花が咲き、生と死の対照を描く。 
+195	kusouzu-wellcome-noble-lady	scenes.8.title_zh	TITLE	第8段 骨の散乱
+196	kusouzu-wellcome-noble-lady	scenes.8.text.desc_zh	DESC	第8段。頭骨・肋骨・手・椎骨などわずかな骨片だけが残る。遺体は散り散りになり、原形を失う。 
+197	kusouzu-wellcome-noble-lady	scenes.9.title_zh	TITLE	第9段 墓標
+198	kusouzu-wellcome-noble-lady	scenes.9.text.desc_zh	DESC	第9段。遺体は完全に失われ、戒名が梵字で記された卒塔婆が建てられる。九相図は、すべて無常であるという仏教の教えで結ばれる。 
+199	kyoto-birdseye-1947	metadata.title_zh	TITLE	京都とその周辺鳥瞰図（京都鳥瞰図絵）
+200	kyoto-birdseye-1947	metadata.desc_zh	DESC	1947年（昭和22年）、吉田初三郎によって描かれた京都とその周辺の鳥瞰図（縦27cm×横76cm）。戦後の国際観光再開期にツーリスト・ビューローおよび案内所から発行されたポケットマップで、平安神宮や金閣寺、碁盤の目の街路網、盆地を囲む山々や河川が鮮やかな色彩とデフォルメを交えたパノラマ視点で表現されている。
+201	kyoto-birdseye-1947	metadata.author_zh	AUTHOR	吉田初三郎
+202	kyoto-birdseye-1947	metadata.era_zh	ERA	昭和
+203	kyoto-birdseye-1947	metadata.type_zh	TYPE	鳥瞰図
+204	kyoto-birdseye-1947	metadata.sourceImage_zh	SRCIMG	Bird's-eye-view Kyoto and its environs (List No. 11110.002)
+205	kyoto-birdseye-1947	metadata.sourceAuthor_zh	EMPTY	
+206	kyoto-birdseye-1947	scenes.1.title_zh	TITLE	第1段：観光写真インセット（祇園・嵐山）
+207	kyoto-birdseye-1947	scenes.1.text.desc_zh	EMPTY	
+208	kyoto-birdseye-1947	scenes.2.title_zh	TITLE	第2段：京都市街の碁盤の目と周囲の山々
+209	kyoto-birdseye-1947	scenes.2.text.desc_zh	EMPTY	
+210	kyoto-birdseye-1947	scenes.3.title_zh	TITLE	第3段：主要社寺と文化遺産（平安神宮・金閣寺ほか）
+211	kyoto-birdseye-1947	scenes.3.text.desc_zh	EMPTY	
+212	naomoto-moushibumi-ekotoba	metadata.title_zh	TITLE	直幹申文絵詞
+213	naomoto-moushibumi-ekotoba	metadata.desc_zh	DESC	鎌倉時代の絵巻『直幹申文絵詞』。文章博士・橘直幹が民部大輔の兼官を願って申文を奉り、村上天皇がその文言に機嫌を損じたのち、天徳四年の内裏炎上で申文の安否が問われ、内侍所の神鏡が紫宸殿の左近桜にかかっていたという奇瑞を描く。国立国会図書館所蔵本の画像による。
+214	naomoto-moushibumi-ekotoba	metadata.author_zh	EMPTY	
+215	naomoto-moushibumi-ekotoba	metadata.era_zh	ERA	鎌倉
+216	naomoto-moushibumi-ekotoba	metadata.type_zh	TYPE	絵巻
+217	naomoto-moushibumi-ekotoba	metadata.sourceImage_zh	SRCIMG	直幹申文絵詞（国立国会図書館）
+218	naomoto-moushibumi-ekotoba	metadata.sourceAuthor_zh	EMPTY	
+219	naomoto-moushibumi-ekotoba	scenes.1.title_zh	TITLE	橘直幹、兼官を望み申文を書く
+220	naomoto-moushibumi-ekotoba	scenes.1.text.desc_zh	DESC	絵は直幹の邸とその近隣を描く。子らが遊ぶ室内、雨漏りじみた家屋、市場や小社のある町並みと続き、申文を草する動機である窮乏と家族の多さが視覚化される。詞書は顔淵の陋巷・原憲の蓬戸に喩えて、才学と貧困の落差を強調する。 
+221	naomoto-moushibumi-ekotoba	scenes.2.title_zh	TITLE	直幹の申文に、村上天皇機嫌を損ずる
+222	naomoto-moushibumi-ekotoba	scenes.2.text.desc_zh	DESC	詞書は清書と奏聞、帝の不快を述べる。絵はその後の参内準備として、建物前の官人から牛車に乗る場面へ進む。文言の直截さが、兼官格差への苦情として帝の怒りを招いたと読める。 
+223	naomoto-moushibumi-ekotoba	scenes.3.title_zh	TITLE	愁訴の情を書き連ねる直幹の申文
+224	naomoto-moushibumi-ekotoba	scenes.3.text.desc_zh	DESC	詞書は申文本文を引用し、第二段で帝が不快とした根拠を示す。絵は朱雀大路の牛車道中から朱塗りの殿舎、廷臣の座、右大将実頼のラベルへと進み、宮廷空間へ入る。 
+225	naomoto-moushibumi-ekotoba	scenes.4.title_zh	TITLE	内裏炎上に際し、帝、直幹の申文の安否を問う
+226	naomoto-moushibumi-ekotoba	scenes.4.text.desc_zh	DESC	詞書は大火の夜、帝が申文の安否を尋ねたこと、左衛門の陣から出火し温明殿の神鏡を出せなかったこと、小野宮実頼が紫宸殿の左近桜に神鏡を見出した奇瑞を語る。絵は避難の牛車・騎馬、煙と炎に包まれる殿舎を描き、巻末に安政四年写了の識語がある。 
+227	qingming-shanghe-tu	metadata.sourceImage_zh	SRCIMG	清明上河図（北京故宮博物院蔵）
+228	qingming-shanghe-tu	metadata.sourceAuthor_zh	EMPTY	
+229	rakuchu-rakugai-fukuoka	metadata.title_zh	TITLE	洛中洛外図屏風（福岡市博物館蔵）
+230	rakuchu-rakugai-fukuoka	metadata.desc_zh	DESC	桃山時代から江戸時代初期（慶長年間半ば頃）の京の市中と郊外を大観的構図で描いた六曲一双の洛中洛外図屏風（重要文化財・黒田家伝来）。狩野永徳の次男・狩野孝信筆とされ、向かって右隻に五条橋・寺町通・清水寺・祇園社などを、左隻に室町通・誓願寺・内裏御所までをおさめる。小型ながら町屋や往来する人々の風俗表現に焦点が置かれ、ポルトガル人や黒人など南蛮風俗の姿も生き生きと描かれている。
+231	rakuchu-rakugai-fukuoka	metadata.author_zh	AUTHOR	狩野孝信
+232	rakuchu-rakugai-fukuoka	metadata.era_zh	ERA	江戸
+233	rakuchu-rakugai-fukuoka	metadata.type_zh	TYPE	屏風
+234	rakuchu-rakugai-fukuoka	metadata.sourceImage_zh	SRCIMG	洛中洛外図屏風（福岡本）
+235	rakuchu-rakugai-fukuoka	metadata.sourceAuthor_zh	EMPTY	
+236	rakuchu-rakugai-fukuoka	scenes.1.title_zh	TITLE	右隻 第1〜2扇（洛南・五条大橋と鴨川の賑わい）
+237	rakuchu-rakugai-fukuoka	scenes.1.text.desc_zh	DESC	鴨川に架かる五条大橋の西詰にある髪結い床や、橋のたもとで催される勧進相撲、茶屋で接客する女性や酔客など、洛南の活気ある日常を描く。
+238	rakuchu-rakugai-fukuoka	scenes.1.spots.0.name_zh	NAME	五条大橋付近の勧進相撲と茶屋
+239	rakuchu-rakugai-fukuoka	scenes.2.title_zh	TITLE	右隻 第3〜4扇（清水寺と寺町通の商家）
+240	rakuchu-rakugai-fukuoka	scenes.2.text.desc_zh	DESC	東山の山腹に構える清水寺の本堂・舞台と、豊臣秀吉の都市改造で整備された寺町通に軒を連ねる刀研ぎ屋や武具屋を描く。
+241	rakuchu-rakugai-fukuoka	scenes.2.spots.0.name_zh	NAME	五条大橋と西詰の床屋
+242	rakuchu-rakugai-fukuoka	scenes.2.spots.1.name_zh	NAME	清水寺
+243	rakuchu-rakugai-fukuoka	scenes.2.spots.2.name_zh	NAME	寺町通の刀研ぎ屋・武具屋
+244	rakuchu-rakugai-fukuoka	scenes.3.title_zh	TITLE	右隻 第5〜6扇（八坂神社・祇園社）
+245	rakuchu-rakugai-fukuoka	scenes.3.text.desc_zh	DESC	東山山麓に鎮座する八坂神社（祇園社）と、その門前を行き交う参拝客の賑わいを描く。
+246	rakuchu-rakugai-fukuoka	scenes.3.spots.0.name_zh	NAME	八坂神社（祇園社）
+247	rakuchu-rakugai-fukuoka	scenes.4.title_zh	TITLE	左隻 第1〜2扇（中京の古刹・誓願寺と京の風俗）
+248	rakuchu-rakugai-fukuoka	scenes.4.text.desc_zh	DESC	中京の繁華街に大きな伽藍を構える誓願寺と、その界隈を行き交う南蛮人や大原女、猿曳など多彩な人々の姿を描く。
+249	rakuchu-rakugai-fukuoka	scenes.4.spots.0.name_zh	NAME	誓願寺
+250	rakuchu-rakugai-fukuoka	scenes.4.spots.1.name_zh	NAME	南蛮人・大原女・猿曳
+251	rakuchu-rakugai-fukuoka	scenes.5.title_zh	TITLE	左隻 第3〜4扇（職人の店々と町衆の賑わい）
+252	rakuchu-rakugai-fukuoka	scenes.5.text.desc_zh	DESC	職人の仕事場や商家が立ち並ぶ活気ある通りと、日常のドラマを繰り広げる市井の町衆を描く。
+253	rakuchu-rakugai-fukuoka	scenes.5.spots.0.name_zh	NAME	職人の店々と町衆の賑わい
+254	rakuchu-rakugai-fukuoka	scenes.6.title_zh	TITLE	左隻 第5〜6扇（御所・紫宸殿の雅な花見）
+255	rakuchu-rakugai-fukuoka	scenes.6.text.desc_zh	DESC	金雲の合間に広がる京都御所の正殿・紫宸殿と、その庭で催される雅な花見の情景を描く。
+256	rakuchu-rakugai-fukuoka	scenes.6.spots.0.name_zh	NAME	御所・紫宸殿の雅な花見
+257	rakuchu-rakugai-funaki	metadata.title_zh	TITLE	洛中洛外図屏風（舟木本）
+258	rakuchu-rakugai-funaki	metadata.desc_zh	DESC	東京国立博物館所蔵、国宝。滋賀・舟木家に伝来したことから「舟木本」と呼ばれる洛中洛外図屏風です。六曲一双の画面に、方広寺大仏殿から二条城まで、鴨川をはさんだ京の町並みと、そこに暮らす約2500人の人々の姿を途切れることなく描いています。
+259	rakuchu-rakugai-funaki	metadata.author_zh	AUTHOR	岩佐又兵衛筆
+260	rakuchu-rakugai-funaki	metadata.era_zh	ERA	江戸
+261	rakuchu-rakugai-funaki	metadata.type_zh	TYPE	屏風
+262	rakuchu-rakugai-funaki	metadata.sourceImage_zh	SRCIMG	洛中洛外図屏風（ColBase）
+263	rakuchu-rakugai-funaki	metadata.sourceAuthor_zh	EMPTY	
+264	rakuchu-rakugai-funaki	scenes.1.title_zh	TITLE	右隻 第一・二扇（方広寺大仏殿〜豊国廟）
+265	rakuchu-rakugai-funaki	scenes.1.text.desc_zh	DESC	豊臣秀吉ゆかりの方広寺大仏殿と豊国社、そして三十三間堂。奈良の大仏をしのぐ巨大な大仏殿の威容と、門前町や茶屋に集う参詣者たちで賑わう光景です。<br>【ズーム注目】大仏殿の巨大な屋根構造と、門前町で寛ぐ町衆の生き生きとした表情。
+266	rakuchu-rakugai-funaki	scenes.1.spots.0.name_zh	NAME	豊国社
+267	rakuchu-rakugai-funaki	scenes.1.spots.1.name_zh	NAME	豊国定舞台
+268	rakuchu-rakugai-funaki	scenes.1.spots.2.name_zh	NAME	三十三間堂
+269	rakuchu-rakugai-funaki	scenes.1.spots.3.name_zh	NAME	方広寺大仏殿
+270	rakuchu-rakugai-funaki	scenes.1.spots.4.name_zh	NAME	妙法院
+271	rakuchu-rakugai-funaki	scenes.2.title_zh	TITLE	右隻 第三・四扇（東山・清水寺〜五条大橋）
+272	rakuchu-rakugai-funaki	scenes.2.text.desc_zh	DESC	東山の清水寺や建仁寺、そして鴨川にかかる壮大な五条大橋。橋の上を行き交う武士や町人、僧侶、物乞いなど多様な階層の人々が生き生きと描かれています。<br>【ズーム注目】五条大橋のたもとにいる犬や、欄干を行き交う人々のリアルな仕草。
+273	rakuchu-rakugai-funaki	scenes.2.spots.0.name_zh	NAME	清水寺
+274	rakuchu-rakugai-funaki	scenes.2.spots.1.name_zh	NAME	六波羅蜜寺
+275	rakuchu-rakugai-funaki	scenes.2.spots.2.name_zh	NAME	五条通
+276	rakuchu-rakugai-funaki	scenes.2.spots.3.name_zh	NAME	七条河原
+277	rakuchu-rakugai-funaki	scenes.2.spots.4.name_zh	NAME	祇園社
+278	rakuchu-rakugai-funaki	scenes.2.spots.5.name_zh	NAME	建仁寺
+279	rakuchu-rakugai-funaki	scenes.3.title_zh	TITLE	右隻 第五・六扇（四条河原の遊楽と歓楽街）
+280	rakuchu-rakugai-funaki	scenes.3.text.desc_zh	DESC	鴨川の四条河原に立ち並ぶ小屋掛けの芝居や女歌舞伎、知恩院の門前、そして六条三筋町の遊里。京の人々が熱中した歓楽街の熱気とエネルギーが凝縮されています。<br>【ズーム注目】舞台で踊る女歌舞伎と、それを取り囲んで歓声をあげる観客たちの群衆表現。
+281	rakuchu-rakugai-funaki	scenes.3.spots.0.name_zh	NAME	知恩院
+282	rakuchu-rakugai-funaki	scenes.3.spots.1.name_zh	NAME	五条大橋
+283	rakuchu-rakugai-funaki	scenes.3.spots.2.name_zh	NAME	三条大橋
+284	rakuchu-rakugai-funaki	scenes.3.spots.3.name_zh	NAME	四条河原
+285	rakuchu-rakugai-funaki	scenes.3.spots.4.name_zh	NAME	五条寺町
+286	rakuchu-rakugai-funaki	scenes.3.spots.5.name_zh	NAME	六条三筋町
+287	rakuchu-rakugai-funaki	scenes.4.title_zh	TITLE	左隻 第一・二扇（祇園祭の山鉾巡行と神輿渡御）
+288	rakuchu-rakugai-funaki	scenes.4.text.desc_zh	DESC	京都の夏を彩る祇園祭の山鉾巡行。町屋が連なる通りを巨大な山鉾が練り歩き、三条大橋から寺町通にかけて神輿渡御の屈強な男たちや見物客が押し寄せています。<br>【ズーム注目】細部まで描き込まれた山鉾の装飾と、熱狂して見物する町衆の熱気。
+289	rakuchu-rakugai-funaki	scenes.4.spots.0.name_zh	NAME	三条大橋
+290	rakuchu-rakugai-funaki	scenes.4.spots.1.name_zh	NAME	賀茂川
+291	rakuchu-rakugai-funaki	scenes.4.spots.2.name_zh	NAME	祇園旅所
+292	rakuchu-rakugai-funaki	scenes.4.spots.3.name_zh	NAME	六条三筋町
+293	rakuchu-rakugai-funaki	scenes.4.spots.4.name_zh	NAME	東本願寺
+294	rakuchu-rakugai-funaki	scenes.4.spots.5.name_zh	NAME	寺町通
+295	rakuchu-rakugai-funaki	scenes.4.spots.6.name_zh	NAME	四条通
+296	rakuchu-rakugai-funaki	scenes.4.spots.7.name_zh	NAME	室町通
+297	rakuchu-rakugai-funaki	scenes.4.spots.8.name_zh	NAME	東寺
+298	rakuchu-rakugai-funaki	scenes.5.title_zh	TITLE	左隻 第三・四扇（京都御所と町屋の風俗）
+299	rakuchu-rakugai-funaki	scenes.5.text.desc_zh	DESC	静謐な佇まいの京都御所（内裏）と、軒を連ねる町屋で繰り広げられる庶民の日常生活。通り沿いでは機織りや鍛冶屋などの職人仕事、街頭の喧嘩などが展開します。<br>【ズーム注目】町屋の店先で食事をする人々や、通りで取っ組み合いの喧嘩をする男たち。
+300	rakuchu-rakugai-funaki	scenes.5.spots.0.name_zh	NAME	六角堂
+301	rakuchu-rakugai-funaki	scenes.5.spots.1.name_zh	NAME	新町通
+302	rakuchu-rakugai-funaki	scenes.5.spots.2.name_zh	NAME	西本願寺
+303	rakuchu-rakugai-funaki	scenes.5.spots.3.name_zh	NAME	二条通
+304	rakuchu-rakugai-funaki	scenes.5.spots.4.name_zh	NAME	下立売通
+305	rakuchu-rakugai-funaki	scenes.5.spots.5.name_zh	NAME	高台院
+306	rakuchu-rakugai-funaki	scenes.6.title_zh	TITLE	左隻 第五・六扇（二条城と武家行列）
+307	rakuchu-rakugai-funaki	scenes.6.text.desc_zh	DESC	徳川幕府の権力の象徴である二条城と、堀川通を威風堂々と進む格式高い武家行列。城門を出入りする武士たちや豪壮な牛車が描かれています。<br>【ズーム注目】厳格な武家行列の一方で、城門前で油断してあくびをする門番などのユーモラスな描写。
+308	rakuchu-rakugai-funaki	scenes.6.spots.0.name_zh	NAME	紫宸殿
+309	rakuchu-rakugai-funaki	scenes.6.spots.1.name_zh	NAME	南門
+310	rakuchu-rakugai-funaki	scenes.6.spots.2.name_zh	NAME	堀川通
+311	rakuchu-rakugai-funaki	scenes.6.spots.3.name_zh	NAME	二条城
+312	rakuchu-rakugai-funaki	scenes.6.spots.4.name_zh	NAME	清涼殿
+313	rakuchu-rakugai-funaki	scenes.6.spots.5.name_zh	NAME	東洞院通
+314	rakuchu-rakugai-met	metadata.title_zh	TITLE	洛中洛外図屏風（バーク・コレクション）
+315	rakuchu-rakugai-met	metadata.desc_zh	DESC	アメリカ・メトロポリタン美術館所蔵（バーク・コレクション旧蔵）。油小路通を境に京の都を東西に二分する第2形式の洛中洛外図屏風です。右隻には春の東山と方広寺大仏殿・祇園祭、左隻には秋の西山と二条城・将軍参内行列が端正な鳥瞰パノラマで描かれています。
+316	rakuchu-rakugai-met	metadata.author_zh	AUTHOR	不詳（狩野派系）
+317	rakuchu-rakugai-met	metadata.era_zh	ERA	江戸
+318	rakuchu-rakugai-met	metadata.type_zh	TYPE	屏風
+319	rakuchu-rakugai-met	metadata.sourceImage_zh	SRCIMG	Scenes in and around the Capital (The Met Open Access)
+320	rakuchu-rakugai-met	metadata.sourceAuthor_zh	EMPTY	
+321	rakuchu-rakugai-met	scenes.1.title_zh	TITLE	右隻 第一・二扇（伏見城・豊国廟〜方広寺大仏殿）
+322	rakuchu-rakugai-met	scenes.1.text.desc_zh	DESC	右上隅の伏見城から豊国廟、巨大な方広寺大仏殿と耳塚、三十三間堂へと連なる豊臣ゆかりのモニュメント群です。<br>【ズーム注目】大仏殿前に築かれた耳塚の石造卒塔婆と、高瀬川・鴨川沿いの町並み。
+323	rakuchu-rakugai-met	scenes.1.spots.0.name_zh	NAME	伏見城
+324	rakuchu-rakugai-met	scenes.1.spots.1.name_zh	NAME	東福寺
+325	rakuchu-rakugai-met	scenes.1.spots.2.name_zh	NAME	豊国廟
+326	rakuchu-rakugai-met	scenes.1.spots.3.name_zh	NAME	三十三間堂
+327	rakuchu-rakugai-met	scenes.1.spots.4.name_zh	NAME	耳塚
+328	rakuchu-rakugai-met	scenes.1.spots.5.name_zh	NAME	祇園祭（山鉾巡行）
+329	rakuchu-rakugai-met	scenes.2.title_zh	TITLE	右隻 第三・四扇（東山の春・清水寺〜祇園祭）
+330	rakuchu-rakugai-met	scenes.2.text.desc_zh	DESC	桜咲く東山の清水寺・八坂神社・知恩院の春の景観と、下京の通りを練り歩く夏の祇園祭の山鉾巡行が同居しています。<br>【ズーム注目】舞台造りの清水寺本堂と、山鉾を見物するため店先から身を乗り出す町衆の姿。
+331	rakuchu-rakugai-met	scenes.2.spots.0.name_zh	NAME	方広寺大仏殿
+332	rakuchu-rakugai-met	scenes.2.spots.1.name_zh	NAME	清水寺
+333	rakuchu-rakugai-met	scenes.2.spots.2.name_zh	NAME	鴨川
+334	rakuchu-rakugai-met	scenes.2.spots.3.name_zh	NAME	高瀬川
+335	rakuchu-rakugai-met	scenes.3.title_zh	TITLE	右隻 第五・六扇（四条・五条河原の芸能と御所）
+336	rakuchu-rakugai-met	scenes.3.text.desc_zh	DESC	鴨川河原で賑わうお吉歌舞伎（若衆歌舞伎）と能舞台、そして北端（左端）の御所で披露される伊勢踊りの華やかな群舞です。<br>【ズーム注目】五条河原の芝居小屋に集まる観客と、御所内で輪になって踊る伊勢踊り。
+337	rakuchu-rakugai-met	scenes.3.spots.0.name_zh	NAME	八坂神社（祇園社）
+338	rakuchu-rakugai-met	scenes.3.spots.1.name_zh	NAME	豊臣秀次一族の墓
+339	rakuchu-rakugai-met	scenes.3.spots.2.name_zh	NAME	知恩院
+340	rakuchu-rakugai-met	scenes.4.title_zh	TITLE	左隻 第一・二扇（上賀茂神社・北野社とお国歌舞伎）
+341	rakuchu-rakugai-met	scenes.4.text.desc_zh	DESC	右端の上賀茂神社の競馬（くらべうま）から、北野天満宮の門前で大観衆を集めるお国歌舞伎の劇場が描かれています。<br>【ズーム注目】囲いの中で囃子方に合わせて演じられるお国歌舞伎の舞台と観客の熱気。
+342	rakuchu-rakugai-met	scenes.4.spots.0.name_zh	NAME	上賀茂神社
+343	rakuchu-rakugai-met	scenes.4.spots.1.name_zh	NAME	大徳寺
+344	rakuchu-rakugai-met	scenes.5.title_zh	TITLE	左隻 第三・四扇（二条城と将軍参内行列）
+345	rakuchu-rakugai-met	scenes.5.text.desc_zh	DESC	1626年改修前の姿をとどめる二条城と、大手門を出て御所へと向かう徳川将軍（秀忠）の壮麗な牛車・参内行列です。<br>【ズーム注目】堀の周囲に張り巡らされた幔幕の警備と、牛車に続く輿の行列、向かいの京都所司代屋敷。
+346	rakuchu-rakugai-met	scenes.5.spots.0.name_zh	NAME	金閣寺
+347	rakuchu-rakugai-met	scenes.5.spots.1.name_zh	NAME	北野天満宮
+348	rakuchu-rakugai-met	scenes.5.spots.2.name_zh	NAME	京都所司代屋敷
+349	rakuchu-rakugai-met	scenes.5.spots.3.name_zh	NAME	お国歌舞伎
+350	rakuchu-rakugai-met	scenes.5.spots.4.name_zh	NAME	二条城
+351	rakuchu-rakugai-met	scenes.6.title_zh	TITLE	左隻 第五・六扇（紅葉の西山・嵐山と東寺・桂離宮）
+352	rakuchu-rakugai-met	scenes.6.text.desc_zh	DESC	秋の紅葉に染まる嵐山・大堰川と法輪寺（虚空蔵堂）、南端の東寺五重塔、茅葺き屋根の初期桂離宮と思われる建物群です。<br>【ズーム注目】法輪寺参道の麓で大きな掛け軸を掲げて仏教説話を語る女性の「絵解き師」。
+353	rakuchu-rakugai-met	scenes.6.spots.0.name_zh	NAME	天龍寺
+354	rakuchu-rakugai-met	scenes.6.spots.1.name_zh	NAME	法輪寺（虚空蔵堂）
+355	rakuchu-rakugai-met	scenes.6.spots.2.name_zh	NAME	大堰川
+356	rakuchu-rakugai-met	scenes.6.spots.3.name_zh	NAME	桂離宮
+357	rakuchu-rakugai-met	scenes.6.spots.4.name_zh	NAME	東寺
+358	senmen-chirashi-byobu	metadata.title_zh	TITLE	扇面散屏風
+359	senmen-chirashi-byobu	metadata.desc_zh	DESC	俵屋宗達筆《扇面散屏風》（東京国立博物館所蔵・重要文化財・ColBase A-12329-1）。金地・砂子散らしの屏風面に、源氏物語や伊勢物語、四季草花などを描いた扇面画を散らし貼りした六曲一双の屏風です。
+360	senmen-chirashi-byobu	metadata.author_zh	AUTHOR	俵屋宗達
+361	senmen-chirashi-byobu	metadata.era_zh	ERA	安土桃山
+362	senmen-chirashi-byobu	metadata.type_zh	TYPE	屏風
+363	senmen-chirashi-byobu	metadata.sourceImage_zh	SRCIMG	扇面散屏風（東京国立博物館所蔵 / ColBase A-12329-1）
+364	senmen-chirashi-byobu	metadata.sourceAuthor_zh	EMPTY	
+365	senmen-chirashi-byobu	scenes.1.title_zh	TITLE	右隻 第1扇
+366	senmen-chirashi-byobu	scenes.1.text.desc_zh	DESC	右隻の第1扇。金箔と砂子を散らした画面に、古典物語や自然の情景を描いた扇面画がリズムよく配されています。
+367	senmen-chirashi-byobu	scenes.2.title_zh	TITLE	右隻 第2扇
+368	senmen-chirashi-byobu	scenes.2.text.desc_zh	DESC	右隻の第2扇。扇の地紙の傾きや重なりによって、画面全体に軽やかな動きと奥行きが生み出されています。
+369	senmen-chirashi-byobu	scenes.3.title_zh	TITLE	右隻 第3扇
+370	senmen-chirashi-byobu	scenes.3.text.desc_zh	DESC	右隻の第3扇。たらしこみを用いた柔らかな墨の濃淡と、鮮やかな岩絵具の対比が際立ちます。
+371	senmen-chirashi-byobu	scenes.4.title_zh	TITLE	右隻 第4扇
+372	senmen-chirashi-byobu	scenes.4.text.desc_zh	DESC	右隻の第4扇。扇骨の金彩と人物・草花の繊細な筆致が、余白の金地と響き合います。
+373	senmen-chirashi-byobu	scenes.5.title_zh	TITLE	右隻 第5扇
+374	senmen-chirashi-byobu	scenes.5.text.desc_zh	DESC	右隻の第5扇。物語の一場面を切り取った扇面が、視線を右から左へと自然に導きます。
+375	senmen-chirashi-byobu	scenes.6.title_zh	TITLE	右隻 第6扇
+376	senmen-chirashi-byobu	scenes.6.text.desc_zh	DESC	右隻の第6扇。右隻の結びとなる一扇で、左隻へと続く空間の広がりを予感させます。
+377	senmen-chirashi-byobu	scenes.7.title_zh	TITLE	左隻 第1扇
+378	senmen-chirashi-byobu	scenes.7.text.desc_zh	DESC	左隻の第1扇。右隻と対をなす構成で、異なる角度に貼られた扇面が新たな律動を奏でます。
+379	senmen-chirashi-byobu	scenes.8.title_zh	TITLE	左隻 第2扇
+380	senmen-chirashi-byobu	scenes.8.text.desc_zh	DESC	左隻の第2扇。金雲の広がりと人物の生き生きとした仕草が、扇面という限られた枠の中で豊かに表現されています。
+381	senmen-chirashi-byobu	scenes.9.title_zh	TITLE	左隻 第3扇
+382	senmen-chirashi-byobu	scenes.9.text.desc_zh	DESC	左隻の第3扇。大和絵の伝統的な主題を宗達ならではの洗練された装飾感覚で再構成しています。
+383	senmen-chirashi-byobu	scenes.10.title_zh	TITLE	左隻 第4扇
+384	senmen-chirashi-byobu	scenes.10.text.desc_zh	DESC	左隻の第4扇。季節の移ろいを映す草花と物語絵が、画面に詩的な余韻を与えています。
+385	senmen-chirashi-byobu	scenes.11.title_zh	TITLE	左隻 第5扇
+386	senmen-chirashi-byobu	scenes.11.text.desc_zh	DESC	左隻の第5扇。大小の扇面が呼応し合い、屏風全体をひとつの壮大な装飾空間へと高めています。
+387	senmen-chirashi-byobu	scenes.12.title_zh	TITLE	左隻 第6扇
+388	senmen-chirashi-byobu	scenes.12.text.desc_zh	DESC	左隻の第6扇。六曲一双の締めくくりとなる一扇。最後まで途切れない華やぎと静謐さが共存しています。
+389	senmen-chirashi-byobu-test	metadata.title_zh	TITLE	扇面散屏風（高画質テスト）
+390	senmen-chirashi-byobu-test	metadata.desc_zh	DESC	俵屋宗達筆《扇面散屏風》（東京国立博物館所蔵・ColBase A-12329-1）の高精細画像テスト用データです。
+391	senmen-chirashi-byobu-test	metadata.author_zh	AUTHOR	俵屋宗達
+392	senmen-chirashi-byobu-test	metadata.era_zh	ERA	安土桃山
+393	senmen-chirashi-byobu-test	metadata.type_zh	TYPE	屏風
+394	senmen-chirashi-byobu-test	metadata.sourceImage_zh	SRCIMG	扇面散屏風（東京国立博物館所蔵 / ColBase A-12329-1）
+395	senmen-chirashi-byobu-test	metadata.sourceAuthor_zh	EMPTY	
+396	senmen-chirashi-byobu-test	scenes.1.title_zh	TITLE	第1扇（扇面5面）
+397	senmen-chirashi-byobu-test	scenes.1.text.desc_zh	DESC	扇面散屏風のうち1扇分（扇面5面）の高精細テスト表示です。たらしこみや金雲、細部の筆致の解像感を確認します。
+398	senmen-chirashi-byobu-tnm	metadata.title_zh	TITLE	扇面散屏風
+399	senmen-chirashi-byobu-tnm	metadata.desc_zh	DESC	扇の形をした画面に、さまざまな絵が描かれ、屏風に貼られています。この屏風は本来、2枚でセットになっており、こうした「扇面画」が、左右の屏風を合わせると60枚、貼り交ぜられています。描かれている内容は、「源氏物語」「伊勢物語」「平家物語」といった物語絵、有名な景色を彩り豊かに描いた名所絵、昔から伝えられてきたエピソードや人物を含む故事人物、風景や動物をモノクロで描いた水墨画など、幅広い画題を網羅しています。安土桃山時代から江戸時代初期（17世紀初頭）にかけて活躍した絵師、俵屋宗達は、扇屋「俵屋」を営んでいました。この屏風は、俵屋の製品であったと考えられています。墨や絵具の濃淡のにじみやむらを活かした「たらしこみ」の技法、また金の雲をきらきらと光る水色の縁取りで囲む表現など、「俵屋らしさ」が随所に見られます。
+400	senmen-chirashi-byobu-tnm	metadata.author_zh	AUTHOR	俵屋宗達
+401	senmen-chirashi-byobu-tnm	metadata.era_zh	ERA	安土桃山〜江戸
+402	senmen-chirashi-byobu-tnm	metadata.type_zh	TYPE	屏風
+403	senmen-chirashi-byobu-tnm	metadata.sourceImage_zh	SRCIMG	扇面散屏風（東京国立博物館所蔵 / ColBase A-12329-1）
+404	senmen-chirashi-byobu-tnm	metadata.sourceAuthor_zh	EMPTY	
+405	senmen-chirashi-byobu-tnm	scenes.1.title_zh	TITLE	右隻（第1〜6扇・扇面30面）
+406	senmen-chirashi-byobu-tnm	scenes.1.text.desc_zh	DESC	六曲一双の右隻（連番 01〜06）。右端の第1扇から第6扇まで計30面の扇面画が散りばめられており、実用の扇ではなく鑑賞用の屏風仕立てとして制作された、扇屋「俵屋」の図案カタログともいえる構成です。
+407	senmen-chirashi-byobu-tnm	scenes.2.title_zh	TITLE	左隻（第1〜6扇・扇面30面）
+408	senmen-chirashi-byobu-tnm	scenes.2.text.desc_zh	DESC	六曲一双の左隻（連番 07〜12）。『源氏物語』『伊勢物語』『平家物語』などの物語絵や名所絵、故事人物、水墨画など30面の扇面画が貼り交ぜられ、たらしこみや水色の縁取りを持つ金雲など俵屋宗達ならではの意匠が展開されます。
+409	tsukumogami	metadata.title_zh	TITLE	付喪神絵巻
+410	tsukumogami	metadata.desc_zh	DESC	国立国会図書館所蔵の付喪神絵巻。煤払いで捨てられた古道具が付喪神となり都を騒がすが、改心ののち仏門修行を経て成仏する物語絵巻。
+411	tsukumogami	metadata.author_zh	AUTHOR	作者不詳
+412	tsukumogami	metadata.era_zh	ERA	室町
+413	tsukumogami	metadata.type_zh	TYPE	絵巻
+414	tsukumogami	metadata.sourceImage_zh	SRCIMG	付喪神絵巻（国立国会図書館）
+415	tsukumogami	metadata.sourceAuthor_zh	EMPTY	
+416	tsukumogami	scenes.1.title_zh	TITLE	陰陽雑記・付喪神とは
+417	tsukumogami	scenes.1.text.desc_zh	DESC	『陰陽雑記』によれば、百年を経た器物には魂が宿り、人の心を惑わす——これが付喪神（つくもがみ）と呼ばれるものです。<br><br>都では新年の煤払（すすはらい）に古道具を路地へ捨てる風習があり、付喪神の災いを避けるための行事でもあります。物語は、その習慣の裏側で起きた出来事から始まります。
+418	tsukumogami	scenes.2.title_zh	TITLE	人間への復讐を企てる古道具たち
+419	tsukumogami	scenes.2.text.desc_zh	DESC	康保の頃、煤払いで捨てられた古道具たちが集まり、長年の奉公への報いもなく路傍に捨てられた恨みを語り合います。復讐を企てる中、数珠の一連入道が「仇を恩で返せ」と諫言しますが、手棒の荒太郎に打ち倒されてしまいます。<br><br>相談は続き、古文先生は節分に陰陽が入れ替わる時節に命を絶てば造化の神が妖物へと作り替えてくれる、と教えます。
+420	tsukumogami	scenes.3.title_zh	TITLE	一連入道の和歌と節分の大変身
+421	tsukumogami	scenes.3.text.desc_zh	DESC	打たれた一連入道は悔しさに堪えず仕返しを望みますが、弟子たちに引き留められ和歌を詠んで心を鎮めます。<br><br>やがて節分の夜。古文先生の教えに従い、古道具たちは命を絶ち造化の神に身を委ね、男女人老若・鬼や獣の姿など、さまざまな妖怪へと変わり果てます。
+422	tsukumogami	scenes.4.title_zh	TITLE	船岡山の暴れと宴楽
+423	tsukumogami	scenes.4.text.desc_zh	DESC	妖怪たちは都近くの船岡山の奥を住処と定め、都へ出ては人や牛馬を襲い、捨てられた恨みを晴らします。人々は目に見えぬ化け物を退治できず、神仏に祈るばかりです。<br><br>妖怪の方は酒宴と舞遊びにふけり、都を侵すたびに宴を開くなど、調子に乗った有様です。
+424	tsukumogami	scenes.5.title_zh	TITLE	和歌と変化大明神の神事
+425	tsukumogami	scenes.5.text.desc_zh	DESC	宴のさなか、妖怪たちは「花」を題に和歌を詠み、立春から魂を得た自分たちの変化を歌に込めます。<br><br>造化の神を祀らねば心ない木石と同じだ、という声から、船岡山の奥に変化大明神を祀り、神主や神楽男を定めて朝夕の神事を行うようになります。
+426	tsukumogami	scenes.6.title_zh	TITLE	一条大路の行列と尊勝陀羅尼
+427	tsukumogami	scenes.6.text.desc_zh	DESC	神輿を作り、卯月五日の深夜に一条大路を行列する妖怪たち。臨時の除目のため同じ大路を進む関白殿下と鉢合わせし、従者たちは気絶するほどの恐れを見せます。<br><br>しかし殿下は動じず、お守りから炎が噴き出して妖怪一行を退散させます。そのお守りには、僧正が書写した尊勝陀羅尼が入っていたと後に明らかになります。
+428	tsukumogami	scenes.7.title_zh	TITLE	僧正の祈祷
+429	tsukumogami	scenes.7.text.desc_zh	DESC	下巻。関白殿下は騒ぎを帝に奏上し、占いの結果、神社への幣奉納と寺での祈祷が始まります。昨夜の炎は尊勝陀羅尼の力と知られた僧正が、勅命により清涼殿で如法尊勝の大法を修します。<br><br>高徳の僧侶たちが護摩を焚き、数珠を振り、都の安泰を祈念する法会が行われます。
+430	tsukumogami	scenes.8.title_zh	TITLE	護法童子の顕現と退治
+431	tsukumogami	scenes.8.text.desc_zh	DESC	法会六日目、帝が清涼殿へ向かう途中、御殿の上に光が現れ、武装した護法童子たちが姿を見せます。光は北へ飛び去り、不動明王の眷属が悪を調伏する兆しと解されます。<br><br>護法童子は妖怪の城へ向かい、危害を止め仏教を尊ぶと約束するなら命だけは助けると告げ、退治のうえ妖怪たちは改心を誓います。
+432	tsukumogami	scenes.9.title_zh	TITLE	発心と上人への旅立ち
+433	tsukumogami	scenes.9.text.desc_zh	DESC	命を助けられた妖怪たちは、これまでの殺生を悔い、仏罰を受けたのは当然の報いだと悟ります。そして仏教に帰依して菩提を求めようと、たちまち道心を発します。<br><br>師となるべきは、かつて諫言した数珠の一連上人——以前辱めた罪を懺悔すれば許していただけるだろう、と決めて山奥を尋ねる旅立ちを始めます。
+434	tsukumogami	scenes.10.title_zh	TITLE	一連上人の庵で懺悔
+435	tsukumogami	scenes.10.text.desc_zh	DESC	一連上人は前年の一件から世を厭い、山奥の庵に隠棲していました。日暮れ、恐ろしい姿の来客——それが古道具の妖怪たちです。<br><br>彼らは変化の経緯と発心を告白し、荒太郎は心から懺悔します。上人は「お前がわしを打ったからこそ発心した。これも因縁」と許し、皆を喜んで迎え入れます。
+436	tsukumogami	scenes.11.title_zh	TITLE	出家と真言の教え
+437	tsukumogami	scenes.11.text.desc_zh	DESC	妖怪たちは上人のもとで出家し、熱心に修行に励みます。速やかに悟りを開きたいとの願いに、上人は諸宗の教えは一つながら、即身成仏の道として真言密教こそ最も力がある、と説きます。<br><br>弘法大師の即身成仏の理えを引き合いに、妖怪たちは真言の教えを受け、器としての広さゆえに教えを十分に受け止める姿も描かれます。
+438	tsukumogami	scenes.12.title_zh	TITLE	一連上人の成仏と遁世
+439	tsukumogami	scenes.12.text.desc_zh	DESC	年月を経て、上人は教えを尽くし伝え終えたと告げ、108歳にしてその場で即身成仏します。光に満ちた部屋を目の当たりにし、弟子たちの信心はますます深まります。<br><br>その後、甘えが修行を妨げるとの提案から、妖怪たちは名残惜しみながらもおのおの深山幽谷へ分かれ、俗世との縁を断って精進することになります。
+440	tsukumogami	scenes.13.title_zh	TITLE	各自成仏・結び
+441	tsukumogami	scenes.13.text.desc_zh	DESC	岩間や松の下に庵を結び、各自が修行を続けた妖怪たちは、ついにそれぞれ即身成仏を遂げます。修行により現れた仏の姿は人それぞれ異なり、真言宗の教えの深さを物語ります。<br><br>心のない器物さえ成仏しうる——この奇談は、草木国土悉皆成仏の思想と非情成仏の教えを伝える物語として結ばれます。

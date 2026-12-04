@@ -6,29 +6,26 @@ import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { keywordItem, useLocaleData } from "@/utils/func";
 import "lazysizes";
+import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const KeywordsComp = () => {
-  const { locale } = useLocaleData();
+  useLocaleData();
+  const { t } = useTranslation("common");
   const removeNestedArrayObj = ExtractingListData();
 
   const allKeywords = keywordItem(removeNestedArrayObj);
-  const tPageDesc =
-    locale === "en"
-      ? `This is the keyword list page.This site pursues the enjoyment of picture scrolls by scrolling from right to left!`
-      : `キーワード一覧のページです。縦書き、横スクロールで、絵巻物本来の見方を楽しむことを追求しているサイトです。`;
+  const pageTitle = t("keywordList.pageTitle");
+  const pageDesc = t("keywordList.pageDesc");
   return (
     <>
-      <Head
-        pagetitle={locale === "en" ? "keyword list" : "キーワード一覧"}
-        pageDesc={tPageDesc}
-      />
+      <Head pagetitle={pageTitle} pageDesc={pageDesc} />
       <Header />
-      <Breadcrumbs name={locale === "en" ? "keyword list" : "キーワード一覧"} />
+      <Breadcrumbs name={pageTitle} />
 
       <Keywords
-        sectiontitle={locale === "en" ? "keyword List" : "キーワード一覧"}
-        sectiontitleen={"keyword list"}
+        sectiontitle={t("keywordList.sectionTitle")}
+        sectiontitleen={t("keywordList.sectionTitle")}
         allTags={allKeywords}
       />
       <Footer />

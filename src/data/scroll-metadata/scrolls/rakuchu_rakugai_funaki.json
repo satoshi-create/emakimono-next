@@ -21,32 +21,38 @@
     {
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
-      "slug": "rakuchu-rakugai"
+      "slug": "rakuchu-rakugai",
+      "name_zh": "洛中洛外图"
     },
     {
       "name": "岩佐又兵衛",
       "id": "iwasa-matabei",
-      "slug": "iwasa-matabei"
+      "slug": "iwasa-matabei",
+      "name_zh": "岩佐又兵卫"
     },
     {
       "name": "京都",
       "id": "kyoto",
-      "slug": "kyoto"
+      "slug": "kyoto",
+      "name_zh": "京都"
     },
     {
       "name": "国宝",
       "id": "national-treasure",
-      "slug": "national-treasure"
+      "slug": "national-treasure",
+      "name_zh": "国宝"
     },
     {
       "name": "二条城",
       "id": "nijo-castle",
-      "slug": "nijo-castle"
+      "slug": "nijo-castle",
+      "name_zh": "二条城"
     },
     {
       "name": "方広寺大仏殿",
       "id": "hoko-ji",
-      "slug": "hoko-ji"
+      "slug": "hoko-ji",
+      "name_zh": "方广寺大佛殿"
     }
   ],
   "kotobagaki": false,
@@ -96,47 +102,26 @@
         {
           "id": "toyokunisha",
           "name": "豊国社",
-          "x": 56.4,
-          "y": 15.1,
+          "x": 56,
+          "y": 16,
           "nameen": "Toyokuni Shrine",
-          "rect": {
-            "w": 72.4,
-            "h": 22
-          },
-          "badgePos": {
-            "x": 38.4,
-            "y": 9.1
-          }
+          "name_zh": "丰国神社"
         },
         {
           "id": "toyokunitebutai",
           "name": "豊国定舞台",
-          "x": 70.9,
-          "y": 56.2,
+          "x": 62,
+          "y": 54,
           "nameen": "Toyokuni Stage",
-          "rect": {
-            "w": 56.6,
-            "h": 29.8
-          },
-          "badgePos": {
-            "x": 62.8,
-            "y": 50.9
-          }
+          "name_zh": "丰国舞台"
         },
         {
-          "id": "sanjusangendo",
+          "id": "sanjuusangendo",
           "name": "三十三間堂",
-          "x": 54.7,
-          "y": 86.6,
+          "x": 66,
+          "y": 86,
           "nameen": "Sanjusangen-do",
-          "rect": {
-            "w": 100,
-            "h": 25.6
-          },
-          "badgePos": {
-            "x": 50.8,
-            "y": 92.7
-          }
+          "name_zh": "三十三间堂"
         }
       ]
     },
@@ -152,52 +137,18 @@
         {
           "id": "daibutsuden",
           "name": "方広寺大仏殿",
-          "x": 100,
-          "y": 55.3,
+          "x": 57,
+          "y": 44,
           "nameen": "Great Buddha Hall (Hoko-ji)",
-          "rect": {
-            "w": 100,
-            "h": 46.8
-          },
-          "badgePos": {
-            "x": 51.6,
-            "y": 46.9
-          }
+          "name_zh": "大佛殿（宝光寺）"
         },
         {
           "id": "myohoin",
           "name": "妙法院",
-          "x": 78.2,
-          "y": 30.3,
+          "x": 94,
+          "y": 24,
           "nameen": "Myoho-in",
-          "category": "寺社",
-          "categoryen": "Temples & Shrines",
-          "summary": "方広寺大仏殿に隣接する天台宗の門跡寺院。豊臣秀吉による大仏造営と深く関わり、東山の宗教・政治空間の要をなす。",
-          "summaryen": "An imperial Tendai temple adjacent to Hoko-ji's Great Buddha Hall, closely tied to Toyotomi Hideyoshi's monumental construction and eastern Kyoto's religious landscape.",
-          "rect": {
-            "w": 79.6,
-            "h": 19.6
-          },
-          "badgePos": {
-            "x": 57.4,
-            "y": 29.6
-          }
-        },
-        {
-          "id": "quiz_funaki_q1_bell",
-          "name": "【Q1】方広寺大仏殿前の鐘楼",
-          "nameen": "Hoko-ji Bell Tower (Q1)",
-          "x": 100,
-          "y": 76.6,
-          "rect": {
-            "w": 81.4,
-            "h": 13.6
-          },
-          "hidden": true,
-          "badgePos": {
-            "x": 114.5,
-            "y": 79.9
-          }
+          "name_zh": "妙法院"
         }
       ]
     },
@@ -222,28 +173,18 @@
         {
           "id": "kiyomizudera",
           "name": "清水寺",
-          "x": 100,
-          "y": 8.1,
+          "x": 71,
+          "y": 11,
           "nameen": "Kiyomizu-dera",
-          "rect": {
-            "w": 100,
-            "h": 18.8
-          },
-          "badgePos": {
-            "x": 84.9,
-            "y": 13.8
-          }
+          "name_zh": "清水寺"
         },
         {
           "id": "rokuharamitsuji",
           "name": "六波羅蜜寺",
-          "x": 100,
-          "y": 36.8,
+          "x": 88,
+          "y": 40,
           "nameen": "Rokuharamitsu-ji",
-          "rect": {
-            "w": 60,
-            "h": 20.2
-          }
+          "name_zh": "六波罗光寺"
         },
         {
           "id": "gojodori",
@@ -251,33 +192,15 @@
           "x": 18,
           "y": 60,
           "nameen": "Gojo Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "五条大橋から洛中へ延びる東西の幹線街路。扇屋や商家の店先が並び、往来する町衆の活気を伝える。",
-          "summaryen": "Major east-west thoroughfare leading from Gojo Bridge into the capital, lined with fan makers and merchant shops bustling with townspeople.",
-          "rect": {
-            "w": 40.2,
-            "h": 10.2
-          }
+          "name_zh": "五条街"
         },
         {
           "id": "shichijo-kawara",
           "name": "七条河原",
-          "x": 88.7,
-          "y": 80.9,
+          "x": 76,
+          "y": 84.5,
           "nameen": "Shichijo Riverbed",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "鴨川下流の河原空間。物見遊山や大道芸・行商が集い、都市の周縁ならではの開放的な風俗が繰り広げられる。",
-          "summaryen": "Lower Kamo riverbed where street performers, peddlers, and sightseers gather, showcasing lively popular culture along the urban edge.",
-          "rect": {
-            "w": 100,
-            "h": 21.4
-          },
-          "badgePos": {
-            "x": 77,
-            "y": 80.6
-          }
+          "name_zh": "七条河床"
         }
       ]
     },
@@ -293,32 +216,18 @@
         {
           "id": "gionsha",
           "name": "祇園社",
-          "x": 85.1,
-          "y": 17.5,
+          "x": 89,
+          "y": 11,
           "nameen": "Gion Shrine (Yasaka)",
-          "rect": {
-            "w": 100,
-            "h": 28.6
-          },
-          "badgePos": {
-            "x": 45,
-            "y": 27
-          }
+          "name_zh": "只园神社（八坂）"
         },
         {
           "id": "kenninji",
           "name": "建仁寺",
-          "x": 54.9,
-          "y": 34.6,
+          "x": 58,
+          "y": 35,
           "nameen": "Kennin-ji",
-          "rect": {
-            "w": 85.6,
-            "h": 15.6
-          },
-          "badgePos": {
-            "x": 42.5,
-            "y": 38.7
-          }
+          "name_zh": "建仁寺"
         }
       ]
     },
@@ -343,32 +252,18 @@
         {
           "id": "chionin",
           "name": "知恩院",
-          "x": 42.8,
-          "y": 5.8,
+          "x": 69,
+          "y": 10,
           "nameen": "Chion-in",
-          "rect": {
-            "w": 87.4,
-            "h": 16.4
-          },
-          "badgePos": {
-            "x": 31.6,
-            "y": 10.5
-          }
+          "name_zh": "知恩院"
         },
         {
           "id": "gojobashi",
           "name": "五条大橋",
-          "x": 97.4,
-          "y": 59.2,
+          "x": 56,
+          "y": 50,
           "nameen": "Gojo Bridge",
-          "rect": {
-            "w": 100,
-            "h": 16.2
-          },
-          "badgePos": {
-            "x": 119,
-            "y": 63.6
-          }
+          "name_zh": "五条桥"
         }
       ]
     },
@@ -382,19 +277,12 @@
       "srcWidth": 1330,
       "spots": [
         {
-          "id": "kamogawa",
-          "name": "賀茂川",
-          "x": 100,
-          "y": 47.6,
-          "nameen": "Kamo River",
-          "rect": {
-            "w": 55,
-            "h": 8
-          },
-          "badgePos": {
-            "x": 144.1,
-            "y": 48
-          }
+          "id": "sanjobashi",
+          "name": "三条大橋",
+          "x": 10,
+          "y": 11,
+          "nameen": "Sanjo Bridge",
+          "name_zh": "三条桥"
         },
         {
           "id": "shijokawara",
@@ -402,61 +290,23 @@
           "x": 60,
           "y": 23,
           "nameen": "Shijo Riverbed",
-          "rect": {
-            "w": 24,
-            "h": 20
-          },
-          "badgePos": {
-            "x": 40.3,
-            "y": 20.2
-          }
+          "name_zh": "四条河床"
         },
         {
           "id": "gojoteramachi",
           "name": "五条寺町",
-          "x": 61.3,
-          "y": 53.9,
+          "x": 61,
+          "y": 50,
           "nameen": "Gojo Teramachi",
-          "rect": {
-            "w": 54.8,
-            "h": 22.4
-          },
-          "badgePos": {
-            "x": 72.2,
-            "y": 54.2
-          }
+          "name_zh": "五条寺町"
         },
         {
-          "id": "quiz_funaki_q3_kabuki",
-          "name": "【Q3】四条河原の芝居小屋",
-          "nameen": "Shijo Theater Fence (Q3)",
-          "x": 82.5,
-          "y": 41.2,
-          "rect": {
-            "w": 55.2,
-            "h": 12.8
-          },
-          "hidden": true,
-          "badgePos": {
-            "x": 69.6,
-            "y": 49.4
-          }
-        },
-        {
-          "id": "quiz_funaki_q2_river",
-          "name": "【Q2】賀茂川の水遊び",
-          "nameen": "Kamo River Play (Q2)",
-          "x": 100,
-          "y": 72.4,
-          "rect": {
-            "w": 73,
-            "h": 12
-          },
-          "hidden": true,
-          "badgePos": {
-            "x": 250,
-            "y": 69.5
-          }
+          "id": "rokujosanjyomachi",
+          "name": "六条三筋町",
+          "x": 82,
+          "y": 89,
+          "nameen": "Rokujo Sanjomachi",
+          "name_zh": "六条三条町"
         }
       ]
     },
@@ -481,50 +331,42 @@
         {
           "id": "sanjobashi",
           "name": "三条大橋",
-          "x": 44,
-          "y": 6.3,
+          "x": 36,
+          "y": 11,
           "nameen": "Sanjo Bridge",
-          "category": "河川・橋",
-          "categoryen": "Rivers & Bridges",
-          "summary": "東海道の起点として秀吉が改修した擬宝珠付きの石柱大橋。旅人や商人が行き交う京の玄関口。",
-          "summaryen": "Stone-pillared bridge renovated by Hideyoshi as the western terminus of the Tokaido highway, serving as Kyoto's bustling eastern gateway.",
-          "rect": {
-            "w": 100,
-            "h": 11.2
-          },
-          "badgePos": {
-            "x": 84.3,
-            "y": 10.9
-          }
+          "name_zh": "三条桥"
+        },
+        {
+          "id": "kamogawa",
+          "name": "賀茂川",
+          "x": 84,
+          "y": 10,
+          "nameen": "Kamo River",
+          "name_zh": "鸭川"
         },
         {
           "id": "gionryosho",
           "name": "祇園旅所",
           "x": 51,
           "y": 31,
-          "nameen": "Gion Shrine Resting Place"
+          "nameen": "Gion Shrine Resting Place",
+          "name_zh": "祗园神社休息处"
         },
         {
           "id": "rokujosanjyomachi",
           "name": "六条三筋町",
-          "x": 100,
-          "y": 86.1,
+          "x": 91,
+          "y": 89,
           "nameen": "Rokujo Sanjomachi",
-          "rect": {
-            "w": 100,
-            "h": 21.4
-          }
+          "name_zh": "六条三条町"
         },
         {
           "id": "higashi-honganji",
           "name": "東本願寺",
-          "x": 12.3,
-          "y": 68.7,
+          "x": 31,
+          "y": 71.5,
           "nameen": "Higashi Hongan-ji",
-          "rect": {
-            "w": 61.6,
-            "h": 18.8
-          }
+          "name_zh": "东本愿寺"
         }
       ]
     },
@@ -542,7 +384,8 @@
           "name": "寺町通",
           "x": 18,
           "y": 17,
-          "nameen": "Teramachi Street"
+          "nameen": "Teramachi Street",
+          "name_zh": "寺町街"
         },
         {
           "id": "shijodori",
@@ -550,40 +393,23 @@
           "x": 21,
           "y": 35,
           "nameen": "Shijo Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "祇園社（八坂神社）の門前から洛中中心部へ貫く商業の大通り。多様な商店と賑やかな往来が描かれる。",
-          "summaryen": "Central commercial avenue running from Gion Shrine into downtown Kyoto, teeming with diverse shops and lively street traffic."
+          "name_zh": "四条街"
         },
         {
           "id": "muromachidori",
           "name": "室町通",
-          "x": 87.9,
-          "y": 52.1,
+          "x": 59,
+          "y": 49,
           "nameen": "Muromachi Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "呉服商や富裕な町衆が軒を連ねる京の経済中枢。整然とした町屋と華やかな衣装の人々が都市の繁栄を物語る。",
-          "summaryen": "Economic heart of Kyoto lined with textile merchants and affluent townspeople, reflecting urban prosperity through orderly townhouses.",
-          "rect": {
-            "w": 100,
-            "h": 22.8
-          }
+          "name_zh": "室町街"
         },
         {
           "id": "toji",
           "name": "東寺",
-          "x": 83.7,
-          "y": 90.3,
+          "x": 94,
+          "y": 81,
           "nameen": "To-ji",
-          "rect": {
-            "w": 71.2,
-            "h": 17.2
-          },
-          "badgePos": {
-            "x": 62.7,
-            "y": 92.1
-          }
+          "name_zh": "东寺"
         }
       ]
     },
@@ -610,7 +436,8 @@
           "name": "六角堂",
           "x": 29,
           "y": 17,
-          "nameen": "Rokkaku-do"
+          "nameen": "Rokkaku-do",
+          "name_zh": "六角堂"
         },
         {
           "id": "shinmachidori",
@@ -618,33 +445,15 @@
           "x": 34,
           "y": 43,
           "nameen": "Shinmachi Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "祇園祭の山鉾町としても知られる洛中の主要南北路。商家の暖簾が連なり、日常の商いと暮らしが息づく。",
-          "summaryen": "Key north-south street in central Kyoto renowned for Gion Festival float neighborhoods, lined with shop curtains and everyday commerce.",
-          "rect": {
-            "w": 24,
-            "h": 20
-          },
-          "badgePos": {
-            "x": 21.5,
-            "y": 42.5
-          }
+          "name_zh": "新町街"
         },
         {
           "id": "nishihonganji",
           "name": "西本願寺",
-          "x": 66,
-          "y": 82.6,
+          "x": 81,
+          "y": 78,
           "nameen": "Nishi Hongan-ji",
-          "rect": {
-            "w": 94.2,
-            "h": 25.4
-          },
-          "badgePos": {
-            "x": 34.7,
-            "y": 93.5
-          }
+          "name_zh": "西本愿寺"
         }
       ]
     },
@@ -660,75 +469,26 @@
         {
           "id": "nijodori",
           "name": "二条通",
-          "x": 51.7,
-          "y": 58.5,
+          "x": 49,
+          "y": 53,
           "nameen": "Nijo Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "二条城の南側を東西に走る街路。薬種商や諸職人の店が並び、武家地と町人地を結ぶ要衝となっている。",
-          "summaryen": "East-west avenue running south of Nijo Castle, lined with apothecaries and artisan workshops linking warrior and merchant quarters.",
-          "rect": {
-            "w": 91.6,
-            "h": 9.8
-          },
-          "badgePos": {
-            "x": 84.1,
-            "y": 52.4
-          }
+          "name_zh": "二条街"
         },
         {
           "id": "shimodachiuridori",
           "name": "下立売通",
-          "x": 55.3,
-          "y": 41.8,
+          "x": 68,
+          "y": 46,
           "nameen": "Shimodachiuri Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "内裏（御所）と二条城の間を東西に結ぶ通り。公家と武家の往来が見られ、近世初期の都市構造を示す。",
-          "summaryen": "Avenue connecting the Imperial Palace and Nijo Castle from east to west, reflecting early modern Kyoto's court-and-shogunate urban fabric.",
-          "rect": {
-            "w": 100,
-            "h": 17.6
-          }
+          "name_zh": "下立打街"
         },
         {
           "id": "kodaiin",
           "name": "高台院",
           "x": 83,
           "y": 5,
-          "nameen": "Kodai-in"
-        },
-        {
-          "id": "quiz_funaki_q4_horse",
-          "name": "【Q4】二条通の暴れ馬",
-          "nameen": "Nijo Street Rearing Horses (Q4)",
-          "x": 57.7,
-          "y": 57.9,
-          "rect": {
-            "w": 100,
-            "h": 12.8
-          },
-          "hidden": true,
-          "badgePos": {
-            "x": 69.3,
-            "y": 60.5
-          }
-        },
-        {
-          "id": "quiz_funaki_q5_oxcart",
-          "name": "【Q5】街道の荷運び牛馬",
-          "nameen": "Transport Oxen & Packhorses (Q5)",
-          "x": 100,
-          "y": 51.8,
-          "rect": {
-            "w": 61.4,
-            "h": 22
-          },
-          "hidden": true,
-          "badgePos": {
-            "x": 189.9,
-            "y": 64.4
-          }
+          "nameen": "Kodai-in",
+          "name_zh": "高台院"
         }
       ]
     },
@@ -753,24 +513,18 @@
         {
           "id": "shishinden",
           "name": "紫宸殿",
-          "x": 33.7,
-          "y": 8.2,
+          "x": 58,
+          "y": 5,
           "nameen": "Shishinden Hall",
-          "rect": {
-            "w": 100,
-            "h": 39.6
-          },
-          "badgePos": {
-            "x": 32.9,
-            "y": 8.6
-          }
+          "name_zh": "紫心殿"
         },
         {
           "id": "minamimon",
           "name": "南門",
           "x": 41,
           "y": 22,
-          "nameen": "South Gate"
+          "nameen": "South Gate",
+          "name_zh": "南门"
         },
         {
           "id": "horikawadori",
@@ -778,10 +532,7 @@
           "x": 49,
           "y": 50,
           "nameen": "Horikawa Street",
-          "category": "河川・橋",
-          "categoryen": "Rivers & Bridges",
-          "summary": "二条城の東堀に沿って流れる堀川と並走する南北の幹線路。水運と城下周辺の賑わいが描き込まれている。",
-          "summaryen": "North-south thoroughfare running alongside the Horikawa canal east of Nijo Castle, depicting canal transport and castle-side activity."
+          "name_zh": "堀川街"
         }
       ]
     },
@@ -797,32 +548,18 @@
         {
           "id": "nijocastle",
           "name": "二条城",
-          "x": 47.5,
-          "y": 51.7,
+          "x": 32,
+          "y": 38,
           "nameen": "Nijo Castle",
-          "rect": {
-            "w": 85,
-            "h": 36.6
-          },
-          "badgePos": {
-            "x": 38.8,
-            "y": 38.7
-          }
+          "name_zh": "二条城"
         },
         {
           "id": "seiryoden",
           "name": "清涼殿",
-          "x": 73.3,
-          "y": 11.3,
+          "x": 81,
+          "y": 5,
           "nameen": "Seiryoden Hall",
-          "rect": {
-            "w": 94.6,
-            "h": 31
-          },
-          "badgePos": {
-            "x": 41.4,
-            "y": 2.7
-          }
+          "name_zh": "清灵殿"
         },
         {
           "id": "higashinotoindori",
@@ -830,13 +567,17 @@
           "x": 22,
           "y": 12,
           "nameen": "Higashinotoin Street",
-          "category": "町並み・祭礼",
-          "categoryen": "Townscapes & Festivals",
-          "summary": "御所の南から洛中を縦断する南北路。町屋が整然と建ち並び、都の格子状街区の広がりを視覚化している。",
-          "summaryen": "North-south avenue running south from the Imperial Palace, showcasing the orderly grid of townhouses across central Kyoto."
+          "name_zh": "东之院街"
         }
       ]
     }
   ],
-  "title_en": "Rakuchū Rakugai Zu Byōbu (Scenes in and around the Capital, Funaki Version)"
+  "title_zh": "洛中洛外图屏风（舟木本）",
+  "desc_zh": "东京国立博物馆的国宝，因曾拥有该藏品的滋贺县船木家族而被称为“船木版”。透过一对六屏屏风，可以看到京都的连续景观，从宝光寺大佛殿到二条城，约 2,500 人在鸭川沿岸生活。",
+  "author_zh": "岩佐又兵卫 编剧",
+  "era_zh": "江户",
+  "type_zh": "屏风",
+  "sourceImage_zh": "洛中洛外图屏风 (ColBase)",
+  "sourceAuthor_zh": "洛中洛外图屏风 (ColBase)",
+  "publishedAt": "2026-12-04"
 }

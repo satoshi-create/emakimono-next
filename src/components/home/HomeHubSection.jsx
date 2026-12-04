@@ -132,9 +132,27 @@ function ThumbStack({ thumbs = [], title }) {
 export function HomeHubSection({ hubs = [], surface = true }) {
   const { locale } = useRouter();
   const { t } = useTranslation("common");
-  const useEnTitles = locale === "en" || locale === "zh-Hans";
-
   if (!Array.isArray(hubs) || hubs.length === 0) return null;
+
+  const resolveHubTitle = (hub) => {
+    if (locale === "zh-Hans") {
+      return hub.titleZh || hub.titleEn || hub.titleJa;
+    }
+    if (locale === "en") {
+      return hub.titleEn || hub.titleJa;
+    }
+    return hub.titleJa;
+  };
+
+  const resolveHubDescription = (hub) => {
+    if (locale === "zh-Hans") {
+      return hub.descriptionZh || hub.descriptionEn || hub.descriptionJa;
+    }
+    if (locale === "en") {
+      return hub.descriptionEn || hub.descriptionJa;
+    }
+    return hub.descriptionJa;
+  };
 
   return (
     <section
@@ -154,12 +172,8 @@ export function HomeHubSection({ hubs = [], surface = true }) {
         }}
       >
         {hubs.map((hub) => {
-          const title = useEnTitles
-            ? hub.titleEn || hub.titleJa
-            : hub.titleJa;
-          const desc = useEnTitles
-            ? hub.descriptionEn || hub.descriptionJa
-            : hub.descriptionJa;
+          const title = resolveHubTitle(hub);
+          const desc = resolveHubDescription(hub);
           const thumbs =
             Array.isArray(hub.coverThumbs) && hub.coverThumbs.length > 0
               ? hub.coverThumbs

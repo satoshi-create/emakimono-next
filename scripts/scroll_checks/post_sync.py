@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import sync_scroll as ss
+from scroll_checks.i18n_keys import metadata_i18n_keys, scene_title_i18n_keys, text_layer_i18n_keys
 
 if TYPE_CHECKING:
     from scroll_checks.report import ValidationReport
@@ -185,23 +186,29 @@ def check_post_sync(
                 )
             yaml_scene = yaml_scene_by_id.get(str(chapter)) or {}
             yaml_text = yaml_scene.get("text") or {}
-            if (yaml_scene.get("title_zh") or yaml_text.get("title_zh")) and not row.get("title_zh"):
-                report.error(
-                    f"scroll-texts chapter {chapter}: YAML has title_zh but JSON title_zh is missing"
-                )
-            if yaml_text.get("desc_zh") and not _plain_text(row.get("desc_zh", "")):
-                report.error(
-                    f"scroll-texts chapter {chapter}: YAML has desc_zh but JSON desc_zh is missing"
-                )
+            for title_key in scene_title_i18n_keys():
+                if (yaml_scene.get(title_key) or yaml_text.get(title_key)) and not _plain_text(
+                    row.get(title_key, "")
+                ):
+                    report.error(
+                        f"scroll-texts chapter {chapter}: YAML has {title_key} but JSON {title_key} is missing"
+                    )
+            for desc_key in [k for k in text_layer_i18n_keys() if k.startswith("desc")]:
+                if yaml_text.get(desc_key) and not _plain_text(row.get(desc_key, "")):
+                    report.error(
+                        f"scroll-texts chapter {chapter}: YAML has {desc_key} but JSON {desc_key} is missing"
+                    )
 
     meta_desc = _plain_text(meta.get("desc", ""))
     meta_descen = _plain_text(meta.get("descen", ""))
     if meta_desc and not meta_descen:
         report.warn("metadata.desc is set but metadata.descen is empty")
 
-    for zh_key in ("title_zh", "desc_zh", "author_zh"):
-        if meta.get(zh_key) and not entry.get(zh_key):
-            report.error(f"metadata.{zh_key} is set in YAML but missing in scrolls/{titleen}.json")
+    for meta_key in metadata_i18n_keys():
+        if meta.get(meta_key) and not entry.get(meta_key):
+            report.error(
+                f"metadata.{meta_key} is set in YAML but missing in scrolls/{titleen}.json"
+            )
 
     expected_thumb = expected_thumb_path(titleen)
     thumb = entry.get("thumb") or meta.get("thumb") or ""

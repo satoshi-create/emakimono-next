@@ -37,22 +37,26 @@
     {
       "name": "無常",
       "id": "impermanence",
-      "slug": "impermanence"
+      "slug": "impermanence",
+      "name_zh": "无常"
     },
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "name_zh": "佛教"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
-      "slug": "lifeandodeath"
+      "slug": "lifeandodeath",
+      "name_zh": "生死观"
     },
     {
       "name": "解剖学",
       "id": "anatomy",
-      "slug": "anatomy"
+      "slug": "anatomy",
+      "name_zh": "解剖学"
     }
   ],
   "personname": [
@@ -187,5 +191,10 @@
   "sourceAuthor": "Hiart",
   "sourceCollection": "Honolulu Museum of Art (accession 2007.3)",
   "descen": "The Nine Stages of Decay of Empress Danrin — an Edo-period Buddhist handscroll held by the Honolulu Museum of Art. This rare kusōzu portrays the empress's body through nine stages of decomposition with delicate brushwork. Scroll horizontally to explore every stage.",
-  "title_en": "Nine Stages of Decay of Empress Danrin (Danrin Kōgō Kusōkan)"
+  "title_en": "Nine Stages of Decay of Empress Danrin (Danrin Kōgō Kusōkan)",
+  "title_zh": "檀林皇后九相观",
+  "author_zh": "作者不详",
+  "era_zh": "江户时代",
+  "type_zh": "绘卷",
+  "desc_zh": "以平安时代嵯峨天皇之皇后——檀林皇后遗嘱不葬、以身示现无常的传说为题材的《九相观》绘卷，展现佛教无常观与慈悲精神。"
 }

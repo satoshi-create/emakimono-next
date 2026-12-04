@@ -5,7 +5,7 @@ const VALID_LOCALES = new Set(["ja", "en", "zh-Hans"]);
 const DEFAULT_LOCALE = "en";
 
 function resolveLocaleFromCookie(request: NextRequest): string | null {
-  const value = request.cookies.get("NEXT_LOCALE")?.value;
+  const value = request.cookies.get("NEXT_LOCALE");
   return value && VALID_LOCALES.has(value) ? value : null;
 }
 

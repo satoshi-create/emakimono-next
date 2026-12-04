@@ -2,82 +2,100 @@
   {
     "chapter": "1",
     "title": "第1段 生前の貴婦人",
-    "gendaibun": "小野小町と伝わる貴婦人が、室内で朱塗りの机に向かって座しています。左手には辞世の歌をしたためた和歌の巻物を持ち、顔色は青白く、その表情は死の訪れを予感しているかのようです。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "九相図の第1段。小野小町とされる貴婦人が朱の机に向かい、左手に辞世の歌を書いた巻物を持って座す。顔色の青白さと沈んだ表情が、迫り来る死を予感させる。",
-    "descen": "The first painting in a series of nine. A court lady identified with Ono no Komachi sits indoors at a low red table, holding in her left hand a scroll on which she has written her farewell poem. She is pallid, and her expression is preoccupied.\n",
-    "titleen": "The Noble Lady in Her Lifetime"
+    "titleen": "The Noble Lady in Her Lifetime",
+    "title_zh": "一生中的贵妇",
+    "descen": "The first painting in a series of nine. A court lady identified with Ono no Komachi sits indoors at a low red table, holding in her left hand a scroll on which she has written her farewell poem. She is pallid, and her expression is preoccupied.",
+    "desc_zh": "九幅画系列中的第一幅画。一位被认为是小野小町的宫廷女士坐在室内一张红色矮桌旁，左手拿着一卷卷轴，上面写下了她的告别诗。她脸色苍白，表情专注。"
   },
   {
     "chapter": "2",
     "title": "第2段 新死",
-    "gendaibun": "貴婦人は息を引き取り、肩まで布団を掛けられて床に横たえられています。側には婦人と男性が2人付き添い、静かに最期を見守っています。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第2段。貴婦人は亡くなり、肩まで布団を掛けられて床に横たわる。婦人と男性の2人が遺体に付き添う。",
-    "descen": "The second painting. She has died, and is laid out on the floor covered to her shoulders with a blanket, with a lady and a gentleman in attendance.\n",
-    "titleen": "The Newly Deceased, Attended by Two Mourners"
+    "titleen": "The Newly Deceased, Attended by Two Mourners",
+    "title_zh": "刚去世的人，有两名哀悼者参加",
+    "descen": "The second painting. She has died, and is laid out on the floor covered to her shoulders with a blanket, with a lady and a gentleman in attendance.",
+    "desc_zh": "第二幅画。她已经死了，躺在地板上，毯子盖到肩膀，旁边有一位女士和一位先生在场。"
   },
   {
     "chapter": "3",
     "title": "第3段 膨張",
-    "gendaibun": "遺体は屋外に運び出され、ござの上に腰布一枚の姿で横たえられています。皮膚にはまだ肉色が残り、腐敗が始まる前の静かな佇まいです。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第3段。遺体は野外に運ばれ、ござの上に腰布一枚の姿で横たわる。皮膚は肉色を帯びており、腐敗初期の膨張が始まる前の段階を示す。",
-    "descen": "The third painting. Her body is out of doors, naked apart from a loincloth, laid on a mat, the lower part of which is folded up over her legs; her skin still has flesh tones.\n",
-    "titleen": "The Body Subject to Distension"
+    "titleen": "The Body Subject to Distension",
+    "title_zh": "身体容易膨胀",
+    "descen": "The third painting. Her body is out of doors, naked apart from a loincloth, laid on a mat, the lower part of which is folded up over her legs; her skin still has flesh tones.",
+    "desc_zh": "第三幅画。她的身体在户外，赤身裸体，只裹着一块缠腰布，躺在垫子上，垫子的下半部分折叠在她的腿上；她的皮肤仍然是肤色。"
   },
   {
     "chapter": "4",
     "title": "第4段 血の滲出",
-    "gendaibun": "腐敗が始まり、肉体から血が滲み出ています。腰布は下腹部にわずかに残るだけ。死の進行をあらわに示す段です。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第4段。腐敗が進み、遺体から血が滲み出る。腰布は下腹部のみに残される。",
-    "descen": "The fourth painting. Putrefaction has set in and blood exudes from the body; her lower body is covered with a loincloth.\n",
-    "titleen": "The Body Subject to Exudation of Blood"
+    "titleen": "The Body Subject to Exudation of Blood",
+    "title_zh": "身体容易渗出血液",
+    "descen": "The fourth painting. Putrefaction has set in and blood exudes from the body; her lower body is covered with a loincloth.",
+    "desc_zh": "第四幅画。身体开始腐烂，渗出血液；她的下半身裹着缠腰布。"
   },
   {
     "chapter": "5",
     "title": "第5段 腐敗",
-    "gendaibun": "腐敗はさらに進み、肉体は崩れ始めています。生前の美しい面影は消え、ただ朽ちゆく肉体のみがそこにあります。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第5段。腐敗がさらに進行し、肉体が崩れ始める。生前の面影は失われ、無常の姿があらわになる。",
-    "descen": "The fifth painting. Her body is decaying in the advanced stages of putrefaction, the flesh breaking down and the form of her lifetime lost.\n",
-    "titleen": "The Body in Advanced Putrefaction"
+    "titleen": "The Body in Advanced Putrefaction",
+    "title_zh": "严重腐烂的身体",
+    "descen": "The fifth painting. Her body is decaying in the advanced stages of putrefaction, the flesh breaking down and the form of her lifetime lost.",
+    "desc_zh": "第五幅画。她的身体正处于腐烂的晚期，肉体分解，失去了生前的形态。"
   },
   {
     "chapter": "6",
     "title": "第6段 鳥獣に啄ばまれる",
-    "gendaibun": "腐敗した遺体は、鳥や小動物が啄ばむ餌となっています。九相図はこの姿を観ずることで、肉体の儚さを思い知るためのものです。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第6段。腐敗した遺体は、鳥や小動物に啄ばまれる餌となる。輪廻と無常を観ずる段。",
-    "descen": "The sixth painting. The putrefying body has become carrion for scavenging birds and small animals.\n",
-    "titleen": "The Body Consumed by Birds and Animals"
+    "titleen": "The Body Consumed by Birds and Animals",
+    "title_zh": "鸟类和动物消耗的身体",
+    "descen": "The sixth painting. The putrefying body has become carrion for scavenging birds and small animals.",
+    "desc_zh": "第六幅画。腐烂的尸体变成了鸟类和小动物的腐肉。"
   },
   {
     "chapter": "7",
     "title": "第7段 白骨化",
-    "gendaibun": "肉はほとんど朽ち果て、骨格があらわになっています。背景には藤の花が咲き、生と死の対照が印象的です。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第7段。肉はほぼ朽ち果て骨格があらわになる。背景に藤の花が咲き、生と死の対照を描く。",
-    "descen": "The seventh painting. The flesh has almost all decayed, revealing the skeleton; there are wistaria flowers in blossom in the background.\n",
-    "titleen": "The Body Reduced to a Skeleton"
+    "titleen": "The Body Reduced to a Skeleton",
+    "title_zh": "身体只剩下骷髅",
+    "descen": "The seventh painting. The flesh has almost all decayed, revealing the skeleton; there are wistaria flowers in blossom in the background.",
+    "desc_zh": "第七幅画。肉身几乎全部腐烂，露出了骨架；背景中有盛开的紫藤花。"
   },
   {
     "chapter": "8",
     "title": "第8段 骨の散乱",
-    "gendaibun": "残っているのは頭骨や肋骨のかけら、手や椎骨といったわずかな骨片だけ。散り散りになった骨は、もはや人の形をとどめていません。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第8段。頭骨・肋骨・手・椎骨などわずかな骨片だけが残る。遺体は散り散りになり、原形を失う。",
-    "descen": "The eighth painting. Only a few fragments of bone — including the skull and fragments of rib, hand, and vertebrae — remain visible, scattered and losing their original form.\n",
-    "titleen": "The Disjointed Bones"
+    "titleen": "The Disjointed Bones",
+    "title_zh": "脱节的骨头",
+    "descen": "The eighth painting. Only a few fragments of bone — including the skull and fragments of rib, hand, and vertebrae — remain visible, scattered and losing their original form.",
+    "desc_zh": "第八幅画。只有少数骨头碎片——包括头骨和肋骨、手和椎骨的碎片——仍然可见，散落在各处，失去了原来的形状。"
   },
   {
     "chapter": "9",
     "title": "第9段 墓標",
-    "gendaibun": "遺体の痕跡は完全に失われ、その地には戒名が梵字で記された卒塔婆が建てられています。美しい肉体も、朽ち果てた骨も、やがてすべては消えていく。九相図は、すべて無常であるという教えとともに幕を閉じます。",
+    "gendaibun": "",
     "kobun": "",
     "desc": "第9段。遺体は完全に失われ、戒名が梵字で記された卒塔婆が建てられる。九相図は、すべて無常であるという仏教の教えで結ばれる。",
-    "descen": "The final painting. The remains have vanished entirely; only a memorial structure remains, upon which her Buddhist death-name is inscribed in Sanskrit. The series closes with the Buddhist teaching of impermanence.\n",
-    "titleen": "The Memorial Structure"
+    "titleen": "The Memorial Structure",
+    "title_zh": "纪念结构",
+    "descen": "The final painting. The remains have vanished entirely; only a memorial structure remains, upon which her Buddhist death-name is inscribed in Sanskrit. The series closes with the Buddhist teaching of impermanence.",
+    "desc_zh": "最后的画。遗骸完全消失了；只剩下一座纪念建筑，上面用梵文刻着她的佛号。该系列以佛教的无常教义结束。"
   }
 ]
