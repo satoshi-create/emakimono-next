@@ -1,37 +1,117 @@
 .switcher {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
   color: inherit;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   flex-shrink: 0;
 }
 
-.langBtn {
-  border: none;
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 6px;
   background: transparent;
-  padding: 0.25rem 0.15rem;
-  cursor: pointer;
   color: inherit;
-  opacity: 0.45;
-  transition: var(--transition);
+  font: inherit;
   line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
-.langBtn:hover {
-  opacity: 0.7;
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.28);
 }
 
-.langBtn.active {
-  opacity: 1;
+.globeIcon {
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.currentShort {
   font-weight: 600;
 }
 
-.sep {
-  opacity: 0.35;
-  user-select: none;
-  line-height: 1;
+.chevron {
+  font-size: 0.7rem;
+  opacity: 0.65;
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1200;
+  min-width: 156px;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: #ffffff;
+  color: #1f2328;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.option:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.optionActive {
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.optionMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.optionShort {
+  display: inline-block;
+  min-width: 2.1em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.optionLabel {
+  white-space: nowrap;
+}
+
+.check {
+  font-size: 0.75rem;
+  opacity: 0.85;
 }

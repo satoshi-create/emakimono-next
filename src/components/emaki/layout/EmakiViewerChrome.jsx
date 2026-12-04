@@ -10,6 +10,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import zoomStyles from "@/styles/ZoomLayer.module.css";
+import { TbRectangle } from "react-icons/tb";
 
 export function EmakiViewerChrome({
   scroll,
@@ -24,6 +25,8 @@ export function EmakiViewerChrome({
   setShowWheelToast,
   indicatorElRef,
   isScrolling,
+  onToggleTheater,
+  isTheaterMode,
   t,
   toggleFullscreen,
   isZoomed,
@@ -109,6 +112,24 @@ export function EmakiViewerChrome({
           isUIVisible={isUIVisible}
           isLtr={isLtr}
         />
+      )}
+      {scroll && !isEditSpotsMode && onToggleTheater && (
+        <div className={zoomStyles.theaterAnchor}>
+          <ActionButton
+            icon={<TbRectangle style={{ fontSize: "1.5em" }} aria-hidden />}
+            description={
+              isTheaterMode
+                ? t("discovery.railExpand")
+                : t("discovery.railCollapse")
+            }
+            onClick={onToggleTheater}
+            variant="fullscreen"
+            isOn={false}
+            isFullscreen={toggleFullscreen}
+            isBarFloating={commentaryFloating || isZoomed}
+            isUIVisible={isUIVisible}
+          />
+        </div>
       )}
       {scroll && (
         <>
