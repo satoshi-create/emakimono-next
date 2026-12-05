@@ -152,13 +152,9 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                   color: eraColor(era) ? "white" : "black",
                 }}
               >
-                {locale === "en"
-                  ? `${eraen} period`
-                  : locale === "zh-Hans"
-                    ? item.era_zh || `${era}时代`
-                    : locale === "fr"
-                      ? item.era_fr || `${eraen} period`
-                      : `${era}時代`}
+                {locale === "ja"
+                  ? `${era}時代`
+                  : getLocalizedField(item, "era", locale) || `${eraen} period`}
               </a>
             </Link>
             {rankInfo && (
@@ -205,13 +201,9 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
                   return (
                     <Link href={`/keyword/${slug}`} key={index}>
                       <a className={styles.keywordLink}>
-                        {locale === "zh-Hans"
-                          ? item.name_zh || name || id
-                          : locale === "fr"
-                            ? item.name_fr || id || name
-                            : locale === "en"
-                              ? id
-                              : name}
+                        {locale === "ja"
+                          ? name
+                          : getLocalizedField(item, "name", locale) || id || name}
                       </a>
                     </Link>
                   );

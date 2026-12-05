@@ -16,7 +16,9 @@
     "title_zh": "围棋——古棋盘上之智略",
     "desc_zh": "围棋在中国发展，据信奈良以前传入日本，贵族以之为修养，宫中有棋名手。对局者凝神落子，以温和幽默写出静寂胜负之推敲。",
     "title_fr": "Le jeu de go, ancienne bataille stratégique",
-    "desc_fr": "Introduit de Chine avant l'époque de Nara et cultivé comme un art noble à la cour, le go réunit ici des joueurs concentrés dont les attitudes restituent avec humour la tension silencieuse de la partie."
+    "desc_fr": "Introduit de Chine avant l'époque de Nara et cultivé comme un art noble à la cour, le go réunit ici des joueurs concentrés dont les attitudes restituent avec humour la tension silencieuse de la partie.",
+    "title_es": "Go: El antiguo juego del cerco estratégico",
+    "desc_es": "El go se desarrolló en China y llegó a Japón antes del período Nara, donde fue apreciado entre los aristócratas como signo de refinamiento, con célebres jugadores en la corte. La partida concentrada de los jugadores plasma la silenciosa tensión del juego con suave humor."
   },
   {
     "chapter": "2",
@@ -36,7 +38,9 @@
     "title_zh": "双六——命运与福运之道",
     "desc_zh": "双六以骰子目数行棋，因赌运之刺激而广受欢迎。宫中亦作赌戏，有时与演出、仪礼相连。将命运化为游戏，为自绘卷时代延续的大众娱乐代表。",
     "title_fr": "Le sugoroku, chemin du hasard et de la fortune",
-    "desc_fr": "Jeu de plateau à dés très prisé à la cour comme dans le peuple, où chaque lancer décide du sort des pions dans une atmosphère animée."
+    "desc_fr": "Jeu de plateau à dés très prisé à la cour comme dans le peuple, où chaque lancer décide du sort des pions dans une atmosphère animée.",
+    "title_es": "Sugoroku: El camino de la fortuna y el destino",
+    "desc_es": "El sugoroku es un juego de dados en el que las fichas avanzan según la tirada, apreciado por la emoción del azar. En la corte también se jugaba con apuestas y en ocasiones se vinculaba a representaciones y ceremonias. Juego que convierte el destino en diversión, el sugoroku fue uno de los principales pasatiempos desde la época del rollo en adelante."
   },
   {
     "chapter": "3",
@@ -55,7 +59,9 @@
     "title_zh": "将棋——将军们的战略棋盘",
     "desc_zh": "将棋为动子取对方王之盘戏，或源于军略训练。本卷存在显示平安贵族已玩将棋。沉迷攻防者如实传达胜负之热切。",
     "title_fr": "Le shōgi, échiquier tactique des généraux",
-    "desc_fr": "Jeu de stratégie issu de l'art militaire déjà pratiqué par l'aristocratie de Heian, montrant l'ardeur des joueurs absorbés par la capture du roi adverse."
+    "desc_fr": "Jeu de stratégie issu de l'art militaire déjà pratiqué par l'aristocratie de Heian, montrant l'ardeur des joueurs absorbés par la capture du roi adverse.",
+    "title_es": "Shōgi: El tablero del general de guerra táctica",
+    "desc_es": "El shōgi, juego de tablero en el que se mueven piezas para capturar al rey adversario, se considera derivado del entrenamiento en estrategia militar. Este rollo demuestra que ya se practicaba entre la aristocracia en el período Heian. Los jugadores absortos en la partida muestran con vivacidad la intensidad de la contienda."
   },
   {
     "chapter": "4",
@@ -75,7 +81,9 @@
     "title_zh": "拽耳——比力之竞技",
     "desc_zh": "拽耳为二人相对互拉耳朵，迫使对方移动者为胜。平安宫廷与寺社祭典中的民俗比力，文献有载。苦痛表情中蕴含当时游戏之朴野活力。",
     "title_fr": "Le tirage d'oreilles, épreuve de force",
-    "desc_fr": "Deux adversaires se tirent mutuellement l'oreille jusqu'à faire céder l'autre lors d'un jeu d'adresse populaire des fêtes de sanctuaires."
+    "desc_fr": "Deux adversaires se tirent mutuellement l'oreille jusqu'à faire céder l'autre lors d'un jeu d'adresse populaire des fêtes de sanctuaires.",
+    "title_es": "El concurso de fuerza tirando de las orejas",
+    "desc_es": "En el concurso de tirar de las orejas, dos oponentes se tiran mutuamente de la oreja hasta obligar al otro a moverse. Esta prueba popular de fuerza se celebraba en festivales de la corte y los templos en el período Heian y figura en documentos contemporáneos. Las expresiones de dolor transmiten la llana vitalidad de los pasatiempos de la época."
   },
   {
     "chapter": "5",
@@ -95,7 +103,9 @@
     "title_zh": "拽颈——忍耐之试炼",
     "desc_zh": "拽颈以臂颈之力拖拉对手，为祭典余兴。胜负不单在筋力，亦恃体势与韧性。绘卷专描咬牙坚撑之姿，巧表单纯竞技的笑与紧张。",
     "title_fr": "Le tirage de cou, épreuve d'endurance",
-    "desc_fr": "Divertissement festif où deux concurrents s'arc-boutent pour entraîner l'adversaire à la force de la nuque et des bras."
+    "desc_fr": "Divertissement festif où deux concurrents s'arc-boutent pour entraîner l'adversaire à la force de la nuque et des bras.",
+    "title_es": "La prueba de resistencia tirando del cuello",
+    "desc_es": "El tirón de cuello es una contienda en la que se arrastra al oponente mediante la fuerza de brazos y cuello, practicada como entretenimiento festivo. La victoria depende no solo de la musculatura sino también de la postura y la resistencia. El rollo captura tanto la comicidad como la tensión de dos personas esforzándose una contra otra."
   },
   {
     "chapter": "6",
@@ -114,7 +124,9 @@
     "title_zh": "对目——精神力之较量",
     "desc_zh": "对目（瞪眼）为先笑或先移目者负，考验精神耐力。外表静默却充满探测忍耐极限的张力。对视描写最直白展现人物表情之画力。",
     "title_fr": "Le concours de regards sans ciller",
-    "desc_fr": "Épreuve de maîtrise de soi où le premier qui rit ou détourne les yeux a perdu — prétexte à une étude expressive des visages."
+    "desc_fr": "Épreuve de maîtrise de soi où le premier qui rit ou détourne les yeux a perdu — prétexte à une étude expressive des visages.",
+    "title_es": "El duelo espiritual de miradas imperturbables",
+    "desc_es": "El concurso de miradas fijas, en el que pierde el primero en reír o apartar la vista, pone a prueba la resistencia mental. Aunque aparentemente quieto, encierra la tensión de sondear el límite de la paciencia. La mirada inquebrantable es una muestra directa del expresivo dibujo de personajes del rollo."
   },
   {
     "chapter": "7",
@@ -134,7 +146,9 @@
     "title_zh": "拽腰——意气之技艺",
     "desc_zh": "拽腰为互抓腰带相拉，失衡者为负。兼有相扑式对峙与纯力量胜负。本卷多见此类比力游戏，可见当时民间娱乐之广。",
     "title_fr": "La lutte à la ceinture (koshibiki)",
-    "desc_fr": "Saisissant la ceinture de l'adversaire pour lui faire perdre l'équilibre, cette épreuve allie technique du sumo et pure vigueur physique."
+    "desc_fr": "Saisissant la ceinture de l'adversaire pour lui faire perdre l'équilibre, cette épreuve allie technique du sumo et pure vigueur physique.",
+    "title_es": "La prueba de fortaleza tirando de la cintura",
+    "desc_es": "En el concurso de tirar de la cintura, los oponentes se agarran del cinturón y tiran hasta que uno pierde el equilibrio. Combina el choque del sumo con una pura prueba de fuerza. Este volumen retrata muchas contiendas de este tipo, revelando la amplitud del entretenimiento popular de la época."
   },
   {
     "chapter": "8",
@@ -154,7 +168,9 @@
     "title_zh": "斗鸡——仪礼之搏鸡",
     "desc_zh": "斗鸡使二雄鸡相斗，于宫中神社祭礼举行。备戏鸡而养者出现，狂热亦及贵族。此段生动写出斗鸡动感与围观之热烈。",
     "title_fr": "Les combats rituels de coqs",
-    "desc_fr": "Pratiqués à la cour et lors des fêtes de sanctuaires, ces combats de coqs suscitent ici l'enthousiasme fébrile des spectateurs."
+    "desc_fr": "Pratiqués à la cour et lors des fêtes de sanctuaires, ces combats de coqs suscitent ici l'enthousiasme fébrile des spectateurs.",
+    "title_es": "La batalla ceremonial de gallos",
+    "desc_es": "Las peleas de gallos, en las que se enfrentan dos gallos, se celebraban en festivales de la corte y santuarios. Surgieron criadores especializados y la afición se extendió incluso a los aristócratas. Esta escena captura vívidamente el dinamismo de los gallos y la emoción de la multitud que los rodea."
   },
   {
     "chapter": "9",
@@ -174,7 +190,9 @@
     "title_zh": "斗犬——神事中的犬斗",
     "desc_zh": "斗犬亦为祭礼余兴，一些地方具祈丰之意。犬本用于狩猎，其斗性转为娱乐。绘卷中的斗犬传达当时于祭典中庆祝动物之力的风俗。",
     "title_fr": "Les combats rituels de chiens",
-    "desc_fr": "Autre divertissement festif parfois associé aux prières pour de bonnes récoltes, mettant en scène la fougue des chiens de chasse."
+    "desc_fr": "Autre divertissement festif parfois associé aux prières pour de bonnes récoltes, mettant en scène la fougue des chiens de chasse.",
+    "title_es": "El combate ritual de sabuesos",
+    "desc_es": "Las peleas de perros también se realizaban como entretenimiento festivo y a veces conllevaban deseos de buenas cosechas. Perros empleados originalmente para la caza veían orientado su espíritu combativo hacia la diversión. La escena registra una costumbre en la que se celebraba la fuerza animal dentro de las festividades."
   },
   {
     "chapter": "10",
@@ -194,7 +212,9 @@
     "title_zh": "猿们的赛马祭",
     "desc_zh": "赛马（竞马）为宫廷行事，贵族竞马速为观场要目。此段以猿扮演，使严肃竞技化为喜剧。奔马姿态与鬃毛流向显示画家观察力。",
     "title_fr": "Le grand tournoi hippique des singes",
-    "desc_fr": "Transposition comique des courses de chevaux de la cour impériale (kurabeuma), où des singes lancent leurs montures au galop."
+    "desc_fr": "Transposition comique des courses de chevaux de la cour impériale (kurabeuma), où des singes lancent leurs montures au galop.",
+    "title_es": "El gran torneo ecuestre de los monos",
+    "desc_es": "Las carreras de caballos eran un evento cortesano en el que los nobles competían en velocidad, uno de los momentos cumbre del calendario. Aquí los monos escenifican su propia versión, transformando una competición seria en comedia. Las posturas al galope y las crines al viento demuestran el poder de observación del artista."
   },
   {
     "chapter": "11",
@@ -214,7 +234,9 @@
     "title_zh": "装饰花车之祭乐演奏者",
     "desc_zh": "祭乐于神事祭礼演奏，笛鼓钲等组成。乘花车巡行之形与后世祭礼文化相连。动物奏乐之姿令人想起神人共贺之祭的原风景。",
     "title_fr": "Les musiciens sacrés du char de procession",
-    "desc_fr": "Flûtes, tambours et gongs accompagnent le défilé d'un char festif, évoquant l'origine des musiques rituelles matsuri-bayashi."
+    "desc_fr": "Flûtes, tambours et gongs accompagnent le défilé d'un char festif, évoquant l'origine des musiques rituelles matsuri-bayashi.",
+    "title_es": "Los músicos sagrados de la procesión festiva",
+    "desc_es": "La música festiva, interpretada con flautas, tambores y gongs, acompañaba los ritos y festivales sintoístas. Las carrozas que transportaban músicos por las calles enlazan directamente con la cultura festiva posterior. La interpretación de los animales evoca la imagen primordial de dioses y personas celebrando juntos."
   },
   {
     "chapter": "12",
@@ -234,7 +256,9 @@
     "title_zh": "猿与蛙之高雅蹴鞠",
     "desc_zh": "蹴鞠为贵族以足颠皮球不落之戏，重美感胜于输赢。动物模仿其优雅礼法，幽默反映对贵族文化的向往。",
     "title_fr": "La noble partie de kemari entre singe et grenouille",
-    "desc_fr": "Imitant avec grâce l'étiquette du jeu de balle aristocratique kemari, singe et grenouille maintiennent le ballon de cuir dans les airs."
+    "desc_fr": "Imitant avec grâce l'étiquette du jeu de balle aristocratique kemari, singe et grenouille maintiennent le ballon de cuir dans les airs.",
+    "title_es": "La noble partida de kemari entre el mono y la rana",
+    "desc_es": "El kemari era un pasatiempo de la nobleza en el que los jugadores mantienen una pelota de cuero en el aire con los pies. Importaba más la gracia que ganar. Los animales que imitan la elegante etiqueta del juego reflejan con humor el atractivo de la cultura aristocrática."
   },
   {
     "chapter": "13",
@@ -254,7 +278,9 @@
     "title_zh": "猿与蛙之神秘验力比试",
     "desc_zh": "验力比试为咒术、超常力之优劣竞赛，常见于寺社缘起与物语。动物演绎神秘胜负，使神话与滑稽交织。全卷一贯将神圣化为笑之视点。",
     "title_fr": "Le duel magique entre singe et grenouille",
-    "desc_fr": "Parodie pleine d'esprit des joutes de pouvoirs surnaturels fréquentes dans les légendes de temples et récits édifiants."
+    "desc_fr": "Parodie pleine d'esprit des joutes de pouvoirs surnaturels fréquentes dans les légendes de temples et récits édifiants.",
+    "title_es": "El duelo místico de poderes espirituales entre el mono y la rana",
+    "desc_es": "Los duelos de poderes místicos y pruebas de habilidades sobrenaturales aparecen con frecuencia en leyendas y relatos de templos. Aquí los animales protagonizan un misterioso duelo semejante, entrelazando el mito con la comedia. A lo largo del rollo se mantiene constante esta mirada que convierte lo sagrado en risa."
   },
   {
     "chapter": "14",
@@ -274,6 +300,8 @@
     "title_zh": "吉兆之蛇显现",
     "desc_zh": "蛇因蜕皮再生象征不死与复生，亦常祀为水神、丰穰神，出现或被述为吉兆。蛇登场为前段祝祭叙事增添神话深度。",
     "title_fr": "L'apparition propice du serpent",
-    "desc_fr": "Symbole de renouveau par sa mue et divinité des eaux et de la fertilité, le serpent clôt le rouleau sur une note mythique et faste."
+    "desc_fr": "Symbole de renouveau par sa mue et divinité des eaux et de la fertilité, le serpent clôt le rouleau sur une note mythique et faste.",
+    "title_es": "La auspiciosa manifestación de la serpiente",
+    "desc_es": "Debido a que muda su piel y renace, la serpiente ha simbolizado durante mucho tiempo la renovación y la inmortalidad. También era venerada como deidad del agua y la fertilidad, y su aparición solía narrarse como un augurio propicio. La llegada de la serpiente confiere aquí una profundidad mítica al relato festivo precedente."
   }
 ]

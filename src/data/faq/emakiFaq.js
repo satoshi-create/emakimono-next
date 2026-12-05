@@ -1,4 +1,4 @@
-const LOCALES = ["ja", "en", "zh-Hans", "fr"];
+const LOCALES = ["ja", "en", "zh-Hans", "fr", "es"];
 
 const meta = {
   ja: {
@@ -79,6 +79,27 @@ const meta = {
     hubsCtaHref: "/hub",
     faqHeading: "Questions fréquentes (FAQ)",
     ctaLabel: "Parcourir toutes les œuvres par vues ou par époque",
+    ctaHref: "/type/emaki?sort=views",
+  },
+
+  es: {
+    pagetitle: "Guía de emakimono | Visor de Emakimono",
+    pageDesc:
+      "Qué son los emakimono, obras célebres, cómo verlos en el sentido del rollo, las inscripciones kotobagaki y en qué se diferencian de los biombos byōbu, con enlaces a ejes temáticos y al visor horizontal.",
+    breadcrumb: "Guía de emaki y preguntas frecuentes",
+    heroTitle: "Guía de emakimono",
+    heroLead:
+      "Fundamentos de los rollos ilustrados, obras maestras, lectura en el sentido del emaki y ejes temáticos: un punto de partida claro para quienes nos visitan por primera vez.",
+    tocLabel: "En esta página",
+    tocToggleLabel: "Contenido (toca para desplegar)",
+    tocOpenLabel: "Abrir índice",
+    guideHeading: "Fundamentos, obras célebres y cómo verlos",
+    hubsHeading: "Explorar por tema",
+    relatedHeading: "Profundizar (contenido relacionado)",
+    hubsCtaLabel: "Ver todos los ejes temáticos",
+    hubsCtaHref: "/hub",
+    faqHeading: "Preguntas frecuentes (FAQ)",
+    ctaLabel: "Explorar todas las obras por visitas o época",
     ctaHref: "/type/emaki?sort=views",
   },
 };
@@ -236,6 +257,46 @@ const guideSections = {
       icon: "scroll",
       paragraphs: [
         "Aligner récits et paysages urbains sur une longue surface horizontale n’est pas propre au Japon. La tapisserie de Bayeux (environ 70 mètres de broderie sur la conquête normande) ou le Qingming shanghe tu de Zhang Zeduan, avec sa vue minutieuse de Kaifeng aux Song du Nord, sont des chefs-d’œuvre que l’on peut savourer scène après scène en défilement horizontal.",
+      ],
+      targetSlugs: ["bayeux_tapestry", "along_the_river_during_the_qingming_festival"],
+    },
+  ],
+
+  es: [
+    {
+      id: "basics",
+      title: "¿Qué es un emakimono? — Desenrollado, sentido de lectura y kotobagaki",
+      icon: "scroll",
+      paragraphs: [
+        "Los emakimono son rollos pictóricos japoneses: relato e imagen se despliegan a lo largo de una extensa franja horizontal de papel o seda que se va desenrollando poco a poco. Avanzar la escena de derecha a izquierda permite seguir el paso del tiempo y el cambio de escenario casi como en una película.",
+        "Muchos rollos alternan kotobagaki (textos narrativos o caligráficos) con ilustraciones —como ocurre en el Eshi no Sōshi (絵師草紙), donde la vida de un pintor se desarrolla alternando texto y pintura—, permitiendo adentrarse en la historia tanto a través de las palabras como de la imagen.",
+      ],
+      targetSlugs: ["eshi-no-soshi_tohaku"],
+    },
+    {
+      id: "famous",
+      title: "Emaki célebres — los cuatro grandes rollos y obras destacadas",
+      icon: "crown",
+      paragraphs: [
+        "Cuatro hitos —el Genji Monogatari Emaki, el Shigisan Engi Emaki, el Ban Dainagon Ekotoba y el Chōjū-jinbutsu-giga— suelen denominarse los «cuatro grandes emaki» de Japón. Desde rollos humorísticos de animales hasta romances cortesanos y reflexiones budistas sobre la impermanencia, puedes elegir una obra de tu interés y recorrer cada escena en nuestro visor horizontal.",
+      ],
+      targetSlugs: ["choju_jinbutsu_giga_ko"],
+    },
+    {
+      id: "formats",
+      title: "Emaki frente a byōbu y otros formatos pictóricos",
+      icon: "compare",
+      paragraphs: [
+        "Tanto el emaki como el byōbu (biombo plegable) son formas fundamentales de la pintura japonesa, pero se disfrutan de manera distinta. El emaki se desenrolla entre las manos a medida que avanza el tiempo; el byōbu se alza en la estancia como un amplio panorama donde las calles de Kioto, las estaciones y los festivales se contemplan de un solo vistazo.",
+      ],
+      targetSlugs: ["choju_jinbutsu_giga_ko", "rakuchu_rakugai_funaki"],
+    },
+    {
+      id: "overseas-scrolls",
+      title: "Rollos narrativos y panoramas fuera de Japón",
+      icon: "scroll",
+      paragraphs: [
+        "Disponer relatos y paisajes urbanos sobre una larga superficie horizontal no es exclusivo de Japón. El Tapiz de Bayeux de la Europa medieval (unos 70 metros de bordado sobre la conquista normanda) y el Rollo Qingming de Zhang Zeduan (El festival Qingming junto al río), con su minuciosa vista de Kaifeng en la dinastía Song del Norte, son obras maestras que pueden disfrutarse desplazándose escena tras escena.",
       ],
       targetSlugs: ["bayeux_tapestry", "along_the_river_during_the_qingming_festival"],
     },
@@ -681,22 +742,69 @@ const faqItems = {
       ],
     },
   ],
+
+  es: [
+    {
+      id: "q1",
+      question: "¿Los emaki se leen de derecha a izquierda o de izquierda a derecha?",
+      answer:
+        "Al desenrollarse, los emaki japoneses avanzan a lo largo del rollo de derecha a izquierda; nuestro visor reproduce esa experiencia mediante el desplazamiento horizontal. En algunos rollos como el Genji Monogatari Emaki la disposición entre texto e imagen varía según la escena, por lo que conviene revisar la guía en pantalla de cada obra.",
+      relatedLinks: [
+        { label: "Guía del visor", href: "/guide" },
+        { label: "Galería de emaki", href: "/type/emaki" },
+      ],
+    },
+    {
+      id: "q2",
+      question: "¿Qué es el kotobagaki (詞書) y qué relación tiene con las ilustraciones?",
+      answer:
+        "El kotobagaki es el texto narrativo o poético que presenta a los personajes y explica los acontecimientos de cada escena. En los emaki de los períodos Heian a Muromachi suelen alternarse bloques de texto y pintura; cuando está disponible, nuestro visor muestra la traducción junto a la escena.",
+      relatedLinks: [
+        { label: "Guía del visor", href: "/guide" },
+        { label: "Genji emaki (Tokugawa)", href: "/genjimonogatari-emaki-tokugawa" },
+      ],
+    },
+    {
+      id: "q3",
+      question: "¿Puedo ver en línea todas las escenas de los rollos A y B del Chōjū-jinbutsu-giga?",
+      answer:
+        "Sí. Cada rollo está publicado en este sitio como una obra horizontal continua. Abre el eje temático de Chōjū-giga o accede directamente al Rollo A (Kō) o al Rollo B (Otsu) para recorrerlo escena por escena.",
+      relatedLinks: [
+        { label: "Rollo A (Kō)", href: "/choju_jinbutsu_giga_ko" },
+        { label: "Rollo B (Otsu)", href: "/choju_jinbutsu_giga_otsu" },
+        { label: "Eje Chōjū-giga", href: "/hub/chouju-giga" },
+      ],
+    },
+    {
+      id: "q4",
+      question: "¿Qué es un Kusōzu y dónde se puede contemplar?",
+      answer:
+        "Un Kusōzu representa las nueve etapas de descomposición del cuerpo humano para enseñar la impermanencia budista. Los originales se conservan en templos y colecciones; en este sitio puedes explorarlos desde el eje temático Kusōzu y en sus visores horizontales.",
+      relatedLinks: [
+        { label: "Eje Kusōzu", href: "/hub/kusouzu" },
+        { label: "Kusōzu emaki", href: "/kusouzu_emaki" },
+      ],
+    },
+  ],
 };
 
 export const resolveFaqLocale = (locale) =>
-  LOCALES.includes(locale) ? locale : "en";
+  LOCALES.includes(locale) && meta[locale] ? locale : "en";
 
-export const getFaqMeta = (locale) => meta[resolveFaqLocale(locale)];
+export const getFaqMeta = (locale) =>
+  meta[resolveFaqLocale(locale)] ?? meta.en;
 
 export const getGuideSections = (locale) =>
-  guideSections[resolveFaqLocale(locale)];
+  guideSections[resolveFaqLocale(locale)] ?? guideSections.en;
 
-export const getLinkedHubs = (locale) => linkedHubs[resolveFaqLocale(locale)];
+export const getLinkedHubs = (locale) =>
+  linkedHubs[resolveFaqLocale(locale)] ?? linkedHubs.en;
 
 export const getRelatedContent = (locale) =>
-  relatedContent[resolveFaqLocale(locale)];
+  relatedContent[resolveFaqLocale(locale)] ?? relatedContent.en;
 
-export const getFaqItems = (locale) => faqItems[resolveFaqLocale(locale)];
+export const getFaqItems = (locale) =>
+  faqItems[resolveFaqLocale(locale)] ?? faqItems.en;
 
 /**
  * FAQPage JSON-LD — question/answer text must match visible HTML.

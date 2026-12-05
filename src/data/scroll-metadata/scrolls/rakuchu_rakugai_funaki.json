@@ -105,7 +105,9 @@
           "x": 56,
           "y": 16,
           "nameen": "Toyokuni Shrine",
-          "name_zh": "丰国神社"
+          "name_zh": "丰国神社",
+          "name_es": "Santuario Toyokuni",
+          "name_fr": "Sanctuaire Toyokuni"
         },
         {
           "id": "toyokunitebutai",
@@ -113,7 +115,9 @@
           "x": 62,
           "y": 54,
           "nameen": "Toyokuni Stage",
-          "name_zh": "丰国舞台"
+          "name_zh": "丰国舞台",
+          "name_es": "Escenario de Toyokuni",
+          "name_fr": "Scène de nô permanente de Toyokuni"
         },
         {
           "id": "sanjuusangendo",
@@ -121,7 +125,9 @@
           "x": 66,
           "y": 86,
           "nameen": "Sanjusangen-do",
-          "name_zh": "三十三间堂"
+          "name_zh": "三十三间堂",
+          "name_es": "Sanjūsangen-dō",
+          "name_fr": "Temple Sanjūsangen-dō"
         }
       ]
     },
@@ -140,7 +146,9 @@
           "x": 57,
           "y": 44,
           "nameen": "Great Buddha Hall (Hoko-ji)",
-          "name_zh": "大佛殿（宝光寺）"
+          "name_zh": "大佛殿（宝光寺）",
+          "name_es": "Gran Salón del Buda (Hōkō-ji)",
+          "name_fr": "Pavillon du Grand Bouddha du temple Hōkō-ji"
         },
         {
           "id": "myohoin",
@@ -148,7 +156,9 @@
           "x": 94,
           "y": 24,
           "nameen": "Myoho-in",
-          "name_zh": "妙法院"
+          "name_zh": "妙法院",
+          "name_es": "Myōhō-in",
+          "name_fr": "Temple Myōhō-in"
         }
       ]
     },
@@ -176,7 +186,9 @@
           "x": 71,
           "y": 11,
           "nameen": "Kiyomizu-dera",
-          "name_zh": "清水寺"
+          "name_zh": "清水寺",
+          "name_es": "Kiyomizu-dera",
+          "name_fr": "Temple Kiyomizu-dera"
         },
         {
           "id": "rokuharamitsuji",
@@ -184,7 +196,9 @@
           "x": 88,
           "y": 40,
           "nameen": "Rokuharamitsu-ji",
-          "name_zh": "六波罗光寺"
+          "name_zh": "六波罗光寺",
+          "name_es": "Rokuharamitsu-ji",
+          "name_fr": "Temple Rokuharamitsu-ji"
         },
         {
           "id": "gojodori",
@@ -192,7 +206,9 @@
           "x": 18,
           "y": 60,
           "nameen": "Gojo Street",
-          "name_zh": "五条街"
+          "name_zh": "五条街",
+          "name_es": "Calle Gojō",
+          "name_fr": "Rue Gojō-dōri"
         },
         {
           "id": "shichijo-kawara",
@@ -200,7 +216,9 @@
           "x": 76,
           "y": 84.5,
           "nameen": "Shichijo Riverbed",
-          "name_zh": "七条河床"
+          "name_zh": "七条河床",
+          "name_es": "Ribera de Shichijō",
+          "name_fr": "Berge de la rivière à Shichijō"
         }
       ]
     },
@@ -219,7 +237,9 @@
           "x": 89,
           "y": 11,
           "nameen": "Gion Shrine (Yasaka)",
-          "name_zh": "只园神社（八坂）"
+          "name_zh": "只园神社（八坂）",
+          "name_es": "Santuario de Gion (Yasaka)",
+          "name_fr": "Sanctuaire de Gion"
         },
         {
           "id": "kenninji",
@@ -227,7 +247,9 @@
           "x": 58,
           "y": 35,
           "nameen": "Kennin-ji",
-          "name_zh": "建仁寺"
+          "name_zh": "建仁寺",
+          "name_es": "Kennin-ji",
+          "name_fr": "Temple Kennin-ji"
         }
       ]
     },
@@ -255,7 +277,9 @@
           "x": 69,
           "y": 10,
           "nameen": "Chion-in",
-          "name_zh": "知恩院"
+          "name_zh": "知恩院",
+          "name_es": "Chion-in",
+          "name_fr": "Temple Chion-in"
         },
         {
           "id": "gojobashi",
@@ -263,7 +287,9 @@
           "x": 56,
           "y": 50,
           "nameen": "Gojo Bridge",
-          "name_zh": "五条桥"
+          "name_zh": "五条桥",
+          "name_es": "Puente Gojō",
+          "name_fr": "Grand pont de Gojō"
         }
       ]
     },
@@ -282,7 +308,9 @@
           "x": 10,
           "y": 11,
           "nameen": "Sanjo Bridge",
-          "name_zh": "三条桥"
+          "name_zh": "三条桥",
+          "name_es": "Puente Sanjō",
+          "name_fr": "Grand pont de Sanjō"
         },
         {
           "id": "shijokawara",
@@ -290,7 +318,9 @@
           "x": 60,
           "y": 23,
           "nameen": "Shijo Riverbed",
-          "name_zh": "四条河床"
+          "name_zh": "四条河床",
+          "name_es": "Ribera de Shijō",
+          "name_fr": "Berge de la rivière à Shijō"
         },
         {
           "id": "gojoteramachi",
@@ -298,7 +328,9 @@
           "x": 61,
           "y": 50,
           "nameen": "Gojo Teramachi",
-          "name_zh": "五条寺町"
+          "name_zh": "五条寺町",
+          "name_es": "Gojō Teramachi",
+          "name_fr": "Quartier des temples de Gojō-Teramachi"
         },
         {
           "id": "rokujosanjyomachi",
@@ -306,7 +338,9 @@
           "x": 82,
           "y": 89,
           "nameen": "Rokujo Sanjomachi",
-          "name_zh": "六条三条町"
+          "name_zh": "六条三条町",
+          "name_es": "Rokujō Sanjōmachi",
+          "name_fr": "Quartier de Rokujō-Misujimachi"
         }
       ]
     },
@@ -334,7 +368,9 @@
           "x": 36,
           "y": 11,
           "nameen": "Sanjo Bridge",
-          "name_zh": "三条桥"
+          "name_zh": "三条桥",
+          "name_es": "Puente Sanjō",
+          "name_fr": "Grand pont de Sanjō"
         },
         {
           "id": "kamogawa",
@@ -342,7 +378,9 @@
           "x": 84,
           "y": 10,
           "nameen": "Kamo River",
-          "name_zh": "鸭川"
+          "name_zh": "鸭川",
+          "name_es": "Río Kamo",
+          "name_fr": "Rivière Kamo"
         },
         {
           "id": "gionryosho",
@@ -350,7 +388,9 @@
           "x": 51,
           "y": 31,
           "nameen": "Gion Shrine Resting Place",
-          "name_zh": "祗园神社休息处"
+          "name_zh": "祗园神社休息处",
+          "name_es": "Lugar de descanso del santuario de Gion",
+          "name_fr": "Otabisho de Gion (sanctuaire temporaire)"
         },
         {
           "id": "rokujosanjyomachi",
@@ -358,7 +398,9 @@
           "x": 91,
           "y": 89,
           "nameen": "Rokujo Sanjomachi",
-          "name_zh": "六条三条町"
+          "name_zh": "六条三条町",
+          "name_es": "Rokujō Sanjōmachi",
+          "name_fr": "Quartier de Rokujō-Misujimachi"
         },
         {
           "id": "higashi-honganji",
@@ -366,7 +408,9 @@
           "x": 31,
           "y": 71.5,
           "nameen": "Higashi Hongan-ji",
-          "name_zh": "东本愿寺"
+          "name_zh": "东本愿寺",
+          "name_es": "Higashi Hongan-ji",
+          "name_fr": "Temple Higashi Hongan-ji"
         }
       ]
     },
@@ -385,7 +429,9 @@
           "x": 18,
           "y": 17,
           "nameen": "Teramachi Street",
-          "name_zh": "寺町街"
+          "name_zh": "寺町街",
+          "name_es": "Calle Teramachi",
+          "name_fr": "Rue Teramachi-dōri"
         },
         {
           "id": "shijodori",
@@ -393,7 +439,9 @@
           "x": 21,
           "y": 35,
           "nameen": "Shijo Street",
-          "name_zh": "四条街"
+          "name_zh": "四条街",
+          "name_es": "Calle Shijō",
+          "name_fr": "Rue Shijō-dōri"
         },
         {
           "id": "muromachidori",
@@ -401,7 +449,9 @@
           "x": 59,
           "y": 49,
           "nameen": "Muromachi Street",
-          "name_zh": "室町街"
+          "name_zh": "室町街",
+          "name_es": "Calle Muromachi",
+          "name_fr": "Rue Muromachi-dōri"
         },
         {
           "id": "toji",
@@ -409,7 +459,9 @@
           "x": 94,
           "y": 81,
           "nameen": "To-ji",
-          "name_zh": "东寺"
+          "name_zh": "东寺",
+          "name_es": "Tō-ji",
+          "name_fr": "Temple Tō-ji"
         }
       ]
     },
@@ -437,7 +489,9 @@
           "x": 29,
           "y": 17,
           "nameen": "Rokkaku-do",
-          "name_zh": "六角堂"
+          "name_zh": "六角堂",
+          "name_es": "Rokkaku-dō",
+          "name_fr": "Temple Rokkaku-dō"
         },
         {
           "id": "shinmachidori",
@@ -445,7 +499,9 @@
           "x": 34,
           "y": 43,
           "nameen": "Shinmachi Street",
-          "name_zh": "新町街"
+          "name_zh": "新町街",
+          "name_es": "Calle Shinmachi",
+          "name_fr": "Rue Shinmachi-dōri"
         },
         {
           "id": "nishihonganji",
@@ -453,7 +509,9 @@
           "x": 81,
           "y": 78,
           "nameen": "Nishi Hongan-ji",
-          "name_zh": "西本愿寺"
+          "name_zh": "西本愿寺",
+          "name_es": "Nishi Hongan-ji",
+          "name_fr": "Temple Nishi Hongan-ji"
         }
       ]
     },
@@ -472,7 +530,9 @@
           "x": 49,
           "y": 53,
           "nameen": "Nijo Street",
-          "name_zh": "二条街"
+          "name_zh": "二条街",
+          "name_es": "Calle Nijō",
+          "name_fr": "Rue Nijō-dōri"
         },
         {
           "id": "shimodachiuridori",
@@ -480,7 +540,9 @@
           "x": 68,
           "y": 46,
           "nameen": "Shimodachiuri Street",
-          "name_zh": "下立打街"
+          "name_zh": "下立打街",
+          "name_es": "Calle Shimodachiuri",
+          "name_fr": "Rue Shimodachiuri-dōri"
         },
         {
           "id": "kodaiin",
@@ -488,7 +550,9 @@
           "x": 83,
           "y": 5,
           "nameen": "Kodai-in",
-          "name_zh": "高台院"
+          "name_zh": "高台院",
+          "name_es": "Kōdai-in",
+          "name_fr": "Temple Kōdai-in (Kōdai-ji)"
         }
       ]
     },
@@ -516,7 +580,9 @@
           "x": 58,
           "y": 5,
           "nameen": "Shishinden Hall",
-          "name_zh": "紫心殿"
+          "name_zh": "紫心殿",
+          "name_es": "Salón Shishinden",
+          "name_fr": "Pavillon Shishinden (Palais impérial)"
         },
         {
           "id": "minamimon",
@@ -524,7 +590,9 @@
           "x": 41,
           "y": 22,
           "nameen": "South Gate",
-          "name_zh": "南门"
+          "name_zh": "南门",
+          "name_es": "Puerta Sur (Minamimon)",
+          "name_fr": "Porte Sud (Nanmon)"
         },
         {
           "id": "horikawadori",
@@ -532,7 +600,9 @@
           "x": 49,
           "y": 50,
           "nameen": "Horikawa Street",
-          "name_zh": "堀川街"
+          "name_zh": "堀川街",
+          "name_es": "Calle Horikawa",
+          "name_fr": "Rue Horikawa-dōri"
         }
       ]
     },
@@ -551,7 +621,9 @@
           "x": 32,
           "y": 38,
           "nameen": "Nijo Castle",
-          "name_zh": "二条城"
+          "name_zh": "二条城",
+          "name_es": "Castillo de Nijō",
+          "name_fr": "Château de Nijō"
         },
         {
           "id": "seiryoden",
@@ -559,7 +631,9 @@
           "x": 81,
           "y": 5,
           "nameen": "Seiryoden Hall",
-          "name_zh": "清灵殿"
+          "name_zh": "清灵殿",
+          "name_es": "Salón Seiryōden",
+          "name_fr": "Pavillon Seiryōden (Palais impérial)"
         },
         {
           "id": "higashinotoindori",
@@ -567,7 +641,9 @@
           "x": 22,
           "y": 12,
           "nameen": "Higashinotoin Street",
-          "name_zh": "东之院街"
+          "name_zh": "东之院街",
+          "name_es": "Calle Higashinotōin",
+          "name_fr": "Rue Higashinotoin-dōri"
         }
       ]
     }
@@ -585,5 +661,7 @@
   "author_fr": "Iwasa Matabei",
   "era_fr": "Edo",
   "type_fr": "Byōbu",
-  "sourceImage_fr": "Paravents Rakuchū-rakugai-zu (ColBase)"
+  "sourceImage_fr": "Paravents Rakuchū-rakugai-zu (ColBase)",
+  "title_es": "Biombos Rakuchū-rakugai-zu (Escenas dentro y fuera de la capital, versión Funaki)",
+  "desc_es": "Tesoro Nacional conservado en el Museo Nacional de Tokio, conocido como la versión Funaki por la familia Funaki de Shiga que lo poseyó antiguamente. A lo largo de un par de biombos de seis hojas presenta una vista continua de Kioto, desde el Gran Salón del Buda de Hōkō-ji hasta el castillo de Nijō, poblada por unas 2.500 personas dedicadas a su vida cotidiana a lo largo del río Kamo."
 }

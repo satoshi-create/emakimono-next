@@ -1,8 +1,5 @@
 import EmakiTimelineSimple from "@/components/chronology/EmakiTimelineSimple";
-import {
-  en as enTimelineSimple,
-  ja as jaTimelineSimple,
-} from "@/data/chronology/emakiTimelineSimple";
+import { getTimelineSimpleForLocale } from "@/data/chronology/emakiTimelineSimple";
 import { getLiveSlugs } from "@/utils/getLiveSlugs";
 import styles from "@/styles/EmakiEraTimeline.module.css";
 import { eraColor } from "@/utils/func";
@@ -28,8 +25,7 @@ const EmakiEraTimeline = ({ eraen, liveSlugs, t, trigger }) => {
     [liveSlugs]
   );
 
-  const source = locale === "en" ? enTimelineSimple : jaTimelineSimple;
-  const rows = source.length ? source : jaTimelineSimple;
+  const rows = getTimelineSimpleForLocale(locale);
   const era = rows.find((row) => row.eraen === eraen);
 
   // モーダル表示中は背景スクロールを止める

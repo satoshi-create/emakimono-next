@@ -1,0 +1,185 @@
+[
+  {
+    "chapter": "1",
+    "title": "兎と猿のせせらぎ遊び",
+    "titleen": "Rabbits and Monkeys Frolicking in the Stream",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "なぜ平安末期の絵師は、これほど生き生きと動物たちを擬人化して描いたのか？",
+      "motifs": [
+        "anthropomorphic_animals",
+        "predatory_animals"
+      ]
+    },
+    "desc": "この段は巻頭に近い遊びの場面で、動物を人間のように立ち働かせる「擬人化」の魅力が最もよく出ています。水辺の植物や流れの描写も細やかで、平安時代の絵巻に共通する自然観察の深さがうかがえます。鳥獣人物戯画は詞書（説明文）を持たず、絵だけで物語を伝える点が大きな特徴です。",
+    "descen": "This opening scene shows rabbits and monkeys playing in a stream, a delightful example of the anthropomorphic style that defines the scroll. The careful rendering of plants and water reflects the keen observation of nature shared by Heian-period picture scrolls. Chōjū-jinbutsu-giga conveys its story purely through imagery, without written captions.",
+    "title_zh": "兔与猿的戏水嬉游",
+    "desc_zh": "此段接近卷首游乐场面，最能展现将动物当作人类般活动所持的「拟人化」魅力。水边植物与流水的描写细腻，可见平安时代绘卷共通的深邃自然观察。鸟兽人物戏画不附词书（说明文），仅以图像传述故事，是其一大特征。",
+    "title_fr": "Lapins et singes s'ébattant dans le ruisseau",
+    "desc_fr": "Cette scène d'ouverture montre des lapins et des singes jouant dans l'eau, illustrant avec charme l'anthropomorphisme propre au rouleau. Le rendu délicat des plantes aquatiques et des flots témoigne de l'observation attentive de la nature caractéristique des emaki de l'époque de Heian, qui racontent leur histoire uniquement par l'image."
+  },
+  {
+    "chapter": "2",
+    "title": "兎と蛙の神事弓くらべ",
+    "titleen": "Rabbits and Frogs Competing in Ceremonial Archery",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "厳粛な宮廷の神事弓くらべを、動物でパロディ化することにどんな意味があったのか？",
+      "motifs": [
+        "annual_events_rites",
+        "anthropomorphic_animals",
+        "satire_and_parody"
+      ]
+    },
+    "desc": "平安時代には弓術が宮廷の年中行事として行われており、この段はその光景を動物に置きかえたものです。動物たちが弓を射る姿には、儀礼の厳かさと滑稽味が同居しています。鳥獣人物戯画は、こうした当時の行事や風俗を諷刺（ふうし）的に描くことで、時代の空気を今に伝えています。",
+    "descen": "Rabbits and frogs take turns as archer and target in a ceremonial archery contest. Archery was a fixed event in the Heian court calendar, and the scroll transposes that solemn ritual onto animals, balancing dignity with comedy. This is a typical example of how Chōjū-jinbutsu-giga satirizes contemporary customs and festivals.",
+    "title_zh": "兔与蛙的神事弓术比试",
+    "desc_zh": "平安时代弓术是宫廷年中行事，此段将那景象置换为动物出演。动物张弓的姿态，使仪礼的庄严与滑稽趣味并存。鸟兽人物戏画以讽刺手法描绘当时行事与风俗，将时代气息传于后世。",
+    "title_fr": "Concours rituel de tir à l'arc entre lapins et grenouilles",
+    "desc_fr": "Lapins et grenouilles tiennent tour à tour le rôle d'archers et de porteurs de cible lors d'un concours de tir à l'arc cérémoniel. Transposeant une cérémonie solennelle de la cour de Heian sur des animaux, l'artiste mêle gravité rituelle et humour satirique."
+  },
+  {
+    "chapter": "3",
+    "title": "猿僧正、神供を賜る",
+    "titleen": "The Monkey High Priest Receiving Ritual Tributes",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "神前に供えられた品々を拝領する猿僧正。高僧の姿を借りて絵師が描こうとした当時の世相とは？",
+      "motifs": [
+        "satire_and_parody",
+        "anthropomorphic_animals"
+      ]
+    },
+    "desc": "猿を僧侶に見立てた段で、鳥獣人物戯画の「見立て」の面白さを代表する場面です。神供（じんぐ）とは神前に供える品のことで、これを僧が受け取るという図式に、当時の寺社と神事の関わりがうかがえます。写実性よりも、表情と動作のユーモアを追う描法が特徴的です。",
+    "descen": "A monkey posed as a high priest receives offerings brought before the deities, while other animals watch with reverence and curiosity. The scene is a masterpiece of the scroll's playful 'substitution' of animals for humans, and hints at the close ties between temples and Shinto rites in the period. The line work favors expressive humor over strict realism.",
+    "title_zh": "猿僧正受领神供",
+    "desc_zh": "以猿扮作高僧的段落，代表鸟兽人物戏画「见立」（角色置换）的趣味。神供即供奉于神前的供品，由僧正领受的图式，可窥当时寺社与神事的关系。笔法重表情与动作的幽默，胜于严格写实。",
+    "title_fr": "Le grand prêtre singe recevant les offrandes rituelles",
+    "desc_fr": "Un singe grimé en haut dignitaire bouddhique reçoit les offrandes présentées devant les divinités sous le regard respectueux des autres animaux. Chef-d'œuvre de transposition ludique, cette scène évoque les liens étroits entre temples bouddhiques et rites shintō."
+  },
+  {
+    "chapter": "4",
+    "title": "猿と蛙の争い",
+    "titleen": "Quarrel Between Monkey and Frog",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "取っ組み合いの大喧嘩に発展した猿と蛙。躍動感あふれる墨線から読み解く、勝負の熱気と表現意図とは？",
+      "motifs": [
+        "contests_and_games",
+        "predatory_animals",
+        "anthropomorphic_animals"
+      ]
+    },
+    "desc": "この喧嘩の場面は鳥獣人物戯画を代表する有名な一コマで、墨の線だけで力強い動きを描き出しています。互いに相手を投げ倒そうとする四肢の動きや、とばされるしぶきの描写は、後世の漫画やアニメーションの先駆けとも評されます。詞書がないため、物語の解釈には諸説あります。",
+    "descen": "This famous brawl between a monkey and a frog is one of the most iconic moments in the entire scroll, rendered with vigorous brushwork using ink alone. The twisting limbs and flying spray anticipate the dynamic gestures of modern comics and animation. Because the scroll carries no text, interpretations of the episode vary among scholars.",
+    "title_zh": "猿与蛙的争执",
+    "desc_zh": "这场殴斗是鸟兽人物戏画最具代表性的名场面之一，仅以墨线即画出强劲的动感。相互欲摔倒对方的四肢动作与被掷起的水花，常被视作后世漫画、动画表现之先声。因无词书，情节解释诸说并存。",
+    "title_fr": "La rixe entre le singe et la grenouille",
+    "desc_fr": "Cette célèbre bagarre compte parmi les scènes les plus emblématiques du rouleau, rendue par la seule vigueur du trait à l'encre. L'élan des membres entrelacés et les éclaboussures préfigurent le dynamisme du manga et du dessin animé modernes."
+  },
+  {
+    "chapter": "5",
+    "title": "田楽神事を見守る",
+    "titleen": "Spectators at the Dengaku Agricultural Ritual",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "農耕儀礼に由来する田楽神事。舞い手と観客の双方を動物で見立てた平安絵師の着眼点とは？",
+      "motifs": [
+        "annual_events_rites",
+        "anthropomorphic_animals"
+      ]
+    },
+    "desc": "田楽は農耕の神事に由来する芸能で、平安時代から鎌倉時代にかけて庶民の間で大いに流行しました。この段では、舞う姿とそれを見つめる観客の表情の対比が楽しめます。擬人化された動物の「観客」もまた人と同じように見入っており、当時の興行の熱気を伝えています。",
+    "descen": "The animals gather around a dengaku performance, a folk rite praying for good harvests that flourished from the Heian into the Kamakura period. The contrast between the dancers' movements and the absorbed faces of the audience captures the excitement of contemporary public entertainment, with the anthropomorphic spectators behaving exactly like human crowds.",
+    "title_zh": "守望田乐神事",
+    "desc_zh": "田乐源于农耕神事的艺能，自平安至镰仓在民众间广泛流行。此段可欣赏舞者与被观看者表情之间的对比。拟人化的动物「观众」亦如痴如醉，传达当时公演的热烈气氛。",
+    "title_fr": "Spectateurs de la danse rituelle dengaku",
+    "desc_fr": "Les animaux se rassemblent autour d'une représentation de dengaku, danse agraire propitiatoire très populaire aux époques de Heian et de Kamakura. Le contraste entre les danseurs et les expressions captivées du public restitue toute l'effervescence des fêtes populaires."
+  },
+  {
+    "chapter": "6",
+    "title": "兎と蛙の神聖なる相撲",
+    "titleen": "The Sacred Sumo Contest Between Rabbit and Frog",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "力比べにとどまらない「神事相撲」。蛙と兎の対決に込められた当時の勝負観とは？",
+      "motifs": [
+        "annual_events_rites",
+        "contests_and_games",
+        "anthropomorphic_animals"
+      ]
+    },
+    "desc": "相撲はもともと神に奉納される神事であり、農作物の豊凶を占う意味を持っていました。兎と蛙という取り合わせは、力の大小ではなく勝負の面白さを強調しています。力士のふるまいをそっくりまねる動物たちの姿は、儀礼を写実ではなく「笑い」へ転換するこの絵巻の手法をよく示しています。",
+    "descen": "A rabbit and a frog face off in a sumo match held before the gods. Sumo originally served as a Shinto rite to divine the fortunes of the harvest, and the pairing of a rabbit and a frog stresses the delight of the contest rather than the balance of power. The animals perfectly mimic the formal postures of human wrestlers, turning ceremony into comedy—the very essence of this scroll.",
+    "title_zh": "兔与蛙的神圣相扑",
+    "desc_zh": "相扑原为奉献神明的神事，并具占卜农作物丰歉之意。兔与蛙的搭配强调胜负之趣，而非力量对比。动物惟妙惟肖地模仿力士举止，将仪式自写实转为「笑」，恰为此卷手法之体现。",
+    "title_fr": "Le combat sacré de sumo entre le lapin et la grenouille",
+    "desc_fr": "Un lapin et une grenouille s'affrontent lors d'un combat de sumo offert aux dieux. À l'origine rite divinatoire pour les récoltes, le sumo est ici transposé avec humour : les postures solennelles des lutteurs deviennent une comédie pleine d'esprit."
+  },
+  {
+    "chapter": "7",
+    "title": "猿、双六盤を運ぶ",
+    "titleen": "Monkey Bearing the Sugoroku Game Board",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "重い双六盤をよろよろと運ぶ猿。貴族から庶民まで熱狂した盤上遊戯と、絵師が込めたユーモアとは？",
+      "motifs": [
+        "contests_and_games",
+        "satire_and_parody"
+      ]
+    },
+    "desc": "双六（すごろく）は古代から行われていた盤上遊戯で、貴族から庶民まで親しまれていました。盤を運ぶという何気ない労働を猿に担わせることで、日常の雑事を滑稽な物語に変えています。こうした「動物に人間の仕事をさせる」発想の連続が、絵巻を時代を越えて楽しめるものにしています。",
+    "descen": "A monkey staggers under a huge sugoroku board nearly as large as himself. Sugoroku, a board game played from antiquity, was beloved by nobles and commoners alike. By assigning this mundane chore to a monkey, the artist turns everyday work into comedy—a running joke of the scroll in which animals perform human duties.",
+    "title_zh": "猿背负双六盘",
+    "desc_zh": "双六为自古传承的盘上游戏，贵族与庶民皆所亲近。让猿担当搬运棋盘的琐屑劳役，将日常杂事化为滑稽故事。此类「令动物承担人事」的构思连环不绝，使绘卷历久可读。",
+    "title_fr": "Le singe portant un plateau de jeu sugoroku",
+    "desc_fr": "Un singe chancelle sous le poids d'un lourd plateau de sugoroku presque aussi grand que lui. En confiant cette tâche banale à un animal, l'artiste transforme un geste quotidien en scène comique."
+  },
+  {
+    "chapter": "8",
+    "title": "猿僧正、年忌法要を司る",
+    "titleen": "The Monkey High Priest Conducting the Annual Memorial Rites",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "真面目に読経する猿僧正。厳粛な仏教儀礼を動物に見立てる諷刺の狙いとは？",
+      "motifs": [
+        "satire_and_parody",
+        "fujokan"
+      ]
+    },
+    "desc": "年忌法要は故人の命日に営まれる仏事で、平安時代の貴族社会では欠かせない年中行事でした。猿僧正が読経する姿には、形式を重んじる仏教儀礼と、その真剣な猿の姿がもたらす笑いが同居しています。鳥獣人物戯画は宗教・年中行事を題材にしつつ、人間社会を動物に置きかえて見せる諷刺画としての性格を持っています。",
+    "descen": "The monkey high priest solemnly conducts annual memorial rites for the dead while other animals join their hands in prayer. Memorial services were an essential event in Heian aristocratic life. The scroll places the dignified Buddhist ceremony in the paws of a monkey, fusing reverence with humor, and reveals its character as a satire that mirrors human society through animals.",
+    "title_zh": "猿僧正主持年忌法要",
+    "desc_zh": "年忌法要是于逝者命日举行的佛事，为平安贵族社会不可或缺的年中行事。猿僧正诵经之姿，使形式隆重的佛教仪礼与认真天真的猿形并生谐趣。鸟兽人物戏画以宗教与年中行事为题材，借动物映射人间，具讽刺绘画性格。",
+    "title_fr": "Le grand prêtre singe célébrant l'office commémoratif annuel",
+    "desc_fr": "Le grand prêtre singe récite gravement les sūtras lors d'un service anniversaire pour les défunts, entouré d'animaux joignant les mains en prière. Le contraste entre la solennité du rite et la mine appliquée du singe crée une fine satire sociale."
+  },
+  {
+    "chapter": "9",
+    "title": "猿僧正へ奉げられた供物",
+    "titleen": "Sacred Offerings Presented to the Monkey High Priest",
+    "gendaibun": "",
+    "kobun": "",
+    "tansaku": {
+      "prompt": "山積みの供物を前に目を輝かせる猿僧正。仏教の厳粛さと生々しい欲望のギャップを笑いに変える絵巻の視線とは？",
+      "motifs": [
+        "satire_and_parody",
+        "fujokan"
+      ]
+    },
+    "desc": "前段の法要に続くこの段は、供物への執着を見せる猿僧正の姿を描き、仏教の理想と動物の欲深さの落差で笑いを生んでいます。これは、僧侶や仏教を題材にした諷刺が当時すでに存在していたことを示す一例です。絵巻はこうした世俗的な視線を墨線のユーモアにのせて、後世に伝えました。",
+    "descen": "After the rites, lavish offerings are carried in before the monkey high priest, whose shining eyes betray a very un-monkish greed. The gap between Buddhist ideals and the animal's appetite creates the comedy of this episode, showing that satirical takes on the clergy already flourished in the medieval period. The scroll delivers this worldly viewpoint through the humor of pure ink line.",
+    "title_zh": "献予猿僧正的供物",
+    "desc_zh": "接续前段法要，描绘猿僧正对供物的贪恋，以佛教理想与兽性贪欲的落差生发笑谑，显示当时已有以僧侣、佛教为题材的讽刺作品。绘卷以此世俗眼光托于墨线幽默，传于后世。",
+    "title_fr": "Les offrandes somptueuses présentées au grand prêtre singe",
+    "desc_fr": "À l'issue de l'office, d'abondantes offrandes sont apportées devant le grand prêtre singe dont le regard brillant trahit une gourmandise bien peu monastique — un contraste plein d'humour entre idéal religieux et appétits terrestres."
+  }
+]

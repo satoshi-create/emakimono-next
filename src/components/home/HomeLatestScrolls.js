@@ -205,18 +205,13 @@ const HomeLatestScrolls = () => {
                     </h3>
                     <div className={styles.typeRow}>
                       <span className={styles.era}>
-                        {locale === "zh-Hans"
-                          ? item.era_zh || `${item.era}时代`
-                          : locale === "fr"
-                            ? item.era_fr ||
+                        {locale === "ja"
+                          ? t("home.latest.eraPeriod", { era: item.era })
+                          : locale === "zh-Hans"
+                            ? item.era_zh || `${item.era}时代`
+                            : item[`era_${locale}`] ||
                               t("home.latest.eraPeriod", {
                                 era: item.eraen || item.era,
-                              })
-                            : t("home.latest.eraPeriod", {
-                                era:
-                                  locale === "ja"
-                                    ? item.era
-                                    : item.eraen || item.era,
                               })}
                       </span>
                       <span

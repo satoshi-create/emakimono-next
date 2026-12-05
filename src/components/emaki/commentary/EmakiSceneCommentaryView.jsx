@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 /**
  * 絵巻モード専用 UI 断片（目次・タブ・探索・詞書本文）。
  */
@@ -49,33 +50,17 @@ function formatPanelSceneTitle(title, panelId, locale) {
   ) {
     return t;
   }
-  if (locale === "en") return `Panel ${id}: ${t}`;
+  if (locale === "ja") return `場面${id}：${t}`;
   if (locale === "zh-Hans") return `场面${id}：${t}`;
   if (locale === "fr") return `Scène ${id} : ${t}`;
-  return `場面${id}：${t}`;
+  if (locale === "es") return `Escena ${id}: ${t}`;
+  return `Panel ${id}: ${t}`;
 }
 
 function panelLocalizedStrings(panel, locale) {
-  const isEn = locale === "en";
-  const isZh = locale === "zh-Hans";
-  const isFr = locale === "fr";
-  const title = isZh
-    ? panel.title_zh || panel.titleen || panel.title
-    : isFr
-      ? panel.title_fr || panel.titleen || panel.title
-      : isEn
-        ? panel.titleen || panel.title
-        : panel.title || panel.titleen;
+  const title = getLocalizedField(panel, "title", locale);
   const summaryObj = panel.summary;
-  const summary = summaryObj
-    ? isZh
-      ? summaryObj.desc_zh || summaryObj.descen || summaryObj.desc
-      : isFr
-        ? summaryObj.desc_fr || summaryObj.descen || summaryObj.desc
-        : isEn
-          ? summaryObj.descen || summaryObj.desc
-          : summaryObj.desc || summaryObj.descen
-    : "";
+  const summary = summaryObj ? getLocalizedField(summaryObj, "desc", locale) : "";
   return { title, summary };
 }
 

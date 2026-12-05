@@ -149,11 +149,6 @@ def set_yaml_field_by_path(config: dict, field: str, value: str) -> bool:
             return True
         return False
     return False
-
-LOCALE_TO_SUFFIX: dict[str, str] = {
-    "zh-Hans": "_zh",
-    "zh-Hant": "_zh-Hant",
-    "fr": "_fr",
 }
 
 MERGE_PROTECTED_BASES: tuple[str, ...] = (

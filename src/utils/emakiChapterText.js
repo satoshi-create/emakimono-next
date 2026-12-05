@@ -120,16 +120,22 @@ function panelDisplayId(panel) {
 }
 
 function buildPanelRangeSuffix(textField, first, last) {
-  const isEn = textField === "titleen";
+  const isJa = textField === "title";
   const isZh = textField === "title_zh";
+  const isEs = textField === "title_es";
+  const isFr = textField === "title_fr";
   if (first === last) {
-    if (isEn) return ` (Panel ${first})`;
+    if (isJa) return `（場面 ${first}）`;
     if (isZh) return `（场面 ${first}）`;
-    return `（場面 ${first}）`;
+    if (isEs) return ` (Escena ${first})`;
+    if (isFr) return ` (Scène ${first})`;
+    return ` (Panel ${first})`;
   }
-  if (isEn) return ` (Panels ${first}–${last})`;
+  if (isJa) return `（場面 ${first}–${last}）`;
   if (isZh) return `（场面 ${first}–${last}）`;
-  return `（場面 ${first}–${last}）`;
+  if (isEs) return ` (Escenas ${first}–${last})`;
+  if (isFr) return ` (Scènes ${first}–${last})`;
+  return ` (Panels ${first}–${last})`;
 }
 
 function titleAlreadyHasPanelRange(titleStr, first, last, textField) {

@@ -5,10 +5,7 @@ import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import CardA from "@/components/ui/CardA";
 import Title from "@/components/ui/Title";
 import EmakiEraTimeline from "@/components/chronology/EmakiEraTimeline";
-import {
-  en as enTimelineSimple,
-  ja as jaTimelineSimple,
-} from "@/data/chronology/emakiTimelineSimple";
+import { getTimelineSimpleForLocale } from "@/data/chronology/emakiTimelineSimple";
 import {
   default as enData,
   default as jaData,
@@ -100,9 +97,9 @@ export const getStaticProps = async (context) => {
     (item) => item.eraen === eraslug
   );
 
-  const matchedTimelineEra = (
-    locale === "en" ? enTimelineSimple : jaTimelineSimple
-  ).find((era) => era.eraen === eraslug);
+  const matchedTimelineEra = getTimelineSimpleForLocale(locale).find(
+    (era) => era.eraen === eraslug
+  );
 
   return {
     props: {

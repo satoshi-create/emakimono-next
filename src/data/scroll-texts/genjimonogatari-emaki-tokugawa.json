@@ -11,7 +11,9 @@
     "descen": "A fragment of the Wakamurasaki scene held by Tokyo National Museum, showing Genji’s glimpse of the young Murasaki in the northern hills.",
     "desc_zh": "东京国立博物馆收藏的若紫场景的片段，展示了源氏在北部山丘中瞥见年轻紫坂的情景。",
     "title_fr": "Chapitre 5 : Wakamurasaki (La jeune Murasaki)",
-    "desc_fr": "Fragment de la scène Wakamurasaki conservé au Musée national de Tokyo, montrant Genji apercevant furtivement la jeune Murasaki dans les collines du Nord."
+    "desc_fr": "Fragment de la scène Wakamurasaki conservé au Musée national de Tokyo, montrant Genji apercevant furtivement la jeune Murasaki dans les collines du Nord.",
+    "title_es": "Capítulo 5: Wakamurasaki (La joven Murasaki)",
+    "desc_es": "Fragmento de la escena Wakamurasaki conservado en el Museo Nacional de Tokio, que muestra a Genji atisbando a la joven Murasaki en las colinas del norte."
   },
   {
     "chapter": "2",
@@ -25,7 +27,9 @@
     "descen": "Early summer dusk when Genji, age twenty-nine, pauses at the ruined Hitachi palace and advances through the weeds toward Suetsumuhana, with Koremitsu clearing the dew.",
     "desc_zh": "初夏黄昏，二十九岁的源氏在破败的日立宫停下来，穿过杂草向末月花前进，是光清除了露水。",
     "title_fr": "Chapitre 15 : Yomogifu (Les armoises)",
-    "desc_fr": "Crépuscule du début de l'été : Genji, âgé de vingt-neuf ans, fait halte à la résidence délabrée du prince de Hitachi et s'avance parmi les herbes hautes vers Suetsumuhana tandis que Koremitsu écarte la rosée."
+    "desc_fr": "Crépuscule du début de l'été : Genji, âgé de vingt-neuf ans, fait halte à la résidence délabrée du prince de Hitachi et s'avance parmi les herbes hautes vers Suetsumuhana tandis que Koremitsu écarte la rosée.",
+    "title_es": "Capítulo 15: Yomogifu (Las artemisas)",
+    "desc_es": "Crepúsculo de principios de verano cuando Genji, a los veintinueve años, se detiene en el palacio en ruinas de Hitachi y avanza entre la maleza hacia Suetsumuhana, mientras Koremitsu aparta el rocío."
   },
   {
     "chapter": "3",
@@ -39,7 +43,9 @@
     "descen": "In late autumn, Genji crossing Ōsaka Pass on a pilgrimage to Ishiyama chances upon Utsusemi’s party—one of the few landscape-focused scenes among the survivors.",
     "desc_zh": "深秋，源氏穿越大阪关前往石山朝圣，偶然遇到了内濑美的一行人——这是幸存者中为数不多的以风景为中心的场景之一。",
     "title_fr": "Chapitre 16 : Sekiya (La barrière)",
-    "desc_fr": "À la fin du neuvième mois, Genji en pèlerinage vers Ishiyama croise le cortège d'Utsusemi au col d'Ōsaka — l'une des rares scènes paysagères parmi les fragments conservés."
+    "desc_fr": "À la fin du neuvième mois, Genji en pèlerinage vers Ishiyama croise le cortège d'Utsusemi au col d'Ōsaka — l'une des rares scènes paysagères parmi les fragments conservés.",
+    "title_es": "Capítulo 16: Sekiya (La barrera)",
+    "desc_es": "A finales de otoño, Genji cruza el paso de Ōsaka en peregrinación a Ishiyama y se cruza con la comitiva de Utsusemi, una de las pocas escenas centradas en el paisaje entre los fragmentos conservados."
   },
   {
     "chapter": "4",
@@ -54,7 +60,10 @@
     "descen": "Kashiwagi I: Retired Emperor Suzaku and Genji visit the ailing Third Princess, who asks to take the tonsure.",
     "desc_zh": "柏木一世：退休天皇朱雀和源氏探望生病的三公主，三公主要求剃度。",
     "title_fr": "Chapitre 36 : Kashiwagi I (Le chêne)",
-    "desc_fr": "Kashiwagi I : L'empereur retiré Suzaku et Genji rendent visite à la Troisième Princesse souffrante, qui demande à prononcer les vœux monastiques."
+    "desc_fr": "Kashiwagi I : L'empereur retiré Suzaku et Genji rendent visite à la Troisième Princesse souffrante, qui demande à prononcer les vœux monastiques.",
+    "title_es": "Capítulo 36: Kashiwagi I (El roble)",
+    "desc_es": "Kashiwagi I: El emperador retirado Suzaku y Genji visitan a la enferma Tercera Princesa, quien solicita tomar los votos monásticos.",
+    "kobun_es": "(Se omite el inicio.) Su enfermedad no es, después de todo, una dolencia grave y persistente. Sin embargo, su cuerpo debilitado rechaza extrañamente incluso los alimentos ordinarios, y la noticia llega hasta él. (Genji:) «Aunque este lugar resulta incómodo para mí», dice, y le acercan un cojín ante las cortinas para que entre. Las damas disponen la estancia y la hacen descender del lecho elevado. Apartando ligeramente el biombo de pie, (Emperador retirado Suzaku:) «Cuando pienso en los monjes que celebran ritos por ella, sus austeridades aún no han surtido un efecto claro; qué doloroso. Deberías ver por ti mismo cuán insegura se siente», dice enjugándose los ojos. La Princesa, con aspecto muy frágil, llora y dice: (Onna San no Miya:) «Ya no siento que pueda vivir; puesto que habéis venido, permitidme por favor tomar la tonsura y hacerme monja». (Se omite el final.)"
   },
   {
     "chapter": "5",
@@ -69,7 +78,10 @@
     "descen": "Kashiwagi II: The dying Kashiwagi confides his last wishes to his friend Yūgiri.",
     "desc_zh": "柏木 II：垂死的柏木向他的朋友夕雾吐露了他的遗愿。",
     "title_fr": "Chapitre 36 : Kashiwagi II",
-    "desc_fr": "Kashiwagi II : Kashiwagi mourant confie ses dernières volontés à son ami Yūgiri venu lui rendre visite."
+    "desc_fr": "Kashiwagi II : Kashiwagi mourant confie ses dernières volontés à son ami Yūgiri venu lui rendre visite.",
+    "title_es": "Capítulo 36: Kashiwagi II",
+    "desc_es": "Kashiwagi II: Kashiwagi moribundo confía sus últimas voluntades a su amigo Yūgiri.",
+    "kobun_es": "(Se omite el inicio.) Desde muy temprano habían estado unidos sin reservas, intercambiando palabras y estrechando su intimidad, de modo que la aflicción de Yūgiri no es menor que la de padres o hermanos; incluso pensar que esta visita pudiera animar a Kashiwagi se siente amargamente vano. (Yūgiri:) «¿Por qué te has vuelto tan desvalido? Hoy esperaba que esta feliz ocasión pudiera fortalecerte un poco», dice llorando amargamente. (Se omite el final.)"
   },
   {
     "chapter": "6",
@@ -84,7 +96,10 @@
     "descen": "Yokobue: At night the child cries; Yūgiri and Kumoi no Kari trade teasing words about a wandering spirit.",
     "desc_zh": "横布江：晚上孩子会哭；夕雾和云井梨互相调侃着游魂的事。",
     "title_fr": "Chapitre 37 : Yokobue (La flûte traversière)",
-    "desc_fr": "Yokobue : Tard dans la nuit, le nourrisson pleure ; Yūgiri et Kumoi no Kari évoquent avec tendresse la présence possible d'un esprit errant."
+    "desc_fr": "Yokobue : Tard dans la nuit, le nourrisson pleure ; Yūgiri et Kumoi no Kari évoquent avec tendresse la présence possible d'un esprit errant.",
+    "title_es": "Capítulo 37: Yokobue (La flauta travesera)",
+    "desc_es": "Yokobue: Por la noche llora el niño; Yūgiri y Kumoi no Kari intercambian palabras afectuosas sobre un espíritu errante.",
+    "kobun_es": "El pequeño príncipe se asusta mucho y rompe a llorar; tanto la nodriza como su madre se incorporan alarmadas. Descubriendo su pecho rollizo y hermoso, lo calma amamantándolo con su leche blanca y suave. Como el niño resulta tan encantador, también el caballero se incorpora y pregunta: (Yūgiri:) «¿Qué ha ocurrido?». En medio del revuelo, la melancolía de su sueño se desvanece. La dama (Kumoi no Kari), con rostro muy juvenil, dice con una sonrisa pícara: «Debisteis sentir deseos de una salida elegante y fuisteis a contemplar la luna a altas horas de la noche, y uno de esos espíritus habituales os siguió hasta aquí». (Yūgiri:) «¡Qué extraño guía de espíritus soy! Si no hubiera levantado la celosía, de verdad no habrían tenido modo de entrar. Ahora que sois madre de muchos, habláis con tan profundo cuidado», dice; pero la mirada de ella lo avergüenza y no añade nada más. (Kumoi no Kari:) «Por favor, marchaos. Resulta indecoroso», dice tímida bajo la brilembellece la luz de la luna, las persianas están enrolladas y las damas aguardan sentadas. En la veranda, una niña delgada y friolera y una mujer mayor con vestimenta semejante. Adentro, una permanece parcialmente oculta tras un pilar, con un biwa delante, haciendo girar distraídamente el plectro, cuando la luna, que había estado tras las nubes, brilla de pronto con fuerza. (Naka no Kimi:) «No con un abanico, pero incluso con esto podría invocar la luna», dice asomándose con un rostro de exquisito y radiante encanto. Su compañera, inclinada sobre el koto, sonríe: (Ōigimi:) «Existe un plectro del que se dice que hace volver el sol poniente; qué singular ocurrencia». Su porte es un tanto más sosegado y elegante."
   },
   {
     "chapter": "7",
@@ -98,7 +113,9 @@
     "descen": "Takekawa I: Fifteen-year-old Kaoru waits at Tamakazura’s hall on a New Year’s evening, listening to the first warbler in the plum.",
     "desc_zh": "竹川一：新年的晚上，十五岁的薰在玉镜的大厅里等待，听着梅花中的第一声莺鸣。",
     "title_fr": "Chapitre 44 : Takekawa I (La rivière des bambous)",
-    "desc_fr": "Takekawa I : Âgé de quinze ans, Kaoru attend au seuil de l'oratoire de la résidence de Tamakazura au crépuscule du Nouvel An, écoutant la première fauvette dans les pruniers en fleurs."
+    "desc_fr": "Takekawa I : Âgé de quinze ans, Kaoru attend au seuil de l'oratoire de la résidence de Tamakazura au crépuscule du Nouvel An, écoutant la première fauvette dans les pruniers en fleurs.",
+    "title_es": "Capítulo 44: Takekawa I (El río de bambú)",
+    "desc_es": "Takekawa I: Kaoru, de quince años, aguarda en la residencia de Tamakazura en una tarde de Año Nuevo, escuchando el primer ruiseñor entre los ciruelos."
   },
   {
     "chapter": "8",
@@ -112,7 +129,9 @@
     "descen": "Takekawa II: In the third month the sisters play go for the courtyard cherries while a young courtier peeps from the gallery.",
     "desc_zh": "竹川二世：第三个月，姐妹们在庭院里玩樱桃游戏，而一位年轻的朝臣则从画廊里偷看。",
     "title_fr": "Chapitre 44 : Takekawa II",
-    "desc_fr": "Takekawa II : Au troisième mois, les sœurs jouent au go en mettant en jeu les cerisiers de la cour de Tamakazura, observées à la dérobée depuis la galerie par un jeune courtisan."
+    "desc_fr": "Takekawa II : Au troisième mois, les sœurs jouent au go en mettant en jeu les cerisiers de la cour de Tamakazura, observées à la dérobée depuis la galerie par un jeune courtisan.",
+    "title_es": "Capítulo 44: Takekawa II",
+    "desc_es": "Takekawa II: En el tercer mes las hermanas juegan al go apostando los cerezos del patio mientras un joven cortesano espía desde la galería."
   },
   {
     "chapter": "9",
@@ -127,7 +146,10 @@
     "descen": "Hashihime: On a late-autumn night at Uji, Kaoru peeps through a fence to see the sisters making music.",
     "desc_zh": "桥姫：在宇治的深秋之夜，薰透过栅栏看到姐妹俩正在演奏音乐。",
     "title_fr": "Chapitre 45 : Hashihime (La dame du pont)",
-    "desc_fr": "Hashihime : Par une nuit de fin d'automne à Uji, Kaoru épie à travers une palissade ajourée les deux sœurs Ōigimi et Naka no Kimi jouant ensemble de la musique."
+    "desc_fr": "Hashihime : Par une nuit de fin d'automne à Uji, Kaoru épie à travers une palissade ajourée les deux sœurs Ōigimi et Naka no Kimi jouant ensemble de la musique.",
+    "title_es": "Capítulo 45: Hashihime (La dama del puente)",
+    "desc_es": "Hashihime: En una noche de finales de otoño en Uji, Kaoru mira a través de una cerca para contemplar a las hermanas tocando música.",
+    "kobun_es": "Abriendo un poco la puerta de celosía que parecía conducir a los aposentos de las hermanas, Kaoru mira hacia el interior: a través de la bruma que embellece la luz de la luna, las persianas están enrolladas y las damas aguardan sentadas. En la veranda, una niña delgada y friolera y una mujer mayor con vestimenta semejante. Adentro, una permanece parcialmente oculta tras un pilar, con un biwa delante, haciendo girar distraídamente el plectro, cuando la luna, que había estado tras las nubes, brilla de pronto con fuerza. (Naka no Kimi:) «No con un abanico, pero incluso con esto podría invocar la luna», dice asomándose con un rostro de exquisito y radiante encanto. Su compañera, inclinada sobre el koto, sonríe: (Ōigimi:) «Existe un plectro del que se dice que hace volver el sol poniente; qué singular ocurrencia». Su porte es un tanto más sosegado y elegante."
   },
   {
     "chapter": "10",
@@ -141,7 +163,9 @@
     "descen": "Sawarabi: Naka no Kimi prepares to leave for the capital, grieving her parting from Ben no Ama who remains at Uji.",
     "desc_zh": "泽原：中之君正准备前往首都，她因与留在宇治的弁之海分离而感到悲伤。",
     "title_fr": "Chapitre 48 : Sawarabi (Les jeunes fougères)",
-    "desc_fr": "Sawarabi : Naka no Kimi prépare son départ pour la capitale et fait ses adieux en larmes à Ben no Ama qui demeure à Uji, tandis que ses dames apprêtent les vêtements."
+    "desc_fr": "Sawarabi : Naka no Kimi prépare son départ pour la capitale et fait ses adieux en larmes à Ben no Ama qui demeure à Uji, tandis que ses dames apprêtent les vêtements.",
+    "title_es": "Capítulo 48: Sawarabi (Los brotes de helecho)",
+    "desc_es": "Sawarabi: Naka no Kimi se prepara para partir hacia la capital, afligida por despedirse de Ben no Ama, quien permanece en Uji."
   },
   {
     "chapter": "11",
@@ -156,7 +180,10 @@
     "descen": "Yadorigi I: At the Seiryōden the emperor plays go with Kaoru and hints at marrying him to the Second Princess.",
     "desc_zh": "矢鸟一世：在青灵殿，天皇与薰下围棋，并暗示要将他嫁给二公主。",
     "title_fr": "Chapitre 49 : Yadorigi I (Le gui)",
-    "desc_fr": "Yadorigi I : Au pavillon Seiryōden, l'empereur convie Kaoru à une partie de go et lui laisse entendre, à travers le motif des chrysanthèmes, son souhait de lui donner la Seconde Princesse en mariage."
+    "desc_fr": "Yadorigi I : Au pavillon Seiryōden, l'empereur convie Kaoru à une partie de go et lui laisse entendre, à travers le motif des chrysanthèmes, son souhait de lui donner la Seconde Princesse en mariage.",
+    "title_es": "Capítulo 49: Yadorigi I (El muérdago)",
+    "desc_es": "Yadorigi I: En el pabellón Seiryōden el emperador juega al go con Kaoru e insinúa su deseo de casarlo con la Segunda Princesa.",
+    "kobun_es": "(Se omite el inicio.) «Acercaos aquí, señor Consejero Medio», ordena el Emperador, y Kaoru se presenta ante él. En verdad hay motivos para distinguirlo: desde la fragancia que llega incluso desde lejos, toda su presencia es incomparable con la de cualquier otro. (Pasaje omitido.) Se trae un tablero de go y es llamado como adversario del Emperador. Acostumbrado a ser mantenido tan cerca, toma asiento como de costumbre; y cuando juegan, el Emperador pierde por una partida de cada tres. (Se omite el final.)"
   },
   {
     "chapter": "12",
@@ -170,7 +197,9 @@
     "descen": "Yadorigi II: The morning after Niou’s marriage rite with Rokunokimi; he sees her face in daylight while ladies wait nearby.",
     "desc_zh": "Yadorigi II：新王与六之君举行结婚典礼后的第二天早上；当女士们在附近等候时，他在白天看到了她的脸。",
     "title_fr": "Chapitre 49 : Yadorigi II",
-    "desc_fr": "Yadorigi II : Au lendemain matin du rite nuptial de Niou et de Rokunokimi, le prince contemple avec satisfaction le visage de la princesse à la lumière du jour, entouré des dames d'honneur."
+    "desc_fr": "Yadorigi II : Au lendemain matin du rite nuptial de Niou et de Rokunokimi, le prince contemple avec satisfaction le visage de la princesse à la lumière du jour, entouré des dames d'honneur.",
+    "title_es": "Capítulo 49: Yadorigi II",
+    "desc_es": "Yadorigi II: La mañana posterior al rito nupcial de Niou con Rokunokimi; él contempla su rostro a la luz del día mientras las damas aguardan cerca."
   },
   {
     "chapter": "13",
@@ -184,7 +213,9 @@
     "descen": "Yadorigi III: On an autumn evening Niou plays the biwa to comfort the pregnant Naka no Kimi.",
     "desc_zh": "Yadorigi III：在一个秋天的夜晚，二王弹奏琵琶来安慰怀孕的中君。",
     "title_fr": "Chapitre 49 : Yadorigi III",
-    "desc_fr": "Yadorigi III : Par un soir de fin d'automne, Niou joue du biwa près de la véranda pour réconforter Naka no Kimi enceinte."
+    "desc_fr": "Yadorigi III : Par un soir de fin d'automne, Niou joue du biwa près de la véranda pour réconforter Naka no Kimi enceinte.",
+    "title_es": "Capítulo 49: Yadorigi III",
+    "desc_es": "Yadorigi III: En una tarde de otoño Niou toca el biwa para consolar a la embarazada Naka no Kimi."
   },
   {
     "chapter": "14",
@@ -198,7 +229,9 @@
     "descen": "Azumaya I: At Nijō-in, Ukon reads a tale while Ukifune turns the pictures and Naka no Kimi has her hair combed.",
     "desc_zh": "东屋 I：在二条院，右近读故事，浮船翻图，中君在梳理头发。",
     "title_fr": "Chapitre 50 : Azumaya I (La tonnelle de l'Est)",
-    "desc_fr": "Azumaya I : Au palais de Nijō-in, Ukon lit un récit à haute voix tandis qu'Ukifune contemple les illustrations et que Naka no Kimi observe son profil pendant qu'on lui peigne les cheveux."
+    "desc_fr": "Azumaya I : Au palais de Nijō-in, Ukon lit un récit à haute voix tandis qu'Ukifune contemple les illustrations et que Naka no Kimi observe son profil pendant qu'on lui peigne les cheveux.",
+    "title_es": "Capítulo 50: Azumaya I (El pabellón del este)",
+    "desc_es": "Azumaya I: En Nijō-in, Ukon lee un relato en voz alta mientras Ukifune pasa las ilustraciones y peinan a Naka no Kimi."
   },
   {
     "chapter": "15",
@@ -212,6 +245,8 @@
     "descen": "Azumaya II: In the rain at a Sanjō hideaway, Kaoru waits on the veranda while Ben no Ama urges Ukifune to meet him—the last surviving scene.",
     "desc_zh": "东屋二世：雨中，在三条的一处隐秘处，薰在阳台上等待，而本海则催促浮船与他会面——这是最后一个幸存的场景。",
     "title_fr": "Chapitre 50 : Azumaya II",
-    "desc_fr": "Azumaya II : Sous la pluie d'automne dans la retraite de Sanjō, Kaoru attend sur la véranda tandis que Ben no Ama exhorte Ukifune à l'accueillir — dernière scène conservée du rouleau."
+    "desc_fr": "Azumaya II : Sous la pluie d'automne dans la retraite de Sanjō, Kaoru attend sur la véranda tandis que Ben no Ama exhorte Ukifune à l'accueillir — dernière scène conservée du rouleau.",
+    "title_es": "Capítulo 50: Azumaya II",
+    "desc_es": "Azumaya II: Bajo la lluvia en un retiro de Sanjō, Kaoru espera en la veranda mientras Ben no Ama insta a Ukifune a recibirlo: la última escena conservada."
   }
 ]

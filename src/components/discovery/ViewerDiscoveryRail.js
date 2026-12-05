@@ -212,12 +212,22 @@ const ViewerDiscoveryRail = ({
             boards={relatedBoards}
             locale={locale}
             title={
-              locale === "en" ? "Related Public Boards" : "関連する公開ボード"
+              locale === "ja"
+                ? "関連する公開ボード"
+                : locale === "es"
+                  ? "Tableros públicos relacionados"
+                  : locale === "fr"
+                    ? "Tableaux publics associés"
+                    : locale === "zh-Hans"
+                      ? "相关公开画板"
+                      : "Related Public Boards"
             }
             ariaLabel={
-              locale === "en"
-                ? "Related public boards list"
-                : "関連する公開ボード一覧"
+              locale === "ja"
+                ? "関連する公開ボード一覧"
+                : locale === "es"
+                  ? "Lista de tableros públicos relacionados"
+                  : "Related public boards list"
             }
           />
         </div>
@@ -273,9 +283,13 @@ const ViewerDiscoveryRail = ({
             <>
               <li className={styles.sectionHeader} aria-hidden="true">
                 <span className={styles.sectionTitle}>
-                  {locale === "en"
-                    ? "Rakuchū Rakugai Screens"
-                    : "洛中洛外図屏風（特集）"}
+                  {locale === "ja"
+                    ? "洛中洛外図屏風（特集）"
+                    : locale === "es"
+                      ? "Biombos Rakuchū-rakugai-zu"
+                      : locale === "fr"
+                        ? "Paravents Rakuchū-rakugai-zu"
+                        : "Rakuchū Rakugai Screens"}
                 </span>
               </li>
               {byobuItems.map((item) => (
@@ -328,9 +342,13 @@ const ViewerDiscoveryRail = ({
             <>
               <li className={styles.sectionHeader} aria-hidden="true">
                 <span className={styles.sectionTitle}>
-                  {locale === "en"
-                    ? "Recommended Scrolls"
-                    : "おすすめ・人気の絵巻"}
+                  {locale === "ja"
+                    ? "おすすめ・人気の絵巻"
+                    : locale === "es"
+                      ? "Rollos recomendados"
+                      : locale === "fr"
+                        ? "Rouleaux recommandés"
+                        : "Recommended Scrolls"}
                 </span>
               </li>
               {scrollItems.map((item) => (

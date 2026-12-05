@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 /**
  * 絵巻ページのメタ情報セクション（紹介文・時代/カテゴリ・ハブリンク・出典・参考文献）。
  *
@@ -103,16 +104,17 @@ const EmakiMetadataSection = ({
   }, [hubSlugs]);
 
   const introTitleByType = {
-    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki" },
-    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介", fr: "Présentation du byōbu" },
-    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介", fr: "Présentation de la vue aérienne" },
-    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介", fr: "Présentation de la tapisserie" },
+    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki", es: "Introducción al emaki" },
+    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介", fr: "Présentation du byōbu", es: "Introducción al biombo (byōbu)" },
+    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介", fr: "Présentation de la vue aérienne", es: "Introducción a la vista panorámica" },
+    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介", fr: "Présentation de la tapisserie", es: "Introducción al tapiz" },
   };
   const fallbackIntroTitle = {
     ja: type ? `${type}の紹介` : "作品の紹介",
     en: "About This Work",
     "zh-Hans": "作品简介",
     fr: "À propos de cette œuvre",
+    es: "Sobre esta obra",
   };
   const currentIntroTitles = introTitleByType[typeen] || fallbackIntroTitle;
 
@@ -125,7 +127,7 @@ const EmakiMetadataSection = ({
           "--border-color": eraColor(era) || "black", // カスタムプロパティを渡す
         }}
       >
-        {currentIntroTitles[locale] || currentIntroTitles.ja}
+        {currentIntroTitles[locale] || (locale === "ja" ? currentIntroTitles.ja : currentIntroTitles.en)}
       </h4>
       <div className={styles.desc}>{descContent}</div>
       {/*カテゴリー・時代タグ（紹介文の直後に置く）*/}
@@ -141,24 +143,16 @@ const EmakiMetadataSection = ({
                 : {}),
             }}
           >
-            {locale === "zh-Hans"
-              ? era_zh || era
-              : locale === "fr"
-                ? era_fr || `${eraen} period`
-                : locale === "en"
-                  ? `${eraen} period`
-                  : `${era}`}
+            {locale === "ja"
+              ? era
+              : getLocalizedField(data, "era", locale) || `${eraen} period`}
           </a>
         </Link>
         <Link href={`/type/${typeen}`} className={styles.type}>
           <a>
-            {locale === "zh-Hans"
-              ? type_zh || type
-              : locale === "fr"
-                ? type_fr || typeen
-                : locale === "en"
-                  ? typeen
-                  : type}
+            {locale === "ja"
+              ? type
+              : getLocalizedField(data, "type", locale) || typeen}
           </a>
         </Link>
       </div>
@@ -187,14 +181,22 @@ const EmakiMetadataSection = ({
           boards={relatedBoards}
           locale={locale}
           title={
-            locale === "en"
-              ? "Related Polaroid Public Boards"
-              : "関連する公開ボード"
+            locale === "ja"
+              ? "関連する公開ボード"
+              : locale === "es"
+                ? "Tableros públicos relacionados"
+                : locale === "fr"
+                  ? "Tableaux publics associés"
+                  : locale === "zh-Hans"
+                    ? "相关公开画板"
+                    : "Related Polaroid Public Boards"
           }
           ariaLabel={
-            locale === "en"
-              ? "Related public boards list"
-              : "関連する公開ボード一覧"
+            locale === "ja"
+              ? "関連する公開ボード一覧"
+              : locale === "es"
+                ? "Lista de tableros públicos relacionados"
+                : "Related public boards list"
           }
         />
       )}
@@ -203,32 +205,22 @@ const EmakiMetadataSection = ({
       {/*メタ情報（出典・参考文献は折りたたみ表示）*/}
       <details className={styles.authority}>
         <summary className={styles.authoritySummary}>
-          {locale === "zh-Hans"
-            ? "出处与参考文献"
-            : locale === "fr"
-              ? "Source et références"
-              : locale === "en"
-                ? "Source & References"
-                : "出典・参考文献"}
+          {locale === "ja"
+            ? "出典・参考文献"
+            : locale === "zh-Hans"
+              ? "出处与参考文献"
+              : locale === "fr"
+                ? "Source et références"
+                : locale === "es"
+                  ? "Fuentes y referencias"
+                  : "Source & References"}
         </summary>
         <SourceAttribution
           sourceImageUrl={sourceImageUrl}
-          sourceImage={
-            locale === "zh-Hans"
-              ? sourceImage_zh || sourceImage
-              : locale === "fr"
-                ? sourceImage_fr || sourceImage
-                : sourceImage
-          }
+          sourceImage={getLocalizedField(data, "sourceImage", locale) || sourceImage}
           sourceTitle={title}
           sourceTitleen={titleen}
-          sourceAuthor={
-            locale === "zh-Hans"
-              ? sourceAuthor_zh || sourceAuthor
-              : locale === "fr"
-                ? sourceAuthor_fr || sourceAuthor
-                : sourceAuthor
-          }
+          sourceAuthor={getLocalizedField(data, "sourceAuthor", locale) || sourceAuthor}
           sourceCollection={sourceCollection}
           license={sourceLicense}
           linkClassName={styles.sourceLink}
@@ -237,7 +229,7 @@ const EmakiMetadataSection = ({
         {reference?.length > 0 && (
           <>
             <p className={styles.refLabel}>
-              {locale === "en" ? "References" : "参考文献"}
+              {locale === "ja" ? "参考文献" : locale === "es" ? "Referencias" : locale === "fr" ? "Références" : locale === "zh-Hans" ? "参考文献" : "References"}
             </p>
             <ul>
               {reference.map((item, i) => {

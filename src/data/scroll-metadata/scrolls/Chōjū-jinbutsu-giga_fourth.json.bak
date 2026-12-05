@@ -1,0 +1,313 @@
+{
+  "id": 4,
+  "title": "鳥獣人物戯画絵巻",
+  "titleen": "Chōjū-jinbutsu-giga_fourth",
+  "author": "",
+  "atuhoren": "",
+  "edition": "丁巻",
+  "backgroundImage": "/110310200304.webp",
+  "video": "https://youtu.be/Qgc0lrTPkiY",
+  "thumb": "/thumb/cyoujyuu_yamazaki_tei_thumb.webp",
+  "thumb2": "/cyoujyuu_yamazaki_tei_thumb2.webp",
+  "desc": "国宝「鳥獣人物戯画 丁巻（第四巻）」の全場面を高精細な横スクロールで鑑賞。甲・乙・丙巻とは異なる人間中心の軽妙な筆致で、修験者の験くらべ、侏儒たちの脱出劇、供養の場面など全6章を、現代語解説・拡大ズーム機能付きで楽しめます。",
+  "descen": "Chōjū-jinbutsu-giga Volume 4 (Tei): six human-centered chapters—monks' mystical contests, dwarves' escape, memorial rites—in a high-res horizontal scroll with commentary and zoom.",
+  "era": "鎌倉",
+  "eraen": "kamakura",
+  "type": "絵巻",
+  "typeen": "emaki",
+  "keyword": [
+    {
+      "name": "戯画",
+      "id": "caricature",
+      "slug": "caricature",
+      "name_zh": "戏画"
+    },
+    {
+      "name": "遊戯",
+      "id": "game",
+      "slug": "game",
+      "name_zh": "游艺"
+    },
+    {
+      "name": "鳥羽絵",
+      "id": "tobae",
+      "slug": "tobae",
+      "name_zh": "鸟羽绘"
+    },
+    {
+      "name": "仏教",
+      "id": "buddhism",
+      "slug": "buddhism",
+      "name_zh": "佛教"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "sourceImageUrl": "https://colbase.nich.go.jp/collection_items/tnm/A-1530?locale=ja",
+  "sourceImage": "鳥獣人戯画絵巻 摸本（ColBase）",
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934533/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_01_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_01_01",
+      "srcWidth": 1619,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934534/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_02_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_02_01",
+      "srcWidth": 2301,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934535/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_02_02.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_02_02",
+      "srcWidth": 1696,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934537/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_03_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_03_01",
+      "srcWidth": 2604,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934538/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_03_02.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_03_02",
+      "srcWidth": 1138,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934540/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_04_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_04_01",
+      "srcWidth": 1740,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934541/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_04_02.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_04_02",
+      "srcWidth": 1601,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934543/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_05_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_05_01",
+      "srcWidth": 1840,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934544/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_06_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_06_01",
+      "srcWidth": 2655,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "7",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934545/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_01",
+      "srcWidth": 1558,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934546/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_02.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_02",
+      "srcWidth": 1140,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934547/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_03.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_07_03",
+      "srcWidth": 1812,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "8",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934549/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_08_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_08_01",
+      "srcWidth": 2062,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "9",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934550/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_09_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_09_01",
+      "srcWidth": 2200,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "10",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcWidth": "",
+      "srcHeight": ""
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934551/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_01.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_01",
+      "srcWidth": 1117,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934552/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_02.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_02",
+      "srcWidth": 1797,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934554/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_03.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_03",
+      "srcWidth": 1734,
+      "srcHeight": 1080
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "v1774934556/emakimono/choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_04.jpg",
+      "name": "choju-giga-yamazaki-tei__choju-giga-yamazaki-tei_4_10_04",
+      "srcWidth": 1639,
+      "srcHeight": 1080
+    }
+  ],
+  "title_en": "Chōjū-jinbutsu-giga (Scroll of Frolicking Animals and Humans), Vol. 4",
+  "title_zh": "鸟兽人物戏画（丁卷）",
+  "author_zh": "作者不详",
+  "era_zh": "镰仓时代",
+  "type_zh": "绘卷",
+  "desc_zh": "国宝《鸟兽人物戏画》丁卷，以奔放简练的笔墨描绘法会、杂技、曲艺与庶民欢腾的场景，展现镰仓时代水墨白描的率意之美。",
+  "title_fr": "Chōjū-jinbutsu-giga (Caricatures d'animaux et d'humains, rouleau IV)",
+  "desc_fr": "Quatrième rouleau (Tei) du Trésor national Chōjū-jinbutsu-giga en défilement horizontal haute résolution. D'un trait vif et enlevé centré sur les humains, il déploie joutes magiques d'ascètes, évasion de nains, rites bouddhiques, tir à l'arc monté yabusame et danses festives.",
+  "era_fr": "Kamakura",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)"
+}

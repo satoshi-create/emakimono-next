@@ -345,9 +345,11 @@ export function useByobuSpotCommentary({
     if (activeByobuSpot && spotDisplay?.spotTitle) {
       return spotDisplay.spotTitle;
     }
-    return locale === "en"
-      ? `Highlights Guide (${allSpotsCount} Spots)`
-      : `見どころガイド（全${allSpotsCount}箇所）`;
+    if (locale === "ja") return `見どころガイド（全${allSpotsCount}箇所）`;
+    if (locale === "es") return `Guía de puntos destacados (${allSpotsCount} lugares)`;
+    if (locale === "fr") return `Guide des points d'intérêt (${allSpotsCount} lieux)`;
+    if (locale === "zh-Hans") return `看点导览（共${allSpotsCount}处）`;
+    return `Highlights Guide (${allSpotsCount} Spots)`;
   };
 
   const { crossEditionLinks, hubComparisonLink } = useMemo(

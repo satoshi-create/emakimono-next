@@ -1,3 +1,4 @@
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,13 +67,7 @@ function buildDynamicHubJsonLd({
     .map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: isEn
-        ? item.titleen
-        : isZh
-          ? item.title_zh || item.title || item.titleen
-          : isFr
-            ? item.title_fr || item.titleen || item.title
-            : item.title || item.titleen,
+      name: emakiDisplayTitle(item, locale),
       url: buildLocaleUrl(locale, `/${item.titleen}`, defaultLocale),
     }));
 
@@ -435,13 +430,7 @@ export default function DynamicHubPage({
       .map((s, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: isEn
-          ? s.titleen
-          : isZh
-            ? s.title_zh || s.title || s.titleen
-            : isFr
-              ? s.title_fr || s.titleen || s.title
-              : s.title || s.titleen,
+        name: emakiDisplayTitle(s, locale),
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -551,13 +540,7 @@ export default function DynamicHubPage({
       .map((s, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: isEn
-          ? s.titleen
-          : isZh
-            ? s.title_zh || s.title || s.titleen
-            : isFr
-              ? s.title_fr || s.titleen || s.title
-              : s.title || s.titleen,
+        name: emakiDisplayTitle(s, locale),
         url: buildLocaleUrl(locale, `/${s.titleen}`, defaultLocale),
       }));
     const builtinJsonLd = JSON.stringify(
@@ -787,13 +770,7 @@ export default function DynamicHubPage({
             <Image
               src={heroItem.thumb}
               alt={
-                isEn
-                  ? heroItem.titleen
-                  : isZh
-                    ? heroItem.title_zh || heroItem.title
-                    : isFr
-                      ? heroItem.title_fr || heroItem.titleen || heroItem.title
-                      : heroItem.title
+                emakiDisplayTitle(heroItem, locale)
               }
               className={styles.heroImage}
               width={1600}

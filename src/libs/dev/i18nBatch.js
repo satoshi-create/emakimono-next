@@ -139,9 +139,29 @@ function metaRootNeedsLocale(meta, locale) {
   return !hasTitle || !hasDesc;
 }
 
+function resolveSceneTextFieldKey(locale, base) {
+  if (locale === "ja") return base;
+  if (locale === "en") return `${base}en`;
+  if (locale === "zh-Hans") return `${base}_zh`;
+  return `${base}_${locale}`;
+}
+
 function sceneNeedsLocale(scene, locale) {
   const { title, desc } = getSceneTitleDesc(scene, locale);
-  return !title || !desc;
+  if (!title || !desc) return true;
+  if (locale !== "ja") {
+    const hasSrcGendaibun = typeof scene.gendaibun === "string" && scene.gendaibun.trim() !== "";
+    if (hasSrcGendaibun) {
+      const gKey = resolveSceneTextFieldKey(locale, "gendaibun");
+      if (typeof scene[gKey] !== "string" || scene[gKey].trim() === "") return true;
+    }
+    const hasSrcKobun = typeof scene.kobun === "string" && scene.kobun.trim() !== "";
+    if (hasSrcKobun) {
+      const kKey = resolveSceneTextFieldKey(locale, "kobun");
+      if (typeof scene[kKey] !== "string" || scene[kKey].trim() === "") return true;
+    }
+  }
+  return false;
 }
 
 // =============================================================================
@@ -345,6 +365,8 @@ export async function buildI18nExportPackage({ locale, targets, mode }) {
       const works = {};
       const titleKey = primaryMetaKey(locale, "title");
       const descKey = primaryMetaKey(locale, "desc");
+      const gendaibunKey = resolveSceneTextFieldKey(locale, "gendaibun");
+      const kobunKey = resolveSceneTextFieldKey(locale, "kobun");
 
       for (const meta of list) {
         const titleen = meta.titleen;
@@ -368,6 +390,18 @@ export async function buildI18nExportPackage({ locale, targets, mode }) {
           if (descKey) {
             fields[descKey] =
               typeof scene[descKey] === "string" ? scene[descKey] : "";
+          }
+          const hasSrcGendaibun =
+            typeof scene.gendaibun === "string" && scene.gendaibun.trim() !== "";
+          if (hasSrcGendaibun || (typeof scene[gendaibunKey] === "string" && scene[gendaibunKey] !== "")) {
+            fields[gendaibunKey] =
+              typeof scene[gendaibunKey] === "string" ? scene[gendaibunKey] : "";
+          }
+          const hasSrcKobun =
+            typeof scene.kobun === "string" && scene.kobun.trim() !== "";
+          if (hasSrcKobun || (typeof scene[kobunKey] === "string" && scene[kobunKey] !== "")) {
+            fields[kobunKey] =
+              typeof scene[kobunKey] === "string" ? scene[kobunKey] : "";
           }
           chapterRows.push({ chapter, fields });
         }

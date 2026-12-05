@@ -211,7 +211,7 @@ const EmakiPortraitContent = ({
             emaki={scrollMeta}
             locale={locale}
             styles={styles}
-            descContent={locale === "en" ? parse(descEn) : parse(descJa)}
+            descContent={parse(locale === "ja" ? descJa : getLocalizedField(scrollMeta, "desc", locale) || descEn || descJa)}
             tagCloud={
               keyword && (
                 <div className={styles.tagCloud}>

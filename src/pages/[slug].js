@@ -16,7 +16,7 @@ import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { isChojuGigaScroll } from "@/utils/buildChojuGigaHubData";
 import { isHyakkiClusterScroll } from "@/utils/buildHyakkiHubData";
 import { isRakuchuRakugaiClusterScroll } from "@/utils/buildRakuchuRakugaiHubData";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { useLocaleMeta } from "@/utils/func";
@@ -181,7 +181,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
     image: ogImage,
     creatorName: pageAuthor,
     siteTitle: t.siteTitle,
-    typeName: locale === "en" ? data.typeen : data.type,
+    typeName: getLocalizedField(data, "type", locale) || data.typeen,
     typeSlug: data.typeen,
   });
 
@@ -217,7 +217,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
         nameB: displayTitle,
       }
     : {
-        nameA: locale === "en" ? data.typeen : data.type,
+        nameA: getLocalizedField(data, "type", locale) || data.typeen,
         nameAen: `type/${data.typeen}`,
         nameB: displayTitle,
       };

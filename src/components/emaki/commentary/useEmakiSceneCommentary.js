@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 /**
  * 絵巻モード: 段解説・詞書タブ・絵引・探索・目次のロジック。
  */
@@ -162,12 +163,12 @@ export function useEmakiSceneCommentary({
               item.genji_chapter,
               panelsArg
             )
-          : locale === "fr"
+          : locale !== "ja"
             ? ChaptersTitle(
                 titleen,
                 title,
                 item.chapter,
-                "title_fr",
+                `title_${locale}`,
                 item.genji_chapter,
                 panelsArg
               ) ||
@@ -192,20 +193,19 @@ export function useEmakiSceneCommentary({
           titleen,
           title,
           item.chapter,
-          locale === "zh-Hans"
-            ? "desc_zh"
-            : locale === "fr"
-              ? "desc_fr"
+          locale === "ja"
+            ? "desc"
+            : locale === "zh-Hans"
+              ? "desc_zh"
               : isEn
                 ? "descen"
-                : "desc",
-          locale === "zh-Hans"
-            ? item.desc_zh || item.descen || item.desc
-            : locale === "fr"
-              ? item.desc_fr || item.descen || item.desc
-              : item.desc,
+                : `desc_${locale}`,
+          getLocalizedField(item, "desc", locale),
           item.genji_chapter
-        )
+        ) ||
+        (locale !== "ja" && !isEn
+          ? getChapterFieldRaw(titleen, title, item.chapter, "descen", item.descen || item.desc, item.genji_chapter)
+          : "")
       ),
       thumb: chapterThumbMap.has(item.chapter)
         ? buildCloudinaryUrl(chapterThumbMap.get(item.chapter), [
@@ -247,22 +247,15 @@ export function useEmakiSceneCommentary({
     }
     const isEn = locale === "en";
     const isZh = locale === "zh-Hans";
-    const isFr = locale === "fr";
     const genjiCh = current.genji_chapter;
-    const descField = isZh
-      ? "desc_zh"
-      : isFr
-        ? "desc_fr"
+    const descField = locale === "ja"
+      ? "desc"
+      : isZh
+        ? "desc_zh"
         : isEn
           ? "descen"
-          : "desc";
-    const descFallback = isZh
-      ? current.desc_zh || current.descen || current.desc
-      : isFr
-        ? current.desc_fr || current.descen || current.desc
-        : isEn
-          ? current.descen
-          : current.desc;
+          : `desc_${locale}`;
+    const descFallback = getLocalizedField(current, "desc", locale);
     const descRaw =
       getChapterFieldRaw(
         titleen,
@@ -272,7 +265,7 @@ export function useEmakiSceneCommentary({
         descFallback,
         genjiCh
       ) ||
-      (isZh || isFr
+      (locale !== "ja" && !isEn
         ? getChapterFieldRaw(
             titleen,
             title,
@@ -282,22 +275,58 @@ export function useEmakiSceneCommentary({
             genjiCh
           )
         : "");
-    const gendaibunRaw = getChapterFieldRaw(
-      titleen,
-      title,
-      current.chapter,
-      isEn ? "gendaibunen" : "gendaibun",
-      isEn ? "" : current.gendaibun,
-      genjiCh
-    );
-    const kobunHtml = getChapterFieldRaw(
-      titleen,
-      title,
-      current.chapter,
-      isEn ? "kobunen" : "kobun",
-      isEn ? "" : current.kobun,
-      genjiCh
-    );
+    const gendaibunField = locale === "ja"
+  ? "gendaibun"
+  : isZh
+    ? "gendaibun_zh"
+    : isEn
+      ? "gendaibunen"
+      : `gendaibun_${locale}`;
+const gendaibunRaw =
+  getChapterFieldRaw(
+    titleen,
+    title,
+    current.chapter,
+    gendaibunField,
+    getLocalizedField(current, "gendaibun", locale),
+    genjiCh
+  ) ||
+  (locale !== "ja" && !isEn
+    ? getChapterFieldRaw(
+        titleen,
+        title,
+        current.chapter,
+        "gendaibunen",
+        current.gendaibunen || "",
+        genjiCh
+      )
+    : "");
+const kobunField = locale === "ja"
+  ? "kobun"
+  : isZh
+    ? "kobun_zh"
+    : isEn
+      ? "kobunen"
+      : `kobun_${locale}`;
+const kobunHtml =
+  getChapterFieldRaw(
+    titleen,
+    title,
+    current.chapter,
+    kobunField,
+    getLocalizedField(current, "kobun", locale),
+    genjiCh
+  ) ||
+  (locale !== "ja" && !isEn
+    ? getChapterFieldRaw(
+        titleen,
+        title,
+        current.chapter,
+        "kobunen",
+        current.kobunen || "",
+        genjiCh
+      )
+    : "");
     return {
       desc: stripHtml(descRaw),
       gendaibun: stripHtml(gendaibunRaw),
@@ -495,13 +524,13 @@ export function useEmakiSceneCommentary({
         )
       );
     }
-    if (locale === "fr") {
+    if (locale && locale !== "ja" && locale !== "en" && locale !== "zh-Hans") {
       return (
         ChaptersTitle(
           titleen,
           title,
           current.chapter,
-          "title_fr",
+          `title_${locale}`,
           current.genji_chapter,
           panelsArg
         ) ||

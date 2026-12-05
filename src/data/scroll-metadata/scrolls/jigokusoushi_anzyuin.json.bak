@@ -1,0 +1,142 @@
+{
+  "id": 99,
+  "title": "地獄草紙（安住院本）",
+  "titleen": "jigokusoushi_anzyuin",
+  "author": "",
+  "authoren": "",
+  "edition": "安住院本",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/jigokusoushi_anzyuin_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "平安",
+  "eraen": "heiann",
+  "desc": "東京国立博物館所蔵の安住院本『地獄草紙』。叫喚地獄の諸別所における過酷な責め苦を描いた絵巻物。",
+  "descen": "An-ju-in text of Jigoku Soshi (Paper of Hells), preserved at the Tokyo National Museum.",
+  "readMore": false,
+  "type": "絵巻",
+  "typeen": "emaki",
+  "keyword": [
+    {
+      "name": "地獄",
+      "id": "jigoku",
+      "slug": "jigoku",
+      "name_zh": "地狱"
+    },
+    {
+      "name": "地獄草紙",
+      "id": "jigokusoushi",
+      "slug": "jigokusoushi",
+      "name_zh": "地狱草纸"
+    },
+    {
+      "name": "仏教美術",
+      "id": "buddhism",
+      "slug": "buddhism",
+      "name_zh": "佛教"
+    }
+  ],
+  "kotobagaki": true,
+  "sceneText": false,
+  "favorite": false,
+  "sourceImageUrl": "https://colbase.nich.go.jp/collection_items/tnm/A-10942?locale=ja",
+  "sourceImage": "地獄草紙（ColBase）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "書籍",
+      "url": "https://rb.gy/r3nghf",
+      "title": "『餓鬼草紙 地獄草紙 病草紙 九相詩絵巻』（日本絵巻大成7 中央公論社）"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__01.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__01",
+      "srcHeight": "1080",
+      "srcWidth": "1524"
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__02.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__02",
+      "srcHeight": 1080,
+      "srcWidth": 775
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__01.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__01",
+      "srcHeight": "1080",
+      "srcWidth": "1279"
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__02.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__02",
+      "srcHeight": 1080,
+      "srcWidth": 1103
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__01.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__01",
+      "srcHeight": "1080",
+      "srcWidth": "1374"
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__02.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__02",
+      "srcHeight": 1080,
+      "srcWidth": 1103
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__01.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__01",
+      "srcHeight": "1080",
+      "srcWidth": "1909"
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__02.jpg",
+      "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__02",
+      "srcHeight": 1080,
+      "srcWidth": 1561
+    }
+  ],
+  "title_zh": "地狱草纸（安住院本）",
+  "desc_zh": "Jigoku Soshi（地狱纸）的 An-ju-in 文本，保存在东京国立博物馆。",
+  "author_zh": "不详",
+  "era_zh": "平安",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "地狱搜士 (ColBase)",
+  "sourceAuthor_zh": "地狱搜士 (ColBase)",
+  "publishedAt": "2026-12-04",
+  "title_fr": "Jigoku-zōshi (Rouleau des Enfers, version Anjū-in)",
+  "desc_fr": "Version d'Anjū-in du Jigoku-zōshi (Rouleau des Enfers), conservée au Musée national de Tokyo, illustrant les impitoyables supplices des différents compartiments de l'Enfer des Hurlements (Kyōkan Jigoku).",
+  "era_fr": "Heian",
+  "type_fr": "Emaki",
+  "sourceImage_fr": "Jigoku-zōshi (ColBase)"
+}

@@ -2,7 +2,7 @@
 module.exports = {
   i18n: {
     defaultLocale: "en",
-    locales: ["ja", "en", "zh-Hans", "fr"],
+    locales: ["ja", "en", "zh-Hans", "fr", "es"],
   },
   localePath:
     typeof window === "undefined"

@@ -88,7 +88,9 @@
           "x": 62,
           "y": 35.7,
           "nameen": "Kanjin-zumo Wrestling and Teahouse",
-          "name_zh": "观神相扑和茶馆"
+          "name_zh": "观神相扑和茶馆",
+          "name_es": "Lucha de sumo benéfica (kanjin-zumō) y casa de té",
+          "name_fr": "Sumo de bienfaisance (kanjin-zumō) et maison de thé près du pont Gojō"
         }
       ]
     },
@@ -125,7 +127,9 @@
           "x": 77.6,
           "y": 73,
           "nameen": "Gojo Bridge and Barber Shop",
-          "name_zh": "五条桥和理发店"
+          "name_zh": "五条桥和理发店",
+          "name_es": "Puente Gojō y barbería",
+          "name_fr": "Grand pont de Gojō et échoppe de barbier à son extrémité ouest"
         },
         {
           "id": "kiyomizu-dera",
@@ -133,7 +137,9 @@
           "x": 55.1,
           "y": 15.1,
           "nameen": "Kiyomizu-dera Temple",
-          "name_zh": "清水寺"
+          "name_zh": "清水寺",
+          "name_es": "Templo Kiyomizu-dera",
+          "name_fr": "Temple Kiyomizu-dera"
         },
         {
           "id": "teramachi-armor-shops",
@@ -141,7 +147,9 @@
           "x": 30.2,
           "y": 68.8,
           "nameen": "Sword Polisher and Armor Shop on Teramachi Street",
-          "name_zh": "寺町街上的磨剑店和盔甲店"
+          "name_zh": "寺町街上的磨剑店和盔甲店",
+          "name_es": "Pulidor de espadas y armería en la calle Teramachi",
+          "name_fr": "Polisseurs de sabres et armuriers de la rue Teramachi-dōri"
         }
       ]
     },
@@ -178,7 +186,9 @@
           "x": 7.3,
           "y": 35.9,
           "nameen": "Yasaka Shrine (Gion Shrine)",
-          "name_zh": "八坂神社（只园神社）"
+          "name_zh": "八坂神社（只园神社）",
+          "name_es": "Santuario Yasaka (Santuario de Gion)",
+          "name_fr": "Sanctuaire Yasaka (sanctuaire de Gion)"
         }
       ]
     },
@@ -215,7 +225,9 @@
           "x": 31.4,
           "y": 28.8,
           "nameen": "Seigan-ji Temple",
-          "name_zh": "青岩寺"
+          "name_zh": "青岩寺",
+          "name_es": "Templo Seigan-ji",
+          "name_fr": "Temple Seigan-ji"
         },
         {
           "id": "nanban-oharame-monkey-trainer",
@@ -223,7 +235,9 @@
           "x": 23.5,
           "y": 87.2,
           "nameen": "Nanban Visitors, Oharame, and Monkey Trainer",
-          "name_zh": "南蛮游客、大原目、驯猴师"
+          "name_zh": "南蛮游客、大原目、驯猴师",
+          "name_es": "Visitantes nanban, vendedoras oharame y domador de monos",
+          "name_fr": "Marchands européens (Nanban), femmes d'Ōhara et montreur de singe"
         }
       ]
     },
@@ -260,7 +274,9 @@
           "x": 72.7,
           "y": 72.8,
           "nameen": "Artisan Shops and Townspeople",
-          "name_zh": "工匠商店和城镇居民"
+          "name_zh": "工匠商店和城镇居民",
+          "name_es": "Talleres artesanales y habitantes de la ciudad",
+          "name_fr": "Boutiques d'artisans et animation des citadins (machishū)"
         }
       ]
     },
@@ -297,7 +313,9 @@
           "x": 41.3,
           "y": 37,
           "nameen": "Cherry Blossom Viewing at the Imperial Palace (Shishinden)",
-          "name_zh": "皇居（紫心殿）赏花"
+          "name_zh": "皇居（紫心殿）赏花",
+          "name_es": "Contemplación de cerezos en flor en el Palacio Imperial (Shishinden)",
+          "name_fr": "Contemplation raffinée des cerisiers en fleurs au pavillon Shishinden du Palais impérial"
         }
       ]
     },
@@ -326,5 +344,7 @@
   "author_fr": "Kanō Takanobu",
   "era_fr": "Edo",
   "type_fr": "Byōbu",
-  "sourceImage_fr": "Paravents Rakuchū-rakugai-zu (version de Fukuoka)"
+  "sourceImage_fr": "Paravents Rakuchū-rakugai-zu (version de Fukuoka)",
+  "title_es": "Biombos Rakuchū-rakugai-zu (Escenas dentro y fuera de la capital, versión Fukuoka)",
+  "desc_es": "Par de biombos de seis hojas (Bien Cultural Importante, anteriormente en la colección de la familia Kuroda) que retrata el paisaje urbano y los alrededores de Kioto desde el período Momoyama hasta principios del período Edo (alrededor de mediados de la era Keichō), atribuido a Kanō Takanobu. El biombo derecho captura el puente Gojō, la calle Teramachi, Kiyomizu-dera y el santuario de Gion, mientras que el biombo izquierdo abarca la calle Muromachi, el templo Seigan-ji y el Palacio Imperial de Kioto. Destaca por sus animadas escenas costumbristas de habitantes, comerciantes y visitantes nanban (portugueses y africanos)."
 }

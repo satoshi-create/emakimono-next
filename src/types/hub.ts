@@ -21,6 +21,8 @@ export interface HubPageConfig {
   titleZh?: string;
   /** フランス語タイトル */
   titleFr?: string;
+  /** スペイン語タイトル */
+  titleEs?: string;
   /** 日本語説明文 */
   descriptionJa: string;
   /** 英語説明文 */
@@ -29,6 +31,8 @@ export interface HubPageConfig {
   descriptionZh?: string;
   /** フランス語説明文 */
   descriptionFr?: string;
+  /** スペイン語説明文 */
+  descriptionEs?: string;
   /** 検索・マッチング用キーワード配列 */
   keywords: string[];
   /** 対象種別スラッグ配列 */

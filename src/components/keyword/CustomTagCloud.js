@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import { useState } from "react";
 import { TagCloud } from "react-tagcloud";
 // import { useRouter } from 'next/router';
@@ -133,13 +134,9 @@ const CustomTagCloud = ({ tags, emakiPage, compact }) => {
             margin: "5px",
           }}
         >
-          {locale === "zh-Hans"
-            ? tag.name_zh || tag.name || tag.id
-            : locale === "fr"
-              ? tag.name_fr || tag.id || tag.name
-              : locale === "en"
-                ? tag.id
-                : tag.name}
+          {locale === "ja"
+            ? tag.name
+            : getLocalizedField(tag, "name", locale) || tag.id || tag.name}
         </a>
       </Link>
     );
@@ -174,7 +171,7 @@ const CustomTagCloud = ({ tags, emakiPage, compact }) => {
                   ? "查看全部关键词"
                   : locale === "en"
                     ? "View All Keywords	"
-                    : "キーワード一覧を見る"}
+                    : locale === "es" ? "Ver todas las palabras clave" : locale === "fr" ? "Voir tous les mots-clés" : locale === "zh-Hans" ? "查看全部关键词" : locale === "ja" ? "キーワード一覧を見る" : "View all keywords"}
               </Button>
             </ChakraLink>
           </Link>

@@ -12,7 +12,7 @@
   "video": "",
   "era": "鎌倉",
   "eraen": "kamakura",
-  "desc": "",
+  "desc": "鎌倉時代末期に制作されたとされる絵巻物。朝廷から所領を賜ったものの、現地は荒れ果てて年貢も上がらず窮乏する貧しい絵師の悲哀と、芸道への誇りをユーモアとペーソスを交えて描く。",
   "descen": "Eshi no Sōshi (Illustrated Tale of a Painter) is a Kamakura-period emakimono depicting the humorous yet poignant rise and fall of a poor court painter who is granted an estate that yields no income.",
   "readMore": false,
   "type": "絵巻",
@@ -219,5 +219,8 @@
   "author_fr": "Fujiwara no Nobuzane (copie de Ryokueisai Michi)",
   "era_fr": "Kamakura",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Eshi no Sōshi (Musée national de Tokyo)"
+  "sourceImage_fr": "Eshi no Sōshi (Musée national de Tokyo)",
+  "title_es": "Eshi no Sōshi (Historia ilustrada de un pintor)",
+  "desc_es": "Eshi no Sōshi (Historia ilustrada de un pintor) es un emakimono del período Kamakura que narra con humor y melancolía el ascenso y caída de un pobre pintor de la corte al que se le concede una finca que no produce ingresos.",
+  "desc_fr": "Rouleau illustré de la fin de l'époque de Kamakura relatant avec humour et émotion la détresse d'un peintre pauvre dont le domaine accordé par la cour s'avère stérile, ainsi que sa fierté envers son art."
 }

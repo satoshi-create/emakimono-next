@@ -3,8 +3,7 @@ import path from "path";
 
 import nextI18NextConfig from "../../../next-i18next.config.js";
 import { HUB_PAGES } from "@/data/hubPages";
-import { ja as timelineDetailJa, en as timelineDetailEn } from "@/data/chronology/emakiTimeline";
-import { ja as timelineSimpleJa, en as timelineSimpleEn } from "@/data/chronology/emakiTimelineSimple";
+import { TIMELINE_SIMPLE_BY_LOCALE } from "@/data/chronology/emakiTimelineSimple";
 import {
   getFaqMeta,
   getGuideSections,
@@ -107,6 +106,20 @@ const SAME_AS_EN_EXACT = new Set([
   "Wikimedia Commons",
   "({{count}})",
   "#{{order}}",
+  "#{{rank}}",
+  "CC0 1.0 Universal",
+  "No",
+  "Adaptation",
+  "Attribution",
+  "Sections",
+  "Site",
+  "Impermanence",
+  "Culture",
+  "Service",
+  "Kyoto",
+  "Question {{current}} / {{total}}",
+  "{{month}} {{year}}",
+  "Phase {{stage}}",
   "◯",
   "✕",
   "—",
@@ -115,6 +128,9 @@ const SAME_AS_EN_EXACT = new Set([
 
 const SAME_AS_EN_KEY_PATTERNS = [
   /En$/,
+  /^languageSwitcher\.[^.]+\.ariaLabel$/,
+  /^footer\.copyright$/,
+  /^mangaRoots\.hellModern$/,
   /^copyright\.sections\.cc\.conditions\[\d+\]\.code$/,
   /^copyright\.sections\.cc\.rows\[\d+\]\.name$/,
   /^copyright\.sections\.sources\.links\[\d+\]\.name$/,
@@ -520,42 +536,30 @@ function buildHubCoverage(locales, defaultLocale) {
 }
 
 function buildTimelineCoverage(locales, defaultLocale) {
+  const nativeLocales = {};
+  const rowCounts = {};
+  for (const locale of locales) {
+    const list = TIMELINE_SIMPLE_BY_LOCALE[locale];
+    const count = Array.isArray(list) ? list.length : 0;
+    nativeLocales[locale] = count > 0;
+    rowCounts[locale] = count;
+  }
+
   const datasets = [
-    {
-      id: "emakiTimeline",
-      label: "詳細年表 (emakiTimeline.js)",
-      nativeLocales: {
-        ja: timelineDetailJa.length > 0,
-        en: timelineDetailEn.length > 0,
-      },
-      rowCounts: {
-        ja: timelineDetailJa.length,
-        en: timelineDetailEn.length,
-      },
-      fallbackNote:
-        "en は空配列のためページ側で ja にフォールバック。zh-Hans / fr も ja 想定。",
-    },
     {
       id: "emakiTimelineSimple",
       label: "簡易年表 (emakiTimelineSimple.js)",
-      nativeLocales: {
-        ja: timelineSimpleJa.length > 0,
-        en: timelineSimpleEn.length > 0,
-      },
-      rowCounts: {
-        ja: timelineSimpleJa.length,
-        en: timelineSimpleEn.length,
-      },
-      fallbackNote: "zh-Hans / fr は未整備のため ja フォールバック想定。",
+      nativeLocales,
+      rowCounts,
+      fallbackNote: "詳細年表 (emakiTimeline.js) はローカル参照用のため公開UI・集計から除外。",
     },
   ];
 
   const perLocale = locales.map((locale) => {
-    const detailNative = datasets[0].nativeLocales[locale] ?? false;
-    const simpleNative = datasets[1].nativeLocales[locale] ?? false;
+    const simpleNative = nativeLocales[locale] ?? false;
     return {
       locale,
-      emakiTimeline: detailNative ? "native" : "ja-fallback",
+      emakiTimeline: "hidden",
       emakiTimelineSimple: simpleNative ? "native" : "ja-fallback",
     };
   });
@@ -653,7 +657,9 @@ function buildScrollTextsCoverage(localeDefs, emakiMetadataList) {
       let translatedScenes = 0;
       for (const scene of scenes) {
         const { title, desc } = getSceneTitleDesc(scene, def.code);
-        if (title && desc) translatedScenes += 1;
+        const jaBase = getSceneTitleDesc(scene, "ja");
+        const requiresDesc = Boolean(jaBase.desc);
+        if (title && (!requiresDesc || desc)) translatedScenes += 1;
       }
       const isComplete =
         totalScenes === 0 ? false : translatedScenes === totalScenes;

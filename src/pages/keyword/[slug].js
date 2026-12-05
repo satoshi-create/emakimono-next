@@ -1,3 +1,4 @@
+import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Head from "@/components/meta/Meta";
@@ -11,16 +12,7 @@ import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 function resolveKeywordDisplayName({ locale, name, nameen, name_zh, name_fr }) {
-  if (locale === "zh-Hans") {
-    return name_zh || name || nameen || "";
-  }
-  if (locale === "fr") {
-    return name_fr || nameen || name || "";
-  }
-  if (locale === "en") {
-    return nameen || name || "";
-  }
-  return name || nameen || "";
+  return getLocalizedField({ name, nameen, name_zh, name_fr }, "name", locale) || nameen || name || "";
 }
 
 const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
@@ -36,16 +28,7 @@ const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
   const count = posts?.length ?? 0;
   const sampleItems = (posts ?? []).slice(0, 4);
   const sampleTitles = sampleItems
-    .map((item) => {
-      if (locale === "en") return item.titleen || item.title;
-      if (locale === "zh-Hans") {
-        return item.title_zh || item.title || item.titleen;
-      }
-      if (locale === "fr") {
-        return item.title_fr || item.titleen || item.title;
-      }
-      return item.title || item.titleen;
-    })
+    .map((item) => emakiDisplayTitle(item, locale))
     .filter(Boolean)
     .join(locale === "en" ? ", " : locale === "zh-Hans" ? "、" : "・");
 

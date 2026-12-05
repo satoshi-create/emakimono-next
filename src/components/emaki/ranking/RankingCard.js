@@ -27,13 +27,16 @@ function rankingEraLabel(item, locale, { withPeriod = true } = {}) {
     const en = eraNameEn(item.eraen);
     return withPeriod ? `${en} period` : en;
   }
+  if (locale === "ja") {
+    return withPeriod ? `${item.era}時代` : item.era;
+  }
   if (locale === "zh-Hans") {
     return item.era_zh || `${item.era}时代`;
   }
-  if (locale === "fr") {
-    return item.era_fr || `${eraNameEn(item.eraen)} period`;
-  }
-  return withPeriod ? `${item.era}時代` : item.era;
+  const key = `era_${locale}`;
+  if (item[key]) return item[key];
+  const en = eraNameEn(item.eraen);
+  return withPeriod ? `${en} period` : en;
 }
 
 /* ─── メダルカラー ─── */
@@ -412,13 +415,11 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
                   color: "white",
                 }}
               >
-                {locale === "en"
-                  ? eraNameEn(eraen)
+                {locale === "ja"
+                  ? `${era}時代`
                   : locale === "zh-Hans"
                     ? `${era}时代`
-                    : locale === "fr"
-                      ? `${eraNameEn(eraen)} period`
-                      : `${era}時代`}
+                    : `${eraNameEn(eraen)} period`}
               </Tag>
             </WrapItem>
           );
@@ -427,7 +428,7 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
 
       {filteredData.length === 0 ? (
         <Text textAlign="center" color="gray.400" py={10}>
-          {locale === "en" ? "No data" : "データがありません"}
+          {locale === "ja" ? "データがありません" : locale === "es" ? "Sin datos" : "No data"}
         </Text>
       ) : (
         <>

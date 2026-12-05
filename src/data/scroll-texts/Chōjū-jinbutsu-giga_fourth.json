@@ -17,7 +17,9 @@
     "title_zh": "侏儒们的逃亡剧",
     "desc_zh": "侏儒据中国古代文献，谓周代自南方贡献之矮小人群，《山海经》等亦有记。丁卷特征为仅人物出场，此段直绘围绕他们的滑稽轶闻，捕捉对外貌差异的好奇与由此生的笑。",
     "title_fr": "L'évasion des nains",
-    "desc_fr": "Inspirée des récits classiques sur les peuples de petite taille mentionnés dans le Shanhaijing, cette scène croque avec verve une escapade pleine de rebondissements."
+    "desc_fr": "Inspirée des récits classiques sur les peuples de petite taille mentionnés dans le Shanhaijing, cette scène croque avec verve une escapade pleine de rebondissements.",
+    "title_es": "La huida de los enanos de su cautiverio",
+    "desc_es": "Según textos clásicos chinos como el Shanhaijing, los enanos eran llevados como tributo desde tierras del sur a la corte Zhou. Este volumen presenta únicamente figuras humanas, y esta escena relata tal cual las anécdotas humorísticas sobre ellos, jugando con la curiosidad ante la diferencia física y la risa que suscita."
   },
   {
     "chapter": "2",
@@ -37,7 +39,9 @@
     "title_zh": "神秘的验力比试",
     "desc_zh": "丁卷再现丙卷所见的验力主题。魔术、咒术胜负常见于寺社缘起，其趣味跨越语言文化。反复描绘此类场面，亦显绘卷娱乐性。",
     "title_fr": "Le concours sacré de prouesses mystiques",
-    "desc_fr": "Les joutes d'illusionnisme et de pouvoirs ésotériques, thème récurrent des chroniques de temples, sont ici rendues avec un sens aigu du divertissement."
+    "desc_fr": "Les joutes d'illusionnisme et de pouvoirs ésotériques, thème récurrent des chroniques de temples, sont ici rendues avec un sens aigu du divertissement.",
+    "title_es": "El concurso sagrado de proezas místicas",
+    "desc_es": "El tema de la contienda mística regresa en este volumen. Los duelos de magia y hechicería aparecen con frecuencia en leyendas y relatos de templos, y su atractivo trascendía fronteras lingüísticas y culturales. La repetición de tales episodios atestigua el carácter orientado al entretenimiento del rollo."
   },
   {
     "chapter": "3",
@@ -57,7 +61,9 @@
     "title_zh": "因缘于供养的亲属",
     "desc_zh": "供养为祈愿亡者冥福之佛事，有年忌、盂兰盆诸形。绘卷描人聚于供养，以真挚身姿诉说生死。可感佛教与日常紧密交织的时代空气。",
     "title_fr": "Les fidèles réunis pour les rites commémoratifs",
-    "desc_fr": "Rassemblement autour d'un office bouddhique pour le repos des défunts, reflétant la place centrale des rites dans la vie quotidienne médiévale."
+    "desc_fr": "Rassemblement autour d'un office bouddhique pour le repos des défunts, reflétant la place centrale des rites dans la vie quotidienne médiévale.",
+    "title_es": "Los benefactores espirituales unidos en devociones conmemorativas",
+    "desc_es": "Los ritos conmemorativos, servicios budistas para rogar por el descanso de los difuntos, adoptaban diversas formas, desde ceremonias anuales hasta el festival Obon. El rollo muestra a personas reunidas para estos ritos, narrando historias de vida y muerte mediante sus figuras devotas y transmitiendo una época en que el budismo estaba estrechamente tejido en la vida cotidiana."
   },
   {
     "chapter": "4",
@@ -77,7 +83,9 @@
     "title_zh": "流镝马——神圣的骑射仪式",
     "desc_zh": "流镝马为驰马射靶之神事，镰仓武士加以发展，今仍各地神社祭典传承。绘卷中的流镝马象征武士兼擅马术与弓术之技量。",
     "title_fr": "Le yabusame, rituel sacré du tir à l'arc monté",
-    "desc_fr": "Discipline martiale et rituelle développée par les guerriers de Kamakura consistant à atteindre des cibles depuis un cheval lancé au galop."
+    "desc_fr": "Discipline martiale et rituelle développée par les guerriers de Kamakura consistant à atteindre des cibles depuis un cheval lancé au galop.",
+    "title_es": "Yabusame: El sagrado ritual del tiro con arco a caballo",
+    "desc_es": "El yabusame, el rito de disparar flechas a blancos desde un caballo al galope, fue desarrollado por los guerreros en el período Kamakura y pervive hoy en festivales de santuarios por todo Japón. En el rollo simboliza la destreza en el tiro con arco montado que se esperaba que dominaran los guerreros."
   },
   {
     "chapter": "5",
@@ -97,7 +105,9 @@
     "title_zh": "田乐——祝五谷丰穰之舞",
     "desc_zh": "田乐于插秧时节祈愿五谷丰登，腰悬太鼓而舞。镰仓时达狂热，贵族亦来观，文献有载。舞者身姿蕴含祭之昂扬与祝福之情。",
     "title_fr": "Le dengaku, danse célébrant l'abondance des récoltes",
-    "desc_fr": "Danse agraire exécutée au son des tambours portés à la taille lors du repiquage du riz, qui soulevait l'enthousiasme du peuple comme de la cour."
+    "desc_fr": "Danse agraire exécutée au son des tambours portés à la taille lors du repiquage du riz, qui soulevait l'enthousiasme du peuple comme de la cour.",
+    "title_es": "Dengaku: Los ritos agrícolas de danza celebratoria",
+    "desc_es": "El dengaku era una representación ofrecida durante la temporada de siembra para rogar por cosechas abundantes, bailada por intérpretes que llevaban tambores sujetos a la cintura. Su popularidad alcanzó su apogeo en el período Kamakura, cuando incluso los aristócratas acudían a contemplarlo. Los bailarines rebosan entusiasmo festivo y espíritu de bendición."
   },
   {
     "chapter": "6",
@@ -117,7 +127,9 @@
     "title_zh": "蹴鞠——优雅的球戏",
     "desc_zh": "毬打即蹴鞠，贵族所爱，竞争久颠不落。重礼法与精神性，后亦传武家。蹴鞠者传达贵族文化的闲适与美学。",
     "title_fr": "Le kemari, art élégant du jeu de balle",
-    "desc_fr": "Divertissement raffiné de la noblesse où les joueurs se passent un ballon de cuir du pied sans le laisser toucher terre."
+    "desc_fr": "Divertissement raffiné de la noblesse où les joueurs se passent un ballon de cuir du pied sans le laisser toucher terre.",
+    "title_es": "Kemari: El elegante arte de golpear la pelota",
+    "desc_es": "El kemari, elegante pasatiempo consistente en mantener una pelota en el aire entre un círculo de jugadores, era apreciado por la nobleza y valorado por su etiqueta y espíritu. Más tarde se difundió también entre la clase guerrera. Su juego transmite el ocio y la estética de la cultura aristocrática."
   },
   {
     "chapter": "7",
@@ -136,7 +148,9 @@
     "title_zh": "木遣——合于韵律的担歌",
     "desc_zh": "木遣为搬运巨木时统一步调所唱劳作歌，整齐号令有助集力。今仍于工地、祭典传唱，为日本劳作歌代表。",
     "title_fr": "Le kiyari, chants rythmés des transporteurs de bois",
-    "desc_fr": "Chants de travail cadencés permettant aux ouvriers de synchroniser leurs efforts pour déplacer d'imposantes pièces de charpente."
+    "desc_fr": "Chants de travail cadencés permettant aux ouvriers de synchroniser leurs efforts pour déplacer d'imposantes pièces de charpente.",
+    "title_es": "Kiyari: Los cantos rítmicos de los transportadores de madera",
+    "desc_es": "Los kiyari son cantos de trabajo entonados para sincronizar el arrastre de pesados maderos. Los cantos coordinados ayudaban a los portadores a ejercer fuerza al unísono. El kiyari pervive hoy en obras de construcción y festivales, convirtiéndose en un clásico de la música laboral japonesa."
   },
   {
     "chapter": "8",
@@ -156,7 +170,9 @@
     "title_zh": "公卿们的议政之座",
     "desc_zh": "此段直绘贵族会议。公卿论辩讽刺受仪礼与位阶束缚的宫廷社会一面。以政治为笑的对象，窥见权威内核。",
     "title_fr": "L'assemblée délibérante des hauts dignitaires",
-    "desc_fr": "Satire subtile d'une séance de conseil nobiliaire, dévoilant avec humour les conventions et la solennité de la cour."
+    "desc_fr": "Satire subtile d'une séance de conseil nobiliaire, dévoilant avec humour les conventions et la solennité de la cour.",
+    "title_es": "La noble corte reunida para deliberar",
+    "desc_es": "Esta escena retrata a nobles en una asamblea de debate. Los cortesanos que discuten satirizan una sociedad cortesana atada al ritual y al rango. Al convertir la política en objeto de risa, el rollo ofrece una mirada al interior mismo de la autoridad."
   },
   {
     "chapter": "9",
@@ -176,7 +192,9 @@
     "title_zh": "印地打——神事之投石攻防",
     "desc_zh": "印地打为互投石块模拟战之神事，于寺社祭礼举行。以笠盾接石之举止保存古代战法之形。危险而神圣，此奇戏留存于绘卷。",
     "title_fr": "L'injiuchi, bataille rituelle de jets de pierres",
-    "desc_fr": "Jeu guerrier exécuté lors des fêtes de sanctuaires où les participants parent les projectiles à l'aide de chapeaux tressés et de boucliers."
+    "desc_fr": "Jeu guerrier exécuté lors des fêtes de sanctuaires où les participants parent les projectiles à l'aide de chapeaux tressés et de boucliers.",
+    "title_es": "Injiuchi: El juego ceremonial de lanzamiento de piedras",
+    "desc_es": "El injiuchi es un juego ritual que imita el combate mediante el lanzamiento de piedras, celebrado en festivales de templos y santuarios. Detener las piedras con sombreros de paja y escudos conserva la forma de la guerra antigua. Este juego extraño pero sagrado, peligroso y cargado de significado, queda preservado en el rollo."
   },
   {
     "chapter": "10",
@@ -196,6 +214,8 @@
     "title_zh": "大臣向天子贺岁",
     "desc_zh": "新年贺岁为宫中要礼之一，群臣向天子祝贺。此段描其庄严场面。描绘国家最高仪式，既生权威之尊严，亦生观者目光之距离感。",
     "title_fr": "L'hommage solennel du ministre à l'empereur au Nouvel An",
-    "desc_fr": "Évocation de la grande cérémonie des vœux impériaux du Nouvel An, alliant majesté protocolaire et regard distancié de l'artiste."
+    "desc_fr": "Évocation de la grande cérémonie des vœux impériaux du Nouvel An, alliant majesté protocolaire et regard distancié de l'artiste.",
+    "title_es": "El homenaje solemne de Año Nuevo del ministro al emperador",
+    "desc_es": "La audiencia de Año Nuevo era una de las ceremonias cortesanas más importantes, en la que todos los funcionarios presentaban sus felicitaciones al emperador. Aquí el rollo retrata fielmente esa solemne escena. Recrear el rito nacional supremo genera tanto la dignidad de la autoridad como el distanciamiento de la mirada del espectador."
   }
 ]

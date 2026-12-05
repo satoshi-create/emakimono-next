@@ -10,7 +10,9 @@
     "descen": "Suburban scenery outside the Northern Song capital of Bianjing in early spring. Beneath budding willow trees, a caravan of donkeys laden with charcoal and a procession returning from Qingming tomb-sweeping make their way toward the city.",
     "desc_zh": "早春都城汴京（开封）郊外的田园风光。新绿初绽的柳林之下，驮炭的毛驴商队与清明扫墓归来的轿马一行正朝着城门方向行进。",
     "title_fr": "Scène 1 : Le printemps en banlieue et le cortège de Qingming",
-    "desc_fr": "Paysage de banlieue aux abords de Bianjing (Kaifeng) au début du printemps. Sous les saules bourgeonnants, une caravane d'ânes chargés de charbon de bois et un cortège revenant de l'entretien des tombes lors de la fête de Qingming cheminent vers la capitale."
+    "desc_fr": "Paysage de banlieue aux abords de Bianjing (Kaifeng) au début du printemps. Sous les saules bourgeonnants, une caravane d'ânes chargés de charbon de bois et un cortège revenant de l'entretien des tombes lors de la fête de Qingming cheminent vers la capitale.",
+    "title_es": "Escena 1: Primavera suburbana y cortejo",
+    "desc_es": "Paisaje suburbano a las afueras de la capital Song del Norte, Bianjing, a comienzos de la primavera. Bajo sauces en brote, una caravana de asnos cargados de carbón vegetal y una comitiva que regresa de limpiar las tumbas durante el festival Qingming avanzan hacia la ciudad."
   },
   {
     "chapter": "2",
@@ -23,7 +25,9 @@
     "descen": "Along the docks of the Bian River, large grain transport boats moor by the bank while laborers unload cargo and travelers rest at riverside teahouses.",
     "desc_zh": "大运河汴河沿岸的繁忙码头。河畔停泊着满载粮食的大型漕船，脚夫们正喊着号子卸货搬运，岸边茶肆酒楼内坐满了歇脚的商旅。",
     "title_fr": "Scène 2 : Les quais de la rivière Bian et les barges à grains",
-    "desc_fr": "Abords des débarcadères de la rivière Bian, artère du Grand Canal : de grandes barges de transport de céréales sont amarrées le long de la berge tandis que des débardeurs s'affairent au déchargement et que des voyageurs se reposent dans les maisons de thé riveraines."
+    "desc_fr": "Abords des débarcadères de la rivière Bian, artère du Grand Canal : de grandes barges de transport de céréales sont amarrées le long de la berge tandis que des débardeurs s'affairent au déchargement et que des voyageurs se reposent dans les maisons de thé riveraines.",
+    "title_es": "Escena 2: El río Bian y los barcos de grano",
+    "desc_es": "A lo largo de los muelles del río Bian, grandes embarcaciones de transporte de cereales amarran junto a la orilla mientras los estibadores descargan mercancías y los viajeros descansan en las casas de té ribereñas."
   },
   {
     "chapter": "3",
@@ -36,7 +40,9 @@
     "descen": "The dramatic climax of the scroll at the arched wooden Rainbow Bridge: crewmen scramble to lower a boat's mast to pass safely under the span as crowds of onlookers and merchants pack the bridge above.",
     "desc_zh": "全卷最扣人心弦的高潮——木拱“虹桥”。急流中一艘大船正紧急放倒桅杆准备穿桥而过，船夫与桥上围观呼喊的百姓、摊贩交织成一片沸腾的市井奇观。",
     "title_fr": "Scène 3 : L'apogée dramatique du Pont Arc-en-Ciel",
-    "desc_fr": "Point culminant de l'œuvre au célèbre Pont Arc-en-Ciel (Hongqiao), pont de bois en arche : l'équipage d'un grand navire entraîné par le courant s'affaire à abattre le mât pour franchir l'arche sans encombre, sous les cris d'une foule dense de badauds et de marchands massés sur le tablier."
+    "desc_fr": "Point culminant de l'œuvre au célèbre Pont Arc-en-Ciel (Hongqiao), pont de bois en arche : l'équipage d'un grand navire entraîné par le courant s'affaire à abattre le mât pour franchir l'arche sans encombre, sous les cris d'une foule dense de badauds et de marchands massés sur le tablier.",
+    "title_es": "Escena 3: El Puente Arcoíris",
+    "desc_es": "El dramático clímax del rollo en el puente arqueado de madera Puente Arcoíris: los tripulantes se afanan por abatir el mástil de un barco para cruzar con seguridad bajo el arco mientras multitudes de curiosos y mercaderes abarrotan el puente."
   },
   {
     "chapter": "4",
@@ -49,7 +55,9 @@
     "descen": "Passing through the towering city gate into the bustling commercial district, filled with a camel caravan, the grand Sun Yang Zhengdian tavern, fortune-tellers, and a street-side clinic.",
     "desc_zh": "穿过巍峨的城门楼，便是汴京最繁华的商业街区。来自西域的骆驼商队、高悬彩楼欢门的“孙羊正店”大酒楼、算命摊与赵太丞家医馆鳞次栉比。",
     "title_fr": "Scène 4 : La porte de la ville, les rues animées et la taverne",
-    "desc_fr": "Au-delà de l'imposante porte fortifiée s'étend le quartier commerçant de la capitale : une caravane de chameaux venue des régions occidentales, la grande taverne Sun Yang Zhengdian ornée de bannières, des devins et une officine médicale concentrent toute la vitalité urbaine."
+    "desc_fr": "Au-delà de l'imposante porte fortifiée s'étend le quartier commerçant de la capitale : une caravane de chameaux venue des régions occidentales, la grande taverne Sun Yang Zhengdian ornée de bannières, des devins et une officine médicale concentrent toute la vitalité urbaine.",
+    "title_es": "Escena 4: Puerta de la ciudad y calles bulliciosas",
+    "desc_es": "Al atravesar la imponente puerta fortificada hacia el animado distrito comercial, aparecen una caravana de camellos, la gran taberna Sun Yang Zhengdian, adivinos y una clínica callejera."
   },
   {
     "chapter": "5",
@@ -62,6 +70,8 @@
     "descen": "Deeper into the inner city streets, officials, merchants, and townspeople go about their daily routines before the scroll comes to a serene close.",
     "desc_zh": "深入城内街巷的日常百态。官府门前车水马龙，各类店铺林立，随着行人渐渐疏朗，整幅长卷在平和悠远的余韵中缓缓收尾。",
     "title_fr": "Scène 5 : Profondeur urbaine et épilogue",
-    "desc_fr": "Plus loin au cœur de la cité se poursuit la vie quotidienne : fonctionnaires devant les portails administratifs, marchands et citadins animent les rues avant que le rouleau ne s'achève dans une atmosphère apaisée."
+    "desc_fr": "Plus loin au cœur de la cité se poursuit la vie quotidienne : fonctionnaires devant les portails administratifs, marchands et citadins animent les rues avant que le rouleau ne s'achève dans une atmosphère apaisée.",
+    "title_es": "Escena 5: Vida en el interior de la ciudad",
+    "desc_es": "Más adentro en las calles urbanas, funcionarios, comerciantes y habitantes realizan sus quehaceres diarios antes de que el rollo llegue a un cierre sereno."
   }
 ]

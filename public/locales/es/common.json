@@ -1,0 +1,1063 @@
+{
+  "breadcrumbs": {
+    "home": "Inicio"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "Galería de {{name}}",
+    "typePageDesc": "Explora obras de {{name}} con desplazamiento horizontal.",
+    "eraGalleryTitle": "Rollos del período {{name}}",
+    "eraPageDesc": "Explora rollos ilustrados del período {{name}} con desplazamiento horizontal.",
+    "authorGalleryTitle": "Obras de {{name}}"
+  },
+  "search": "Buscar",
+  "source": "Fuente",
+  "sourceAttribution": {
+    "labelSource": "Fuente",
+    "labelLicense": "Licencia",
+    "labelModified": "Adaptación",
+    "colbaseSource": "Fuente: ColBase — Base de Datos Integrada de Colecciones de los Institutos Nacionales del Patrimonio Cultural",
+    "colbaseModified": "Creado mediante la modificación de imágenes de ColBase",
+    "britishMuseumSource": "Fuente: © The Trustees of the British Museum",
+    "britishMuseumLicense": "Licencia: CC BY-NC-SA 4.0",
+    "britishMuseumModified": "Adaptación: Redimensionada y convertida (p. ej., a WebP) a partir de la obra original. Compartida bajo licencia CC BY-NC-SA 4.0 para uso no comercial.",
+    "wikimediaSource": "Fuente: {{title}} ({{collection}}) — Foto: {{author}} / Wikimedia Commons",
+    "wikimediaLicense": "Licencia: CC0 1.0",
+    "wikimediaModified": "Adaptación: Redimensionada y convertida (p. ej., a WebP) a partir del archivo original.",
+    "byLicense": "Licencia: {{license}}",
+    "byModified": "Adaptación: Redimensionada y convertida (p. ej., a WebP) a partir de la obra original. Compartida bajo {{license}}.",
+    "genericSource": "Fuente: {{label}}",
+    "genericModified": "Creado mediante la modificación de imágenes de {{label}}",
+    "ndlSource": "Fuente: Colecciones Digitales de la Biblioteca Nacional de la Dieta de Japón ({{label}})",
+    "ndlModified": "Adaptado de imágenes de las Colecciones Digitales de la Biblioteca Nacional de la Dieta (redimensionadas / WebP, etc.). Utilizadas bajo disponibilidad en Internet: derechos de autor expirados.",
+    "badgeLabels": {
+      "colbase": "Condiciones de uso de NICH",
+      "ndl": "Condiciones de reproducción de NDL (dominio público)"
+    },
+    "badgeTitles": {
+      "cc0": "Uso libre para cualquier propósito, sin condiciones",
+      "cc": "Uso libre cumpliendo las condiciones (p. ej., atribución)",
+      "terms": "Siga las condiciones de uso de la institución depositaria"
+    },
+    "seeGuide": "Cómo leer los derechos de autor y licencias (/copyright)"
+  },
+  "viewer": {
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "showChapterTitles": "Mostrar títulos de capítulos",
+    "hideChapterTitles": "Ocultar títulos de capítulos",
+    "like": "Me gusta",
+    "unlike": "Quitar me gusta",
+    "liked": "Te gusta",
+    "likeEmaki": "Me gusta este rollo",
+    "likeScene": "Me gusta esta escena",
+    "likeSceneShort": "Escena",
+    "unlikeScene": "Quitar me gusta de esta escena",
+    "goToEnd": "Ir al final",
+    "goToStart": "Ir al inicio",
+    "howToView": "Cómo visualizar",
+    "stop": "Detener",
+    "stopAutoPlay": "Detener reproducción automática",
+    "autoPlay": "Reproducción automática",
+    "copied": "Copiado",
+    "copySceneUrl": "Copiar URL de esta escena",
+    "copySceneUrlShort": "Copiar enlace",
+    "enterFullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "viewImage": "Ver imagen",
+    "seeDetailsOfSection": "Ver detalles de esta sección",
+    "closeDetails": "Cerrar comentario",
+    "sectionList": "Secciones",
+    "seeMore": "Ver detalles",
+    "closeCommentaryBar": "Cerrar barra de comentarios",
+    "showCommentary": "Mostrar comentario",
+    "backToCommentary": "Volver al comentario",
+    "folkloreToggle": "Etiquetas folclóricas (vida cotidiana y herramientas)",
+    "folkloreToggleCount": "Etiquetas folclóricas ({{count}})",
+    "folkloreOverview": "Resumen",
+    "folklorePortalLink": "Ver detalles y comentarios en el Portal Ebiki →",
+    "folkloreClose": "Cerrar",
+    "folkloreListAria": "Etiquetas folclóricas (vida cotidiana y herramientas)",
+    "folkloreChipLabel": "Ebiki",
+    "currentSection": "Actual",
+    "textMode": {
+      "desc": "Comentario",
+      "gendaibun": "Moderno",
+      "kobun": "Clásico",
+      "label": "Tipo de texto",
+      "tansaku": "Explorar",
+      "sou": "Explorar"
+    },
+    "horizontalScrollHint": "Desplázate horizontalmente para navegar",
+    "verticalScrollHint": "Desplazamiento vertical: mueve el cursor fuera del rollo",
+    "fullscreeBtn": "Disfruta del rollo ilustrado en pantalla completa",
+    "zoomToggleIn": "Haz clic para acercar (o Ctrl + rueda / pellizcar)",
+    "zoomToggleOut": "Haz clic para restablecer al 100 % (o Ctrl + rueda / pellizcar)",
+    "zoomInTitle": "Acercar (Ctrl + rueda arriba)",
+    "zoomOutTitle": "Alejar (Ctrl + rueda abajo)",
+    "zoomResetTitle": "Restablecer zoom y salir",
+    "zoomWheelHint": "También puedes hacer zoom con Ctrl + rueda o pellizcando",
+    "devDeleteScroll": {
+      "label": "Dev: eliminar rollo 🗑",
+      "ariaLabel": "Dev: eliminar rollo",
+      "confirm": "Solo Dev: ¿Eliminar JSON local, imágenes y miniatura de “{{label}}” ({{titleen}})?",
+      "fail": "Error al eliminar",
+      "error": "Error al eliminar"
+    },
+    "spotEditDev": {
+      "toolbarAria": "Guardar todas las ediciones de puntos (JSON y TS de cuestionario)",
+      "modeSpot": "Edición de insignias de puntos",
+      "modeQuiz": "Edición de marcos de cuestionario",
+      "placeSpotToggle": "+ Clic para colocar punto ({{state}})",
+      "placeQuizToggle": "+ Clic para colocar marco de cuestionario ({{state}})",
+      "guideSpot": "Haz clic en el rollo donde quieras añadir un punto",
+      "guideQuiz": "Haz clic en el rollo y luego elige la pregunta (Q1–Qn) para colocar el marco",
+      "saveAll": "Guardar todo ({{count}})",
+      "discard": "Descartar cambios",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "Guardado (JSON y TS de cuestionario, {{count}} elementos)",
+      "saveFailed": "Error al guardar",
+      "saveFailedStatus": "Error al guardar ({{status}})",
+      "quizPickerAria": "Seleccionar pregunta del cuestionario",
+      "quizPickerHint": "Elige una pregunta para colocar",
+      "quizPlaced": "Colocado",
+      "quizUnplaced": "Sin colocar",
+      "cancel": "Cancelar",
+      "clearQuizFrame": "Eliminar marco (restablecer a sin colocar)",
+      "clearQuizFrameShort": "Eliminar",
+      "quizFrameBadge": "Q{{n}}"
+    }
+  },
+  "quiz": {
+    "fabLabel": "Cuestionario de observación (2 min)",
+    "resumeLabel": "Volver al cuestionario",
+    "title": "Cuestionario de observación",
+    "close": "Cerrar cuestionario",
+    "next": "Siguiente",
+    "seeResult": "Ver resultados",
+    "retry": "Intentar de nuevo",
+    "backToViewer": "Volver al visor",
+    "correct": "¡Correcto!",
+    "incorrect": "No del todo",
+    "scoreLabel": "{{score}} / {{total}} correctas",
+    "questionProgress": "Pregunta {{current}} / {{total}}",
+    "seeScene": "Ver esta escena",
+    "expandDocked": "Expandir",
+    "dockedAriaLabel": "Minitarjeta de explicación del cuestionario",
+    "exploreMore": "Explorar más rollos",
+    "hideFab": "Ocultar botón del cuestionario",
+    "showFab": "Mostrar botón del cuestionario de nuevo"
+  },
+  "help": {
+    "title": "Cómo visualizar el rollo",
+    "closeHelp": "Cerrar ayuda",
+    "swipeToScroll": "Desliza a la izquierda o derecha para desplazarte",
+    "useArrowKeys": "Usa las teclas de flecha para navegar",
+    "useArrowKeysAlso": "También puedes usar las teclas de flecha para navegar",
+    "useMouseWheel": "Usa la rueda del ratón para desplazarte horizontalmente",
+    "useScrollbar": "O usa la barra de desplazamiento horizontal",
+    "palmModeHint": "Agarra y arrastra el rollo para moverlo",
+    "fullscreenShortcut": "Pulsa F o haz doble clic para alternar pantalla completa",
+    "useZoom": "Haz zoom con Ctrl + rueda o pellizcando",
+    "fullGuide": "Guía completa de este sitio"
+  },
+  "header": {
+    "siteTitle": "Emakimono Viewer",
+    "feedback": "Envíanos tus comentarios"
+  },
+  "nav": {
+    "home": "Inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "languageSwitch": "Idioma",
+    "groupExplore": "Explorar",
+    "groupLearn": "Aprender",
+    "groupSite": "Sitio",
+    "contact": "Contacto",
+    "choujuHub": "Chōjū-jinbutsu-giga",
+    "kusouzuHub": "Galería de Kusōzu",
+    "hyakkiHub": "Hyakki Yagyō & Tsukumogami",
+    "rakuchuHub": "Rakuchū-rakugai-zu",
+    "mangaRoots": "Raíces del manga",
+    "items": {
+      "home": {
+        "label": "Inicio"
+      },
+      "emaki": {
+        "label": "Galería de emaki"
+      },
+      "byobu": {
+        "label": "Biombos byōbu"
+      },
+      "themeHubs": {
+        "label": "Centros temáticos"
+      },
+      "ranking": {
+        "label": "Clasificación"
+      },
+      "personalBoard": {
+        "label": "Tablero personal Polaroid"
+      },
+      "timeline": {
+        "label": "Cronología"
+      },
+      "about": {
+        "label": "Acerca de"
+      },
+      "guide": {
+        "label": "Guía"
+      },
+      "faq": {
+        "label": "Guía y preguntas frecuentes"
+      },
+      "copyright": {
+        "label": "Derechos de autor"
+      },
+      "privacy": {
+        "label": "Privacidad"
+      },
+      "terms": {
+        "label": "Términos"
+      },
+      "mangaRoots": {
+        "label": "Raíces del manga"
+      }
+    }
+  },
+  "home": {
+    "metaTitle": "Emakimono Viewer",
+    "metaDesc": "Contempla rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal: Chōjū-jinbutsu-giga, Rollos del Infierno, Rollos de los Espíritus Hambrientos, Kusōzu y más. Explora por tema.",
+    "themeSectionTitle": "Explorar por tema",
+    "latestSectionTitle": "Últimas obras",
+    "popularSectionTitle": "Emaki populares",
+    "popularMoreLink": "Ver más emaki populares",
+    "latestNewBadge": "NEW",
+    "latestOrderBadge": "#{{order}}",
+    "featuredSectionTitle": "Más rollos",
+    "galleryLink": "Ver galería de emaki",
+    "hubTeaserSectionTitle": "Colecciones clásicas",
+    "themes": {
+      "satire": {
+        "title": "Sátira y humor",
+        "desc": "Chōjū-jinbutsu-giga: animales comportándose como humanos, considerado a menudo el manga más antiguo de Japón",
+        "cta": "Ver los 4 rollos"
+      },
+      "darkFantasy": {
+        "title": "Infierno y fantasía oscura",
+        "desc": "Rollos del Infierno y Espíritus Hambrientos: tormentos y visiones grotescas",
+        "cta": "Explorar en el mapa de Kioto",
+        "warning": "Contiene representaciones de tormento. Se recomienda discreción al visualizar."
+      },
+      "kusouzu": {
+        "title": "Impermanencia",
+        "desc": "Kusōzu: sigue las nueve etapas desde la vida hasta las cenizas",
+        "cta": "Galería de Kusōzu"
+      },
+      "mangaRoots": {
+        "title": "Raíces del manga",
+        "desc": "Linaje visual desde los rollos medievales hasta el anime y el manga modernos",
+        "cta": "Explorar conexiones"
+      },
+      "genji": {
+        "title": "Belleza cortesana y literatura clásica",
+        "desc": "La historia de Genji: amor e intriga entre la elegancia y el color de la corte Heian. Recorre los 54 capítulos.",
+        "cta": "Explorar La historia de Genji"
+      }
+    },
+    "choujuTeaser": {
+      "title": "Chōjū-jinbutsu-giga",
+      "desc": "Los cuatro rollos (A–D) con desplazamiento horizontal",
+      "cta": "Galería de Chōjū-jinbutsu-giga"
+    },
+    "kusouzuTeaser": {
+      "title": "Kusōzu",
+      "desc": "Las nueve etapas explicadas, con rollos relacionados",
+      "cta": "Galería de Kusōzu"
+    },
+    "hero": {
+      "title": "Contempla los emaki con desplazamiento horizontal",
+      "desc": "Los emaki están hechos para desenrollarse y seguirse escena por escena, no para leerse como un libro. Desde la sátira y los rollos del infierno hasta el kusōzu, explora los rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal."
+    },
+    "keywords": {
+      "sectionTitle": "Palabras clave",
+      "viewAll": "Ver todas las palabras clave"
+    },
+    "jsonLd": {
+      "hubs": {
+        "chouju": {
+          "name": "Chōjū-jinbutsu-giga"
+        },
+        "kusouzu": {
+          "name": "Kusōzu"
+        },
+        "darkFantasy": {
+          "name": "Infierno y fantasía oscura"
+        },
+        "mangaRoots": {
+          "name": "Raíces del manga"
+        }
+      }
+    },
+    "hubSection": {
+      "sectionTitle": "Centros temáticos curados",
+      "workCount": "{{count}} obras",
+      "viewTheme": "Ver tema →",
+      "viewAll": "Ver todos los centros temáticos"
+    },
+    "latest": {
+      "published": "{{month}} de {{year}}",
+      "eraPeriod": "Período {{era}}",
+      "typeEmaki": "Emaki",
+      "typeByobu": "Byōbu",
+      "prevWork": "Obra anterior",
+      "nextWork": "Obra siguiente"
+    }
+  },
+  "hubIndex": {
+    "badge": "TEMAS CURADOS",
+    "pageTitle": "Directorio de temas curados y centros",
+    "pageDesc": "Explora temas curados y colecciones especiales de rollos ilustrados y biombos japoneses, desde Chōjū-jinbutsu-giga y Kusōzu hasta Hyakki y Rakuchū-rakugai.",
+    "exploreTheme": "Explorar tema →",
+    "newBadge": "Nuevo"
+  },
+  "keywordList": {
+    "pageTitle": "Lista de palabras clave",
+    "pageDesc": "Explora palabras clave de rollos ilustrados en este sitio, que recrea la experiencia original de desplazamiento horizontal de derecha a izquierda.",
+    "breadcrumb": "Lista de palabras clave",
+    "sectionTitle": "Lista de palabras clave"
+  },
+  "keywordDetail": {
+    "metaTitleWithCount": "{{name}} — Rollos ilustrados japoneses ({{count}} obras)",
+    "metaTitleEmpty": "Lista de obras sobre «{{name}}»",
+    "metaDescWithCount": "Explora {{count}} rollos ilustrados clásicos japoneses (emakimono) etiquetados con «{{name}}»{{samples}}. Contempla los rollos completos con zoom horizontal de alta resolución y comentarios.",
+    "metaDescEmpty": "Disfruta de rollos ilustrados y biombos relacionados con «{{name}}» en modo de desplazamiento vertical y horizontal.",
+    "sectionTitle": "Lista de obras sobre «{{name}}»"
+  },
+  "about": {
+    "metaDesc": "Un proyecto de código abierto para contemplar emaki de los períodos Heian y Kamakura con desplazamiento horizontal. Colecciones temáticas en expansión que incluyen Chōjū-jinbutsu-giga, Rollos del Infierno y Kusōzu.",
+    "pagetitle": "Acerca de",
+    "breadcrumb": "Acerca de",
+    "sectionTitle": "Sobre este proyecto",
+    "introHtml": "<p>\n      Los rollos ilustrados emaki no están pensados para «leerse» en el sentido convencional, sino para desenrollarse lentamente y seguirse visualmente.\n      A medida que el rollo se extiende hacia la izquierda, las imágenes aparecen y desaparecen, sumergiendo al espectador en el mundo de la historia.\n      Esta experiencia se parece menos a apreciar arte estático y más a saborear una animación.\n    </p>\n    <br/>\n    <p>\n      Lamentablemente, las oportunidades de contemplar emaki auténticos son escasas. En libros y catálogos suelen presentarse solo en fragmentos.\n      Incluso en formato digital, predominan el desplazamiento vertical o las listas estáticas de imágenes, lo que dificulta experimentar el formato horizontal original de «desenrollado».\n    </p>\n    <br/>\n    <p>\n      Por ello nos propusimos <strong>recrear la experiencia de recorrer un emaki utilizando el poder expresivo del desplazamiento horizontal en la web</strong>.\n    </p>\n    <br/>\n    <p>\n      Este sitio te permite explorar emaki de los períodos Heian y Kamakura por tema mediante desplazamiento horizontal.\n      Obras como Chōjū-jinbutsu-giga, los Rollos del Infierno, los Rollos de los Espíritus Hambrientos y el Kusōzu\n      rara vez se exhiben completos fuera de los museos; aquí puedes seguir cada escena en secuencia.\n    </p>\n    <br/>\n    <ul>\n      <li>\n        🐸 <strong>Sátira y humor</strong> —\n        <a href=\"/hub/chouju-giga\">Galería de Chōjū-jinbutsu-giga</a>\n      </li>\n      <li>\n        🔥 <strong>Infierno y fantasía oscura</strong> —\n        <a href=\"/emaki-hub?theme=dark-fantasy\">Rollos del Infierno y Espíritus Hambrientos</a>\n      </li>\n      <li>\n        💀 <strong>Impermanencia</strong> —\n        <a href=\"/hub/kusouzu\">Galería de Kusōzu</a>\n      </li>\n      <li>\n        📺 <strong>Raíces del manga y el anime</strong> —\n        <a href=\"/manga-roots\">Conexiones con obras modernas</a>\n      </li>\n    </ul>\n    <br/>\n    <p>\n      Desplázate horizontalmente por cada obra como si vieras una animación.\n      La colección sigue ampliándose con el tiempo.\n    </p>\n    <br/><br/>",
+    "contributorHeading": "Para colaboradores",
+    "contributorHtml": "<p>\n      Este proyecto se encuentra actualmente <strong>en proceso de refactorización como preparación para su lanzamiento en código abierto (OSS)</strong>.\n      Partiendo de una estructura mínima, buscamos mejorar las siguientes áreas con el tiempo:\n    </p>\n    <br/>\n    <ul>\n      <li>- Migración a TypeScript y actualización a una versión más reciente de Next.js</li>\n      <li>- Estructuración de datos de emaki (mediante JSON, Supabase, etc.)</li>\n      <li>- Incorporación de navegación por miniaturas e indicadores de desplazamiento</li>\n      <li>- Ampliación de la colección con nuevos emaki y categorías temáticas</li>\n    </ul>\n    <br/>\n    <p>\n      Comenzamos con Chōjū-jinbutsu-giga y Kusōzu como nuestro MVP, y ahora nos expandimos\n      hacia los Rollos del Infierno, los Rollos de los Espíritus Hambrientos y páginas temáticas.\n    </p>\n    <br/>\n    <p>\n      Si te atrae la propuesta única de <strong>«Emaki × Front-End»</strong>,\n      ¡te invitamos a unirte a nosotros para hacer crecer juntos este proyecto!\n    </p>\n    <p>\n      👉 Puedes explorar el código fuente y contribuir a través de nuestro\n         <a href=\"https://github.com/satoshi-create/emakimono-next\" target=\"_blank\" rel=\"noopener noreferrer\">\n        repositorio en GitHub\n      </a>.\n    </p>"
+  },
+  "share": {
+    "groupLabel": "Compartir",
+    "x": "Compartir en X",
+    "xDesc": "Compartir esta URL en X (Twitter)",
+    "line": "Compartir en LINE",
+    "lineDesc": "Compartir esta URL en LINE",
+    "native": "Compartir",
+    "nativeDesc": "Compartir mediante aplicaciones"
+  },
+  "scrollFeedback": {
+    "buttonLabel": "Experiencia de desplazamiento",
+    "prompt": "¿Cómo fue la experiencia de desplazamiento?",
+    "endPrompt": "Has llegado al final del rollo",
+    "open": "Cuéntanos",
+    "close": "Cerrar",
+    "dismiss": "Descartar",
+    "thanks": "Muchas gracias",
+    "error": "No se pudo enviar el comentario",
+    "choices": {
+      "smooth": "Desplazamiento fluido",
+      "laggy": "Se siente lento",
+      "hard_to_read": "Difícil de leer",
+      "confusing": "Controles confusos",
+      "great": "Excelente experiencia"
+    }
+  },
+  "pullPrompt": {
+    "shareText": "Copia la URL de esta escena para compartir",
+    "shareAction": "Copiar",
+    "midFeedbackText": "¿Qué tal se siente el desplazamiento? Un toque",
+    "midFeedbackAction": "Responder",
+    "dismiss": "Descartar"
+  },
+  "legal": {
+    "relatedLinks": "Páginas relacionadas",
+    "contactButton": "Formulario de contacto",
+    "socialLinksTitle": "Enlaces del operador"
+  },
+  "guide": {
+    "pagetitle": "Cómo usar",
+    "metaDesc": "Aprende a disfrutar de los rollos ilustrados con desplazamiento horizontal: selección de rollos, navegación, funciones del visor y cómo compartir.",
+    "breadcrumb": "Guía",
+    "sectionTitle": "Cómo usar este sitio",
+    "tocTitle": "Contenido",
+    "toc": {
+      "scroll": "Desplazamiento horizontal",
+      "features": "Funciones del visor",
+      "share": "Compartir y contribuir"
+    },
+    "scroll": {
+      "title": "Desplazamiento horizontal",
+      "step1": "Elige un rollo desde las tarjetas temáticas de la página principal, la galería o los centros temáticos. Los nuevos visitantes pueden comenzar con Chōjū-jinbutsu-giga (Rollo A) o un Rollo del Infierno.",
+      "step2": "Recorre el rollo deslizando hacia la izquierda o derecha, con las teclas de flecha, la rueda del ratón o la barra de desplazamiento horizontal, como si desenrollaras un manuscrito.",
+      "step3": "Cada rollo está dividido en secciones (escenas). Usa el índice, las URL con #número o los botones Siguiente/Anterior para seguir la historia."
+    },
+    "features": {
+      "title": "Funciones del visor",
+      "ekotoba": "Subtítulos y traducciones: alterna entre comentario, texto moderno y texto clásico en la barra inferior cuando estén disponibles.",
+      "nav": "Índice: consulta en qué parte del rollo te encuentras.",
+      "playback": "Reproducción automática y pantalla completa: para una visualización continua o inmersión total.",
+      "zoom": "Zoom y vista detallada: haz clic en el icono de la lupa (o usa Ctrl + rueda / gesto de pellizco) para acercar las pinceladas delicadas y expresiones. Ajusta o restablece el aumento mediante la barra flotante.",
+      "tips": "Consejos de visualización: detente en cada sección para apreciar el arte. Para los rollos de las Nueve Etapas de la Descomposición, se recomienda una contemplación pausada."
+    },
+    "share": {
+      "title": "Compartir y contribuir",
+      "url": "Copia la URL de una escena para compartirla en redes sociales o en clase.",
+      "contact": "Envía tus comentarios a través de nuestro formulario de contacto.",
+      "github": "Este sitio es de código abierto: únete a nosotros en GitHub para mejorar las descripciones y funciones."
+    },
+    "faq": [
+      {
+        "q": "¿Cómo navego por un rollo ilustrado?",
+        "a": "Desplázate horizontalmente. En teléfonos, desliza con el dedo; en ordenador, usa la rueda del ratón, las teclas de flecha o la barra de desplazamiento horizontal."
+      },
+      {
+        "q": "¿Por qué desplazamiento horizontal para escritura vertical?",
+        "a": "Tradicionalmente, los rollos manuscritos se desenrollaban y contemplaban sección por sección. Este sitio recrea esa experiencia mediante el desplazamiento horizontal."
+      },
+      {
+        "q": "¿Puedo saltar a una escena específica?",
+        "a": "Sí: usa #número en la URL, el índice o los botones Siguiente/Anterior para moverte por sección."
+      },
+      {
+        "q": "¿Cómo muestro los subtítulos o la traducción moderna?",
+        "a": "La barra inferior de comentarios muestra por defecto el título de la sección y el comentario. Cuando esté disponible, cambia entre Moderno y Clásico mediante las pestañas y toca para expandir el texto completo."
+      }
+    ]
+  },
+  "ranking": {
+    "pagetitle": "Clasificación de EMAKIMONO",
+    "metaDesc": "Explora rollos ilustrados ordenados por popularidad. Descubre emaki para disfrutar mediante desplazamiento horizontal en emakimono.com.",
+    "breadcrumb": "Clasificación de EMAKIMONO",
+    "sectionTitle": "Clasificación de EMAKIMONO"
+  },
+  "kusouzuHub": {
+    "pagetitle": "Las Nueve Etapas de la Descomposición (Kusōzu) explicadas: lista de escenas y rollos interactivos",
+    "metaDesc": "Explora las 9 etapas de la descomposición corporal en el arte budista. Compara obras maestras de los períodos Kamakura, Edo y Meiji en alta resolución.",
+    "breadcrumb": "Nueve Etapas de la Descomposición",
+    "introTitle": "Kusōzu (Nueve Etapas de la Descomposición)",
+    "intro": "Arte budista que representa nueve etapas de la descomposición corporal junto a la figura en vida para transmitir la impermanencia. Compara versiones históricas lado a lado mediante desplazamiento horizontal.",
+    "tips": "Consejos de visualización: detente en cada sección para apreciar el arte. Para los rollos de kusōzu, se recomienda una contemplación pausada.",
+    "stageSectionTitle": "Todas las escenas",
+    "scrollSectionTitle": "Explorar los rollos",
+    "stageNumber": "Fase {{stage}}",
+    "stageScrollCount": "Disponible en {{count}} rollo(s)",
+    "stageNoScrolls": "No hay rollos en este sitio",
+    "linkLabel": "Nueve Etapas de la Descomposición — Centro temático",
+    "hubGuide": "Centro de Kusōzu",
+    "hubGuideTitle": "Centro de las Nueve Etapas de la Descomposición: compara todas las escenas",
+    "linkDesc": "Explora cada etapa y los rollos relacionados en emakimono.com",
+    "otherScrollsTitle": "Otros rollos de kusōzu",
+    "hubNudgeLabel": "Volver al centro de las Nueve Etapas de la Descomposición — comparar todas las escenas",
+    "peopleSectionTitle": "Personajes destacados",
+    "peopleIntro": "Personajes identificados tradicionalmente como modelos del kusōzu.",
+    "modelLinkLabel": "Modelo de esta obra",
+    "representativeLinkLabel": "Ver el rollo representativo — Kusōzu-maki (Kamakura)",
+    "stageViewIn": "Ver en {{scroll}}",
+    "hubNudgeDesc": "Compara kusōzu de los períodos Kamakura, Edo y Meiji lado a lado",
+    "linkedPublicBoardsAria": "Tableros públicos vinculados a este centro"
+  },
+  "choujuGigaHub": {
+    "pagetitle": "Chōjū-jinbutsu-giga — Centro temático",
+    "pagetitleEn": "Chōjū-jinbutsu-giga — Hub",
+    "metaDesc": "Explora los cuatro rollos de Chōjū-jinbutsu-giga (Caricaturas de animales y personas), los rollos ilustrados de estilo caricaturesco más antiguos de Japón, de los períodos Heian y Kamakura.",
+    "metaDescEn": "Browse all four scrolls of Chōjū-jinbutsu-giga (Frolicking Animals and Humans), Japan's oldest cartoon-like picture scrolls from the Heian-Kamakura period.",
+    "introTitle": "Chōjū-jinbutsu-giga",
+    "introTitleEn": "Chōjū-jinbutsu-giga",
+    "intro": "Una obra maestra satírica en cuatro rollos de los períodos Heian y Kamakura protagonizada por conejos, ranas y monos juguetones. Recorre los cuatro rollos horizontalmente.",
+    "introEn": "A four-scroll satirical masterpiece from the Heian–Kamakura period featuring frolicking rabbits, frogs, and monkeys. Browse all four scrolls horizontally.",
+    "breadcrumb": "Chōjū-jinbutsu-giga — Centro temático",
+    "scrollSectionTitle": "Explorar los rollos",
+    "scrollSectionTitleEn": "Explore the Scrolls",
+    "hubNudgeLabel": "Ver centro de Chōjū-jinbutsu-giga",
+    "hubNudgeLabelEn": "View Chōjū-jinbutsu-giga hub",
+    "linkLabel": "Chōjū-jinbutsu-giga — Centro temático",
+    "linkDesc": "Explora los 4 rollos de Chōjū-jinbutsu-giga",
+    "linkDescEn": "Browse all 4 scrolls of Chōjū-jinbutsu-giga",
+    "linkedPublicBoardsAria": "Tableros públicos vinculados a este centro",
+    "linkedPublicBoardLink": "Tablero público: {{title}}"
+  },
+  "hyakkiHub": {
+    "pagetitle": "Hyakki Yagyō & Tsukumogami",
+    "metaDesc": "Explora rollos del Desfile Nocturno de los Cien Demonios (Universidad de Tokio, NDL A, Nichibunken) y el emaki Tsukumogami mediante desplazamiento horizontal.",
+    "introTitle": "Hyakki Yagyō & Tsukumogami",
+    "intro": "Rollos ilustrados que representan el Desfile Nocturno de los Cien Demonios y utensilios domésticos desechados convertidos en espíritus. Compara versiones clásicas lado a lado con desplazamiento horizontal.",
+    "breadcrumb": "Hyakki Yagyō & Tsukumogami",
+    "scrollSectionTitle": "Explorar los rollos",
+    "hubNudgeLabel": "Ver centro de Hyakki y Tsukumogami",
+    "linkLabel": "Hyakki Yagyō & Tsukumogami",
+    "linkDesc": "Explora rollos de hyakki yagyō y tsukumogami horizontalmente",
+    "linkedPublicBoardsTitle": "Tableros Polaroid públicos",
+    "linkedPublicBoardsAria": "Tableros públicos vinculados a este centro",
+    "linkedPublicBoardUntitled": "Tablero público sin título",
+    "linkedPublicBoardItemCount": " ({{count}})"
+  },
+  "rakuchuRakugaiHub": {
+    "pagetitle": "Biombos Rakuchū-rakugai-zu | Compara 3 obras maestras",
+    "metaDesc": "Explora biombos panorámicos que retratan el paisaje urbano, los festivales y la vida cotidiana de Kioto. Compara las versiones Funaki, Burke y Fukuoka en desplazamiento horizontal de alta resolución.",
+    "introTitle": "Biombos Rakuchū-rakugai-zu",
+    "intro": "Biombos panorámicos que capturan el paisaje urbano de Kioto, sus festivales estacionales y la vibrante vida cotidiana desde el período Sengoku hasta el Edo. Compara tres obras maestras mediante desplazamiento horizontal.",
+    "breadcrumb": "Rakuchū-rakugai-zu",
+    "scrollSectionTitle": "Explorar los rollos",
+    "hubNudgeLabel": "Explorar otros biombos Rakuchū-rakugai-zu",
+    "linkLabel": "Rakuchū-rakugai-zu (3 versiones)",
+    "linkDesc": "Compara los biombos Funaki, Burke y Fukuoka",
+    "motifsSectionTitle": "Formas compositivas y motivos clave",
+    "motifsSectionDesc": "Los biombos Rakuchū-rakugai-zu siguen tradiciones compositivas distintas según su época y mecenazgo. Compara qué monumentos y escenas callejeras aparecen en cada versión.",
+    "filterAll": "Todas las formas",
+    "filterFirstForm": "Primera forma (Sengoku / temprana)",
+    "filterSecondForm": "Segunda forma (estándar Edo)",
+    "filterSecondVariant": "Segunda forma (variante de linaje temprano)",
+    "wingRight": "Biombo derecho (este)",
+    "wingLeft": "Biombo izquierdo (oeste)",
+    "presentLabel": "Representado en",
+    "absentLabel": "No representado"
+  },
+  "discovery": {
+    "sectionTitle": "Rollos destacados para contemplar",
+    "sectionLead": "Desde la galería y las clasificaciones, accede a grupos temáticos. Experimenta la vista original del rollo de derecha a izquierda.",
+    "watchHint": "Ver con desplazamiento horizontal",
+    "groupYokai": "Hyakki Yagyō & Tsukumogami",
+    "groupRokudo": "Seis Reinos y contemplación (Infierno, Espíritus Hambrientos, Kusōzu)",
+    "groupMonogatari": "Rollos narrativos",
+    "ctaHyakkiHub": "Centro de Hyakki",
+    "ctaKusouzuHub": "Centro de Kusōzu",
+    "ctaGenjiHub": "Centro de Genji",
+    "groupChoju": "Chōjū-jinbutsu-giga",
+    "ctaChojuHub": "Centro de Chōjū",
+    "railTitle": "Ver a continuación",
+    "railLead": "Continúa con temas relacionados o rollos recientes, de derecha a izquierda.",
+    "railEmpty": "Aún no hay sugerencias.",
+    "railCollapse": "Cerrar",
+    "railExpand": "Obras",
+    "railCollapseAria": "Cerrar lista de obras",
+    "railExpandAria": "Abrir lista de obras",
+    "ctaGallery": "Galería de emaki",
+    "ctaRanking": "Ver clasificaciones"
+  },
+  "timeline": {
+    "pagetitle": "Cronología de emaki e historia de Japón",
+    "metaDesc": "Tabla cronológica de los acontecimientos históricos de Japón y los emaki (rollos ilustrados) creados en cada época. Descubre cómo se relacionan los emaki con la historia japonesa.",
+    "breadcrumb": "Cronología de emaki e historia de Japón",
+    "sectionTitle": "Cronología de emaki e historia de Japón",
+    "lead": "Los emaki nacieron en el corazón de la historia japonesa. Compáralos junto a los años de reinado, emperadores y acontecimientos políticos para ver cuándo y por qué fueron pintados.",
+    "eraJump": "Saltar por época",
+    "comingSoon": "Próximamente",
+    "nextEra": "Siguiente época ({{era}})",
+    "viewToggle": {
+      "label": "Vista de cronología",
+      "simple": "Vista rápida",
+      "full": "Cronología completa"
+    },
+    "embedTitle": "Cronología de esta época",
+    "embedEraTitle": "Cronología del período {{era}}",
+    "viewFull": "Ver la cronología completa",
+    "close": "Cerrar",
+    "tableHead": {
+      "year": "Año",
+      "emperor": "Emperador",
+      "eraName": "Nombre de era",
+      "politics": "Historia",
+      "arts": "Emaki y literatura",
+      "regent": "Regente / Canciller",
+      "culture": "Cultura"
+    },
+    "note": "* Las fechas de origen pueden variar según los especialistas. Fuente: Cronología de emaki y obras de referencia histórica. Consulta los Términos para ver el aviso sobre exactitud."
+  },
+  "personname": {
+    "emakiSectionTitle": "Personajes destacados",
+    "worksTitle": "Rollos destacados",
+    "worksTitleEn": "登場する絵巻",
+    "noWorks": "Próximamente se añadirán rollos en los que aparece este personaje.",
+    "noWorksEn": "この人物が登場する絵巻は準備中です。",
+    "listPagetitle": "Lista de personajes",
+    "listDesc": "Presentación de los personajes que aparecen en los rollos ilustrados emaki. ¡Este sitio busca disfrutar de los rollos ilustrados desplazándose de derecha a izquierda!"
+  },
+  "privacy": {
+    "pagetitle": "Política de privacidad",
+    "metaDesc": "Cómo gestiona emakimono.com los datos personales y de acceso.",
+    "breadcrumb": "Política de privacidad",
+    "sectionTitle": "Política de privacidad",
+    "updated": "Última actualización: 6 de noviembre de 2026",
+    "intro": "emakimono.com («este sitio») respeta tu privacidad. Esta política explica qué información recopilamos y cómo la utilizamos.",
+    "sections": {
+      "collected": {
+        "title": "Información que recopilamos",
+        "body": "Para mejorar el sitio, podemos recopilar:",
+        "items": [
+          "Google Analytics 4 (GA4): vistas de página, tipo de dispositivo/navegador y región aproximada",
+          "Microsoft Clarity: patrones de uso (clics y comportamiento de desplazamiento)",
+          "Registros de acceso del servidor web: dirección IP, referente, User-Agent, etc."
+        ]
+      },
+      "location": {
+        "title": "Datos de ubicación",
+        "body": "Este sitio no recopila datos de ubicación precisos (GPS, etc.)."
+      },
+      "thirdParty": {
+        "title": "Servicios de terceros",
+        "body": "Utilizamos los siguientes servicios. Te recomendamos revisar también sus políticas de privacidad:",
+        "items": [
+          "Cloudinary: entrega de imágenes",
+          "Notion: formulario de contacto",
+          "Google Analytics / Microsoft Clarity: analítica",
+          "Programa de Afiliados de Amazon: en calidad de Afiliado de Amazon, este sitio obtiene ingresos por las compras adscritas que cumplen los requisitos."
+        ]
+      },
+      "purpose": {
+        "title": "Finalidad y conservación",
+        "body": "Los datos se utilizan para el funcionamiento, la mejora y la prevención de abusos. Su conservación sigue la política de cada proveedor y se limita a los períodos necesarios."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Si tienes preguntas sobre esta política, utiliza el formulario de contacto de este sitio."
+      }
+    }
+  },
+  "terms": {
+    "pagetitle": "Términos de uso",
+    "metaDesc": "Términos de uso, conductas prohibidas y exenciones de responsabilidad de emakimono.com.",
+    "breadcrumb": "Términos de uso",
+    "sectionTitle": "Términos de uso",
+    "updated": "Última actualización: 25 de julio de 2026",
+    "intro": "Estos términos rigen el uso de emakimono.com («este sitio»). Al utilizar este sitio, aceptas estos términos.",
+    "sections": {
+      "definitions": {
+        "title": "Definiciones",
+        "body": "«Este sitio» significa emakimono.com y sus subdominios. «Usuarios» significa cualquier persona que visualice o utilice este sitio."
+      },
+      "service": {
+        "title": "Servicio",
+        "body": "Este sitio ofrece rollos ilustrados visibles mediante desplazamiento horizontal, junto con descripciones y funciones de búsqueda."
+      },
+      "prohibited": {
+        "title": "Conductas prohibidas",
+        "body": "Los usuarios no deben:",
+        "items": [
+          "Reproducir o redistribuir el contenido del sitio (imágenes, textos) sin autorización",
+          "Utilizar herramientas automatizadas para el acceso masivo (scraping, etc.)",
+          "Interferir con el funcionamiento del sitio",
+          "Infringir las leyes o el orden público"
+        ]
+      },
+      "disclaimer": {
+        "title": "Exactitud de las descripciones",
+        "body": "Las descripciones tienen carácter meramente informativo. No garantizamos su exactitud ni exhaustividad académica. Consulta los originales y fuentes especializadas para decisiones importantes."
+      },
+      "sensitive": {
+        "title": "Contenido sensible",
+        "body": "Algunas obras (p. ej., las Nueve Etapas de la Descomposición) representan la muerte y la descomposición física del cuerpo (corrupción, disolución y etapas similares). Se presentan en su contexto religioso y cultural. Algunos espectadores pueden encontrarlas impresionables; se recomienda discreción."
+      },
+      "operator": {
+        "title": "Operador",
+        "body": "Para consultas operativas, ponte en contacto con nosotros mediante el botón siguiente."
+      }
+    }
+  },
+  "copyright": {
+    "pagetitle": "Derechos de autor y licencias",
+    "metaDesc": "Cómo se aplican los derechos de autor, el dominio público y las licencias CC a las imágenes de emaki, además de pautas para su uso con generadores de imágenes por IA como Stable Diffusion y Midjourney.",
+    "breadcrumb": "Derechos de autor y licencias",
+    "sectionTitle": "Derechos de autor y licencias — Pautas para generación de imágenes con IA",
+    "updated": "Última actualización: 9 de agosto de 2026",
+    "intro": "Al utilizar imágenes de emaki, muchas personas se preguntan si las obras clásicas son de uso libre o cómo difieren las licencias entre instituciones extranjeras y japonesas. Esta página explica cómo se aplican los derechos de autor y las licencias a las imágenes de emaki y ofrece pautas prácticas para su reutilización segura. Esta página tiene fines exclusivamente informativos y no constituye asesoramiento legal.",
+    "tocTitle": "Contenido",
+    "toc": {
+      "copyright": "Derechos de autor",
+      "cc": "Licencias CC",
+      "ai": "Pautas para la generación de imágenes con IA",
+      "sources": "Licencias de las principales instituciones depositarias"
+    },
+    "sections": {
+      "copyright": {
+        "title": "Derechos de autor: los emaki clásicos son de dominio público",
+        "body": "La mayoría de los emaki de este sitio fueron creados entre los períodos Heian y Edo, y sus autores fallecieron hace siglos. En Japón, los derechos de autor expiran por lo general 70 años después del fallecimiento del autor, por lo que las obras originales de estos rollos pertenecen al dominio público.",
+        "points": [
+          "Sin embargo, el punto importante es que la obra en sí y la imagen digitalizada son cosas distintas. Las condiciones de uso de una imagen fotografiada o digitalizada se rigen por la licencia establecida por la institución que conserva el original (museo, biblioteca o archivo digital).",
+          "En otras palabras, «la obra es de dominio público, por lo tanto la imagen es de uso libre» no siempre es cierto. Comprueba la licencia de la institución que es fuente de la imagen.",
+          "Este sitio muestra la información de fuente y procesamiento (ajuste de resolución, conversión a WebP, etc.) en la página de cada rollo. Al utilizar una imagen, respeta dicha información de fuente."
+        ],
+        "official": {
+          "title": "Páginas oficiales",
+          "links": [
+            {
+              "name": "Agencia de Asuntos Culturales (Japón) — Información general sobre derechos de autor (en japonés)",
+              "url": "https://www.bunka.go.jp/seisaku/chosakuken/"
+            }
+          ]
+        }
+      },
+      "cc": {
+        "title": "Licencias CC (Creative Commons)",
+        "body": "Las licencias Creative Commons (CC) se construyen combinando cuatro condiciones. Conoce primero los cuatro elementos básicos y luego consulta la tabla inferior para ver si una licencia se ajusta a lo que deseas hacer. Las imágenes publicadas por archivos digitales extranjeros (como el MET y Wellcome Collection) suelen utilizar licencias CC.",
+        "conditionsTitle": "Las cuatro condiciones (elementos básicos)",
+        "conditions": [
+          {
+            "label": "Atribución",
+            "desc": "Permitido su uso si se otorga crédito",
+            "code": "BY"
+          },
+          {
+            "label": "No Comercial",
+            "desc": "No se permite el uso comercial",
+            "code": "NC"
+          },
+          {
+            "label": "Sin Derivadas",
+            "desc": "No se permite modificar ni remezclar",
+            "code": "ND"
+          },
+          {
+            "label": "Compartir Igual",
+            "desc": "Las obras modificadas deben compartirse bajo la misma licencia",
+            "code": "SA"
+          }
+        ],
+        "tableTitle": "Combinaciones de licencias",
+        "columns": [
+          "Licencia",
+          "Atribución",
+          "Comercial",
+          "Modificar",
+          "En resumen"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "No",
+              "◯",
+              "◯"
+            ],
+            "summary": "Sin condiciones: completamente libre",
+            "name": "CC0"
+          },
+          {
+            "cells": [
+              "Sí",
+              "◯",
+              "◯"
+            ],
+            "summary": "Libre con atribución",
+            "name": "CC BY"
+          },
+          {
+            "cells": [
+              "Sí",
+              "◯",
+              "◯ (misma licencia)"
+            ],
+            "summary": "Libre, compartir bajo la misma licencia",
+            "name": "CC BY-SA"
+          },
+          {
+            "cells": [
+              "Sí",
+              "✕",
+              "◯"
+            ],
+            "summary": "Libre para uso no comercial",
+            "name": "CC BY-NC"
+          },
+          {
+            "cells": [
+              "Sí",
+              "◯",
+              "✕"
+            ],
+            "summary": "Solo copias sin modificar",
+            "name": "CC BY-ND"
+          }
+        ],
+        "note": "Por norma general, los créditos deben incluir el nombre de la obra, autor, institución depositaria, URL de origen y nombre de la licencia (p. ej., CC BY 4.0). Las condiciones varían según la versión de la licencia, por lo que debes revisar siempre el aviso legal en la página correspondiente antes de su uso.",
+        "official": {
+          "title": "Páginas oficiales de Creative Commons",
+          "links": [
+            {
+              "name": "Creative Commons — Acerca de las licencias CC",
+              "url": "https://creativecommons.org/about/cclicenses/"
+            },
+            {
+              "name": "CC0 1.0 Universal",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+              "name": "CC BY 4.0 (escritura en japonés)",
+              "url": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+            },
+            {
+              "name": "Selector de licencias",
+              "url": "https://creativecommons.org/choose/"
+            }
+          ]
+        }
+      },
+      "ai": {
+        "title": "Pautas para la generación de imágenes con IA",
+        "body": "Pautas por categoría para obras derivadas realizadas con Stable Diffusion, ControlNet, Midjourney y herramientas similares.",
+        "points": [
+          "Imágenes en dominio público / CC0: se permiten el entrenamiento de IA, la generación, la publicación y el uso comercial. Indicar la obra de origen y la institución en tus notas es una buena práctica para la cultura de obras derivadas.",
+          "Imágenes CC BY: se permiten la generación y el uso comercial, pero debe adjuntarse el crédito obligatorio (atribución) al resultado.",
+          "Imágenes sujetas a condiciones de instituciones (p. ej., ColBase): revisa siempre las cláusulas de «uso comercial / modificación / redistribución». Algunas instituciones prohíben expresamente el entrenamiento de IA. No está permitido utilizar imágenes infringiendo dichas condiciones aunque la obra original sea de dominio público.",
+          "No redistribuyas las imágenes en sí: evita redistribuir o vender las fotografías o sus versiones procesadas como conjuntos de datos de entrenamiento, ya que esto puede infringir las licencias de las instituciones.",
+          "No induzcas a error: no presentes los resultados generados como si fueran la pieza real de la colección (o una creación de la institución).",
+          "Revisa también los términos de la propia herramienta de IA: las condiciones de las herramientas cambian con frecuencia (p. ej., condiciones de uso comercial de Midjourney o políticas de datos de entrenamiento de Adobe Firefly). Consulta siempre los términos vigentes en el momento de su uso."
+        ]
+      },
+      "sources": {
+        "title": "Licencias de las principales instituciones depositarias",
+        "body": "Información sobre licencias de las principales instituciones cuyas imágenes referencia este sitio. Revisa siempre los términos más recientes de cada institución antes de su uso.",
+        "links": [
+          {
+            "name": "ColBase (Integrated Collections Database of the National Institutes for Cultural Heritage)",
+            "url": "https://colbase.nich.go.jp/?locale=en"
+          },
+          {
+            "name": "ColBase — Terms of Use",
+            "url": "https://colbase.nich.go.jp/pages/term?locale=en"
+          },
+          {
+            "name": "The British Museum — Copyright and Permissions",
+            "url": "https://www.britishmuseum.org/terms-use/copyright-and-permissions"
+          },
+          {
+            "name": "Wellcome Collection — Accessing our collections",
+            "url": "https://wellcomecollection.org/collections/accessing-our-collections"
+          },
+          {
+            "name": "The Metropolitan Museum of Art (MET) — Open Access",
+            "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"
+          },
+          {
+            "name": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/"
+          }
+        ]
+      },
+      "contact": {
+        "title": "Exención de responsabilidad y contacto",
+        "body": "Esta página proporciona únicamente información general y no constituye asesoramiento legal. Para un uso específico, consulta los términos de cada institución y, si es necesario, a un profesional. Si tienes preguntas sobre esta página, utiliza el botón siguiente."
+      }
+    }
+  },
+  "byobuHub": {
+    "pagetitle": "Byōbu — Biombos",
+    "pagetitleEn": "Byōbu — Folding Screens",
+    "metaDesc": "Explora biombos (byōbu) en formato lista: el Tesoro Nacional Rakuchū-Rakugai-zu Byōbu (versión Funaki) y otras obras maestras pintadas sobre pares de biombos de seis hojas, visibles mediante desplazamiento horizontal.",
+    "metaDescEn": "Browse byōbu (folding screens) as a list: the National Treasure Rakuchū-Rakugai-zu Byōbu (Funaki version) and other masterworks painted across pairs of six-panel screens, viewed with a horizontal scroll.",
+    "breadcrumb": "Byōbu",
+    "introTitle": "Byōbu — Biombos",
+    "introTitleEn": "Byōbu — Folding Screens",
+    "intro": "Los byōbu son biombos japoneses: pares de superficies de seis paneles que pueden plegarse o desplegarse ampliamente. Dado que podían trasladarse y contemplarse desde cualquier ángulo, los artistas los llenaron de paisajes urbanos panorámicos y escenas estacionales. Explora los biombos de nuestra colección.",
+    "introEn": "Byōbu are Japanese folding screens — pairs of six-panel surfaces that can be folded away or opened wide. Because they could be moved and viewed from any angle, artists filled them with sweeping cityscapes and seasonal scenery. Browse the folding-screen works in our collection.",
+    "scrollSectionTitle": "Obras en biombos",
+    "scrollSectionTitleEn": "Works on folding screens",
+    "galleryLinkLabel": "Explorar la galería de emaki",
+    "galleryLinkLabelEn": "Browse the emaki gallery"
+  },
+  "emakiHub": {
+    "pagetitle": "Mapa turístico — Kioto y Kamakura",
+    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
+    "metaDesc": "Visita los lugares donde se crearon los emaki. Sigue rutas turísticas recomendadas por Kioto y Kamakura, explora Chōjū-jinbutsu-giga, los Rollos del Infierno y los Rollos de los Espíritus Hambrientos en un mapa, descubre sus vínculos con el manga y el anime, y desenrolla cada obra horizontalmente.",
+    "metaDescEn": "Visit the places where emaki were created. Explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a sightseeing map of Kyoto and Kamakura, then unroll each scroll horizontally.",
+    "breadcrumb": "Mapa turístico",
+    "topBannerTitle": "Explora los emaki en un mapa turístico",
+    "topBannerCta": "Explorar el mapa de Kioto y Kamakura →",
+    "heroLead": "Sigue los rollos y los lugares de donde provienen.",
+    "heroLeadEn": "Follow the scrolls, and the places they came from.",
+    "viewerBtn": "Desenrollar el rollo",
+    "viewerBtnEn": "Unroll the scroll",
+    "comingSoon": "Próximamente",
+    "comingSoonDesc": "Próximamente. Mantente atento.",
+    "comingSoonDescEn": "Coming soon. Please stay tuned.",
+    "themeFilter": "Filtrar por tema",
+    "themeFilterEn": "Filter by theme",
+    "viewToggle": "Modo de vista",
+    "grid": "Tarjetas",
+    "gridEn": "Cards",
+    "map": "Mapa",
+    "mapEn": "Map",
+    "openMap": "Abrir en Google Maps",
+    "openMapEn": "Open in Google Maps",
+    "spotLabel": "Sitio relacionado",
+    "spotLabelEn": "Related site",
+    "sectionTitle": "Explorar los rollos",
+    "sectionTitleEn": "Browse the scrolls",
+    "sectionDesc": "Descubre rollos vinculados a la región seleccionada, en tarjetas o en el mapa.",
+    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
+    "mapLinkLabel": "Ver los lugares relacionados con este rollo en el mapa turístico",
+    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
+    "routesTitle": "Rutas recomendadas",
+    "routesTitleEn": "Recommended Routes",
+    "routesDesc": "Rutas seleccionadas que conectan los lugares donde se conservaron y crearon los emaki.",
+    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
+    "routeDuration": "Duración",
+    "routeDurationEn": "Duration",
+    "routeViewOnMap": "Ver en el mapa",
+    "routeViewOnMapEn": "View on map",
+    "mapFullscreenOpen": "Abrir mapa en pantalla completa",
+    "mapFullscreenClose": "Cerrar pantalla completa",
+    "mapFullscreenOpenEn": "Open map in fullscreen",
+    "mapFullscreenCloseEn": "Close fullscreen",
+    "routesClose": "Cerrar rutas recomendadas",
+    "routesCloseEn": "Close recommended routes",
+    "routeStopEmaki": "Sitio relacionado con emaki",
+    "routeStopEmakiEn": "Emaki-related site",
+    "routeStopSpot": "Punto de interés turístico",
+    "routeStopSpotEn": "Sightseeing spot",
+    "mediaTitle": "Manga y anime × Emaki",
+    "mediaTitleEn": "Manga & Anime × Emaki",
+    "mediaDesc": "Los universos de muchas historias conocidas tienen sus raíces en los rollos ilustrados de los períodos Heian y Kamakura.",
+    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
+    "mediaViewEmaki": "Desenrollar este rollo",
+    "mediaViewEmakiEn": "Unroll this scroll",
+    "mediaOfficial": "Sitio oficial",
+    "mediaOfficialEn": "Official site",
+    "mediaTypeAnime": "Anime",
+    "mediaTypeAnimeEn": "Anime",
+    "mediaTypeManga": "Manga",
+    "mediaTypeMangaEn": "Manga"
+  },
+  "mangaRoots": {
+    "pagetitle": "Las raíces antiguas del manga y el anime",
+    "metaDesc": "Descubre cómo los rollos ilustrados del Kioto del siglo XII sentaron las bases del anime moderno como Jujutsu Kaisen, Ghibli y Berserk.",
+    "breadcrumb": "Raíces del manga",
+    "heroTitle": "Descubre las raíces milenarias del manga y la fantasía oscura",
+    "heroLead": "De «Chōjū-giga» a «Jujutsu Kaisen» y «Berserk»: explora cómo los rollos medievales japoneses crearon el ADN visual del anime moderno.",
+    "ctaExplore": "Explorar los rollos interactivos",
+    "ctaExploreSub": "Experimenta los rollos ilustrados de Kioto",
+    "navThemes": "Antes y ahora",
+    "navNetwork": "Conexiones",
+    "navMap": "Kioto",
+    "navFeedback": "Comentarios",
+    "themesTitle": "Antes y ahora",
+    "themesDesc": "Tres linajes visuales: desde los rollos ilustrados de Kioto hasta el manga y el anime conocidos. Los nombres son comparaciones editoriales, no colaboraciones oficiales.",
+    "warning": "Los Rollos del Infierno y el Kusōzu representan tormentos y descomposición corporal. Se recomienda discreción al visualizar.",
+    "modernLabel": "Moderno",
+    "classicLabel": "Rollo clásico",
+    "originTitle": "El origen del manga y el antropomorfismo animal",
+    "originModern": "Astro Boy, Studio Ghibli (Pompoko), BEASTARS, ODDTAXI",
+    "originStory": "Osamu Tezuka e Isao Takahata elogiaron el movimiento fluido y la sátira animal del rollo: una gramática visual que sigue viva en el manga.",
+    "hellTitle": "El plano del infierno y la fantasía oscura",
+    "hellModern": "Chainsaw Man, Hell's Paradise, Hozuki's Coolheadedness",
+    "hellStory": "Oni grotescos y los horrores absurdos de las escenas del infierno budista: una estética medieval que sigue dando forma a la fantasía oscura.",
+    "curseTitle": "Maldiciones, yōkai y las 9 etapas de la descomposición",
+    "curseModern": "Jujutsu Kaisen (Útero Maldito: Pinturas de la Muerte), Berserk, Tokyo Ghoul",
+    "curseStory": "Hacer visibles las maldiciones invisibles y las nueve etapas de un cuerpo en descomposición (hinchazón, ruptura, sangre): motivos que resuenan en el terror moderno.",
+    "ctaChoju": "Abrir visor: Chōjū-giga",
+    "ctaJigoku": "Abrir visor: Jigoku-zōshi",
+    "ctaGaki": "Abrir visor: Gaki-zōshi",
+    "ctaKusouzu": "Abrir visor: Kusōzu",
+    "networkTitle": "Cómo se conectan",
+    "networkDesc": "Los rollos y las obras modernas están vinculados por palabras clave compartidas; muchas conexiones son sutiles y otras más directas. Toca una palabra clave para rastrear las conexiones.",
+    "networkAria": "Diagrama de red que conecta los emaki de Kioto, palabras clave compartidas y manga y anime modernos.",
+    "networkFullscreenOpen": "Ampliar diagrama",
+    "networkFullscreenClose": "Cerrar pantalla completa",
+    "networkHint": "Toca una palabra clave para rastrear conexiones.",
+    "emakiMetaTitle": "Vínculos con el manga y el anime",
+    "emakiMetaDesc": "Vinculado mediante palabras clave compartidas: comparación editorial libre, no una colaboración oficial.",
+    "emakiMetaCta": "Ver la red completa",
+    "typeAnime": "Anime",
+    "typeManga": "Manga",
+    "mapTitle": "Kioto: de donde provienen estos rollos",
+    "mapDesc": "Kōzan-ji, el Museo Nacional de Kioto y templos relacionados conservan las obras detrás de estas comparaciones. Abre el mapa turístico para ubicarlos en la ciudad.",
+    "mapCta": "Abrir el mapa turístico de Kioto",
+    "mapCtaHint": "Marcadores de templos y museos →",
+    "feedbackTitle": "Comparte tus impresiones",
+    "feedbackDesc": "Cuéntanos qué te resultó familiar o sorprendente en estas imágenes milenarias.",
+    "feedbackCta": "Comparte tus impresiones"
+  },
+  "ebikiHub": {
+    "pagetitle": "Ebiki — La vida cotidiana en los emaki",
+    "metaDesc": "Explora herramientas y costumbres populares en los rollos ilustrados, vinculando la historia social de Tsuneichi Miyamoto con la base de datos gráfica Ebiki de la Universidad de Kanagawa.",
+    "breadcrumb": "Ebiki",
+    "introTitle": "La vida cotidiana en los emaki — Historia social de Miyamoto × Base de datos Ebiki de Shibusawa",
+    "intro": "Sigue puestos callejeros, transporte, juegos y cuidado del cuerpo tal como se dibujaron en los emaki. Abre una tarjeta para saltar a la escena correspondiente y leer las notas de Miyamoto con la bibliografía de Ebiki.",
+    "filterLabel": "Filtrar por actividad",
+    "empty": "No hay elementos coincidentes.",
+    "attribution": "Fuentes: Tsuneichi Miyamoto, Emakimono ni miru Nihon jōmin seikatsushi; Instituto para el Estudio de la Cultura Popular Japonesa de la Universidad de Kanagawa, base de datos Ebiki.",
+    "filters": {
+      "all": "Todo",
+      "labor_trade": "Comercio",
+      "dwell": "Vivienda",
+      "carry": "Transporte",
+      "eat": "Alimentación",
+      "play_ritual": "Juego",
+      "body_life": "Cuerpo y vida",
+      "wear": "Vestimenta"
+    }
+  },
+  "polaroid": {
+    "title": "Capturar escena",
+    "adjustNotice": "Arrastra horizontalmente para ajustar el encuadre",
+    "commentPlaceholder": "Añade un breve mensaje (máx. 40 caracteres)...",
+    "creditSuffix": "emakimono-next",
+    "saveButton": "Descargar imagen",
+    "closeButton": "Cerrar",
+    "generating": "Generando...",
+    "downloadSuccess": "Imagen guardada correctamente"
+  },
+  "meta": {
+    "siteTitle": "Emakimono Viewer",
+    "siteDesc": "Contempla rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal: Chōjū-jinbutsu-giga, Rollos del Infierno, Rollos de los Espíritus Hambrientos, Kusōzu y más.",
+    "siteLang": "es",
+    "siteLocale": "es_ES",
+    "siteType": "website",
+    "siteIcon": "/favicon.png"
+  },
+  "footer": {
+    "copyright": "© {{year}} emakimono.com. Todos los derechos reservados."
+  },
+  "notFound": {
+    "breadcrumb": "PÁGINA NO ENCONTRADA",
+    "title": "PÁGINA NO ENCONTRADA",
+    "ctaHome": "Volver al inicio"
+  },
+  "languageSwitcher": {
+    "en": {
+      "short": "EN",
+      "ariaLabel": "English"
+    },
+    "ja": {
+      "short": "JA",
+      "ariaLabel": "日本語"
+    },
+    "zhHans": {
+      "short": "简体",
+      "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
+    },
+    "es": {
+      "short": "ES",
+      "ariaLabel": "Español"
+    }
+  },
+  "rank": {
+    "badge": "#{{rank}}"
+  },
+  "list": {
+    "viewMode": "Modo de vista",
+    "cards": "Tarjetas",
+    "list": "Lista",
+    "sortAndFilterAria": "Ordenar y filtrar lista de emaki",
+    "sort": "Ordenar",
+    "sortOrderAria": "Orden",
+    "newest": "Más recientes",
+    "byViews": "Por vistas",
+    "era": "Época",
+    "eraFilterAria": "Filtro de época",
+    "allEras": "Todas las épocas",
+    "workCount": "{{count}} obras",
+    "paginationAria": "Paginación de la lista de emaki",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pageStatus": "Página {{page}} de {{totalPages}} ({{total}} obras)"
+  }
+}

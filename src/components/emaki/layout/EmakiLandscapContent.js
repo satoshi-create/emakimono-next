@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 /**
  * EmakiLandscapContent.js
  * 
@@ -327,13 +328,7 @@ const EmakiLandscapContent = ({
                     <Link href={`/author/${authoren}`}>
                       <a className={styles.authorLink}>
                         <h2 className={styles.author}>
-                          {locale === "zh-Hans"
-                            ? author_zh || authoren
-                            : locale === "fr"
-                              ? author_fr || authoren
-                              : locale === "ja"
-                                ? author
-                                : authoren}
+                          {getLocalizedField(data, "author", locale)}
                         </h2>
                       </a>
                     </Link>
@@ -346,13 +341,9 @@ const EmakiLandscapContent = ({
                   styles={styles}
                   descContent={(() => {
                     const activeDesc =
-                      locale === "zh-Hans"
-                        ? data?.desc_zh || descEn || descJa
-                        : locale === "fr"
-                          ? data?.desc_fr || descEn || descJa
-                          : locale === "en"
-                            ? descEn
-                            : descJa;
+                      locale === "ja"
+                        ? descJa
+                        : getLocalizedField(data, "desc", locale) || descEn || descJa;
                     return descToParagraphs(activeDesc) ?? parse(activeDesc);
                   })()}
                   eraTagTextColor

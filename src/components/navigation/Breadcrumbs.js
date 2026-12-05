@@ -7,7 +7,7 @@ import { useTranslation } from "next-i18next";
 const Breadcrumbs = ({ name, test, testen, items }) => {
   const { locale, asPath } = useRouter();
   const { t } = useTranslation("common");
-  const isEn = locale === "en";
+  const isJa = locale === "ja";
   const cleanPath = (asPath || "").split(/[?#]/)[0];
 
   let resolvedTrails = [];
@@ -22,11 +22,11 @@ const Breadcrumbs = ({ name, test, testen, items }) => {
     if (genjiHub) {
       resolvedTrails = [
         {
-          label: isEn ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          label: isJa ? "テーマ・特集ハブ一覧" : locale === "es" ? "Temas seleccionados y directorio" : "Curated Themes & Hub Directory",
           href: "/hub",
         },
         {
-          label: isEn ? genjiHub.titleEn : genjiHub.titleJa,
+          label: isJa ? genjiHub.titleJa : genjiHub.titleEn,
           href: genjiHub.path || "/hub/genji-world",
         },
       ];
@@ -36,11 +36,11 @@ const Breadcrumbs = ({ name, test, testen, items }) => {
     if (kusouzuHub) {
       resolvedTrails = [
         {
-          label: isEn ? "Curated Themes & Hub Directory" : "テーマ・特集ハブ一覧",
+          label: isJa ? "テーマ・特集ハブ一覧" : locale === "es" ? "Temas seleccionados y directorio" : "Curated Themes & Hub Directory",
           href: "/hub",
         },
         {
-          label: isEn ? kusouzuHub.titleEn : kusouzuHub.titleJa,
+          label: isJa ? kusouzuHub.titleJa : kusouzuHub.titleEn,
           href: kusouzuHub.path || "/hub/kusouzu",
         },
       ];

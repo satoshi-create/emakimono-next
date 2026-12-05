@@ -5,6 +5,7 @@ import { Fragment, useMemo, useState } from "react";
 import { buildI18nCoverageReport } from "@/libs/dev/i18nCoverage";
 
 const TABS = [
+  { id: "allMissing", label: "未対応一覧（全データ横断）" },
   { id: "metadata", label: "絵巻メタデータ（28作品）" },
   { id: "scrollTexts", label: "絵巻シーン本文（28作品）" },
   { id: "common", label: "UI共通辞書（common.json）" },
@@ -676,14 +677,394 @@ function MetadataTab({ localeDefs, scrollMetadata }) {
   );
 }
 
+function AllMissingTab({ report, localeDefs }) {
+  const [surfaceFilter, setSurfaceFilter] = useState("all");
+  const [localeFilter, setLocaleFilter] = useState("all");
+  const [query, setQuery] = useState("");
+
+  const allItems = useMemo(() => {
+    const list = [];
+
+    for (const row of report.scrollMetadata?.rows ?? []) {
+      if (row.isAllComplete) continue;
+      const details = row.missingLocales.map((code) => {
+        const loc = row.locales[code];
+        const parts = [];
+        if (!loc?.hasTitle) parts.push("タイトル");
+        if (!loc?.hasDesc) parts.push("概要");
+        if (loc && loc.totalSpots > 0 && loc.spotTranslated < loc.totalSpots) {
+          parts.push(`スポット(${loc.spotTranslated}/${loc.totalSpots})`);
+        }
+        return `${code}: ${parts.join("・") || "未対応"}`;
+      });
+      list.push({
+        id: `meta:${row.slug}`,
+        surface: "scrollMetadata",
+        surfaceLabel: "絵巻メタデータ",
+        title: row.titleJa,
+        identifier: row.slug,
+        missingLocales: row.missingLocales,
+        detail: details.join(" / "),
+        previewLinks: row.previewLinks.filter((l) => row.missingLocales.includes(l.locale)),
+      });
+    }
+
+    for (const row of report.scrollTexts?.rows ?? []) {
+      const missingLocales = localeDefs
+        .map((l) => l.code)
+        .filter((code) => !row.locales[code]?.isComplete);
+      if (missingLocales.length === 0) continue;
+      const details = missingLocales.map((code) => {
+        const loc = row.locales[code];
+        return `${code}: ${loc.translatedScenes}/${loc.totalScenes}シーン (${loc.percent}%)`;
+      });
+      list.push({
+        id: `text:${row.slug}`,
+        surface: "scrollTexts",
+        surfaceLabel: "絵巻シーン本文",
+        title: row.titleJa,
+        identifier: row.slug,
+        missingLocales,
+        detail: row.fileFound ? details.join(" / ") : "シーンJSONファイルなし",
+        previewLinks: row.previewLinks.filter((l) => missingLocales.includes(l.locale)),
+      });
+    }
+
+    const commonKeyMap = new Map();
+    for (const l of localeDefs) {
+      if (l.code === "en") continue;
+      const rep = report.common?.localeReports?.[l.code];
+      const keys = rep?.untranslatedSample ?? [];
+      for (const k of keys) {
+        if (!commonKeyMap.has(k)) {
+          commonKeyMap.set(k, []);
+        }
+        commonKeyMap.get(k).push(l.code);
+      }
+    }
+    for (const [key, missingLocales] of commonKeyMap.entries()) {
+      list.push({
+        id: `common:${key}`,
+        surface: "common",
+        surfaceLabel: "UI共通辞書",
+        title: key,
+        identifier: "public/locales/{locale}/common.json",
+        missingLocales,
+        detail: `未翻訳疑い・欠損 (${missingLocales.join(", ")})`,
+        previewLinks: [],
+      });
+    }
+
+    const faq = report.staticContents?.faq;
+    if (faq) {
+      const missingFaqLocales = [];
+      const faqDetails = [];
+      for (const row of faq.perLocale ?? []) {
+        const badBlocks = ["meta", "guideSections", "faqItems"].filter((b) => {
+          const blk = row.blocks[b];
+          return !(blk?.hasDirectLocale && blk?.differsFromEn);
+        });
+        if (badBlocks.length > 0) {
+          missingFaqLocales.push(row.locale);
+          faqDetails.push(`${row.locale}: ${badBlocks.join(", ")}`);
+        }
+      }
+      if (missingFaqLocales.length > 0) {
+        list.push({
+          id: "static:faq",
+          surface: "static",
+          surfaceLabel: "静的データ",
+          title: "FAQ ページ (emakiFaq.js)",
+          identifier: "src/data/emakiFaq.js",
+          missingLocales: missingFaqLocales,
+          detail: faqDetails.join(" / "),
+          previewLinks: (faq.previewLinks ?? []).filter((l) =>
+            missingFaqLocales.includes(l.locale)
+          ),
+        });
+      }
+    }
+
+    for (const hub of report.staticContents?.hubs?.hubs ?? []) {
+      const missingHubLocales = localeDefs
+        .map((l) => l.code)
+        .filter((code) => !hub.perLocale[code]?.isComplete);
+      if (missingHubLocales.length === 0) continue;
+      list.push({
+        id: `static:hub:${hub.slug}`,
+        surface: "static",
+        surfaceLabel: "静的データ",
+        title: `テーマ Hub: ${hub.slug}`,
+        identifier: "src/data/hubPages.ts",
+        missingLocales: missingHubLocales,
+        detail: `未対応言語: ${missingHubLocales.join(", ")}`,
+        previewLinks: (hub.previewLinks ?? []).filter((l) =>
+          missingHubLocales.includes(l.locale)
+        ),
+      });
+    }
+
+    const timeline = report.staticContents?.timeline;
+    for (const ds of timeline?.datasets ?? []) {
+      const nonNative = localeDefs
+        .map((l) => l.code)
+        .filter((code) => !ds.nativeLocales?.[code]);
+      if (nonNative.length === 0) continue;
+      list.push({
+        id: `static:timeline:${ds.id}`,
+        surface: "static",
+        surfaceLabel: "静的データ",
+        title: `年表: ${ds.label}`,
+        identifier: ds.id,
+        missingLocales: nonNative,
+        detail: `jaフォールバック中: ${nonNative.join(", ")}`,
+        previewLinks: (timeline.previewLinks ?? []).filter((l) =>
+          nonNative.includes(l.locale)
+        ),
+      });
+    }
+
+    return list;
+  }, [report, localeDefs]);
+
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allItems.filter((item) => {
+      if (surfaceFilter !== "all" && item.surface !== surfaceFilter) return false;
+      if (localeFilter !== "all" && !item.missingLocales.includes(localeFilter)) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.identifier.toLowerCase().includes(q) ||
+        item.detail.toLowerCase().includes(q) ||
+        item.surfaceLabel.toLowerCase().includes(q)
+      );
+    });
+  }, [allItems, surfaceFilter, localeFilter, query]);
+
+  const countsBySurface = useMemo(() => {
+    const c = { all: allItems.length, scrollMetadata: 0, scrollTexts: 0, common: 0, static: 0 };
+    for (const item of allItems) {
+      c[item.surface] = (c[item.surface] || 0) + 1;
+    }
+    return c;
+  }, [allItems]);
+
+  return (
+    <section style={sectionCardStyle}>
+      <h2 style={sectionTitleStyle}>未対応項目 横断一覧（メタデータ・シーン本文・UI辞書・静的データ）</h2>
+      <div style={summaryGridStyle}>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>全未対応項目数</div>
+          <p style={statValueStyle}>{countsBySurface.all}</p>
+        </div>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>絵巻メタデータ</div>
+          <p style={statValueStyle}>{countsBySurface.scrollMetadata}</p>
+        </div>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>絵巻シーン本文</div>
+          <p style={statValueStyle}>{countsBySurface.scrollTexts}</p>
+        </div>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>UI共通辞書（サンプル上限30/言語）</div>
+          <p style={statValueStyle}>{countsBySurface.common}</p>
+        </div>
+        <div style={statCardStyle}>
+          <div style={{ fontSize: "0.8rem", color: "#555" }}>静的データ（FAQ・Hub・年表）</div>
+          <p style={statValueStyle}>{countsBySurface.static}</p>
+        </div>
+      </div>
+
+      <div style={filterRowStyle}>
+        <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
+          <span>データ種別</span>
+          <select
+            value={surfaceFilter}
+            onChange={(e) => setSurfaceFilter(e.target.value)}
+            style={{
+              padding: "0.4rem 0.5rem",
+              border: "1px solid #c8ccd4",
+              borderRadius: "8px",
+              fontSize: "0.875rem",
+            }}
+            aria-label="データ種別フィルタ"
+          >
+            <option value="all">すべて（{countsBySurface.all}件）</option>
+            <option value="scrollMetadata">
+              絵巻メタデータ（{countsBySurface.scrollMetadata}件）
+            </option>
+            <option value="scrollTexts">
+              絵巻シーン本文（{countsBySurface.scrollTexts}件）
+            </option>
+            <option value="common">UI共通辞書（{countsBySurface.common}件）</option>
+            <option value="static">静的データ（{countsBySurface.static}件）</option>
+          </select>
+        </label>
+
+        <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
+          <span>対象言語</span>
+          <select
+            value={localeFilter}
+            onChange={(e) => setLocaleFilter(e.target.value)}
+            style={{
+              padding: "0.4rem 0.5rem",
+              border: "1px solid #c8ccd4",
+              borderRadius: "8px",
+              fontSize: "0.875rem",
+            }}
+            aria-label="対象言語フィルタ"
+          >
+            <option value="all">いずれかの言語で未対応</option>
+            {localeDefs.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label} ({l.code}) のみ
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <input
+          type="search"
+          placeholder="作品名・slug・辞書キー・種別で検索"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          style={inputStyle}
+          aria-label="全データ横断検索"
+        />
+      </div>
+
+      <div style={tableWrapStyle}>
+        <table style={tableStyle}>
+          <thead>
+            <tr>
+              <th style={thStyle}>データ種別</th>
+              <th style={thStyle}>対象項目 / ID</th>
+              <th style={thStyle}>未対応言語</th>
+              <th style={thStyle}>不足内容の詳細</th>
+              <th style={thStyle}>プレビュー</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredItems.length === 0 ? (
+              <tr>
+                <td colSpan={5} style={{ ...tdStyle, color: "#666" }}>
+                  条件に一致する未対応項目はありません。
+                </td>
+              </tr>
+            ) : (
+              filteredItems.map((item) => (
+                <tr key={item.id}>
+                  <td style={tdStyle}>
+                    <span style={badgeWarnStyle}>{item.surfaceLabel}</span>
+                  </td>
+                  <td style={tdStyle}>
+                    <strong>{item.title}</strong>
+                    <br />
+                    <code style={{ fontSize: "0.75rem", color: "#475569" }}>{item.identifier}</code>
+                  </td>
+                  <td style={tdStyle}>
+                    <span style={badgeNgStyle}>{item.missingLocales.join(", ")}</span>
+                  </td>
+                  <td style={{ ...tdStyle, fontSize: "0.82rem" }}>{item.detail}</td>
+                  <td style={tdStyle}>
+                    {item.previewLinks.length === 0 ? (
+                      <span style={{ color: "#94a3b8", fontSize: "0.75rem" }}>—</span>
+                    ) : (
+                      item.previewLinks.map((link) => (
+                        <a
+                          key={link.locale}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={previewBtnStyle(
+                            localeDefs.find((d) => d.code === link.locale)?.btnColor ?? "#475569"
+                          )}
+                        >
+                          {link.locale}
+                        </a>
+                      ))
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: "0.75rem", color: "#666", margin: "0.75rem 0 0" }}>
+        表示 {filteredItems.length} / {allItems.length} 件
+      </p>
+    </section>
+  );
+}
+
 function ScrollTextsTab({ localeDefs, scrollTexts }) {
   const { rows, summary } = scrollTexts;
+  const [filterMode, setFilterMode] = useState("all");
+  const [query, setQuery] = useState("");
+  const tableColCount = 3 + localeDefs.length + 1;
+
+  const filteredRows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return rows.filter((row) => {
+      const anyMissing = localeDefs.some((l) => !row.locales[l.code]?.isComplete);
+      if (filterMode === "any_missing" && !anyMissing) return false;
+      if (
+        filterMode !== "all" &&
+        filterMode !== "any_missing" &&
+        row.locales[filterMode]?.isComplete
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        row.slug.toLowerCase().includes(q) ||
+        row.titleJa.toLowerCase().includes(q)
+      );
+    });
+  }, [rows, filterMode, query, localeDefs]);
+
   return (
     <section style={sectionCardStyle}>
       <h2 style={sectionTitleStyle}>絵巻シーン本文（title + desc）</h2>
       <p style={{ fontSize: "0.8rem", color: "#555", marginTop: 0 }}>
         各シーンでタイトルと解説の両方がロケール別フィールドに存在する場合を「翻訳済み」とカウントします。
       </p>
+      <div style={filterRowStyle}>
+        <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
+          <span>表示フィルタ</span>
+          <select
+            value={filterMode}
+            onChange={(e) => setFilterMode(e.target.value)}
+            style={{
+              padding: "0.4rem 0.5rem",
+              border: "1px solid #c8ccd4",
+              borderRadius: "8px",
+              fontSize: "0.875rem",
+            }}
+            aria-label="シーン本文未対応言語フィルタ"
+          >
+            <option value="all">すべて表示</option>
+            <option value="any_missing">いずれかの言語で未対応あり</option>
+            {localeDefs.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label} ({l.code}) 未対応ありのみ
+              </option>
+            ))}
+          </select>
+        </label>
+        <input
+          type="search"
+          placeholder="作品名または slug で検索"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          style={inputStyle}
+          aria-label="作品名または slug で検索"
+        />
+      </div>
       <div style={tableWrapStyle}>
         <table style={tableStyle}>
           <thead>
@@ -700,53 +1081,61 @@ function ScrollTextsTab({ localeDefs, scrollTexts }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.slug}>
-                <td style={tdStyle}>
-                  <strong>{row.titleJa}</strong>
-                  <br />
-                  <code style={{ fontSize: "0.75rem" }}>{row.slug}</code>
-                </td>
-                <td style={tdStyle}>
-                  <span style={row.fileFound ? badgeOkStyle : badgeNgStyle}>
-                    {row.fileFound ? "あり" : "なし"}
-                  </span>
-                </td>
-                <td style={tdStyle}>{row.totalScenes}</td>
-                {localeDefs.map((l) => {
-                  const loc = row.locales[l.code];
-                  const complete = loc.isComplete;
-                  return (
-                    <td key={l.code} style={tdStyle}>
-                      <span style={complete ? badgeOkStyle : badgeNgStyle}>
-                        {loc.translatedScenes} / {loc.totalScenes}
-                      </span>
-                      <div style={{ fontSize: "0.7rem", color: "#64748b" }}>
-                        {loc.percent}%
-                      </div>
-                    </td>
-                  );
-                })}
-                <td style={tdStyle}>
-                  {row.previewLinks.map((link) => (
-                    <a
-                      key={link.locale}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={previewBtnStyle(link.btnColor)}
-                    >
-                      {link.locale}
-                    </a>
-                  ))}
+            {filteredRows.length === 0 ? (
+              <tr>
+                <td colSpan={tableColCount} style={{ ...tdStyle, color: "#666" }}>
+                  該当する作品がありません。
                 </td>
               </tr>
-            ))}
+            ) : (
+              filteredRows.map((row) => (
+                <tr key={row.slug}>
+                  <td style={tdStyle}>
+                    <strong>{row.titleJa}</strong>
+                    <br />
+                    <code style={{ fontSize: "0.75rem" }}>{row.slug}</code>
+                  </td>
+                  <td style={tdStyle}>
+                    <span style={row.fileFound ? badgeOkStyle : badgeNgStyle}>
+                      {row.fileFound ? "あり" : "なし"}
+                    </span>
+                  </td>
+                  <td style={tdStyle}>{row.totalScenes}</td>
+                  {localeDefs.map((l) => {
+                    const loc = row.locales[l.code];
+                    const complete = loc.isComplete;
+                    return (
+                      <td key={l.code} style={tdStyle}>
+                        <span style={complete ? badgeOkStyle : badgeNgStyle}>
+                          {loc.translatedScenes} / {loc.totalScenes}
+                        </span>
+                        <div style={{ fontSize: "0.7rem", color: "#64748b" }}>
+                          {loc.percent}%
+                        </div>
+                      </td>
+                    );
+                  })}
+                  <td style={tdStyle}>
+                    {row.previewLinks.map((link) => (
+                      <a
+                        key={link.locale}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={previewBtnStyle(link.btnColor)}
+                      >
+                        {link.locale}
+                      </a>
+                    ))}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
       <p style={{ fontSize: "0.75rem", color: "#666", margin: "0.75rem 0 0" }}>
-        全言語完了: {summary.allCompleteWorks} / {summary.totalWorks} 作品
+        表示 {filteredRows.length} / {rows.length} 作品（全言語完了: {summary.allCompleteWorks} / {summary.totalWorks} 作品）
       </p>
     </section>
   );
@@ -1056,7 +1445,7 @@ function StaticTab({ staticContents, localeDefs }) {
 }
 
 export default function DevI18nPage({ report }) {
-  const [activeTab, setActiveTab] = useState("metadata");
+  const [activeTab, setActiveTab] = useState("allMissing");
   const localeDefs = report?.config?.localeDefs ?? [];
   const dashboardSummary = report?.dashboardSummary ?? [];
 
@@ -1102,6 +1491,9 @@ export default function DevI18nPage({ report }) {
             ))}
           </div>
 
+          {activeTab === "allMissing" && (
+            <AllMissingTab report={report} localeDefs={localeDefs} />
+          )}
           {activeTab === "metadata" && (
             <MetadataTab localeDefs={localeDefs} scrollMetadata={report.scrollMetadata} />
           )}
