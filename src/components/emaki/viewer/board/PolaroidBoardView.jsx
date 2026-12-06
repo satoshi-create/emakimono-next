@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import React, { useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -20,7 +21,8 @@ import emakisData from "@/data/scroll-metadata";
 
 export function PolaroidBoardView() {
   const router = useRouter();
-  const isEn = router.locale === "en";
+  const { t } = useTranslation("common");
+  const isEn = router.locale !== "ja";
 
   const sharedParam = typeof router.query.d === "string" ? router.query.d : "";
   const roomParam = typeof router.query.room === "string" ? router.query.room.trim() : "";
@@ -228,9 +230,7 @@ export function PolaroidBoardView() {
           }}
         >
           <span>
-            {isEn
-              ? "✨ Pinned your Polaroid to the public board!"
-              : "✨ 公開ボードにあなたのポラロイドを貼りました！"}
+            {t("polaroidBoard.pinnedSuccess")}
           </span>
           <button
             type="button"
@@ -241,7 +241,7 @@ export function PolaroidBoardView() {
                 shallow: true,
               });
             }}
-            aria-label="Close"
+            aria-label={t("polaroid.close")}
             style={{
               border: "none",
               background: "transparent",
@@ -290,21 +290,19 @@ export function PolaroidBoardView() {
         {isCollabMode && isInitialLoading && items.length === 0 ? (
           <div className={styles.emptyBox} role="status" aria-live="polite">
             <p className={styles.emptyTitle}>
-              {isEn ? "Loading board…" : "ボードを読み込んでいます…"}
+              {t("polaroidBoard.loadingBoard")}
             </p>
           </div>
         ) : !isInitialLoading && !isCollabMode && items.length === 0 ? (
           <div className={styles.emptyBox}>
             <p className={styles.emptyTitle}>
-              {isEn ? "Your board is empty" : "まだポラロイドが貼られていません"}
+              {t("polaroidBoard.emptyTitle")}
             </p>
             <p className={styles.emptyText}>
-              {isEn
-                ? "Open any emaki scroll, launch the Polaroid tool, and click 'Pin to Board'."
-                : "お好みの絵巻物を開いてポラロイド機能を起動し、「ボードに貼る」を押すとここに並びます。"}
+              {t("polaroidBoard.emptyDesc")}
             </p>
             <Link href="/type/emaki" locale={router.locale} passHref>
-              <a className={styles.emptyAction}>{isEn ? "Explore Emaki" : "絵巻物を探しに行く"}</a>
+              <a className={styles.emptyAction}>{t("polaroidBoard.exploreEmaki")}</a>
             </Link>
           </div>
         ) : (
@@ -370,7 +368,7 @@ export function PolaroidBoardView() {
             <button
               type="button"
               onClick={() => handleZoomStep(-0.15)}
-              title={isEn ? "Zoom out" : "縮小"}
+              title={t("polaroidBoard.zoomOut")}
               className={styles.zoomBtn}
             >
               −
@@ -378,7 +376,7 @@ export function PolaroidBoardView() {
             <button
               type="button"
               onClick={handleZoomReset}
-              title={isEn ? "Reset zoom & position" : "表示位置と倍率をリセット"}
+              title={t("polaroidBoard.resetZoomPosition")}
               className={styles.zoomLabel}
             >
               {Math.round(viewport.scale * 100)}%
@@ -386,7 +384,7 @@ export function PolaroidBoardView() {
             <button
               type="button"
               onClick={() => handleZoomStep(0.15)}
-              title={isEn ? "Zoom in" : "拡大"}
+              title={t("polaroidBoard.zoomIn")}
               className={styles.zoomBtn}
             >
               ＋

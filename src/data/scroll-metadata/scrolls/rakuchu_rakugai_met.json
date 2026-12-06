@@ -22,37 +22,55 @@
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
       "slug": "rakuchu-rakugai",
-      "name_zh": "洛中洛外图"
+      "name_zh": "洛中洛外图",
+      "nameen": "Rakuchū-Rakugai-zu",
+      "name_fr": "Rakuchū-Rakugai-zu",
+      "name_es": "Rakuchū-Rakugai-zu"
     },
     {
       "name": "狩野派",
       "id": "kano-school",
       "slug": "kano-school",
-      "name_zh": "狩野派"
+      "name_zh": "狩野派",
+      "nameen": "Kanō School",
+      "name_fr": "École Kanō",
+      "name_es": "Escuela Kanō"
     },
     {
       "name": "京都",
       "id": "kyoto",
       "slug": "kyoto",
-      "name_zh": "京都"
+      "name_zh": "京都",
+      "nameen": "Kyoto",
+      "name_fr": "Kyoto",
+      "name_es": "Kioto"
     },
     {
       "name": "祇園祭",
       "id": "gion-matsuri",
       "slug": "gion-matsuri",
-      "name_zh": "祇园祭"
+      "name_zh": "祇园祭",
+      "nameen": "Gion Festival",
+      "name_fr": "Festival de Gion",
+      "name_es": "Festival de Gion"
     },
     {
       "name": "二条城",
       "id": "nijo-castle",
       "slug": "nijo-castle",
-      "name_zh": "二条城"
+      "name_zh": "二条城",
+      "nameen": "Nijō Castle",
+      "name_fr": "Château de Nijō",
+      "name_es": "Castillo de Nijō"
     },
     {
       "name": "バーク・コレクション",
       "id": "burke-collection",
       "slug": "burke-collection",
-      "name_zh": "伯克收藏"
+      "name_zh": "伯克收藏",
+      "nameen": "Burke Collection",
+      "name_fr": "Collection Burke",
+      "name_es": "Colección Burke"
     }
   ],
   "kotobagaki": false,

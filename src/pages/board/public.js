@@ -1,12 +1,15 @@
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import { useEffect, useState } from "react";
 import { fetchPublicBoards } from "@/libs/api/ugcApi";
 
 export default function PublicBoardsPage() {
   const router = useRouter();
-  const isEn = router.locale === "en";
+  const { t } = useTranslation("common");
+  const isEn = router.locale !== "ja";
 
   const [boards, setBoards] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -33,9 +36,7 @@ export default function PublicBoardsPage() {
     <>
       <Head>
         <title>
-          {isEn
-            ? "Public Polaroid Boards | Emakimono"
-            : "みんなの公開ポラロイドボード | 横スクロールで楽しむ絵巻物"}
+          {t("polaroidBoard.publicPageTitle")}
         </title>
       </Head>
       <main
@@ -63,7 +64,7 @@ export default function PublicBoardsPage() {
               {/* 共通2モード切替セグメントスイッチ */}
               <div
                 role="tablist"
-                aria-label={isEn ? "Board mode switch" : "ボードモード切替"}
+                aria-label={t("polaroidBoard.boardModeAria")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -91,7 +92,7 @@ export default function PublicBoardsPage() {
                     }}
                   >
                     <span aria-hidden="true">🔒</span>
-                    <span>{isEn ? "Personal List" : "個人ボード一覧"}</span>
+                    <span>{t("polaroidBoard.personalListTab")}</span>
                   </a>
                 </Link>
 
@@ -113,25 +114,23 @@ export default function PublicBoardsPage() {
                   }}
                 >
                   <span aria-hidden="true">🌐</span>
-                  <span>{isEn ? "Public List" : "公開ボード一覧"}</span>
+                  <span>{t("polaroidBoard.publicListTab")}</span>
                 </span>
               </div>
 
               <Link href="/" locale={router.locale} passHref>
                 <a style={{ fontSize: 12.5, color: "#64748b", textDecoration: "none" }}>
-                  {isEn ? "← Emaki Gallery" : "← 絵巻一覧へ"}
+                  {t("polaroidBoard.backToGallery")}
                 </a>
               </Link>
             </div>
 
             <div>
               <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>
-                {isEn ? "Public Polaroid Boards" : "みんなの公開ポラロイドボード"}
+                {t("polaroidBoard.publicHeading")}
               </h1>
               <p style={{ fontSize: 13, color: "#6b7280", margin: "4px 0 0" }}>
-                {isEn
-                  ? "Browse open community boards and pin your favorite scenes from any scroll."
-                  : "誰でも自由に閲覧・貼り付けができる公開ギャラリーボードです。"}
+                {t("polaroidBoard.publicLead")}
               </p>
             </div>
           </div>
@@ -139,15 +138,13 @@ export default function PublicBoardsPage() {
 
         {loading ? (
           <p style={{ color: "#6b7280" }}>
-            {isEn ? "Loading boards..." : "公開ボードを読み込み中..."}
+            {t("polaroidBoard.loadingPublicBoards")}
           </p>
         ) : error ? (
           <p style={{ color: "#dc2626" }}>{error}</p>
         ) : boards.length === 0 ? (
           <p style={{ color: "#6b7280" }}>
-            {isEn
-              ? "No public boards yet."
-              : "まだ公開ボードがありません。"}
+            {t("polaroidBoard.publicEmpty")}
           </p>
         ) : (
           <div
@@ -157,7 +154,9 @@ export default function PublicBoardsPage() {
               gap: 16,
             }}
           >
-            {boards.map((b) => (
+            {boards.map((b) => {
+              const locB = resolvePublicBoardLocale(b, router.locale);
+              return (
               <Link href={`/board?room=${encodeURIComponent(b.id)}`} key={b.id} passHref>
                 <a
                   style={{
@@ -186,12 +185,12 @@ export default function PublicBoardsPage() {
                         marginBottom: 8,
                       }}
                     >
-                      {isEn ? "PUBLIC BOARD" : "公開ボード"}
+                      {t("polaroidBoard.publicTab")}
                     </div>
                     <h2 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>
-                      {b.title}
+                      {locB.title}
                     </h2>
-                    {b.description && (
+                    {locB.description && (
                       <p
                         style={{
                           fontSize: 13,
@@ -200,16 +199,17 @@ export default function PublicBoardsPage() {
                           lineHeight: 1.45,
                         }}
                       >
-                        {b.description}
+                        {locB.description}
                       </p>
                     )}
                   </div>
                   <div style={{ fontSize: 12, color: "#6b7280" }}>
-                    {isEn ? `${b.itemCount} polaroids` : `ポラロイド ${b.itemCount} 枚`}
+                    {t("polaroidBoard.polaroidCount", { count: b.itemCount || 0 })}
                   </div>
                 </a>
               </Link>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>

@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import styles from "@/styles/PolaroidModal.module.css";
 import {
   THEMES,
@@ -8,7 +9,11 @@ import {
 /**
  * ポラロイド／扇面レイアウトの写真表示フレーム（扇面SVG逆抜きマスク＋3スライスパノラマストリップ）
  */
-export function PolaroidPreviewFrame({
+export function PolaroidPreviewFrame(props) {
+  const { t } = useTranslation("common");
+  return <PolaroidPreviewFrameInner {...props} t={t} />;
+}
+function PolaroidPreviewFrameInner({ t,
   frameRef,
   layoutMode,
   currentTheme,
@@ -281,7 +286,7 @@ export function PolaroidPreviewFrame({
               animation: "spin 0.8s linear infinite",
             }}
           />
-          <span>{isEn ? "Loading..." : "読み込み中..."}</span>
+          <span>{t("polaroid.loading")}</span>
           <style>{`
             @keyframes spin {
               to {

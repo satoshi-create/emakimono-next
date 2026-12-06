@@ -20,25 +20,37 @@
       "name": "戯画",
       "id": "caricature",
       "slug": "caricature",
-      "name_zh": "戏画"
+      "name_zh": "戏画",
+      "nameen": "Caricature",
+      "name_fr": "Caricature",
+      "name_es": "Caricatura"
     },
     {
       "name": "遊戯",
       "id": "game",
       "slug": "game",
-      "name_zh": "游艺"
+      "name_zh": "游艺",
+      "nameen": "Games & Play",
+      "name_fr": "Jeux et divertissements",
+      "name_es": "Juegos y pasatiempos"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
       "slug": "tobae",
-      "name_zh": "鸟羽绘"
+      "name_zh": "鸟羽绘",
+      "nameen": "Toba-e",
+      "name_fr": "Toba-e",
+      "name_es": "Toba-e"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": false,

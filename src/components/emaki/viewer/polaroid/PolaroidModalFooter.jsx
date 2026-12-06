@@ -1,3 +1,5 @@
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
+import { useTranslation } from "next-i18next";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import styles from "@/styles/PolaroidModal.module.css";
@@ -33,6 +35,7 @@ export function PolaroidModalFooter({
   preferBoardDrawerOpen = false,
 }) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const isDevEnv = process.env.NODE_ENV === "development";
   const [boardTargetMode, setBoardTargetMode] = useState("public"); // "public" | "personal"
   const [publicBoards, setPublicBoards] = useState([]);
@@ -210,7 +213,7 @@ export function PolaroidModalFooter({
           { locale: router.locale }
         );
     } catch (error) {
-      alert(error.message || "ボードへの投稿に失敗しました");
+      alert(error.message || t("polaroid.footer.postError"));
     } finally {
       setIsPostingPublic(false);
     }
@@ -248,9 +251,7 @@ export function PolaroidModalFooter({
 
   const effectiveMode = hasPublicBoards ? boardTargetMode : "personal";
 
-  const boardDrawerToggleLabel = isEn
-    ? "📌 Pin to community board"
-    : "📌 みんなのボードに貼る";
+  const boardDrawerToggleLabel = t("polaroid.footer.pinToBoard");
 
   return (
     <div className={`${styles.footer} ${styles.cardActionsZone}`}>
@@ -262,7 +263,7 @@ export function PolaroidModalFooter({
           disabled={!src}
           style={{ flex: 1, height: 38, fontSize: 12, padding: "0 10px" }}
         >
-          {isEn ? "Save Image / Video" : "画像・動画保存"}
+          {t("polaroid.footer.saveMedia")}
         </button>
         <button
           type="button"
@@ -271,7 +272,7 @@ export function PolaroidModalFooter({
           disabled={!src}
           style={{ flex: 1, height: 38, fontSize: 12, padding: "0 10px" }}
         >
-          {isEn ? "Share to SNS" : "SNS共有"}
+          {t("polaroid.footer.shareSns")}
         </button>
       </div>
 
@@ -304,7 +305,7 @@ export function PolaroidModalFooter({
         {hasPublicBoards && (
           <div
             role="group"
-            aria-label={isEn ? "Target board type" : "保存先ボード切替"}
+            aria-label={t("polaroid.footer.boardTypeAria")}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -330,7 +331,7 @@ export function PolaroidModalFooter({
                 whiteSpace: "nowrap",
               }}
             >
-              {isEn ? "🌐 Public" : "🌐 公開"}
+              {t("polaroid.footer.publicBoard")}
             </button>
             <button
               type="button"
@@ -351,7 +352,7 @@ export function PolaroidModalFooter({
                 whiteSpace: "nowrap",
               }}
             >
-              {isEn ? "🔒 Personal" : "🔒 個人"}
+              {t("polaroid.footer.personalBoard")}
             </button>
           </div>
         )}
@@ -359,7 +360,7 @@ export function PolaroidModalFooter({
         {effectiveMode === "public" ? (
           <>
             <select
-              aria-label={isEn ? "Select public board" : "投稿先の公開ボードを選択"}
+              aria-label={t("polaroid.footer.selectPublicBoardAria")}
               value={targetPublicBoardId}
               onChange={(e) => setTargetPublicBoardId(e.target.value)}
               disabled={isPostingPublic}
@@ -374,7 +375,7 @@ export function PolaroidModalFooter({
             >
               {publicBoards.map((board) => (
                 <option key={board.id} value={board.id}>
-                  {board.title || (isEn ? "Shared Board" : "公開ボード")}
+                  {resolvePublicBoardLocale(board, router.locale).title || t("polaroid.footer.sharedBoardDefault")}
                 </option>
               ))}
             </select>
@@ -392,13 +393,7 @@ export function PolaroidModalFooter({
                 flexShrink: 0,
               }}
             >
-              {isPostingPublic
-                ? isEn
-                  ? "Pinning..."
-                  : "投稿中..."
-                : isEn
-                  ? "📌 Pin"
-                  : "📌 貼る"}
+              {isPostingPublic ? t("polaroid.footer.posting") : t("polaroid.footer.pinSubmit")}
             </button>
           </>
         ) : (
@@ -416,7 +411,7 @@ export function PolaroidModalFooter({
               borderColor: "#0f172a",
             }}
           >
-            {isEn ? "🔒 Save to Personal Board" : "🔒 個人ボードに保存する"}
+            {t("polaroid.footer.savePersonal")}
           </button>
         )}
       </div>

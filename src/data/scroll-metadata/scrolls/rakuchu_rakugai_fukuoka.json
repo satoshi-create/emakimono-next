@@ -22,25 +22,37 @@
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
       "slug": "rakuchu-rakugai",
-      "name_zh": "洛中洛外图"
+      "name_zh": "洛中洛外图",
+      "nameen": "Rakuchū-Rakugai-zu",
+      "name_fr": "Rakuchū-Rakugai-zu",
+      "name_es": "Rakuchū-Rakugai-zu"
     },
     {
       "name": "狩野孝信",
       "id": "kano-takanobu",
       "slug": "kano-takanobu",
-      "name_zh": "狩野孝信"
+      "name_zh": "狩野孝信",
+      "nameen": "Kanō Takanobu",
+      "name_fr": "Kanō Takanobu",
+      "name_es": "Kanō Takanobu"
     },
     {
       "name": "京都",
       "id": "kyoto",
       "slug": "kyoto",
-      "name_zh": "京都"
+      "name_zh": "京都",
+      "nameen": "Kyoto",
+      "name_fr": "Kyoto",
+      "name_es": "Kioto"
     },
     {
       "name": "南蛮風俗",
       "id": "nanban",
       "slug": "nanban",
-      "name_zh": "南蛮风俗"
+      "name_zh": "南蛮风俗",
+      "nameen": "Nanban Culture",
+      "name_fr": "Culture Nanban",
+      "name_es": "Cultura Nanban"
     }
   ],
   "kotobagaki": false,

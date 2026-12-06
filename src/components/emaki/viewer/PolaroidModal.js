@@ -20,6 +20,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import styles from "@/styles/PolaroidModal.module.css";
 import reactionStyles from "./PolaroidModal.module.css";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
@@ -49,43 +50,6 @@ import {
   trackPolaroidSheetOpen,
 } from "@/libs/api/measurementUtils";
 
-const MESSAGE_REACTIONS = {
-  ja: [
-    { emoji: "❤️", label: "この場面が好き", text: "❤️ この場面が好き" },
-    { emoji: "✨", label: "描き込みがすごい", text: "✨ 描き込みがすごい" },
-    { emoji: "👏", label: "お気に入りの一場面", text: "👏 お気に入りの一場面" },
-    { emoji: "😂", label: "表情がたまらない", text: "😂 表情がたまらない" },
-    { emoji: "👀", label: "細部まで見入ってしまう", text: "👀 細部まで見入ってしまう" },
-  ],
-  en: [
-    { emoji: "❤️", label: "Love this scene", text: "❤️ Love this scene" },
-    { emoji: "✨", label: "Incredible detail", text: "✨ Incredible detail" },
-    { emoji: "👏", label: "Favorite moment", text: "👏 Favorite moment" },
-    { emoji: "😂", label: "Such expressive faces", text: "😂 Such expressive faces" },
-    { emoji: "👀", label: "Can't stop looking", text: "👀 Can't stop looking" },
-  ],
-  "zh-Hans": [
-    { emoji: "❤️", label: "喜欢这一幕", text: "❤️ 喜欢这一幕" },
-    { emoji: "✨", label: "细节真精美", text: "✨ 细节真精美" },
-    { emoji: "👏", label: "最爱的一幕", text: "👏 最爱的一幕" },
-    { emoji: "😂", label: "表情太有趣了", text: "😂 表情太有趣了" },
-    { emoji: "👀", label: "让人看得入迷", text: "👀 让人看得入迷" },
-  ],
-  fr: [
-    { emoji: "❤️", label: "J’adore cette scène", text: "❤️ J’adore cette scène" },
-    { emoji: "✨", label: "Détails incroyables", text: "✨ Détails incroyables" },
-    { emoji: "👏", label: "Mon moment préféré", text: "👏 Mon moment préféré" },
-    { emoji: "😂", label: "Expressions hilarantes", text: "😂 Expressions hilarantes" },
-    { emoji: "👀", label: "On ne peut pas détacher les yeux", text: "👀 On ne peut pas détacher les yeux" },
-  ],
-};
-
-function resolveMessageLocale(locale) {
-  if (locale === "en") return "en";
-  if (locale === "zh-Hans" || locale === "zh") return "zh-Hans";
-  if (locale === "fr") return "fr";
-  return "ja";
-}
 
 export function PolaroidModal({
   isOpen,
@@ -110,27 +74,13 @@ export function PolaroidModal({
   const [isMobileDevice, setIsMobileDevice] = useState(false); // モバイル端末判定（ネイティブ共有用）
 
   const router = useRouter();
+  const { t } = useTranslation("common");
   const locale = router.locale ?? "ja";
-  const isEn = locale === "en";
-  const messageLocale = resolveMessageLocale(locale);
-  const messageReactions =
-    MESSAGE_REACTIONS[messageLocale] ?? MESSAGE_REACTIONS.ja;
-  const messagePlaceholder =
-    messageLocale === "en"
-      ? "Add a short note (printed on card)"
-      : messageLocale === "zh-Hans"
-        ? "添加简短寄语（将印在卡片上）"
-        : messageLocale === "fr"
-          ? "Ajoutez un court message (imprimé sur la carte)"
-          : "一言メモを添える（カードに印字されます）";
-  const presetGroupAriaLabel =
-    messageLocale === "en"
-      ? "One-tap message presets"
-      : messageLocale === "zh-Hans"
-        ? "一键寄语"
-        : messageLocale === "fr"
-          ? "Messages en un clic"
-          : "一言プリセット";
+  const isEn = locale !== "ja";
+  const rawReactions = t("polaroid.reactions", { returnObjects: true });
+  const messageReactions = Array.isArray(rawReactions) ? rawReactions : [];
+  const messagePlaceholder = t("polaroid.memoPlaceholder");
+  const presetGroupAriaLabel = t("polaroid.presetGroupAria");
 
   const handleMessagePresetToggle = (text) => {
     setMessage((prev) => (prev === text ? "" : text));
@@ -354,13 +304,13 @@ export function PolaroidModal({
         }}
       >
         <h2 id="polaroid-modal-title" className={styles.srOnly}>
-          ポラロイド切り抜き
+          {t("polaroid.modalAria")}
         </h2>
 
         {/* --- A. ポラロイド / 扇面 モード切替タブ ＋ 閉じるボタン --- */}
         <div
           role="tablist"
-          aria-label={isEn ? "Frame Layout Mode" : "レイアウト切替"}
+          aria-label={t("polaroid.layoutSwitchAria")}
           style={{
             position: "relative",
             display: "flex",
@@ -373,8 +323,8 @@ export function PolaroidModal({
             type="button"
             className={styles.headerCloseBtn}
             onClick={handleModalClose}
-            aria-label={isEn ? "Close" : "閉じる"}
-            title={isEn ? "Close" : "閉じる"}
+            aria-label={t("polaroid.close")}
+            title={t("polaroid.close")}
             style={{ position: "absolute", right: 0, top: 0 }}
           >
             ✕
@@ -430,7 +380,7 @@ export function PolaroidModal({
                     : "none",
               }}
             >
-              {isEn ? "📷 Polaroid" : "📷 ポラロイド"}
+              {t("polaroid.modePolaroid")}
             </button>
             <button
               type="button"
@@ -467,7 +417,7 @@ export function PolaroidModal({
                     : "none",
               }}
             >
-              {isEn ? "🪭 Fan Art (Senmen)" : "🪭 扇面"}
+              {t("polaroid.modeSenmen")}
             </button>
           </div>
         </div>
@@ -499,7 +449,7 @@ export function PolaroidModal({
         />
 
         {/* --- C. 和紙・墨・雅などのテーマセレクタ（ポラロイド・扇面共通で4色切替） --- */}
-        <div className={styles.themeSelector} role="radiogroup" aria-label="テーマ選択">
+        <div className={styles.themeSelector} role="radiogroup" aria-label={t("polaroid.themeSelectorAria")}>
           {Object.values(THEMES).map((th) => (
             <button
               key={th.id}
@@ -520,8 +470,8 @@ export function PolaroidModal({
                   setCurrentTheme(th.id);
                 }
               }}
-              title={`${th.name}テーマ`}
-              aria-label={`${th.name}テーマ`}
+              title={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
+              aria-label={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
             />
           ))}
         </div>
@@ -553,12 +503,12 @@ export function PolaroidModal({
                   : {}),
               }}
             >
-              {isEn ? `— ${displayChapter} —` : `― ${displayChapter} ―`}
+              {t("polaroid.chapterDecoration", { chapter: displayChapter })}
             </h3>
           )}
           {displayTitle && (
             <p className={styles.captionSubtitle} style={{ color: THEMES[currentTheme]?.subColor }}>
-              {isEn ? `"${displayTitle}"` : `『${displayTitle}』`}
+              {t("polaroid.titleDecoration", { title: displayTitle })}
             </p>
           )}
 
@@ -613,24 +563,8 @@ export function PolaroidModal({
                   type="button"
                   onClick={() => setMessage("")}
                   className={styles.messageClearBtn}
-                  title={
-                    messageLocale === "en"
-                      ? "Clear"
-                      : messageLocale === "zh-Hans"
-                        ? "清除"
-                        : messageLocale === "fr"
-                          ? "Effacer"
-                          : "クリア"
-                  }
-                  aria-label={
-                    messageLocale === "en"
-                      ? "Clear message"
-                      : messageLocale === "zh-Hans"
-                        ? "清除寄语"
-                        : messageLocale === "fr"
-                          ? "Effacer le message"
-                          : "メッセージをクリア"
-                  }
+                  title={t("polaroid.clear")}
+                  aria-label={t("polaroid.clearMemoAria")}
                 >
                   ✕
                 </button>

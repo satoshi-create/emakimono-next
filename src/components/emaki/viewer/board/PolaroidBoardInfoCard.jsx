@@ -1,3 +1,5 @@
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
+import { useTranslation } from "next-i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -41,6 +43,7 @@ export function PolaroidBoardInfoCard({
   onRefreshRoom,
 }) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const internalMeta = usePolaroidBoardMeta({
     router,
     isCollabMode,
@@ -121,14 +124,22 @@ export function PolaroidBoardInfoCard({
     return parsed.prompt ? parsed : null;
   }, [isCollabMode, collabBoard?.description, personalMeta?.description]);
 
+  const locCollab = useMemo(
+    () => (isCollabMode ? resolvePublicBoardLocale(collabBoard, locale) : null),
+    [isCollabMode, collabBoard, locale]
+  );
+
   const fallbackPromptText = useMemo(() => {
+    if (isCollabMode && locCollab) {
+      return locCollab.prompt || locCollab.description || locCollab.title || "";
+    }
     if (odaiMeta?.prompt) return odaiMeta.prompt;
     const desc = isCollabMode ? collabDescription : personalMeta?.description;
     if (typeof desc === "string" && desc.trim()) {
       return desc.replace(/<!--[\s\S]*?-->/g, "").trim();
     }
     return displayTitle || "";
-  }, [odaiMeta, isCollabMode, collabDescription, personalMeta?.description, displayTitle]);
+  }, [isCollabMode, locCollab, odaiMeta, collabDescription, personalMeta?.description, displayTitle]);
 
   const currentItemCount = items?.length ?? collabBoard?.items?.length ?? 0;
 
@@ -164,40 +175,14 @@ export function PolaroidBoardInfoCard({
   if (!expanded) {
     const targetDone =
       odaiMeta?.targetCount > 0 && currentItemCount >= odaiMeta.targetCount;
-    const countLabel =
-      odaiMeta?.targetCount > 0
-        ? targetDone
-          ? isEn
-            ? "✓ Done"
-            : "✓ 完了"
-          : isEn
-          ? `${currentItemCount}/${odaiMeta.targetCount}`
-          : `${currentItemCount}/${odaiMeta.targetCount}枚`
-        : isEn
-        ? `${currentItemCount} item${currentItemCount === 1 ? "" : "s"}`
-        : `${currentItemCount}件`;
+    const countLabel = odaiMeta?.targetCount > 0 ? (targetDone ? t("polaroidBoard.completed") : t("polaroidBoard.countProgress", { current: currentItemCount, target: odaiMeta.targetCount })) : t("polaroidBoard.countItems", { count: currentItemCount });
 
     const odaiModeLabel = odaiMeta
       ? (() => {
           const m = odaiMeta.mode;
-          const base =
-            m === "coop"
-              ? isEn
-                ? "Co-op"
-                : "協力"
-              : m === "utaawase"
-              ? isEn
-                ? "Uta-awase"
-                : "歌合わせ"
-              : m === "unique"
-              ? isEn
-                ? "Unique"
-                : "唯一"
-              : m || "";
+          const base = m === "coop" ? t("polaroidBoard.modeCoop") : m === "utaawase" ? t("polaroidBoard.modeUtaawase") : m === "unique" ? t("polaroidBoard.modeUnique") : m || "";
           if (!base) return "";
-          return odaiMeta.onePerUser
-            ? `${base}${isEn ? " · 1/user" : " · 1人1枚"}`
-            : base;
+          return odaiMeta.onePerUser ? `${base}${t("polaroidBoard.onePerUserSuffix")}` : base;
         })()
       : "";
 
@@ -237,7 +222,7 @@ export function PolaroidBoardInfoCard({
           type="button"
           onClick={() => setExpanded(true)}
           title={
-            odaiMeta?.prompt || displayTitle || (isEn ? "Board" : "ボード")
+            (isCollabMode ? (locCollab?.prompt || locCollab?.title) : displayTitle) || t("polaroidBoard.boardDefaultTitle")
           }
           style={{
             border: "none",
@@ -311,7 +296,7 @@ export function PolaroidBoardInfoCard({
                 boxShadow: "0 1px 4px rgba(138, 109, 59, 0.25)",
               }}
             >
-              {isEn ? "Explore Scrolls for This Theme →" : "お題に合う絵巻を探す →"}
+              {t("polaroidBoard.exploreScrollsForTheme")}
             </button>
           )}
 
@@ -321,7 +306,7 @@ export function PolaroidBoardInfoCard({
             onClick={() => setExpanded(true)}
             style={pillBtnStyle}
           >
-            {isEn ? "⚙️ Edit" : "⚙️ 編集"}
+            {t("polaroidBoard.editBtn")}
           </button>
         )}
 
@@ -334,9 +319,7 @@ export function PolaroidBoardInfoCard({
           >
             <a
               title={
-                isEn
-                  ? `Open ${hub.titleEn || hub.titleJa} hub`
-                  : `「${hub.titleJa || hub.titleEn}」特集ハブを開く`
+                t("polaroidBoard.openHubTitle", { title: locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn) })
               }
               style={{
                 display: "inline-flex",
@@ -354,7 +337,7 @@ export function PolaroidBoardInfoCard({
                 cursor: "pointer",
               }}
             >
-              {isEn ? hub.titleEn || hub.titleJa : hub.titleJa || hub.titleEn}
+              {locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
             </a>
           </Link>
         ))}
@@ -363,10 +346,10 @@ export function PolaroidBoardInfoCard({
           <button
             type="button"
             onClick={onSaveSharedToMyBoard}
-            title={isEn ? "Save to Personal Board" : "個人ボードに保存する"}
+            title={t("polaroidBoard.saveToPersonalTitle")}
             style={pillBtnStyle}
           >
-            {isEn ? "💾 Save" : "💾 保存"}
+            {t("polaroidBoard.saveBtn")}
           </button>
         )}
       </aside>
@@ -421,20 +404,14 @@ export function PolaroidBoardInfoCard({
           >
             <span>{isCollabMode ? "🌐" : "🔒"}</span>
             <span>
-              {isCollabMode
-                ? isEn
-                  ? "Public Board"
-                  : "公開ボード"
-                : isEn
-                ? "Personal Board"
-                : "個人ボード"}
+              {isCollabMode ? t("polaroidBoard.publicTab") : t("polaroidBoard.personalTab")}
             </span>
           </span>
         </div>
 
         <button
           type="button"
-          title={isEn ? "Close panel" : "閉じる"}
+          title={t("polaroidBoard.closePanel")}
           onClick={() => setExpanded(false)}
           style={{
             border: "1px solid #e2e8f0",
@@ -454,7 +431,7 @@ export function PolaroidBoardInfoCard({
             fontFamily: "inherit",
           }}
         >
-          {isEn ? "✕ Close" : "✕ 閉じる"}
+          {t("polaroidBoard.closeBtn")}
         </button>
       </div>
 
@@ -471,7 +448,7 @@ export function PolaroidBoardInfoCard({
                 e.currentTarget.blur();
               }
             }}
-            placeholder={isEn ? "Board theme title..." : "テーマ名を入力..."}
+            placeholder={t("polaroidBoard.themeTitlePlaceholder")}
             style={{
               width: "100%",
               fontSize: 15,
@@ -498,7 +475,7 @@ export function PolaroidBoardInfoCard({
                 e.currentTarget.blur();
               }
             }}
-            placeholder={isEn ? "Personal board title..." : "ボード名を入力..."}
+            placeholder={t("polaroidBoard.personalTitlePlaceholder")}
             style={{
               width: "100%",
               fontSize: 15,
@@ -526,9 +503,7 @@ export function PolaroidBoardInfoCard({
               }
             }}
             placeholder={
-              isEn
-                ? "Theme description (click to edit)"
-                : "テーマの解説を入力（Enterで保存）"
+              t("polaroidBoard.themeDescPlaceholder")
             }
             style={{
               width: "100%",
@@ -561,9 +536,7 @@ export function PolaroidBoardInfoCard({
               }
             }}
             placeholder={
-              isEn
-                ? "Notes or description..."
-                : "ボードのメモ・解説を入力..."
+              t("polaroidBoard.boardMemoPlaceholder")
             }
             style={{
               width: "100%",
@@ -590,7 +563,7 @@ export function PolaroidBoardInfoCard({
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
           <span style={{ fontSize: 11, fontWeight: 700, color: "#64748b" }}>
-            {isEn ? "Related Theme Hubs" : "関連特集ハブ"}
+            {t("polaroidBoard.relatedThemeHubs")}
           </span>
           {unselectedHubs.length > 0 && onChangeRelatedHubSlugs && (
             <select
@@ -612,11 +585,11 @@ export function PolaroidBoardInfoCard({
               }}
             >
               <option value="">
-                {isEn ? "+ Add hub..." : "+ 関連ハブを追加 ▾"}
+                {t("polaroidBoard.addHubBtn")}
               </option>
               {unselectedHubs.map((h) => (
                 <option key={h.slug} value={h.slug}>
-                  {isEn ? h.titleEn || h.titleJa : h.titleJa}
+                  {locale === "es" ? (h.titleEs || h.titleEn || h.titleJa) : locale === "fr" ? (h.titleFr || h.titleEn || h.titleJa) : locale === "zh-Hans" ? (h.titleZh || h.titleEn || h.titleJa) : isEn ? (h.titleEn || h.titleJa) : h.titleJa}
                 </option>
               ))}
             </select>
@@ -643,7 +616,7 @@ export function PolaroidBoardInfoCard({
               >
                 <Link href={hub.path} locale={locale} passHref>
                   <a style={{ color: "inherit", textDecoration: "none" }}>
-                    {isEn ? hub.titleEn || hub.titleJa : hub.titleJa}
+                    {locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : hub.titleJa}
                   </a>
                 </Link>
                 {onChangeRelatedHubSlugs && (
@@ -728,14 +701,14 @@ export function PolaroidBoardInfoCard({
             }}
           >
             <span style={{ whiteSpace: "nowrap" }}>
-              {isEn ? "Name:" : "投稿者:"}
+              {t("polaroidBoard.authorLabel")}
             </span>
             <input
               type="text"
               maxLength={30}
               value={authorName}
               onChange={(e) => onAuthorNameChange(e.target.value)}
-              placeholder={isEn ? "Viewer A" : "ユーザーA"}
+              placeholder={t("polaroidBoard.authorPlaceholder")}
               style={{
                 width: "100%",
                 fontSize: 12,
@@ -765,13 +738,7 @@ export function PolaroidBoardInfoCard({
           >
             {isRefreshing
               ? "..."
-              : refreshSuccess
-              ? isEn
-                ? "✓ Updated"
-                : "✓ 更新済"
-              : isEn
-              ? "Refresh"
-              : "最新に更新"}
+              : refreshSuccess ? t("polaroidBoard.updatedDone") : t("polaroidBoard.refreshLatest")}
           </button>
         </div>
       ) : isSharedMode ? (

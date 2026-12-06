@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useTranslation } from "next-i18next";
 import styles from "./PolaroidBoardView.module.css";
 
 export function PolaroidBoardHeader({
@@ -9,6 +10,7 @@ export function PolaroidBoardHeader({
   onSwitchToPersonal,
   onSwitchToPublic,
 }) {
+  const { t } = useTranslation("common");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -39,9 +41,7 @@ export function PolaroidBoardHeader({
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span
           title={
-            isEn
-              ? "Polaroid Board is currently in Beta. Features and layout may change."
-              : "ポラロイドボードは現在ベータ版です。仕様や表示は予告なく変更される場合があります。"
+            t("polaroidBoard.betaNotice")
           }
           style={{
             display: "inline-flex",
@@ -60,12 +60,12 @@ export function PolaroidBoardHeader({
         >
           <span>BETA</span>
           <span style={{ fontWeight: 500, fontSize: 10.5 }}>
-            {isEn ? "Preview" : "ベータ版"}
+            {t("polaroidBoard.betaBadge")}
           </span>
         </span>
         <div
           role="group"
-          aria-label={isEn ? "Board mode switch" : "ボードモード切替"}
+          aria-label={t("polaroidBoard.boardModeAria")}
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -77,8 +77,8 @@ export function PolaroidBoardHeader({
         >
             <Link href="/" locale={locale} passHref>
               <a
-                aria-label={isEn ? "Home" : "ホームに戻る"}
-                title={isEn ? "Home" : "ホームに戻る"}
+                aria-label={t("polaroidBoard.homeAria")}
+                title={t("polaroidBoard.homeAria")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -119,7 +119,7 @@ export function PolaroidBoardHeader({
             }}
           >
             <span aria-hidden="true">🔒</span>
-            <span>{isEn ? "Personal" : "個人ボード"}</span>
+            <span>{t("polaroidBoard.personalTab")}</span>
           </button>
 
           <button
@@ -144,7 +144,7 @@ export function PolaroidBoardHeader({
             }}
           >
             <span aria-hidden="true">🌐</span>
-            <span>{isEn ? "Public" : "公開ボード"}</span>
+            <span>{t("polaroidBoard.publicTab")}</span>
           </button>
         </div>
       </div>
@@ -167,13 +167,13 @@ export function PolaroidBoardHeader({
                 whiteSpace: "nowrap",
               }}
             >
-              {isEn ? "Explore Emaki" : "絵巻を探しに行く"}
+              {t("polaroidBoard.exploreEmaki")}
             </a>
           </Link>
         <div ref={menuRef} style={{ position: "relative" }}>
         <button
           type="button"
-          aria-label={isEn ? "Menu" : "メニュー"}
+          aria-label={t("polaroidBoard.menuAria")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
           style={{
@@ -226,7 +226,7 @@ export function PolaroidBoardHeader({
                 }}
               >
               <span>🔒</span>
-              <span>{isEn ? "Personal Boards List" : "個人ボード一覧"}</span>
+              <span>{t("polaroidBoard.personalListLink")}</span>
             </a>
           </Link>
           <div style={{ height: 1, background: "#f1f5f9", margin: "4px 0" }} />
@@ -245,7 +245,7 @@ export function PolaroidBoardHeader({
                 }}
               >
                 <span>🖼️</span>
-                <span>{isEn ? "Emaki Gallery (Home)" : "絵巻一覧（トップ）"}</span>
+                <span>{t("polaroidBoard.galleryHomeLink")}</span>
               </a>
             </Link>
           </div>

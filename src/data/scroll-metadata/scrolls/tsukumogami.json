@@ -22,31 +22,46 @@
       "name": "付喪神",
       "id": "tsukumogami",
       "slug": "tsukumogami",
-      "name_zh": "付丧神"
+      "name_zh": "付丧神",
+      "nameen": "Tsukumogami",
+      "name_fr": "Tsukumogami",
+      "name_es": "Tsukumogami"
     },
     {
       "name": "妖怪",
       "id": "yokai",
       "slug": "yokai",
-      "name_zh": "妖怪"
+      "name_zh": "妖怪",
+      "nameen": "Yōkai",
+      "name_fr": "Yōkai",
+      "name_es": "Yōkai"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "御伽草子",
       "id": "otogizoshi",
       "slug": "otogizoshi",
-      "name_zh": "御伽草子"
+      "name_zh": "御伽草子",
+      "nameen": "Otogi-zōshi",
+      "name_fr": "Otogi-zōshi",
+      "name_es": "Otogi-zōshi"
     },
     {
       "name": "絵巻",
       "id": "emaki",
       "slug": "emaki",
-      "name_zh": "绘卷"
+      "name_zh": "绘卷",
+      "nameen": "Emaki (Picture Scrolls)",
+      "name_fr": "Emaki (rouleaux peints)",
+      "name_es": "Emaki (rollos ilustrados)"
     }
   ],
   "kotobagaki": true,

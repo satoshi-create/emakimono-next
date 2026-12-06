@@ -22,19 +22,28 @@
       "name": "百鬼夜行",
       "id": "hyakki-yakou",
       "slug": "hyakki-yakou",
-      "name_zh": "百鬼夜行"
+      "name_zh": "百鬼夜行",
+      "nameen": "Night Parade of One Hundred Demons",
+      "name_fr": "Parade nocturne des cent démons",
+      "name_es": "Desfile nocturno de los cien demonios"
     },
     {
       "name": "妖怪",
       "id": "yokai",
       "slug": "yokai",
-      "name_zh": "妖怪"
+      "name_zh": "妖怪",
+      "nameen": "Yōkai",
+      "name_fr": "Yōkai",
+      "name_es": "Yōkai"
     },
     {
       "name": "絵巻",
       "id": "emaki",
       "slug": "emaki",
-      "name_zh": "绘卷"
+      "name_zh": "绘卷",
+      "nameen": "Emaki (Picture Scrolls)",
+      "name_fr": "Emaki (rouleaux peints)",
+      "name_es": "Emaki (rollos ilustrados)"
     }
   ],
   "kotobagaki": false,

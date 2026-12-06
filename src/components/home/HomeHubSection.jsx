@@ -135,6 +135,9 @@ export function HomeHubSection({ hubs = [], surface = true }) {
   if (!Array.isArray(hubs) || hubs.length === 0) return null;
 
   const resolveHubTitle = (hub) => {
+    if (locale === "es") {
+      return hub.titleEs || hub.titleEn || hub.titleJa;
+    }
     if (locale === "zh-Hans") {
       return hub.titleZh || hub.titleEn || hub.titleJa;
     }
@@ -148,6 +151,9 @@ export function HomeHubSection({ hubs = [], surface = true }) {
   };
 
   const resolveHubDescription = (hub) => {
+    if (locale === "es") {
+      return hub.descriptionEs || hub.descriptionEn || hub.descriptionJa;
+    }
     if (locale === "zh-Hans") {
       return hub.descriptionZh || hub.descriptionEn || hub.descriptionJa;
     }

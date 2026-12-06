@@ -11,7 +11,8 @@ import {
 
 export default function PersonalBoardsPage() {
   const router = useRouter();
-  const isEn = router.locale === "en";
+  const { t } = useTranslation("common");
+  const isEn = router.locale !== "ja";
 
   const [boards, setBoards] = useState([]);
   const [newTitle, setNewTitle] = useState("");
@@ -54,9 +55,7 @@ export default function PersonalBoardsPage() {
     e.stopPropagation();
     if (boardId === "default") return;
     const ok = window.confirm(
-      isEn
-        ? "Delete this personal board? Polaroids on it will be removed."
-        : "この個人ボードを削除しますか？貼ったポラロイドも消えます。"
+      t("polaroidBoard.deleteConfirm")
     );
     if (!ok) return;
     deletePersonalBoard(boardId);
@@ -67,9 +66,7 @@ export default function PersonalBoardsPage() {
     <>
       <Head>
         <title>
-          {isEn
-            ? "My Personal Polaroid Boards | Emakimono"
-            : "自分のポラロイドボード一覧 | 横スクロールで楽しむ絵巻物"}
+          {t("polaroidBoard.personalPageTitle")}
         </title>
       </Head>
       <main
@@ -96,7 +93,7 @@ export default function PersonalBoardsPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <div
                 role="tablist"
-                aria-label={isEn ? "Board mode switch" : "ボードモード切替"}
+                aria-label={t("polaroidBoard.boardModeAria")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -124,26 +121,24 @@ export default function PersonalBoardsPage() {
                   }}
                 >
                   <span aria-hidden="true">🔒</span>
-                  <span>{isEn ? "Personal List" : "個人ボード一覧"}</span>
+                  <span>{t("polaroidBoard.personalListTab")}</span>
                 </span>
 
               </div>
 
               <Link href="/" locale={router.locale} passHref>
                 <a style={{ fontSize: 12.5, color: "#64748b", textDecoration: "none" }}>
-                  {isEn ? "← Emaki Gallery" : "← 絵巻一覧へ"}
+                  {t("polaroidBoard.backToGallery")}
                 </a>
               </Link>
             </div>
 
             <div>
               <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>
-                {isEn ? "My Personal Polaroid Boards" : "自分のポラロイドボード一覧"}
+                {t("polaroidBoard.personalHeading")}
               </h1>
               <p style={{ fontSize: 13, color: "#6b7280", margin: "4px 0 0" }}>
-                {isEn
-                  ? "Create themed boards and arrange polaroids from any scroll."
-                  : "テーマごとに個人ボードを作り、好きな絵巻のポラロイドを並べられます。"}
+                {t("polaroidBoard.personalLead")}
               </p>
             </div>
           </div>
@@ -173,9 +168,7 @@ export default function PersonalBoardsPage() {
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder={
-                  isEn
-                    ? "Board theme (e.g. Favorite frogs in Choju-giga)"
-                    : "テーマ名（例: 鳥獣戯画のお気に入り動物集）"
+                  t("polaroidBoard.personalNamePlaceholder")
                 }
                 style={{
                   flex: "1 1 260px",
@@ -200,13 +193,7 @@ export default function PersonalBoardsPage() {
                   cursor: "pointer",
                 }}
               >
-                {creating
-                  ? isEn
-                    ? "Creating..."
-                    : "作成中..."
-                  : isEn
-                  ? "+ Create Personal Board"
-                  : "＋ 個人ボードを新しく作る"}
+                {creating ? t("polaroidBoard.creatingBtn") : t("polaroidBoard.createPersonalBtn")}
               </button>
             </div>
             <input
@@ -215,9 +202,7 @@ export default function PersonalBoardsPage() {
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               placeholder={
-                isEn
-                  ? "Theme description (optional)"
-                  : "テーマの説明（任意）"
+                t("polaroidBoard.personalDescPlaceholder")
               }
               style={{
                 width: "100%",
@@ -233,9 +218,7 @@ export default function PersonalBoardsPage() {
 
         {boards.length === 0 ? (
           <p style={{ color: "#6b7280" }}>
-            {isEn
-              ? "No personal boards yet. Create one above!"
-              : "まだ個人ボードがありません。上のフォームから作成してみましょう！"}
+            {t("polaroidBoard.personalEmpty")}
           </p>
         ) : (
           <div
@@ -265,7 +248,7 @@ export default function PersonalBoardsPage() {
                     <button
                       type="button"
                       onClick={(e) => handleDelete(e, b.id)}
-                      aria-label={isEn ? "Delete board" : "ボードを削除"}
+                      aria-label={t("polaroidBoard.deleteBoardAria")}
                       style={{
                         position: "absolute",
                         top: 10,
@@ -308,7 +291,7 @@ export default function PersonalBoardsPage() {
                             marginBottom: 8,
                           }}
                         >
-                          {isEn ? "PERSONAL" : "個人ボード"}
+                          {t("polaroidBoard.personalTab")}
                         </div>
                         <h2 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 6px", paddingRight: 28 }}>
                           {b.title}
@@ -336,12 +319,10 @@ export default function PersonalBoardsPage() {
                         }}
                       >
                         <span>
-                          {isEn
-                            ? `${b.itemCount || 0} polaroids`
-                            : `ポラロイド ${b.itemCount || 0}枚`}
+                          {t("polaroidBoard.polaroidCount", { count: b.itemCount || 0 })}
                         </span>
                         <span style={{ fontWeight: 600, color: "#0f172a" }}>
-                          {isEn ? "Open →" : "開く →"}
+                          {t("polaroidBoard.openBtn")}
                         </span>
                       </div>
                     </a>

@@ -21,27 +21,47 @@
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "nameen": "Buddhism",
+      "name_zh": "佛教",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "鬼",
       "id": "demon",
-      "slug": "demon"
+      "slug": "demon",
+      "nameen": "Demons (Oni)",
+      "name_zh": "鬼",
+      "name_fr": "Démons (Oni)",
+      "name_es": "Demonios (Oni)"
     },
     {
       "name": "巫女",
       "id": "shrinemaiden",
-      "slug": "shrinemaiden"
+      "slug": "shrinemaiden",
+      "nameen": "Shrine Maidens (Miko)",
+      "name_zh": "巫女",
+      "name_fr": "Prêtresses (Miko)",
+      "name_es": "Doncellas de santuario (Miko)"
     },
     {
       "name": "双六",
       "id": "sugoroku",
-      "slug": "sugoroku"
+      "slug": "sugoroku",
+      "nameen": "Sugoroku",
+      "name_zh": "双六",
+      "name_fr": "Sugoroku",
+      "name_es": "Sugoroku"
     },
     {
       "name": "出産",
       "id": "childbirth",
-      "slug": "childbirth"
+      "slug": "childbirth",
+      "nameen": "Childbirth",
+      "name_zh": "分娩",
+      "name_fr": "Naissance",
+      "name_es": "Nacimiento"
     }
   ],
   "kotobagaki": true,

@@ -21,17 +21,29 @@
     {
       "name": "西洋美術",
       "id": "western-art",
-      "slug": "western-art"
+      "slug": "western-art",
+      "nameen": "Western Art",
+      "name_zh": "西洋美术",
+      "name_fr": "Art occidental",
+      "name_es": "Arte occidental"
     },
     {
       "name": "タペストリー",
       "id": "tapestry",
-      "slug": "tapestry"
+      "slug": "tapestry",
+      "nameen": "Tapestry",
+      "name_zh": "挂毯",
+      "name_fr": "Tapisserie",
+      "name_es": "Tapiz"
     },
     {
       "name": "ノルマン・コンクエスト",
       "id": "norman-conquest",
-      "slug": "norman-conquest"
+      "slug": "norman-conquest",
+      "nameen": "Norman Conquest",
+      "name_zh": "诺曼征服",
+      "name_fr": "Conquête normande",
+      "name_es": "Conquista normanda"
     }
   ],
   "kotobagaki": false,

@@ -1,19 +1,15 @@
 import React from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { PolaroidBoardView } from "@/components/emaki/viewer/board/PolaroidBoardView";
 
 export default function PolaroidBoardPage() {
   const router = useRouter();
-  const isEn = router.locale === "en";
-
-  const pageTitle = isEn
-    ? "Emaki Polaroid Board | emakimono.com"
-    : "絵巻ポラロイド・ホワイトボード | 絵巻物ビューアー";
-  const pageDesc = isEn
-    ? "Collect your favorite scenes from Japanese emaki scrolls, arrange them on a whiteboard, add notes, and share."
-    : "絵巻物のお気に入りシーンをポラロイドで切り抜き、ホワイトボードに並べて観察メモや共有ができる個人図録ボードです。";
+  const { t } = useTranslation("common");
+  const pageTitle = t("polaroidBoard.pageTitle");
+  const pageDesc = t("polaroidBoard.pageDesc");
 
   return (
     <>

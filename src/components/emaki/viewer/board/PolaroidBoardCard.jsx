@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import React, { useState } from "react";
 import Link from "next/link";
 import styles from "./PolaroidBoardView.module.css";
@@ -248,12 +249,13 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
     </div>
   ) : null;
 
+  const { t } = useTranslation("common");
   const topRightSlot = cardPerms.canDelete ? (
     <button
       type="button"
       onPointerDown={(e) => e.stopPropagation()}
       onClick={() => onDelete(item.id)}
-      title={isEn ? "Remove" : "ボードから外す"}
+      title={t("polaroidBoard.removeCard")}
       className={styles.deleteBtn}
     >
       ×
@@ -288,13 +290,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
             textAlign: "center",
           }}
         >
-          {isPublishingOpen
-            ? isEn
-              ? "Close"
-              : "閉じる"
-            : isEn
-            ? "Post to Public Board"
-            : "公開ボードに投稿する"}
+          {isPublishingOpen ? t("polaroidBoard.close") : t("polaroidBoard.postToPublic")}
         </button>
 
         {isPublishingOpen && (
@@ -302,9 +298,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
             {publicBoards.length === 0 ? (
               <Link href="/board/public" locale={locale} passHref>
                 <a style={{ fontSize: 11, color: "#047857" }}>
-                  {isEn
-                    ? "No public boards yet. Create one →"
-                    : "公開ボードがまだありません（一覧で作成 →）"}
+                  {t("polaroidBoard.noPublicBoardsYet")}
                 </a>
               </Link>
             ) : (
@@ -341,13 +335,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
                     cursor: "pointer",
                   }}
                 >
-                  {isPublishingCard
-                    ? isEn
-                      ? "Posting..."
-                      : "投稿中..."
-                    : isEn
-                    ? "Confirm & Post"
-                    : "この公開ボードへ投稿"}
+                  {isPublishingCard ? t("polaroidBoard.posting") : t("polaroidBoard.postToThisPublic")}
                 </button>
               </>
             )}

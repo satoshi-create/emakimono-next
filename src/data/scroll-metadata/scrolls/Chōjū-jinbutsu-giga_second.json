@@ -21,31 +21,46 @@
       "name": "戯画",
       "id": "caricature",
       "slug": "caricature",
-      "name_zh": "戏画"
+      "name_zh": "戏画",
+      "nameen": "Caricature",
+      "name_fr": "Caricature",
+      "name_es": "Caricatura"
     },
     {
       "name": "動物",
       "id": "animal",
       "slug": "animal",
-      "name_zh": "动物"
+      "name_zh": "动物",
+      "nameen": "Animals",
+      "name_fr": "Animaux",
+      "name_es": "Animales"
     },
     {
       "name": "霊獣",
       "id": "spiritualbeast",
       "slug": "spiritualbeast",
-      "name_zh": "灵兽"
+      "name_zh": "灵兽",
+      "nameen": "Mythical Beasts",
+      "name_fr": "Créatures mythiques",
+      "name_es": "Bestias míticas"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
       "slug": "tobae",
-      "name_zh": "鸟羽绘"
+      "name_zh": "鸟羽绘",
+      "nameen": "Toba-e",
+      "name_fr": "Toba-e",
+      "name_es": "Toba-e"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": false,

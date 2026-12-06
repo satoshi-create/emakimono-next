@@ -38,25 +38,37 @@
       "name": "無常",
       "id": "impermanence",
       "slug": "impermanence",
-      "name_zh": "无常"
+      "name_zh": "无常",
+      "nameen": "Impermanence (Mujō)",
+      "name_fr": "Impermanence (Mujō)",
+      "name_es": "Impermanencia (Mujō)"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
       "slug": "lifeandodeath",
-      "name_zh": "生死观"
+      "name_zh": "生死观",
+      "nameen": "Views of Life and Death",
+      "name_fr": "Conceptions de la vie et de la mort",
+      "name_es": "Visiones de la vida y la muerte"
     },
     {
       "name": "解剖学",
       "id": "anatomy",
       "slug": "anatomy",
-      "name_zh": "解剖学"
+      "name_zh": "解剖学",
+      "nameen": "Anatomy",
+      "name_fr": "Anatomie",
+      "name_es": "Anatomía"
     }
   ],
   "personname": [

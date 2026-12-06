@@ -22,37 +22,55 @@
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
       "slug": "rakuchu-rakugai",
-      "name_zh": "洛中洛外图"
+      "name_zh": "洛中洛外图",
+      "nameen": "Rakuchū-Rakugai-zu",
+      "name_fr": "Rakuchū-Rakugai-zu",
+      "name_es": "Rakuchū-Rakugai-zu"
     },
     {
       "name": "岩佐又兵衛",
       "id": "iwasa-matabei",
       "slug": "iwasa-matabei",
-      "name_zh": "岩佐又兵卫"
+      "name_zh": "岩佐又兵卫",
+      "nameen": "Iwasa Matabei",
+      "name_fr": "Iwasa Matabei",
+      "name_es": "Iwasa Matabei"
     },
     {
       "name": "京都",
       "id": "kyoto",
       "slug": "kyoto",
-      "name_zh": "京都"
+      "name_zh": "京都",
+      "nameen": "Kyoto",
+      "name_fr": "Kyoto",
+      "name_es": "Kioto"
     },
     {
       "name": "国宝",
       "id": "national-treasure",
       "slug": "national-treasure",
-      "name_zh": "国宝"
+      "name_zh": "国宝",
+      "nameen": "National Treasure",
+      "name_fr": "Trésor national",
+      "name_es": "Tesoro Nacional"
     },
     {
       "name": "二条城",
       "id": "nijo-castle",
       "slug": "nijo-castle",
-      "name_zh": "二条城"
+      "name_zh": "二条城",
+      "nameen": "Nijō Castle",
+      "name_fr": "Château de Nijō",
+      "name_es": "Castillo de Nijō"
     },
     {
       "name": "方広寺大仏殿",
       "id": "hoko-ji",
       "slug": "hoko-ji",
-      "name_zh": "方广寺大佛殿"
+      "name_zh": "方广寺大佛殿",
+      "nameen": "Hōkō-ji Great Buddha Hall",
+      "name_fr": "Pavillon du Grand Bouddha de Hōkō-ji",
+      "name_es": "Pabellón del Gran Buda de Hōkō-ji"
     }
   ],
   "kotobagaki": false,

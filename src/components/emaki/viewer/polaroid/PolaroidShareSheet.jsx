@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import React from "react";
 import styles from "@/styles/PolaroidModal.module.css";
 import polaroidAnim from "./PolaroidModal.anim.module.css";
@@ -52,6 +53,7 @@ export function PolaroidShareSheet({
   getShareTextPayload,
   setFeedbackMessage,
 }) {
+  const { t } = useTranslation("common");
   if (!isOpen) return null;
 
   return (
@@ -65,13 +67,7 @@ export function PolaroidShareSheet({
         {shareStep === "select" ? (
           <>
             <div className="mb-1 text-center text-sm font-semibold text-[#333]">
-              {sheetMode === "save"
-                ? isEn
-                  ? "Select Save Format"
-                  : "保存の形式を選択"
-                : isEn
-                ? "Select Export Target"
-                : "共有の用途を選択"}
+              {sheetMode === "save" ? t("polaroid.shareSheet.selectSaveFormat") : t("polaroid.shareSheet.selectSharePurpose")}
             </div>
             {sheetMode === "save" ? (
               <>
@@ -86,10 +82,10 @@ export function PolaroidShareSheet({
                   }}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isEn ? "🖼️ Polaroid Image (4:5)" : "🖼️ ポラロイド画像（4:5）"}
+                    {t("polaroid.shareSheet.polaroidImageTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {isEn ? "Standard aspect ratio for 𝕏 & feed posts" : "X / フィード投稿向け標準比率"}
+                    {t("polaroid.shareSheet.polaroidImageDesc")}
                   </span>
                 </button>
                 {/* 9:16 縦型フル画面静止画保存 */}
@@ -103,10 +99,10 @@ export function PolaroidShareSheet({
                   }}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isEn ? "📱 Full Screen (9:16 Photo)" : "📱 縦型フル画面（9:16 静止画）"}
+                    {t("polaroid.shareSheet.fullScreenTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {isEn ? "For Instagram Reels & Stories" : "Instagram リール・ストーリーズ用"}
+                    {t("polaroid.shareSheet.fullScreenDesc")}
                   </span>
                 </button>
                 {/* 9:16 5秒ループ動画生成・保存 */}
@@ -122,16 +118,10 @@ export function PolaroidShareSheet({
                   }}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isRecording
-                      ? isEn
-                        ? `🎥 Generating video... (${recordingProgress}%)`
-                        : `🎥 動画生成中... (${recordingProgress}%)`
-                      : isEn
-                      ? "▶️ 5-Sec Loop Video (9:16)"
-                      : "▶️ 5秒ループ動画（9:16）"}
+                    {isRecording ? t("polaroid.shareSheet.recordingVideo", { progress: recordingProgress }) : t("polaroid.shareSheet.loopVideoTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {isEn ? "For YouTube Shorts, Reels & TikTok" : "YouTube Shorts / リール / TikTok用"}
+                    {t("polaroid.shareSheet.loopVideoDesc")}
                   </span>
                 </button>
               </>
@@ -145,14 +135,10 @@ export function PolaroidShareSheet({
                   onClick={() => handleShareCopy("x")}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isEn
-                      ? "𝕏 For X (4:5 image + caption)"
-                      : "𝕏 X (Twitter) 用（4:5 画像＋本文）"}
+                    {t("polaroid.shareSheet.xShareTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {isEn
-                      ? "Copy polaroid image + caption instructions"
-                      : "ポラロイド画像コピー ＋ 投稿テキスト案内"}
+                    {t("polaroid.shareSheet.xShareDesc")}
                   </span>
                 </button>
                 {/* Instagram リール向け画像コピー */}
@@ -163,14 +149,10 @@ export function PolaroidShareSheet({
                   onClick={() => handleShareCopy("reel")}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isEn
-                      ? "📸 Instagram Reels / Stories (still image)"
-                      : "📸 Instagram リール / ストーリーズ（静止画）"}
+                    {t("polaroid.shareSheet.igShareTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {isEn
-                      ? "Copy 9:16 vertical image to clipboard"
-                      : "9:16 縦型画像のみをクリップボードにコピー"}
+                    {t("polaroid.shareSheet.igShareDesc")}
                   </span>
                 </button>
                 {/* ショート動画向け動画生成＆共有/保存 */}
@@ -186,26 +168,10 @@ export function PolaroidShareSheet({
                   }}
                 >
                   <span style={{ fontWeight: 600 }}>
-                    {isRecording
-                      ? isEn
-                        ? `🎥 Generating video... (${recordingProgress}%)`
-                        : `🎥 動画生成中... (${recordingProgress}%)`
-                      : canShareFiles
-                      ? isEn
-                        ? "▶️ YouTube Shorts / Reels / TikTok (share video)"
-                        : "▶️ YouTube Shorts / リール / TikTok（動画共有）"
-                      : isEn
-                      ? "▶️ YouTube Shorts / Reels / TikTok (save + caption)"
-                      : "▶️ YouTube Shorts / リール / TikTok（動画保存＋本文）"}
+                    {isRecording ? t("polaroid.shareSheet.recordingVideo", { progress: recordingProgress }) : canShareFiles ? t("polaroid.shareSheet.shortVideoShareTitle") : t("polaroid.shareSheet.shortVideoSaveTitle")}
                   </span>
                   <span style={{ fontSize: "12px", color: "#666" }}>
-                    {canShareFiles
-                      ? isEn
-                        ? "Share 9:16 loop video directly to apps"
-                        : "9:16 ループ動画を各アプリへ直接共有"
-                      : isEn
-                      ? "Save 9:16 loop video and copy caption"
-                      : "9:16 ループ動画を保存し、投稿文をコピー"}
+                    {canShareFiles ? t("polaroid.shareSheet.shortVideoShareDesc") : t("polaroid.shareSheet.shortVideoSaveDesc")}
                   </span>
                 </button>
               </>
@@ -218,28 +184,17 @@ export function PolaroidShareSheet({
                 setShareStep("select");
               }}
             >
-              {isEn ? "Cancel" : "キャンセル"}
+              {t("polaroid.shareSheet.cancel")}
             </button>
           </>
         ) : (
           /* クリップボード貼付案内ステップ */
           <>
             <div className="mb-1 text-center text-sm font-semibold text-[#2e7d32]">
-              {isEn ? "✓ Image copied to clipboard" : "✓ 画像をコピーしました"}
+              {t("polaroid.shareSheet.imageCopied")}
             </div>
             <p style={{ fontSize: "12px", color: "#666", margin: "4px 0 8px", lineHeight: "1.4" }}>
-              {isEn ? (
-                <>
-                  ① Paste the image into your post (Ctrl + V)
-                  <br />
-                  ② Use the button below to copy and paste the caption
-                </>
-              ) : (
-                <>
-                  ① 投稿欄に画像を貼り付け（Ctrl + V）<br />
-                  ② 下のボタンで本文をコピーして貼り付けてください
-                </>
-              )}
+              <>{t("polaroid.shareSheet.pasteStep1")}<br />{t("polaroid.shareSheet.pasteStep2")}</>
             </p>
             <div
               style={{
@@ -271,12 +226,12 @@ export function PolaroidShareSheet({
               onClick={async () => {
                 const text = getShareTextPayload();
                 await navigator.clipboard.writeText(text);
-                setFeedbackMessage(isEn ? "Caption copied!" : "本文をコピーしました！");
+                setFeedbackMessage(t("polaroid.shareSheet.captionCopied"));
                 onClose();
                 setShareStep("select");
               }}
             >
-              {isEn ? "Copy caption & close" : "本文をコピーして閉じる"}
+              {t("polaroid.shareSheet.copyCaptionAndClose")}
             </button>
             <button
               type="button"

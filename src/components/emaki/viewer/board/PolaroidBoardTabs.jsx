@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "next-i18next";
 import { getBoardPermissions, isClientBoardAdmin } from "./polaroidBoardPolicy";
 
 export function PolaroidBoardTabs({
@@ -9,6 +10,7 @@ export function PolaroidBoardTabs({
   onSelectTab,
   onCreateTheme,
 }) {
+  const { t } = useTranslation("common");
   const [isCreating, setIsCreating] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -53,7 +55,7 @@ export function PolaroidBoardTabs({
     <div style={{ position: "relative" }}>
       <div
         role="tablist"
-        aria-label={isEn ? "Theme tabs" : "テーマタブ"}
+        aria-label={t("polaroidBoard.themeTabsAria")}
         style={{
           display: "flex",
           alignItems: "flex-end",
@@ -103,7 +105,7 @@ export function PolaroidBoardTabs({
                   whiteSpace: "nowrap",
                 }}
               >
-                {tab.title || (isEn ? "Untitled Theme" : "無題のテーマ")}
+                {tab.title || t("polaroidBoard.untitledTheme")}
               </span>
             </button>
           );
@@ -113,13 +115,7 @@ export function PolaroidBoardTabs({
         <button
           type="button"
           title={
-            isCollabMode
-              ? isEn
-                ? "New public theme"
-                : "新しい公開テーマを作成"
-              : isEn
-              ? "New personal theme"
-              : "新しい個人テーマを作成"
+            isCollabMode ? t("polaroidBoard.createPublicTheme") : t("polaroidBoard.createPersonalTheme")
           }
           onClick={() => setIsCreating((prev) => !prev)}
           style={{
@@ -159,13 +155,7 @@ export function PolaroidBoardTabs({
           }}
         >
           <span style={{ fontSize: 12, fontWeight: 700, color: "#334155" }}>
-            {isCollabMode
-              ? isEn
-                ? "🌐 New Public Theme:"
-                : "🌐 新規公開テーマ:"
-              : isEn
-              ? "🔒 New Personal Theme:"
-              : "🔒 新規個人テーマ:"}
+            {isCollabMode ? t("polaroidBoard.newPublicThemeLabel") : t("polaroidBoard.newPersonalThemeLabel")}
           </span>
           <input
             type="text"
@@ -174,9 +164,7 @@ export function PolaroidBoardTabs({
             value={draftTitle}
             onChange={(e) => setDraftTitle(e.target.value)}
             placeholder={
-              isEn
-                ? "Enter theme name..."
-                : "テーマ名を入力（例: 鳥獣戯画のお気に入り動物）"
+              t("polaroidBoard.newThemeInputPlaceholder")
             }
             style={{
               flex: "1 1 220px",
@@ -201,7 +189,7 @@ export function PolaroidBoardTabs({
               cursor: "pointer",
             }}
           >
-            {submitting ? "..." : isEn ? "Create" : "作成"}
+            {submitting ? "..." : t("polaroidBoard.createBtn")}
           </button>
           <button
             type="button"
@@ -219,7 +207,7 @@ export function PolaroidBoardTabs({
               cursor: "pointer",
             }}
           >
-            {isEn ? "Cancel" : "キャンセル"}
+            {t("polaroidBoard.cancelBtn")}
           </button>
         </form>
       )}

@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import React from "react";
 import Link from "next/link";
 
@@ -34,6 +35,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
   const subColor = theme.subColor || "#57534e";
   const linkColor = theme.linkColor || "#78350f";
 
+  const { t } = useTranslation("common");
   return (
     <div
       onPointerDown={onPointerDown}
@@ -110,7 +112,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               textOverflow: "ellipsis",
             }}
           >
-            {isEn ? item.displayTitle : `『${item.displayTitle}』`}
+            {t("polaroidBoard.cardTitleFormat", { title: item.displayTitle })}
           </div>
         ) : null}
       </div>
@@ -132,13 +134,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               onPointerDown={(e) => e.stopPropagation()}
               onChange={(e) => onMessageChange && onMessageChange(item.id, e.target.value)}
               placeholder={
-                isCollabMode
-                  ? isEn
-                    ? "Write a verse or witty caption..."
-                    : "お題への一句・一言見立てを詠む..."
-                  : isEn
-                  ? "Add a caption / note..."
-                  : "ひとこと・観察メモを書き込む..."
+                isCollabMode ? t("polaroidBoard.versePlaceholder") : t("polaroidBoard.notePlaceholder")
               }
               style={{
                 width: "100%",
@@ -190,7 +186,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               borderRadius: 999,
             }}
           >
-            by {item.authorName || (isEn ? "Anonymous" : "名無しの鑑賞者")}
+            by {item.authorName || t("polaroidBoard.anonymousAuthor")}
           </span>
         </div>
       )}
@@ -235,7 +231,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
                 textDecoration: "none",
               }}
             >
-              {isEn ? "Jump to Scene →" : "元絵巻・座標 →"}
+              {t("polaroidBoard.jumpToScene")}
             </a>
           </Link>
         ) : null}

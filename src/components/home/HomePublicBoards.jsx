@@ -1,6 +1,8 @@
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import {
   THEMES,
   PHOTO_DW,
@@ -93,6 +95,7 @@ function BoardCardPhoto({ item }) {
 
 export default function HomePublicBoards({ surface: useSurface = true }) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const isEn = router.locale !== "ja";
   const sectionBg = useSurface
     ? "var(--clr-surface, #f9fbff)"
@@ -142,7 +145,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
       {!isFullscreen && !isLoadingList && boards.length > 0 && (
         <div
           role="tablist"
-          aria-label={isEn ? "Public board tabs" : "公開ボード切り替えタブ"}
+          aria-label={t("polaroidBoard.publicTabsAria")}
             style={{
               width: "100%",
               padding: "10px 16px 0",
@@ -157,9 +160,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
           >
             <span
               title={
-                isEn
-                  ? "Polaroid Board is currently in Beta. Features and layout may change."
-                  : "ポラロイドボードは現在ベータ版です。仕様や表示は予告なく変更される場合があります。"
+                t("polaroidBoard.betaNotice")
               }
               style={{
                 alignSelf: "center",
@@ -182,7 +183,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
             >
               <span>BETA</span>
               <span style={{ fontWeight: 500, fontSize: 10 }}>
-                {isEn ? "Preview" : "ベータ版"}
+                {t("polaroidBoard.betaBadge")}
               </span>
             </span>
             {boards.map((b) => {
@@ -226,7 +227,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                 <span aria-hidden="true" style={{ fontSize: 13, color: "#0284c7" }}>
                   🌐
                 </span>
-                <span>{b.title}</span>
+                <span>{resolvePublicBoardLocale(b, router.locale).title}</span>
               </button>
             );
           })}
@@ -235,7 +236,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
 
       <section
         aria-label={
-          isEn ? "Public Polaroid Whiteboard" : "みんなのポラロイド・ホワイトボード"
+          t("polaroidBoard.publicWhiteboardTitle")
         }
       style={
         isFullscreen
@@ -307,9 +308,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
               color: surface.barTextMuted,
             }}
           >
-            {isEn
-              ? "Loading polaroid whiteboard..."
-              : "ホワイトボードを読み込み中..."}
+            {t("polaroidBoard.loadingWhiteboard")}
           </div>
         ) : (
           <div
@@ -406,24 +405,8 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
           }}
         >
           {(() => {
-            const rawDesc = String(activeBoard?.description || "");
-            let odaiPrompt = "";
-            const odaiMatch = rawDesc.match(/<!--\s*odai:(\{[\s\S]*?\})\s*-->/i);
-            if (odaiMatch) {
-              try {
-                const parsed = JSON.parse(odaiMatch[1]);
-                if (parsed && typeof parsed.prompt === "string") {
-                  odaiPrompt = parsed.prompt.trim();
-                }
-              } catch {}
-            }
-            const cleanedDesc = rawDesc
-              .replace(/<!--[\s\S]*?-->/g, "")
-              .replace(/\[hubs?:[^\]]*\]/gi, "")
-              .replace(/#[^\s#]+/g, "")
-              .trim();
-            const boardTitle = String(activeBoard?.title || "").trim();
-            const mainMission = odaiPrompt || cleanedDesc || boardTitle;
+            const locBoard = resolvePublicBoardLocale(activeBoard, router.locale);
+            const mainMission = locBoard.prompt || locBoard.description || locBoard.title;
             if (!mainMission) return <div />;
 
             return (
@@ -447,7 +430,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                     letterSpacing: "0.08em",
                   }}
                 >
-                  {isEn ? "CURRENT THEME" : "今回のお題"}
+                  {t("polaroidBoard.currentThemeLabel")}
                 </span>
                 <div
                   style={{
@@ -488,12 +471,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
             <span aria-hidden="true">{isFullscreen ? "✕" : "⛶"}</span>
             <span>
               {isFullscreen
-                ? isEn
-                  ? "Exit Fullscreen (ESC)"
-                  : "全画面を閉じる (ESC)"
-                : isEn
-                ? "Fullscreen Board"
-                : "全画面で広げる"}
+                ? t("polaroidBoard.exitFullscreen") : t("polaroidBoard.enterFullscreen")}
             </span>
           </button>
         </div>
@@ -530,7 +508,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                     boxShadow: "0 2px 8px rgba(138, 109, 59, 0.25)",
                   }}
                 >
-                  {isEn ? "Open Full Board →" : "このボードを開く →"}
+                  {t("polaroidBoard.openFullBoard")}
                 </a>
               </Link>
               <button
@@ -552,9 +530,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                   whiteSpace: "nowrap",
                 }}
               >
-                {isEn
-                  ? "Explore Scrolls for This Theme →"
-                  : "お題に合う絵巻を探す →"}
+                {t("polaroidBoard.exploreScrollsForTheme")}
               </button>
             </div>
             {relatedHubs.length > 0 && (
@@ -576,7 +552,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                     color: surface.barTextMuted,
                   }}
                 >
-                  {isEn ? "Related hubs" : "関連ハブ"}
+                  {t("polaroidBoard.relatedHubs")}
                 </span>
                 {relatedHubs.map((hub) => (
                   <Link
@@ -601,9 +577,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {isEn
-                        ? hub.titleEn || hub.titleJa
-                        : hub.titleJa || hub.titleEn}
+                      {router.locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : router.locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : router.locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
                     </a>
                   </Link>
                 ))}
@@ -637,9 +611,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
       >
         <span aria-hidden="true">✋</span>
         <span>
-          {isEn
-            ? "Interactive Board: Drag cards or background • Scroll to zoom"
-            : "触れるボード：カードや背景をドラッグ・ホイールで拡大縮小"}
+          {t("polaroidBoard.dragHint")}
         </span>
       </div>
 
@@ -720,7 +692,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
             cursor: "pointer",
           }}
         >
-          {isEn ? "Reset" : "リセット"}
+          {t("polaroidBoard.reset")}
         </button>
       </div>
     </section>

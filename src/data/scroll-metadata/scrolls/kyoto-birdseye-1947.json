@@ -22,25 +22,37 @@
       "name": "吉田初三郎",
       "id": "yoshida-hatsusaburo",
       "slug": "yoshida-hatsusaburo",
-      "name_zh": "吉田初三郎"
+      "name_zh": "吉田初三郎",
+      "nameen": "Yoshida Hatsusaburō",
+      "name_fr": "Yoshida Hatsusaburō",
+      "name_es": "Yoshida Hatsusaburō"
     },
     {
       "name": "鳥瞰図",
       "id": "birdseye-view",
       "slug": "birdseye-view",
-      "name_zh": "鸟瞰图"
+      "name_zh": "鸟瞰图",
+      "nameen": "Bird’s-eye View",
+      "name_fr": "Vue à vol d’oiseau",
+      "name_es": "Vista a vista de pájaro"
     },
     {
       "name": "京都",
       "id": "kyoto",
       "slug": "kyoto",
-      "name_zh": "京都"
+      "name_zh": "京都",
+      "nameen": "Kyoto",
+      "name_fr": "Kyoto",
+      "name_es": "Kioto"
     },
     {
       "name": "昭和",
       "id": "showa",
       "slug": "showa",
-      "name_zh": "昭和"
+      "name_zh": "昭和",
+      "nameen": "Shōwa Period",
+      "name_fr": "Époque Shōwa",
+      "name_es": "Período Shōwa"
     }
   ],
   "kotobagaki": false,

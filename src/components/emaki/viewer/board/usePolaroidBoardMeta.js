@@ -1,3 +1,4 @@
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import { useEffect, useState } from "react";
 import {
   listPersonalBoards,
@@ -65,7 +66,7 @@ export function usePolaroidBoardMeta({
         key: `public:${b.id}`,
         type: "public",
         id: b.id,
-        title: b.title,
+        title: resolvePublicBoardLocale(b, router.locale).title,
         href: `/board?room=${encodeURIComponent(b.id)}`,
       }))
     : personalBoardList.map((b) => ({

@@ -22,13 +22,19 @@
       "name": "源氏絵",
       "id": "picture-of-the-genji-monogatari",
       "slug": "picture-of-the-genji-monogatari",
-      "name_zh": "源氏绘"
+      "name_zh": "源氏绘",
+      "nameen": "Genji Paintings",
+      "name_fr": "Peintures du Genji",
+      "name_es": "Pinturas de Genji"
     },
     {
       "name": "源氏物語",
       "id": "genji-monogatari",
       "slug": "genji-monogatari",
-      "name_zh": "源氏物语"
+      "name_zh": "源氏物语",
+      "nameen": "The Tale of Genji",
+      "name_fr": "Le Dit du Genji",
+      "name_es": "La historia de Genji"
     }
   ],
   "kotobagaki": true,

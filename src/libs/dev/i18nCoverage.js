@@ -44,6 +44,8 @@ const COMMON_TOP_SECTIONS = [
   "nav",
   "home",
   "viewer",
+  "polaroid",
+  "polaroidBoard",
   "quiz",
   "guide",
   "ranking",
@@ -65,6 +67,8 @@ const MAIN_PAGE_PATHS = [
   { label: "Hub index", path: "/hub" },
   { label: "Ranking", path: "/ranking" },
   { label: "Timeline", path: "/timeline" },
+  { label: "Polaroid Boards (Public)", path: "/board/public" },
+  { label: "Polaroid Boards (Personal)", path: "/board/personal" },
   { label: "Copyright", path: "/copyright" },
 ];
 
@@ -127,6 +131,13 @@ const SAME_AS_EN_EXACT = new Set([
 ]);
 
 const SAME_AS_EN_KEY_PATTERNS = [
+  /^polaroid\.reactions\[\d+\]\.emoji$/,
+  /^polaroid\.chapterDecoration$/,
+  /^polaroid\.modePolaroid$/,
+  /^polaroid\.themes\.miyabi$/,
+  /^polaroid\.footer\.(publicBoard|personalBoard)$/,
+  /^polaroid\.shareSheet\.igShareTitle$/,
+  /^polaroidBoard\.(publicTab|personalTab|menuAria|countProgress|modeUnique|polaroidCount)$/,
   /En$/,
   /^languageSwitcher\.[^.]+\.ariaLabel$/,
   /^footer\.copyright$/,

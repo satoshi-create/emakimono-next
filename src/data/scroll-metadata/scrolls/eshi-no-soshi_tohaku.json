@@ -22,19 +22,28 @@
       "name": "絵師",
       "id": "artist",
       "slug": "artist",
-      "name_zh": "绘师"
+      "name_zh": "绘师",
+      "nameen": "Painters & Artists",
+      "name_fr": "Peintres et artistes",
+      "name_es": "Pintores y artistas"
     },
     {
       "name": "説話",
       "id": "story",
       "slug": "story",
-      "name_zh": "说话"
+      "name_zh": "说话",
+      "nameen": "Tales (Setsuwa)",
+      "name_fr": "Récits (Setsuwa)",
+      "name_es": "Relatos (Setsuwa)"
     },
     {
       "name": "申文",
       "id": "request",
       "slug": "request",
-      "name_zh": "申文"
+      "name_zh": "申文",
+      "nameen": "Petitions (Mōshibumi)",
+      "name_fr": "Requêtes (Mōshibumi)",
+      "name_es": "Peticiones (Mōshibumi)"
     }
   ],
   "kotobagaki": true,

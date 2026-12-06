@@ -352,6 +352,7 @@ export function renderPolaroidCanvas({
   sceneUrlText,
   format = "polaroid",
   isEn = false,
+  labels = {},
   isLtr = false,
 }) {
   const isFanLayout = layoutMode === "senmen" || currentTheme === "senmen";
@@ -461,14 +462,14 @@ export function renderPolaroidCanvas({
   if (cleanTitle) {
     ctx.font = 'bold 24px "Zen Old Mincho", "Hina Mincho", serif';
     ctx.fillStyle = theme.titleColor;
-    ctx.fillText(isEn ? `— ${cleanTitle} —` : `―  ${cleanTitle}  ―`, centerCenterX, currentY);
+    ctx.fillText(labels.chapterText || (isEn ? `— ${cleanTitle} —` : `―  ${cleanTitle}  ―`), centerCenterX, currentY);
     currentY += 32;
   }
 
   if (cleanEmaki) {
     ctx.font = '16px "Zen Old Mincho", "Hina Mincho", serif';
     ctx.fillStyle = theme.subColor;
-    ctx.fillText(isEn ? `"${cleanEmaki}"` : `『${cleanEmaki}』`, centerCenterX, currentY);
+    ctx.fillText(labels.titleText || (isEn ? `"${cleanEmaki}"` : `『${cleanEmaki}』`), centerCenterX, currentY);
     currentY += 40;
   }
 
@@ -480,7 +481,7 @@ export function renderPolaroidCanvas({
 
   const brandY = fmt.canvasH - 40;
   const urlY = fmt.canvasH - 22;
-  const footerText = "絵巻物ビューアー  |  emakimono.com";
+  const footerText = labels.footerText || "絵巻物ビューアー  |  emakimono.com";
 
   ctx.font = '12px sans-serif';
   ctx.fillStyle = theme.creditColor;

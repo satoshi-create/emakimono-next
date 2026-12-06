@@ -22,19 +22,28 @@
       "name": "風俗画",
       "id": "genre-painting",
       "slug": "genre-painting",
-      "name_zh": "风俗画"
+      "name_zh": "风俗画",
+      "nameen": "Genre Painting",
+      "name_fr": "Peinture de genre",
+      "name_es": "Pintura costumbrista"
     },
     {
       "name": "中国絵画",
       "id": "chinese-painting",
       "slug": "chinese-painting",
-      "name_zh": "中国绘画"
+      "name_zh": "中国绘画",
+      "nameen": "Chinese Painting",
+      "name_fr": "Peinture chinoise",
+      "name_es": "Pintura china"
     },
     {
       "name": "清明節",
       "id": "qingming-festival",
       "slug": "qingming-festival",
-      "name_zh": "清明节"
+      "name_zh": "清明节",
+      "nameen": "Qingming Festival",
+      "name_fr": "Fête de Qingming",
+      "name_es": "Festival Qingming"
     }
   ],
   "kotobagaki": false,
