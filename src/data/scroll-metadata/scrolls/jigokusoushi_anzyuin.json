@@ -156,5 +156,10 @@
   "title_ko": "지옥초지 (안주인본)",
   "desc_ko": "도쿄국립박물관이 소장한 지옥초지(안주인본)입니다. 불교 경전에 설해진 다양한 지옥의 참상과 업보의 세계를 박진감 넘치는 필치로 그려냈습니다.",
   "era_ko": "헤이안 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "지옥초지 (ColBase)",
+  "era_es": "Período Heian",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Jigoku Zōshi (ColBase)",
+  "sourceImage_es": "Jigoku Zōshi (ColBase)"
 }

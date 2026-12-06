@@ -1,3 +1,4 @@
+import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import chapters from "@/data/scroll-texts/kusouzu-chapters";
 import styles from "@/styles/KusouzuHub.module.css";
 import Image from "next/image";
@@ -50,18 +51,18 @@ const KusouzuScrollCard = ({ emaki }) => {
           )}
           <div className={styles.scrollCardBody}>
             <h3 className={styles.scrollCardTitle}>
-              {locale === "ja" ? title : titleen}
+              {emakiDisplayTitle(emaki, locale)}
               {locale === "ja" && edition && ` ${edition}`}
             </h3>
             <div className={styles.scrollCardMeta}>
               {era && (
                 <span className={styles.scrollCardEra}>
-                  {locale === "en" ? `${eraen} period` : `${era}時代`}
+                  {locale === "ja" ? `${era}時代` : getLocalizedField(emaki, "era", locale) || `${eraen} period`}
                 </span>
               )}
               {author && (
                 <span className={styles.scrollCardAuthor}>
-                  {locale === "ja" ? author : authoren}
+                  {locale === "ja" ? author : getLocalizedField(emaki, "author", locale) || authoren}
                 </span>
               )}
             </div>
@@ -69,7 +70,7 @@ const KusouzuScrollCard = ({ emaki }) => {
               <div className={styles.scrollCardStages}>
                 {stageTags.map((st) => (
                   <span key={st.title} className={styles.scrollCardStageTag}>
-                    {locale === "en" ? st.titleen : st.title}
+                    {locale === "ja" ? st.title : getLocalizedField(st, "title", locale) || st.titleen || st.title}
                   </span>
                 ))}
                 {remainingCount > 0 && (

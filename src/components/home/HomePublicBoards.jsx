@@ -1,3 +1,4 @@
+import { getLocalizedHubTitle } from "@/utils/emakiDisplayTitle";
 import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import React, { useState } from "react";
 import Link from "next/link";
@@ -577,7 +578,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {router.locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : router.locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : router.locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : router.locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
+                      {getLocalizedHubTitle(hub, router.locale)}
                     </a>
                   </Link>
                 ))}

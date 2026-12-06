@@ -425,5 +425,12 @@
   "desc_ko": "헤이안 시대(12세기) 조수인물희화 을권의 모사본으로, 화가들의 화보집(본보기 그림)으로 쓰였다고 전해집니다. 전반부에는 말·소 등 일본에 서식하는 친숙한 동물을, 후반부에는 기린·현무 같은 상상 속 영수와 코끼리·호랑이 등 이국의 동물을 상상력 풍부하게 그렸습니다.",
   "era_ko": "헤이안 시대",
   "type_ko": "그림 두루마리",
-  "author_ko": "도바 소조 가쿠유"
+  "author_ko": "도바 소조 가쿠유",
+  "sourceImage_ko": "조수인물희화 에마키 모사본 (ColBase)",
+  "era_es": "Período Heian",
+  "author_es": "Toba Sōjō Kakuyū",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Chōjū-jinbutsu-giga Copy (ColBase)",
+  "sourceImage_zh": "鸟兽人物戏画绘卷 摹本（ColBase）",
+  "sourceImage_es": "Copia de Chōjū-jinbutsu-giga (ColBase)"
 }

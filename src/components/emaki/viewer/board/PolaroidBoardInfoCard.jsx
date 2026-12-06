@@ -1,3 +1,4 @@
+import { getLocalizedHubTitle } from "@/utils/emakiDisplayTitle";
 import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import { useTranslation } from "next-i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -319,7 +320,7 @@ export function PolaroidBoardInfoCard({
           >
             <a
               title={
-                t("polaroidBoard.openHubTitle", { title: locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn) })
+                t("polaroidBoard.openHubTitle", { title: getLocalizedHubTitle(hub, locale) })
               }
               style={{
                 display: "inline-flex",
@@ -337,7 +338,7 @@ export function PolaroidBoardInfoCard({
                 cursor: "pointer",
               }}
             >
-              {locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
+              {getLocalizedHubTitle(hub, locale)}
             </a>
           </Link>
         ))}
@@ -589,7 +590,7 @@ export function PolaroidBoardInfoCard({
               </option>
               {unselectedHubs.map((h) => (
                 <option key={h.slug} value={h.slug}>
-                  {locale === "ko" ? (h.titleKo || h.titleEn || h.titleJa) : locale === "es" ? (h.titleEs || h.titleEn || h.titleJa) : locale === "fr" ? (h.titleFr || h.titleEn || h.titleJa) : locale === "zh-Hans" ? (h.titleZh || h.titleEn || h.titleJa) : isEn ? (h.titleEn || h.titleJa) : h.titleJa}
+                  {getLocalizedHubTitle(h, locale)}
                 </option>
               ))}
             </select>
@@ -616,7 +617,7 @@ export function PolaroidBoardInfoCard({
               >
                 <Link href={hub.path} locale={locale} passHref>
                   <a style={{ color: "inherit", textDecoration: "none" }}>
-                    {locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : hub.titleJa}
+                    {getLocalizedHubTitle(hub, locale)}
                   </a>
                 </Link>
                 {onChangeRelatedHubSlugs && (

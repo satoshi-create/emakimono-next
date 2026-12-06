@@ -41,7 +41,7 @@ export default Type;
 
 export const getStaticPaths = async (context) => {
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
 
   const validSlugs = [
     ...new Set(
@@ -61,7 +61,7 @@ export const getStaticPaths = async (context) => {
 export const getStaticProps = async (context) => {
   const catslug = context.params.slug;
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
 
   const sample = tEmakisData.find(({ typeen }) => typeen === catslug) || {};
   const taxonomyMeta = {

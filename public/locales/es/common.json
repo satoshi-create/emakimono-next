@@ -307,7 +307,7 @@
     "latest": {
       "published": "{{month}} de {{year}}",
       "eraPeriod": "Período {{era}}",
-      "typeEmaki": "Emaki",
+      "typeEmaki": "Rollo (Emaki)",
       "typeByobu": "Byōbu",
       "prevWork": "Obra anterior",
       "nextWork": "Obra siguiente"
@@ -1241,5 +1241,19 @@
     "publicLead": "Tableros abiertos donde cualquiera puede explorar y fijar escenas Polaroid.",
     "loadingPublicBoards": "Cargando tableros...",
     "publicEmpty": "Aún no hay tableros públicos."
+  },
+  "ui": {
+    "viewAllKeywords": "Ver todas las palabras clave",
+    "totalLikes": "Total de Me gusta",
+    "loadingMap": "Cargando mapa…",
+    "noData": "Sin datos",
+    "all": "Todo",
+    "showCommentary": "Mostrar comentario",
+    "more": "Ver más ▾",
+    "viewInEmaki": "Ver en el emaki ↗",
+    "exploreThemeHub": "Explorar centro temático",
+    "relatedPublicBoards": "Tableros públicos relacionados",
+    "sourceAndReferences": "Fuentes y referencias",
+    "references": "Referencias"
   }
 }

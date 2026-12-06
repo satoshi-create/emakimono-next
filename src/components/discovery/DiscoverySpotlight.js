@@ -1,3 +1,4 @@
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { DISCOVERY_SPOTLIGHT_GROUPS } from "@/libs/constants/discoveryLinks";
 import styles from "@/styles/DiscoverySpotlight.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
@@ -61,7 +62,7 @@ const DiscoverySpotlight = () => {
                     )}
                     <span className={styles.body}>
                       <span className={styles.itemTitle}>
-                        {locale === "en" ? item.titleen : item.title}
+                        {emakiDisplayTitle(item, locale)}
                         {locale === "ja" && item.edition
                           ? ` ${item.edition}`
                           : ""}

@@ -1241,5 +1241,19 @@
     "publicLead": "Open gallery boards where anyone can browse and pin Polaroid scenes.",
     "loadingPublicBoards": "Loading boards...",
     "publicEmpty": "No public boards yet."
+  },
+  "ui": {
+    "viewAllKeywords": "View all keywords",
+    "totalLikes": "Total likes",
+    "loadingMap": "Loading map…",
+    "noData": "No data",
+    "all": "All",
+    "showCommentary": "Show commentary",
+    "more": "More ▾",
+    "viewInEmaki": "View in emaki ↗",
+    "exploreThemeHub": "Explore theme hub",
+    "relatedPublicBoards": "Related Public Boards",
+    "sourceAndReferences": "Source & References",
+    "references": "References"
   }
 }

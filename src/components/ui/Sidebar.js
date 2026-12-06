@@ -1,3 +1,4 @@
+import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { AppContext } from "@/context/AppContext";
 import SourceAttribution from "@/components/emaki/metadata/SourceAttribution";
 import styles from "@/styles/Sidebar.module.css";
@@ -130,7 +131,7 @@ const Sidebar = ({ value, handleToId }) => {
                 }`}
                 key={index}
               >
-                {locale === "en" ? titleen : title}
+                {emakiDisplayTitle(item, locale)}
               </button>
             );
           })}

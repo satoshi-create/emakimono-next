@@ -15,7 +15,7 @@ import {
 
 export const I18N_BATCH_FORMAT_VERSION = 1;
 
-const TARGET_SET = new Set(["common", "scrollMetadata", "scrollTexts", "staticData"]);
+const TARGET_SET = new Set(["common", "scrollMetadata", "scrollTexts", "staticData", "taxonomy"]);
 
 const WRITE_ROOTS = [
   path.join(process.cwd(), "public", "locales"),
@@ -247,6 +247,10 @@ function staticFaqPath() {
 
 function staticHubPath() {
   return path.join(process.cwd(), "src", "data", "hubPages.ts");
+}
+
+function staticTimelinePath() {
+  return path.join(process.cwd(), "src", "data", "chronology", "emakiTimelineSimple.js");
 }
 
 function replaceJsObjectEntry(source, constName, locale, newValueObj) {
@@ -508,9 +512,44 @@ export async function buildI18nExportPackage({ locale, targets, mode }) {
   }
 
 
-  if (targets.has("staticData")) {
+  if (targets.has("taxonomy")) {
+const { loadEmakiMetadataFresh } = await import("@/data/scroll-metadata/loadFresh");
+const list = loadEmakiMetadataFresh();
+const categories = ["era", "author", "type", "sourceImage", "keyword"];
+const taxonomy = {};
+for (const cat of categories) {
+  const targetKey = primaryMetaKey(locale, cat);
+  const enKey = primaryMetaKey("en", cat);
+  const items = {};
+  for (const meta of list) {
+    if (cat === "keyword") {
+      for (const kw of Array.isArray(meta.keyword) ? meta.keyword : []) {
+        if (!kw?.name) continue;
+        const cur = typeof kw[targetKey] === "string" ? kw[targetKey] : "";
+        if (mode === "missing" && cur.trim()) continue;
+        if (!items[kw.name]) {
+          items[kw.name] = { referenceJa: kw.name, referenceEn: kw[enKey] || kw.id || "", value: cur };
+        }
+      }
+    } else {
+      const jaVal = meta[cat];
+      if (!jaVal) continue;
+      const cur = typeof meta[targetKey] === "string" ? meta[targetKey] : "";
+      if (mode === "missing" && cur.trim()) continue;
+      if (!items[jaVal]) {
+        items[jaVal] = { referenceJa: jaVal, referenceEn: meta[enKey] || "", value: cur };
+      }
+    }
+  }
+  taxonomy[cat] = { targetKey, count: Object.keys(items).length, items };
+}
+payload.taxonomy = taxonomy;
+}
+
+if (targets.has("staticData")) {
     const { getFaqMeta, getGuideSections, getFaqItems } = await import("@/data/faq/emakiFaq");
     const { HUB_PAGES } = await import("@/data/hubPages");
+    const { TIMELINE_SIMPLE_BY_LOCALE } = await import("@/data/chronology/emakiTimelineSimple");
     const cap = hubCap(locale);
     const titleKey = `title${cap}`;
     const descKey = `description${cap}`;
@@ -547,6 +586,10 @@ export async function buildI18nExportPackage({ locale, targets, mode }) {
         descriptionField: descKey,
         hubCount: Object.keys(hubs).length,
         items: hubs,
+      },
+      timeline: {
+        reference: TIMELINE_SIMPLE_BY_LOCALE.en || TIMELINE_SIMPLE_BY_LOCALE.ja || [],
+        value: TIMELINE_SIMPLE_BY_LOCALE[locale] || [],
       },
     };
   }
@@ -591,7 +634,8 @@ export function validateImportPackage(body) {
     data.common != null ||
     data.scrollMetadata != null ||
     data.scrollTexts != null ||
-    data.staticData != null;
+    data.staticData != null ||
+    data.taxonomy != null;
   if (!hasBlock) {
     return { ok: false, error: "targets must include at least one surface" };
   }
@@ -613,6 +657,7 @@ export function applyI18nImportPackage({ pkg, dryRun }) {
       scrollMetadata: emptyStats(),
       scrollTexts: emptyStats(),
       staticData: emptyStats(),
+      taxonomy: emptyStats(),
     },
     warnings: /** @type {string[]} */ ([]),
   };
@@ -858,7 +903,59 @@ export function applyI18nImportPackage({ pkg, dryRun }) {
   }
 
 
-  const staticBlock = data.staticData;
+  const taxBlock = data.taxonomy;
+if (taxBlock && typeof taxBlock === "object") {
+const scrollsDir = path.join(process.cwd(), "src", "data", "scroll-metadata", "scrolls");
+const files = fs.existsSync(scrollsDir)
+  ? fs.readdirSync(scrollsDir).filter((fn) => fn.endsWith(".json") && !fn.endsWith(".bak") && fn !== "_order.json")
+  : [];
+const dictByCat = {};
+for (const cat of ["era", "author", "type", "sourceImage", "keyword"]) {
+  const entry = taxBlock[cat];
+  const items = entry?.items ?? entry;
+  if (!items || typeof items !== "object") continue;
+  const targetKey = entry?.targetKey || primaryMetaKey(locale, cat);
+  const map = new Map();
+  for (const [jaKey, row] of Object.entries(items)) {
+    const val = typeof row === "string" ? row : row?.value;
+    if (typeof val === "string" && val.trim()) map.set(jaKey, val.trim());
+  }
+  if (map.size > 0 && targetKey) dictByCat[cat] = { targetKey, map };
+}
+for (const fn of files) {
+  const fp = path.join(scrollsDir, fn);
+  const meta = readJsonFile(fp);
+  if (!meta || typeof meta !== "object") continue;
+  let touched = false;
+  for (const cat of ["era", "author", "type", "sourceImage"]) {
+    const cfg = dictByCat[cat];
+    if (!cfg || !meta[cat] || !cfg.map.has(meta[cat])) continue;
+    const nextVal = cfg.map.get(meta[cat]);
+    const prev = meta[cfg.targetKey];
+    if (prev === undefined) result.stats.taxonomy.added += 1;
+    else if (prev !== nextVal) result.stats.taxonomy.updated += 1;
+    else { result.stats.taxonomy.skipped += 1; continue; }
+    meta[cfg.targetKey] = nextVal;
+    touched = true;
+  }
+  if (dictByCat.keyword && Array.isArray(meta.keyword)) {
+    const { targetKey, map } = dictByCat.keyword;
+    for (const kw of meta.keyword) {
+      if (!kw?.name || !map.has(kw.name)) continue;
+      const nextVal = map.get(kw.name);
+      const prev = kw[targetKey];
+      if (prev === undefined) result.stats.taxonomy.added += 1;
+      else if (prev !== nextVal) result.stats.taxonomy.updated += 1;
+      else { result.stats.taxonomy.skipped += 1; continue; }
+      kw[targetKey] = nextVal;
+      touched = true;
+    }
+  }
+  if (touched && !dryRun) atomicWriteJsonFile(fp, meta);
+}
+}
+
+const staticBlock = data.staticData;
   if (staticBlock && typeof staticBlock === "object") {
     // FAQ
     const faqObj = /** @type {Record<string, unknown>} */ (staticBlock).faq;
@@ -917,6 +1014,27 @@ export function applyI18nImportPackage({ pkg, dryRun }) {
         fs.writeFileSync(tmp, hubText, "utf8");
         fs.copyFileSync(hubPath, `${hubPath}.bak`);
         fs.renameSync(tmp, hubPath);
+      }
+    }
+
+    // Timeline
+    const tlObj = /** @type {Record<string, unknown>} */ (staticBlock).timeline;
+    const tlVal = tlObj && typeof tlObj === "object" && "value" in tlObj ? tlObj.value : tlObj;
+    if (Array.isArray(tlVal) && tlVal.length > 0) {
+      const tlPath = staticTimelinePath();
+      const tlText = fs.readFileSync(tlPath, "utf8");
+      const nextTl = replaceJsObjectEntry(tlText, "TIMELINE_SIMPLE_BY_LOCALE", locale, tlVal);
+      if (nextTl !== tlText) {
+        result.stats.staticData.updated += 1;
+        if (!dryRun) {
+          const dir = path.dirname(tlPath);
+          const tmp = path.join(dir, `.emakiTimelineSimple.js.${process.pid}.${Date.now()}.tmp`);
+          fs.writeFileSync(tmp, nextTl, "utf8");
+          fs.copyFileSync(tlPath, `${tlPath}.bak`);
+          fs.renameSync(tmp, tlPath);
+        }
+      } else {
+        result.stats.staticData.skipped += 1;
       }
     }
   }

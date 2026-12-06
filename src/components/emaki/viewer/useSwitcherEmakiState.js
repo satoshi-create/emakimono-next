@@ -86,12 +86,31 @@ export function useSwitcherEmakiState({
     title: itemTitle,
     title_zh: itemTitleZh,
     title_fr: itemTitleFr,
+    title_es: itemTitleEs,
+    title_ko: itemTitleKo,
   } = item ?? {};
   const panelGuards = usesPanelChapterGuards(data);
   const chapterLookup = panelGuards ? sceneChapterKeyForPill(data, item) : chapter;
   const panelsArg = data?.panels;
   const chapterTitleFromTexts =
-    locale === "zh-Hans"
+ locale === "ko"
+   ? ChaptersTitle(
+       data?.titleen,
+       data?.title,
+       chapterLookup,
+       "title_ko",
+       genjiChapter,
+       panelsArg
+     ) ||
+     ChaptersTitle(
+       data?.titleen,
+       data?.title,
+       chapterLookup,
+       "titleen",
+       genjiChapter,
+       panelsArg
+     )
+   : locale === "zh-Hans"
       ? ChaptersTitle(
           data?.titleen,
           data?.title,
@@ -146,7 +165,9 @@ export function useSwitcherEmakiState({
     chapterTitleFromTexts ||
     (panelGuards
       ? ""
-      : (locale === "zh-Hans"
+      : (locale === "ko"
+       ? itemTitleKo || itemTitle
+       : locale === "zh-Hans"
           ? itemTitleZh || itemTitle
           : locale === "fr"
             ? itemTitleFr || itemTitle

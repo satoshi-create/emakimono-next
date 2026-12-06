@@ -405,5 +405,11 @@
   "desc_ko": "북송의 화가 장택단이 그린 중국 회화사의 걸작 《청명상하도》(베이징 고궁박물원 소장) 전권입니다. 봄날 교외의 들길과 분주한 운하의 조운선, 무지개다리(홍교)와 활기 넘치는 수도 변경(카이펑)의 시가지 풍경을 고해상도 가로 스크롤로 감상하세요.",
   "era_ko": "북송",
   "type_ko": "그림 두루마리",
-  "author_ko": "장택단"
+  "author_ko": "장택단",
+  "sourceImage_ko": "청명상하도 (베이징 고궁박물원 소장)",
+  "era_es": "Dinastía Song del Norte",
+  "author_es": "Zhang Zeduan",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Along the River During the Qingming Festival (The Palace Museum, Beijing)",
+  "sourceImage_es": "El festival Qingming junto al río (Museo del Palacio, Pekín)"
 }

@@ -1,3 +1,4 @@
+import { getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import CustomTagCloud from "@/components/keyword/CustomTagCloud";
 import Button from "@/components/ui/Button";
 import Title from "@/components/ui/Title";
@@ -19,7 +20,7 @@ const Keywords = ({ sectiontitle, sectiontitleen, path, allTags }) => {
             <Link href={`/keyword/${slug}`} key={index}>
               <a className={styles.title}>
                 <p>
-                  {locale === "en" ? id : name}
+                  {getLocalizedEntityName(item, locale)}
                   <span className={styles.total}>{`(${total})`}</span>
                 </p>
               </a>

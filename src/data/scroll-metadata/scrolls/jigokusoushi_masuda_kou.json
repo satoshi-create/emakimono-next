@@ -130,5 +130,10 @@
   "title_ko": "지옥초지 (마스다가본 갑권·사문지옥)",
   "desc_ko": "마스다 다카시 구장본(마스다가본 갑권)의 단간으로, 계율을 어긴 승려들이 떨어지는 사문지옥의 광경을 묘사한 지옥초지입니다.",
   "era_ko": "헤이안 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "지옥초지 (ColBase)",
+  "era_es": "Período Heian",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Jigoku Zōshi (ColBase)",
+  "sourceImage_es": "Jigoku Zōshi (ColBase)"
 }

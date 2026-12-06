@@ -196,6 +196,18 @@ export const filterdKeywords = (pageKey, allKey) =>
           ...(matchingItem.name_zh || item2.name_zh
             ? { name_zh: matchingItem.name_zh ?? item2.name_zh }
             : {}),
+      ...(matchingItem.nameen || item2.nameen
+        ? { nameen: matchingItem.nameen ?? item2.nameen }
+        : {}),
+      ...(matchingItem.name_fr || item2.name_fr
+        ? { name_fr: matchingItem.name_fr ?? item2.name_fr }
+        : {}),
+      ...(matchingItem.name_es || item2.name_es
+        ? { name_es: matchingItem.name_es ?? item2.name_es }
+        : {}),
+      ...(matchingItem.name_ko || item2.name_ko
+        ? { name_ko: matchingItem.name_ko ?? item2.name_ko }
+        : {}),
         };
       }
       return null;

@@ -331,5 +331,11 @@
   "title_ko": "조수인물희화 정권",
   "desc_ko": "조수인물희화 제4권(정권)입니다. 승려들의 신통력 대결, 난쟁이의 도주, 법회 의식 등 인간을 중심으로 한 여섯 장면을 고해상도 가로 스크롤과 해설, 확대 기능으로 감상할 수 있습니다.",
   "era_ko": "가마쿠라 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "조수인물희화 에마키 모사본 (ColBase)",
+  "era_es": "Período Kamakura",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Chōjū-jinbutsu-giga Copy (ColBase)",
+  "sourceImage_zh": "鸟兽人物戏画绘卷 摹本（ColBase）",
+  "sourceImage_es": "Copia de Chōjū-jinbutsu-giga (ColBase)"
 }

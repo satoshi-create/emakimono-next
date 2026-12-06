@@ -291,5 +291,11 @@
   "title_ko": "구상시 에마키",
   "desc_ko": "무로마치 시대에 제작된 구상도 계열의 그림 두루마리입니다. 기존 구상도의 전통을 계승하면서 사서(코토바가키)와 와카(시가), 사계절 풍경 요소를 더해 무상관과 자연의 아름다움을 문학적으로 엮어냈습니다.",
   "era_ko": "무로마치 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "구상시 에마키 (규슈국립박물관)",
+  "era_es": "Período Muromachi",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Kusōshi Emaki (Kyushu National Museum)",
+  "sourceImage_zh": "九相诗绘卷（九州国立博物馆）",
+  "sourceImage_es": "Kusōshi Emaki (Museo Nacional de Kyushu)"
 }

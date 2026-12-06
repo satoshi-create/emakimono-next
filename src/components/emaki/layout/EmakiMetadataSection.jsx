@@ -231,7 +231,7 @@ const EmakiMetadataSection = ({
         {reference?.length > 0 && (
           <>
             <p className={styles.refLabel}>
-              {locale === "ja" ? "参考文献" : locale === "es" ? "Referencias" : locale === "fr" ? "Références" : locale === "zh-Hans" ? "参考文献" : locale === "ko" ? "참고문헌" : locale === "ko" ? "참고문헌" : "References"}
+              {t("ui.references")}
             </p>
             <ul>
               {reference.map((item, i) => {

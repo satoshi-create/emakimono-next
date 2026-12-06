@@ -4,7 +4,7 @@ import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
 import styles from "@/styles/HomeLatestScrolls.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";

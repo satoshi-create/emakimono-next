@@ -1241,5 +1241,19 @@
     "publicLead": "任何人都可以自由浏览和贴图参与的公开画廊白板。",
     "loadingPublicBoards": "正在加载公开白板...",
     "publicEmpty": "暂无公开白板。"
+  },
+  "ui": {
+    "viewAllKeywords": "查看全部关键词",
+    "totalLikes": "点赞总数",
+    "loadingMap": "正在加载地图…",
+    "noData": "暂无数据",
+    "all": "全部",
+    "showCommentary": "显示解说",
+    "more": "展开更多 ▾",
+    "viewInEmaki": "在绘卷中查看 ↗",
+    "exploreThemeHub": "查看专题中心",
+    "relatedPublicBoards": "相关公开画板",
+    "sourceAndReferences": "出处与参考文献",
+    "references": "参考文献"
   }
 }

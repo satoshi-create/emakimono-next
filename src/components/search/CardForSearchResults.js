@@ -1,3 +1,4 @@
+import { emakiDisplayTitle, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/CardForSearchResults.module.css";
 import { eraColor } from "@/utils/func";
@@ -55,7 +56,7 @@ const CardForSearchResults = ({ emakis, columns, needdesc }) => {
               <div className={styles.cat}>
                 <Link href={`/type/${typeen}`}>
                   <a className={styles.type}>
-                    {locale === "en" ? typeen : type}
+                    {locale === "ja" ? type : getLocalizedField(item, "type", locale) || typeen}
                   </a>
                 </Link>
                 <Link href={`/era/${eraen}`}>
@@ -67,18 +68,18 @@ const CardForSearchResults = ({ emakis, columns, needdesc }) => {
                       color: eraColor(era) ? "white" : "black",
                     }}
                   >
-                    {locale === "en" ? `${eraen} period` : `${era}時代`}
+                    {locale === "ja" ? `${era}時代` : getLocalizedField(item, "era", locale) || `${eraen} period`}
                   </a>
                 </Link>
               </div>
               <h3 className={styles.title}>
-                {locale === "ja" ? title : titleen} {locale === "ja" && edition}
+                {emakiDisplayTitle(item, locale)} {locale === "ja" && edition}
               </h3>
               {author ? (
                 <Link href={`/author/${authoren}`}>
                   <a className={styles.authorLink}>
                     <h4 className={styles.author}>
-                      {locale === "ja" ? author : authoren}
+                      {locale === "ja" ? author : getLocalizedField(item, "author", locale) || authoren}
                     </h4>
                   </a>
                 </Link>
@@ -108,7 +109,7 @@ const CardForSearchResults = ({ emakis, columns, needdesc }) => {
                     return (
                       <Link href={`/keyword/${slug}`} key={index}>
                         <a className={styles.keywordLink}>
-                          {locale === "en" ? id : name}
+                          {getLocalizedEntityName(kw, locale)}
                         </a>
                       </Link>
                     );

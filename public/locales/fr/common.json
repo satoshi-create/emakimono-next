@@ -307,7 +307,7 @@
     "latest": {
       "published": "{{month}} {{year}}",
       "eraPeriod": "Époque {{era}}",
-      "typeEmaki": "Emaki",
+      "typeEmaki": "Rouleau (Emaki)",
       "typeByobu": "Byōbu",
       "prevWork": "Œuvre précédente",
       "nextWork": "Œuvre suivante"
@@ -1241,5 +1241,19 @@
     "publicLead": "Tableaux collaboratifs ouverts où chacun peut explorer et épingler des scènes.",
     "loadingPublicBoards": "Chargement des tableaux...",
     "publicEmpty": "Aucun tableau public pour le moment."
+  },
+  "ui": {
+    "viewAllKeywords": "Voir tous les mots-clés",
+    "totalLikes": "Total des mentions J’aime",
+    "loadingMap": "Chargement de la carte…",
+    "noData": "Aucune donnée",
+    "all": "Tout",
+    "showCommentary": "Afficher le commentaire",
+    "more": "Voir plus ▾",
+    "viewInEmaki": "Voir dans l’emaki ↗",
+    "exploreThemeHub": "Explorer le portail thématique",
+    "relatedPublicBoards": "Tableaux publics associés",
+    "sourceAndReferences": "Source et références",
+    "references": "Références"
   }
 }

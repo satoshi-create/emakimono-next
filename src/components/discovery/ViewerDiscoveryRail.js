@@ -220,14 +220,14 @@ const ViewerDiscoveryRail = ({
                     ? "Tableaux publics associés"
                     : locale === "zh-Hans"
                       ? "相关公开画板"
-                      : "Related Public Boards"
+                      : locale === "ko" ? "관련 공개 보드" : "Related Public Boards"
             }
             ariaLabel={
               locale === "ja"
                 ? "関連する公開ボード一覧"
                 : locale === "es"
                   ? "Lista de tableros públicos relacionados"
-                  : "Related public boards list"
+                  : locale === "ko" ? "관련 공개 보드 목록" : "Related public boards list"
             }
           />
         </div>

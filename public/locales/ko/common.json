@@ -10,11 +10,11 @@
     "authorGalleryTitle": "{{name}}의 작품"
   },
   "search": "검색",
-  "source": "Source",
+  "source": "출처",
   "sourceAttribution": {
-    "labelSource": "Source",
+    "labelSource": "출처",
     "labelLicense": "라이선스",
-    "labelModified": "Adaptation",
+    "labelModified": "가공·편집",
     "colbaseSource": "출처: ColBase — 국립문화재기구 소장품 통합 검색 시스템",
     "colbaseModified": "ColBase 이미지를 가공하여 제작",
     "britishMuseumSource": "출처: © The Trustees of the British Museum (대영박물관)",
@@ -439,7 +439,7 @@
   "kusouzuHub": {
     "pagetitle": "구상도(九相図) 해설: 전 9단계 장면 목록 및 비교 감상",
     "metaDesc": "불교 회화 구상도가 그리는 육신 변화의 9단계를 상세히 해설합니다. 가마쿠라·에도·메이지 시대의 구상도 명작을 가로 스크롤로 비교해 보세요.",
-    "breadcrumb": "구상도",
+    "breadcrumb": "구상도 (전 10장면)",
     "introTitle": "구상도(九相図)란",
     "intro": "생전의 아름다운 모습과 함께 사후 육신이 부패해 백골과 재로 돌아가는 9단계 과정을 그려 무상관(無常観)을 전하는 불교 회화입니다.",
     "tips": "감상 팁 — 각 장면에서 잠시 멈춰 작품이 전하는 메시지를 음미해 보세요.",
@@ -471,7 +471,7 @@
     "introTitleEn": "Chōjū-jinbutsu-giga",
     "intro": "토끼, 개구리, 원숭이 등 동물들이 인간처럼 씨름하고 활을 쏘며 노니는 헤이안~가마쿠라 시대의 걸작 그림 두루마리입니다.",
     "introEn": "A four-scroll satirical masterpiece from the Heian–Kamakura period featuring frolicking rabbits, frogs, and monkeys. Browse all four scrolls horizontally.",
-    "breadcrumb": "조수인물희화 — 허브",
+    "breadcrumb": "조수인물희화",
     "scrollSectionTitle": "전 4권 감상하기",
     "scrollSectionTitleEn": "Explore the Scrolls",
     "hubNudgeLabel": "조수인물희화 허브 보기",
@@ -487,7 +487,7 @@
     "metaDesc": "백귀야행 그림 두루마리(도쿄대학본, 국립국회도서관본, 일문연본)와 츠쿠모가미 에마키를 가로 스크롤로 비교 감상하세요.",
     "introTitle": "Hyakki Yagyō & Tsukumogami",
     "intro": "한밤중에 행진하는 요괴들의 무리(백귀야행)와 오래된 기물이 정령이 되어 소동을 벌이는 츠쿠모가미 그림 두루마리를 비교해 보세요.",
-    "breadcrumb": "Hyakki Yagyō & Tsukumogami",
+    "breadcrumb": "백귀야행 및 츠쿠모가미",
     "scrollSectionTitle": "관련 두루마리 감상하기",
     "hubNudgeLabel": "백귀야행·츠쿠모가미 허브 보기",
     "linkLabel": "Hyakki Yagyō & Tsukumogami",
@@ -502,7 +502,7 @@
     "metaDesc": "교토의 시가지와 축제를 파노라마로 담은 낙중낙외도 병풍(후나키본·버크본·후쿠오카본)을 고해상도 가로 스크롤로 비교해 보세요.",
     "introTitle": "낙중낙외도 병풍(洛中洛外図屏風)",
     "intro": "센고쿠 시대부터 에도 시대에 걸쳐 교토의 거리 풍경과 사계절 축제를 정밀하게 그려낸 대형 병풍화입니다. 3대 명작을 비교 감상하세요.",
-    "breadcrumb": "Rakuchū-rakugai-zu",
+    "breadcrumb": "낙중낙외도 병풍",
     "scrollSectionTitle": "병풍 작품 감상하기",
     "hubNudgeLabel": "다른 낙중낙외도 병풍 비교하기",
     "linkLabel": "낙중낙외도 병풍 (3종 비교)",
@@ -1241,5 +1241,19 @@
     "publicLead": "누구나 자유롭게 감상하고 마음에 드는 장면을 붙일 수 있는 공개 갤러리 보드입니다.",
     "loadingPublicBoards": "공개 보드 불러오는 중...",
     "publicEmpty": "아직 공개 보드가 없습니다."
+  },
+  "ui": {
+    "viewAllKeywords": "전체 키워드 보기",
+    "totalLikes": "총 좋아요 수",
+    "loadingMap": "지도를 불러오는 중…",
+    "noData": "데이터가 없습니다",
+    "all": "전체",
+    "showCommentary": "해설 보기",
+    "more": "더 보기 ▾",
+    "viewInEmaki": "에마키에서 보기 ↗",
+    "exploreThemeHub": "특집 허브 보기",
+    "relatedPublicBoards": "관련 공개 보드",
+    "sourceAndReferences": "출처 및 참고문헌",
+    "references": "참고문헌"
   }
 }

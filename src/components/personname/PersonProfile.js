@@ -1,3 +1,4 @@
+import { getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/PersonProfile.module.css";
 import { createCloudinaryHeroLoader } from "@/utils/cloudinaryUrl";
 import Image from "next/image";
@@ -21,8 +22,8 @@ const PersonProfile = ({ person }) => {
   const { name, id, nameen, ruby, era, eraen, bio, bioen, hub, featuredLinks } =
     person;
 
-  const displayName = locale === "en" ? nameen || id : name;
-  const displayBio = locale === "en" ? bioen : bio;
+  const displayName = getLocalizedEntityName(person, locale);
+  const displayBio = locale === "ja" ? bio : getLocalizedField(person, "bio", locale) || bioen || bio;
   const heroSrc = person.heroCloudinary || HERO_CLOUDINARY;
   const links =
     Array.isArray(featuredLinks) && featuredLinks.length > 0

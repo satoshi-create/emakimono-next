@@ -312,5 +312,11 @@
   "title_ko": "구상도권",
   "desc_ko": "가마쿠라 시대의 불교 회화로, 아름다운 여인이 죽음을 맞이한 뒤 육신이 변화해 가는 아홉 단계(구상)를 생생하게 묘사했습니다. 무상관(無常観) 수행을 위해 제작되었으며 단린황후를 모델로 한 대표적 구상도 두루마리입니다.",
   "era_ko": "가마쿠라 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "구상도권 (규슈국립박물관)",
+  "era_es": "Período Kamakura",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Kusōzu-maki (Kyushu National Museum)",
+  "sourceImage_zh": "九相图卷（九州国立博物馆）",
+  "sourceImage_es": "Kusōzu-maki (Museo Nacional de Kyushu)"
 }

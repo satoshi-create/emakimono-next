@@ -406,5 +406,11 @@
   "title_ko": "조수인물희화 병권",
   "desc_ko": "헤이안~가마쿠라 시대(12~13세기) 조수인물희화 병권의 모사본입니다. 이 권에서 처음으로 인간이 등장하며, 전반부에서는 쌍륙(스고로쿠)과 눈싸움 등을 즐기는 서민들의 모습을, 후반부에서는 경마와 축국(게마리)을 즐기는 동물들의 모습을 유쾌하게 그려냈습니다.",
   "era_ko": "헤이안 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "조수인물희화 에마키 모사본 (ColBase)",
+  "era_es": "Período Heian",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Chōjū-jinbutsu-giga Copy (ColBase)",
+  "sourceImage_zh": "鸟兽人物戏画绘卷 摹本（ColBase）",
+  "sourceImage_es": "Copia de Chōjū-jinbutsu-giga (ColBase)"
 }

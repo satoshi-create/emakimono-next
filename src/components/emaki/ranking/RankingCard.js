@@ -19,7 +19,7 @@ import {
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import { useContext, useMemo, useState } from "react";
 
 function rankingEraLabel(item, locale, { withPeriod = true } = {}) {
@@ -107,7 +107,7 @@ function Top3Hero({ items, locale }) {
                 {emakiDisplayTitle(first, locale)}
                 {locale === "ja" && first.edition && ` ${first.edition}`}
               </Text>
-              {(locale === "en" ? first.descen : first.desc) && (
+              {(locale === "ja" ? first.desc : getLocalizedField(first, "desc", locale) || first.descen || first.desc) && (
                 <Text
                   color="whiteAlpha.900"
                   fontSize={{ base: "sm", md: "xs" }}
@@ -115,7 +115,7 @@ function Top3Hero({ items, locale }) {
                   mt={{ base: 1, md: 1.5 }}
                   noOfLines={{ base: 1, md: 2 }}
                 >
-                  {locale === "en" ? first.descen : first.desc}
+                  {locale === "ja" ? first.desc : getLocalizedField(first, "desc", locale) || first.descen || first.desc}
                 </Text>
               )}
               <HStack mt={1} color="whiteAlpha.800" fontSize="sm">
@@ -199,7 +199,7 @@ function Top3Hero({ items, locale }) {
                         {emakiDisplayTitle(item, locale)}
                         {locale === "ja" && item.edition && ` ${item.edition}`}
                       </Text>
-                      {(locale === "en" ? item.descen : item.desc) && (
+                      {(locale === "ja" ? item.desc : getLocalizedField(item, "desc", locale) || item.descen || item.desc) && (
                         <Text
                           color="whiteAlpha.900"
                           fontSize="xs"
@@ -207,7 +207,7 @@ function Top3Hero({ items, locale }) {
                           mt={{ base: 1, md: 1 }}
                           noOfLines={{ base: 1, md: 2 }}
                         >
-                          {locale === "en" ? item.descen : item.desc}
+                          {locale === "ja" ? item.desc : getLocalizedField(item, "desc", locale) || item.descen || item.desc}
                         </Text>
                       )}
                       <HStack mt={1} color="whiteAlpha.800" fontSize="xs">
@@ -311,9 +311,9 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                           </Badge>
                         ))}
                     </HStack>
-                    {(locale === "en" ? item.descen : item.desc) && (
+                    {(locale === "ja" ? item.desc : getLocalizedField(item, "desc", locale) || item.descen || item.desc) && (
                       <Text color="gray.600" fontSize="xs" mt={1.5} noOfLines={1}>
-                        {locale === "en" ? item.descen : item.desc}
+                        {locale === "ja" ? item.desc : getLocalizedField(item, "desc", locale) || item.descen || item.desc}
                       </Text>
                     )}
                   </Box>
@@ -509,7 +509,7 @@ function CompactList({ data, locale }) {
                             textTransform="none"
                             borderRadius={10}
                           >
-                            {locale === "en" ? typeen : type}
+                            {locale === "ja" ? type : getLocalizedField(item, "type", locale) || typeen}
                           </Badge>
                           <Badge
                             variant="outline"

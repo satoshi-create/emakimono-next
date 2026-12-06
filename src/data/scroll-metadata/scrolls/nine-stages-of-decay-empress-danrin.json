@@ -223,5 +223,11 @@
   "title_ko": "단린황후 구상도권",
   "desc_ko": "호놀룰루 미술관이 소장한 에도 시대의 불교 두루마리 그림입니다. 단린황후의 육신이 사후 아홉 단계에 걸쳐 변화해 가는 모습을 섬세한 필치로 묘사했습니다.",
   "era_ko": "에도 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "sourceImage_ko": "헤이안 시대 단린황후 구상도 (Wikimedia Commons)",
+  "era_es": "Período Edo",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Nine Stages of Decomposition of the Heian Period Empress Danrin (Wikimedia Commons)",
+  "sourceImage_zh": "平安时代檀林皇后九相图（Wikimedia Commons）",
+  "sourceImage_es": "Nueve etapas de descomposición de la emperatriz Danrin del período Heian (Wikimedia Commons)"
 }

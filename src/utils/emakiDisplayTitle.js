@@ -170,3 +170,31 @@ export function emakiDisplayTitle(data, locale) {
   }
   return data.title_en || data.titleen || data.title || "";
 }
+
+
+/**
+ * ハブ定義オブジェクトからロケールに応じたタイトルを解決する（全言語対応）
+ */
+export function getLocalizedHubTitle(hub, locale) {
+  if (!hub || typeof hub !== "object") return "";
+  if (locale === "ja") return hub.titleJa || hub.titleEn || "";
+  if (locale === "en") return hub.titleEn || hub.titleJa || "";
+  if (locale === "zh-Hans") return hub.titleZh || hub.titleEn || hub.titleJa || "";
+  const cap = locale.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
+  return hub[`title${cap}`] || hub.titleEn || hub.titleJa || "";
+}
+
+/**
+ * キーワード・人物オブジェクトからロケールに応じた表示名を解決する
+ */
+export function getLocalizedEntityName(entity, locale) {
+  if (!entity || typeof entity !== "object") return "";
+  if (locale === "ja") return entity.name || entity.id || "";
+  return (
+    getLocalizedField(entity, "name", locale) ||
+    entity.nameen ||
+    entity.id ||
+    entity.name ||
+    ""
+  );
+}

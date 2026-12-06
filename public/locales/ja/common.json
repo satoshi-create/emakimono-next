@@ -1241,5 +1241,19 @@
     "publicLead": "誰でも自由に閲覧・貼り付けができる公開ギャラリーボードです。",
     "loadingPublicBoards": "公開ボードを読み込み中...",
     "publicEmpty": "まだ公開ボードがありません。"
+  },
+  "ui": {
+    "viewAllKeywords": "キーワード一覧を見る",
+    "totalLikes": "いいね総計",
+    "loadingMap": "地図を読み込み中…",
+    "noData": "データがありません",
+    "all": "すべて",
+    "showCommentary": "解説を表示",
+    "more": "もっと見る",
+    "viewInEmaki": "絵巻で見る ↗",
+    "exploreThemeHub": "特集ハブを見る",
+    "relatedPublicBoards": "関連する公開ボード",
+    "sourceAndReferences": "出典・参考文献",
+    "references": "参考文献"
   }
 }

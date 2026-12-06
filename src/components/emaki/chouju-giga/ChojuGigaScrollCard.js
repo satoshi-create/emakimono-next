@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/ChoujuGigaHub.module.css";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +35,7 @@ const ChojuGigaScrollCard = ({ scroll }) => {
         ? `${titleen}${SUFFIX_LABEL[suffix].en}`
         : titleen;
 
-  const snippet = locale === "en" ? firstSentence(descen) : firstSentence(desc);
+  const snippet = firstSentence(locale === "ja" ? desc : getLocalizedField(scroll, "desc", locale) || descen || desc);
   const displayChapters = chapters?.slice(0, 6) ?? [];
   const remainingCount = chapters ? chapters.length - 6 : 0;
 
@@ -63,12 +64,12 @@ const ChojuGigaScrollCard = ({ scroll }) => {
             <div className={styles.cardMeta}>
               {era && (
                 <span className={styles.cardEra}>
-                  {locale === "en" ? `${eraen} period` : `${era}時代`}
+                  {locale === "ja" ? `${era}時代` : getLocalizedField(scroll, "era", locale) || `${eraen} period`}
                 </span>
               )}
               {author && (
                 <span className={styles.cardAuthor}>
-                  {locale === "ja" ? author : authoren}
+                  {locale === "ja" ? author : getLocalizedField(scroll, "author", locale) || authoren}
                 </span>
               )}
             </div>
@@ -80,7 +81,7 @@ const ChojuGigaScrollCard = ({ scroll }) => {
               <div className={styles.cardChapters}>
                 {displayChapters.map((ch) => (
                   <span key={ch.chapter} className={styles.cardChapterTag}>
-                    {locale === "en" ? ch.titleen : ch.title}
+                    {locale === "ja" ? ch.title : getLocalizedField(ch, "title", locale) || ch.titleen || ch.title}
                   </span>
                 ))}
                 {remainingCount > 0 && (

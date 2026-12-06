@@ -282,5 +282,12 @@
   "desc_ko": "메이지 시대의 우키요에 화가 고바야시 에이타쿠가 그린 독창적인 구상도입니다. 고전 속 절세미인 대신 근대의 여성을 모델로 삼아, 사후 육신이 부패해 가는 과정을 사실적이고 강렬한 필치로 그려냈습니다.",
   "era_ko": "메이지 시대",
   "type_ko": "그림 두루마리",
-  "author_ko": "고바야시 에이타쿠"
+  "author_ko": "고바야시 에이타쿠",
+  "sourceImage_ko": "구상도 (대영박물관)",
+  "era_es": "Período Meiji",
+  "author_es": "Kobayashi Eitaku",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "Kusōzu (The British Museum)",
+  "sourceImage_zh": "九相图（大英博物馆）",
+  "sourceImage_es": "Kusōzu (Museo Británico)"
 }

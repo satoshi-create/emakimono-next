@@ -39,7 +39,7 @@ const Author = ({ taxonomyMeta, posts, slug }) => {
 
 export const getStaticPaths = async (context) => {
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
   const paths = buildI18nStaticPaths(
     authorItem(tEmakisData).map(({ authoren }) => authoren)
   );
@@ -52,7 +52,7 @@ export const getStaticPaths = async (context) => {
 export const getStaticProps = async (context) => {
   const authorslug = context.params.slug;
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
   const sample =
     tEmakisData.find(({ authoren }) => authoren === authorslug) || {};
   const taxonomyMeta = {

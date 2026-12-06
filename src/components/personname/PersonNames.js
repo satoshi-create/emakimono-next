@@ -1,3 +1,4 @@
+import { getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import ClassicalFontLink from "@/components/meta/ClassicalFontLink";
 import Button from "@/components/ui/Button";
 import Title from "@/components/ui/Title";
@@ -51,7 +52,7 @@ const PersonNames = ({ sectiontitle, sectiontitleen, path, allTags, bcg }) => {
                   )}
                 </span>
                 <p className={styles.name}>
-                  {locale === "en" ? id : name}
+                  {getLocalizedEntityName(item, locale)}
                   <span className={styles.totalcount}>{`(${total})`}</span>
                 </p>
                 {locale === "ja" && ruby && (

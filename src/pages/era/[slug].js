@@ -61,7 +61,7 @@ export default Emaki;
 
 export const getStaticPaths = async (context) => {
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
   const slugs = [
     ...new Set(
       tEmakisData
@@ -81,7 +81,7 @@ export const getStaticPaths = async (context) => {
 export const getStaticProps = async (context) => {
   const eraslug = context.params.slug;
   const { locale, locales } = context;
-  const tEmakisData = locale === "en" ? enData : jaData;
+  const tEmakisData = locale === "ja" ? jaData : enData;
 
   const sample = tEmakisData.find(({ eraen }) => eraen === eraslug) || {};
   const taxonomyMeta = {

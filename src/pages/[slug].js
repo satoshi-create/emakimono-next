@@ -131,7 +131,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
         : emakiDisplayTitle(data, locale);
   }
 
-  const pageAuthor = locale === "ja" ? data.author : data.authoren;
+  const pageAuthor = locale === "ja" ? data.author : getLocalizedField(data, "author", locale) || data.authoren;
 
   const tPageDesc =
     locale === "ja"
@@ -142,12 +142,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
           pageAuthor ? ` (${pageAuthor})` : ""
         }, a classical Japanese picture scroll (emakimono), in high-resolution right-to-left scrolling mode.`;
 
-  const pageDesc =
-    locale === "zh-Hans"
-      ? data.desc_zh || data.descen || data.desc
-      : locale === "ja"
-        ? data.desc
-        : data.descen;
+  const pageDesc = locale === "ja" ? data.desc : getLocalizedField(data, "desc", locale) || data.descen || data.desc;
 
   let pageDescTemp = pageDesc ? pageDesc : tPageDesc;
   if (data.titleen === "kusouzumaki") {

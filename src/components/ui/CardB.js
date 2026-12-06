@@ -1,3 +1,4 @@
+import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Button from "@/components/ui/Button";
 import Title from "@/components/ui/Title";
 import styles from "@/styles/CardB.module.css";
@@ -101,7 +102,7 @@ const CardB = ({
                       }}
                     >
                       <p className={styles.title}>
-                        {locale === "en" ? parse(eraen) : parse(era)}
+                        {parse(locale === "ja" ? era : getLocalizedField(item, "era", locale) || eraen || era)}
                       </p>
                     </div>
                   </figure>

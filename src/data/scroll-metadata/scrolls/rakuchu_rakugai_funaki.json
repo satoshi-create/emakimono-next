@@ -729,5 +729,12 @@
   "title_ko": "국보 낙중낙외도 병풍 (후나키본)",
   "desc_ko": "도쿄국립박물관 소장의 국보 병풍화(후나키본)입니다. 6곡 1쌍의 화면에 호코지 대불전부터 니조성까지 교토 시가지의 전경과 가모강변에서 살아가는 약 2,500명의 서민 풍속을 파노라마로 담아냈습니다.",
   "era_ko": "에도 시대",
-  "type_ko": "병풍화"
+  "type_ko": "병풍화",
+  "author_ko": "이와사 마타베이 필",
+  "sourceImage_ko": "낙중낙외도 병풍 (ColBase)",
+  "era_es": "Período Edo",
+  "author_es": "Iwasa Matabei",
+  "type_es": "Biombo plegable (Byōbu)",
+  "sourceImageen": "Rakuchū-rakugai-zu Byōbu (ColBase)",
+  "sourceImage_es": "Biombo Rakuchū-rakugai-zu (ColBase)"
 }

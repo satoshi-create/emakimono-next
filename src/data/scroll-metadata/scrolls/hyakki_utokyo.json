@@ -234,5 +234,12 @@
   "title_ko": "백귀야행도 (도쿄대학본)",
   "desc_ko": "도쿄대학 종합도서관 소장의 백귀야행도입니다. 도사 유키히데의 화풍을 본떠 에도 시대에 모사한 작품으로, 기물 요괴를 포함한 백귀의 야간 행렬이 동이 트면서 흩어지는 모습을 그렸습니다.",
   "era_ko": "에도 시대",
-  "type_ko": "그림 두루마리"
+  "type_ko": "그림 두루마리",
+  "author_ko": "도사 유키히데 (가게야마 미나모토 히로미치 모사)",
+  "sourceImage_ko": "도쿄대학 디지털 아카이브 포털",
+  "era_es": "Período Edo",
+  "author_es": "Tosa Yukihide (copia de Kageyama Minamoto no Hirotō)",
+  "type_es": "Rollo ilustrado (Emakimono)",
+  "sourceImageen": "The University of Tokyo Digital Archive Portal",
+  "sourceImage_es": "Portal de Archivos Digitales de la Universidad de Tokio"
 }

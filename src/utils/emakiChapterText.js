@@ -124,7 +124,9 @@ function buildPanelRangeSuffix(textField, first, last) {
   const isZh = textField === "title_zh";
   const isEs = textField === "title_es";
   const isFr = textField === "title_fr";
+  const isKo = textField === "title_ko";
   if (first === last) {
+    if (isKo) return `（장면 ${first}）`;
     if (isJa) return `（場面 ${first}）`;
     if (isZh) return `（场面 ${first}）`;
     if (isEs) return ` (Escena ${first})`;
@@ -135,6 +137,7 @@ function buildPanelRangeSuffix(textField, first, last) {
   if (isZh) return `（场面 ${first}–${last}）`;
   if (isEs) return ` (Escenas ${first}–${last})`;
   if (isFr) return ` (Scènes ${first}–${last})`;
+  if (isKo) return `（장면 ${first}–${last}）`;
   return ` (Panels ${first}–${last})`;
 }
 
@@ -144,7 +147,7 @@ function titleAlreadyHasPanelRange(titleStr, first, last, textField) {
   const enDash = "[\u2013\\-—]";
   if (first === last) {
     const solo = new RegExp(
-      `[（(]\\s*(?:場面|场面|Panels?|Panel)\\s+${escapeForRegExp(first)}\\s*[）)]`,
+      `[（(]\\s*(?:場面|场面|장면|Panels?|Panel)\\s+${escapeForRegExp(first)}\\s*[）)]`,
       "i"
     );
     return solo.test(t);

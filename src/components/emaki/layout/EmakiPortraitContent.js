@@ -146,8 +146,8 @@ const EmakiPortraitContent = ({
                 {totalCount > 0 && (
                   <span
                     className={styles.totalLikesBadge}
-                    aria-label={locale === "en" ? "Total likes" : "いいね総計"}
-                    title={locale === "en" ? "Total likes" : "いいね総計"}
+                    aria-label={t("ui.totalLikes")}
+                    title={t("ui.totalLikes")}
                   >
                     <FontAwesomeIcon icon={faHeart} aria-hidden />
                     {totalCount.toLocaleString()}
