@@ -25,7 +25,8 @@
       "name_zh": "小野小町",
       "nameen": "Ono no Komachi",
       "name_fr": "Ono no Komachi",
-      "name_es": "Ono no Komachi"
+      "name_es": "Ono no Komachi",
+      "name_ko": "오노노 고마치"
     },
     {
       "name": "九相図",
@@ -34,7 +35,8 @@
       "name_zh": "九相图",
       "nameen": "Kusōzu",
       "name_fr": "Kusōzu",
-      "name_es": "Kusōzu"
+      "name_es": "Kusōzu",
+      "name_ko": "구상도"
     },
     {
       "name": "無常",
@@ -43,7 +45,8 @@
       "name_zh": "无常",
       "nameen": "Impermanence (Mujō)",
       "name_fr": "Impermanence (Mujō)",
-      "name_es": "Impermanencia (Mujō)"
+      "name_es": "Impermanencia (Mujō)",
+      "name_ko": "무상"
     },
     {
       "name": "仏教",
@@ -52,7 +55,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     },
     {
       "name": "死生観",
@@ -61,7 +65,8 @@
       "name_zh": "生死观",
       "nameen": "Views of Life and Death",
       "name_fr": "Conceptions de la vie et de la mort",
-      "name_es": "Visiones de la vida y la muerte"
+      "name_es": "Visiones de la vida y la muerte",
+      "name_ko": "사생관"
     }
   ],
   "kotobagaki": true,
@@ -286,5 +291,10 @@
   "sourceImage_fr": "Kusōzu : la mort d'une dame noble et la décomposition de son corps. Aquarelles (Wikimedia Commons / Wellcome Collection)",
   "sourceAuthor_fr": "Wellcome Collection",
   "title_es": "Kusōzu: La muerte y descomposición de una dama noble (Wellcome Collection)",
-  "desc_es": "Serie de kusōzu del siglo XVIII (c. 1700–1799) inspirada en la poetisa Ono no Komachi, que representa en delicada acuarela la muerte de una dama noble y la descomposición de su cuerpo a través de nueve etapas. Conservada en la Wellcome Collection de Londres."
+  "desc_es": "Serie de kusōzu del siglo XVIII (c. 1700–1799) inspirada en la poetisa Ono no Komachi, que representa en delicada acuarela la muerte de una dama noble y la descomposición de su cuerpo a través de nueve etapas. Conservada en la Wellcome Collection de Londres.",
+  "title_ko": "귀부인 구상도 (웰컴 컬렉션)",
+  "desc_ko": "18세기에 제작된 구상도 연작으로, 시인 오노노 고마치를 모델로 하여 귀부인의 죽음과 시신이 아홉 단계로 부패해 가는 과정을 섬세한 수채화로 묘사했습니다. 런던 웰컴 컬렉션 소장.",
+  "era_ko": "에도 시대",
+  "type_ko": "그림 두루마리",
+  "author_ko": "작자 미상"
 }

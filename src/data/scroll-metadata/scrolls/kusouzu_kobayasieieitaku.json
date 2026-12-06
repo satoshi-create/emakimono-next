@@ -52,7 +52,8 @@
       "name_zh": "无常",
       "nameen": "Impermanence (Mujō)",
       "name_fr": "Impermanence (Mujō)",
-      "name_es": "Impermanencia (Mujō)"
+      "name_es": "Impermanencia (Mujō)",
+      "name_ko": "무상"
     },
     {
       "name": "仏教",
@@ -61,7 +62,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     },
     {
       "name": "死生観",
@@ -70,7 +72,8 @@
       "name_zh": "生死观",
       "nameen": "Views of Life and Death",
       "name_fr": "Conceptions de la vie et de la mort",
-      "name_es": "Visiones de la vida y la muerte"
+      "name_es": "Visiones de la vida y la muerte",
+      "name_ko": "사생관"
     },
     {
       "name": "解剖学",
@@ -79,7 +82,8 @@
       "name_zh": "解剖学",
       "nameen": "Anatomy",
       "name_fr": "Anatomie",
-      "name_es": "Anatomía"
+      "name_es": "Anatomía",
+      "name_ko": "해부학"
     }
   ],
   "kotobagaki": true,
@@ -273,5 +277,10 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Kusōzu (The British Museum)",
   "title_es": "Kusōzu (Nueve Etapas de la Descomposición, por Kobayashi Eitaku)",
-  "desc_es": "Un singular kusōzu (nueve etapas de la descomposición) obra del artista de ukiyo-e de la era Meiji Kobayashi Eitaku. A diferencia de los kusōzu tradicionales protagonizados por bellezas legendarias, este rollo toma como modelo a una cortesana de la época moderna y ofrece una representación cruda y realista de la descomposición corporal. Desplázate horizontalmente por las nueve etapas."
+  "desc_es": "Un singular kusōzu (nueve etapas de la descomposición) obra del artista de ukiyo-e de la era Meiji Kobayashi Eitaku. A diferencia de los kusōzu tradicionales protagonizados por bellezas legendarias, este rollo toma como modelo a una cortesana de la época moderna y ofrece una representación cruda y realista de la descomposición corporal. Desplázate horizontalmente por las nueve etapas.",
+  "title_ko": "구상도 (고바야시 에이타쿠)",
+  "desc_ko": "메이지 시대의 우키요에 화가 고바야시 에이타쿠가 그린 독창적인 구상도입니다. 고전 속 절세미인 대신 근대의 여성을 모델로 삼아, 사후 육신이 부패해 가는 과정을 사실적이고 강렬한 필치로 그려냈습니다.",
+  "era_ko": "메이지 시대",
+  "type_ko": "그림 두루마리",
+  "author_ko": "고바야시 에이타쿠"
 }

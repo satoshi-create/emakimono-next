@@ -22,31 +22,46 @@
       "name": "付喪神",
       "id": "tsukumogami",
       "slug": "tsukumogami",
-      "name_zh": "付丧神"
+      "name_zh": "付丧神",
+      "nameen": "Tsukumogami",
+      "name_fr": "Tsukumogami",
+      "name_es": "Tsukumogami"
     },
     {
       "name": "妖怪",
       "id": "yokai",
       "slug": "yokai",
-      "name_zh": "妖怪"
+      "name_zh": "妖怪",
+      "nameen": "Yōkai",
+      "name_fr": "Yōkai",
+      "name_es": "Yōkai"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "御伽草子",
       "id": "otogizoshi",
       "slug": "otogizoshi",
-      "name_zh": "御伽草子"
+      "name_zh": "御伽草子",
+      "nameen": "Otogi-zōshi",
+      "name_fr": "Otogi-zōshi",
+      "name_es": "Otogi-zōshi"
     },
     {
       "name": "絵巻",
       "id": "emaki",
       "slug": "emaki",
-      "name_zh": "绘卷"
+      "name_zh": "绘卷",
+      "nameen": "Emaki (Picture Scrolls)",
+      "name_fr": "Emaki (rouleaux peints)",
+      "name_es": "Emaki (rollos ilustrados)"
     }
   ],
   "kotobagaki": true,
@@ -449,5 +464,7 @@
   "era_fr": "Muromachi",
   "type_fr": "Emaki",
   "sourceImage_fr": "Tsukumogami Emaki (Bibliothèque nationale de la Diète)",
-  "sourceAuthor_fr": "Bibliothèque nationale de la Diète du Japon"
+  "sourceAuthor_fr": "Bibliothèque nationale de la Diète du Japon",
+  "title_es": "Tsukumogami Emaki (Rollo ilustrado de los espíritus de los objetos)",
+  "desc_es": "Tsukumogami Emaki (Biblioteca Nacional de la Dieta de Japón). Utensilios domésticos desechados durante la limpieza de fin de año (susuharai) se transforman en espíritus tsukumogami; tras arrepentirse, emprenden la práctica budista y alcanzan la iluminación."
 }

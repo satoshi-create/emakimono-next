@@ -19,7 +19,9 @@
     "title_fr": "Le noble cheval",
     "desc_fr": "Ce deuxième rouleau se présente comme un bestiaire illustré passant chaque animal en revue. Symbole de puissance militaire et indispensable aux rites, le cheval était élevé dans les haras impériaux et passionnait l'aristocratie de Heian.",
     "title_es": "El noble caballo",
-    "desc_es": "Este volumen de Chōjū-jinbutsu-giga funciona como una enciclopedia ilustrada de animales, presentando cada criatura por turno. El caballo simbolizaba el poder militar y era indispensable en ritos y ceremonias. En el período Heian los caballos se criaban en pastos imperiales, y la pasión aristocrática por ellos se manifestaba en eventos como las carreras de caballos."
+    "desc_es": "Este volumen de Chōjū-jinbutsu-giga funciona como una enciclopedia ilustrada de animales, presentando cada criatura por turno. El caballo simbolizaba el poder militar y era indispensable en ritos y ceremonias. En el período Heian los caballos se criaban en pastos imperiales, y la pasión aristocrática por ellos se manifestaba en eventos como las carreras de caballos.",
+    "title_ko": "위풍당당한 준마",
+    "desc_ko": "조수인물희화 을권은 동물 도감처럼 다양한 생물을 차례로 소개합니다. 말은 무력의 상징이자 제례에 필수적인 동물이었으며, 헤이안 시대에는 칙지 목장에서 사육되어 경마 등의 행사로 귀족들의 사랑을 받았습니다."
   },
   {
     "chapter": "2",
@@ -41,7 +43,9 @@
     "title_fr": "Le bœuf sacré",
     "desc_fr": "Animal de trait essentiel pour l'agriculture et les chars de la noblesse, le bœuf est dessiné d'un contour puissant qui exprime sa force intérieure, alliant observation naturaliste et résonances mythiques.",
     "title_es": "El buey sagrado",
-    "desc_es": "El buey era un animal de trabajo esencial para la agricultura y el transporte, y también tiraba de los carruajes de la aristocracia. Todos los animales de este rollo están trazados con contornos audaces que transmiten fuerza interior. El buey combina una observación minuciosa con estratos de asociaciones míticas y religiosas."
+    "desc_es": "El buey era un animal de trabajo esencial para la agricultura y el transporte, y también tiraba de los carruajes de la aristocracia. Todos los animales de este rollo están trazados con contornos audaces que transmiten fuerza interior. El buey combina una observación minuciosa con estratos de asociaciones míticas y religiosas.",
+    "title_ko": "신성한 소",
+    "desc_ko": "소는 농경과 운반에 필수적인 가축이자 귀족들이 타는 우차를 끄는 동물이었습니다. 힘찬 윤곽선으로 내면의 저력을 담아내며, 사실적 관찰과 신화·종교적 상징성이 어우러져 있습니다."
   },
   {
     "chapter": "3",
@@ -62,7 +66,9 @@
     "title_fr": "Le faucon impérial",
     "desc_fr": "Prisé depuis l'Antiquité pour la fauconnerie aristocratique, le faucon est croqué avec une précision remarquable dans le rendu de ses serres acérées et de son bec recourbé.",
     "title_es": "El halcón imperial",
-    "desc_es": "Los halcones fueron apreciados durante mucho tiempo para la caza, y la cetrería aristocrática combinaba destreza marcial y recreación. El pico ganchudo y las garras afiladas están plasmados con precisa observación de aves reales. El arte de adiestrar halcones fue transmitido por cetreros especialistas durante el período medieval."
+    "desc_es": "Los halcones fueron apreciados durante mucho tiempo para la caza, y la cetrería aristocrática combinaba destreza marcial y recreación. El pico ganchudo y las garras afiladas están plasmados con precisa observación de aves reales. El arte de adiestrar halcones fue transmitido por cetreros especialistas durante el período medieval.",
+    "title_ko": "매사냥의 명수, 매",
+    "desc_ko": "매는 예로부터 사냥에 귀하게 쓰였으며, 귀족들의 매사냥은 무예와 오락을 겸한 문화였습니다. 갈고리 모양의 부리와 날카로운 발톱이 실제 맹금류에 대한 정확한 관찰을 바탕으로 묘사되었습니다."
   },
   {
     "chapter": "4",
@@ -84,7 +90,9 @@
     "title_fr": "Le chien fidèle",
     "desc_fr": "Utilisé pour la chasse et la garde dans la société nobiliaire de Heian tout en étant un compagnon familier, ce chien conjugue la vivacité du limier et la douceur de l'animal domestique.",
     "title_es": "El sabueso leal",
-    "desc_es": "En la sociedad aristocrática de Heian los perros servían para la caza y la guardia, siendo además animales domésticos familiares. Este sabueso combina la agudeza de un compañero de caza con la mansedumbre de una mascota. La representación animal del rollo se sitúa en la intersección entre el realismo y la tipología, un foco de interés académico."
+    "desc_es": "En la sociedad aristocrática de Heian los perros servían para la caza y la guardia, siendo además animales domésticos familiares. Este sabueso combina la agudeza de un compañero de caza con la mansedumbre de una mascota. La representación animal del rollo se sitúa en la intersección entre el realismo y la tipología, un foco de interés académico.",
+    "title_ko": "충직한 사냥개",
+    "desc_ko": "헤이안 귀족 사회에서 개는 사냥과 경비를 맡는 동시에 친숙한 반려동물이었습니다. 사냥 파트너로서의 날렵함과 온순한 표정이 함께 담겨 있어 사실성과 유형화가 교차하는 이 작품의 특징을 잘 보여줍니다."
   },
   {
     "chapter": "5",
@@ -106,7 +114,9 @@
     "title_fr": "Le coq annonciateur de l'aube",
     "desc_fr": "Gardien du temps saluant le lever du jour, le coq symbolisait aussi la diligence dans la tradition classique et marquait la fin de la nuit lors des cérémonies de la cour.",
     "title_es": "El gallo anunciador del alba",
-    "desc_es": "El gallo era venerado como guardián del tiempo, anunciando el amanecer con su canto. En la tradición china se decía que los sabios afilaban sus espadas al canto del gallo, convirtiendo al ave en símbolo de diligencia. Durante las ceremonias de Heian el canto del gallo también señalaba el fin de la noche."
+    "desc_es": "El gallo era venerado como guardián del tiempo, anunciando el amanecer con su canto. En la tradición china se decía que los sabios afilaban sus espadas al canto del gallo, convirtiendo al ave en símbolo de diligencia. Durante las ceremonias de Heian el canto del gallo también señalaba el fin de la noche.",
+    "title_ko": "새벽을 알리는 수탉",
+    "desc_ko": "수탉은 울음소리로 새벽을 알리는 시간의 수호자로 여겨졌습니다. 중국 고사에서는 현자가 닭 울음소리에 검을 갈았다고 하여 근면함의 상징이 되었으며, 헤이안 궁중 의례에서도 밤이 끝났음을 알리는 신호였습니다."
   },
   {
     "chapter": "6",
@@ -127,7 +137,9 @@
     "title_fr": "L'aigle majestueux et le faucon véloce",
     "desc_fr": "Présentés côte à côte, ces deux rapaces associés à la souveraineté et à l'art de la fauconnerie illustrent la démarche quasi encyclopédique de ce rouleau.",
     "title_es": "El águila majestuosa y el halcón veloz",
-    "desc_es": "El águila y el halcón, aves rapaces asociadas desde antiguo con la realeza y el poder militar, aparecen lado a lado. En la cultura de la cetrería cada una se empleaba según el tamaño de la presa y el terreno. Colocarlas juntas resalta sus diferencias y revela el carácter enciclopédico de este volumen."
+    "desc_es": "El águila y el halcón, aves rapaces asociadas desde antiguo con la realeza y el poder militar, aparecen lado a lado. En la cultura de la cetrería cada una se empleaba según el tamaño de la presa y el terreno. Colocarlas juntas resalta sus diferencias y revela el carácter enciclopédico de este volumen.",
+    "title_ko": "위엄 있는 독수리와 날렵한 송골매",
+    "desc_ko": "왕권과 무위를 상징하는 맹금류인 독수리와 매가 나란히 그려져 있습니다. 매사냥 문화에서는 사냥감의 크기와 지형에 따라 두 새를 구분해 사용했으며, 나란히 배치함으로써 형태적 차이를 부각했습니다."
   },
   {
     "chapter": "7",
@@ -149,7 +161,9 @@
     "title_fr": "Genbu, la Tortue noire gardienne du Nord",
     "desc_fr": "L'un des Quatre Gardiens cardinaux de la cosmologie chinoise, figuré sous l'aspect d'une tortue enlacée par un serpent, intégré au Japon dans l'onmyōdō et la géomancie des capitales.",
     "title_es": "Genbu: La Tortuga Negra del Norte",
-    "desc_es": "Genbu, uno de los Cuatro Guardianes de la cosmología china, protege el norte y se representa como una tortuga entrelazada con una serpiente. En Japón fue adoptado en el onmyōdō y el diseño urbano como figura clave para adivinar los auspicios de las direcciones. Su presencia muestra cómo el rollo mezcla animales observados con bestias míticas."
+    "desc_es": "Genbu, uno de los Cuatro Guardianes de la cosmología china, protege el norte y se representa como una tortuga entrelazada con una serpiente. En Japón fue adoptado en el onmyōdō y el diseño urbano como figura clave para adivinar los auspicios de las direcciones. Su presencia muestra cómo el rollo mezcla animales observados con bestias míticas.",
+    "title_ko": "북방의 수호신 현무",
+    "desc_ko": "사신(四神) 중 북방을 수호하는 현무로, 거북과 뱀이 서로 휘감은 모습으로 그려졌습니다. 일본에서는 음양도와 도시 설계에서 방위의 길흉을 점치는 중요한 존재로 수용되었으며, 실존 동물과 상상의 영수가 공존하는 이 권의 구성을 보여줍니다."
   },
   {
     "chapter": "8",
@@ -170,7 +184,9 @@
     "title_fr": "Le kirin, animal fabuleux annonciateur de prospérité",
     "desc_fr": "Créature mythique apparaissant sous le règne des souverains vertueux pour annoncer la paix universelle, dotée d'une corne unique, d'un corps de cerf et d'une queue de bœuf.",
     "title_es": "Kirin: El divino heraldo de la prosperidad",
-    "desc_es": "El kirin, bestia mítica de la leyenda china, aparece según la tradición durante el reinado de gobernantes virtuosos anunciando la paz en el reino. Posee un solo cuerno, cuerpo similar al de un ciervo y cola bovina. Creído portador de buenos augurios ante el nacimiento de sabios, simboliza paz y prosperidad y aparece con frecuencia en la pintura de Asia oriental."
+    "desc_es": "El kirin, bestia mítica de la leyenda china, aparece según la tradición durante el reinado de gobernantes virtuosos anunciando la paz en el reino. Posee un solo cuerno, cuerpo similar al de un ciervo y cola bovina. Creído portador de buenos augurios ante el nacimiento de sabios, simboliza paz y prosperidad y aparece con frecuencia en la pintura de Asia oriental.",
+    "title_ko": "태평성대의 징조 기린",
+    "desc_ko": "중국 전설 속 영수인 기린은 어진 군주가 다스릴 때 나타나 세상의 평화를 알린다고 전해집니다. 외뿔과 사슴의 몸, 소의 꼬리를 지녔으며 성인의 탄생과 함께 나타나는 길조로 동아시아 회화에 자주 등장합니다."
   },
   {
     "chapter": "9",
@@ -192,7 +208,9 @@
     "title_fr": "Le léopard agile",
     "desc_fr": "Inconnu à l'état sauvage au Japon mais célèbre à travers les peintures et objets venus des dynasties Tang et Song, ce léopard mêle motifs importés et imagination de l'artiste.",
     "title_es": "El ágil leopardo",
-    "desc_es": "Los leopardos no habitaban en Japón, pero eran conocidos a través de objetos y pinturas continentales. Los motivos de leopardo aparecían en armas y ornamentos bajo la influencia de la iconografía Tang y Song. Es probable que este leopardo fuera dibujado de imaginación más que por observación directa, mezclando rasgos reales e imaginarios."
+    "desc_es": "Los leopardos no habitaban en Japón, pero eran conocidos a través de objetos y pinturas continentales. Los motivos de leopardo aparecían en armas y ornamentos bajo la influencia de la iconografía Tang y Song. Es probable que este leopardo fuera dibujado de imaginación más que por observación directa, mezclando rasgos reales e imaginarios.",
+    "title_ko": "민첩한 표범",
+    "desc_ko": "표범은 일본에 서식하지 않았으나 대륙에서 건너온 공예품과 회화를 통해 알려졌습니다. 당·송 회화의 영향으로 무기와 장식품에도 표범 무늬가 쓰였으며, 이 그림 역시 직접 관찰보다 상상과 도상을 결합해 그린 것입니다."
   },
   {
     "chapter": "10",
@@ -214,7 +232,9 @@
     "title_fr": "Le bouquetin des montagnes",
     "desc_fr": "Dressé sur un escarpement rocheux avec ses cornes torsadées et ses sabots assurés, le bouquetin incarnait l'audace et passait pour un messager des divinités des montagnes.",
     "title_es": "La cabra montés",
-    "desc_es": "Una cabra montés se alza sobre un risco rocoso; sus cuernos retorcidos y patas firmes la identifican como criatura de las alturas. Las cabras eran admiradas por cruzar acantilados escarpados con facilidad y a veces se las consideraba mensajeras de los dioses de la montaña en el culto montañés chino. El trazo de cuernos y pezuñas refleja verdadera fascinación por su agilidad."
+    "desc_es": "Una cabra montés se alza sobre un risco rocoso; sus cuernos retorcidos y patas firmes la identifican como criatura de las alturas. Las cabras eran admiradas por cruzar acantilados escarpados con facilidad y a veces se las consideraba mensajeras de los dioses de la montaña en el culto montañés chino. El trazo de cuernos y pezuñas refleja verdadera fascinación por su agilidad.",
+    "title_ko": "바위산의 산양",
+    "desc_ko": "가파른 바위 위에 선 산양의 뒤틀린 뿔과 튼튼한 다리가 고산 동물의 특징을 잘 드러냅니다. 험준한 절벽을 자유자재로 오르는 모습 때문에 산악 신앙에서는 산신의 사자로 여겨지기도 했습니다."
   },
   {
     "chapter": "11",
@@ -236,7 +256,9 @@
     "title_fr": "Le tigre redoutable",
     "desc_fr": "Connu au Japon par les peintures continentales et gardien de l'Ouest dans le feng shui (Tigre blanc), ce tigre s'inspire des modèles picturaux de style Tang.",
     "title_es": "El formidable tigre",
-    "desc_es": "Al igual que el leopardo, el tigre era conocido en Japón mediante pinturas y relatos continentales. En el feng shui custodia el oeste como el Tigre Blanco y servía como símbolo de fuerza marcial. Este tigre probablemente se basó en modelos de estilo Tang más que en la observación directa."
+    "desc_es": "Al igual que el leopardo, el tigre era conocido en Japón mediante pinturas y relatos continentales. En el feng shui custodia el oeste como el Tigre Blanco y servía como símbolo de fuerza marcial. Este tigre probablemente se basó en modelos de estilo Tang más que en la observación directa.",
+    "title_ko": "맹렬한 호랑이",
+    "desc_ko": "표범과 마찬가지로 호랑이 역시 대륙의 회화와 전승을 통해 일본에 전해졌습니다. 풍수에서는 백호로서 서방을 수호하며 무용의 상징으로 여겨졌고, 당나라 양식의 회화 본보기를 바탕으로 그려진 것으로 보입니다."
   },
   {
     "chapter": "12",
@@ -258,7 +280,9 @@
     "title_fr": "Le lion gardien",
     "desc_fr": "Introduit au Japon par les lions de pierre gardant palais et temples chinois, le lion devint un protecteur contre les influences néfastes, perpétué dans les danses rituelles shishimai.",
     "title_es": "El león guardián",
-    "desc_es": "El león llegó a Japón a través de imágenes como los leones de piedra que custodiaban palacios y templos chinos, convirtiéndose en una bestia protectora que ahuyenta el mal. La danza del león pervive hoy en festivales, mostrando cuán profundamente arraigó su imagen en la fe y las artes escénicas. Este león sigue la iconografía establecida más que la observación directa."
+    "desc_es": "El león llegó a Japón a través de imágenes como los leones de piedra que custodiaban palacios y templos chinos, convirtiéndose en una bestia protectora que ahuyenta el mal. La danza del león pervive hoy en festivales, mostrando cuán profundamente arraigó su imagen en la fe y las artes escénicas. Este león sigue la iconografía establecida más que la observación directa.",
+    "title_ko": "벽사의 수호수 사자",
+    "desc_ko": "사자는 중국 궁궐과 사찰을 지키는 석사자 도상 등을 통해 일본에 전해져 악귀를 물리치는 수호수가 되었습니다. 오늘날 축제에서도 사자춤으로 이어질 만큼 신앙과 예능 속에 깊이 뿌리내렸습니다."
   },
   {
     "chapter": "13",
@@ -279,7 +303,9 @@
     "title_fr": "Seiryū, le Dragon azur de l'Est",
     "desc_fr": "Gardien de l'Orient et du printemps parmi les Quatre Animaux cardinaux, lié aux divinités des eaux et de la pluie ainsi qu'à l'autorité impériale.",
     "title_es": "Seiryū: El Dragón Azur del Este",
-    "desc_es": "El Dragón Azur es uno de los Cuatro Guardianes, regente del este y de la estación primaveral. Los dragones estaban vinculados a las deidades del agua como portadores de lluvia y servían como símbolos de autoridad imperial. En el rollo el cuerpo sinuoso, los cuernos y los bigotes del dragón transmiten la dignidad de una bestia divina."
+    "desc_es": "El Dragón Azur es uno de los Cuatro Guardianes, regente del este y de la estación primaveral. Los dragones estaban vinculados a las deidades del agua como portadores de lluvia y servían como símbolos de autoridad imperial. En el rollo el cuerpo sinuoso, los cuernos y los bigotes del dragón transmiten la dignidad de una bestia divina.",
+    "title_ko": "동방의 수호신 청룡",
+    "desc_ko": "사신 중 동방과 봄을 관장하는 청룡입니다. 용은 비를 내리는 수신(水神)이자 제왕 권위의 상징으로 숭배되었으며, 구불구불 역동적인 몸체와 뿔, 수염이 신수로서의 위엄을 전합니다."
   },
   {
     "chapter": "14",
@@ -301,7 +327,9 @@
     "title_fr": "L'éléphant de sagesse",
     "desc_fr": "Monture du bodhisattva Samantabhadra (Fugen) dans l'iconographie bouddhique venue d'Inde et de Chine, symbole de sagesse et de compassion peint sans modèle vivant.",
     "title_es": "El sabio elefante",
-    "desc_es": "Los elefantes, casi desconocidos en Japón, fueron conocidos mediante el arte budista de la India y China. Como montura del bodhisattva Fugen (Samantabhadra), el elefante se convirtió en símbolo de sabiduría y compasión. Los rasgos dibujados sin acceso a un ejemplar vivo confieren a este elefante un carácter singularmente encantador."
+    "desc_es": "Los elefantes, casi desconocidos en Japón, fueron conocidos mediante el arte budista de la India y China. Como montura del bodhisattva Fugen (Samantabhadra), el elefante se convirtió en símbolo de sabiduría y compasión. Los rasgos dibujados sin acceso a un ejemplar vivo confieren a este elefante un carácter singularmente encantador.",
+    "title_ko": "지혜로운 코끼리",
+    "desc_ko": "일본에는 서식하지 않던 코끼리는 인도와 중국의 불교 미술을 통해 알려졌습니다. 보현보살이 타는 영수로서 지혜와 자비의 상징이 되었으며, 실물을 보지 못한 채 그린 독특한 생김새가 오히려 정겨운 매력을 줍니다."
   },
   {
     "chapter": "15",
@@ -323,6 +351,8 @@
     "title_fr": "Le baku, créature fantastique dévoreuse de cauchemars",
     "desc_fr": "Animal légendaire de la tradition chinoise réputé dévorer les mauvais rêves, dont la silhouette hybride d'éléphant et de rhinocéros flotte entre songe et réalité.",
     "title_es": "Baku: El místico devorador de pesadillas",
-    "desc_es": "El baku es una bestia legendaria de la tradición china de la que se cree que devora las pesadillas. En el período Edo, quienes tenían malos sueños recitaban un conjuro pidiendo al baku que los comiera, y la criatura aparecía en estampas de almohada. Su forma imaginaria, mezcla de elefante y rinoceronte, parece flotar entre el sueño y la realidad."
+    "desc_es": "El baku es una bestia legendaria de la tradición china de la que se cree que devora las pesadillas. En el período Edo, quienes tenían malos sueños recitaban un conjuro pidiendo al baku que los comiera, y la criatura aparecía en estampas de almohada. Su forma imaginaria, mezcla de elefante y rinoceronte, parece flotar entre el sueño y la realidad.",
+    "title_ko": "악몽을 삼키는 영수 맥(獏)",
+    "desc_ko": "맥은 악몽을 먹고 산다고 전해지는 중국 전설 속 영수입니다. 에도 시대에는 나쁜 꿈을 꾸면 맥에게 먹어달라고 주문을 외웠으며 베개 그림에도 그려졌습니다. 코끼리와 코뿔소를 합친 듯한 상상의 모습이 꿈과 현실의 경계를 넘나듭니다."
   }
 ]

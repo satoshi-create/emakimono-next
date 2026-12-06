@@ -22,25 +22,37 @@
       "name": "地獄",
       "id": "jigoku",
       "slug": "jigoku",
-      "name_zh": "地狱"
+      "name_zh": "地狱",
+      "nameen": "Hell (Jigoku)",
+      "name_fr": "Enfer (Jigoku)",
+      "name_es": "Infierno (Jigoku)"
     },
     {
       "name": "地獄草紙",
       "id": "jigokusoushi",
       "slug": "jigokusoushi",
-      "name_zh": "地狱草纸"
+      "name_zh": "地狱草纸",
+      "nameen": "Hell Scrolls (Jigokusōshi)",
+      "name_fr": "Rouleaux des enfers (Jigokusōshi)",
+      "name_es": "Rollos de los infiernos (Jigokusōshi)"
     },
     {
       "name": "沙門地獄",
       "id": "shamon-jigoku",
       "slug": "shamon-jigoku",
-      "name_zh": "沙门地狱"
+      "name_zh": "沙门地狱",
+      "nameen": "Hell of Corrupt Monks",
+      "name_fr": "Enfer des moines corrompus",
+      "name_es": "Infierno de los monjes corruptos"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": true,
@@ -108,5 +120,7 @@
   "desc_fr": "Fragment du Shamon Jigoku-zōshi (version A de la famille Masuda, ancienne collection de Masuda Don'ō), illustrant d'après le Sūtra Batō-rasetsu-kyō les enfers réservés aux moines ayant enfreint la Loi bouddhique.",
   "era_fr": "Heian",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Jigoku-zōshi (ColBase)"
+  "sourceImage_fr": "Jigoku-zōshi (ColBase)",
+  "title_es": "Jigoku-zōshi (Rollo de los Infiernos, versión Masuda A)",
+  "desc_es": "Fragmento de la versión A de la familia Masuda (Shamon Jigoku-zōshi), anteriormente en la colección de Takashi Masuda, que representa los infiernos destinados a los monjes que infringieron los preceptos budistas."
 }

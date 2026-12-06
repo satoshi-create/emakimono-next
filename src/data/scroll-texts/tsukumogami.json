@@ -12,7 +12,9 @@
     "title_fr": "L'Onmyō Zakki et l'origine des tsukumogami",
     "desc_fr": "Selon l'Onmyō Zakki, les ustensiles ayant atteint cent ans d'âge reçoivent une âme et troublent l'esprit des hommes : ce sont les tsukumogami.<br><br>Dans la capitale, la coutume du grand nettoyage de fin d'année (susuharai) consistait à jeter les vieux objets dans les ruelles afin de conjurer leurs méfaits. Le récit s'ouvre sur ce qui advint en marge de cet usage.",
     "title_es": "El origen de los tsukumogami",
-    "desc_es": "Según el Onmyō Zakki, los objetos que han perdurado cien años adquieren alma e inquietan el corazón humano: reciben el nombre de tsukumogami.<br><br>En la capital, la gente arroja viejos utensilios a los callejones durante la limpieza de hollín de Año Nuevo (susuharai), una costumbre destinada a conjurar las calamidades de los tsukumogami. El relato comienza con lo sucedido tras esa práctica."
+    "desc_es": "Según el Onmyō Zakki, los objetos que han perdurado cien años adquieren alma e inquietan el corazón humano: reciben el nombre de tsukumogami.<br><br>En la capital, la gente arroja viejos utensilios a los callejones durante la limpieza de hollín de Año Nuevo (susuharai), una costumbre destinada a conjurar las calamidades de los tsukumogami. El relato comienza con lo sucedido tras esa práctica.",
+    "title_ko": "츠쿠모가미의 유래",
+    "desc_ko": "《음양잡기》에 따르면 백 년을 묵은 기물은 영혼을 얻어 사람의 마음을 홀리는데, 이를 츠쿠모가미라 부릅니다. 수도의 사람들이 연말 대청소(스스하라이) 때 낡은 도구를 길가에 버리는 풍속에서 이야기가 시작됩니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Les vieux ustensiles complotent leur vengeance contre les humains",
     "desc_fr": "À l'ère Kōhō, les ustensiles abandonnés lors du susuharai se réunissent et exhalent leur rancœur d'avoir été jetés au bord des chemins sans gratitude après de longues années de service. Tandis qu'ils préparent leur vengeance, le chapelet moine Ichiren Nyūdō les exhorte à rendre le bien pour le mal, mais il est aussitôt roué de coups par le pilon Aratarō.<br><br>Le conseil se poursuit et Maître Kobun enseigne que s'ils renoncent à leur vie la nuit de Setsubun, au basculement du yin et du yang, le dieu de la Création les métamorphosera en esprits.",
     "title_es": "Los utensilios traman venganza contra los humanos",
-    "desc_es": "En la era Kōhō, los utensilios desechados se reúnen y comparten su rencor por haber sido abandonados tras años de servicio. Mientras planean su venganza, el monje rosario Ichiren Nyūdō los exhorta a devolver bien por mal, pero es derribado a golpes por Aratarō, armado con un garrote.<br><br>Su consejo prosigue: el maestro Kobun enseña que si ponen fin a sus vidas en Setsubun, cuando el yin y el yang se invierten, el dios de la creación los transformará en espíritus."
+    "desc_es": "En la era Kōhō, los utensilios desechados se reúnen y comparten su rencor por haber sido abandonados tras años de servicio. Mientras planean su venganza, el monje rosario Ichiren Nyūdō los exhorta a devolver bien por mal, pero es derribado a golpes por Aratarō, armado con un garrote.<br><br>Su consejo prosigue: el maestro Kobun enseña que si ponen fin a sus vidas en Setsubun, cuando el yin y el yang se invierten, el dios de la creación los transformará en espíritus.",
+    "title_ko": "인간에게 복수를 꾀하는 도구들",
+    "desc_ko": "고호 연간에 버려진 기물들이 모여 오랜 세월 봉사한 뒤 버려진 원한을 토로하며 복수를 모의합니다. 염주 승려 이치렌 입도가 원수를 은혜로 갚으라 타이르지만 몽둥이 아라타로에게 매를 맞고, 고분 선생의 가르침에 따라 절분에 조화신에게 몸을 맡겨 요괴가 되기로 결의합니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Le poème waka d'Ichiren et la grande métamorphose de Setsubun",
     "desc_fr": "Battu, Ichiren Nyūdō brûle d'abord de riposter, mais retenu par ses disciples, il apaise son cœur en composant un poème waka.<br><br>Vient enfin la nuit de Setsubun : suivant l'enseignement de Maître Kobun, les vieux objets mettent fin à leur existence et s'en remettent au dieu de la Création, renaissant sous l'apparence d'hommes, de femmes, de vieillards, de démons et de bêtes fantastiques.",
     "title_es": "El poema waka de Ichiren y la transformación de Setsubun",
-    "desc_es": "Golpeado, Ichiren ansía venganza, pero sus discípulos lo contienen y logra calmarse componiendo un poema waka.<br><br>Llega entonces la noche de Setsubun. Siguiendo la enseñanza del maestro Kobun, los utensilios entregan sus vidas y se confían al dios de la creación, transformándose en toda clase de yōkai: hombres y mujeres, jóvenes y ancianos, demonios y bestias."
+    "desc_es": "Golpeado, Ichiren ansía venganza, pero sus discípulos lo contienen y logra calmarse componiendo un poema waka.<br><br>Llega entonces la noche de Setsubun. Siguiendo la enseñanza del maestro Kobun, los utensilios entregan sus vidas y se confían al dios de la creación, transformándose en toda clase de yōkai: hombres y mujeres, jóvenes y ancianos, demonios y bestias.",
+    "title_ko": "이치렌의 와카와 절분의 변신",
+    "desc_ko": "매를 맞은 이치렌은 분노를 억누르고 와카를 읊으며 마음을 가라앉힙니다. 이윽고 절분 밤이 되자 기물들은 고분 선생의 가르침대로 목숨을 버리고 조화신의 힘에 의탁해 남녀노소와 도깨비·짐승 등 온갖 요괴로 변신합니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Les méfaits depuis le mont Funaoka et les festins nocturnes",
     "desc_fr": "Établissant leur repaire au fond du mont Funaoka près de la capitale, les yōkai surgissent en ville pour assaillir hommes et bétail afin d'assouvir leur vengeance. Impuissants face à ces créatures invisibles, les habitants ne peuvent qu'implorer les dieux et les bouddhas.<br><br>Enivrés par leurs succès, les esprits multiplient les banquets, les danses et les réjouissances après chaque raid.",
     "title_es": "La guarida del monte Funaoka y los festines",
-    "desc_es": "Los yōkai establecen su guarida en lo profundo del monte Funaoka, cerca de la capital, atacan a personas y ganado y desahogan el rencor de haber sido desechados. La gente no puede combatir contra monstruos invisibles y solo puede rogar a dioses y budas.<br><br>Por su parte, los yōkai celebran banquetes, danzan y se divierten tras cada incursión en la capital, volviéndose cada vez más arrogantes."
+    "desc_es": "Los yōkai establecen su guarida en lo profundo del monte Funaoka, cerca de la capital, atacan a personas y ganado y desahogan el rencor de haber sido desechados. La gente no puede combatir contra monstruos invisibles y solo puede rogar a dioses y budas.<br><br>Por su parte, los yōkai celebran banquetes, danzan y se divierten tras cada incursión en la capital, volviéndose cada vez más arrogantes.",
+    "title_ko": "후나오카산의 소굴과 주연",
+    "desc_ko": "요괴들은 수도 근처 후나오카산 깊숙한 곳에 거처를 정하고 사람과 가축을 습격하며 버려진 원한을 풉니다. 보이지 않는 요괴에 맞설 수 없는 사람들은 신불께 기도할 뿐이었고, 요괴들은 연회를 열고 춤추며 날마다 기세를 높여갑니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Poèmes waka et rites de la divinité Henge Daimyōjin",
     "desc_fr": "Au cœur du banquet, les yōkai composent des poèmes waka sur le thème des « fleurs », célébrant leur métamorphose accomplie à l'aube du printemps.<br><br>Estimant qu'ils ne vaudraient pas mieux que du bois ou de la pierre insensibles s'ils ne vénéraient pas le dieu de la Création, ils érigent au mont Funaoka un sanctuaire dédié à Henge Daimyōjin et instituent prêtres et danseurs de kagura pour célébrer les rites matin et soir.",
     "title_es": "Poemas waka y ritos de Henge Daimyōjin",
-    "desc_es": "En mitad del banquete, los yōkai componen poemas waka sobre el tema de las «flores», poniendo en verso su transformación de Setsubun.<br><br>Alguien sostiene que sin consagrar un santuario al dios de la creación no son mejores que madera y piedra carentes de mente, de modo que dedican un templo a Henge Daimyōjin en el monte Funaoka, nombran sacerdotes e intérpretes de kagura y celebran ritos matutinos y vespertinos."
+    "desc_es": "En mitad del banquete, los yōkai componen poemas waka sobre el tema de las «flores», poniendo en verso su transformación de Setsubun.<br><br>Alguien sostiene que sin consagrar un santuario al dios de la creación no son mejores que madera y piedra carentes de mente, de modo que dedican un templo a Henge Daimyōjin en el monte Funaoka, nombran sacerdotes e intérpretes de kagura y celebran ritos matutinos y vespertinos.",
+    "title_ko": "와카 연회와 헨게 대명신 제사",
+    "desc_ko": "연회 도중 요괴들은 ‘꽃’을 주제로 와카를 읊으며 변신의 기쁨을 노래합니다. 이어 조화신을 모시지 않으면 무지한 초목과 다를 바 없다며 후나오카산에 헨게 대명신을 모시고 신관과 가구라 무녀를 두어 아침저녁으로 제사를 지냅니다."
   },
   {
     "chapter": "6",
@@ -87,7 +97,9 @@
     "title_fr": "La procession sur l'avenue Ichijō et le Sonshō Darani",
     "desc_fr": "Ayant confectionné un palanquin sacré (mikoshi), les yōkai défilent au cœur de la nuit du cinquième jour du quatrième mois sur la grande avenue Ichijō, où ils croisent le cortège du régent (Kanpaku) dont les suivants s'évanouissent d'effroi.<br><br>Impassible, le régent voit jaillir de son amulette une flamme qui met en fuite toute la troupe spectrale : ce talisman renfermait en réalité le texte sacré du Sonshō Darani copié par un grand prélat.",
     "title_es": "La procesión en Ichijō y el Sonshō Darani",
-    "desc_es": "Tras construir un santuario portátil, los yōkai desfilan por la avenida Ichijō a altas horas de la noche del quinto día del cuarto mes. Se cruzan con el Canciller, que transita por la misma vía para una ceremonia extraordinaria de nombramiento; sus acompañantes se desmayan de terror.<br><br>El Canciller permanece impasible: una llama brota de su amuleto y dispersa la procesión. Más tarde se descubre que el talismán guardaba un Sonshō Darani copiado por un sumo sacerdote."
+    "desc_es": "Tras construir un santuario portátil, los yōkai desfilan por la avenida Ichijō a altas horas de la noche del quinto día del cuarto mes. Se cruzan con el Canciller, que transita por la misma vía para una ceremonia extraordinaria de nombramiento; sus acompañantes se desmayan de terror.<br><br>El Canciller permanece impasible: una llama brota de su amuleto y dispersa la procesión. Más tarde se descubre que el talismán guardaba un Sonshō Darani copiado por un sumo sacerdote.",
+    "title_ko": "이치조 거리의 행렬과 존승다라니",
+    "desc_ko": "가마를 만든 요괴들이 4월 5일 밤 이치조 거리를 행진하다 임시 임명식(지모쿠)을 마치고 돌아오던 관백 행렬과 마주칩니다. 수행원들은 공포에 기절했지만 태연자약한 관백의 부적에서 불길이 뿜어져 나와 요괴들을 흩어버렸는데, 그 부적 안에는 고승이 베낀 존승다라니가 들어 있었습니다."
   },
   {
     "chapter": "7",
@@ -102,7 +114,9 @@
     "title_fr": "Les prières rituelles du grand prélat (Sōjō)",
     "desc_fr": "Second rouleau. Le régent rapporte le prodige à l'empereur ; après divination, des offrandes sont présentées aux sanctuaires et le prélat détenteur du Sonshō Darani célèbre sur ordre impérial le grand rituel ésotérique de Sonshō au pavillon Seiryōden.<br><br>Des moines éminents entretiennent les feux rituels goma et égrènent leurs chapelets pour implorer la paix de la capitale.",
     "title_es": "El ritual del sumo sacerdote (Sōjō)",
-    "desc_es": "Segundo rollo. El Canciller informa del tumulto al emperador; la adivinación conduce a ofrendas en santuarios y plegarias en templos. El sacerdote que reconoce la llama de la noche anterior como el poder del Sonshō Darani celebra por orden imperial el gran rito de Sonshō en el pabellón Seiryōden.<br><br>Monjes virtuosos encienden fuegos rituales goma, agitan rosarios y oran por la paz de la capital."
+    "desc_es": "Segundo rollo. El Canciller informa del tumulto al emperador; la adivinación conduce a ofrendas en santuarios y plegarias en templos. El sacerdote que reconoce la llama de la noche anterior como el poder del Sonshō Darani celebra por orden imperial el gran rito de Sonshō en el pabellón Seiryōden.<br><br>Monjes virtuosos encienden fuegos rituales goma, agitan rosarios y oran por la paz de la capital.",
+    "title_ko": "승정의 존승대법 의식",
+    "desc_ko": "하권의 시작입니다. 관백이 간밤의 소동을 천황에게 아뢰자 점을 쳐 신사에 봉폐하고 사찰에서 기도를 올립니다. 불길이 존승다라니의 영험임을 알아본 고승이 칙명을 받아 세이료덴에서 존승대법을 봉행하며 수도의 평안을 기원합니다."
   },
   {
     "chapter": "8",
@@ -117,7 +131,9 @@
     "title_fr": "Apparition des jeunes gardiens de la Loi (Gohō Dōji) et soumission des yōkai",
     "desc_fr": "Au sixième jour du rituel, une lumière éclatante surgit au-dessus du palais et laisse apparaître des jeunes gardiens de la Loi en armes (Gohō Dōji), acolytes d'Acala (Fudō Myōō), qui s'élancent vers le nord pour subjuguer le mal.<br><br>Assiégeant la forteresse des yōkai, ils leur accordent la vie sauve à condition qu'ils cessent de nuire aux humains et vénèrent le Dharma ; vaincus, les esprits jurent de s'amender.",
     "title_es": "Los guardianes del Dharma someten a los yōkai",
-    "desc_es": "Al sexto día del rito, cuando el emperador se acerca al Seiryōden, aparece una luz sobre el pabellón y se manifiestan jóvenes dharmapāla armados. La luz vuela hacia el norte, interpretada como señal de que los acólitos de Fudō Myōō acuden a subyugar el mal.<br><br>Los dharmapāla llegan a la fortaleza de los yōkai, les perdonan la vida a condición de que dejen de dañar a los humanos y honren el budismo, y los derrotan; los yōkai juran enmendarse."
+    "desc_es": "Al sexto día del rito, cuando el emperador se acerca al Seiryōden, aparece una luz sobre el pabellón y se manifiestan jóvenes dharmapāla armados. La luz vuela hacia el norte, interpretada como señal de que los acólitos de Fudō Myōō acuden a subyugar el mal.<br><br>Los dharmapāla llegan a la fortaleza de los yōkai, les perdonan la vida a condición de que dejen de dañar a los humanos y honren el budismo, y los derrotan; los yōkai juran enmendarse.",
+    "title_ko": "호법동자의 요괴 항복",
+    "desc_ko": "기도 엿새째 밤, 천황이 세이료덴으로 향할 때 전각 위에 서광이 비치고 무장한 호법동자들이 모습을 드러내 북쪽 하늘로 날아갑니다. 부동명왕의 권속들이 요괴 소굴로 향하여 살생을 멈추고 불법을 받들면 목숨을 살려주겠다고 선포하자 요괴들은 개과천선을 맹세합니다."
   },
   {
     "chapter": "9",
@@ -132,7 +148,9 @@
     "title_fr": "L'éveil de la foi et le départ vers le maître Ichiren",
     "desc_fr": "Épargnés, les yōkai se repentent de leurs méfaits passés, reconnaissent la justesse du châtiment céleste et conçoivent aussitôt le désir fervent de chercher l'Éveil.<br><br>Ils décident de prendre pour maître le vénérable chapelet Ichiren Shōnin, qui les avait jadis mis en garde, et partent vers les montagnes profondes pour confesser l'offense qu'ils lui avaient infligée.",
     "title_es": "El arrepentimiento y la partida",
-    "desc_es": "Perdonados, los yōkai se arrepienten de sus matanzas y reconocen la justicia del castigo budista. Resuelven de inmediato refugiarse en el budismo y buscar la iluminación.<br><br>Deciden que su maestro sea Ichiren Shōnin, el monje rosario que antaño los amonestó, y parten hacia las montañas para confesar la afrenta que le infligieron."
+    "desc_es": "Perdonados, los yōkai se arrepienten de sus matanzas y reconocen la justicia del castigo budista. Resuelven de inmediato refugiarse en el budismo y buscar la iluminación.<br><br>Deciden que su maestro sea Ichiren Shōnin, el monje rosario que antaño los amonestó, y parten hacia las montañas para confesar la afrenta que le infligieron.",
+    "title_ko": "참회와 출가의 길",
+    "desc_ko": "목숨을 건진 요괴들은 지나간 살생을 깊이 뉘우치고 불법을 받아들여 깨달음을 구하기로 결심합니다. 스승으로 삼을 분은 예전에 자신들을 타이르던 염주 스님 이치렌 상인뿐이라 여겨 과거의 무례를 사죄하고자 산속으로 향합니다."
   },
   {
     "chapter": "10",
@@ -147,7 +165,9 @@
     "title_fr": "La confession à l'ermitage du maître Ichiren",
     "desc_fr": "Retiré depuis l'année précédente dans un ermitage au fond des montagnes, Ichiren Shōnin voit arriver au crépuscule d'effrayants visiteurs : les esprits des vieux ustensiles.<br><br>Ils lui avouent leur métamorphose et leur conversion, tandis qu'Aratarō implore son pardon du fond du cœur. Le maître les absout — « C'est grâce à tes coups que j'ai embrassé la Voie ; cela aussi est un lien karmique » — et les accueille avec joie.",
     "title_es": "La confesión en la ermita",
-    "desc_es": "Desde el incidente del año anterior, Ichiren Shōnin se había retirado a una ermita en lo profundo de las montañas. Al anochecer llegan visitantes aterradores: los yōkai de los utensilios.<br><br>Confiesan su transformación y conversión, y Aratarō se arrepiente de corazón. El maestro los perdona —«Tu golpe me hizo emprender el camino; esto también es un vínculo kármico»— y los acoge con alegría."
+    "desc_es": "Desde el incidente del año anterior, Ichiren Shōnin se había retirado a una ermita en lo profundo de las montañas. Al anochecer llegan visitantes aterradores: los yōkai de los utensilios.<br><br>Confiesan su transformación y conversión, y Aratarō se arrepiente de corazón. El maestro los perdona —«Tu golpe me hizo emprender el camino; esto también es un vínculo kármico»— y los acoge con alegría.",
+    "title_ko": "산속 암자에서의 참회",
+    "desc_ko": "지난해 사건 이후 깊은 산속 암자에 은거하던 이치렌 상인 앞에 해 질 녘 기괴한 모습의 기물 요괴들이 찾아옵니다. 아라타로가 진심으로 참회하자 상인은 “그대의 매질 덕분에 내가 도에 들었으니 이 또한 인연”이라며 기꺼이 용서하고 제자로 맞이합니다."
   },
   {
     "chapter": "11",
@@ -162,7 +182,9 @@
     "title_fr": "L'ordination monastique et l'enseignement ésotérique Shingon",
     "desc_fr": "Ordonnés moines auprès du maître, les anciens yōkai se consacrent avec ferveur à l'ascèse. À leur souhait d'atteindre promptement l'Éveil, Ichiren enseigne que le bouddhisme ésotérique Shingon offre la voie la plus directe pour devenir bouddha en ce corps même (sokushin jōbutsu), selon la doctrine de Kōbō Daishi (Kūkai).",
     "title_es": "La ordenación y la enseñanza Shingon",
-    "desc_es": "Los yōkai reciben la ordenación bajo el maestro y practican con fervor. Deseosos de despertar pronto, escuchan que aunque todas las escuelas son una, el budismo esotérico Shingon es la vía más poderosa para alcanzar la budeidad en este mismo cuerpo.<br><br>Citando la enseñanza de sokushin jōbutsu de Kūkai, reciben instrucción Shingon, y su propia naturaleza de recipientes les permite asimilar plenamente la doctrina."
+    "desc_es": "Los yōkai reciben la ordenación bajo el maestro y practican con fervor. Deseosos de despertar pronto, escuchan que aunque todas las escuelas son una, el budismo esotérico Shingon es la vía más poderosa para alcanzar la budeidad en este mismo cuerpo.<br><br>Citando la enseñanza de sokushin jōbutsu de Kūkai, reciben instrucción Shingon, y su propia naturaleza de recipientes les permite asimilar plenamente la doctrina.",
+    "title_ko": "출가 수계와 진언밀교의 가르침",
+    "desc_ko": "상인에게 머리를 깎고 계를 받은 요괴들은 정진에 힘쓰며 빠르게 성불할 길을 묻습니다. 모든 종파가 귀일하지만 현신 그대로 부처가 되는 즉신성불에는 진언밀교가 가장 수승하다는 가르침을 듣고, 기물 본연의 순수한 성품으로 법문을 깊이 받아들입니다."
   },
   {
     "chapter": "12",
@@ -177,7 +199,9 @@
     "title_fr": "L'entrée en nirvāṇa du maître Ichiren et la retraite solitaire",
     "desc_fr": "Au fil des années, le maître annonce avoir transmis l'intégralité de son enseignement et réalise à l'âge de 108 ans l'Éveil en ce corps même dans une lumière radieuse, affermissant la foi de ses disciples.<br><br>Refusant ensuite toute complaisance mutuelle susceptible d'entraver leur ascèse, les disciples se séparent à regret pour gagner chacun des vallées reculées et poursuivre leur pratique en solitaire.",
     "title_es": "El parinirvāṇa del maestro",
-    "desc_es": "Años después el maestro declara completada su enseñanza y, a los 108 años, alcanza la budeidad en ese mismo instante. Al contemplar la estancia colmada de luz, la fe de los discípulos se profundiza.<br><br>Luego, para evitar que la mutua dependencia obstaculice la práctica, los yōkai se separan con pesar hacia montañas y valles remotos, cortando todo lazo mundano para dedicarse a la disciplina."
+    "desc_es": "Años después el maestro declara completada su enseñanza y, a los 108 años, alcanza la budeidad en ese mismo instante. Al contemplar la estancia colmada de luz, la fe de los discípulos se profundiza.<br><br>Luego, para evitar que la mutua dependencia obstaculice la práctica, los yōkai se separan con pesar hacia montañas y valles remotos, cortando todo lazo mundano para dedicarse a la disciplina.",
+    "title_ko": "스승의 입멸과 제자들의 수행",
+    "desc_ko": "세월이 흘러 이치렌 상인은 가르침을 모두 전한 뒤 108세의 나이로 광명 속에서 앉은 채 성불(입멸)합니다. 제자들은 스승에게 의지하는 마음이 수행을 방해할까 염려하여 눈물을 머금고 각자 깊은 산골짜기로 흩어져 홀로 정진에 들어갑니다."
   },
   {
     "chapter": "13",
@@ -192,6 +216,8 @@
     "title_fr": "L'Éveil de chacun et conclusion",
     "desc_fr": "Établissant leurs ermitages au creux des rochers ou sous les pins, chacun des anciens yōkai persévère dans l'ascèse jusqu'à atteindre l'Éveil en ce corps même, manifestant diverses formes de bouddhas selon son cheminement.<br><br>Ainsi s'achève ce récit merveilleux illustrant la doctrine bouddhique selon laquelle même les objets inanimés, les plantes et la terre tout entière peuvent accéder à la bouddhéité.",
     "title_es": "La iluminación y el cierre",
-    "desc_es": "Morando en ermitas de acantilados y bajo los pinos, cada yōkai prosigue su práctica hasta alcanzar la budeidad en este cuerpo. Las formas de buda que manifiestan difieren según cada cual, mostrando la profundidad de la enseñanza Shingon.<br><br>Incluso los objetos sin alma pueden convertirse en budas: este singular relato concluye transmitiendo la idea de que plantas, tierra y todas las cosas pueden lograr la iluminación."
+    "desc_es": "Morando en ermitas de acantilados y bajo los pinos, cada yōkai prosigue su práctica hasta alcanzar la budeidad en este cuerpo. Las formas de buda que manifiestan difieren según cada cual, mostrando la profundidad de la enseñanza Shingon.<br><br>Incluso los objetos sin alma pueden convertirse en budas: este singular relato concluye transmitiendo la idea de que plantas, tierra y todas las cosas pueden lograr la iluminación.",
+    "title_ko": "즉신성불과 초목국토 성불의 결말",
+    "desc_ko": "바위굴과 소나무 아래에서 수행을 거듭한 요괴들은 마침내 각자의 근기에 맞는 부처의 모습으로 즉신성불을 이룹니다. 마음 없는 기물조차 부처가 될 수 있다는 기이한 이야기를 통해 초목과 국토, 일체 만물이 모두 성불한다는 불교의 심오한 사상을 전하며 막을 내립니다."
   }
 ]

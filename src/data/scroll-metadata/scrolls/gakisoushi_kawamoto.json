@@ -25,7 +25,8 @@
       "nameen": "Buddhism",
       "name_zh": "佛教",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     },
     {
       "name": "鬼",
@@ -34,7 +35,8 @@
       "nameen": "Demons (Oni)",
       "name_zh": "鬼",
       "name_fr": "Démons (Oni)",
-      "name_es": "Demonios (Oni)"
+      "name_es": "Demonios (Oni)",
+      "name_ko": "오니(도깨비)"
     },
     {
       "name": "巫女",
@@ -43,7 +45,8 @@
       "nameen": "Shrine Maidens (Miko)",
       "name_zh": "巫女",
       "name_fr": "Prêtresses (Miko)",
-      "name_es": "Doncellas de santuario (Miko)"
+      "name_es": "Doncellas de santuario (Miko)",
+      "name_ko": "무녀"
     },
     {
       "name": "双六",
@@ -52,7 +55,8 @@
       "nameen": "Sugoroku",
       "name_zh": "双六",
       "name_fr": "Sugoroku",
-      "name_es": "Sugoroku"
+      "name_es": "Sugoroku",
+      "name_ko": "스고로쿠(쌍륙)"
     },
     {
       "name": "出産",
@@ -61,7 +65,8 @@
       "nameen": "Childbirth",
       "name_zh": "分娩",
       "name_fr": "Naissance",
-      "name_es": "Nacimiento"
+      "name_es": "Nacimiento",
+      "name_ko": "출산"
     }
   ],
   "kotobagaki": true,
@@ -221,5 +226,9 @@
   "sourceImage_fr": "Gaki-zōshi (ColBase)",
   "publishedAt": "2026-12-04",
   "title_es": "Gaki-zōshi (Rollo de los Espíritus Hambrientos, versión Kawamoto)",
-  "desc_es": "Versión de la familia Kawamoto del Gaki-zōshi (Rollo de los Espíritus Hambrientos), conservada en el Museo Nacional de Tokio. Un emaki exclusivamente pictórico sin kotobagaki que representa diversos espíritus hambrientos (preta) descritos en el sutra Shōbōnenjō-kyō en medio de escenas de la vida cotidiana del período Heian."
+  "desc_es": "Versión de la familia Kawamoto del Gaki-zōshi (Rollo de los Espíritus Hambrientos), conservada en el Museo Nacional de Tokio. Un emaki exclusivamente pictórico sin kotobagaki que representa diversos espíritus hambrientos (preta) descritos en el sutra Shōbōnenjō-kyō en medio de escenas de la vida cotidiana del período Heian.",
+  "title_ko": "아귀초지 (가와모토가본)",
+  "desc_ko": "도쿄국립박물관 소장의 아귀초지(가와모토가본)입니다. 사서(글) 없이 그림만으로 구성된 에마키로, 헤이안 시대의 일상 풍경 속에 숨어든 다양한 아귀들의 모습을 《정법념처경》에 바탕을 두고 생생하게 묘사했습니다.",
+  "era_ko": "헤이안 시대",
+  "type_ko": "그림 두루마리"
 }

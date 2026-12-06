@@ -25,7 +25,8 @@
       "name_zh": "吉田初三郎",
       "nameen": "Yoshida Hatsusaburō",
       "name_fr": "Yoshida Hatsusaburō",
-      "name_es": "Yoshida Hatsusaburō"
+      "name_es": "Yoshida Hatsusaburō",
+      "name_ko": "요시다 하쓰사부로"
     },
     {
       "name": "鳥瞰図",
@@ -34,7 +35,8 @@
       "name_zh": "鸟瞰图",
       "nameen": "Bird’s-eye View",
       "name_fr": "Vue à vol d’oiseau",
-      "name_es": "Vista a vista de pájaro"
+      "name_es": "Vista a vista de pájaro",
+      "name_ko": "조감도"
     },
     {
       "name": "京都",
@@ -43,7 +45,8 @@
       "name_zh": "京都",
       "nameen": "Kyoto",
       "name_fr": "Kyoto",
-      "name_es": "Kioto"
+      "name_es": "Kioto",
+      "name_ko": "교토"
     },
     {
       "name": "昭和",
@@ -52,7 +55,8 @@
       "name_zh": "昭和",
       "nameen": "Shōwa Period",
       "name_fr": "Époque Shōwa",
-      "name_es": "Período Shōwa"
+      "name_es": "Período Shōwa",
+      "name_ko": "쇼와 시대"
     }
   ],
   "kotobagaki": false,
@@ -145,5 +149,9 @@
   "sourceImage_fr": "Vue à vol d'oiseau de Kyoto et de ses environs (Catalogue n° 11110.002)",
   "sourceAuthor_fr": "Yoshida, Hatsusaburō",
   "title_es": "Mapa panorámico a vista de pájaro de Kioto (1947, por Hatsusaburō Yoshida)",
-  "desc_es": "Colorido mapa de bolsillo a vista de pájaro de Kioto y sus alrededores creado por Hatsusaburō Yoshida en 1947 (27 cm × 76 cm). Publicado por la Oficina de Turismo y Guías justo después de la Segunda Guerra Mundial cuando Japón reabrió sus puertas al turismo internacional, combina la sensibilidad artística tradicional japonesa con el detalle cartográfico, destacando el santuario Heian, Kinkaku-ji, el trazado en cuadrícula de las calles de Kioto, sus ríos y las montañas circundantes."
+  "desc_es": "Colorido mapa de bolsillo a vista de pájaro de Kioto y sus alrededores creado por Hatsusaburō Yoshida en 1947 (27 cm × 76 cm). Publicado por la Oficina de Turismo y Guías justo después de la Segunda Guerra Mundial cuando Japón reabrió sus puertas al turismo internacional, combina la sensibilidad artística tradicional japonesa con el detalle cartográfico, destacando el santuario Heian, Kinkaku-ji, el trazado en cuadrícula de las calles de Kioto, sus ríos y las montañas circundantes.",
+  "title_ko": "교토 조감도 (1947년 요시다 하쓰사부로)",
+  "desc_ko": "1947년 요시다 하쓰사부로가 그린 교토 및 주변 명소의 채색 조감도(27cm×76cm)입니다. 전후 국제 관광 재개에 맞춰 발행되었으며, 헤이안 신궁과 긴카쿠지, 바둑판 모양의 시가지와 산세를 일본 전통 회화 감각으로 정밀하게 표현했습니다.",
+  "era_ko": "쇼와 시대",
+  "author_ko": "요시다 하쓰사부로"
 }

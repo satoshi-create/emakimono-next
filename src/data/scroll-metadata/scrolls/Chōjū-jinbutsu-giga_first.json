@@ -25,7 +25,8 @@
       "name_zh": "戏画",
       "nameen": "Caricature",
       "name_fr": "Caricature",
-      "name_es": "Caricatura"
+      "name_es": "Caricatura",
+      "name_ko": "희화"
     },
     {
       "name": "動物",
@@ -34,7 +35,8 @@
       "name_zh": "动物",
       "nameen": "Animals",
       "name_fr": "Animaux",
-      "name_es": "Animales"
+      "name_es": "Animales",
+      "name_ko": "동물"
     },
     {
       "name": "鳥羽絵",
@@ -43,7 +45,8 @@
       "name_zh": "鸟羽绘",
       "nameen": "Toba-e",
       "name_fr": "Toba-e",
-      "name_es": "Toba-e"
+      "name_es": "Toba-e",
+      "name_ko": "도바에(풍자화)"
     },
     {
       "name": "年中行事",
@@ -52,7 +55,8 @@
       "name_zh": "年中行事",
       "nameen": "Annual Events",
       "name_fr": "Cérémonies annuelles",
-      "name_es": "Ceremonias anuales"
+      "name_es": "Ceremonias anuales",
+      "name_ko": "연중행사"
     },
     {
       "name": "仏教",
@@ -61,7 +65,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     }
   ],
   "kotobagaki": false,
@@ -354,5 +359,10 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
   "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 1 (Kō)",
-  "desc_es": "Copia del primer volumen de Chōjū-jinbutsu-giga (Chōjū-giga) del período Heian (siglo XII). Además de la célebre pelea entre un mono y una rana y el combate de sumo entre un conejo y una rana, se representa con gran expresividad a animales practicando diversos juegos populares en la capital (Miyako) de la época, como el dengaku y el tiro con arco apostado. En las versiones posteriores y facsímiles aparecen juegos como carreras de caballos, sugoroku (juego de tablero tradicional japonés) y salto de altura, motivos distintos a los del rollo conservado actualmente, lo que sugiere que el rollo original era mucho más extenso."
+  "desc_es": "Copia del primer volumen de Chōjū-jinbutsu-giga (Chōjū-giga) del período Heian (siglo XII). Además de la célebre pelea entre un mono y una rana y el combate de sumo entre un conejo y una rana, se representa con gran expresividad a animales practicando diversos juegos populares en la capital (Miyako) de la época, como el dengaku y el tiro con arco apostado. En las versiones posteriores y facsímiles aparecen juegos como carreras de caballos, sugoroku (juego de tablero tradicional japonés) y salto de altura, motivos distintos a los del rollo conservado actualmente, lo que sugiere que el rollo original era mucho más extenso.",
+  "title_ko": "조수인물희화 갑권",
+  "desc_ko": "헤이안 시대(12세기)에 제작된 조수인물희화 갑권의 모사본입니다. 유명한 원숭이와 개구리의 싸움, 토끼와 개구리의 씨름 장면 외에도 덴가쿠나 활쏘기 내기 등 당시 교토에서 유행하던 놀이를 즐기는 동물들이 생동감 있게 묘사되어 있습니다.",
+  "era_ko": "헤이안 시대",
+  "type_ko": "그림 두루마리",
+  "author_ko": "도바 소조 가쿠유"
 }

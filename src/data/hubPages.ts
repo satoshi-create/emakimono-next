@@ -27,6 +27,8 @@ export const HUB_PAGES: HubPageConfig[] = [
       "Chef-d’œuvre satirique en quatre rouleaux de l’époque Heian–Kamakura : lapins, grenouilles et singes en mouvement. Parcourez les quatre rouleaux en défilement horizontal.",
     descriptionEs:
       "Obra maestra satírica en cuatro rollos de los períodos Heian y Kamakura protagonizada por conejos, ranas y monos antropomorfos. Explora los cuatro rollos en desplazamiento horizontal.",
+    descriptionKo: "헤이안~가마쿠라 시대에 그려진 전 4권의 풍자 그림 두루마리입니다. 의인화된 토끼와 개구리, 원숭이가 생동감 넘치게 노니는 명장면을 가로 스크롤로 감상할 수 있습니다.",
+    titleKo: "조수인물희화",
     keywords: ["鳥獣戯画", "鳥獣人物戯画", "高山寺"],
     typeen: [],
     scrollIds: [],
@@ -53,6 +55,8 @@ export const HUB_PAGES: HubPageConfig[] = [
       "Art bouddhiste montrant neuf stades de décomposition du corps aux côtés du vivant, pour évoquer l’impermanence. Comparez les versions historiques en défilement horizontal.",
     descriptionEs:
       "Arte budista que representa nueve etapas de descomposición corporal junto a la figura en vida para transmitir la impermanencia. Compara versiones históricas en desplazamiento horizontal.",
+    descriptionKo: "생전의 아름다운 모습부터 사후 육신이 변화해 가는 아홉 단계까지 총 열 장면을 통해 무상관(無常観)을 전하는 불교 회화입니다. 시대와 화가가 다른 여러 판본을 가로 스크롤로 비교 감상할 수 있습니다.",
+    titleKo: "구상도 (九相図)",
     keywords: ["九相図", "九相詩", "小野小町"],
     typeen: [],
     scrollIds: [],
@@ -79,6 +83,8 @@ export const HUB_PAGES: HubPageConfig[] = [
       "Rouleaux du défilé nocturne des cent démons et des esprits des objets usagés. Comparez les versions classiques en défilement horizontal.",
     descriptionEs:
       "Rollos ilustrados que retratan el Desfile Nocturno de los Cien Demonios y los utensilios domésticos cobrados vida como espíritus. Compara versiones clásicas en desplazamiento horizontal.",
+    descriptionKo: "한밤중에 행진하는 요괴들의 무리(백귀야행)와 오래된 생활 도구가 정령이 되어 소동을 벌이는 츠쿠모가미를 그린 그림 두루마리입니다. 주요 판본들을 가로 스크롤로 비교해 보세요.",
+    titleKo: "백귀야행과 츠쿠모가미",
     keywords: ["百鬼夜行", "付喪神", "妖怪", "鬼"],
     typeen: [],
     scrollIds: [],
@@ -105,6 +111,8 @@ export const HUB_PAGES: HubPageConfig[] = [
       "Paravents panoramiques : Kyoto, fêtes et vie quotidienne du Sengoku à l’époque d’Edo. Comparez trois chefs-d’œuvre en défilement horizontal.",
     descriptionEs:
       "Biombos panorámicos que capturan el paisaje urbano de Kioto, sus festivales estacionales y la vida cotidiana desde el período Sengoku hasta Edo. Compara tres obras maestras en desplazamiento horizontal.",
+    descriptionKo: "센고쿠 시대부터 에도 시대에 걸쳐 교토의 시가지와 사계절 축제, 활기찬 서민의 일상을 파노라마로 담아낸 대형 병풍화입니다. 3대 명작을 가로 스크롤로 비교 감상할 수 있습니다.",
+    titleKo: "낙중낙외도 병풍",
     keywords: ["洛中洛外図", "洛中洛外", "京都", "祇園祭"],
     typeen: [],
     scrollIds: [],
@@ -131,6 +139,8 @@ export const HUB_PAGES: HubPageConfig[] = [
       "Rouleaux illustrés liés au Dit du Genji : élégance de la cour Heian et passions humaines. Explorez les chefs-d’œuvre conservés en défilement horizontal.",
     descriptionEs:
       "Rollos ilustrados que retratan la elegancia cortesana y los dramas humanos de La historia de Genji. Explora las obras maestras conservadas y cada capítulo en desplazamiento horizontal.",
+    descriptionKo: "《겐지모노가타리》의 우아한 궁중 미학과 인간 드라마를 담아낸 그림 두루마리 컬렉션입니다. 현존하는 국보 명작과 각 첩의 장면을 가로 스크롤로 탐색해 보세요.",
+    titleKo: "겐지모노가타리의 세계",
     keywords: ["源氏物語"],
     typeen: [],
     scrollIds: [],

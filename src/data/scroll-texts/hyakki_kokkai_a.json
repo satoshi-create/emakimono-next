@@ -12,7 +12,9 @@
     "title_fr": "L'avant-garde coiffée d'un bonnet et armée d'une hallebarde",
     "desc_fr": "À la tombée de la nuit s'ouvre la Parade nocturne des cent démons. Menée par un démon bleu coiffé d'un bonnet de cour et brandissant une longue hallebarde, la troupe est précédée de diablotins agiles portant torches et bâtons rituels (gohei) pour frayer le passage dans l'obscurité.",
     "title_es": "Vanguardia con corona y lanza",
-    "desc_es": "Al comenzar el Desfile Nocturno, un demonio azul ataviado con gorro cortesano y empuñando una enorme lanza encabeza la vanguardia, acompañado por ágiles diablillos que corren delante con antorchas y báculos rituales."
+    "desc_es": "Al comenzar el Desfile Nocturno, un demonio azul ataviado con gorro cortesano y empuñando una enorme lanza encabeza la vanguardia, acompañado por ágiles diablillos que corren delante con antorchas y báculos rituales.",
+    "title_ko": "관모를 쓰고 창을 든 선봉",
+    "desc_ko": "백귀야행이 시작되며 관모를 쓰고 커다란 창을 쥔 푸른 도깨비가 선봉에 서고, 횃불과 지팡이를 든 날렵한 소귀들이 앞장서 달립니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Démons à la grande étoffe, masse écarlate et maillet",
     "desc_fr": "D'étranges apparitions s'avancent : un spectre soulevant le vent sous une vaste pièce d'étoffe flottante, une créature difforme brandissant un maillet de bois et une inquiétante masse d'un rouge vif qui accentuent l'étrangeté du cortège.",
     "title_es": "Tela flotante, masa roja y mazo",
-    "desc_es": "Avanzan extrañas apariciones, entre ellas un fantasma que se desliza bajo una tela ondeante, un demonio que blande un mazo de madera y una inquietante masa de color rojo brillante."
+    "desc_es": "Avanzan extrañas apariciones, entre ellas un fantasma que se desliza bajo una tela ondeante, un demonio que blande un mazo de madera y una inquietante masa de color rojo brillante.",
+    "title_ko": "흰 천과 붉은 덩어리, 나무망치 도깨비",
+    "desc_ko": "펄럭이는 흰 천을 뒤집어쓰고 미끄러지듯 나아가는 요괴, 나무망치를 휘두르는 도깨비, 기괴한 선홍빛 덩어리 등이 뒤따릅니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "La toilette des dames de cour et le porteur de sac",
     "desc_fr": "Rassemblées dans l'ombre, des spectres de dames de cour se mirent et se noircissent les dents (ohaguro), tandis qu'une renarde yōkai portant un grand sac accourt derrière elles pour rejoindre la procession.",
     "title_es": "Damas de la corte y la portadora del saco",
-    "desc_es": "Monstruosas damas de la corte se reúnen para mirarse en espejos y aplicarse tinte negro en los dientes (ohaguro), mientras una zorra yōkai que carga un gran saco se apresura a unirse a la comitiva."
+    "desc_es": "Monstruosas damas de la corte se reúnen para mirarse en espejos y aplicarse tinte negro en los dientes (ohaguro), mientras una zorra yōkai que carga un gran saco se apresura a unirse a la comitiva.",
+    "title_ko": "거울을 보는 궁녀 요괴와 자루 멘 여우",
+    "desc_ko": "괴기한 궁녀 요괴들이 모여 거울을 들여다보며 치아를 검게 물들이는 화장(오하구로)을 하고, 커다란 자루를 멘 암여우 요괴가 서둘러 합류합니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Tsukumogami d'instruments de musique",
     "desc_fr": "De vieux instruments de musique — luths biwa, cithares koto et orgues à bouche shō — s'animent d'une vie propre et défilent en rang comme s'ils jouaient un air inquiétant.",
     "title_es": "Tsukumogami de instrumentos musicales",
-    "desc_es": "Instrumentos tradicionales desechados —como laúdes biwa, cítaras koto y órganos de boca shō— despiertan convertidos en animados tsukumogami y marchan como si interpretaran una inquietante melodía."
+    "desc_es": "Instrumentos tradicionales desechados —como laúdes biwa, cítaras koto y órganos de boca shō— despiertan convertidos en animados tsukumogami y marchan como si interpretaran una inquietante melodía.",
+    "title_ko": "악기 츠쿠모가미의 행진",
+    "desc_ko": "버려진 비파와 거문고, 생황 등 전통 악기들이 영혼을 얻은 츠쿠모가미로 깨어나 기묘한 선율을 연주하듯 행진합니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Tsukumogami d'objets rituels",
     "desc_fr": "Des objets rituels bouddhiques — gongs de temple (waniguchi), chasse-mouches (hossu) et sceptres cérémoniels (nyoi) — se métamorphosent en créatures singulières et déambulent, affranchis de leur fonction liturgique.",
     "title_es": "Tsukumogami de objetos rituales",
-    "desc_es": "Objetos rituales budistas y enseres de templo, incluidos gongs de templo (waniguchi), espantamoscas (hossu) y cetros ceremoniales (nyoi), se transforman en extrañas criaturas caminantes."
+    "desc_es": "Objetos rituales budistas y enseres de templo, incluidos gongs de templo (waniguchi), espantamoscas (hossu) y cetros ceremoniales (nyoi), se transforman en extrañas criaturas caminantes.",
+    "title_ko": "불구(法具) 츠쿠모가미",
+    "desc_ko": "사찰의 징(와니구치), 불자(먼지털이), 여의 등 불교 의례 도구들이 기이한 생명체로 변해 걸어갑니다."
   },
   {
     "chapter": "6",
@@ -87,7 +97,9 @@
     "title_fr": "Ustensiles du quotidien et rouleaux en marche",
     "desc_fr": "Le cortège gagne en animation avec des objets usuels en mouvement : un spectre déroulant un manuscrit, une créature coiffée de cymbales (dōbyōshi), ainsi que des lanternes et ombrelles animées.",
     "title_es": "Utensilios cotidianos y rollos en marcha",
-    "desc_es": "La procesión se vuelve aún más animada con objetos cotidianos en movimiento, como demonios desenrollando manuscritos, criaturas con platillos sobre la cabeza, linternas animadas y sombrillas."
+    "desc_es": "La procesión se vuelve aún más animada con objetos cotidianos en movimiento, como demonios desenrollando manuscritos, criaturas con platillos sobre la cabeza, linternas animadas y sombrillas.",
+    "title_ko": "두루마리와 생활 도구 요괴들",
+    "desc_ko": "두루마리를 펼치는 도깨비, 제금을 머리에 쓴 요괴, 살아 움직이는 등불과 우산 등이 더해지며 행렬이 한층 떠들썩해집니다."
   },
   {
     "chapter": "7",
@@ -102,7 +114,9 @@
     "title_fr": "Démons s'échappant d'un coffre karabitsu",
     "desc_fr": "Effrayés par un imposant démon rouge, de petits spectres soulèvent le couvercle d'un coffre en bois sur pieds (karabitsu) et jaillissent pêle-mêle pour rejoindre la procession.",
     "title_es": "Huida desde el cofre karabitsu",
-    "desc_es": "Aterrorizado por un imponente demonio rojo, un enjambre de pequeñas criaturas irrumpe desde el interior de un cofre de madera con patas abierto (karabitsu) y se dispersa en el desfile."
+    "desc_es": "Aterrorizado por un imponente demonio rojo, un enjambre de pequeñas criaturas irrumpe desde el interior de un cofre de madera con patas abierto (karabitsu) y se dispersa en el desfile.",
+    "title_ko": "나무 궤짝에서 쏟아져 나오는 요괴들",
+    "desc_ko": "위압적인 붉은 도깨비에 놀라 열린 나무 궤짝(가라비쓰) 속에서 작은 요괴 무리가 쏟아져 나와 행렬 속으로 흩어집니다."
   },
   {
     "chapter": "8",
@@ -117,7 +131,9 @@
     "title_fr": "Yōkai juchés sur la vieille malle tsuzura",
     "desc_fr": "Des créatures grouillent autour et au sommet d'une grande malle ancienne en vannerie (tsuzura), rejointes par des tsukumogami d'ustensiles domestiques — couvercles de marmite, chaudrons et gongs — alors que la frénésie atteint son paroxysme.",
     "title_es": "Yōkai sobre el viejo baúl",
-    "desc_es": "Las criaturas trepan sobre y alrededor de un enorme baúl antiguo de cestería (tsuzura), acompañadas por tsukumogami de cocina como tapas de olla, calderos y gongs mientras el frenesí alcanza su punto álgido."
+    "desc_es": "Las criaturas trepan sobre y alrededor de un enorme baúl antiguo de cestería (tsuzura), acompañadas por tsukumogami de cocina como tapas de olla, calderos y gongs mientras el frenesí alcanza su punto álgido.",
+    "title_ko": "낡은 고리짝 위의 요괴와 부엌 기물들",
+    "desc_ko": "거대한 대나무 고리짝(쓰즈라) 위로 요괴들이 기어오르고 솥뚜껑과 가마솥 등 부엌 츠쿠모가미까지 가세해 광란이 절정에 달합니다."
   },
   {
     "chapter": "9",
@@ -132,6 +148,8 @@
     "title_fr": "La boule de feu et la débandade",
     "desc_fr": "Au milieu des nuages sombres surgit soudain un immense globe incandescent d'un rouge écarlate (le disque solaire de l'aube). Terrifiés par cette clarté matinale, démons et spectres fuient à toutes jambes en jetant des regards en arrière, et le rouleau s'achève dans le silence.",
     "title_es": "Bola de fuego y desbandada",
-    "desc_es": "Un inmenso orbe carmesí ardiente (el sol de la mañana) aparece repentinamente entre las nubes oscuras. Presas del pavor ante el alba radiante, los demonios huyen despavoridos hacia las sombras, poniendo fin al desfile."
+    "desc_es": "Un inmenso orbe carmesí ardiente (el sol de la mañana) aparece repentinamente entre las nubes oscuras. Presas del pavor ante el alba radiante, los demonios huyen despavoridos hacia las sombras, poniendo fin al desfile.",
+    "title_ko": "붉은 불덩이(아침 해)와 도주",
+    "desc_ko": "검은 구름 사이로 거대한 붉은 불덩이(아침 해)가 갑자기 떠오르자 눈부신 여명을 두려워한 요괴들이 어둠 속으로 필사적으로 도망치며 행진이 끝납니다."
   }
 ]

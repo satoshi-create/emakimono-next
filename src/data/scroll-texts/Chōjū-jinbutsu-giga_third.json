@@ -18,7 +18,9 @@
     "title_fr": "Le jeu de go, ancienne bataille stratégique",
     "desc_fr": "Introduit de Chine avant l'époque de Nara et cultivé comme un art noble à la cour, le go réunit ici des joueurs concentrés dont les attitudes restituent avec humour la tension silencieuse de la partie.",
     "title_es": "Go: El antiguo juego del cerco estratégico",
-    "desc_es": "El go se desarrolló en China y llegó a Japón antes del período Nara, donde fue apreciado entre los aristócratas como signo de refinamiento, con célebres jugadores en la corte. La partida concentrada de los jugadores plasma la silenciosa tensión del juego con suave humor."
+    "desc_es": "El go se desarrolló en China y llegó a Japón antes del período Nara, donde fue apreciado entre los aristócratas como signo de refinamiento, con célebres jugadores en la corte. La partida concentrada de los jugadores plasma la silenciosa tensión del juego con suave humor.",
+    "title_ko": "전략적 포위의 고전 놀이, 바둑",
+    "desc_ko": "바둑은 중국에서 발전해 나라 시대 이전에 일본에 전해졌으며, 궁중에서 명수들이 활약할 만큼 귀족들의 교양으로 사랑받았습니다. 바둑판에 집중한 두 인물의 모습이 고요한 긴장감과 온화한 유머를 자아냅니다."
   },
   {
     "chapter": "2",
@@ -40,7 +42,9 @@
     "title_fr": "Le sugoroku, chemin du hasard et de la fortune",
     "desc_fr": "Jeu de plateau à dés très prisé à la cour comme dans le peuple, où chaque lancer décide du sort des pions dans une atmosphère animée.",
     "title_es": "Sugoroku: El camino de la fortuna y el destino",
-    "desc_es": "El sugoroku es un juego de dados en el que las fichas avanzan según la tirada, apreciado por la emoción del azar. En la corte también se jugaba con apuestas y en ocasiones se vinculaba a representaciones y ceremonias. Juego que convierte el destino en diversión, el sugoroku fue uno de los principales pasatiempos desde la época del rollo en adelante."
+    "desc_es": "El sugoroku es un juego de dados en el que las fichas avanzan según la tirada, apreciado por la emoción del azar. En la corte también se jugaba con apuestas y en ocasiones se vinculaba a representaciones y ceremonias. Juego que convierte el destino en diversión, el sugoroku fue uno de los principales pasatiempos desde la época del rollo en adelante.",
+    "title_ko": "운과 승부의 주사위 놀이, 쌍륙(스고로쿠)",
+    "desc_ko": "쌍륙은 주사위를 굴려 말을 전진시키는 놀이로, 우연이 주는 스릴 덕분에 큰 인기를 누렸습니다. 궁중에서는 내기 놀이로도 행해졌으며 운명을 유희로 바꾸는 당대 대표적인 오락이었습니다."
   },
   {
     "chapter": "3",
@@ -61,7 +65,9 @@
     "title_fr": "Le shōgi, échiquier tactique des généraux",
     "desc_fr": "Jeu de stratégie issu de l'art militaire déjà pratiqué par l'aristocratie de Heian, montrant l'ardeur des joueurs absorbés par la capture du roi adverse.",
     "title_es": "Shōgi: El tablero del general de guerra táctica",
-    "desc_es": "El shōgi, juego de tablero en el que se mueven piezas para capturar al rey adversario, se considera derivado del entrenamiento en estrategia militar. Este rollo demuestra que ya se practicaba entre la aristocracia en el período Heian. Los jugadores absortos en la partida muestran con vivacidad la intensidad de la contienda."
+    "desc_es": "El shōgi, juego de tablero en el que se mueven piezas para capturar al rey adversario, se considera derivado del entrenamiento en estrategia militar. Este rollo demuestra que ya se practicaba entre la aristocracia en el período Heian. Los jugadores absortos en la partida muestran con vivacidad la intensidad de la contienda.",
+    "title_ko": "전술적 두뇌 싸움, 쇼기(장기)",
+    "desc_ko": "상대의 왕을 잡기 위해 말을 움직이는 쇼기는 병법 훈련에서 유래한 것으로 여겨집니다. 이 그림을 통해 헤이안 시대 귀족들 사이에서 이미 쇼기가 성행했음을 알 수 있으며, 승부에 몰입한 표정이 생생합니다."
   },
   {
     "chapter": "4",
@@ -83,7 +89,9 @@
     "title_fr": "Le tirage d'oreilles, épreuve de force",
     "desc_fr": "Deux adversaires se tirent mutuellement l'oreille jusqu'à faire céder l'autre lors d'un jeu d'adresse populaire des fêtes de sanctuaires.",
     "title_es": "El concurso de fuerza tirando de las orejas",
-    "desc_es": "En el concurso de tirar de las orejas, dos oponentes se tiran mutuamente de la oreja hasta obligar al otro a moverse. Esta prueba popular de fuerza se celebraba en festivales de la corte y los templos en el período Heian y figura en documentos contemporáneos. Las expresiones de dolor transmiten la llana vitalidad de los pasatiempos de la época."
+    "desc_es": "En el concurso de tirar de las orejas, dos oponentes se tiran mutuamente de la oreja hasta obligar al otro a moverse. Esta prueba popular de fuerza se celebraba en festivales de la corte y los templos en el período Heian y figura en documentos contemporáneos. Las expresiones de dolor transmiten la llana vitalidad de los pasatiempos de la época.",
+    "title_ko": "힘과 인내의 귀 당기기 시합",
+    "desc_ko": "귀 당기기는 두 사람이 서로의 귀를 잡아당겨 먼저 움직이는 쪽이 지는 민속 힘겨루기입니다. 헤이안 시대 궁중과 사찰 축제에서도 행해졌으며, 고통스러워하는 표정이 당대 서민 놀이의 소박한 활력을 전합니다."
   },
   {
     "chapter": "5",
@@ -105,7 +113,9 @@
     "title_fr": "Le tirage de cou, épreuve d'endurance",
     "desc_fr": "Divertissement festif où deux concurrents s'arc-boutent pour entraîner l'adversaire à la force de la nuque et des bras.",
     "title_es": "La prueba de resistencia tirando del cuello",
-    "desc_es": "El tirón de cuello es una contienda en la que se arrastra al oponente mediante la fuerza de brazos y cuello, practicada como entretenimiento festivo. La victoria depende no solo de la musculatura sino también de la postura y la resistencia. El rollo captura tanto la comicidad como la tensión de dos personas esforzándose una contra otra."
+    "desc_es": "El tirón de cuello es una contienda en la que se arrastra al oponente mediante la fuerza de brazos y cuello, practicada como entretenimiento festivo. La victoria depende no solo de la musculatura sino también de la postura y la resistencia. El rollo captura tanto la comicidad como la tensión de dos personas esforzándose una contra otra.",
+    "title_ko": "지구력을 겨루는 목 당기기 시합",
+    "desc_ko": "목 당기기는 팔과 목의 힘으로 상대를 끌어당기는 축제 여흥입니다. 단순한 근력뿐 아니라 자세와 지구력이 승패를 가르며, 온몸으로 버티는 두 사람의 익살과 긴장감이 잘 포착되어 있습니다."
   },
   {
     "chapter": "6",
@@ -126,7 +136,9 @@
     "title_fr": "Le concours de regards sans ciller",
     "desc_fr": "Épreuve de maîtrise de soi où le premier qui rit ou détourne les yeux a perdu — prétexte à une étude expressive des visages.",
     "title_es": "El duelo espiritual de miradas imperturbables",
-    "desc_es": "El concurso de miradas fijas, en el que pierde el primero en reír o apartar la vista, pone a prueba la resistencia mental. Aunque aparentemente quieto, encierra la tensión de sondear el límite de la paciencia. La mirada inquebrantable es una muestra directa del expresivo dibujo de personajes del rollo."
+    "desc_es": "El concurso de miradas fijas, en el que pierde el primero en reír o apartar la vista, pone a prueba la resistencia mental. Aunque aparentemente quieto, encierra la tensión de sondear el límite de la paciencia. La mirada inquebrantable es una muestra directa del expresivo dibujo de personajes del rollo.",
+    "title_ko": "흔들리지 않는 시선 대결, 눈싸움",
+    "desc_ko": "먼저 웃거나 시선을 피하는 쪽이 지는 눈싸움은 정신적 인내력을 시험하는 놀이입니다. 겉으로는 정적이지만 한계를 시험하는 팽팽한 긴장감이 감돌며, 인물 표정 묘사의 진수를 보여줍니다."
   },
   {
     "chapter": "7",
@@ -148,7 +160,9 @@
     "title_fr": "La lutte à la ceinture (koshibiki)",
     "desc_fr": "Saisissant la ceinture de l'adversaire pour lui faire perdre l'équilibre, cette épreuve allie technique du sumo et pure vigueur physique.",
     "title_es": "La prueba de fortaleza tirando de la cintura",
-    "desc_es": "En el concurso de tirar de la cintura, los oponentes se agarran del cinturón y tiran hasta que uno pierde el equilibrio. Combina el choque del sumo con una pura prueba de fuerza. Este volumen retrata muchas contiendas de este tipo, revelando la amplitud del entretenimiento popular de la época."
+    "desc_es": "En el concurso de tirar de la cintura, los oponentes se agarran del cinturón y tiran hasta que uno pierde el equilibrio. Combina el choque del sumo con una pura prueba de fuerza. Este volumen retrata muchas contiendas de este tipo, revelando la amplitud del entretenimiento popular de la época.",
+    "title_ko": "허리띠를 잡고 겨루는 허리 당기기",
+    "desc_ko": "허리 당기기는 서로의 허리띠를 움켜쥐고 중심을 무너뜨릴 때까지 당기는 경기입니다. 씨름의 격돌과 순수한 힘겨루기가 결합된 형태로, 이 권에 실린 다채로운 경기들은 당대 대중 오락의 폭넓은 스펙트럼을 보여줍니다."
   },
   {
     "chapter": "8",
@@ -170,7 +184,9 @@
     "title_fr": "Les combats rituels de coqs",
     "desc_fr": "Pratiqués à la cour et lors des fêtes de sanctuaires, ces combats de coqs suscitent ici l'enthousiasme fébrile des spectateurs.",
     "title_es": "La batalla ceremonial de gallos",
-    "desc_es": "Las peleas de gallos, en las que se enfrentan dos gallos, se celebraban en festivales de la corte y santuarios. Surgieron criadores especializados y la afición se extendió incluso a los aristócratas. Esta escena captura vívidamente el dinamismo de los gallos y la emoción de la multitud que los rodea."
+    "desc_es": "Las peleas de gallos, en las que se enfrentan dos gallos, se celebraban en festivales de la corte y santuarios. Surgieron criadores especializados y la afición se extendió incluso a los aristócratas. Esta escena captura vívidamente el dinamismo de los gallos y la emoción de la multitud que los rodea.",
+    "title_ko": "축제 의례로 열린 닭싸움(투계)",
+    "desc_ko": "두 마리 수탉을 맞붙이는 투계는 궁중과 신사 축제에서 성행했습니다. 전문 사육사가 등장하고 귀족들까지 열광할 정도였으며, 이 장면은 수탉의 역동적인 움직임과 주변 구경꾼들의 열기를 생생하게 담아냈습니다."
   },
   {
     "chapter": "9",
@@ -192,7 +208,9 @@
     "title_fr": "Les combats rituels de chiens",
     "desc_fr": "Autre divertissement festif parfois associé aux prières pour de bonnes récoltes, mettant en scène la fougue des chiens de chasse.",
     "title_es": "El combate ritual de sabuesos",
-    "desc_es": "Las peleas de perros también se realizaban como entretenimiento festivo y a veces conllevaban deseos de buenas cosechas. Perros empleados originalmente para la caza veían orientado su espíritu combativo hacia la diversión. La escena registra una costumbre en la que se celebraba la fuerza animal dentro de las festividades."
+    "desc_es": "Las peleas de perros también se realizaban como entretenimiento festivo y a veces conllevaban deseos de buenas cosechas. Perros empleados originalmente para la caza veían orientado su espíritu combativo hacia la diversión. La escena registra una costumbre en la que se celebraba la fuerza animal dentro de las festividades.",
+    "title_ko": "사냥개들의 힘겨루기(투견)",
+    "desc_ko": "투견 역시 축제의 여흥으로 행해졌으며 때로는 풍년을 기원하는 의미도 담겼습니다. 본래 사냥에 쓰이던 개의 투지를 놀이로 승화시킨 풍속으로, 축제의 장에서 동물의 용맹함을 기리던 문화를 기록하고 있습니다."
   },
   {
     "chapter": "10",
@@ -214,7 +232,9 @@
     "title_fr": "Le grand tournoi hippique des singes",
     "desc_fr": "Transposition comique des courses de chevaux de la cour impériale (kurabeuma), où des singes lancent leurs montures au galop.",
     "title_es": "El gran torneo ecuestre de los monos",
-    "desc_es": "Las carreras de caballos eran un evento cortesano en el que los nobles competían en velocidad, uno de los momentos cumbre del calendario. Aquí los monos escenifican su propia versión, transformando una competición seria en comedia. Las posturas al galope y las crines al viento demuestran el poder de observación del artista."
+    "desc_es": "Las carreras de caballos eran un evento cortesano en el que los nobles competían en velocidad, uno de los momentos cumbre del calendario. Aquí los monos escenifican su propia versión, transformando una competición seria en comedia. Las posturas al galope y las crines al viento demuestran el poder de observación del artista.",
+    "title_ko": "원숭이들의 대경마 대회",
+    "desc_ko": "경마는 귀족들이 말의 속도를 겨루던 궁중 연중행사의 꽃이었습니다. 여기서는 원숭이들이 기수가 되어 경주를 벌임으로써 진지한 경기를 유쾌한 희극으로 바꾸어 놓았으며, 질주하는 자세와 휘날리는 갈기가 탁월합니다."
   },
   {
     "chapter": "11",
@@ -236,7 +256,9 @@
     "title_fr": "Les musiciens sacrés du char de procession",
     "desc_fr": "Flûtes, tambours et gongs accompagnent le défilé d'un char festif, évoquant l'origine des musiques rituelles matsuri-bayashi.",
     "title_es": "Los músicos sagrados de la procesión festiva",
-    "desc_es": "La música festiva, interpretada con flautas, tambores y gongs, acompañaba los ritos y festivales sintoístas. Las carrozas que transportaban músicos por las calles enlazan directamente con la cultura festiva posterior. La interpretación de los animales evoca la imagen primordial de dioses y personas celebrando juntos."
+    "desc_es": "La música festiva, interpretada con flautas, tambores y gongs, acompañaba los ritos y festivales sintoístas. Las carrozas que transportaban músicos por las calles enlazan directamente con la cultura festiva posterior. La interpretación de los animales evoca la imagen primordial de dioses y personas celebrando juntos.",
+    "title_ko": "축제 행렬의 신성한 악사들",
+    "desc_ko": "피리와 북, 징을 울리는 축제 음악(하야시)은 신토 제례와 행렬에 빠질 수 없었습니다. 악사들을 태운 수레가 거리를 행진하는 모습은 후대 축제 문화로 이어지며, 신과 인간이 함께 어우러지는 원초적 축제의 풍경을 떠올리게 합니다."
   },
   {
     "chapter": "12",
@@ -258,7 +280,9 @@
     "title_fr": "La noble partie de kemari entre singe et grenouille",
     "desc_fr": "Imitant avec grâce l'étiquette du jeu de balle aristocratique kemari, singe et grenouille maintiennent le ballon de cuir dans les airs.",
     "title_es": "La noble partida de kemari entre el mono y la rana",
-    "desc_es": "El kemari era un pasatiempo de la nobleza en el que los jugadores mantienen una pelota de cuero en el aire con los pies. Importaba más la gracia que ganar. Los animales que imitan la elegante etiqueta del juego reflejan con humor el atractivo de la cultura aristocrática."
+    "desc_es": "El kemari era un pasatiempo de la nobleza en el que los jugadores mantienen una pelota de cuero en el aire con los pies. Importaba más la gracia que ganar. Los animales que imitan la elegante etiqueta del juego reflejan con humor el atractivo de la cultura aristocrática.",
+    "title_ko": "원숭이와 개구리의 우아한 축국(게마리)",
+    "desc_ko": "게마리는 가죽 공을 땅에 떨어뜨리지 않고 발로 차올리며 주고받는 귀족들의 유희로, 승패보다 우아한 예법이 중시되었습니다. 귀족 문화의 품격을 흉내 내는 동물들의 모습이 해학적인 웃음을 자아냅니다."
   },
   {
     "chapter": "13",
@@ -280,7 +304,9 @@
     "title_fr": "Le duel magique entre singe et grenouille",
     "desc_fr": "Parodie pleine d'esprit des joutes de pouvoirs surnaturels fréquentes dans les légendes de temples et récits édifiants.",
     "title_es": "El duelo místico de poderes espirituales entre el mono y la rana",
-    "desc_es": "Los duelos de poderes místicos y pruebas de habilidades sobrenaturales aparecen con frecuencia en leyendas y relatos de templos. Aquí los animales protagonizan un misterioso duelo semejante, entrelazando el mito con la comedia. A lo largo del rollo se mantiene constante esta mirada que convierte lo sagrado en risa."
+    "desc_es": "Los duelos de poderes místicos y pruebas de habilidades sobrenaturales aparecen con frecuencia en leyendas y relatos de templos. Aquí los animales protagonizan un misterioso duelo semejante, entrelazando el mito con la comedia. A lo largo del rollo se mantiene constante esta mirada que convierte lo sagrado en risa.",
+    "title_ko": "원숭이와 개구리의 신통력 대결",
+    "desc_ko": "주술과 신통력을 겨루는 일화는 사찰의 연기담과 설화에 자주 등장합니다. 여기서는 동물들이 신비로운 법술 대결을 펼치며 신화와 희극을 엮어내, 성스러운 것을 웃음으로 전환하는 이 작품의 일관된 시선을 보여줍니다."
   },
   {
     "chapter": "14",
@@ -302,6 +328,8 @@
     "title_fr": "L'apparition propice du serpent",
     "desc_fr": "Symbole de renouveau par sa mue et divinité des eaux et de la fertilité, le serpent clôt le rouleau sur une note mythique et faste.",
     "title_es": "La auspiciosa manifestación de la serpiente",
-    "desc_es": "Debido a que muda su piel y renace, la serpiente ha simbolizado durante mucho tiempo la renovación y la inmortalidad. También era venerada como deidad del agua y la fertilidad, y su aparición solía narrarse como un augurio propicio. La llegada de la serpiente confiere aquí una profundidad mítica al relato festivo precedente."
+    "desc_es": "Debido a que muda su piel y renace, la serpiente ha simbolizado durante mucho tiempo la renovación y la inmortalidad. También era venerada como deidad del agua y la fertilidad, y su aparición solía narrarse como un augurio propicio. La llegada de la serpiente confiere aquí una profundidad mítica al relato festivo precedente.",
+    "title_ko": "상서로운 징조로 나타난 뱀",
+    "desc_ko": "허물을 벗고 다시 태어나는 특성 때문에 뱀은 예로부터 재생과 불멸을 상징했습니다. 물과 풍요의 신으로도 숭배되었으며, 그 출현은 길조로 여겨져 앞선 축제의 서사에 신화적인 깊이를 더해줍니다."
   }
 ]

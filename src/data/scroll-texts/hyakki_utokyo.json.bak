@@ -10,7 +10,9 @@
     "descen": "Past the gold-flecked frontispiece, the nocturnal procession begins. A floating spirit bearing a fan and a figure carrying a large sack lead the way, followed by a demon applying makeup behind a drape, a long-tongued monster, a scaly beast, and an axe-wielding red ogre.",
     "desc_zh": "经过金色斑点的卷首插画，夜间游行开始了。一个手持扇子的漂浮精灵和一个背着大袋子的人影在前面引路，后面跟着一个在窗帘后面化妆的恶魔、一个长舌怪物、一个鳞片野兽和一个挥舞斧头的红色食人魔。",
     "title_fr": "L'avant-garde crépusculaire et le début de la parade",
-    "desc_fr": "Au-delà du frontispice rehaussé de poudre d'or s'ouvre la marche nocturne. Un esprit flottant dans les airs avec un éventail et une silhouette portant un grand sac ouvrent la voie, suivis d'un spectre se maquillant derrière une tenture, d'un monstre tirant la langue, d'une bête couverte d'écailles et d'un ogre rouge armé d'une grande hache."
+    "desc_fr": "Au-delà du frontispice rehaussé de poudre d'or s'ouvre la marche nocturne. Un esprit flottant dans les airs avec un éventail et une silhouette portant un grand sac ouvrent la voie, suivis d'un spectre se maquillant derrière une tenture, d'un monstre tirant la langue, d'une bête couverte d'écailles et d'un ogre rouge armé d'une grande hache.",
+    "title_es": "La vanguardia del anochecer",
+    "desc_es": "Tras el frontispicio salpicado de oro comienza la procesión nocturna. Un espíritu flotante con abanico y una figura que carga un gran saco abren paso, seguidos por un demonio maquillándose tras una cortina, un monstruo de lengua larga, una bestia escamosa y un ogro rojo armado con hacha."
   },
   {
     "chapter": "2",
@@ -23,7 +25,9 @@
     "descen": "Amid misty pines and rocks, bizarre creatures gather. Monks and curious figures pass by—including a rabbit demon in red robes and a three-eyed spirit—while hand drums and swirling dark clouds swell the procession.",
     "desc_zh": "云雾缭绕的松石间，奇异的生物聚集。僧侣和好奇的人物经过，其中包括穿着红袍的兔妖和三眼精灵，而手鼓和旋转的乌云则使游行队伍膨胀。",
     "title_fr": "Rassemblement dans la brume et amplification du cortège",
-    "desc_fr": "Parmi les pins et les rochers embrumés, des créatures étranges rejoignent tour à tour le cortège. Sous le regard d'un personnage coiffé d'un eboshi tenant un chasse-mouches (hossu), défilent un lièvre spectre en robe vermillon, un esprit à trois yeux et une silhouette monastique coiffée d'un chapeau tressé, accompagnés de tambours et de nuées sombres."
+    "desc_fr": "Parmi les pins et les rochers embrumés, des créatures étranges rejoignent tour à tour le cortège. Sous le regard d'un personnage coiffé d'un eboshi tenant un chasse-mouches (hossu), défilent un lièvre spectre en robe vermillon, un esprit à trois yeux et une silhouette monastique coiffée d'un chapeau tressé, accompagnés de tambours et de nuées sombres.",
+    "title_es": "Reunión en la bruma",
+    "desc_es": "Entre pinos y rocas envueltos en niebla se congregan extrañas criaturas. Pasan monjes y figuras singulares —incluidos un demonio conejo con túnica roja y un espíritu de tres ojos— mientras tambores de mano y remolinos de nubes oscuras engrosan el cortejo."
   },
   {
     "chapter": "3",
@@ -36,7 +40,9 @@
     "descen": "Accompanied by flutes and cymbals, the revelry of spirits and animated household objects reaches its peak. Figures on stilts, a daikon-headed drummer, lampstand spirits, a rokurokubi, and creatures spilling from a broken storage chest fill the scene alongside kettle-headed demons and lotus-bearing frogs.",
     "desc_zh": "在笛子和铙钹的伴奏下，精灵和动画家居用品的狂欢达到了顶峰。踩高跷的人物、白萝卜头的鼓手、灯台精灵、六六物以及从破损的储物箱中溢出的生物，以及壶头恶魔和莲花青蛙，充满了整个场景。",
     "title_fr": "Métamorphose des objets et bacchanale des cent démons",
-    "desc_fr": "Au son des flûtes et des cliquettes, la ronde effrénée des tsukumogami et des spectres atteint son apogée : équilibristes sur échasses, joueur de tambour à tête de radis blanc, esprit de lampadaire, rokurokubi au cou démesuré, femme spectre bicéphale, créatures jaillissant d'un coffre brisé et grenouilles brandissant des feuilles de lotus emplissent la scène."
+    "desc_fr": "Au son des flûtes et des cliquettes, la ronde effrénée des tsukumogami et des spectres atteint son apogée : équilibristes sur échasses, joueur de tambour à tête de radis blanc, esprit de lampadaire, rokurokubi au cou démesuré, femme spectre bicéphale, créatures jaillissant d'un coffre brisé et grenouilles brandissant des feuilles de lotus emplissent la scène.",
+    "title_es": "Pandemónium de objetos encantados",
+    "desc_es": "Acompañada por flautas y platillos, la juerga de espíritus y objetos domésticos animados alcanza su apogeo. Figuras sobre zancos, un tamborilero con cabeza de rábano daikon, espíritus de candelabros, un rokurokubi y criaturas que brotan de un arcón roto llenan la escena junto a demonios con cabeza de caldera y ranas portando hojas de loto."
   },
   {
     "chapter": "4",
@@ -49,7 +55,9 @@
     "descen": "A demon reading from a scroll, a red oni carrying a five-colored banner, a winged tengu, and a straw-covered spirit bearing a flaming cauldron march forward. The chaotic romp transitions into a solemn, ceremonial procession as dawn approaches.",
     "desc_zh": "读卷轴的恶魔、手持五色旗帜的红色鬼、长着翅膀的天狗、手持火焰鼎的稻草鬼魂向前行进。随着黎明的临近，混乱的嬉戏变成了庄严的仪式游行。",
     "title_fr": "Présage de l'aube et procession rituelle",
-    "desc_fr": "Un démon lisant un rouleau déployé, un ogre rouge portant un étendard aux cinq couleurs, un tengu ailé et un esprit vêtu de paille transportant un chaudron enflammé s'avancent. La danse désordonnée cède place à un défilé ordonné et rituel, annonçant la fin prochaine de la nuit."
+    "desc_fr": "Un démon lisant un rouleau déployé, un ogre rouge portant un étendard aux cinq couleurs, un tengu ailé et un esprit vêtu de paille transportant un chaudron enflammé s'avancent. La danse désordonnée cède place à un défilé ordonné et rituel, annonçant la fin prochaine de la nuit.",
+    "title_es": "Presagio del alba cercana",
+    "desc_es": "Un demonio leyendo un rollo, un oni rojo portando un estandarte de cinco colores, un tengu alado y un espíritu cubierto de paja cargando un caldero en llamas avanzan. La caótica algarabía da paso a una solemne procesión ceremonial al acercarse el amanecer."
   },
   {
     "chapter": "5",
@@ -62,6 +70,8 @@
     "descen": "Spirits lingering near a woven chest scatter in confusion as the crimson morning sun appears. Dispersed by the light of dawn, the fantastical night parade dissolves back into silence, concluding the scroll.",
     "desc_zh": "当深红色的朝阳出现时，徘徊在编织箱附近的灵魂在混乱中四散开来。梦幻般的夜晚游行被黎明的光芒驱散，又归于寂静，画卷结束。",
     "title_fr": "Apparition du disque solaire et dispersion des spectres",
-    "desc_fr": "Les spectres rassemblés autour d'un coffre tressé prennent la fuite en tous sens, surpris par le disque solaire vermeil qui s'élève à l'orient. La lumière du jour met un terme à la cavalcade nocturne, et le rouleau s'achève paisiblement sur son colophon et son sceau rouge."
+    "desc_fr": "Les spectres rassemblés autour d'un coffre tressé prennent la fuite en tous sens, surpris par le disque solaire vermeil qui s'élève à l'orient. La lumière du jour met un terme à la cavalcade nocturne, et le rouleau s'achève paisiblement sur son colophon et son sceau rouge.",
+    "title_es": "Amanecer y disolución",
+    "desc_es": "Los espíritus que merodean cerca de un cofre trenzado se dispersan confusos al aparecer el sol carmesí de la mañana. Disipado por la luz del alba, el fantástico desfile nocturno se desvanece de nuevo en el silencio, concluyendo el rollo."
   }
 ]

@@ -21,27 +21,47 @@
     {
       "name": "仏教",
       "id": "buddhism",
-      "slug": "buddhism"
+      "slug": "buddhism",
+      "nameen": "Buddhism",
+      "name_zh": "佛教",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "鬼",
       "id": "demon",
-      "slug": "demon"
+      "slug": "demon",
+      "nameen": "Demons (Oni)",
+      "name_zh": "鬼",
+      "name_fr": "Démons (Oni)",
+      "name_es": "Demonios (Oni)"
     },
     {
       "name": "巫女",
       "id": "shrinemaiden",
-      "slug": "shrinemaiden"
+      "slug": "shrinemaiden",
+      "nameen": "Shrine Maidens (Miko)",
+      "name_zh": "巫女",
+      "name_fr": "Prêtresses (Miko)",
+      "name_es": "Doncellas de santuario (Miko)"
     },
     {
       "name": "双六",
       "id": "sugoroku",
-      "slug": "sugoroku"
+      "slug": "sugoroku",
+      "nameen": "Sugoroku",
+      "name_zh": "双六",
+      "name_fr": "Sugoroku",
+      "name_es": "Sugoroku"
     },
     {
       "name": "出産",
       "id": "childbirth",
-      "slug": "childbirth"
+      "slug": "childbirth",
+      "nameen": "Childbirth",
+      "name_zh": "分娩",
+      "name_fr": "Naissance",
+      "name_es": "Nacimiento"
     }
   ],
   "kotobagaki": true,
@@ -199,5 +219,7 @@
   "era_fr": "Heian",
   "type_fr": "Emaki",
   "sourceImage_fr": "Gaki-zōshi (ColBase)",
-  "publishedAt": "2026-12-04"
+  "publishedAt": "2026-12-04",
+  "title_es": "Gaki-zōshi (Rollo de los Espíritus Hambrientos, versión Kawamoto)",
+  "desc_es": "Versión de la familia Kawamoto del Gaki-zōshi (Rollo de los Espíritus Hambrientos), conservada en el Museo Nacional de Tokio. Un emaki exclusivamente pictórico sin kotobagaki que representa diversos espíritus hambrientos (preta) descritos en el sutra Shōbōnenjō-kyō en medio de escenas de la vida cotidiana del período Heian."
 }

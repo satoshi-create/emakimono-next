@@ -15,12 +15,14 @@ import {
 
 export const I18N_BATCH_FORMAT_VERSION = 1;
 
-const TARGET_SET = new Set(["common", "scrollMetadata", "scrollTexts"]);
+const TARGET_SET = new Set(["common", "scrollMetadata", "scrollTexts", "staticData"]);
 
 const WRITE_ROOTS = [
   path.join(process.cwd(), "public", "locales"),
   path.join(process.cwd(), "src", "data", "scroll-metadata", "scrolls"),
   path.join(process.cwd(), "src", "data", "scroll-texts"),
+  path.join(process.cwd(), "src", "data", "faq"),
+  path.join(process.cwd(), "src", "data"),
 ].map((p) => path.resolve(p));
 
 // =============================================================================
@@ -234,6 +236,96 @@ function deepMergeObjects(target, source) {
   return out;
 }
 
+
+function hubCap(locale) {
+  return locale.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
+}
+
+function staticFaqPath() {
+  return path.join(process.cwd(), "src", "data", "faq", "emakiFaq.js");
+}
+
+function staticHubPath() {
+  return path.join(process.cwd(), "src", "data", "hubPages.ts");
+}
+
+function replaceJsObjectEntry(source, constName, locale, newValueObj) {
+  const marker = `const ${constName} = {`;
+  const start = source.indexOf(marker);
+  if (start < 0) return source;
+  const bodyStart = start + marker.length;
+  const keyLit = locale.includes("-") ? `"${locale}"` : locale;
+  const keyRe = new RegExp(`(^|\n)(\s*)(?:"${locale.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"|${locale.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\s*:\s*`, "m");
+  const m = keyRe.exec(source.slice(bodyStart));
+  const serialized = JSON.stringify(newValueObj, null, 2).split("\n").map((l, idx) => idx === 0 ? l : "  " + l).join("\n");
+  if (!m) {
+    let depth = 1, i = bodyStart;
+    for (; i < source.length && depth > 0; i++) {
+      if (source[i] === "{") depth++;
+      else if (source[i] === "}") depth--;
+    }
+    const closePos = i - 1;
+    return source.slice(0, closePos) + `\n  ${keyLit}: ${serialized},\n` + source.slice(closePos);
+  }
+  const valStart = bodyStart + m.index + m[0].length;
+  const open = source[valStart];
+  const close = open === "{" ? "}" : "]";
+  let depth = 0, i = valStart;
+  for (; i < source.length; i++) {
+    if (source[i] === open) depth++;
+    else if (source[i] === close) {
+      depth--;
+      if (depth === 0) { i++; break; }
+    }
+  }
+  return source.slice(0, valStart) + serialized + source.slice(i);
+}
+
+function upsertHubLocaleFields(source, slug, titleKey, titleVal, descKey, descVal) {
+  const slugMarker = "slug: " + JSON.stringify(slug);
+  const idx = source.indexOf(slugMarker);
+  if (idx < 0) return { text: source, changed: false, added: 0, updated: 0 };
+  const nextBrace = source.indexOf("  },", idx);
+  if (nextBrace < 0) return { text: source, changed: false, added: 0, updated: 0 };
+  let block = source.slice(idx, nextBrace);
+  let added = 0, updated = 0;
+
+  const applyProp = (prop, val) => {
+    if (typeof val !== "string" || !val.trim()) return;
+    const lit = JSON.stringify(val);
+    const keyIdx = block.indexOf(prop + ":");
+    if (keyIdx >= 0) {
+      const colonIdx = keyIdx + prop.length + 1;
+      const q1 = block.indexOf("\"", colonIdx);
+      let q2 = q1 + 1;
+      while (q2 < block.length) {
+        if (block[q2] === "\\") { q2 += 2; continue; }
+        if (block[q2] === "\"") break;
+        q2++;
+      }
+      const prevLit = block.slice(q1, q2 + 1);
+      if (prevLit !== lit) {
+        block = block.slice(0, q1) + lit + block.slice(q2 + 1);
+        updated++;
+      }
+    } else {
+      const anchor = block.includes("descriptionEs:") ? "descriptionEs:" : "descriptionEn:";
+      const aIdx = block.indexOf(anchor);
+      if (aIdx >= 0) {
+        const afterVal = block.indexOf(",\n", aIdx);
+        const insertAt = afterVal >= 0 ? afterVal + 2 : block.indexOf("\n", aIdx) + 1;
+        block = block.slice(0, insertAt) + "    " + prop + ": " + lit + ",\n" + block.slice(insertAt);
+        added++;
+      }
+    }
+  };
+
+  applyProp(titleKey, titleVal);
+  applyProp(descKey, descVal);
+  if (added === 0 && updated === 0) return { text: source, changed: false, added: 0, updated: 0 };
+  return { text: source.slice(0, idx) + block + source.slice(nextBrace), changed: true, added, updated };
+}
+
 // =============================================================================
 // Export
 // =============================================================================
@@ -415,6 +507,50 @@ export async function buildI18nExportPackage({ locale, targets, mode }) {
     }
   }
 
+
+  if (targets.has("staticData")) {
+    const { getFaqMeta, getGuideSections, getFaqItems } = await import("@/data/faq/emakiFaq");
+    const { HUB_PAGES } = await import("@/data/hubPages");
+    const cap = hubCap(locale);
+    const titleKey = `title${cap}`;
+    const descKey = `description${cap}`;
+
+    const enMeta = getFaqMeta("en");
+    const locMeta = getFaqMeta(locale);
+    const enGuides = getGuideSections("en");
+    const locGuides = getGuideSections(locale);
+    const enFaq = getFaqItems("en");
+    const locFaq = getFaqItems(locale);
+
+    const hubs = {};
+    for (const h of HUB_PAGES) {
+      const curTitle = typeof h[titleKey] === "string" ? h[titleKey] : "";
+      const curDesc = typeof h[descKey] === "string" ? h[descKey] : "";
+      if (mode === "missing" && curTitle && curDesc) continue;
+      hubs[h.slug] = {
+        slug: h.slug,
+        referenceTitle: h.titleEn || h.titleJa,
+        referenceDescription: h.descriptionEn || h.descriptionJa,
+        [titleKey]: curTitle,
+        [descKey]: curDesc,
+      };
+    }
+
+    payload.staticData = {
+      faq: {
+        meta: { reference: enMeta, value: locMeta },
+        guideSections: { reference: enGuides, value: locGuides },
+        faqItems: { reference: enFaq, value: locFaq },
+      },
+      hubs: {
+        titleField: titleKey,
+        descriptionField: descKey,
+        hubCount: Object.keys(hubs).length,
+        items: hubs,
+      },
+    };
+  }
+
   return {
     formatVersion: I18N_BATCH_FORMAT_VERSION,
     locale,
@@ -454,7 +590,8 @@ export function validateImportPackage(body) {
   const hasBlock =
     data.common != null ||
     data.scrollMetadata != null ||
-    data.scrollTexts != null;
+    data.scrollTexts != null ||
+    data.staticData != null;
   if (!hasBlock) {
     return { ok: false, error: "targets must include at least one surface" };
   }
@@ -475,6 +612,7 @@ export function applyI18nImportPackage({ pkg, dryRun }) {
       common: emptyStats(),
       scrollMetadata: emptyStats(),
       scrollTexts: emptyStats(),
+      staticData: emptyStats(),
     },
     warnings: /** @type {string[]} */ ([]),
   };
@@ -715,6 +853,70 @@ export function applyI18nImportPackage({ pkg, dryRun }) {
         if (touched && !dryRun) {
           atomicWriteJsonFile(filePath, scenes);
         }
+      }
+    }
+  }
+
+
+  const staticBlock = data.staticData;
+  if (staticBlock && typeof staticBlock === "object") {
+    // FAQ
+    const faqObj = /** @type {Record<string, unknown>} */ (staticBlock).faq;
+    if (faqObj && typeof faqObj === "object") {
+      const faqPath = staticFaqPath();
+      let faqText = fs.readFileSync(faqPath, "utf8");
+      let faqChanged = false;
+      for (const blockName of ["meta", "guideSections", "faqItems"]) {
+        const entry = faqObj[blockName];
+        const val = entry && typeof entry === "object" && "value" in entry ? entry.value : entry;
+        if (val && typeof val === "object") {
+          const nextText = replaceJsObjectEntry(faqText, blockName, locale, val);
+          if (nextText !== faqText) {
+            faqText = nextText;
+            faqChanged = true;
+            result.stats.staticData.updated += 1;
+          } else {
+            result.stats.staticData.skipped += 1;
+          }
+        }
+      }
+      if (faqChanged && !dryRun) {
+        const dir = path.dirname(faqPath);
+        const tmp = path.join(dir, `.emakiFaq.js.${process.pid}.${Date.now()}.tmp`);
+        fs.writeFileSync(tmp, faqText, "utf8");
+        fs.copyFileSync(faqPath, `${faqPath}.bak`);
+        fs.renameSync(tmp, faqPath);
+      }
+    }
+
+    // Hubs
+    const hubsObj = /** @type {Record<string, unknown>} */ (staticBlock).hubs;
+    const items = hubsObj && typeof hubsObj === "object" ? (hubsObj.items ?? hubsObj) : null;
+    if (items && typeof items === "object") {
+      const cap = hubCap(locale);
+      const titleKey = `title${cap}`;
+      const descKey = `description${cap}`;
+      const hubPath = staticHubPath();
+      let hubText = fs.readFileSync(hubPath, "utf8");
+      let hubChanged = false;
+      for (const [slug, item] of Object.entries(items)) {
+        if (!item || typeof item !== "object") continue;
+        const resHub = upsertHubLocaleFields(hubText, slug, titleKey, item[titleKey], descKey, item[descKey]);
+        if (resHub.changed) {
+          hubText = resHub.text;
+          hubChanged = true;
+          result.stats.staticData.added += resHub.added;
+          result.stats.staticData.updated += resHub.updated;
+        } else {
+          result.stats.staticData.skipped += 1;
+        }
+      }
+      if (hubChanged && !dryRun) {
+        const dir = path.dirname(hubPath);
+        const tmp = path.join(dir, `.hubPages.ts.${process.pid}.${Date.now()}.tmp`);
+        fs.writeFileSync(tmp, hubText, "utf8");
+        fs.copyFileSync(hubPath, `${hubPath}.bak`);
+        fs.renameSync(tmp, hubPath);
       }
     }
   }

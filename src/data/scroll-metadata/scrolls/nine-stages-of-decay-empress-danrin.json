@@ -41,7 +41,8 @@
       "name_zh": "无常",
       "nameen": "Impermanence (Mujō)",
       "name_fr": "Impermanence (Mujō)",
-      "name_es": "Impermanencia (Mujō)"
+      "name_es": "Impermanencia (Mujō)",
+      "name_ko": "무상"
     },
     {
       "name": "仏教",
@@ -50,7 +51,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     },
     {
       "name": "死生観",
@@ -59,7 +61,8 @@
       "name_zh": "生死观",
       "nameen": "Views of Life and Death",
       "name_fr": "Conceptions de la vie et de la mort",
-      "name_es": "Visiones de la vida y la muerte"
+      "name_es": "Visiones de la vida y la muerte",
+      "name_ko": "사생관"
     },
     {
       "name": "解剖学",
@@ -68,7 +71,8 @@
       "name_zh": "解剖学",
       "nameen": "Anatomy",
       "name_fr": "Anatomie",
-      "name_es": "Anatomía"
+      "name_es": "Anatomía",
+      "name_ko": "해부학"
     }
   ],
   "personname": [
@@ -215,5 +219,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Les Neuf étapes de la décomposition de l'impératrice Danrin (Wikimedia Commons)",
   "title_es": "Las Nueve Etapas de la Descomposición de la Emperatriz Danrin",
-  "desc_es": "Las Nueve Etapas de la Descomposición de la Emperatriz Danrin: un rollo manuscrito budista del período Edo conservado en el Museo de Arte de Honolulu. Este excepcional kusōzu retrata el cuerpo de la emperatriz a través de nueve etapas de descomposición con una pincelada delicada. Desplázate horizontalmente para explorar cada etapa."
+  "desc_es": "Las Nueve Etapas de la Descomposición de la Emperatriz Danrin: un rollo manuscrito budista del período Edo conservado en el Museo de Arte de Honolulu. Este excepcional kusōzu retrata el cuerpo de la emperatriz a través de nueve etapas de descomposición con una pincelada delicada. Desplázate horizontalmente para explorar cada etapa.",
+  "title_ko": "단린황후 구상도권",
+  "desc_ko": "호놀룰루 미술관이 소장한 에도 시대의 불교 두루마리 그림입니다. 단린황후의 육신이 사후 아홉 단계에 걸쳐 변화해 가는 모습을 섬세한 필치로 묘사했습니다.",
+  "era_ko": "에도 시대",
+  "type_ko": "그림 두루마리"
 }

@@ -10,7 +10,9 @@
     "descen": "As the Night Parade begins, a blue demon donning a court cap and holding a massive spear leads the vanguard, accompanied by nimble imps racing ahead with torches and ritual staffs.",
     "desc_zh": "夜间游行开始时，一个头戴宫廷帽、手持巨大长矛的蓝色恶魔引领先锋，伴随着敏捷的小恶魔，他们手持火把和仪式杖在前面奔跑。",
     "title_fr": "L'avant-garde coiffée d'un bonnet et armée d'une hallebarde",
-    "desc_fr": "À la tombée de la nuit s'ouvre la Parade nocturne des cent démons. Menée par un démon bleu coiffé d'un bonnet de cour et brandissant une longue hallebarde, la troupe est précédée de diablotins agiles portant torches et bâtons rituels (gohei) pour frayer le passage dans l'obscurité."
+    "desc_fr": "À la tombée de la nuit s'ouvre la Parade nocturne des cent démons. Menée par un démon bleu coiffé d'un bonnet de cour et brandissant une longue hallebarde, la troupe est précédée de diablotins agiles portant torches et bâtons rituels (gohei) pour frayer le passage dans l'obscurité.",
+    "title_es": "Vanguardia con corona y lanza",
+    "desc_es": "Al comenzar el Desfile Nocturno, un demonio azul ataviado con gorro cortesano y empuñando una enorme lanza encabeza la vanguardia, acompañado por ágiles diablillos que corren delante con antorchas y báculos rituales."
   },
   {
     "chapter": "2",
@@ -23,7 +25,9 @@
     "descen": "Bizarre apparitions advance, including a phantom sweeping forward beneath a fluttering cloth, a demon brandishing a wooden mallet, and an unsettling bright-red mass.",
     "desc_zh": "奇异的幻影不断出现，包括在飘动的布下扫荡的幽灵、挥舞着木槌的恶魔，以及令人不安的鲜红色物体。",
     "title_fr": "Démons à la grande étoffe, masse écarlate et maillet",
-    "desc_fr": "D'étranges apparitions s'avancent : un spectre soulevant le vent sous une vaste pièce d'étoffe flottante, une créature difforme brandissant un maillet de bois et une inquiétante masse d'un rouge vif qui accentuent l'étrangeté du cortège."
+    "desc_fr": "D'étranges apparitions s'avancent : un spectre soulevant le vent sous une vaste pièce d'étoffe flottante, une créature difforme brandissant un maillet de bois et une inquiétante masse d'un rouge vif qui accentuent l'étrangeté du cortège.",
+    "title_es": "Tela flotante, masa roja y mazo",
+    "desc_es": "Avanzan extrañas apariciones, entre ellas un fantasma que se desliza bajo una tela ondeante, un demonio que blande un mazo de madera y una inquietante masa de color rojo brillante."
   },
   {
     "chapter": "3",
@@ -36,7 +40,9 @@
     "descen": "Monstrous court ladies gather to peer into mirrors and apply black tooth dye (ohaguro), while a female fox yokai carrying a large sack hurries to join the throng.",
     "desc_zh": "可怕的宫女们聚集在一起，对着镜子涂抹黑色的牙齿染料（ohaguro），而一只背着大袋子的雌性狐狸妖怪也急忙加入到人群中。",
     "title_fr": "La toilette des dames de cour et le porteur de sac",
-    "desc_fr": "Rassemblées dans l'ombre, des spectres de dames de cour se mirent et se noircissent les dents (ohaguro), tandis qu'une renarde yōkai portant un grand sac accourt derrière elles pour rejoindre la procession."
+    "desc_fr": "Rassemblées dans l'ombre, des spectres de dames de cour se mirent et se noircissent les dents (ohaguro), tandis qu'une renarde yōkai portant un grand sac accourt derrière elles pour rejoindre la procession.",
+    "title_es": "Damas de la corte y la portadora del saco",
+    "desc_es": "Monstruosas damas de la corte se reúnen para mirarse en espejos y aplicarse tinte negro en los dientes (ohaguro), mientras una zorra yōkai que carga un gran saco se apresura a unirse a la comitiva."
   },
   {
     "chapter": "4",
@@ -49,7 +55,9 @@
     "descen": "Discarded traditional instruments—such as biwa lutes, koto harps, and sho mouth organs—awaken into spirited tsukumogami, marching as if playing an uncanny tune.",
     "desc_zh": "废弃的传统乐器——如琵琶、古琴和吹口琴——苏醒为充满活力的“津云神”，行进中仿佛演奏着神秘的曲调。",
     "title_fr": "Tsukumogami d'instruments de musique",
-    "desc_fr": "De vieux instruments de musique — luths biwa, cithares koto et orgues à bouche shō — s'animent d'une vie propre et défilent en rang comme s'ils jouaient un air inquiétant."
+    "desc_fr": "De vieux instruments de musique — luths biwa, cithares koto et orgues à bouche shō — s'animent d'une vie propre et défilent en rang comme s'ils jouaient un air inquiétant.",
+    "title_es": "Tsukumogami de instrumentos musicales",
+    "desc_es": "Instrumentos tradicionales desechados —como laúdes biwa, cítaras koto y órganos de boca shō— despiertan convertidos en animados tsukumogami y marchan como si interpretaran una inquietante melodía."
   },
   {
     "chapter": "5",
@@ -62,7 +70,9 @@
     "descen": "Buddhist ritual implements and temple furnishings, including temple gongs (waniguchi), whisk brushes (hossu), and ceremonial scepters (nyoi), transform into strange walking creatures.",
     "desc_zh": "佛教仪式用具和寺庙陈设，包括寺庙锣（waniguchi）、拂笔（hossu）和仪式权杖（nyoi），都变成了奇怪的行走生物。",
     "title_fr": "Tsukumogami d'objets rituels",
-    "desc_fr": "Des objets rituels bouddhiques — gongs de temple (waniguchi), chasse-mouches (hossu) et sceptres cérémoniels (nyoi) — se métamorphosent en créatures singulières et déambulent, affranchis de leur fonction liturgique."
+    "desc_fr": "Des objets rituels bouddhiques — gongs de temple (waniguchi), chasse-mouches (hossu) et sceptres cérémoniels (nyoi) — se métamorphosent en créatures singulières et déambulent, affranchis de leur fonction liturgique.",
+    "title_es": "Tsukumogami de objetos rituales",
+    "desc_es": "Objetos rituales budistas y enseres de templo, incluidos gongs de templo (waniguchi), espantamoscas (hossu) y cetros ceremoniales (nyoi), se transforman en extrañas criaturas caminantes."
   },
   {
     "chapter": "6",
@@ -75,7 +85,9 @@
     "descen": "The procession grows ever more lively with everyday items on the move, including demons unrolling scrolls, creatures wearing cymbals on their heads, animated lanterns, and umbrellas.",
     "desc_zh": "游行队伍中的日常物品不断移动，包括展开卷轴的恶魔、头上戴钹的生物、动画灯笼和雨伞，游行队伍变得更加热闹。",
     "title_fr": "Ustensiles du quotidien et rouleaux en marche",
-    "desc_fr": "Le cortège gagne en animation avec des objets usuels en mouvement : un spectre déroulant un manuscrit, une créature coiffée de cymbales (dōbyōshi), ainsi que des lanternes et ombrelles animées."
+    "desc_fr": "Le cortège gagne en animation avec des objets usuels en mouvement : un spectre déroulant un manuscrit, une créature coiffée de cymbales (dōbyōshi), ainsi que des lanternes et ombrelles animées.",
+    "title_es": "Utensilios cotidianos y rollos en marcha",
+    "desc_es": "La procesión se vuelve aún más animada con objetos cotidianos en movimiento, como demonios desenrollando manuscritos, criaturas con platillos sobre la cabeza, linternas animadas y sombrillas."
   },
   {
     "chapter": "7",
@@ -88,7 +100,9 @@
     "descen": "Terrified by an imposing red demon, a swarm of small creatures bursts out from an opened wooden chest (karabitsu), scattering into the ongoing parade.",
     "desc_zh": "一群小生物被强大的红色恶魔吓坏了，从打开的木箱（karabitsu）中冲出来，散入正在进行的游行队伍中。",
     "title_fr": "Démons s'échappant d'un coffre karabitsu",
-    "desc_fr": "Effrayés par un imposant démon rouge, de petits spectres soulèvent le couvercle d'un coffre en bois sur pieds (karabitsu) et jaillissent pêle-mêle pour rejoindre la procession."
+    "desc_fr": "Effrayés par un imposant démon rouge, de petits spectres soulèvent le couvercle d'un coffre en bois sur pieds (karabitsu) et jaillissent pêle-mêle pour rejoindre la procession.",
+    "title_es": "Huida desde el cofre karabitsu",
+    "desc_es": "Aterrorizado por un imponente demonio rojo, un enjambre de pequeñas criaturas irrumpe desde el interior de un cofre de madera con patas abierto (karabitsu) y se dispersa en el desfile."
   },
   {
     "chapter": "8",
@@ -101,7 +115,9 @@
     "descen": "Creatures clamber over and around a massive vintage bamboo trunk (tsuzura), joined by kitchen tsukumogami like pot lids, cauldrons, and gongs as the frenzy peaks.",
     "desc_zh": "生物们在一个巨大的老式竹干（tsuzura）上和周围攀爬，厨房的“tsukumogami”（如锅盖、大锅和锣）也加入其中，达到了疯狂的顶峰。",
     "title_fr": "Yōkai juchés sur la vieille malle tsuzura",
-    "desc_fr": "Des créatures grouillent autour et au sommet d'une grande malle ancienne en vannerie (tsuzura), rejointes par des tsukumogami d'ustensiles domestiques — couvercles de marmite, chaudrons et gongs — alors que la frénésie atteint son paroxysme."
+    "desc_fr": "Des créatures grouillent autour et au sommet d'une grande malle ancienne en vannerie (tsuzura), rejointes par des tsukumogami d'ustensiles domestiques — couvercles de marmite, chaudrons et gongs — alors que la frénésie atteint son paroxysme.",
+    "title_es": "Yōkai sobre el viejo baúl",
+    "desc_es": "Las criaturas trepan sobre y alrededor de un enorme baúl antiguo de cestería (tsuzura), acompañadas por tsukumogami de cocina como tapas de olla, calderos y gongs mientras el frenesí alcanza su punto álgido."
   },
   {
     "chapter": "9",
@@ -114,6 +130,8 @@
     "descen": "A massive, fiery crimson orb (the morning sun) suddenly appears amidst the dark clouds. Overcome with dread at the radiant dawn, the demons flee headlong into the shadows, bringing the parade to an end.",
     "desc_zh": "一个巨大的、火红色的球体（早晨的太阳）突然出现在乌云之中。黎明时分，恶魔们克服了恐惧，一头逃入阴影，游行结束了。",
     "title_fr": "La boule de feu et la débandade",
-    "desc_fr": "Au milieu des nuages sombres surgit soudain un immense globe incandescent d'un rouge écarlate (le disque solaire de l'aube). Terrifiés par cette clarté matinale, démons et spectres fuient à toutes jambes en jetant des regards en arrière, et le rouleau s'achève dans le silence."
+    "desc_fr": "Au milieu des nuages sombres surgit soudain un immense globe incandescent d'un rouge écarlate (le disque solaire de l'aube). Terrifiés par cette clarté matinale, démons et spectres fuient à toutes jambes en jetant des regards en arrière, et le rouleau s'achève dans le silence.",
+    "title_es": "Bola de fuego y desbandada",
+    "desc_es": "Un inmenso orbe carmesí ardiente (el sol de la mañana) aparece repentinamente entre las nubes oscuras. Presas del pavor ante el alba radiante, los demonios huyen despavoridos hacia las sombras, poniendo fin al desfile."
   }
 ]

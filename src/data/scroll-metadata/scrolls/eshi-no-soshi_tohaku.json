@@ -25,7 +25,8 @@
       "name_zh": "绘师",
       "nameen": "Painters & Artists",
       "name_fr": "Peintres et artistes",
-      "name_es": "Pintores y artistas"
+      "name_es": "Pintores y artistas",
+      "name_ko": "화가·장인"
     },
     {
       "name": "説話",
@@ -34,7 +35,8 @@
       "name_zh": "说话",
       "nameen": "Tales (Setsuwa)",
       "name_fr": "Récits (Setsuwa)",
-      "name_es": "Relatos (Setsuwa)"
+      "name_es": "Relatos (Setsuwa)",
+      "name_ko": "설화"
     },
     {
       "name": "申文",
@@ -43,7 +45,8 @@
       "name_zh": "申文",
       "nameen": "Petitions (Mōshibumi)",
       "name_fr": "Requêtes (Mōshibumi)",
-      "name_es": "Peticiones (Mōshibumi)"
+      "name_es": "Peticiones (Mōshibumi)",
+      "name_ko": "신문(상소문)"
     }
   ],
   "kotobagaki": true,
@@ -231,5 +234,9 @@
   "sourceImage_fr": "Eshi no Sōshi (Musée national de Tokyo)",
   "title_es": "Eshi no Sōshi (Historia ilustrada de un pintor)",
   "desc_es": "Eshi no Sōshi (Historia ilustrada de un pintor) es un emakimono del período Kamakura que narra con humor y melancolía el ascenso y caída de un pobre pintor de la corte al que se le concede una finca que no produce ingresos.",
-  "desc_fr": "Rouleau illustré de la fin de l'époque de Kamakura relatant avec humour et émotion la détresse d'un peintre pauvre dont le domaine accordé par la cour s'avère stérile, ainsi que sa fierté envers son art."
+  "desc_fr": "Rouleau illustré de la fin de l'époque de Kamakura relatant avec humour et émotion la détresse d'un peintre pauvre dont le domaine accordé par la cour s'avère stérile, ainsi que sa fierté envers son art.",
+  "title_ko": "화사의 초지 (에시노소시)",
+  "desc_ko": "가마쿠라 시대에 제작된 에마키로, 수확이 전혀 없는 영지를 하사받은 가난한 궁정 화가의 희비극과 기구한 일생을 유머러스하면서도 애잔하게 그려냈습니다.",
+  "era_ko": "가마쿠라 시대",
+  "type_ko": "그림 두루마리"
 }

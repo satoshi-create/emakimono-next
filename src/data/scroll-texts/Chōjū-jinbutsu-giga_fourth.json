@@ -19,7 +19,9 @@
     "title_fr": "L'évasion des nains",
     "desc_fr": "Inspirée des récits classiques sur les peuples de petite taille mentionnés dans le Shanhaijing, cette scène croque avec verve une escapade pleine de rebondissements.",
     "title_es": "La huida de los enanos de su cautiverio",
-    "desc_es": "Según textos clásicos chinos como el Shanhaijing, los enanos eran llevados como tributo desde tierras del sur a la corte Zhou. Este volumen presenta únicamente figuras humanas, y esta escena relata tal cual las anécdotas humorísticas sobre ellos, jugando con la curiosidad ante la diferencia física y la risa que suscita."
+    "desc_es": "Según textos clásicos chinos como el Shanhaijing, los enanos eran llevados como tributo desde tierras del sur a la corte Zhou. Este volumen presenta únicamente figuras humanas, y esta escena relata tal cual las anécdotas humorísticas sobre ellos, jugando con la curiosidad ante la diferencia física y la risa que suscita.",
+    "title_ko": "포로 생활에서 탈출하는 난쟁이들",
+    "desc_ko": "《산해경》 등 중국 고전에는 남방에서 주나라 조정에 공물로 바쳐진 난쟁이들의 이야기가 전합니다. 인간만이 등장하는 정권에서는 이 유머러스한 일화를 소재로 삼아 신체적 차이에 대한 호기심과 해학을 그려냈습니다."
   },
   {
     "chapter": "2",
@@ -41,7 +43,9 @@
     "title_fr": "Le concours sacré de prouesses mystiques",
     "desc_fr": "Les joutes d'illusionnisme et de pouvoirs ésotériques, thème récurrent des chroniques de temples, sont ici rendues avec un sens aigu du divertissement.",
     "title_es": "El concurso sagrado de proezas místicas",
-    "desc_es": "El tema de la contienda mística regresa en este volumen. Los duelos de magia y hechicería aparecen con frecuencia en leyendas y relatos de templos, y su atractivo trascendía fronteras lingüísticas y culturales. La repetición de tales episodios atestigua el carácter orientado al entretenimiento del rollo."
+    "desc_es": "El tema de la contienda mística regresa en este volumen. Los duelos de magia y hechicería aparecen con frecuencia en leyendas y relatos de templos, y su atractivo trascendía fronteras lingüísticas y culturales. La repetición de tales episodios atestigua el carácter orientado al entretenimiento del rollo.",
+    "title_ko": "신통력과 법술 대결",
+    "desc_ko": "병권에 이어 신통력 대결 주제가 다시 등장합니다. 주술과 도술 시합은 언어와 문화를 넘어 사랑받던 설화 소재로, 이러한 에피소드의 반복은 이 두루마리가 지닌 오락적 성격을 잘 보여줍니다."
   },
   {
     "chapter": "3",
@@ -63,7 +67,9 @@
     "title_fr": "Les fidèles réunis pour les rites commémoratifs",
     "desc_fr": "Rassemblement autour d'un office bouddhique pour le repos des défunts, reflétant la place centrale des rites dans la vie quotidienne médiévale.",
     "title_es": "Los benefactores espirituales unidos en devociones conmemorativas",
-    "desc_es": "Los ritos conmemorativos, servicios budistas para rogar por el descanso de los difuntos, adoptaban diversas formas, desde ceremonias anuales hasta el festival Obon. El rollo muestra a personas reunidas para estos ritos, narrando historias de vida y muerte mediante sus figuras devotas y transmitiendo una época en que el budismo estaba estrechamente tejido en la vida cotidiana."
+    "desc_es": "Los ritos conmemorativos, servicios budistas para rogar por el descanso de los difuntos, adoptaban diversas formas, desde ceremonias anuales hasta el festival Obon. El rollo muestra a personas reunidas para estos ritos, narrando historias de vida y muerte mediante sus figuras devotas y transmitiendo una época en que el budismo estaba estrechamente tejido en la vida cotidiana.",
+    "title_ko": "추선 법회에 모인 신도들",
+    "desc_ko": "추선 공양은 망자의 명복을 비는 불교 의례로 기일 법회부터 우란분재까지 다양하게 행해졌습니다. 법회에 모인 사람들의 진지한 모습을 통해 삶과 죽음, 그리고 불교가 일상에 깊이 스며든 시대의 공기를 전합니다."
   },
   {
     "chapter": "4",
@@ -85,7 +91,9 @@
     "title_fr": "Le yabusame, rituel sacré du tir à l'arc monté",
     "desc_fr": "Discipline martiale et rituelle développée par les guerriers de Kamakura consistant à atteindre des cibles depuis un cheval lancé au galop.",
     "title_es": "Yabusame: El sagrado ritual del tiro con arco a caballo",
-    "desc_es": "El yabusame, el rito de disparar flechas a blancos desde un caballo al galope, fue desarrollado por los guerreros en el período Kamakura y pervive hoy en festivales de santuarios por todo Japón. En el rollo simboliza la destreza en el tiro con arco montado que se esperaba que dominaran los guerreros."
+    "desc_es": "El yabusame, el rito de disparar flechas a blancos desde un caballo al galope, fue desarrollado por los guerreros en el período Kamakura y pervive hoy en festivales de santuarios por todo Japón. En el rollo simboliza la destreza en el tiro con arco montado que se esperaba que dominaran los guerreros.",
+    "title_ko": "무사의 기마 궁술 의례, 야부사메",
+    "desc_ko": "야부사메는 질주하는 말 위에서 과녁을 쏘는 의례로, 가마쿠라 시대 무사들에 의해 발전해 오늘날에도 일본 각지 신사 축제에서 이어지고 있습니다. 무사가 갖추어야 할 기마 궁술의 기량을 상징적으로 보여줍니다."
   },
   {
     "chapter": "5",
@@ -107,7 +115,9 @@
     "title_fr": "Le dengaku, danse célébrant l'abondance des récoltes",
     "desc_fr": "Danse agraire exécutée au son des tambours portés à la taille lors du repiquage du riz, qui soulevait l'enthousiasme du peuple comme de la cour.",
     "title_es": "Dengaku: Los ritos agrícolas de danza celebratoria",
-    "desc_es": "El dengaku era una representación ofrecida durante la temporada de siembra para rogar por cosechas abundantes, bailada por intérpretes que llevaban tambores sujetos a la cintura. Su popularidad alcanzó su apogeo en el período Kamakura, cuando incluso los aristócratas acudían a contemplarlo. Los bailarines rebosan entusiasmo festivo y espíritu de bendición."
+    "desc_es": "El dengaku era una representación ofrecida durante la temporada de siembra para rogar por cosechas abundantes, bailada por intérpretes que llevaban tambores sujetos a la cintura. Su popularidad alcanzó su apogeo en el período Kamakura, cuando incluso los aristócratas acudían a contemplarlo. Los bailarines rebosan entusiasmo festivo y espíritu de bendición.",
+    "title_ko": "풍년을 기원하는 덴가쿠 춤",
+    "desc_ko": "덴가쿠는 모내기 철에 풍작을 기원하며 허리에 북을 메고 추던 예능입니다. 가마쿠라 시대에 인기가 절정에 달해 귀족들까지 관람했으며, 춤추는 이들의 역동적인 동작에 축제의 흥겨움과 축복의 기운이 가득합니다."
   },
   {
     "chapter": "6",
@@ -129,7 +139,9 @@
     "title_fr": "Le kemari, art élégant du jeu de balle",
     "desc_fr": "Divertissement raffiné de la noblesse où les joueurs se passent un ballon de cuir du pied sans le laisser toucher terre.",
     "title_es": "Kemari: El elegante arte de golpear la pelota",
-    "desc_es": "El kemari, elegante pasatiempo consistente en mantener una pelota en el aire entre un círculo de jugadores, era apreciado por la nobleza y valorado por su etiqueta y espíritu. Más tarde se difundió también entre la clase guerrera. Su juego transmite el ocio y la estética de la cultura aristocrática."
+    "desc_es": "El kemari, elegante pasatiempo consistente en mantener una pelota en el aire entre un círculo de jugadores, era apreciado por la nobleza y valorado por su etiqueta y espíritu. Más tarde se difundió también entre la clase guerrera. Su juego transmite el ocio y la estética de la cultura aristocrática.",
+    "title_ko": "우아한 공놀이, 게마리",
+    "desc_ko": "둥글게 둘러서서 공을 땅에 떨어뜨리지 않고 주고받는 게마리는 예법과 품격을 중시한 귀족들의 대표적 유희로, 이후 무사 계층에도 널리 퍼졌습니다. 귀족 문화의 여유와 미의식이 잘 드러납니다."
   },
   {
     "chapter": "7",
@@ -150,7 +162,9 @@
     "title_fr": "Le kiyari, chants rythmés des transporteurs de bois",
     "desc_fr": "Chants de travail cadencés permettant aux ouvriers de synchroniser leurs efforts pour déplacer d'imposantes pièces de charpente.",
     "title_es": "Kiyari: Los cantos rítmicos de los transportadores de madera",
-    "desc_es": "Los kiyari son cantos de trabajo entonados para sincronizar el arrastre de pesados maderos. Los cantos coordinados ayudaban a los portadores a ejercer fuerza al unísono. El kiyari pervive hoy en obras de construcción y festivales, convirtiéndose en un clásico de la música laboral japonesa."
+    "desc_es": "Los kiyari son cantos de trabajo entonados para sincronizar el arrastre de pesados maderos. Los cantos coordinados ayudaban a los portadores a ejercer fuerza al unísono. El kiyari pervive hoy en obras de construcción y festivales, convirtiéndose en un clásico de la música laboral japonesa.",
+    "title_ko": "목재를 운반하며 부르는 노동요, 기야리",
+    "desc_ko": "기야리는 무거운 목재를 운반할 때 호흡을 맞추기 위해 부르던 노동요입니다. 구령에 맞춰 한마음으로 힘을 모으는 모습은 오늘날 건축 의례와 축제에서도 이어지는 일본 전통 노동 음악의 원형입니다."
   },
   {
     "chapter": "8",
@@ -172,7 +186,9 @@
     "title_fr": "L'assemblée délibérante des hauts dignitaires",
     "desc_fr": "Satire subtile d'une séance de conseil nobiliaire, dévoilant avec humour les conventions et la solennité de la cour.",
     "title_es": "La noble corte reunida para deliberar",
-    "desc_es": "Esta escena retrata a nobles en una asamblea de debate. Los cortesanos que discuten satirizan una sociedad cortesana atada al ritual y al rango. Al convertir la política en objeto de risa, el rollo ofrece una mirada al interior mismo de la autoridad."
+    "desc_es": "Esta escena retrata a nobles en una asamblea de debate. Los cortesanos que discuten satirizan una sociedad cortesana atada al ritual y al rango. Al convertir la política en objeto de risa, el rollo ofrece una mirada al interior mismo de la autoridad.",
+    "title_ko": "논쟁을 벌이는 궁중 귀족들",
+    "desc_ko": "조정에 모여 열띤 논쟁을 벌이는 귀족들의 모습입니다. 격식과 위계에 얽매인 궁중 사회를 풍자하며, 권력의 중심부를 해학의 대상으로 삼아 시대의 단면을 예리하게 비춥니다."
   },
   {
     "chapter": "9",
@@ -194,7 +210,9 @@
     "title_fr": "L'injiuchi, bataille rituelle de jets de pierres",
     "desc_fr": "Jeu guerrier exécuté lors des fêtes de sanctuaires où les participants parent les projectiles à l'aide de chapeaux tressés et de boucliers.",
     "title_es": "Injiuchi: El juego ceremonial de lanzamiento de piedras",
-    "desc_es": "El injiuchi es un juego ritual que imita el combate mediante el lanzamiento de piedras, celebrado en festivales de templos y santuarios. Detener las piedras con sombreros de paja y escudos conserva la forma de la guerra antigua. Este juego extraño pero sagrado, peligroso y cargado de significado, queda preservado en el rollo."
+    "desc_es": "El injiuchi es un juego ritual que imita el combate mediante el lanzamiento de piedras, celebrado en festivales de templos y santuarios. Detener las piedras con sombreros de paja y escudos conserva la forma de la guerra antigua. Este juego extraño pero sagrado, peligroso y cargado de significado, queda preservado en el rollo.",
+    "title_ko": "돌팔매 모의전 의례, 인지우치",
+    "desc_ko": "인지우치는 사찰과 신사 축제에서 돌을 던지며 전투를 모의하던 의례 놀이입니다. 삿갓과 방패로 날아오는 돌을 막아내는 모습에 고대 전투의 형식이 남아 있으며, 위험하면서도 주술적 의미를 지닌 진기한 풍속을 기록했습니다."
   },
   {
     "chapter": "10",
@@ -216,6 +234,8 @@
     "title_fr": "L'hommage solennel du ministre à l'empereur au Nouvel An",
     "desc_fr": "Évocation de la grande cérémonie des vœux impériaux du Nouvel An, alliant majesté protocolaire et regard distancié de l'artiste.",
     "title_es": "El homenaje solemne de Año Nuevo del ministro al emperador",
-    "desc_es": "La audiencia de Año Nuevo era una de las ceremonias cortesanas más importantes, en la que todos los funcionarios presentaban sus felicitaciones al emperador. Aquí el rollo retrata fielmente esa solemne escena. Recrear el rito nacional supremo genera tanto la dignidad de la autoridad como el distanciamiento de la mirada del espectador."
+    "desc_es": "La audiencia de Año Nuevo era una de las ceremonias cortesanas más importantes, en la que todos los funcionarios presentaban sus felicitaciones al emperador. Aquí el rollo retrata fielmente esa solemne escena. Recrear el rito nacional supremo genera tanto la dignidad de la autoridad como el distanciamiento de la mirada del espectador.",
+    "title_ko": "천황에게 새해 하례를 올리는 대신",
+    "desc_ko": "신년 조하는 모든 관료가 천황에게 새해 인사를 올리는 가장 중요한 궁중 의례 중 하나였습니다. 국가 최고의 의식을 충실히 재현함으로써 권위의 장엄함과 동시에 이를 바라보는 냉철한 시선을 함께 담아냈습니다."
   }
 ]

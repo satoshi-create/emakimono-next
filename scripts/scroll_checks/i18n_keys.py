@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 # Extend when adding locales (YAML / scroll-metadata / scroll-texts use name{suffix} keys).
-EXTRA_LOCALE_SUFFIXES: tuple[str, ...] = ("_zh", "_zh-Hant", "_fr")
+EXTRA_LOCALE_SUFFIXES: tuple[str, ...] = ("_zh", "_zh-Hant", "_fr", "_ko")
 
 METADATA_I18N_BASES: tuple[str, ...] = (
     "title",

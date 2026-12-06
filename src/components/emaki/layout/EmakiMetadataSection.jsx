@@ -104,10 +104,10 @@ const EmakiMetadataSection = ({
   }, [hubSlugs]);
 
   const introTitleByType = {
-    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki", es: "Introducción al emaki" },
-    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介", fr: "Présentation du byōbu", es: "Introducción al biombo (byōbu)" },
-    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介", fr: "Présentation de la vue aérienne", es: "Introducción a la vista panorámica" },
-    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介", fr: "Présentation de la tapisserie", es: "Introducción al tapiz" },
+    emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki", es: "Introducción al emaki", ko: "그림 두루마리(에마키) 소개" },
+    byobu: { ja: "屏風の紹介", en: "Introduction to Byobu", "zh-Hans": "屏风简介", fr: "Présentation du byōbu", es: "Introducción al biombo (byōbu)", ko: "병풍화(뵤부) 소개" },
+    birdseye: { ja: "鳥瞰図の紹介", en: "Introduction to Bird's-Eye View", "zh-Hans": "鸟瞰图简介", fr: "Présentation de la vue aérienne", es: "Introducción a la vista panorámica", ko: "조감도 소개" },
+    tapestry: { ja: "タペストリーの紹介", en: "Introduction to Tapestry", "zh-Hans": "挂毯简介", fr: "Présentation de la tapisserie", es: "Introducción al tapiz", ko: "태피스트리 소개" },
   };
   const fallbackIntroTitle = {
     ja: type ? `${type}の紹介` : "作品の紹介",
@@ -115,6 +115,8 @@ const EmakiMetadataSection = ({
     "zh-Hans": "作品简介",
     fr: "À propos de cette œuvre",
     es: "Sobre esta obra",
+    ko: "작품 소개",
+    ko: "작품 소개",
   };
   const currentIntroTitles = introTitleByType[typeen] || fallbackIntroTitle;
 
@@ -189,14 +191,14 @@ const EmakiMetadataSection = ({
                   ? "Tableaux publics associés"
                   : locale === "zh-Hans"
                     ? "相关公开画板"
-                    : "Related Polaroid Public Boards"
+                    : locale === "ko" ? "관련 공개 보드" : locale === "ko" ? "관련 공개 보드" : "Related Polaroid Public Boards"
           }
           ariaLabel={
             locale === "ja"
               ? "関連する公開ボード一覧"
               : locale === "es"
                 ? "Lista de tableros públicos relacionados"
-                : "Related public boards list"
+                : locale === "ko" ? "관련 공개 보드 목록" : locale === "ko" ? "관련 공개 보드 목록" : "Related public boards list"
           }
         />
       )}
@@ -213,7 +215,7 @@ const EmakiMetadataSection = ({
                 ? "Source et références"
                 : locale === "es"
                   ? "Fuentes y referencias"
-                  : "Source & References"}
+                  : locale === "ko" ? "출처 및 참고문헌" : locale === "ko" ? "출처 및 참고문헌" : "Source & References"}
         </summary>
         <SourceAttribution
           sourceImageUrl={sourceImageUrl}
@@ -229,7 +231,7 @@ const EmakiMetadataSection = ({
         {reference?.length > 0 && (
           <>
             <p className={styles.refLabel}>
-              {locale === "ja" ? "参考文献" : locale === "es" ? "Referencias" : locale === "fr" ? "Références" : locale === "zh-Hans" ? "参考文献" : "References"}
+              {locale === "ja" ? "参考文献" : locale === "es" ? "Referencias" : locale === "fr" ? "Références" : locale === "zh-Hans" ? "参考文献" : locale === "ko" ? "참고문헌" : locale === "ko" ? "참고문헌" : "References"}
             </p>
             <ul>
               {reference.map((item, i) => {

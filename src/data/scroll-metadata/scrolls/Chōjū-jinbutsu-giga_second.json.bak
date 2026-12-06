@@ -21,31 +21,46 @@
       "name": "戯画",
       "id": "caricature",
       "slug": "caricature",
-      "name_zh": "戏画"
+      "name_zh": "戏画",
+      "nameen": "Caricature",
+      "name_fr": "Caricature",
+      "name_es": "Caricatura"
     },
     {
       "name": "動物",
       "id": "animal",
       "slug": "animal",
-      "name_zh": "动物"
+      "name_zh": "动物",
+      "nameen": "Animals",
+      "name_fr": "Animaux",
+      "name_es": "Animales"
     },
     {
       "name": "霊獣",
       "id": "spiritualbeast",
       "slug": "spiritualbeast",
-      "name_zh": "灵兽"
+      "name_zh": "灵兽",
+      "nameen": "Mythical Beasts",
+      "name_fr": "Créatures mythiques",
+      "name_es": "Bestias míticas"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
       "slug": "tobae",
-      "name_zh": "鸟羽绘"
+      "name_zh": "鸟羽绘",
+      "nameen": "Toba-e",
+      "name_fr": "Toba-e",
+      "name_es": "Toba-e"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": false,
@@ -398,5 +413,7 @@
   "author_fr": "Toba Sōjō Kakuyū (attribué)",
   "era_fr": "Heian",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)"
+  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
+  "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 2 (Otsu)",
+  "desc_es": "Réplica del segundo volumen de Chōjū-jinbutsu-giga (Chōjū-giga) del período Heian (siglo XII), que según se dice se utilizaba como cuaderno práctico de modelos para pintores. La primera mitad trata sobre «animales nativos de Japón» y retrata caballos, vacas y otras criaturas cotidianas de la época. En un giro completo, la segunda mitad representa «animales y bestias espirituales que no habitan en Japón», incluyendo criaturas imaginarias como el Genbu y el Kirin, así como animales exóticos como elefantes y tigres dibujados con gran imaginación."
 }

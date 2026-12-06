@@ -289,7 +289,7 @@ const ViewerDiscoveryRail = ({
                       ? "Biombos Rakuchū-rakugai-zu"
                       : locale === "fr"
                         ? "Paravents Rakuchū-rakugai-zu"
-                        : "Rakuchū Rakugai Screens"}
+                        : locale === "ko" ? "낙중낙외도 병풍 (특집)" : locale === "ko" ? "낙중낙외도 병풍 (특집)" : "Rakuchū Rakugai Screens"}
                 </span>
               </li>
               {byobuItems.map((item) => (

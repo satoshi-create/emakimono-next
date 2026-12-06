@@ -17,7 +17,9 @@
     "title_zh": "兔与猿的戏水嬉游",
     "desc_zh": "此段接近卷首游乐场面，最能展现将动物当作人类般活动所持的「拟人化」魅力。水边植物与流水的描写细腻，可见平安时代绘卷共通的深邃自然观察。鸟兽人物戏画不附词书（说明文），仅以图像传述故事，是其一大特征。",
     "title_fr": "Lapins et singes s'ébattant dans le ruisseau",
-    "desc_fr": "Cette scène d'ouverture montre des lapins et des singes jouant dans l'eau, illustrant avec charme l'anthropomorphisme propre au rouleau. Le rendu délicat des plantes aquatiques et des flots témoigne de l'observation attentive de la nature caractéristique des emaki de l'époque de Heian, qui racontent leur histoire uniquement par l'image."
+    "desc_fr": "Cette scène d'ouverture montre des lapins et des singes jouant dans l'eau, illustrant avec charme l'anthropomorphisme propre au rouleau. Le rendu délicat des plantes aquatiques et des flots témoigne de l'observation attentive de la nature caractéristique des emaki de l'époque de Heian, qui racontent leur histoire uniquement par l'image.",
+    "title_es": "Conejos y monos retozando en el arroyo",
+    "desc_es": "Esta escena inicial muestra a conejos y monos jugando en un arroyo, un encantador ejemplo del estilo antropomórfico que define el rollo. La cuidadosa representación de las plantas y el agua refleja la aguda observación de la naturaleza propia de los rollos ilustrados del período Heian. Chōjū-jinbutsu-giga narra su historia únicamente a través de imágenes, sin textos explicativos."
   },
   {
     "chapter": "2",
@@ -38,7 +40,9 @@
     "title_zh": "兔与蛙的神事弓术比试",
     "desc_zh": "平安时代弓术是宫廷年中行事，此段将那景象置换为动物出演。动物张弓的姿态，使仪礼的庄严与滑稽趣味并存。鸟兽人物戏画以讽刺手法描绘当时行事与风俗，将时代气息传于后世。",
     "title_fr": "Concours rituel de tir à l'arc entre lapins et grenouilles",
-    "desc_fr": "Lapins et grenouilles tiennent tour à tour le rôle d'archers et de porteurs de cible lors d'un concours de tir à l'arc cérémoniel. Transposeant une cérémonie solennelle de la cour de Heian sur des animaux, l'artiste mêle gravité rituelle et humour satirique."
+    "desc_fr": "Lapins et grenouilles tiennent tour à tour le rôle d'archers et de porteurs de cible lors d'un concours de tir à l'arc cérémoniel. Transposeant une cérémonie solennelle de la cour de Heian sur des animaux, l'artiste mêle gravité rituelle et humour satirique.",
+    "title_es": "Conejos y ranas compitiendo en tiro con arco ceremonial",
+    "desc_es": "Conejos y ranas se turnan como arqueros y portadores de diana en un concurso ceremonial de tiro con arco. El tiro con arco era un evento fijo en el calendario de la corte Heian, y el rollo traslada ese solemne ritual a los animales, equilibrando dignidad y comedia. Es un ejemplo típico de cómo Chōjū-jinbutsu-giga satiriza las costumbres y festividades de su época."
   },
   {
     "chapter": "3",
@@ -58,7 +62,9 @@
     "title_zh": "猿僧正受领神供",
     "desc_zh": "以猿扮作高僧的段落，代表鸟兽人物戏画「见立」（角色置换）的趣味。神供即供奉于神前的供品，由僧正领受的图式，可窥当时寺社与神事的关系。笔法重表情与动作的幽默，胜于严格写实。",
     "title_fr": "Le grand prêtre singe recevant les offrandes rituelles",
-    "desc_fr": "Un singe grimé en haut dignitaire bouddhique reçoit les offrandes présentées devant les divinités sous le regard respectueux des autres animaux. Chef-d'œuvre de transposition ludique, cette scène évoque les liens étroits entre temples bouddhiques et rites shintō."
+    "desc_fr": "Un singe grimé en haut dignitaire bouddhique reçoit les offrandes présentées devant les divinités sous le regard respectueux des autres animaux. Chef-d'œuvre de transposition ludique, cette scène évoque les liens étroits entre temples bouddhiques et rites shintō.",
+    "title_es": "El sumo sacerdote mono recibiendo ofrendas rituales",
+    "desc_es": "Un mono que adopta el papel de sumo sacerdote recibe las ofrendas presentadas ante las deidades, mientras otros animales observan con reverencia y curiosidad. La escena es una obra maestra de la lúdica «sustitución» de humanos por animales característica del rollo, y sugiere los estrechos vínculos entre los templos budistas y los ritos sintoístas de la época. El trazo privilegia el humor expresivo sobre el realismo estricto."
   },
   {
     "chapter": "4",
@@ -79,7 +85,9 @@
     "title_zh": "猿与蛙的争执",
     "desc_zh": "这场殴斗是鸟兽人物戏画最具代表性的名场面之一，仅以墨线即画出强劲的动感。相互欲摔倒对方的四肢动作与被掷起的水花，常被视作后世漫画、动画表现之先声。因无词书，情节解释诸说并存。",
     "title_fr": "La rixe entre le singe et la grenouille",
-    "desc_fr": "Cette célèbre bagarre compte parmi les scènes les plus emblématiques du rouleau, rendue par la seule vigueur du trait à l'encre. L'élan des membres entrelacés et les éclaboussures préfigurent le dynamisme du manga et du dessin animé modernes."
+    "desc_fr": "Cette célèbre bagarre compte parmi les scènes les plus emblématiques du rouleau, rendue par la seule vigueur du trait à l'encre. L'élan des membres entrelacés et les éclaboussures préfigurent le dynamisme du manga et du dessin animé modernes.",
+    "title_es": "La riña entre el mono y la rana",
+    "desc_es": "Esta célebre pelea entre un mono y una rana es uno de los momentos más emblemáticos de todo el rollo, plasmado con una vigorosa pincelada usando únicamente tinta. Las extremidades entrelazadas y las salpicaduras anticipan los gestos dinámicos del cómic y la animación modernos. Dado que el rollo carece de texto, las interpretaciones del episodio varían entre los estudiosos."
   },
   {
     "chapter": "5",
@@ -99,7 +107,9 @@
     "title_zh": "守望田乐神事",
     "desc_zh": "田乐源于农耕神事的艺能，自平安至镰仓在民众间广泛流行。此段可欣赏舞者与被观看者表情之间的对比。拟人化的动物「观众」亦如痴如醉，传达当时公演的热烈气氛。",
     "title_fr": "Spectateurs de la danse rituelle dengaku",
-    "desc_fr": "Les animaux se rassemblent autour d'une représentation de dengaku, danse agraire propitiatoire très populaire aux époques de Heian et de Kamakura. Le contraste entre les danseurs et les expressions captivées du public restitue toute l'effervescence des fêtes populaires."
+    "desc_fr": "Les animaux se rassemblent autour d'une représentation de dengaku, danse agraire propitiatoire très populaire aux époques de Heian et de Kamakura. Le contraste entre les danseurs et les expressions captivées du public restitue toute l'effervescence des fêtes populaires.",
+    "title_es": "Espectadores en el ritual agrícola dengaku",
+    "desc_es": "Los animales se reúnen en torno a una representación de dengaku, un rito popular para rogar por buenas cosechas que floreció desde el período Heian hasta el Kamakura. El contraste entre los movimientos de los bailarines y los rostros absortos del público captura la emoción del entretenimiento popular de la época, con espectadores antropomórficos que se comportan exactamente como multitudes humanas."
   },
   {
     "chapter": "6",
@@ -120,7 +130,9 @@
     "title_zh": "兔与蛙的神圣相扑",
     "desc_zh": "相扑原为奉献神明的神事，并具占卜农作物丰歉之意。兔与蛙的搭配强调胜负之趣，而非力量对比。动物惟妙惟肖地模仿力士举止，将仪式自写实转为「笑」，恰为此卷手法之体现。",
     "title_fr": "Le combat sacré de sumo entre le lapin et la grenouille",
-    "desc_fr": "Un lapin et une grenouille s'affrontent lors d'un combat de sumo offert aux dieux. À l'origine rite divinatoire pour les récoltes, le sumo est ici transposé avec humour : les postures solennelles des lutteurs deviennent une comédie pleine d'esprit."
+    "desc_fr": "Un lapin et une grenouille s'affrontent lors d'un combat de sumo offert aux dieux. À l'origine rite divinatoire pour les récoltes, le sumo est ici transposé avec humour : les postures solennelles des lutteurs deviennent une comédie pleine d'esprit.",
+    "title_es": "El combate sagrado de sumo entre el conejo y la rana",
+    "desc_es": "Un conejo y una rana se enfrentan en un combate de sumo celebrado ante los dioses. Originalmente, el sumo servía como un rito sintoísta para augurar la fortuna de la cosecha, y el emparejamiento de un conejo y una rana subraya el deleite de la contienda más que el equilibrio de fuerzas. Los animales imitan a la perfección las posturas formales de los luchadores humanos, convirtiendo la ceremonia en comedia: la esencia misma de este rollo."
   },
   {
     "chapter": "7",
@@ -140,7 +152,9 @@
     "title_zh": "猿背负双六盘",
     "desc_zh": "双六为自古传承的盘上游戏，贵族与庶民皆所亲近。让猿担当搬运棋盘的琐屑劳役，将日常杂事化为滑稽故事。此类「令动物承担人事」的构思连环不绝，使绘卷历久可读。",
     "title_fr": "Le singe portant un plateau de jeu sugoroku",
-    "desc_fr": "Un singe chancelle sous le poids d'un lourd plateau de sugoroku presque aussi grand que lui. En confiant cette tâche banale à un animal, l'artiste transforme un geste quotidien en scène comique."
+    "desc_fr": "Un singe chancelle sous le poids d'un lourd plateau de sugoroku presque aussi grand que lui. En confiant cette tâche banale à un animal, l'artiste transforme un geste quotidien en scène comique.",
+    "title_es": "Mono cargando el tablero de juego sugoroku",
+    "desc_es": "Un mono se tambalea bajo el peso de un enorme tablero de sugoroku casi tan grande como él. El sugoroku, un juego de tablero practicado desde la antigüedad, era apreciado tanto por nobles como por plebeyos. Al asignar esta tarea cotidiana a un mono, el artista transforma el trabajo diario en comedia, un recurso recurrente del rollo en el que los animales desempeñan labores humanas."
   },
   {
     "chapter": "8",
@@ -160,7 +174,9 @@
     "title_zh": "猿僧正主持年忌法要",
     "desc_zh": "年忌法要是于逝者命日举行的佛事，为平安贵族社会不可或缺的年中行事。猿僧正诵经之姿，使形式隆重的佛教仪礼与认真天真的猿形并生谐趣。鸟兽人物戏画以宗教与年中行事为题材，借动物映射人间，具讽刺绘画性格。",
     "title_fr": "Le grand prêtre singe célébrant l'office commémoratif annuel",
-    "desc_fr": "Le grand prêtre singe récite gravement les sūtras lors d'un service anniversaire pour les défunts, entouré d'animaux joignant les mains en prière. Le contraste entre la solennité du rite et la mine appliquée du singe crée une fine satire sociale."
+    "desc_fr": "Le grand prêtre singe récite gravement les sūtras lors d'un service anniversaire pour les défunts, entouré d'animaux joignant les mains en prière. Le contraste entre la solennité du rite et la mine appliquée du singe crée une fine satire sociale.",
+    "title_es": "El sumo sacerdote mono celebrando los ritos conmemorativos anuales",
+    "desc_es": "El sumo sacerdote mono dirige solemnemente los ritos conmemorativos anuales por los difuntos mientras otros animales juntan las manos en oración. Los servicios funerarios eran un acontecimiento esencial en la vida aristocrática de Heian. El rollo pone la digna ceremonia budista en manos de un mono, fusionando reverencia y humor, y revela su carácter satírico al reflejar la sociedad humana a través de los animales."
   },
   {
     "chapter": "9",
@@ -180,6 +196,8 @@
     "title_zh": "献予猿僧正的供物",
     "desc_zh": "接续前段法要，描绘猿僧正对供物的贪恋，以佛教理想与兽性贪欲的落差生发笑谑，显示当时已有以僧侣、佛教为题材的讽刺作品。绘卷以此世俗眼光托于墨线幽默，传于后世。",
     "title_fr": "Les offrandes somptueuses présentées au grand prêtre singe",
-    "desc_fr": "À l'issue de l'office, d'abondantes offrandes sont apportées devant le grand prêtre singe dont le regard brillant trahit une gourmandise bien peu monastique — un contraste plein d'humour entre idéal religieux et appétits terrestres."
+    "desc_fr": "À l'issue de l'office, d'abondantes offrandes sont apportées devant le grand prêtre singe dont le regard brillant trahit une gourmandise bien peu monastique — un contraste plein d'humour entre idéal religieux et appétits terrestres.",
+    "title_es": "Ofrendas sagradas presentadas al sumo sacerdote mono",
+    "desc_es": "Tras los ritos, se llevan abundantes ofrendas ante el sumo sacerdote mono, cuyos ojos brillantes delatan una codicia muy poco monástica. El contraste entre los ideales budistas y el apetito del animal crea la comicidad de este episodio, demostrando que las sátiras sobre el clero ya florecían en el período medieval. El rollo transmite esta mirada mundana a través del humor de la línea de tinta pura."
   }
 ]

@@ -1,0 +1,785 @@
+{
+  "formatVersion": 1,
+  "locale": "ko",
+  "targets": {
+    "scrollMetadata": {
+      "works": {
+        "Chōjū-jinbutsu-giga_first": {
+          "rootFields": {
+            "title_ko": "조수인물희화 갑권",
+            "desc_ko": "헤이안 시대(12세기)에 제작된 조수인물희화 갑권의 모사본입니다. 유명한 원숭이와 개구리의 싸움, 토끼와 개구리의 씨름 장면 외에도 덴가쿠나 활쏘기 내기 등 당시 교토에서 유행하던 놀이를 즐기는 동물들이 생동감 있게 묘사되어 있습니다."
+          },
+          "spots": []
+        },
+        "Chōjū-jinbutsu-giga_second": {
+          "rootFields": {
+            "title_ko": "조수인물희화 을권",
+            "desc_ko": "헤이안 시대(12세기) 조수인물희화 을권의 모사본으로, 화가들의 화보집(본보기 그림)으로 쓰였다고 전해집니다. 전반부에는 말·소 등 일본에 서식하는 친숙한 동물을, 후반부에는 기린·현무 같은 상상 속 영수와 코끼리·호랑이 등 이국의 동물을 상상력 풍부하게 그렸습니다."
+          },
+          "spots": []
+        },
+        "Chōjū-jinbutsu-giga_third": {
+          "rootFields": {
+            "title_ko": "조수인물희화 병권",
+            "desc_ko": "헤이안~가마쿠라 시대(12~13세기) 조수인물희화 병권의 모사본입니다. 이 권에서 처음으로 인간이 등장하며, 전반부에서는 쌍륙(스고로쿠)과 눈싸움 등을 즐기는 서민들의 모습을, 후반부에서는 경마와 축국(게마리)을 즐기는 동물들의 모습을 유쾌하게 그려냈습니다."
+          },
+          "spots": []
+        },
+        "Chōjū-jinbutsu-giga_fourth": {
+          "rootFields": {
+            "title_ko": "조수인물희화 정권",
+            "desc_ko": "조수인물희화 제4권(정권)입니다. 승려들의 신통력 대결, 난쟁이의 도주, 법회 의식 등 인간을 중심으로 한 여섯 장면을 고해상도 가로 스크롤과 해설, 확대 기능으로 감상할 수 있습니다."
+          },
+          "spots": []
+        },
+        "kusouzumaki": {
+          "rootFields": {
+            "title_ko": "구상도권",
+            "desc_ko": "가마쿠라 시대의 불교 회화로, 아름다운 여인이 죽음을 맞이한 뒤 육신이 변화해 가는 아홉 단계(구상)를 생생하게 묘사했습니다. 무상관(無常観) 수행을 위해 제작되었으며 단린황후를 모델로 한 대표적 구상도 두루마리입니다."
+          },
+          "spots": []
+        },
+        "kusouzu_kobayasieieitaku": {
+          "rootFields": {
+            "title_ko": "구상도 (고바야시 에이타쿠)",
+            "desc_ko": "메이지 시대의 우키요에 화가 고바야시 에이타쿠가 그린 독창적인 구상도입니다. 고전 속 절세미인 대신 근대의 여성을 모델로 삼아, 사후 육신이 부패해 가는 과정을 사실적이고 강렬한 필치로 그려냈습니다."
+          },
+          "spots": []
+        },
+        "kusoushiemaki": {
+          "rootFields": {
+            "title_ko": "구상시 에마키",
+            "desc_ko": "무로마치 시대에 제작된 구상도 계열의 그림 두루마리입니다. 기존 구상도의 전통을 계승하면서 사서(코토바가키)와 와카(시가), 사계절 풍경 요소를 더해 무상관과 자연의 아름다움을 문학적으로 엮어냈습니다."
+          },
+          "spots": []
+        },
+        "nine-stages-of-decay-empress-danrin": {
+          "rootFields": {
+            "title_ko": "단린황후 구상도권",
+            "desc_ko": "호놀룰루 미술관이 소장한 에도 시대의 불교 두루마리 그림입니다. 단린황후의 육신이 사후 아홉 단계에 걸쳐 변화해 가는 모습을 섬세한 필치로 묘사했습니다."
+          },
+          "spots": []
+        },
+        "jigokusoushi_anzyuin": {
+          "rootFields": {
+            "title_ko": "지옥초지 (안주인본)",
+            "desc_ko": "도쿄국립박물관이 소장한 지옥초지(안주인본)입니다. 불교 경전에 설해진 다양한 지옥의 참상과 업보의 세계를 박진감 넘치는 필치로 그려냈습니다."
+          },
+          "spots": []
+        },
+        "gakisoushi_kawamoto": {
+          "rootFields": {
+            "title_ko": "아귀초지 (가와모토가본)",
+            "desc_ko": "도쿄국립박물관 소장의 아귀초지(가와모토가본)입니다. 사서(글) 없이 그림만으로 구성된 에마키로, 헤이안 시대의 일상 풍경 속에 숨어든 다양한 아귀들의 모습을 《정법념처경》에 바탕을 두고 생생하게 묘사했습니다."
+          },
+          "spots": []
+        },
+        "jigokusoushi_masuda_kou": {
+          "rootFields": {
+            "title_ko": "지옥초지 (마스다가본 갑권·사문지옥)",
+            "desc_ko": "마스다 다카시 구장본(마스다가본 갑권)의 단간으로, 계율을 어긴 승려들이 떨어지는 사문지옥의 광경을 묘사한 지옥초지입니다."
+          },
+          "spots": []
+        },
+        "eshi-no-soshi_tohaku": {
+          "rootFields": {
+            "title_ko": "화사의 초지 (에시노소시)",
+            "desc_ko": "가마쿠라 시대에 제작된 에마키로, 수확이 전혀 없는 영지를 하사받은 가난한 궁정 화가의 희비극과 기구한 일생을 유머러스하면서도 애잔하게 그려냈습니다."
+          },
+          "spots": []
+        },
+        "kusouzu_wellcome_noble_lady": {
+          "rootFields": {
+            "title_ko": "귀부인 구상도 (웰컴 컬렉션)",
+            "desc_ko": "18세기에 제작된 구상도 연작으로, 시인 오노노 고마치를 모델로 하여 귀부인의 죽음과 시신이 아홉 단계로 부패해 가는 과정을 섬세한 수채화로 묘사했습니다. 런던 웰컴 컬렉션 소장."
+          },
+          "spots": []
+        },
+        "tsukumogami": {
+          "rootFields": {
+            "title_ko": "츠쿠모가미 에마키",
+            "desc_ko": "국립국회도서관 소장의 츠쿠모가미 에마키입니다. 연말 대청소 때 버려진 오래된 기물들이 요괴(츠쿠모가미)가 되어 소동을 일으킨 뒤, 참회하고 불도를 닦아 성불하는 이야기를 담았습니다."
+          },
+          "spots": []
+        },
+        "hyakki_no_zu_nichibun": {
+          "rootFields": {
+            "title_ko": "백귀도 (일문연본)",
+            "desc_ko": "국제일본문화연구센터 소장의 백귀도(전 요시미쓰 필)입니다. 금니로 장식된 화려한 바탕 종이 위에 한밤중 행진하는 요괴들의 무리를 채색화로 그려냈습니다."
+          },
+          "spots": []
+        },
+        "hyakki_kokkai_a": {
+          "rootFields": {
+            "title_ko": "백귀야행 에마키 (국립국회도서관본 갑)",
+            "desc_ko": "국립국회도서관 소장의 백귀야행 에마키입니다. 신주안본 계통의 도상을 충실히 전하며, 창을 든 선봉 요괴와 궁녀 요괴, 깨어나는 기물들(츠쿠모가미)이 불덩이를 피해 달아나는 장면까지 생동감 있게 담았습니다."
+          },
+          "spots": []
+        },
+        "hyakki_utokyo": {
+          "rootFields": {
+            "title_ko": "백귀야행도 (도쿄대학본)",
+            "desc_ko": "도쿄대학 종합도서관 소장의 백귀야행도입니다. 도사 유키히데의 화풍을 본떠 에도 시대에 모사한 작품으로, 기물 요괴를 포함한 백귀의 야간 행렬이 동이 트면서 흩어지는 모습을 그렸습니다."
+          },
+          "spots": []
+        },
+        "naomoto_moushibumi_ekotoba": {
+          "rootFields": {
+            "title_ko": "나오모토 신문 에코토바",
+            "desc_ko": "가마쿠라 시대의 그림 두루마리로, 겸직을 청원하는 상소문(신문)을 올린 학자 다치바나노 나오모토의 일화를 그렸습니다. 궁중 화재 속에서도 무라카미 천황이 그의 명문장을 기억해 찾았으며, 신거울이 시신전의 벚나무에 걸려 발견되는 극적인 장면을 담았습니다."
+          },
+          "spots": []
+        },
+        "genjimonogatari-emaki-tokugawa": {
+          "rootFields": {
+            "title_ko": "국보 겐지모노가타리 에마키 (도쿠가와미술관·도쿄국립박물관)",
+            "desc_ko": "현존하는 국보 겐지모노가타리 에마키의 회화와 사서(코토바가키)를 수록했습니다. 도쿠가와미술관 소장 첩(요모기후, 세키야, 가시와기, 요코부에, 다케카와, 하시히메, 사와라비, 야도리기, 아즈마야)과 도쿄국립박물관 소장 와카무라사키 단간을 가로 스크롤로 감상할 수 있습니다."
+          },
+          "spots": []
+        },
+        "rakuchu_rakugai_funaki": {
+          "rootFields": {
+            "title_ko": "국보 낙중낙외도 병풍 (후나키본)",
+            "desc_ko": "도쿄국립박물관 소장의 국보 병풍화(후나키본)입니다. 6곡 1쌍의 화면에 호코지 대불전부터 니조성까지 교토 시가지의 전경과 가모강변에서 살아가는 약 2,500명의 서민 풍속을 파노라마로 담아냈습니다."
+          },
+          "spots": [
+            {
+              "emakiIndex": 1,
+              "spotIndex": 0,
+              "id": "toyokunisha",
+              "fields": {
+                "name_ko": "도요쿠니 신사"
+              }
+            },
+            {
+              "emakiIndex": 1,
+              "spotIndex": 1,
+              "id": "toyokunitebutai",
+              "fields": {
+                "name_ko": "도요쿠니 무대"
+              }
+            },
+            {
+              "emakiIndex": 1,
+              "spotIndex": 2,
+              "id": "sanjuusangendo",
+              "fields": {
+                "name_ko": "산주산겐도"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 0,
+              "id": "daibutsuden",
+              "fields": {
+                "name_ko": "호코지 대불전"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 1,
+              "id": "myohoin",
+              "fields": {
+                "name_ko": "묘호인"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 0,
+              "id": "kiyomizudera",
+              "fields": {
+                "name_ko": "기요미즈데라"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 1,
+              "id": "rokuharamitsuji",
+              "fields": {
+                "name_ko": "로쿠하라미쓰지"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 2,
+              "id": "gojodori",
+              "fields": {
+                "name_ko": "고조 거리"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 3,
+              "id": "shichijo-kawara",
+              "fields": {
+                "name_ko": "시치조 강변"
+              }
+            },
+            {
+              "emakiIndex": 5,
+              "spotIndex": 0,
+              "id": "gionsha",
+              "fields": {
+                "name_ko": "기온샤 (야사카 신사)"
+              }
+            },
+            {
+              "emakiIndex": 5,
+              "spotIndex": 1,
+              "id": "kenninji",
+              "fields": {
+                "name_ko": "겐닌지"
+              }
+            },
+            {
+              "emakiIndex": 7,
+              "spotIndex": 0,
+              "id": "chionin",
+              "fields": {
+                "name_ko": "지온인"
+              }
+            },
+            {
+              "emakiIndex": 7,
+              "spotIndex": 1,
+              "id": "gojobashi",
+              "fields": {
+                "name_ko": "고조 다리"
+              }
+            },
+            {
+              "emakiIndex": 8,
+              "spotIndex": 0,
+              "id": "sanjobashi",
+              "fields": {
+                "name_ko": "산조 다리"
+              }
+            },
+            {
+              "emakiIndex": 8,
+              "spotIndex": 1,
+              "id": "shijokawara",
+              "fields": {
+                "name_ko": "시조 강변"
+              }
+            },
+            {
+              "emakiIndex": 8,
+              "spotIndex": 2,
+              "id": "gojoteramachi",
+              "fields": {
+                "name_ko": "고조 데라마치"
+              }
+            },
+            {
+              "emakiIndex": 8,
+              "spotIndex": 3,
+              "id": "rokujosanjyomachi",
+              "fields": {
+                "name_ko": "로쿠조 산조마치"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 0,
+              "id": "sanjobashi",
+              "fields": {
+                "name_ko": "산조 다리"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 1,
+              "id": "kamogawa",
+              "fields": {
+                "name_ko": "가모강"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 2,
+              "id": "gionryosho",
+              "fields": {
+                "name_ko": "기온샤 오타비쇼"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 3,
+              "id": "rokujosanjyomachi",
+              "fields": {
+                "name_ko": "로쿠조 산조마치"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 4,
+              "id": "higashi-honganji",
+              "fields": {
+                "name_ko": "히가시혼간지"
+              }
+            },
+            {
+              "emakiIndex": 11,
+              "spotIndex": 0,
+              "id": "teramachi",
+              "fields": {
+                "name_ko": "데라마치 거리"
+              }
+            },
+            {
+              "emakiIndex": 11,
+              "spotIndex": 1,
+              "id": "shijodori",
+              "fields": {
+                "name_ko": "시조 거리"
+              }
+            },
+            {
+              "emakiIndex": 11,
+              "spotIndex": 2,
+              "id": "muromachidori",
+              "fields": {
+                "name_ko": "무로마치 거리"
+              }
+            },
+            {
+              "emakiIndex": 11,
+              "spotIndex": 3,
+              "id": "toji",
+              "fields": {
+                "name_ko": "도지"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 0,
+              "id": "rokkakudo",
+              "fields": {
+                "name_ko": "롯카쿠도"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 1,
+              "id": "shinmachidori",
+              "fields": {
+                "name_ko": "신마치 거리"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 2,
+              "id": "nishihonganji",
+              "fields": {
+                "name_ko": "니시혼간지"
+              }
+            },
+            {
+              "emakiIndex": 14,
+              "spotIndex": 0,
+              "id": "nijodori",
+              "fields": {
+                "name_ko": "니조 거리"
+              }
+            },
+            {
+              "emakiIndex": 14,
+              "spotIndex": 1,
+              "id": "shimodachiuridori",
+              "fields": {
+                "name_ko": "시모다치우리 거리"
+              }
+            },
+            {
+              "emakiIndex": 14,
+              "spotIndex": 2,
+              "id": "kodaiin",
+              "fields": {
+                "name_ko": "고다이인"
+              }
+            },
+            {
+              "emakiIndex": 16,
+              "spotIndex": 0,
+              "id": "shishinden",
+              "fields": {
+                "name_ko": "시신덴"
+              }
+            },
+            {
+              "emakiIndex": 16,
+              "spotIndex": 1,
+              "id": "minamimon",
+              "fields": {
+                "name_ko": "남문"
+              }
+            },
+            {
+              "emakiIndex": 16,
+              "spotIndex": 2,
+              "id": "horikawadori",
+              "fields": {
+                "name_ko": "호리카와 거리"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 0,
+              "id": "nijocastle",
+              "fields": {
+                "name_ko": "니조성"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 1,
+              "id": "seiryoden",
+              "fields": {
+                "name_ko": "세이료덴"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 2,
+              "id": "higashinotoindori",
+              "fields": {
+                "name_ko": "히가시노토인 거리"
+              }
+            }
+          ]
+        },
+        "rakuchu_rakugai_met": {
+          "rootFields": {
+            "title_ko": "낙중낙외도 병풍 (메트로폴리탄 미술관·버크본)",
+            "desc_ko": "미국 메트로폴리탄 미술관(구 버크 컬렉션) 소장의 6곡 1쌍 병풍화입니다. 아부라노코지 거리를 경계로 우척에는 히가시야마와 호코지 대불전, 기온 마쓰리 행렬을, 좌척에는 니조성과 도쿠가와 장군의 행차를 장대하게 그렸습니다."
+          },
+          "spots": [
+            {
+              "emakiIndex": 1,
+              "spotIndex": 0,
+              "id": "fushimijo",
+              "fields": {
+                "name_ko": "후시미성"
+              }
+            },
+            {
+              "emakiIndex": 1,
+              "spotIndex": 1,
+              "id": "tofukuji",
+              "fields": {
+                "name_ko": "도후쿠지"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 0,
+              "id": "hokoku-mausoleum",
+              "fields": {
+                "name_ko": "호코쿠묘"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 1,
+              "id": "sanjusangendo",
+              "fields": {
+                "name_ko": "산주산겐도"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 2,
+              "id": "mimizuka",
+              "fields": {
+                "name_ko": "미미즈카 (귀무덤)"
+              }
+            },
+            {
+              "emakiIndex": 2,
+              "spotIndex": 3,
+              "id": "gion-festival",
+              "fields": {
+                "name_ko": "기온 마쓰리 행렬"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 0,
+              "id": "daibutsuden",
+              "fields": {
+                "name_ko": "호코지 대불전"
+              }
+            },
+            {
+              "emakiIndex": 5,
+              "spotIndex": 0,
+              "id": "kiyomizudera",
+              "fields": {
+                "name_ko": "기요미즈데라"
+              }
+            },
+            {
+              "emakiIndex": 5,
+              "spotIndex": 1,
+              "id": "kamogawa",
+              "fields": {
+                "name_ko": "가모강"
+              }
+            },
+            {
+              "emakiIndex": 5,
+              "spotIndex": 2,
+              "id": "takasegawa",
+              "fields": {
+                "name_ko": "다카세강"
+              }
+            },
+            {
+              "emakiIndex": 7,
+              "spotIndex": 0,
+              "id": "gionsha",
+              "fields": {
+                "name_ko": "야사카 신사"
+              }
+            },
+            {
+              "emakiIndex": 7,
+              "spotIndex": 1,
+              "id": "hidetsugu-mound",
+              "fields": {
+                "name_ko": "히데쓰구 공양탑"
+              }
+            },
+            {
+              "emakiIndex": 8,
+              "spotIndex": 0,
+              "id": "chionin",
+              "fields": {
+                "name_ko": "지온인"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 0,
+              "id": "kamigamo-shrine",
+              "fields": {
+                "name_ko": "가미가모 신사"
+              }
+            },
+            {
+              "emakiIndex": 11,
+              "spotIndex": 0,
+              "id": "daitokuji",
+              "fields": {
+                "name_ko": "다이토쿠지"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 0,
+              "id": "kinkakuji",
+              "fields": {
+                "name_ko": "긴카쿠지"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 1,
+              "id": "kitano-shrine",
+              "fields": {
+                "name_ko": "기타노 덴만구"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 2,
+              "id": "shoshidai-residence",
+              "fields": {
+                "name_ko": "교토 쇼시다이 저택"
+              }
+            },
+            {
+              "emakiIndex": 14,
+              "spotIndex": 0,
+              "id": "okuni-kabuki",
+              "fields": {
+                "name_ko": "오쿠니 가부키 극장"
+              }
+            },
+            {
+              "emakiIndex": 14,
+              "spotIndex": 1,
+              "id": "nijocastle",
+              "fields": {
+                "name_ko": "니조성"
+              }
+            },
+            {
+              "emakiIndex": 16,
+              "spotIndex": 0,
+              "id": "tenryuji",
+              "fields": {
+                "name_ko": "덴류지"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 0,
+              "id": "kokuzodo",
+              "fields": {
+                "name_ko": "고쿠조도 (호린지)"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 1,
+              "id": "oi-river",
+              "fields": {
+                "name_ko": "오이강"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 2,
+              "id": "katsura-villa",
+              "fields": {
+                "name_ko": "가쓰라 이궁"
+              }
+            },
+            {
+              "emakiIndex": 17,
+              "spotIndex": 3,
+              "id": "toji",
+              "fields": {
+                "name_ko": "도지"
+              }
+            }
+          ]
+        },
+        "rakuchu_rakugai_fukuoka": {
+          "rootFields": {
+            "title_ko": "중요문화재 낙중낙외도 병풍 (후쿠오카시박물관본)",
+            "desc_ko": "모모야마~에도 초기의 교토 시가지와 교외 풍속을 그린 6곡 1쌍 병풍화(전 가노 다카노부 필)입니다. 고조 다리와 기요미즈데라, 기온샤, 교토 어소의 벚꽃놀이 풍경과 상인·남만인(포르투갈인)들의 활기찬 일상을 생생하게 담아냈습니다."
+          },
+          "spots": [
+            {
+              "emakiIndex": 1,
+              "spotIndex": 0,
+              "id": "kanjin-zumo-teahouse",
+              "fields": {
+                "name_ko": "권진 스모와 찻집"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 0,
+              "id": "gojo-bridge-barber",
+              "fields": {
+                "name_ko": "고조 다리와 이발소"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 1,
+              "id": "kiyomizu-dera",
+              "fields": {
+                "name_ko": "기요미즈데라"
+              }
+            },
+            {
+              "emakiIndex": 4,
+              "spotIndex": 2,
+              "id": "teramachi-armor-shops",
+              "fields": {
+                "name_ko": "데라마치 거리의 칼 연마소와 갑옷 가게"
+              }
+            },
+            {
+              "emakiIndex": 7,
+              "spotIndex": 0,
+              "id": "yasaka-shrine",
+              "fields": {
+                "name_ko": "야사카 신사 (기온샤)"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 0,
+              "id": "seigan-ji",
+              "fields": {
+                "name_ko": "세이간지"
+              }
+            },
+            {
+              "emakiIndex": 10,
+              "spotIndex": 1,
+              "id": "nanban-oharame-monkey-trainer",
+              "fields": {
+                "name_ko": "남만인과 오하라메, 원숭이 조련사"
+              }
+            },
+            {
+              "emakiIndex": 13,
+              "spotIndex": 0,
+              "id": "artisan-shops-townspeople",
+              "fields": {
+                "name_ko": "장인 공방과 거리 사람들"
+              }
+            },
+            {
+              "emakiIndex": 16,
+              "spotIndex": 0,
+              "id": "imperial-palace-shishinden",
+              "fields": {
+                "name_ko": "교토 어소 시신덴의 벚꽃놀이"
+              }
+            }
+          ]
+        },
+        "kyoto-birdseye-1947": {
+          "rootFields": {
+            "title_ko": "교토 조감도 (1947년 요시다 하쓰사부로)",
+            "desc_ko": "1947년 요시다 하쓰사부로가 그린 교토 및 주변 명소의 채색 조감도(27cm×76cm)입니다. 전후 국제 관광 재개에 맞춰 발행되었으며, 헤이안 신궁과 긴카쿠지, 바둑판 모양의 시가지와 산세를 일본 전통 회화 감각으로 정밀하게 표현했습니다."
+          },
+          "spots": []
+        },
+        "senmen_chirashi_byobu": {
+          "rootFields": {
+            "title_ko": "선면산포도 병풍 (다와라야 소타쓰)",
+            "desc_ko": "도쿄국립박물관 소장의 중요문화재 병풍화(다와라야 소타쓰 필)입니다. 금박을 뿌린 화려한 병풍 바탕 위에 고전 이야기와 사계절 풍물을 그린 부채 그림(선면화)들을 조화롭게 배치했습니다."
+          },
+          "spots": []
+        },
+        "along_the_river_during_the_qingming_festival": {
+          "rootFields": {
+            "title_ko": "청명상하도 (장택단)",
+            "desc_ko": "북송의 화가 장택단이 그린 중국 회화사의 걸작 《청명상하도》(베이징 고궁박물원 소장) 전권입니다. 봄날 교외의 들길과 분주한 운하의 조운선, 무지개다리(홍교)와 활기 넘치는 수도 변경(카이펑)의 시가지 풍경을 고해상도 가로 스크롤로 감상하세요."
+          },
+          "spots": []
+        },
+        "bayeux_tapestry": {
+          "rootFields": {
+            "title_ko": "바이외 태피스트리",
+            "desc_ko": "1066년 노르만인의 잉글랜드 정복 과정을 담은 총 길이 약 70m의 11세기 자수 직물입니다. 왼쪽에서 오른쪽(LTR)으로 펼쳐지는 가로 스크롤 형식으로 58개 장면 패널과 라틴어 명문을 모두 수록했습니다."
+          },
+          "spots": []
+        },
+        "senmen_chirashi_byobu_test": {
+          "rootFields": {
+            "title_ko": "선면산포도 병풍 (고해상도 테스트)",
+            "desc_ko": "다와라야 소타쓰 필 선면산포도 병풍(도쿄국립박물관 소장)의 고해상도 검증용 데이터입니다."
+          },
+          "spots": []
+        },
+        "senmen_chirashi_byobu_tnm": {
+          "rootFields": {
+            "title_ko": "선면산포도 병풍 (도쿄국립박물관본)",
+            "desc_ko": "다와라야 소타쓰가 제작한 6곡 1쌍 병풍화로, 《겐지모노가타리》, 《이세모노가타리》, 《헤이케모노가타리》의 명장면과 산수·수묵화 등 60점의 부채 그림(선면화)이 타라시코미 기법 및 푸른 윤곽의 금운과 어우러져 있습니다."
+          },
+          "spots": []
+        }
+      }
+    }
+  }
+}

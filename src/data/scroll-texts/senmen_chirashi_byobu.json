@@ -12,7 +12,9 @@
     "title_fr": "Paravent droit, feuille 1",
     "desc_fr": "Première feuille du paravent droit : sur un fond de feuilles d'or parsemé de paillettes sunago, des peintures d'éventails évoquant des récits classiques et des paysages naturels sont disposées avec un rythme musical.",
     "title_es": "Biombo derecho, panel 1",
-    "desc_es": "Primer panel del biombo derecho, con pinturas en abanico dispersas sobre pan de oro y polvo de oro espolvoreado."
+    "desc_es": "Primer panel del biombo derecho, con pinturas en abanico dispersas sobre pan de oro y polvo de oro espolvoreado.",
+    "title_ko": "우척 제1폭",
+    "desc_ko": "금박과 금가루가 뿌려진 바탕 위에 부채 그림(선면화)이 배치된 우척 첫 번째 폭입니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Paravent droit, feuille 2",
     "desc_fr": "Deuxième feuille du paravent droit : l'inclinaison variée et les chevauchements subtils des papiers d'éventails insufflent à l'ensemble un mouvement léger et une profondeur spatiale.",
     "title_es": "Biombo derecho, panel 2",
-    "desc_es": "Segundo panel del biombo derecho, donde los variados ángulos de los papeles de abanico crean movimiento dinámico y profundidad."
+    "desc_es": "Segundo panel del biombo derecho, donde los variados ángulos de los papeles de abanico crean movimiento dinámico y profundidad.",
+    "title_ko": "우척 제2폭",
+    "desc_ko": "다양한 각도로 놓인 부채꼴 화면이 역동적인 움직임과 깊이감을 자아냅니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Paravent droit, feuille 3",
     "desc_fr": "Troisième feuille du paravent droit, mettant en valeur le contraste entre les lavis d'encre veloutés obtenus par la technique du tarashikomi et l'éclat des pigments minéraux.",
     "title_es": "Biombo derecho, panel 3",
-    "desc_es": "Tercer panel del biombo derecho, destacando el contraste entre suaves aguadas de tinta tarashikomi y vívidos pigmentos minerales."
+    "desc_es": "Tercer panel del biombo derecho, destacando el contraste entre suaves aguadas de tinta tarashikomi y vívidos pigmentos minerales.",
+    "title_ko": "우척 제3폭",
+    "desc_ko": "부드러운 타라시코미 수묵 번짐과 선명한 석채 안료의 대비가 돋보입니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Paravent droit, feuille 4",
     "desc_fr": "Quatrième feuille du paravent droit : les brins dorés des éventails et le trait délicat des personnages et des fleurs entrent en résonance avec les vastes plages d'or.",
     "title_es": "Biombo derecho, panel 4",
-    "desc_es": "Cuarto panel del biombo derecho, armonizando las varillas doradas de los abanicos y la delicada pincelada con el amplio fondo de oro."
+    "desc_es": "Cuarto panel del biombo derecho, armonizando las varillas doradas de los abanicos y la delicada pincelada con el amplio fondo de oro.",
+    "title_ko": "우척 제4폭",
+    "desc_ko": "금니로 그린 부챗살과 섬세한 필치가 광활한 금박 바탕과 조화를 이룹니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Paravent droit, feuille 5",
     "desc_fr": "Cinquième feuille du paravent droit : chaque éventail découpe un épisode narratif et guide naturellement le regard de droite à gauche.",
     "title_es": "Biombo derecho, panel 5",
-    "desc_es": "Quinto panel del biombo derecho, guiando suavemente la mirada del espectador de derecha a izquierda a través de viñetas narrativas en abanico."
+    "desc_es": "Quinto panel del biombo derecho, guiando suavemente la mirada del espectador de derecha a izquierda a través de viñetas narrativas en abanico.",
+    "title_ko": "우척 제5폭",
+    "desc_ko": "이야기 장면이 담긴 부채 그림들이 오른쪽에서 왼쪽으로 시선을 자연스럽게 이끕니다."
   },
   {
     "chapter": "6",
@@ -87,7 +97,9 @@
     "title_fr": "Paravent droit, feuille 6",
     "desc_fr": "Sixième et dernière feuille du paravent droit, qui clôt le premier volet tout en ouvrant l'espace vers le paravent gauche.",
     "title_es": "Biombo derecho, panel 6",
-    "desc_es": "Sexto y último panel del biombo derecho, abriendo una resonancia espacial hacia el biombo izquierdo contiguo."
+    "desc_es": "Sexto y último panel del biombo derecho, abriendo una resonancia espacial hacia el biombo izquierdo contiguo.",
+    "title_ko": "우척 제6폭",
+    "desc_ko": "우척의 마지막 폭으로, 인접한 좌척 화면으로 공간의 여운을 열어줍니다."
   },
   {
     "chapter": "7",
@@ -102,7 +114,9 @@
     "title_fr": "Paravent gauche, feuille 1",
     "desc_fr": "Première feuille du paravent gauche : répondant en contrepoint au paravent droit, les éventails orientés selon des angles nouveaux composent une cadence renouvelée.",
     "title_es": "Biombo izquierdo, panel 1",
-    "desc_es": "Primer panel del biombo izquierdo, iniciando un ritmo complementario de composiciones en abanico anguladas."
+    "desc_es": "Primer panel del biombo izquierdo, iniciando un ritmo complementario de composiciones en abanico anguladas.",
+    "title_ko": "좌척 제1폭",
+    "desc_ko": "좌척의 첫 번째 폭으로, 기울어진 부채 구도가 새로운 리듬을 시작합니다."
   },
   {
     "chapter": "8",
@@ -117,7 +131,9 @@
     "title_fr": "Paravent gauche, feuille 2",
     "desc_fr": "Deuxième feuille du paravent gauche : l'ampleur des nuages d'or et la vivacité des attitudes humaines s'épanouissent dans le cadre incurvé de chaque éventail.",
     "title_es": "Biombo izquierdo, panel 2",
-    "desc_es": "Segundo panel del biombo izquierdo, capturando figuras expresivas y nubes doradas dentro de los límites curvos de cada abanico."
+    "desc_es": "Segundo panel del biombo izquierdo, capturando figuras expresivas y nubes doradas dentro de los límites curvos de cada abanico.",
+    "title_ko": "좌척 제2폭",
+    "desc_ko": "부채꼴 곡선 안에 생동감 있는 인물 표정과 금운을 담아냈습니다."
   },
   {
     "chapter": "9",
@@ -132,7 +148,9 @@
     "title_fr": "Paravent gauche, feuille 3",
     "desc_fr": "Troisième feuille du paravent gauche, où Sōtatsu réinterprète les thèmes traditionnels du yamato-e avec un sens décoratif d'un raffinement incomparable.",
     "title_es": "Biombo izquierdo, panel 3",
-    "desc_es": "Tercer panel del biombo izquierdo, reinterpretando temas clásicos del yamato-e mediante la refinada sensibilidad decorativa de Sōtatsu."
+    "desc_es": "Tercer panel del biombo izquierdo, reinterpretando temas clásicos del yamato-e mediante la refinada sensibilidad decorativa de Sōtatsu.",
+    "title_ko": "좌척 제3폭",
+    "desc_ko": "고전 야마토에 주제를 소타쓰 특유의 세련된 장식 미학으로 재해석했습니다."
   },
   {
     "chapter": "10",
@@ -147,7 +165,9 @@
     "title_fr": "Paravent gauche, feuille 4",
     "desc_fr": "Quatrième feuille du paravent gauche : les fleurs au fil des saisons et les scènes littéraires confèrent à la composition une résonance poétique.",
     "title_es": "Biombo izquierdo, panel 4",
-    "desc_es": "Cuarto panel del biombo izquierdo, impregnando la composición de resonancia poética a través de flora estacional y escenas literarias."
+    "desc_es": "Cuarto panel del biombo izquierdo, impregnando la composición de resonancia poética a través de flora estacional y escenas literarias.",
+    "title_ko": "좌척 제4폭",
+    "desc_ko": "사계절 초화와 문학 명장면을 통해 화면에 시적인 여운을 불어넣습니다."
   },
   {
     "chapter": "11",
@@ -162,7 +182,9 @@
     "title_fr": "Paravent gauche, feuille 5",
     "desc_fr": "Cinquième feuille du paravent gauche : éventails de formats variés se répondent sur le fond doré, unifiant l'ensemble en un vaste espace décoratif.",
     "title_es": "Biombo izquierdo, panel 5",
-    "desc_es": "Quinto panel del biombo izquierdo, donde abanicos de diversas escalas se hacen eco entre sí sobre la superficie dorada."
+    "desc_es": "Quinto panel del biombo izquierdo, donde abanicos de diversas escalas se hacen eco entre sí sobre la superficie dorada.",
+    "title_ko": "좌척 제5폭",
+    "desc_ko": "크기가 다른 부채들이 금박 화면 위에서 서로 호응하며 리듬을 만듭니다."
   },
   {
     "chapter": "12",
@@ -177,6 +199,8 @@
     "title_fr": "Paravent gauche, feuille 6",
     "desc_fr": "Sixième et dernière feuille du paravent gauche, achevant la paire de paravents dans un équilibre lumineux entre somptuosité et sérénité.",
     "title_es": "Biombo izquierdo, panel 6",
-    "desc_es": "Sexto y último panel del biombo izquierdo, llevando el par de biombos a un cierre sereno y luminoso."
+    "desc_es": "Sexto y último panel del biombo izquierdo, llevando el par de biombos a un cierre sereno y luminoso.",
+    "title_ko": "좌척 제6폭",
+    "desc_ko": "좌척의 마지막 폭으로, 한 쌍의 병풍을 고요하고 찬란하게 마무리합니다."
   }
 ]

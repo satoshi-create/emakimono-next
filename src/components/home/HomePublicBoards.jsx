@@ -577,7 +577,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {router.locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : router.locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : router.locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
+                      {router.locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : router.locale === "ko" ? (hub.titleKo || hub.titleEn || hub.titleJa) : locale === "es" ? (hub.titleEs || hub.titleEn || hub.titleJa) : router.locale === "fr" ? (hub.titleFr || hub.titleEn || hub.titleJa) : router.locale === "zh-Hans" ? (hub.titleZh || hub.titleEn || hub.titleJa) : isEn ? (hub.titleEn || hub.titleJa) : (hub.titleJa || hub.titleEn)}
                     </a>
                   </Link>
                 ))}

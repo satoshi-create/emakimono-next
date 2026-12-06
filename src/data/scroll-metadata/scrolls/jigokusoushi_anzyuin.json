@@ -25,7 +25,8 @@
       "name_zh": "地狱",
       "nameen": "Hell (Jigoku)",
       "name_fr": "Enfer (Jigoku)",
-      "name_es": "Infierno (Jigoku)"
+      "name_es": "Infierno (Jigoku)",
+      "name_ko": "지옥"
     },
     {
       "name": "地獄草紙",
@@ -34,7 +35,8 @@
       "name_zh": "地狱草纸",
       "nameen": "Hell Scrolls (Jigokusōshi)",
       "name_fr": "Rouleaux des enfers (Jigokusōshi)",
-      "name_es": "Rollos de los infiernos (Jigokusōshi)"
+      "name_es": "Rollos de los infiernos (Jigokusōshi)",
+      "name_ko": "지옥초지"
     },
     {
       "name": "仏教美術",
@@ -43,7 +45,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교 미술"
     }
   ],
   "kotobagaki": true,
@@ -149,5 +152,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Jigoku-zōshi (ColBase)",
   "title_es": "Jigoku-zōshi (Rollo de los Infiernos, versión Anjū-in)",
-  "desc_es": "Versión Anjū-in del Jigoku-zōshi (Rollo de los Infiernos), conservada en el Museo Nacional de Tokio."
+  "desc_es": "Versión Anjū-in del Jigoku-zōshi (Rollo de los Infiernos), conservada en el Museo Nacional de Tokio.",
+  "title_ko": "지옥초지 (안주인본)",
+  "desc_ko": "도쿄국립박물관이 소장한 지옥초지(안주인본)입니다. 불교 경전에 설해진 다양한 지옥의 참상과 업보의 세계를 박진감 넘치는 필치로 그려냈습니다.",
+  "era_ko": "헤이안 시대",
+  "type_ko": "그림 두루마리"
 }

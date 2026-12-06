@@ -22,37 +22,55 @@
       "name": "洛中洛外図",
       "id": "rakuchu-rakugai",
       "slug": "rakuchu-rakugai",
-      "name_zh": "洛中洛外图"
+      "name_zh": "洛中洛外图",
+      "nameen": "Rakuchū-Rakugai-zu",
+      "name_fr": "Rakuchū-Rakugai-zu",
+      "name_es": "Rakuchū-Rakugai-zu"
     },
     {
       "name": "狩野派",
       "id": "kano-school",
       "slug": "kano-school",
-      "name_zh": "狩野派"
+      "name_zh": "狩野派",
+      "nameen": "Kanō School",
+      "name_fr": "École Kanō",
+      "name_es": "Escuela Kanō"
     },
     {
       "name": "京都",
       "id": "kyoto",
       "slug": "kyoto",
-      "name_zh": "京都"
+      "name_zh": "京都",
+      "nameen": "Kyoto",
+      "name_fr": "Kyoto",
+      "name_es": "Kioto"
     },
     {
       "name": "祇園祭",
       "id": "gion-matsuri",
       "slug": "gion-matsuri",
-      "name_zh": "祇园祭"
+      "name_zh": "祇园祭",
+      "nameen": "Gion Festival",
+      "name_fr": "Festival de Gion",
+      "name_es": "Festival de Gion"
     },
     {
       "name": "二条城",
       "id": "nijo-castle",
       "slug": "nijo-castle",
-      "name_zh": "二条城"
+      "name_zh": "二条城",
+      "nameen": "Nijō Castle",
+      "name_fr": "Château de Nijō",
+      "name_es": "Castillo de Nijō"
     },
     {
       "name": "バーク・コレクション",
       "id": "burke-collection",
       "slug": "burke-collection",
-      "name_zh": "伯克收藏"
+      "name_zh": "伯克收藏",
+      "nameen": "Burke Collection",
+      "name_fr": "Collection Burke",
+      "name_es": "Colección Burke"
     }
   ],
   "kotobagaki": false,
@@ -95,7 +113,9 @@
           "x": 67.2,
           "y": 3.4,
           "nameen": "Fushimi Castle",
-          "name_zh": "伏见城"
+          "name_zh": "伏见城",
+          "name_es": "Castillo de Fushimi",
+          "name_fr": "Château de Fushimi"
         },
         {
           "id": "tofukuji",
@@ -103,7 +123,9 @@
           "x": 43.2,
           "y": 28.3,
           "nameen": "Tofuku-ji",
-          "name_zh": "东福寺"
+          "name_zh": "东福寺",
+          "name_es": "Tōfuku-ji",
+          "name_fr": "Temple Tōfuku-ji"
         }
       ]
     },
@@ -122,7 +144,9 @@
           "x": 11.3,
           "y": 5.6,
           "nameen": "Hokoku Mausoleum",
-          "name_zh": "报国陵"
+          "name_zh": "报国陵",
+          "name_es": "Mausoleo Hōkoku",
+          "name_fr": "Mausolée Toyokuni-byō"
         },
         {
           "id": "sanjusangendo",
@@ -130,7 +154,9 @@
           "x": 93.5,
           "y": 28.4,
           "nameen": "Sanjusangen-do",
-          "name_zh": "三十三间堂"
+          "name_zh": "三十三间堂",
+          "name_es": "Sanjūsangen-dō",
+          "name_fr": "Temple Sanjūsangen-dō"
         },
         {
           "id": "mimizuka",
@@ -138,7 +164,9 @@
           "x": 29.1,
           "y": 41.1,
           "nameen": "Mimizuka (Ear Burial Mound)",
-          "name_zh": "耳冢"
+          "name_zh": "耳冢",
+          "name_es": "Mimizuka (Túmulo de las Orejas)",
+          "name_fr": "Mimizuka (Tertre des oreilles)"
         },
         {
           "id": "gion-festival",
@@ -146,7 +174,9 @@
           "x": 86.6,
           "y": 66.5,
           "nameen": "Gion Festival Procession",
-          "name_zh": "只园祭游行"
+          "name_zh": "只园祭游行",
+          "name_es": "Procesión del festival de Gion",
+          "name_fr": "Festival de Gion (procession des chars yamahoko)"
         }
       ]
     },
@@ -174,7 +204,9 @@
           "x": 55.2,
           "y": 30.3,
           "nameen": "Great Buddha Hall of Hoko-ji",
-          "name_zh": "宝光寺大佛殿"
+          "name_zh": "宝光寺大佛殿",
+          "name_es": "Gran Salón del Buda de Hōkō-ji",
+          "name_fr": "Pavillon du Grand Bouddha du temple Hōkō-ji"
         }
       ]
     },
@@ -193,7 +225,9 @@
           "x": 36.6,
           "y": 4.3,
           "nameen": "Kiyomizu-dera",
-          "name_zh": "清水寺"
+          "name_zh": "清水寺",
+          "name_es": "Kiyomizu-dera",
+          "name_fr": "Temple Kiyomizu-dera"
         },
         {
           "id": "kamogawa",
@@ -201,7 +235,9 @@
           "x": 49.7,
           "y": 46.2,
           "nameen": "Kamo River",
-          "name_zh": "鸭川"
+          "name_zh": "鸭川",
+          "name_es": "Río Kamo",
+          "name_fr": "Rivière Kamo"
         },
         {
           "id": "takasegawa",
@@ -209,7 +245,9 @@
           "x": 57.6,
           "y": 67.5,
           "nameen": "Takase River",
-          "name_zh": "高濑川"
+          "name_zh": "高濑川",
+          "name_es": "Río Takase",
+          "name_fr": "Canal Takase"
         }
       ]
     },
@@ -237,7 +275,9 @@
           "x": 29.1,
           "y": 19.9,
           "nameen": "Yasaka Shrine",
-          "name_zh": "八坂神社"
+          "name_zh": "八坂神社",
+          "name_es": "Santuario Yasaka",
+          "name_fr": "Sanctuaire Yasaka (sanctuaire de Gion)"
         },
         {
           "id": "hidetsugu-mound",
@@ -245,7 +285,9 @@
           "x": 51.8,
           "y": 49.2,
           "nameen": "Mound of Hidetsugu's Concubines",
-          "name_zh": "秀次的妃子之丘"
+          "name_zh": "秀次的妃子之丘",
+          "name_es": "Túmulo de las concubinas de Hidetsugu",
+          "name_fr": "Tombe du clan de Toyotomi Hidetsugu"
         }
       ]
     },
@@ -264,7 +306,9 @@
           "x": 47,
           "y": 12.2,
           "nameen": "Chion-in",
-          "name_zh": "知恩院"
+          "name_zh": "知恩院",
+          "name_es": "Chion-in",
+          "name_fr": "Temple Chion-in"
         }
       ]
     },
@@ -292,7 +336,9 @@
           "x": 67.6,
           "y": 24.1,
           "nameen": "Kamigamo Shrine",
-          "name_zh": "上贺茂神社"
+          "name_zh": "上贺茂神社",
+          "name_es": "Santuario Kamigamo",
+          "name_fr": "Sanctuaire Kamigamo"
         }
       ]
     },
@@ -311,7 +357,9 @@
           "x": 41.1,
           "y": 17.1,
           "nameen": "Daitoku-ji",
-          "name_zh": "大德寺"
+          "name_zh": "大德寺",
+          "name_es": "Daitoku-ji",
+          "name_fr": "Temple Daitoku-ji"
         }
       ]
     },
@@ -339,7 +387,9 @@
           "x": 28.1,
           "y": 4.9,
           "nameen": "Kinkaku-ji",
-          "name_zh": "金阁寺"
+          "name_zh": "金阁寺",
+          "name_es": "Kinkaku-ji (Pabellón Dorado)",
+          "name_fr": "Temple Kinkaku-ji (Pavillon d'Or)"
         },
         {
           "id": "kitano-shrine",
@@ -347,7 +397,9 @@
           "x": 44.4,
           "y": 17.1,
           "nameen": "Kitano Shrine",
-          "name_zh": "北野神社"
+          "name_zh": "北野神社",
+          "name_es": "Santuario Kitano Tenmangū",
+          "name_fr": "Sanctuaire Kitano Tenman-gū"
         },
         {
           "id": "shoshidai-residence",
@@ -355,7 +407,9 @@
           "x": 75.2,
           "y": 36.6,
           "nameen": "Residence of the Kyoto Governor",
-          "name_zh": "京都府知事官邸"
+          "name_zh": "京都府知事官邸",
+          "name_es": "Residencia del gobernador de Kioto (Shoshidai)",
+          "name_fr": "Résidence du Kyōto Shoshidai (gouverneur de Kyōto)"
         }
       ]
     },
@@ -374,7 +428,9 @@
           "x": 58.5,
           "y": 26.4,
           "nameen": "Okuni Kabuki Theater",
-          "name_zh": "大国歌舞伎剧场"
+          "name_zh": "大国歌舞伎剧场",
+          "name_es": "Teatro Kabuki de Okuni",
+          "name_fr": "Kabuki d'Izumo no Okuni"
         },
         {
           "id": "nijocastle",
@@ -382,7 +438,9 @@
           "x": 74.2,
           "y": 35.3,
           "nameen": "Nijo Castle",
-          "name_zh": "二条城"
+          "name_zh": "二条城",
+          "name_es": "Castillo de Nijō",
+          "name_fr": "Château de Nijō"
         }
       ]
     },
@@ -410,7 +468,9 @@
           "x": 22.3,
           "y": 8.1,
           "nameen": "Tenryu-ji",
-          "name_zh": "天龙寺"
+          "name_zh": "天龙寺",
+          "name_es": "Tenryū-ji",
+          "name_fr": "Temple Tenryū-ji"
         }
       ]
     },
@@ -429,7 +489,9 @@
           "x": 22,
           "y": 6.3,
           "nameen": "Kokuzo Temple (Horin-ji)",
-          "name_zh": "国藏寺（法轮寺）"
+          "name_zh": "国藏寺（法轮寺）",
+          "name_es": "Templo Kokuzō (Hōrin-ji)",
+          "name_fr": "Temple Hōrin-ji (pavillon Kokūzō-dō)"
         },
         {
           "id": "oi-river",
@@ -437,7 +499,9 @@
           "x": 26.6,
           "y": 31.9,
           "nameen": "Oi River",
-          "name_zh": "大井河"
+          "name_zh": "大井河",
+          "name_es": "Río Ōi",
+          "name_fr": "Rivière Ōi"
         },
         {
           "id": "katsura-villa",
@@ -445,7 +509,9 @@
           "x": 5,
           "y": 39.3,
           "nameen": "Katsura Villa",
-          "name_zh": "桂别墅"
+          "name_zh": "桂别墅",
+          "name_es": "Villa Imperial de Katsura",
+          "name_fr": "Villa impériale de Katsura"
         },
         {
           "id": "toji",
@@ -453,7 +519,9 @@
           "x": 19.9,
           "y": 53.1,
           "nameen": "To-ji",
-          "name_zh": "东寺"
+          "name_zh": "东寺",
+          "name_es": "Tō-ji",
+          "name_fr": "Temple Tō-ji"
         }
       ]
     }
@@ -472,5 +540,7 @@
   "author_fr": "Artiste anonyme (école Kanō)",
   "era_fr": "Edo",
   "type_fr": "Byōbu",
-  "sourceImage_fr": "Scènes dans et autour de la capitale (The Met Open Access)"
+  "sourceImage_fr": "Scènes dans et autour de la capitale (The Met Open Access)",
+  "title_es": "Biombos Rakuchū-rakugai-zu (Escenas dentro y fuera de la capital, versión MET)",
+  "desc_es": "Par de biombos de seis hojas en el Museo Metropolitano de Arte (antigua colección Mary y Jackson Burke). Dividiendo Kioto en este y oeste a lo largo de la calle Abura-kōji, el biombo derecho retrata las colinas orientales, el Gran Salón del Buda de Hōkō-ji y el festival de Gion, mientras que el biombo izquierdo muestra el castillo de Nijō y una procesión del shogunato Tokugawa."
 }

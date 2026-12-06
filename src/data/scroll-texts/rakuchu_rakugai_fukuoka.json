@@ -12,7 +12,9 @@
     "title_fr": "Paravent droit, feuilles 1–2 : Le pont Gojō et l'animation de la rivière Kamo",
     "desc_fr": "Scènes animées du sud de Kyoto : une échoppe de barbier à l'extrémité ouest du pont Gojō sur la rivière Kamo, un tournoi de sumo de bienfaisance (kanjin-zumō) au pied du pont et une maison de thé fréquentée par des clients joyeux.",
     "title_es": "Biombo derecho, paneles 1–2: Puente Gojō y río Kamo",
-    "desc_es": "Animadas escenas cotidianas en el sur de Kioto, incluyendo una barbería en el extremo oeste del puente Gojō, lucha kanjin-zumō y una concurrida casa de té."
+    "desc_es": "Animadas escenas cotidianas en el sur de Kioto, incluyendo una barbería en el extremo oeste del puente Gojō, lucha kanjin-zumō y una concurrida casa de té.",
+    "title_ko": "우척 1~2폭: 고조 다리와 가모강",
+    "desc_ko": "고조 다리 서쪽 끝의 이발소와 권진 스모, 손님들로 붐비는 찻집 등 교토 남부의 생생한 서민 풍속을 그렸습니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Paravent droit, feuilles 3–4 : Le Kiyomizu-dera et les échoppes de Teramachi",
     "desc_fr": "Le pavillon principal et la terrasse sur pilotis du temple Kiyomizu-dera à flanc de Higashiyama, ainsi que les polisseurs de sabres et armuriers alignés le long de la rue Teramachi réaménagée par Toyotomi Hideyoshi.",
     "title_es": "Biombo derecho, paneles 3–4: Kiyomizu-dera y calle Teramachi",
-    "desc_es": "El templo Kiyomizu-dera encaramado en las laderas de Higashiyama, junto a pulidores de espadas y armerías alineados en la calle Teramachi."
+    "desc_es": "El templo Kiyomizu-dera encaramado en las laderas de Higashiyama, junto a pulidores de espadas y armerías alineados en la calle Teramachi.",
+    "title_ko": "우척 3~4폭: 기요미즈데라와 데라마치 거리",
+    "desc_ko": "히가시야마 산기슭의 기요미즈데라와 칼 연마소, 갑옷 가게가 늘어선 데라마치 거리의 활기를 담아냈습니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Paravent droit, feuilles 5–6 : Le sanctuaire Yasaka (sanctuaire de Gion)",
     "desc_fr": "Le sanctuaire Yasaka (Gion-sha) niché au pied des collines de Higashiyama et l'affluence animée des fidèles devant son portail.",
     "title_es": "Biombo derecho, paneles 5–6: Santuario Yasaka (Santuario de Gion)",
-    "desc_es": "El santuario Yasaka (santuario de Gion) al pie de Higashiyama y las animadas multitudes de fieles ante sus puertas."
+    "desc_es": "El santuario Yasaka (santuario de Gion) al pie de Higashiyama y las animadas multitudes de fieles ante sus puertas.",
+    "title_ko": "우척 5~6폭: 야사카 신사 (기온샤)",
+    "desc_ko": "히가시야마 기슭에 자리한 야사카 신사(기온샤)와 문전을 메운 참배객들의 모습을 묘사했습니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Paravent gauche, feuilles 1–2 : Le temple Seigan-ji et les mœurs de Kyoto",
     "desc_fr": "Les vastes pavillons du temple Seigan-ji au cœur du quartier animé de Nakagyō et la foule bigarrée qui l'entoure : étrangers nanban, vendeuses d'Ōhara (ōharame) et montreur de singe.",
     "title_es": "Biombo izquierdo, paneles 1–2: Templo Seigan-ji y vida callejera de Kioto",
-    "desc_es": "Los grandiosos pabellones del templo Seigan-ji en el centro de Kioto y diversos habitantes de la ciudad, incluidos visitantes nanban, vendedoras ōharame y un domador de monos."
+    "desc_es": "Los grandiosos pabellones del templo Seigan-ji en el centro de Kioto y diversos habitantes de la ciudad, incluidos visitantes nanban, vendedoras ōharame y un domador de monos.",
+    "title_ko": "좌척 1~2폭: 세이간지와 교토 거리의 풍속",
+    "desc_ko": "교토 중심부의 대사찰 세이간지와 남만인(포르투갈인), 오하라메, 원숭이 조련사 등 다채로운 거리의 사람들을 그렸습니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Paravent gauche, feuilles 3–4 : Échoppes d'artisans et animation des citadins",
     "desc_fr": "Rues commerçantes bordées d'ateliers d'artisans et de maisons marchandes où se déploient les scènes pittoresques du quotidien des citadins.",
     "title_es": "Biombo izquierdo, paneles 3–4: Talleres artesanales y habitantes",
-    "desc_es": "Vibrantes calles bordeadas de talleres de artesanos y casas de comerciantes que capturan animadas interacciones cotidianas entre los ciudadanos."
+    "desc_es": "Vibrantes calles bordeadas de talleres de artesanos y casas de comerciantes que capturan animadas interacciones cotidianas entre los ciudadanos.",
+    "title_ko": "좌척 3~4폭: 장인 공방과 마치야 사람들",
+    "desc_ko": "장인들의 공방과 상가가 즐비한 거리에서 일상을 살아가는 교토 시민들의 생동감 넘치는 모습을 담았습니다."
   },
   {
     "chapter": "6",
@@ -87,6 +97,8 @@
     "title_fr": "Paravent gauche, feuilles 5–6 : Contemplation des cerisiers au palais impérial (Shishinden)",
     "desc_fr": "Entre les nuages d'or apparaît le pavillon d'apparat Shishinden du palais impérial de Kyoto, dont le jardin accueille une élégante fête des cerisiers en fleurs.",
     "title_es": "Biombo izquierdo, paneles 5–6: Contemplación de cerezos en el Palacio Imperial",
-    "desc_es": "El salón Shishinden del Palacio Imperial de Kioto enmarcado por nubes doradas, acogiendo una elegante reunión para contemplar los cerezos en flor."
+    "desc_es": "El salón Shishinden del Palacio Imperial de Kioto enmarcado por nubes doradas, acogiendo una elegante reunión para contemplar los cerezos en flor.",
+    "title_ko": "좌척 5~6폭: 교토 어소 시신덴의 벚꽃놀이",
+    "desc_ko": "금운에 둘러싸인 교토 어소 시신덴에서 펼쳐지는 우아한 벚꽃놀이 연회를 묘사했습니다."
   }
 ]

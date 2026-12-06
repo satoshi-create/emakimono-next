@@ -24,13 +24,15 @@ const stripLocalePrefix = (asPath, locales) => {
   return `${stripped}${queryPart}${hashPart}`;
 };
 
-const LOCALE_ORDER = ["en", "ja", "zh-Hans", "fr"];
+const LOCALE_ORDER = ["en", "ja", "zh-Hans", "ko", "fr", "es"];
 
 const FALLBACK_LOCALE_META = {
   en: { short: "EN", label: "English" },
   ja: { short: "JA", label: "日本語" },
   "zh-Hans": { short: "简体", label: "简体中文" },
+  ko: { short: "KO", label: "한국어" },
   fr: { short: "FR", label: "Français" },
+  es: { short: "ES", label: "Español" },
 };
 
 const languageSwitcherNs = (locale) => {

@@ -25,7 +25,8 @@
       "name_zh": "百鬼夜行",
       "nameen": "Night Parade of One Hundred Demons",
       "name_fr": "Parade nocturne des cent démons",
-      "name_es": "Desfile nocturno de los cien demonios"
+      "name_es": "Desfile nocturno de los cien demonios",
+      "name_ko": "백귀야행"
     },
     {
       "name": "妖怪",
@@ -34,7 +35,8 @@
       "name_zh": "妖怪",
       "nameen": "Yōkai",
       "name_fr": "Yōkai",
-      "name_es": "Yōkai"
+      "name_es": "Yōkai",
+      "name_ko": "요괴"
     },
     {
       "name": "絵巻",
@@ -43,7 +45,8 @@
       "name_zh": "绘卷",
       "nameen": "Emaki (Picture Scrolls)",
       "name_fr": "Emaki (rouleaux peints)",
-      "name_es": "Emaki (rollos ilustrados)"
+      "name_es": "Emaki (rollos ilustrados)",
+      "name_ko": "에마키(그림 두루마리)"
     }
   ],
   "kotobagaki": false,
@@ -176,5 +179,10 @@
   "sourceImage_fr": "Hyakki no Zu (Archives numériques du Nichibunken)",
   "sourceAuthor_fr": "Centre international de recherche sur les études japonaises (Nichibunken)",
   "title_es": "Hyakki no Zu (El desfile nocturno de los cien demonios, Nichibunken)",
-  "desc_es": "Hyakki no Zu (colección Nichibunken), también conocido como Yoshimitsu Hyakki no Zu. Rollo manuscrito en tinta y color que retrata una procesión de yōkai sobre papel decorado con pan de oro y un frontispicio floral."
+  "desc_es": "Hyakki no Zu (colección Nichibunken), también conocido como Yoshimitsu Hyakki no Zu. Rollo manuscrito en tinta y color que retrata una procesión de yōkai sobre papel decorado con pan de oro y un frontispicio floral.",
+  "title_ko": "백귀도 (일문연본)",
+  "desc_ko": "국제일본문화연구센터 소장의 백귀도(전 요시미쓰 필)입니다. 금니로 장식된 화려한 바탕 종이 위에 한밤중 행진하는 요괴들의 무리를 채색화로 그려냈습니다.",
+  "era_ko": "가마쿠라 시대",
+  "type_ko": "그림 두루마리",
+  "author_ko": "작자 미상"
 }

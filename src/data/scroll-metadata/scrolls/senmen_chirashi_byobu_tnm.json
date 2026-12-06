@@ -25,7 +25,8 @@
       "name_zh": "俵屋宗达",
       "nameen": "Tawaraya Sōtatsu",
       "name_fr": "Tawaraya Sōtatsu",
-      "name_es": "Tawaraya Sōtatsu"
+      "name_es": "Tawaraya Sōtatsu",
+      "name_ko": "다와라야 소타쓰"
     },
     {
       "name": "琳派",
@@ -34,7 +35,8 @@
       "name_zh": "琳派",
       "nameen": "Rinpa School",
       "name_fr": "École Rinpa",
-      "name_es": "Escuela Rinpa"
+      "name_es": "Escuela Rinpa",
+      "name_ko": "린파"
     },
     {
       "name": "扇面画",
@@ -43,7 +45,8 @@
       "name_zh": "扇面画",
       "nameen": "Fan Painting",
       "name_fr": "Peinture sur éventail",
-      "name_es": "Pintura en abanico"
+      "name_es": "Pintura en abanico",
+      "name_ko": "선면화"
     },
     {
       "name": "屏風",
@@ -52,7 +55,8 @@
       "name_zh": "屏风",
       "nameen": "Byōbu (Folding Screens)",
       "name_fr": "Byōbu (paravents)",
-      "name_es": "Byōbu (biombos)"
+      "name_es": "Byōbu (biombos)",
+      "name_ko": "병풍"
     },
     {
       "name": "源氏物語",
@@ -61,7 +65,8 @@
       "name_zh": "源氏物语",
       "nameen": "The Tale of Genji",
       "name_fr": "Le Dit du Genji",
-      "name_es": "La historia de Genji"
+      "name_es": "La historia de Genji",
+      "name_ko": "겐지모노가타리"
     }
   ],
   "kotobagaki": false,
@@ -225,5 +230,9 @@
   "sourceImage_fr": "Paravents aux éventails dispersés (Musée national de Tokyo / ColBase A-12329-1)",
   "sourceAuthor_fr": "Tawaraya Sōtatsu",
   "title_es": "Biombos con abanicos dispersos (Senmen Chirashi Byōbu, Museo Nacional de Tokio)",
-  "desc_es": "Par de biombos de seis hojas de Tawaraya Sōtatsu adornados con sesenta pinturas en abanico (senmen-ga) que representan escenas de relatos clásicos como La historia de Genji, Los cuentos de Ise y El cantar de Heike, junto con paisajes célebres, personajes históricos y pinturas monocromas a tinta, exhibiendo la característica técnica tarashikomi y nubes doradas perfiladas en azul claro luminoso."
+  "desc_es": "Par de biombos de seis hojas de Tawaraya Sōtatsu adornados con sesenta pinturas en abanico (senmen-ga) que representan escenas de relatos clásicos como La historia de Genji, Los cuentos de Ise y El cantar de Heike, junto con paisajes célebres, personajes históricos y pinturas monocromas a tinta, exhibiendo la característica técnica tarashikomi y nubes doradas perfiladas en azul claro luminoso.",
+  "title_ko": "선면산포도 병풍 (도쿄국립박물관본)",
+  "desc_ko": "다와라야 소타쓰가 제작한 6곡 1쌍 병풍화로, 《겐지모노가타리》, 《이세모노가타리》, 《헤이케모노가타리》의 명장면과 산수·수묵화 등 60점의 부채 그림(선면화)이 타라시코미 기법 및 푸른 윤곽의 금운과 어우러져 있습니다.",
+  "type_ko": "병풍화",
+  "author_ko": "다와라야 소타쓰"
 }

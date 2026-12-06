@@ -25,7 +25,8 @@
       "name_zh": "说话",
       "nameen": "Tales (Setsuwa)",
       "name_fr": "Récits (Setsuwa)",
-      "name_es": "Relatos (Setsuwa)"
+      "name_es": "Relatos (Setsuwa)",
+      "name_ko": "설화"
     },
     {
       "name": "火事",
@@ -34,7 +35,8 @@
       "name_zh": "火灾",
       "nameen": "Fires & Firefighting",
       "name_fr": "Incendies",
-      "name_es": "Incendios"
+      "name_es": "Incendios",
+      "name_ko": "화재·소방"
     },
     {
       "name": "市場",
@@ -43,7 +45,8 @@
       "name_zh": "市场",
       "nameen": "Markets",
       "name_fr": "Marchés",
-      "name_es": "Mercados"
+      "name_es": "Mercados",
+      "name_ko": "시장·저잣거리"
     },
     {
       "name": "申文",
@@ -52,7 +55,8 @@
       "name_zh": "申文",
       "nameen": "Petitions (Mōshibumi)",
       "name_fr": "Requêtes (Mōshibumi)",
-      "name_es": "Peticiones (Mōshibumi)"
+      "name_es": "Peticiones (Mōshibumi)",
+      "name_ko": "신문(상소문)"
     }
   ],
   "kotobagaki": true,
@@ -268,5 +272,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Naomoto Mōshibumi Ekotoba (Bibliothèque nationale de la Diète)",
   "title_es": "Naomoto Mōshibumi Ekotoba (Historia ilustrada de la petición de Tachibana no Naomoto)",
-  "desc_es": "Rollo manuscrito del período Kamakura sobre Tachibana no Naomoto, un erudito que solicita un cargo simultáneo; el emperador Murakami se ofende por la redacción de su súplica, pero durante el incendio del palacio del año Tentoku 4 pregunta por dicha petición, mientras el espejo sagrado es hallado en el cerezo Sakon del Shishinden. Imágenes de la copia de la Biblioteca Nacional de la Dieta."
+  "desc_es": "Rollo manuscrito del período Kamakura sobre Tachibana no Naomoto, un erudito que solicita un cargo simultáneo; el emperador Murakami se ofende por la redacción de su súplica, pero durante el incendio del palacio del año Tentoku 4 pregunta por dicha petición, mientras el espejo sagrado es hallado en el cerezo Sakon del Shishinden. Imágenes de la copia de la Biblioteca Nacional de la Dieta.",
+  "title_ko": "나오모토 신문 에코토바",
+  "desc_ko": "가마쿠라 시대의 그림 두루마리로, 겸직을 청원하는 상소문(신문)을 올린 학자 다치바나노 나오모토의 일화를 그렸습니다. 궁중 화재 속에서도 무라카미 천황이 그의 명문장을 기억해 찾았으며, 신거울이 시신전의 벚나무에 걸려 발견되는 극적인 장면을 담았습니다.",
+  "era_ko": "가마쿠라 시대",
+  "type_ko": "그림 두루마리"
 }

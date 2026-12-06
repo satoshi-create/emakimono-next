@@ -12,7 +12,9 @@
     "title_fr": "L'avant-garde des yōkai",
     "desc_fr": "Le cortège s'élance avec son avant-garde : un tengu ailé crachant des étincelles depuis des ossements tenus à deux mains et un spectre coiffé d'un bonnet de cour (eboshi) portant une hallebarde sur l'épaule. Ils sont suivis d'une grenouille chevauchant une tortue à tête de dragon, d'une libellule en forme de sceptre rituel (nyoi) et de créatures coiffées de coquillages.",
     "title_es": "La vanguardia de los yōkai",
-    "desc_es": "La procesión comienza con la vanguardia: un tengu alado semejante a un ave que exhala chispas de fuego desde unos huesos sostenidos en sus manos, y un demonio con tocado cortesano (eboshi) que lleva una alabarda al hombro. Les siguen de cerca una rana montada en una tortuga con cabeza de dragón, una libélula con forma de cetro ritual budista (nyoi) y criaturas con cabeza de concha."
+    "desc_es": "La procesión comienza con la vanguardia: un tengu alado semejante a un ave que exhala chispas de fuego desde unos huesos sostenidos en sus manos, y un demonio con tocado cortesano (eboshi) que lleva una alabarda al hombro. Les siguen de cerca una rana montada en una tortuga con cabeza de dragón, una libélula con forma de cetro ritual budista (nyoi) y criaturas con cabeza de concha.",
+    "title_ko": "요괴 행렬의 선봉",
+    "desc_ko": "날개 달린 텐구가 손에 든 뼈에서 불꽃을 내뿜고, 에보시를 쓴 도깨비가 창을 메고 선두에 섭니다. 용머리를 한 거북을 탄 개구리와 불구(여의) 모양 잠자리 요괴 등이 뒤따르며 밤의 행진을 힘차게 엽니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Procession de créatures difformes et métamorphoses",
     "desc_fr": "Apparaissent ensuite des figures grotesques : une bête énigmatique dissimulée sous une longue étoffe blanche et le spectre à demi nu d'une dame de cour vêtue d'un hakama écarlate, hurlant d'une bouche fendue jusqu'aux oreilles. Derrière elles avancent un démon battant des cliquettes et des renards ajustant leur perruque devant un miroir pour prendre apparence humaine.",
     "title_es": "Procesión de formas monstruosas",
-    "desc_es": "El desfile da paso a apariciones grotescas: una bestia misteriosa oculta bajo una larga tela blanca y el espectro semidesnudo de una dama de la corte con hakama escarlata que chilla con una boca rasgada de oreja a oreja. Detrás siguen un demonio tocando tablillas y zorros acicalándose y poniéndose pelucas ante un espejo para disfrazarse de humanos."
+    "desc_es": "El desfile da paso a apariciones grotescas: una bestia misteriosa oculta bajo una larga tela blanca y el espectro semidesnudo de una dama de la corte con hakama escarlata que chilla con una boca rasgada de oreja a oreja. Detrás siguen un demonio tocando tablillas y zorros acicalándose y poniéndose pelucas ante un espejo para disfrazarse de humanos.",
+    "title_ko": "기괴한 요괴들의 행진",
+    "desc_ko": "긴 흰 천을 뒤집어쓴 정체불명의 짐승과 붉은 하카마를 입고 귀까지 찢어진 입으로 비명을 지르는 반나체의 궁녀 요괴가 등장합니다. 뒤에서는 박자를 치는 도깨비와 거울 앞에서 가발을 쓰며 인간으로 변장하는 여우들이 따릅니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Festivités nocturnes et tsukumogami",
     "desc_fr": "Derrière un démon écarlate surgit un spectre puisant à la louche un saké vermeil dans une bassine à anses (tsunodarai) tout en dansant avec entrain. Suivent un être noir monté sur un char tiré par une bête semblable à un sanglier, des squelettes dansant avec des baguettes sacrées (gohei), un tsukumogami en forme de stūpa à cinq éléments, ainsi qu'un tigre et un loup en robe monastique.",
     "title_es": "Juerga y tsukumogami",
-    "desc_es": "Se despliega un vibrante carnaval de tsukumogami (espectros de utensilios) y demonios. Encabezados por un feroz demonio rojo, una criatura con cucharón baila alegremente junto a una cuba de sake semejante a sangre. Una entidad montada en un carro tirado por un jabalí, esqueletos danzantes con varas sagradas gohei, espectros en forma de pagoda y un tigre y un lobo vestidos con hábitos monásticos celebran a lo largo de la escena."
+    "desc_es": "Se despliega un vibrante carnaval de tsukumogami (espectros de utensilios) y demonios. Encabezados por un feroz demonio rojo, una criatura con cucharón baila alegremente junto a una cuba de sake semejante a sangre. Una entidad montada en un carro tirado por un jabalí, esqueletos danzantes con varas sagradas gohei, espectros en forma de pagoda y un tigre y un lobo vestidos con hábitos monásticos celebran a lo largo de la escena.",
+    "title_ko": "광란의 연회와 츠쿠모가미",
+    "desc_ko": "사나운 붉은 도깨비를 선두로 기물 요괴(츠쿠모가미)와 요괴들의 축제가 펼쳐집니다. 멧돼지가 끄는 수레를 탄 존재, 고헤이를 들고 춤추는 해골, 탑 모양 요괴와 승복을 입은 호랑이와 늑대가 흥겹게 행진합니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Nuées noires menaçantes et panique",
     "desc_fr": "Percevant un prodige devant lui, un démon rouge porte la main à son front et une grenouille coiffée d'un eboshi se retourne avec effroi : une fumée noire et menaçante descend du ciel et prend l'aspect d'un monstre colossal crachant des flammes. Pris de panique, lièvres et singes spectraux perdent leur coiffe et rampent pour fuir tandis que les retardataires sont engloutis par les nuées.",
     "title_es": "Nubes oscuras que se aproximan",
-    "desc_es": "La atmósfera festiva se torna en puro terror. Un demonio rojo se cubre los ojos y una rana mira hacia atrás alarmada mientras un humo oscuro brota de los cielos, transformándose en un gigantesco monstruo que escupe fuego. El pánico se propaga velozmente; espectros de conejos y monos pierden sus sombreros y huyen a cuatro patas mientras los rezagados son engullidos por opresivas nubes negras."
+    "desc_es": "La atmósfera festiva se torna en puro terror. Un demonio rojo se cubre los ojos y una rana mira hacia atrás alarmada mientras un humo oscuro brota de los cielos, transformándose en un gigantesco monstruo que escupe fuego. El pánico se propaga velozmente; espectros de conejos y monos pierden sus sombreros y huyen a cuatro patas mientras los rezagados son engullidos por opresivas nubes negras.",
+    "title_ko": "몰려오는 검은 구름의 공포",
+    "desc_ko": "흥겨운 분위기가 순식간에 공포로 바뀝니다. 하늘에서 검은 연기가 피어올라 불을 뿜는 거대한 괴물로 변하자 붉은 도깨비가 눈을 가리고 개구리가 놀라 뒤돌아보며, 토끼와 원숭이 요괴들이 모자를 떨어뜨린 채 필사적으로 달아납니다."
   },
   {
     "chapter": "5",
@@ -72,6 +80,8 @@
     "title_fr": "Éclairs et tourbillon final",
     "desc_fr": "Tandis que de violents éclairs zèbrent le ciel au milieu du fracas du tonnerre, une nuée d'un noir d'encre forme un tourbillon titanesque qui envahit toute la composition. Cette puissance surnaturelle balaye les ténèbres et clôt la Parade nocturne sur un dénouement saisissant.",
     "title_es": "Relámpagos y el vórtice final",
-    "desc_es": "Los relámpagos destellan violentamente entre truenos ensordecedores mientras un colosal vórtice negro arremolinado envuelve todo el cielo nocturno. Representando la fuerza abrumadora de la naturaleza y lo sobrenatural, el torbellino oscuro barre el desfile demoníaco y lleva el rollo a su dramático y repentino desenlace."
+    "desc_es": "Los relámpagos destellan violentamente entre truenos ensordecedores mientras un colosal vórtice negro arremolinado envuelve todo el cielo nocturno. Representando la fuerza abrumadora de la naturaleza y lo sobrenatural, el torbellino oscuro barre el desfile demoníaco y lleva el rollo a su dramático y repentino desenlace.",
+    "title_ko": "번개와 최후의 검은 소용돌이",
+    "desc_ko": "천둥과 번개가 내리치는 가운데 거대한 검은 소용돌이가 밤하늘 전체를 집어삼킵니다. 자연과 초자연의 압도적인 힘 앞에 요괴들의 밤의 행진이 흔적도 없이 휩쓸려 사라지며 극적인 결말을 맺습니다."
   }
 ]

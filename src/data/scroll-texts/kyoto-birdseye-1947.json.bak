@@ -8,7 +8,8 @@
     "titleen": "Scene 1: Photographic Insets of Gion and Arashiyama",
     "title_zh": "场景一：祗园和岚山的插图",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
-    "title_fr": "Scène 1 : Vignettes photographiques touristiques (Gion et Arashiyama)"
+    "title_fr": "Scène 1 : Vignettes photographiques touristiques (Gion et Arashiyama)",
+    "title_es": "Escena 1: Viñetas fotográficas de Gion y Arashiyama"
   },
   {
     "chapter": "2",
@@ -19,7 +20,8 @@
     "titleen": "Scene 2: Kyoto's Grid Layout and Surrounding Mountains",
     "title_zh": "场景二：京都的网格布局和周围的山脉",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
-    "title_fr": "Scène 2 : Le plan en damier de Kyoto et les montagnes environnantes"
+    "title_fr": "Scène 2 : Le plan en damier de Kyoto et les montagnes environnantes",
+    "title_es": "Escena 2: El trazado en cuadrícula de Kioto y las montañas circundantes"
   },
   {
     "chapter": "3",
@@ -30,6 +32,7 @@
     "titleen": "Scene 3: Major Shrines, Temples, and Cultural Landmarks",
     "title_zh": "场景3：主要神社、寺庙和文化地标",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
-    "title_fr": "Scène 3 : Grands sanctuaires, temples et patrimoine culturel (Heian-jingū, Kinkaku-ji, etc.)"
+    "title_fr": "Scène 3 : Grands sanctuaires, temples et patrimoine culturel (Heian-jingū, Kinkaku-ji, etc.)",
+    "title_es": "Escena 3: Principales santuarios, templos y monumentos culturales"
   }
 ]

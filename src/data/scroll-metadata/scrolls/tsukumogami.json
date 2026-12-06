@@ -25,7 +25,8 @@
       "name_zh": "付丧神",
       "nameen": "Tsukumogami",
       "name_fr": "Tsukumogami",
-      "name_es": "Tsukumogami"
+      "name_es": "Tsukumogami",
+      "name_ko": "츠쿠모가미"
     },
     {
       "name": "妖怪",
@@ -34,7 +35,8 @@
       "name_zh": "妖怪",
       "nameen": "Yōkai",
       "name_fr": "Yōkai",
-      "name_es": "Yōkai"
+      "name_es": "Yōkai",
+      "name_ko": "요괴"
     },
     {
       "name": "仏教",
@@ -43,7 +45,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     },
     {
       "name": "御伽草子",
@@ -52,7 +55,8 @@
       "name_zh": "御伽草子",
       "nameen": "Otogi-zōshi",
       "name_fr": "Otogi-zōshi",
-      "name_es": "Otogi-zōshi"
+      "name_es": "Otogi-zōshi",
+      "name_ko": "오토기조시"
     },
     {
       "name": "絵巻",
@@ -61,7 +65,8 @@
       "name_zh": "绘卷",
       "nameen": "Emaki (Picture Scrolls)",
       "name_fr": "Emaki (rouleaux peints)",
-      "name_es": "Emaki (rollos ilustrados)"
+      "name_es": "Emaki (rollos ilustrados)",
+      "name_ko": "에마키(그림 두루마리)"
     }
   ],
   "kotobagaki": true,
@@ -466,5 +471,10 @@
   "sourceImage_fr": "Tsukumogami Emaki (Bibliothèque nationale de la Diète)",
   "sourceAuthor_fr": "Bibliothèque nationale de la Diète du Japon",
   "title_es": "Tsukumogami Emaki (Rollo ilustrado de los espíritus de los objetos)",
-  "desc_es": "Tsukumogami Emaki (Biblioteca Nacional de la Dieta de Japón). Utensilios domésticos desechados durante la limpieza de fin de año (susuharai) se transforman en espíritus tsukumogami; tras arrepentirse, emprenden la práctica budista y alcanzan la iluminación."
+  "desc_es": "Tsukumogami Emaki (Biblioteca Nacional de la Dieta de Japón). Utensilios domésticos desechados durante la limpieza de fin de año (susuharai) se transforman en espíritus tsukumogami; tras arrepentirse, emprenden la práctica budista y alcanzan la iluminación.",
+  "title_ko": "츠쿠모가미 에마키",
+  "desc_ko": "국립국회도서관 소장의 츠쿠모가미 에마키입니다. 연말 대청소 때 버려진 오래된 기물들이 요괴(츠쿠모가미)가 되어 소동을 일으킨 뒤, 참회하고 불도를 닦아 성불하는 이야기를 담았습니다.",
+  "era_ko": "무로마치 시대",
+  "type_ko": "그림 두루마리",
+  "author_ko": "작자 미상"
 }

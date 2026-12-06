@@ -1068,12 +1068,363 @@ const es = [
   },
 ];
 
+const ko = [
+  {
+    "era": "헤이안",
+    "eraen": "heiann",
+    "period": "794〜1191",
+    "catch": "귀족 문화가 꽃피고 그림 두루마리(에마키)가 탄생한 시대",
+    "keywords": [
+      "국풍문화",
+      "말법사상",
+      "원정(인세이)"
+    ],
+    "entries": [
+      {
+        "year": 1052,
+        "event": "말법 시대의 도래",
+        "story": "1052년을 기점으로 말법(末法)에 접어든다고 여겨져 정토 신앙이 유행했습니다. 사후 세계에 대한 불안은 지옥과 아귀를 그린 그림 두루마리를 탄생시켰습니다.",
+        "emaki": [
+          {
+            "name": "지옥초지 (안주인본)",
+            "titleen": "jigokusoushi_anzyuin"
+          },
+          {
+            "name": "지옥초지 (마스다가본 갑권)",
+            "titleen": "jigokusoushi_masuda_kou"
+          },
+          {
+            "name": "아귀초지 (가와모토가본)",
+            "titleen": "gakisoushi_kawamoto"
+          }
+        ]
+      },
+      {
+        "year": 1098,
+        "event": "겐지모노가타리의 에마키화",
+        "story": "궁중에서 사랑받던 이야기 문학이 화려한 그림 두루마리로 제작되었습니다. 헤이안 국풍문화의 집대성입니다.",
+        "emaki": [
+          {
+            "name": "겐지모노가타리 에마키",
+            "titleen": "genjimonogatari-emaki-tokugawa"
+          }
+        ]
+      },
+      {
+        "year": 1124,
+        "event": "오텐몬의 변을 그리다",
+        "story": "866년 궁중 정변을 소재로 박진감 넘치는 필치로 서사를 풀어낸 ‘회화 서사’의 걸작입니다.",
+        "emaki": [
+          {
+            "name": "반다이나곤 에코토바",
+            "titleen": "ban-dainagon-ekotoba_upper"
+          }
+        ]
+      },
+      {
+        "year": 1140,
+        "event": "원정기 귀족의 유희 정신",
+        "story": "원정기 귀족 사회의 재기 발랄한 분위기가 동물을 의인화한 풍자화를 낳았습니다. ‘일본 최초의 만화’로도 불립니다.",
+        "emaki": [
+          {
+            "name": "조수인물희화 목록 (전 4권)",
+            "href": "/hub/chouju-giga"
+          },
+          {
+            "name": "조수인물희화 갑권",
+            "titleen": "Chōjū-jinbutsu-giga_first"
+          }
+        ]
+      },
+      {
+        "year": 1177,
+        "event": "연중행사의 기록",
+        "story": "궁중의 우아한 의례와 행사를 그림 두루마리로 기록해 원정기 문화의 화려함을 전합니다.",
+        "emaki": [
+          {
+            "name": "연중행사 에마키",
+            "titleen": "annual-events-handscroll_16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "가마쿠라",
+    "eraen": "kamakura",
+    "period": "1192〜1335",
+    "catch": "무사의 시대가 열리고 불교가 민중 속으로 확산된 시대",
+    "keywords": [
+      "가마쿠라 막부",
+      "무가 문화",
+      "민중 불교"
+    ],
+    "entries": [
+      {
+        "year": 1213,
+        "event": "일기 문학과 가인 전기의 에마키화",
+        "story": "귀족의 일기 문학과 출가한 시인 사이교의 생애가 그림 두루마리로 후세에 전해졌습니다.",
+        "emaki": [
+          {
+            "name": "무라사키 시키부 일기 에마키",
+            "titleen": "murasaki-shikibu-nikki-emaki"
+          },
+          {
+            "name": "사이교 모노가타리 에마키",
+            "titleen": "saigyomonogatariemaki"
+          }
+        ]
+      },
+      {
+        "year": 1250,
+        "event": "구상도의 성립",
+        "story": "불교의 무상관이 인간의 시신이 변화하는 아홉 단계를 그린 구상도를 낳았습니다. 관상 수행을 위한 그림 두루마리입니다.",
+        "emaki": [
+          {
+            "name": "구상도 목록 (전 10장면)",
+            "href": "/hub/kusouzu"
+          },
+          {
+            "name": "구상도권",
+            "titleen": "kusouzumaki"
+          }
+        ]
+      },
+      {
+        "year": 1293,
+        "event": "몽골 침입의 기록",
+        "story": "1274년과 1281년의 여몽연합군 침공 위기를 극복한 기억을 기록화 형태의 에코토바로 남겼습니다.",
+        "emaki": [
+          {
+            "name": "몽고습래 에코토바",
+            "titleen": ""
+          }
+        ]
+      },
+      {
+        "year": 1326,
+        "event": "저잣거리 장인들의 이야기",
+        "story": "수도에 살아가는 화가와 학자의 일상을 경묘한 필치로 그려내며 이야기의 주인공층이 넓어졌습니다.",
+        "emaki": [
+          {
+            "name": "화사의 초지",
+            "titleen": "eshi-no-soshi_tohaku"
+          },
+          {
+            "name": "나오모토 신문 에코토바",
+            "titleen": "naomoto_moushibumi_ekotoba"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "무로마치",
+    "eraen": "muromachi",
+    "period": "1336〜1572",
+    "catch": "선종과 수묵화가 번성하고 전란의 기억이 에마키로 남은 시대",
+    "keywords": [
+      "남북조",
+      "선종",
+      "수묵화"
+    ],
+    "entries": [
+      {
+        "year": 1347,
+        "event": "전투의 기억",
+        "story": "후3년의 역(1083〜87)의 기억이 합전 그림 두루마리로 다시 그려져 전란의 시대에 전해졌습니다.",
+        "emaki": [
+          {
+            "name": "후삼년합전 에마키",
+            "titleen": ""
+          }
+        ]
+      },
+      {
+        "year": 1351,
+        "event": "무사들의 불교 귀의",
+        "story": "전란의 세상 속에서 무사들이 불교에 귀의하는 모습을 그린 그림 두루마리가 제작되었습니다.",
+        "emaki": [
+          {
+            "name": "모키 에코토바",
+            "titleen": ""
+          }
+        ]
+      },
+      {
+        "year": 1450,
+        "event": "구상시의 성립",
+        "story": "구상도에 시가를 곁들인 구상시 에마키가 탄생하며 회화와 문학이 깊이 결합했습니다.",
+        "emaki": [
+          {
+            "name": "구상시 에마키",
+            "titleen": "kusoushiemaki"
+          }
+        ]
+      },
+      {
+        "year": 1485,
+        "event": "츠쿠모가미 에마키의 등장",
+        "story": "산조니시 사네타카의 《사네타카 공기》에 ‘츠쿠모가미 그림’을 보았다는 기록이 남아 있어 무로마치 후기에 이미 유행했음을 알 수 있습니다.",
+        "emaki": [
+          {
+            "name": "츠쿠모가미 에마키",
+            "titleen": "tsukumogami"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "아즈치·모모야마",
+    "eraen": "aduchimomoyama",
+    "period": "1573〜1602",
+    "catch": "모모야마 문화의 화려함 속에 글씨와 그림이 융합된 공예적 두루마리의 시대",
+    "keywords": [
+      "모모야마 문화",
+      "다도",
+      "린파"
+    ],
+    "entries": [
+      {
+        "year": 1602,
+        "event": "고에쓰와 소타쓰의 합작",
+        "story": "혼아미 고에쓰의 서예와 다와라야 소타쓰의 밑그림이 어우러져 모모야마에서 에도로 이어지는 공예미를 두루마리에 담았습니다.",
+        "emaki": [
+          {
+            "name": "학 그림 밑그림 와카 두루마리",
+            "titleen": "tsuruzusitaewakamaki"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "에도",
+    "eraen": "edo",
+    "period": "1603〜1867",
+    "catch": "조닌(상공업자) 문화가 꽃피고 기록과 신앙이 두루마리로 그려진 시대",
+    "keywords": [
+      "조닌 문화",
+      "우키요에",
+      "구상도의 부활"
+    ],
+    "entries": [
+      {
+        "year": 1700,
+        "event": "구상도의 부활",
+        "story": "고전의 주제가 에도 시대의 불교 회화로 되살아나 단린황후와 오노노 고마치를 모델로 그려졌습니다.",
+        "emaki": [
+          {
+            "name": "구상도 목록 (전 10장면)",
+            "href": "/hub/kusouzu"
+          },
+          {
+            "name": "단린황후 구상도권",
+            "titleen": "nine-stages-of-decay-empress-danrin"
+          },
+          {
+            "name": "귀부인 구상도 (오노노 고마치)",
+            "titleen": "kusouzu_wellcome_noble_lady"
+          }
+        ]
+      },
+      {
+        "year": 1800,
+        "event": "에도의 일상을 그리다",
+        "story": "소방대와 축제, 혼례 행렬 등 에도 거리의 활기찬 풍속이 그림 두루마리로 기록되었습니다.",
+        "emaki": [
+          {
+            "name": "진화안신도권",
+            "titleen": "fire-fighting-edo-period"
+          },
+          {
+            "name": "에도의 꽃",
+            "titleen": "flowers-of-edo"
+          },
+          {
+            "name": "간다 신사 제례도",
+            "titleen": "kanda-shrine-festival-chart"
+          },
+          {
+            "name": "도쿠가와 다네히메 혼례 행렬도",
+            "titleen": "tokugawatanehimegyouretuzu"
+          },
+          {
+            "name": "도조지 에마키",
+            "titleen": "dojoji-emaki-kokkai"
+          }
+        ]
+      },
+      {
+        "year": 1855,
+        "event": "안세이 대지진 기록",
+        "story": "1855년 대지진의 피해를 생생히 기록한 두루마리가 제작되어 에도의 재해 기억을 전합니다.",
+        "emaki": [
+          {
+            "name": "안세이 대지진 재화도권",
+            "titleen": "ansei-edo-earthquake"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "메이지",
+    "eraen": "meiji",
+    "period": "1868〜1912",
+    "catch": "서양 문물의 영향을 받으면서도 전통 두루마리 회화가 계승된 시대",
+    "keywords": [
+      "문명개화",
+      "우키요에의 계보",
+      "근대 일본화"
+    ],
+    "entries": [
+      {
+        "year": 1880,
+        "event": "우키요에 화가의 구상도",
+        "story": "고바야시 에이타쿠가 근대 여성을 모델로 구상도를 그려 에도의 감성을 메이지 시대로 이어갔습니다.",
+        "emaki": [
+          {
+            "name": "구상도 목록 (전 10장면)",
+            "href": "/hub/kusouzu"
+          },
+          {
+            "name": "구상도 (고바야시 에이타쿠)",
+            "titleen": "kusouzu_kobayasieieitaku"
+          }
+        ]
+      },
+      {
+        "year": 1890,
+        "event": "풍경과 설화의 두루마리",
+        "story": "도카이도와 수라도 등 우키요에의 주제가 그림 두루마리 형식으로 계속 그려졌습니다.",
+        "emaki": [
+          {
+            "name": "도카이도 오십삼차 에마키",
+            "titleen": "tokaidou"
+          },
+          {
+            "name": "수라도 에마키",
+            "titleen": "syuradou"
+          },
+          {
+            "name": "열국지권",
+            "titleen": "nekkokunomaki"
+          }
+        ]
+      }
+    ]
+  }
+];
+
 const TIMELINE_SIMPLE_BY_LOCALE = {
   ja,
   en,
   "zh-Hans": zhHans,
   fr,
   es,
+  ko,
 };
 
 function getTimelineSimpleForLocale(locale) {
@@ -1081,4 +1432,4 @@ function getTimelineSimpleForLocale(locale) {
   return Array.isArray(list) && list.length ? list : ja;
 }
 
-export { ja, en, zhHans, fr, es, TIMELINE_SIMPLE_BY_LOCALE, getTimelineSimpleForLocale };
+export { ja, en, zhHans, fr, es, ko, TIMELINE_SIMPLE_BY_LOCALE, getTimelineSimpleForLocale };

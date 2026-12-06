@@ -25,7 +25,8 @@
       "name_zh": "百鬼夜行",
       "nameen": "Night Parade of One Hundred Demons",
       "name_fr": "Parade nocturne des cent démons",
-      "name_es": "Desfile nocturno de los cien demonios"
+      "name_es": "Desfile nocturno de los cien demonios",
+      "name_ko": "백귀야행"
     },
     {
       "name": "妖怪",
@@ -34,7 +35,8 @@
       "name_zh": "妖怪",
       "nameen": "Yōkai",
       "name_fr": "Yōkai",
-      "name_es": "Yōkai"
+      "name_es": "Yōkai",
+      "name_ko": "요괴"
     },
     {
       "name": "付喪神",
@@ -43,7 +45,8 @@
       "name_zh": "付丧神",
       "nameen": "Tsukumogami",
       "name_fr": "Tsukumogami",
-      "name_es": "Tsukumogami"
+      "name_es": "Tsukumogami",
+      "name_ko": "츠쿠모가미"
     },
     {
       "name": "絵巻",
@@ -52,7 +55,8 @@
       "name_zh": "绘卷",
       "nameen": "Emaki (Picture Scrolls)",
       "name_fr": "Emaki (rouleaux peints)",
-      "name_es": "Emaki (rollos ilustrados)"
+      "name_es": "Emaki (rollos ilustrados)",
+      "name_ko": "에마키(그림 두루마리)"
     }
   ],
   "kotobagaki": false,
@@ -226,5 +230,9 @@
   "sourceImage_fr": "Portail des archives numériques de l'Université de Tokyo",
   "sourceAuthor_fr": "Bibliothèque générale de l'Université de Tokyo",
   "title_es": "Hyakki Yagyō Zu (El desfile nocturno de los cien demonios, Univ. de Tokio)",
-  "desc_es": "Hyakki Yagyō Zu conservado en la Biblioteca General de la Universidad de Tokio. Copia del período Edo realizada por Kageyama Gen Kōchō a partir de Tosa Yukihide, que representa un desfile nocturno de yōkai —incluidos tsukumogami (objetos domésticos animados)— que se disuelve al amanecer en la escena final."
+  "desc_es": "Hyakki Yagyō Zu conservado en la Biblioteca General de la Universidad de Tokio. Copia del período Edo realizada por Kageyama Gen Kōchō a partir de Tosa Yukihide, que representa un desfile nocturno de yōkai —incluidos tsukumogami (objetos domésticos animados)— que se disuelve al amanecer en la escena final.",
+  "title_ko": "백귀야행도 (도쿄대학본)",
+  "desc_ko": "도쿄대학 종합도서관 소장의 백귀야행도입니다. 도사 유키히데의 화풍을 본떠 에도 시대에 모사한 작품으로, 기물 요괴를 포함한 백귀의 야간 행렬이 동이 트면서 흩어지는 모습을 그렸습니다.",
+  "era_ko": "에도 시대",
+  "type_ko": "그림 두루마리"
 }

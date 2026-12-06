@@ -12,7 +12,9 @@
     "title_fr": "Enfer des éléphants de feu (Kazō Jigoku)",
     "desc_fr": "Cette scène illustre l'Enfer des éléphants de feu décrit dans le Batō-rasetsu-kyō, où tombent les moines ayant rompu leurs vœux : ils y sont broyés par des fauves semblables à des éléphants ardents. L'alternance du texte calligraphié et de l'image répond à la tradition de la prédication illustrée (etoki) visant à mettre en garde le clergé contre la corruption.",
     "title_es": "Infierno de los Elefantes de Fuego (Kazō Jigoku)",
-    "desc_es": "Esta escena retrata el Infierno de los Elefantes de Fuego descrito en el Batō-rasha-kyō. Los monjes que quebrantaron los preceptos caen aquí, aplastados por bestias semejantes a elefantes de fuego tal como describe la inscripción caligráfica. El texto de la familia Masuda sobrevive solo como fragmentos de un rollo originalmente continuo; por las escenas conservadas se considera que amonestaba contra la corrupción del clero. La disposición alterna de textos e imágenes sigue el formato de la pintura como sermón."
+    "desc_es": "Esta escena retrata el Infierno de los Elefantes de Fuego descrito en el Batō-rasha-kyō. Los monjes que quebrantaron los preceptos caen aquí, aplastados por bestias semejantes a elefantes de fuego tal como describe la inscripción caligráfica. El texto de la familia Masuda sobrevive solo como fragmentos de un rollo originalmente continuo; por las escenas conservadas se considera que amonestaba contra la corrupción del clero. La disposición alterna de textos e imágenes sigue el formato de la pintura como sermón.",
+    "title_ko": "화상지옥(火象地獄)",
+    "desc_ko": "《바토라샤경》에 설해진 화상지옥을 묘사한 장면입니다. 계율을 어긴 승려들이 이곳에 떨어져 불길에 휩싸인 코끼리 형상의 짐승에게 짓밟히는 고통을 겪으며, 승단의 타락을 경계하는 설교 회화로서 사서와 그림이 교대로 배치되어 있습니다."
   },
   {
     "chapter": "2",
@@ -27,6 +29,8 @@
     "title_fr": "Enfer du bêlement (Meishō Jigoku)",
     "desc_fr": "Cet épisode représente l'Enfer du bêlement (Meishō Jigoku) du Batō-rasetsu-kyō, destiné aux moines coupables de meurtre, de vol et de luxure. Des démons rouges pourchassent le damné et le précipitent dans un brasier dévorant, tandis que ses cris de détresse évoquent le bêlement d'un mouton, d'où le nom de ce lieu de supplice.",
     "title_es": "Infierno del Balido de Oveja (Meikō Jigoku)",
-    "desc_es": "Esta escena representa el Infierno del Balido de Oveja del Batō-rasha-kyō, igualmente destinado a monjes culpables de asesinato, robo y lujuria. Demonios rojos conducen al pecador hacia llamas furiosas, dejándole solo alaridos y ninguna escapatoria. El nombre «Meikō» significa literalmente el balido de una oveja, comparando los gritos de los atormentados con el balido de un animal."
+    "desc_es": "Esta escena representa el Infierno del Balido de Oveja del Batō-rasha-kyō, igualmente destinado a monjes culpables de asesinato, robo y lujuria. Demonios rojos conducen al pecador hacia llamas furiosas, dejándole solo alaridos y ninguna escapatoria. El nombre «Meikō» significa literalmente el balido de una oveja, comparando los gritos de los atormentados con el balido de un animal.",
+    "title_ko": "명고지옥(鳴哮地獄)",
+    "desc_ko": "마찬가지로 살생·투도·사음을 저지른 파계승이 떨어지는 명고지옥입니다. 붉은 옥졸들이 죄인을 맹렬한 불길 속으로 몰아넣고, 고통에 몸부림치는 비명이 양의 울음소리(鳴哮)와 같다고 하여 이름 붙여졌습니다."
   }
 ]

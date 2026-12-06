@@ -25,7 +25,8 @@
       "name_zh": "百鬼夜行",
       "nameen": "Night Parade of One Hundred Demons",
       "name_fr": "Parade nocturne des cent démons",
-      "name_es": "Desfile nocturno de los cien demonios"
+      "name_es": "Desfile nocturno de los cien demonios",
+      "name_ko": "백귀야행"
     },
     {
       "name": "妖怪",
@@ -34,7 +35,8 @@
       "name_zh": "妖怪",
       "nameen": "Yōkai",
       "name_fr": "Yōkai",
-      "name_es": "Yōkai"
+      "name_es": "Yōkai",
+      "name_ko": "요괴"
     },
     {
       "name": "付喪神",
@@ -43,7 +45,8 @@
       "name_zh": "付丧神",
       "nameen": "Tsukumogami",
       "name_fr": "Tsukumogami",
-      "name_es": "Tsukumogami"
+      "name_es": "Tsukumogami",
+      "name_ko": "츠쿠모가미"
     },
     {
       "name": "絵巻",
@@ -52,7 +55,8 @@
       "name_zh": "绘卷",
       "nameen": "Emaki (Picture Scrolls)",
       "name_fr": "Emaki (rouleaux peints)",
-      "name_es": "Emaki (rollos ilustrados)"
+      "name_es": "Emaki (rollos ilustrados)",
+      "name_ko": "에마키(그림 두루마리)"
     }
   ],
   "kotobagaki": false,
@@ -253,5 +257,9 @@
   "sourceImage_fr": "Collections numériques de la Bibliothèque nationale de la Diète",
   "sourceAuthor_fr": "Bibliothèque nationale de la Diète",
   "title_es": "Hyakki Yagyō Emaki (El desfile nocturno de los cien demonios, NDL A)",
-  "desc_es": "El Desfile Nocturno de los Cien Demonios (Hyakki Yagyō Emaki) de la colección de la Biblioteca Nacional de la Dieta. Conservando una secuencia iconográfica auténtica del linaje Shinju-an sin kotobagaki, esta versión retrata vívidamente la inquietante procesión de demonios y objetos animados (tsukumogami) —desde la vanguardia armada con lanzas y apariciones de damas de la corte hasta baúles, instrumentos musicales y utensilios rituales que cobran vida—, culminando en su frenética huida ante un orbe de fuego."
+  "desc_es": "El Desfile Nocturno de los Cien Demonios (Hyakki Yagyō Emaki) de la colección de la Biblioteca Nacional de la Dieta. Conservando una secuencia iconográfica auténtica del linaje Shinju-an sin kotobagaki, esta versión retrata vívidamente la inquietante procesión de demonios y objetos animados (tsukumogami) —desde la vanguardia armada con lanzas y apariciones de damas de la corte hasta baúles, instrumentos musicales y utensilios rituales que cobran vida—, culminando en su frenética huida ante un orbe de fuego.",
+  "title_ko": "백귀야행 에마키 (국립국회도서관본 갑)",
+  "desc_ko": "국립국회도서관 소장의 백귀야행 에마키입니다. 신주안본 계통의 도상을 충실히 전하며, 창을 든 선봉 요괴와 궁녀 요괴, 깨어나는 기물들(츠쿠모가미)이 불덩이를 피해 달아나는 장면까지 생동감 있게 담았습니다.",
+  "era_ko": "에도 시대",
+  "type_ko": "그림 두루마리"
 }

@@ -169,6 +169,7 @@ const BATCH_TARGETS = [
   { id: "common", label: "common.json（UI辞書）" },
   { id: "scrollMetadata", label: "絵巻メタデータ" },
   { id: "scrollTexts", label: "絵巻シーン本文" },
+  { id: "staticData", label: "静的データ（FAQ・Hub）" },
 ];
 
 function AddLocalePanel({ localeDefs }) {

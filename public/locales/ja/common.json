@@ -1112,6 +1112,14 @@
     "fr": {
       "short": "FR",
       "ariaLabel": "Français"
+    },
+    "es": {
+      "short": "ES",
+      "ariaLabel": "Español"
+    },
+    "ko": {
+      "short": "KO",
+      "ariaLabel": "한국어"
     }
   },
   "rank": {

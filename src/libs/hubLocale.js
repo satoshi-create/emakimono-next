@@ -7,6 +7,7 @@ function capLocale(locale) {
 export function resolveHubTitle(hub, locale) {
   if (!hub) return "";
   if (locale === "ja") return hub.titleJa || "";
+  if (locale === "ko") return hub.titleKo || hub.titleEn || hub.titleJa || "";
   if (locale === "zh-Hans") {
     return hub.titleZhHans || hub.titleZh || hub.titleEn || hub.titleJa || "";
   }

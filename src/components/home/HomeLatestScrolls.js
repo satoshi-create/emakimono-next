@@ -152,7 +152,7 @@ const HomeLatestScrolls = () => {
         <button
           type="button"
           className={styles.navBtn}
-          aria-label={isEn ? "Previous work" : "前の作品"}
+          aria-label={locale === "ko" ? "이전 작품" : isEn ? "Previous work" : "前の作品"}
           onClick={() => handleManualNav(-1)}
         >
           ‹
@@ -209,7 +209,7 @@ const HomeLatestScrolls = () => {
                           ? t("home.latest.eraPeriod", { era: item.era })
                           : locale === "zh-Hans"
                             ? item.era_zh || `${item.era}时代`
-                            : item[`era_${locale}`] ||
+                            : locale === "ko" && item.era_ko ? item.era_ko : item[`era_${locale}`] ||
                               t("home.latest.eraPeriod", {
                                 era: item.eraen || item.era,
                               })}
@@ -234,7 +234,7 @@ const HomeLatestScrolls = () => {
         <button
           type="button"
           className={styles.navBtn}
-          aria-label={isEn ? "Next work" : "次の作品"}
+          aria-label={locale === "ko" ? "다음 작품" : isEn ? "Next work" : "次の作品"}
           onClick={() => handleManualNav(1)}
         >
           ›

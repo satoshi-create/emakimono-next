@@ -12,7 +12,9 @@
     "title_fr": "Scène 1 : La dame noble de son vivant",
     "desc_fr": "Première peinture de la série des neuf étapes. Une dame de cour identifiée à Ono no Komachi est assise à l'intérieur devant une table basse vermillon, tenant de la main gauche un rouleau où est inscrit son poème d'adieu. Son teint pâle et son expression grave laissent présager sa fin prochaine.",
     "title_es": "La dama noble en vida",
-    "desc_es": "Primera pintura de una serie de nueve. Una dama de la corte identificada con Ono no Komachi se sienta en el interior ante una mesa baja roja, sosteniendo en su mano izquierda un rollo donde ha escrito su poema de despedida. Está pálida y su expresión es pensativa."
+    "desc_es": "Primera pintura de una serie de nueve. Una dama de la corte identificada con Ono no Komachi se sienta en el interior ante una mesa baja roja, sosteniendo en su mano izquierda un rollo donde ha escrito su poema de despedida. Está pálida y su expresión es pensativa.",
+    "title_ko": "생전의 귀부인",
+    "desc_ko": "9폭 연작의 첫 번째 그림입니다. 오노노 고마치로 비정되는 궁중 여인이 붉은 낮은 탁자 앞에 앉아 이별의 와카를 적은 두루마리를 왼손에 들고 있습니다. 창백한 안색과 깊은 상념에 잠긴 표정이 인상적입니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Scène 2 : La défunte nouvellement décédée",
     "desc_fr": "Deuxième peinture. La dame noble vient d'expirer ; elle repose allongée sur le sol, recouverte d'une couverture jusqu'aux épaules, veillée par une femme et un homme.",
     "title_es": "La recién fallecida, velada por dos dolientes",
-    "desc_es": "Segunda pintura. Ha fallecido y yace tendida en el suelo cubierta hasta los hombros con una manta, acompañada por una dama y un caballero."
+    "desc_es": "Segunda pintura. Ha fallecido y yace tendida en el suelo cubierta hasta los hombros con una manta, acompañada por una dama y un caballero.",
+    "title_ko": "임종 직후와 두 명의 조문객",
+    "desc_ko": "두 번째 그림입니다. 숨을 거둔 여인이 방바닥에 눕혀져 어깨까지 이불이 덮여 있으며, 남녀 두 사람이 곁을 지키며 애도하고 있습니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Scène 3 : La distension du corps",
     "desc_fr": "Troisième peinture. La dépouille a été transportée en plein air et repose sur une natte, vêtue d'un simple pagne ; la peau conserve encore une carnation naturelle avant que ne commence le gonflement initial.",
     "title_es": "El cuerpo sujeto a distensión",
-    "desc_es": "Tercera pintura. Su cuerpo se encuentra al aire libre, desnudo salvo por un taparrabos, tendido sobre una estera cuya parte inferior está doblada sobre sus piernas; su piel aún conserva tonos carnales."
+    "desc_es": "Tercera pintura. Su cuerpo se encuentra al aire libre, desnudo salvo por un taparrabos, tendido sobre una estera cuya parte inferior está doblada sobre sus piernas; su piel aún conserva tonos carnales.",
+    "title_ko": "팽창하는 시신 (창상)",
+    "desc_ko": "세 번째 그림입니다. 야외의 돗자리 위에 허리천만 두른 채 눕혀진 시신이 부풀어 오르기 시작한 모습을 섬세한 수채 필치로 그렸습니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Scène 4 : L'exsudation du sang",
     "desc_fr": "Quatrième peinture. La putréfaction s'installe et du sang suinte du corps ; seul le bas-ventre demeure couvert d'un linge.",
     "title_es": "El cuerpo sujeto a exudación de sangre",
-    "desc_es": "Cuarta pintura. La putrefacción ha comenzado y la sangre exuda del cuerpo; la parte inferior de su cuerpo está cubierta con un paño."
+    "desc_es": "Cuarta pintura. La putrefacción ha comenzado y la sangre exuda del cuerpo; la parte inferior de su cuerpo está cubierta con un paño.",
+    "title_ko": "피와 체액이 스며 나오는 시신 (혈도상)",
+    "desc_ko": "네 번째 그림입니다. 부패가 진행되면서 시신에서 피와 체액이 배어 나오는 단계를 묘사했습니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Scène 5 : La putréfaction avancée",
     "desc_fr": "Cinquième peinture. La décomposition progresse et les chairs commencent à se désagréger ; les traits de son vivant s'effacent, révélant la réalité de l'impermanence.",
     "title_es": "El cuerpo en putrefacción avanzada",
-    "desc_es": "Quinta pintura. Su cuerpo se descompone en etapas avanzadas de putrefacción; la carne se desintegra y la forma que tuvo en vida se ha perdido."
+    "desc_es": "Quinta pintura. Su cuerpo se descompone en etapas avanzadas de putrefacción; la carne se desintegra y la forma que tuvo en vida se ha perdido.",
+    "title_ko": "부패가 깊어진 시신 (농란상)",
+    "desc_ko": "다섯 번째 그림입니다. 부패가 심화되어 살점이 무너지고 생전의 아름다운 형체를 알아볼 수 없게 된 모습입니다."
   },
   {
     "chapter": "6",
@@ -87,7 +97,9 @@
     "title_fr": "Scène 6 : Le corps dévoré par les oiseaux et les bêtes",
     "desc_fr": "Sixième peinture. Le cadavre en décomposition devient la pâture des oiseaux charognards et des petits animaux, invitant à méditer sur le cycle des renaissances et l'impermanence.",
     "title_es": "El cuerpo devorado por aves y animales",
-    "desc_es": "Sexta pintura. El cadáver en putrefacción se ha convertido en carroña para aves carroñeras y pequeños animales."
+    "desc_es": "Sexta pintura. El cadáver en putrefacción se ha convertido en carroña para aves carroñeras y pequeños animales.",
+    "title_ko": "새와 짐승들에게 뜯기는 시신 (담상)",
+    "desc_ko": "여섯 번째 그림입니다. 부패한 시신이 까마귀와 들짐승들의 먹이가 되어 흩어지는 자연의 순환을 그렸습니다."
   },
   {
     "chapter": "7",
@@ -102,7 +114,9 @@
     "title_fr": "Scène 7 : La réduction à l'état de squelette",
     "desc_fr": "Septième peinture. Les chairs ont presque entièrement disparu, mettant à nu le squelette ; des glycines fleurissent à l'arrière-plan, opposant l'éclat de la vie à la mort.",
     "title_es": "El cuerpo reducido a esqueleto",
-    "desc_es": "Séptima pintura. La carne se ha descompuesto casi por completo dejando al descubierto el esqueleto; al fondo florecen glicinas."
+    "desc_es": "Séptima pintura. La carne se ha descompuesto casi por completo dejando al descubierto el esqueleto; al fondo florecen glicinas.",
+    "title_ko": "백골이 드러난 모습 (골상)",
+    "desc_ko": "일곱 번째 그림입니다. 살점이 거의 사라지고 해골과 뼈대가 드러났으며, 배경에는 등나무 꽃이 피어 덧없음과 자연의 대비를 이룹니다."
   },
   {
     "chapter": "8",
@@ -117,7 +131,9 @@
     "title_fr": "Scène 8 : Les ossements dispersés",
     "desc_fr": "Huitième peinture. Il ne subsiste plus que quelques fragments épars — crâne, côtes, os de la main et vertèbres — dispersés et privés de toute forme humaine.",
     "title_es": "Los huesos dispersos",
-    "desc_es": "Octava pintura. Solo permanecen visibles unos pocos fragmentos óseos —entre ellos el cráneo y restos de costillas, mano y vértebras—, dispersos y perdiendo su forma original."
+    "desc_es": "Octava pintura. Solo permanecen visibles unos pocos fragmentos óseos —entre ellos el cráneo y restos de costillas, mano y vértebras—, dispersos y perdiendo su forma original.",
+    "title_ko": "흩어진 유골 조각 (산골상)",
+    "desc_ko": "여덟 번째 그림입니다. 두개골과 갈비뼈, 척추 등 몇 조각의 뼈만이 풀밭에 흩어져 본래의 형태를 잃어갑니다."
   },
   {
     "chapter": "9",
@@ -132,6 +148,8 @@
     "title_fr": "Scène 9 : Le monument funéraire",
     "desc_fr": "Dernière peinture. Tout vestige corporel s'est évanoui ; il ne demeure qu'un stūpa funéraire en bois (sotoba) portant son nom posthume bouddhique en caractères sanskrits, concluant la série sur l'enseignement de l'impermanence universelle.",
     "title_es": "El monumento funerario",
-    "desc_es": "Pintura final. Los restos han desaparecido por completo; solo permanece un monumento conmemorativo sobre el cual está inscrito en sánscrito su nombre póstumo budista. La serie concluye con la enseñanza budista de la impermanencia."
+    "desc_es": "Pintura final. Los restos han desaparecido por completo; solo permanece un monumento conmemorativo sobre el cual está inscrito en sánscrito su nombre póstumo budista. La serie concluye con la enseñanza budista de la impermanencia.",
+    "title_ko": "공양탑과 무상관의 결말",
+    "desc_ko": "마지막 아홉 번째 그림입니다. 유골마저 완전히 사라지고 범자(산스크리트) 계명이 새겨진 공양탑만이 남아 불교의 무상관 가르침으로 연작을 맺습니다."
   }
 ]

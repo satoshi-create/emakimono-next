@@ -12,7 +12,9 @@
     "title_fr": "Paravent droit, feuilles 1–2 : Du Grand Bouddha du Hōkō-ji au sanctuaire Toyokuni",
     "desc_fr": "Le pavillon du Grand Bouddha du Hōkō-ji, le sanctuaire Toyokuni liés à Toyotomi Hideyoshi et le Sanjūsangen-dō : la stature monumentale de l'édifice rivalisant avec celui de Nara domine la foule animée des pèlerins devant les échoppes et maisons de thé.<br>[À observer au zoom] La charpente colossale du pavillon du Grand Bouddha et les expressions vivantes des citadins.",
     "title_es": "Biombo derecho: El Gran Buda y el santuario Toyokuni",
-    "desc_es": "El Gran Salón del Buda de Hōkō-ji y el santuario Toyokuni, mostrando la arquitectura monumental y las bulliciosas casas de té."
+    "desc_es": "El Gran Salón del Buda de Hōkō-ji y el santuario Toyokuni, mostrando la arquitectura monumental y las bulliciosas casas de té.",
+    "title_ko": "우척: 호코지 대불전과 도요쿠니 신사",
+    "desc_ko": "웅장한 건축미를 자랑하는 호코지 대불전과 참배객으로 붐비는 도요쿠니 신사 및 찻집의 활기찬 풍경을 담았습니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Paravent droit, feuilles 3–4 : De Higashiyama et du Kiyomizu-dera au pont Gojō",
     "desc_fr": "Le Kiyomizu-dera et le Kennin-ji à Higashiyama, ainsi que le majestueux pont Gojō enjambant la rivière Kamo, traversé par une foule variée de samouraïs, citadins, moines et mendiants.<br>[À observer au zoom] Les chiens au pied du pont Gojō et les gestes pris sur le vif des passants.",
     "title_es": "Biombo derecho: Kiyomizu-dera y el puente Gojō",
-    "desc_es": "La ruta de peregrinación hacia Kiyomizu-dera y el puente Gojō rebosante de diversos viajeros sobre el río Kamo."
+    "desc_es": "La ruta de peregrinación hacia Kiyomizu-dera y el puente Gojō rebosante de diversos viajeros sobre el río Kamo.",
+    "title_ko": "우척: 기요미즈데라와 고조 다리",
+    "desc_ko": "기요미즈데라로 향하는 참배길과 가모강을 가로지르는 고조 다리 위를 오가는 다채로운 행인들의 모습을 그렸습니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Paravent droit, feuilles 5–6 : Spectacles des berges de Shijō et quartiers de plaisir",
     "desc_fr": "Théâtres de baraques et kabuki féminin le long des berges de Shijō sur la rivière Kamo, parvis du Chion-in et quartier de plaisir de Rokujō Misujimachi : toute la ferveur des divertissements populaires de Kyoto s'y concentre.<br>[À observer au zoom] Les danseuses de kabuki sur scène et la foule enthousiaste des spectateurs.",
     "title_es": "Biombo derecho: Barrios de entretenimiento de la ribera de Shijō",
-    "desc_es": "Los animados barrios de espectáculos a lo largo de la ribera de Shijō, con teatros kabuki, actuaciones callejeras y multitudes variopintas."
+    "desc_es": "Los animados barrios de espectáculos a lo largo de la ribera de Shijō, con teatros kabuki, actuaciones callejeras y multitudes variopintas.",
+    "title_ko": "우척: 시조 강변의 연희와 유흥가",
+    "desc_ko": "가부키 극장과 거리 곡예, 구경꾼들로 발 디딜 틈 없는 시조 강변(시조가와라)의 활기찬 유흥 문화를 묘사했습니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Paravent gauche, feuilles 1–2 : Défilé des chars de la fête de Gion et procession des palanquins",
     "desc_fr": "La procession des chars monumentaux (yamahoko) de la fête estivale de Gion défilant entre les maisons de ville (machiya), tandis que les porteurs de palanquins sacrés (mikoshi) et les spectateurs affluent du pont Sanjō à la rue Teramachi.<br>[À observer au zoom] L'ornementation minutieuse des chars et l'enthousiasme des citadins.",
     "title_es": "Biombo izquierdo: Procesión del festival de Gion y puente Sanjō",
-    "desc_es": "La vibrante procesión de carrozas del festival de Gion y santuarios portátiles serpenteando por las calles de Kioto."
+    "desc_es": "La vibrante procesión de carrozas del festival de Gion y santuarios portátiles serpenteando por las calles de Kioto.",
+    "title_ko": "좌척: 기온 마쓰리 행렬과 산조 다리",
+    "desc_ko": "화려한 야마보코 수레와 가마 행렬이 교토 시가지를 누비는 기온 마쓰리의 장관을 생동감 있게 포착했습니다."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "title_fr": "Paravent gauche, feuilles 3–4 : Le palais impérial de Kyoto et la vie des maisons de ville",
     "desc_fr": "L'enceinte paisible du palais impérial de Kyoto (Dairi) mise en regard avec l'effervescence quotidienne des maisons de ville : tisserands et forgerons au travail, scènes de repas et rixes de rue.<br>[À observer au zoom] Les convives devant les échoppes et les hommes en pleine bagarre dans la rue.",
     "title_es": "Biombo izquierdo: Palacio Imperial y vida en las casas de ciudad",
-    "desc_es": "Los serenos terrenos del Palacio Imperial yuxtapuestos con la vibrante vida cotidiana, los artesanos y las trifulcas en las casas de ciudad (machiya)."
+    "desc_es": "Los serenos terrenos del Palacio Imperial yuxtapuestos con la vibrante vida cotidiana, los artesanos y las trifulcas en las casas de ciudad (machiya).",
+    "title_ko": "좌척: 교토 어소와 마치야 서민들의 일상",
+    "desc_ko": "고즈넉한 교토 어소 경내와 대조적으로 장인들의 공방과 저잣거리 서민들의 생생한 일상이 펼쳐집니다."
   },
   {
     "chapter": "6",
@@ -87,6 +97,8 @@
     "title_fr": "Paravent gauche, feuilles 5–6 : Le château de Nijō et le cortège seigneurial",
     "desc_fr": "Le château de Nijō, symbole de la puissance du shogunat Tokugawa, accompagné d'un cortège seigneurial solennel progressant le long de l'avenue Horikawa avec chars à bœufs d'apparat et samouraïs.<br>[À observer au zoom] Le contraste plein d'humour entre la rigueur du cortège et le garde bâillant devant la porte du château.",
     "title_es": "Biombo izquierdo: Castillo de Nijō y procesión samurái",
-    "desc_es": "El castillo de Nijō como símbolo del poder Tokugawa, acompañado por majestuosas procesiones samuráis y ornamentados carruajes tirados por bueyes."
+    "desc_es": "El castillo de Nijō como símbolo del poder Tokugawa, acompañado por majestuosas procesiones samuráis y ornamentados carruajes tirados por bueyes.",
+    "title_ko": "좌척: 니조성과 무사 행렬",
+    "desc_ko": "도쿠가와 막부의 권위를 상징하는 니조성과 위풍당당한 무사 행렬, 화려한 우차의 행차를 담아냈습니다."
   }
 ]

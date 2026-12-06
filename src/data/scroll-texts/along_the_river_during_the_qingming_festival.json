@@ -12,7 +12,9 @@
     "title_fr": "Scène 1 : Le printemps en banlieue et le cortège de Qingming",
     "desc_fr": "Paysage de banlieue aux abords de Bianjing (Kaifeng) au début du printemps. Sous les saules bourgeonnants, une caravane d'ânes chargés de charbon de bois et un cortège revenant de l'entretien des tombes lors de la fête de Qingming cheminent vers la capitale.",
     "title_es": "Escena 1: Primavera suburbana y cortejo",
-    "desc_es": "Paisaje suburbano a las afueras de la capital Song del Norte, Bianjing, a comienzos de la primavera. Bajo sauces en brote, una caravana de asnos cargados de carbón vegetal y una comitiva que regresa de limpiar las tumbas durante el festival Qingming avanzan hacia la ciudad."
+    "desc_es": "Paisaje suburbano a las afueras de la capital Song del Norte, Bianjing, a comienzos de la primavera. Bajo sauces en brote, una caravana de asnos cargados de carbón vegetal y una comitiva que regresa de limpiar las tumbas durante el festival Qingming avanzan hacia la ciudad.",
+    "title_ko": "제1장면: 교외의 봄빛과 성묘 행렬",
+    "desc_ko": "북송의 수도 변경(카이펑) 외곽의 이른 봄 풍경입니다. 새순이 돋는 버드나무 아래 숯을 실은 나귀 행렬과 청명절 성묘를 마치고 돌아오는 일행이 도성을 향해 나아갑니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Scène 2 : Les quais de la rivière Bian et les barges à grains",
     "desc_fr": "Abords des débarcadères de la rivière Bian, artère du Grand Canal : de grandes barges de transport de céréales sont amarrées le long de la berge tandis que des débardeurs s'affairent au déchargement et que des voyageurs se reposent dans les maisons de thé riveraines.",
     "title_es": "Escena 2: El río Bian y los barcos de grano",
-    "desc_es": "A lo largo de los muelles del río Bian, grandes embarcaciones de transporte de cereales amarran junto a la orilla mientras los estibadores descargan mercancías y los viajeros descansan en las casas de té ribereñas."
+    "desc_es": "A lo largo de los muelles del río Bian, grandes embarcaciones de transporte de cereales amarran junto a la orilla mientras los estibadores descargan mercancías y los viajeros descansan en las casas de té ribereñas.",
+    "title_ko": "제2장면: 변하(汴河)의 부두와 조운선",
+    "desc_ko": "변하 강변 부두에 정박한 대형 곡물 운송선들과 짐을 내리는 인부들, 강변 찻집에서 휴식을 취하는 나그네들의 활기찬 모습을 담았습니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Scène 3 : L'apogée dramatique du Pont Arc-en-Ciel",
     "desc_fr": "Point culminant de l'œuvre au célèbre Pont Arc-en-Ciel (Hongqiao), pont de bois en arche : l'équipage d'un grand navire entraîné par le courant s'affaire à abattre le mât pour franchir l'arche sans encombre, sous les cris d'une foule dense de badauds et de marchands massés sur le tablier.",
     "title_es": "Escena 3: El Puente Arcoíris",
-    "desc_es": "El dramático clímax del rollo en el puente arqueado de madera Puente Arcoíris: los tripulantes se afanan por abatir el mástil de un barco para cruzar con seguridad bajo el arco mientras multitudes de curiosos y mercaderes abarrotan el puente."
+    "desc_es": "El dramático clímax del rollo en el puente arqueado de madera Puente Arcoíris: los tripulantes se afanan por abatir el mástil de un barco para cruzar con seguridad bajo el arco mientras multitudes de curiosos y mercaderes abarrotan el puente.",
+    "title_ko": "제3장면: 무지개다리(홍교)의 극적인 순간",
+    "desc_ko": "두루마리의 클라이맥스인 아치형 나무다리 홍교 장면입니다. 다리 아래를 무사히 통과하기 위해 돛대를 내리는 사공들과 다리 위를 가득 메운 상인·구경꾼들이 숨 막히는 긴장감을 자아냅니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Scène 4 : La porte de la ville, les rues animées et la taverne",
     "desc_fr": "Au-delà de l'imposante porte fortifiée s'étend le quartier commerçant de la capitale : une caravane de chameaux venue des régions occidentales, la grande taverne Sun Yang Zhengdian ornée de bannières, des devins et une officine médicale concentrent toute la vitalité urbaine.",
     "title_es": "Escena 4: Puerta de la ciudad y calles bulliciosas",
-    "desc_es": "Al atravesar la imponente puerta fortificada hacia el animado distrito comercial, aparecen una caravana de camellos, la gran taberna Sun Yang Zhengdian, adivinos y una clínica callejera."
+    "desc_es": "Al atravesar la imponente puerta fortificada hacia el animado distrito comercial, aparecen una caravana de camellos, la gran taberna Sun Yang Zhengdian, adivinos y una clínica callejera.",
+    "title_ko": "제4장면: 성문과 번화한 상업 거리",
+    "desc_ko": "웅장한 성문을 지나 도성 안 번화가로 들어서면 낙타 대상과 대형 주점 ‘손양정점’, 점술가와 의원 등 다채로운 도시 풍속이 펼쳐집니다."
   },
   {
     "chapter": "5",
@@ -72,6 +80,8 @@
     "title_fr": "Scène 5 : Profondeur urbaine et épilogue",
     "desc_fr": "Plus loin au cœur de la cité se poursuit la vie quotidienne : fonctionnaires devant les portails administratifs, marchands et citadins animent les rues avant que le rouleau ne s'achève dans une atmosphère apaisée.",
     "title_es": "Escena 5: Vida en el interior de la ciudad",
-    "desc_es": "Más adentro en las calles urbanas, funcionarios, comerciantes y habitantes realizan sus quehaceres diarios antes de que el rollo llegue a un cierre sereno."
+    "desc_es": "Más adentro en las calles urbanas, funcionarios, comerciantes y habitantes realizan sus quehaceres diarios antes de que el rollo llegue a un cierre sereno.",
+    "title_ko": "제5장면: 도성 깊숙한 곳의 일상",
+    "desc_ko": "도성 내부 거리에서 각자의 일상을 살아가는 관리와 상인, 시민들의 모습을 잔잔하게 비추며 두루마리가 여운 속에 마무리됩니다."
   }
 ]

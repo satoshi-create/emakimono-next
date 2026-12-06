@@ -22,31 +22,46 @@
       "name": "小野小町",
       "id": "ononokomachi",
       "slug": "ononokomachi",
-      "name_zh": "小野小町"
+      "name_zh": "小野小町",
+      "nameen": "Ono no Komachi",
+      "name_fr": "Ono no Komachi",
+      "name_es": "Ono no Komachi"
     },
     {
       "name": "九相図",
       "id": "kusouzu",
       "slug": "kusouzu",
-      "name_zh": "九相图"
+      "name_zh": "九相图",
+      "nameen": "Kusōzu",
+      "name_fr": "Kusōzu",
+      "name_es": "Kusōzu"
     },
     {
       "name": "無常",
       "id": "impermanence",
       "slug": "impermanence",
-      "name_zh": "无常"
+      "name_zh": "无常",
+      "nameen": "Impermanence (Mujō)",
+      "name_fr": "Impermanence (Mujō)",
+      "name_es": "Impermanencia (Mujō)"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     },
     {
       "name": "死生観",
       "id": "lifeandodeath",
       "slug": "lifeandodeath",
-      "name_zh": "生死观"
+      "name_zh": "生死观",
+      "nameen": "Views of Life and Death",
+      "name_fr": "Conceptions de la vie et de la mort",
+      "name_es": "Visiones de la vida y la muerte"
     }
   ],
   "kotobagaki": true,
@@ -269,5 +284,7 @@
   "era_fr": "Edo",
   "type_fr": "Emaki",
   "sourceImage_fr": "Kusōzu : la mort d'une dame noble et la décomposition de son corps. Aquarelles (Wikimedia Commons / Wellcome Collection)",
-  "sourceAuthor_fr": "Wellcome Collection"
+  "sourceAuthor_fr": "Wellcome Collection",
+  "title_es": "Kusōzu: La muerte y descomposición de una dama noble (Wellcome Collection)",
+  "desc_es": "Serie de kusōzu del siglo XVIII (c. 1700–1799) inspirada en la poetisa Ono no Komachi, que representa en delicada acuarela la muerte de una dama noble y la descomposición de su cuerpo a través de nueve etapas. Conservada en la Wellcome Collection de Londres."
 }

@@ -1,3 +1,4 @@
+import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 /**
  * SpotEditLayer — 開発時（?editSpots=1 / ?editQuiz=1）のみマウントする編集専用レイヤ。
  * 配置ヒット面・ピン編集・SpotEditOverlay・保存バーを SpotPins から分離して担う。
@@ -155,7 +156,7 @@ export default function SpotEditLayer({
     Boolean(layerNeedsFrontFromEditor) || resizingSpotId != null;
 
   const spotLabel = useCallback(
-    (spot) => (locale === "en" && spot.nameen ? spot.nameen : spot.name),
+    (spot) => getLocalizedSpotName(spot, locale),
     [locale],
   );
 

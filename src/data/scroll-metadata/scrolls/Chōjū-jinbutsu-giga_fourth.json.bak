@@ -20,25 +20,37 @@
       "name": "戯画",
       "id": "caricature",
       "slug": "caricature",
-      "name_zh": "戏画"
+      "name_zh": "戏画",
+      "nameen": "Caricature",
+      "name_fr": "Caricature",
+      "name_es": "Caricatura"
     },
     {
       "name": "遊戯",
       "id": "game",
       "slug": "game",
-      "name_zh": "游艺"
+      "name_zh": "游艺",
+      "nameen": "Games & Play",
+      "name_fr": "Jeux et divertissements",
+      "name_es": "Juegos y pasatiempos"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
       "slug": "tobae",
-      "name_zh": "鸟羽绘"
+      "name_zh": "鸟羽绘",
+      "nameen": "Toba-e",
+      "name_fr": "Toba-e",
+      "name_es": "Toba-e"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": false,
@@ -309,5 +321,7 @@
   "desc_fr": "Quatrième rouleau (Tei) du Trésor national Chōjū-jinbutsu-giga en défilement horizontal haute résolution. D'un trait vif et enlevé centré sur les humains, il déploie joutes magiques d'ascètes, évasion de nains, rites bouddhiques, tir à l'arc monté yabusame et danses festives.",
   "era_fr": "Kamakura",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)"
+  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
+  "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 4 (Tei)",
+  "desc_es": "Cuarto volumen (Tei) de Chōjū-jinbutsu-giga: seis capítulos centrados en figuras humanas —contiendas místicas entre monjes, la huida de los enanos y ritos conmemorativos— en un rollo horizontal de alta resolución con comentarios y zoom."
 }

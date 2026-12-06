@@ -9,7 +9,9 @@
     "title_zh": "胀相",
     "desc_zh": "生命断绝后，身体开始变容。体内蓄气，昔日熟悉之形不自然地胀大。「胀相」示肉体无常之第一步，静静告说生前执恋终将瓦解。",
     "title_fr": "Le gonflement (Chōsō)",
-    "desc_fr": "Une fois la vie partie, le corps entame sa métamorphose : des gaz s'accumulent à l'intérieur et déforment la silhouette jadis familière. Cette première étape de l'impermanence corporelle (« Chōsō ») annonce la dissolution des attachements terrestres."
+    "desc_fr": "Une fois la vie partie, le corps entame sa métamorphose : des gaz s'accumulent à l'intérieur et déforment la silhouette jadis familière. Cette première étape de l'impermanence corporelle (« Chōsō ») annonce la dissolution des attachements terrestres.",
+    "title_es": "La etapa de hinchazón (Chōsō)",
+    "desc_es": "Tras partir la vida, el recipiente comienza su transformación al acumularse gases en su interior, haciendo que la forma antes familiar se distienda de modo antinatural. Esta primera etapa de la impermanencia corporal, «Chōsō», marca el inicio del retorno del cuerpo a los elementos: un crudo recordatorio de que lo que apreciamos en vida pronto se vuelve irreconocible."
   },
   {
     "chapter": "2",
@@ -21,7 +23,9 @@
     "title_zh": "坏相",
     "desc_zh": "胀大之躯渐崩，皮肤破裂，血肉失形。「坏相」示所保之身体整体毁坏之过程，教导对肉体之执为一时的幻相。",
     "title_fr": "La rupture des chairs (Esō)",
-    "desc_fr": "Le corps distendu cède davantage : la peau se déchire et les chairs perdent leur cohésion. Cette phase (« Esō ») révèle combien l'intégrité physique à laquelle nous nous attachons n'est qu'une illusion passagère."
+    "desc_fr": "Le corps distendu cède davantage : la peau se déchire et les chairs perdent leur cohésion. Cette phase (« Esō ») révèle combien l'intégrité physique à laquelle nous nous attachons n'est qu'une illusion passagère.",
+    "title_es": "La fase de ruptura (Esō)",
+    "desc_es": "La forma distendida cede ahora a una mayor disolución cuando la piel —antaño frontera entre el yo y el mundo— se rompe y desgarra. En esta fase «Esō», la carne tan cuidadosamente preservada en vida comienza a perder cohesión. La meditación sobre esta etapa revela cómo nuestro apego a la integridad corporal es solo una ilusión pasajera."
   },
   {
     "chapter": "3",
@@ -33,7 +37,9 @@
     "title_zh": "血涂相",
     "desc_zh": "裂口流血，漫染大地，命之余绪归还大地。「血涂相」映现曾孕育生命之血回归自然之貌。",
     "title_fr": "L'effusion de sang (Kechizusō)",
-    "desc_fr": "Des déchirures s'écoule le sang qui entretenait jadis la vie, venant imprégner la terre. Cette étape (« Kechizusō ») illustre le retour de l'essence vitale à la nature."
+    "desc_fr": "Des déchirures s'écoule le sang qui entretenait jadis la vie, venant imprégner la terre. Cette étape (« Kechizusō ») illustre le retour de l'essence vitale à la nature.",
+    "title_es": "El estado ensangrentado (Kechizusō)",
+    "desc_es": "Del recipiente roto fluye la sangre —la esencia vital que antaño sostuvo la vida— regresando ahora a la tierra. Esta etapa «Kechizusō» presenta la vívida realidad de nuestra naturaleza corpórea: la sangre que una vez corrió al ritmo de la vida mancha ahora el suelo, símbolo conmovedor de la rendición del cuerpo a los procesos naturales."
   },
   {
     "chapter": "4",
@@ -45,7 +51,9 @@
     "title_zh": "脓烂相",
     "desc_zh": "腐败进展，身体开始融化，化为脓液渗出。「脓烂相」示坚固肉体亦流散崩解，静静传达有形之物的短暂。",
     "title_fr": "La liquéfaction purulente (Nōransō)",
-    "desc_fr": "La décomposition progresse et les tissus se liquéfient en sanie, telle une bougie fondant à la flamme. Cette phase (« Nōransō ») manifeste la fragilité de toute forme matérielle."
+    "desc_fr": "La décomposition progresse et les tissus se liquéfient en sanie, telle une bougie fondant à la flamme. Cette phase (« Nōransō ») manifeste la fragilité de toute forme matérielle.",
+    "title_es": "La disolución purulenta (Nōransō)",
+    "desc_es": "A medida que avanza la descomposición, el cuerpo comienza a licuarse y los tejidos se deshacen en materia purulenta que se filtra como una vela derritiéndose bajo la llama. Esta etapa «Nōransō» revela la naturaleza impermanente de la forma física, mostrando que incluso nuestras percepciones más concretas del yo están sujetas a una profunda transformación."
   },
   {
     "chapter": "5",
@@ -57,7 +65,9 @@
     "title_zh": "青瘀相",
     "desc_zh": "肉体进一步朽腐，呈青黑变色。「青瘀相」示美与亲近之记忆丧失，超越辨认而变形之无常。",
     "title_fr": "La lividité bleuâtre (Shō'osō)",
-    "desc_fr": "Les chairs prennent une teinte bleu-noir à mesure que progresse la corruption. Cette étape (« Shō'osō ») efface les traits de la beauté physique et remet en cause l'attachement aux apparences."
+    "desc_fr": "Les chairs prennent une teinte bleu-noir à mesure que progresse la corruption. Cette étape (« Shō'osō ») efface les traits de la beauté physique et remet en cause l'attachement aux apparences.",
+    "title_es": "La decoloración oscura (Shō'osō)",
+    "desc_es": "La carne antes familiar adquiere tonalidades extrañas, oscureciéndose hacia un negro azulado conforme avanza la descomposición. En esta fase «Shō'osō», la apariencia del cuerpo se vuelve cada vez más ajena, desafiando nuestro apego a la belleza física y al reconocimiento, y revelando que las cualidades con las que nos identificamos son meras condiciones temporales."
   },
   {
     "chapter": "6",
@@ -69,7 +79,9 @@
     "title_zh": "啖食相",
     "desc_zh": "生命终了之身为他生灵之粮。狐狼与猛禽争食肉片，身体被撕裂。「啖食相」静静教导曾以为自我者归还自然之大循环。",
     "title_fr": "La pâture des bêtes (Tansō)",
-    "desc_fr": "La dépouille devient la nourriture d'autres êtres — renards, loups et rapaces se disputent les lambeaux de chair. Cette étape (« Tansō ») illustre le grand cycle d'interdépendance par lequel la matière retourne au tissu du vivant."
+    "desc_fr": "La dépouille devient la nourriture d'autres êtres — renards, loups et rapaces se disputent les lambeaux de chair. Cette étape (« Tansō ») illustre le grand cycle d'interdépendance par lequel la matière retourne au tissu du vivant.",
+    "title_es": "El festín de las bestias (Tansō)",
+    "desc_es": "Ahora el cuerpo se convierte en sustento para otros seres: zorros, lobos y milanos se disputan porciones de lo que antes se protegía celosamente como «yo». Esta etapa «Tansō» ilustra el gran ciclo de interdependencia, cuando la materia que reclamamos como propia regresa a la red de la vida."
   },
   {
     "chapter": "7",
@@ -81,7 +93,9 @@
     "title_zh": "散相",
     "desc_zh": "身体四散，头手足不能复整，内脏亦散，统一之形失却。「散相」映现我们错觉为自我的存在还原为诸要素之过程。",
     "title_fr": "La dispersion des membres (Sansō)",
-    "desc_fr": "Le corps jadis unifié gît disloqué — tête, membres et viscères dispersés sans forme reconnaissable. Cette phase (« Sansō ») montre que ce que nous prenons pour un soi cohérent n'est qu'un assemblage temporaire d'éléments."
+    "desc_fr": "Le corps jadis unifié gît disloqué — tête, membres et viscères dispersés sans forme reconnaissable. Cette phase (« Sansō ») montre que ce que nous prenons pour un soi cohérent n'est qu'un assemblage temporaire d'éléments.",
+    "title_es": "La dispersión de la forma (Sansō)",
+    "desc_es": "La forma antes unificada yace ahora en desorden: cabeza, extremidades y vísceras dispersas más allá de todo reconocimiento o recomposición. Esta fase «Sansō» revela la verdad última de la impermanencia física: aquello que percibimos como un yo coherente es solo una disposición temporal de elementos destinados a volver a sus estados separados."
   },
   {
     "chapter": "8",
@@ -93,7 +107,9 @@
     "title_zh": "骨相",
     "desc_zh": "肉尽失后，仅骨残留。或带脂、或洁白干燥、或散逸。「骨相」静静述说最耐久之形亦终将归尘。",
     "title_fr": "Les ossements (Kotsusō)",
-    "desc_fr": "Les chairs ayant disparu, il ne demeure que la charpente osseuse, tantôt encore grasse, tantôt blanchie par le temps et les éléments. Cette phase (« Kotsusō ») enseigne que même l'ossature la plus durable finira par retourner en poussière."
+    "desc_fr": "Les chairs ayant disparu, il ne demeure que la charpente osseuse, tantôt encore grasse, tantôt blanchie par le temps et les éléments. Cette phase (« Kotsusō ») enseigne que même l'ossature la plus durable finira par retourner en poussière.",
+    "title_es": "Los restos óseos (Kotsusō)",
+    "desc_es": "Ahora solo permanece el armazón duradero: algunos huesos aún conservan restos de grasa, mientras otros blanquean por el tiempo y los elementos. Ya estén agrupados o dispersos, estos restos esqueléticos de la fase «Kotsusō» representan los aspectos más resistentes de nuestra existencia física, aunque también ellos acabarán volviendo al polvo."
   },
   {
     "chapter": "9",
@@ -105,6 +121,8 @@
     "title_zh": "烧相",
     "desc_zh": "最终连骨亦为火焚，仅存灰烬与焦骸。九观想的终结揭示肉体存在自鲜活生命至元素尘埃的完整循环，使人深悟佛陀无常教诫。",
     "title_fr": "La réduction en cendres (Shōsō)",
-    "desc_fr": "À l'ultime étape (« Shōsō »), les ossements eux-mêmes sont consumés par le feu et réduits en cendres qui se fondent dans la terre, achevant le cycle complet de l'existence physique et libérant l'esprit de tout attachement aux formes."
+    "desc_fr": "À l'ultime étape (« Shōsō »), les ossements eux-mêmes sont consumés par le feu et réduits en cendres qui se fondent dans la terre, achevant le cycle complet de l'existence physique et libérant l'esprit de tout attachement aux formes.",
+    "title_es": "La culminación en cenizas (Shōsō)",
+    "desc_es": "En esta fase final, «Shōsō», incluso los huesos se rinden a la transformación, reducidos por el fuego a cenizas y fragmentos carbonizados que acabarán fundiéndose con la tierra. Esta culminación de las nueve contemplaciones revela el ciclo completo de la existencia física, liberando al practicante del apego a la permanencia ilusoria de la forma."
   }
 ]

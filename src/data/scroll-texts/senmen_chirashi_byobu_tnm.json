@@ -12,7 +12,9 @@
     "title_fr": "Paravent droit (feuilles 1–6, 30 peintures d'éventails)",
     "desc_fr": "Paravent droit de la paire (vues 01–06) présentant trente peintures d'éventails dispersées avec rythme, conçu non pour un usage pratique mais comme un véritable répertoire ornemental de l'atelier Tawaraya.",
     "title_es": "Biombo derecho (paneles 1–6, 30 pinturas en abanico)",
-    "desc_es": "El biombo derecho de seis hojas (imágenes 01–06) con treinta pinturas en abanico dispersas rítmicamente, concebido específicamente para exhibición decorativa como catálogo visual del taller de abanicos Tawaraya."
+    "desc_es": "El biombo derecho de seis hojas (imágenes 01–06) con treinta pinturas en abanico dispersas rítmicamente, concebido específicamente para exhibición decorativa como catálogo visual del taller de abanicos Tawaraya.",
+    "title_ko": "우척 (제1~6폭, 선면화 30점)",
+    "desc_ko": "우척 6폭 화면에 리드미컬하게 배치된 30점의 부채 그림으로, 다와라야 화방의 도상 카탈로그 성격을 지닌 장식 병풍입니다."
   },
   {
     "chapter": "2",
@@ -27,6 +29,8 @@
     "title_fr": "Paravent gauche (feuilles 1–6, 30 peintures d'éventails)",
     "desc_fr": "Paravent gauche de la paire (vues 07–12) réunissant trente peintures d'éventails — récits classiques tels que Le Dit du Genji, sites célèbres, figures historiques et encres monochromes — sublimés par le tarashikomi et les nuages d'or cerclés de bleu clair.",
     "title_es": "Biombo izquierdo (paneles 1–6, 30 pinturas en abanico)",
-    "desc_es": "El biombo izquierdo de seis hojas (imágenes 07–12) con treinta pinturas en abanico que abarcan desde relatos clásicos como La historia de Genji hasta paisajes y pinturas a tinta, destacando la técnica tarashikomi de Sōtatsu y nubes doradas perfiladas en azul."
+    "desc_es": "El biombo izquierdo de seis hojas (imágenes 07–12) con treinta pinturas en abanico que abarcan desde relatos clásicos como La historia de Genji hasta paisajes y pinturas a tinta, destacando la técnica tarashikomi de Sōtatsu y nubes doradas perfiladas en azul.",
+    "title_ko": "좌척 (제1~6폭, 선면화 30점)",
+    "desc_ko": "《겐지모노가타리》 등 고전 설화부터 산수·수묵화까지 30점의 부채 그림을 수록했으며, 타라시코미 기법과 푸른 윤곽의 금운이 돋보입니다."
   }
 ]

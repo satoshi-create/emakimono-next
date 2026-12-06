@@ -9,7 +9,9 @@
     "title_zh": "场景一：祗园和岚山的插图",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
     "title_fr": "Scène 1 : Vignettes photographiques touristiques (Gion et Arashiyama)",
-    "title_es": "Escena 1: Viñetas fotográficas de Gion y Arashiyama"
+    "title_es": "Escena 1: Viñetas fotográficas de Gion y Arashiyama",
+    "title_ko": "제1장면: 기온과 아라시야마 사진 삽화",
+    "desc_ko": "1947년 발행 당시 기온과 아라시야마의 명소 풍경을 담은 삽화 영역입니다."
   },
   {
     "chapter": "2",
@@ -21,7 +23,9 @@
     "title_zh": "场景二：京都的网格布局和周围的山脉",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
     "title_fr": "Scène 2 : Le plan en damier de Kyoto et les montagnes environnantes",
-    "title_es": "Escena 2: El trazado en cuadrícula de Kioto y las montañas circundantes"
+    "title_es": "Escena 2: El trazado en cuadrícula de Kioto y las montañas circundantes",
+    "title_ko": "제2장면: 바둑판 모양의 교토 시가지와 주변 산세",
+    "desc_ko": "정연한 격자형 도로망과 교토 분지를 둘러싼 산세를 파노라마 조감도로 표현했습니다."
   },
   {
     "chapter": "3",
@@ -33,6 +37,8 @@
     "title_zh": "场景3：主要神社、寺庙和文化地标",
     "desc_zh": "吉田初三郎于 1947 年创作的彩色京都及其周边地区鸟瞰袖珍地图（27 厘米 x 76 厘米）。二战结束后，日本重新开放国际旅游，由旅游局和导游办公室出版，它将日本传统艺术感与地图细节融为一体，突出了平安神宫、金阁寺、京都的网格街道图案、河流和周围的山脉。",
     "title_fr": "Scène 3 : Grands sanctuaires, temples et patrimoine culturel (Heian-jingū, Kinkaku-ji, etc.)",
-    "title_es": "Escena 3: Principales santuarios, templos y monumentos culturales"
+    "title_es": "Escena 3: Principales santuarios, templos y monumentos culturales",
+    "title_ko": "제3장면: 주요 신사·사찰과 문화 명소",
+    "desc_ko": "헤이안 신궁, 긴카쿠지, 기요미즈데라 등 교토의 대표 사찰과 명소를 정밀하게 수록했습니다."
   }
 ]

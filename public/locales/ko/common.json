@@ -1,0 +1,1245 @@
+{
+  "breadcrumbs": {
+    "home": "홈"
+  },
+  "taxonomy": {
+    "typeGalleryTitle": "{{name}} 갤러리",
+    "typePageDesc": "가로 스크롤로 {{name}} 작품을 감상해 보세요.",
+    "eraGalleryTitle": "{{name}} 시대의 그림 두루마리",
+    "eraPageDesc": "가로 스크롤로 {{name}} 시대의 그림 두루마리를 감상해 보세요.",
+    "authorGalleryTitle": "{{name}}의 작품"
+  },
+  "search": "검색",
+  "source": "Source",
+  "sourceAttribution": {
+    "labelSource": "Source",
+    "labelLicense": "라이선스",
+    "labelModified": "Adaptation",
+    "colbaseSource": "출처: ColBase — 국립문화재기구 소장품 통합 검색 시스템",
+    "colbaseModified": "ColBase 이미지를 가공하여 제작",
+    "britishMuseumSource": "출처: © The Trustees of the British Museum (대영박물관)",
+    "britishMuseumLicense": "라이선스: CC BY-NC-SA 4.0",
+    "britishMuseumModified": "가공: 원본 이미지를 리사이즈 및 WebP 변환 등 가공하여 비상업적 목적의 CC BY-NC-SA 4.0 조건으로 공개",
+    "wikimediaSource": "출처: {{title}} ({{collection}}) — 촬영: {{author}} / Wikimedia Commons",
+    "wikimediaLicense": "라이선스: CC0 1.0",
+    "wikimediaModified": "가공: 원본 파일을 리사이즈 및 WebP 변환 등 가공하여 게재",
+    "byLicense": "라이선스: {{license}}",
+    "byModified": "가공: 원본 이미지를 리사이즈 및 WebP 변환 등 가공하여 {{license}} 조건으로 공개",
+    "genericSource": "출처: {{label}}",
+    "genericModified": "{{label}} 이미지를 가공하여 제작",
+    "ndlSource": "출처: 국립국회도서관 디지털 컬렉션 ({{label}})",
+    "ndlModified": "국립국회도서관 디지털 컬렉션 이미지를 가공(리사이즈·WebP 변환 등)하여 게재 (인터넷 공개·보호기간 만료)",
+    "badgeLabels": {
+      "colbase": "국립문화재기구 이용약관",
+      "ndl": "국립국회도서관 전재 조건(저작권 만료)"
+    },
+    "badgeTitles": {
+      "cc0": "조건 없이 어떤 목적으로든 자유롭게 이용 가능",
+      "cc": "출처 표시 등 라이선스 조건을 준수하면 자유롭게 이용 가능",
+      "terms": "소장 기관의 이용약관에 따라 이용 가능"
+    },
+    "seeGuide": "저작권 및 라이선스 안내 보기 (/copyright)"
+  },
+  "viewer": {
+    "next": "다음",
+    "previous": "이전",
+    "showChapterTitles": "장 제목 표시",
+    "hideChapterTitles": "장 제목 숨기기",
+    "like": "좋아요",
+    "unlike": "좋아요 취소",
+    "liked": "좋아요 완료",
+    "likeEmaki": "이 그림 두루마리 좋아요",
+    "likeScene": "이 장면 좋아요",
+    "likeSceneShort": "장면",
+    "unlikeScene": "이 장면 좋아요 취소",
+    "goToEnd": "끝으로 이동",
+    "goToStart": "처음으로 이동",
+    "howToView": "감상 방법",
+    "stop": "정지",
+    "stopAutoPlay": "자동 재생 정지",
+    "autoPlay": "자동 재생",
+    "copied": "복사됨",
+    "copySceneUrl": "이 장면의 URL 복사",
+    "copySceneUrlShort": "링크 복사",
+    "enterFullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료",
+    "viewImage": "이미지 보기",
+    "seeDetailsOfSection": "이 장면의 상세 해설 보기",
+    "closeDetails": "해설 닫기",
+    "sectionList": "Sections",
+    "seeMore": "상세 보기",
+    "closeCommentaryBar": "해설 바 닫기",
+    "showCommentary": "해설 표시",
+    "backToCommentary": "해설로 돌아가기",
+    "folkloreToggle": "민속 도구·풍속 태그",
+    "folkloreToggleCount": "민속 도구·풍속 태그 ({{count}})",
+    "folkloreOverview": "개요",
+    "folklorePortalLink": "그림 색인 포털에서 상세 해설 보기 →",
+    "folkloreClose": "닫기",
+    "folkloreListAria": "민속 도구·풍속 태그 목록",
+    "folkloreChipLabel": "Ebiki",
+    "currentSection": "현재",
+    "textMode": {
+      "desc": "해설",
+      "gendaibun": "현대어역",
+      "kobun": "원문(고문)",
+      "label": "텍스트 전환",
+      "tansaku": "탐색",
+      "sou": "탐색"
+    },
+    "horizontalScrollHint": "가로로 스크롤하여 감상하세요",
+    "verticalScrollHint": "세로 스크롤 시 두루마리 영역 밖으로 커서를 이동하세요",
+    "fullscreeBtn": "전체 화면으로 그림 두루마리 감상하기",
+    "zoomToggleIn": "클릭하여 확대 (Ctrl + 휠 또는 핀치 줌 가능)",
+    "zoomToggleOut": "클릭하여 100%로 복원 (Ctrl + 휠 또는 핀치 줌 가능)",
+    "zoomInTitle": "확대 (Ctrl + 휠 위로)",
+    "zoomOutTitle": "축소 (Ctrl + 휠 아래로)",
+    "zoomResetTitle": "배율 초기화 및 종료",
+    "zoomWheelHint": "Ctrl + 휠 또는 두 손가락 핀치로도 확대·축소할 수 있습니다",
+    "devDeleteScroll": {
+      "label": "개발용: 두루마리 삭제 🗑",
+      "ariaLabel": "개발용: 두루마리 삭제",
+      "confirm": "개발 전용: “{{label}}” ({{titleen}})의 로컬 JSON, 이미지, 썸네일을 삭제할까요?",
+      "fail": "삭제에 실패했습니다",
+      "error": "삭제 중 오류가 발생했습니다"
+    },
+    "spotEditDev": {
+      "toolbarAria": "모든 스폿 편집 저장 (JSON 및 퀴즈 TS)",
+      "modeSpot": "스폿 배지 편집",
+      "modeQuiz": "퀴즈 프레임 편집",
+      "placeSpotToggle": "+ 클릭하여 스폿 배치 ({{state}})",
+      "placeQuizToggle": "+ 클릭하여 퀴즈 프레임 배치 ({{state}})",
+      "guideSpot": "스폿을 추가할 두루마리 위치를 클릭하세요",
+      "guideQuiz": "두루마리를 클릭한 뒤 배치할 문제 번호(Q1~Qn)를 선택하세요",
+      "saveAll": "전체 저장 ({{count}})",
+      "discard": "변경 사항 취소",
+      "on": "ON",
+      "off": "OFF",
+      "saveSuccess": "저장 완료 (JSON 및 퀴즈 TS, {{count}}건)",
+      "saveFailed": "저장에 실패했습니다",
+      "saveFailedStatus": "저장에 실패했습니다 ({{status}})",
+      "quizPickerAria": "퀴즈 문제 선택",
+      "quizPickerHint": "배치할 문제를 선택하세요",
+      "quizPlaced": "배치됨",
+      "quizUnplaced": "미배치",
+      "cancel": "취소",
+      "clearQuizFrame": "프레임 삭제 (미배치로 되돌리기)",
+      "clearQuizFrameShort": "삭제",
+      "quizFrameBadge": "Q{{n}}"
+    }
+  },
+  "quiz": {
+    "fabLabel": "관찰 퀴즈 (2분)",
+    "resumeLabel": "퀴즈로 돌아가기",
+    "title": "관찰 퀴즈",
+    "close": "퀴즈 닫기",
+    "next": "다음",
+    "seeResult": "결과 보기",
+    "retry": "다시 도전하기",
+    "backToViewer": "뷰어로 돌아가기",
+    "correct": "정답입니다!",
+    "incorrect": "아쉽네요!",
+    "scoreLabel": "{{total}}문제 중 {{score}}문제 정답",
+    "questionProgress": "Question {{current}} / {{total}}",
+    "seeScene": "이 장면 보기",
+    "expandDocked": "펼치기",
+    "dockedAriaLabel": "퀴즈 해설 미니 카드",
+    "exploreMore": "다른 그림 두루마리 보기",
+    "hideFab": "퀴즈 버튼 숨기기",
+    "showFab": "퀴즈 버튼 다시 표시"
+  },
+  "help": {
+    "title": "그림 두루마리 감상 방법",
+    "closeHelp": "도움말 닫기",
+    "swipeToScroll": "좌우로 스와이프하여 스크롤",
+    "useArrowKeys": "방향키(← →)로 이동",
+    "useArrowKeysAlso": "키보드 방향키로도 이동할 수 있습니다",
+    "useMouseWheel": "마우스 휠로 가로 스크롤",
+    "useScrollbar": "또는 하단 가로 스크롤바 이용",
+    "palmModeHint": "두루마리를 드래그하여 자유롭게 이동",
+    "fullscreenShortcut": "F 키 또는 더블 클릭으로 전체 화면 전환",
+    "useZoom": "Ctrl + 휠 또는 핀치 제스처로 확대",
+    "fullGuide": "자세한 감상 가이드 보기"
+  },
+  "header": {
+    "siteTitle": "Emakimono Viewer",
+    "feedback": "의견 보내기"
+  },
+  "nav": {
+    "home": "홈",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "languageSwitch": "언어",
+    "groupExplore": "둘러보기",
+    "groupLearn": "알아보기",
+    "groupSite": "Site",
+    "contact": "Contact",
+    "choujuHub": "Chōjū-jinbutsu-giga",
+    "kusouzuHub": "구상도 갤러리",
+    "hyakkiHub": "Hyakki Yagyō & Tsukumogami",
+    "rakuchuHub": "Rakuchū-rakugai-zu",
+    "mangaRoots": "만화의 뿌리",
+    "items": {
+      "home": {
+        "label": "홈"
+      },
+      "emaki": {
+        "label": "에마키(그림 두루마리) 목록"
+      },
+      "byobu": {
+        "label": "병풍화 목록"
+      },
+      "themeHubs": {
+        "label": "테마별 특집 허브"
+      },
+      "ranking": {
+        "label": "인기 랭킹"
+      },
+      "personalBoard": {
+        "label": "개인 폴라로이드 보드"
+      },
+      "timeline": {
+        "label": "에마키·일본사 연표"
+      },
+      "about": {
+        "label": "About"
+      },
+      "guide": {
+        "label": "Guide"
+      },
+      "faq": {
+        "label": "가이드 & FAQ"
+      },
+      "copyright": {
+        "label": "저작권 및 라이선스"
+      },
+      "privacy": {
+        "label": "개인정보 처리방침"
+      },
+      "terms": {
+        "label": "이용약관"
+      },
+      "mangaRoots": {
+        "label": "만화의 뿌리"
+      }
+    }
+  },
+  "home": {
+    "metaTitle": "Emakimono Viewer",
+    "metaDesc": "헤이안~가마쿠라 시대의 그림 두루마리(에마키)를 가로 스크롤로 감상하세요. 조수인물희화, 지옥초지, 아귀초지, 구상도 등 테마별로 탐색할 수 있습니다.",
+    "themeSectionTitle": "테마별로 찾기",
+    "latestSectionTitle": "최신 공개 작품",
+    "popularSectionTitle": "인기 그림 두루마리",
+    "popularMoreLink": "인기 작품 더 보기",
+    "latestNewBadge": "NEW",
+    "latestOrderBadge": "#{{order}}",
+    "featuredSectionTitle": "추천 그림 두루마리",
+    "galleryLink": "그림 두루마리 전체 목록 보기",
+    "hubTeaserSectionTitle": "대표 특집 허브",
+    "themes": {
+      "satire": {
+        "title": "풍자와 유머",
+        "desc": "조수인물희화 — 인간처럼 행동하는 동물들, 일본 최초의 만화로 불리는 걸작",
+        "cta": "전 4권 모두 보기"
+      },
+      "darkFantasy": {
+        "title": "지옥과 다크 판타지",
+        "desc": "지옥초지와 아귀초지 — 고대인이 그린 업보와 기괴한 환상 세계",
+        "cta": "교토 지도로 탐색하기",
+        "warning": "고통과 기괴한 묘사가 포함되어 있습니다. 열람에 주의해 주세요."
+      },
+      "kusouzu": {
+        "title": "Impermanence",
+        "desc": "구상도 — 생전의 모습부터 백골·재가 되기까지 아홉 단계의 변화",
+        "cta": "구상도 갤러리 보기"
+      },
+      "mangaRoots": {
+        "title": "만화의 뿌리",
+        "desc": "중세 그림 두루마리에서 현대 애니메이션·만화로 이어지는 시각적 계보",
+        "cta": "연결 고리 탐색하기"
+      },
+      "genji": {
+        "title": "궁중의 미학과 고전 문학",
+        "desc": "겐지모노가타리 — 헤이안 귀족 사회의 우아한 색채 속에 펼쳐지는 사랑과 갈등, 전 54첩 순례",
+        "cta": "겐지모노가타리 둘러보기"
+      }
+    },
+    "choujuTeaser": {
+      "title": "Chōjū-jinbutsu-giga",
+      "desc": "갑·을·병·정 전 4권을 가로 스크롤로 감상",
+      "cta": "조수인물희화 갤러리"
+    },
+    "kusouzuTeaser": {
+      "title": "Kusōzu",
+      "desc": "구상도의 9단계 해설과 관련 두루마리 비교",
+      "cta": "구상도 갤러리"
+    },
+    "hero": {
+      "title": "그림 두루마리를 가로 스크롤로 펼치다",
+      "desc": "그림 두루마리(에마키)는 책처럼 넘기는 것이 아니라 왼쪽으로 천천히 펼쳐가며 감상하는 예술입니다."
+    },
+    "keywords": {
+      "sectionTitle": "키워드",
+      "viewAll": "전체 키워드 보기"
+    },
+    "jsonLd": {
+      "hubs": {
+        "chouju": {
+          "name": "Chōjū-jinbutsu-giga"
+        },
+        "kusouzu": {
+          "name": "Kusōzu"
+        },
+        "darkFantasy": {
+          "name": "지옥과 다크 판타지"
+        },
+        "mangaRoots": {
+          "name": "만화의 뿌리"
+        }
+      }
+    },
+    "hubSection": {
+      "sectionTitle": "테마별 큐레이션 허브",
+      "workCount": "{{count}}작품",
+      "viewTheme": "테마 보기 →",
+      "viewAll": "전체 테마 허브 보기"
+    },
+    "latest": {
+      "published": "{{month}} {{year}}",
+      "eraPeriod": "{{era}} 시대",
+      "typeEmaki": "그림 두루마리",
+      "typeByobu": "병풍화",
+      "prevWork": "이전 작품",
+      "nextWork": "다음 작품"
+    }
+  },
+  "hubIndex": {
+    "badge": "큐레이션 테마",
+    "pageTitle": "테마별 특집 & 허브 디렉토리",
+    "pageDesc": "조수인물희화, 구상도, 백귀야행, 낙중낙외도 등 일본 그림 두루마리와 병풍화의 특별 컬렉션을 테마별로 탐색하세요.",
+    "exploreTheme": "테마 탐색하기 →",
+    "newBadge": "신규"
+  },
+  "keywordList": {
+    "pageTitle": "키워드 목록",
+    "pageDesc": "오른쪽에서 왼쪽으로 펼치는 본연의 감상 방식을 추구하는 그림 두루마리 키워드 목록입니다.",
+    "breadcrumb": "키워드 목록",
+    "sectionTitle": "키워드 목록"
+  },
+  "keywordDetail": {
+    "metaTitleWithCount": "{{name}} — 일본 그림 두루마리 ({{count}}작품)",
+    "metaTitleEmpty": "\"{{name}}\" 관련 작품 목록",
+    "metaDescWithCount": "\"{{name}}\" 태그가 지정된 고전 일본 그림 두루마리 {{count}}작품({{samples}})을 고해상도 가로 스크롤과 해설로 감상하세요.",
+    "metaDescEmpty": "\"{{name}}\" 관련 그림 두루마리와 병풍화를 가로·세로 스크롤 모드로 감상해 보세요.",
+    "sectionTitle": "\"{{name}}\" 관련 작품 목록"
+  },
+  "about": {
+    "metaDesc": "헤이안~가마쿠라 시대의 그림 두루마리를 가로 스크롤로 감상하는 오픈소스 프로젝트입니다.",
+    "pagetitle": "About",
+    "breadcrumb": "About",
+    "sectionTitle": "이 프로젝트에 대하여",
+    "introHtml": "<p>그림 두루마리(에마키)는 일반적인 책처럼 '읽는' 것이 아니라, 손으로 천천히 펼쳐가며 눈으로 쫓아가는 예술입니다.</p><br/><p>우리는 <strong>웹의 가로 스크롤 표현력을 통해 그림 두루마리를 펼치는 본연의 체험을 재현</strong>하고자 이 사이트를 만들었습니다.</p><br/><ul><li>🐸 <strong>풍자와 유머</strong> — <a href=\"/hub/chouju-giga\">조수인물희화 갤러리</a></li><li>🔥 <strong>지옥과 다크 판타지</strong> — <a href=\"/emaki-hub?theme=dark-fantasy\">지옥초지·아귀초지</a></li><li>💀 <strong>무상관(無常観)</strong> — <a href=\"/hub/kusouzu\">구상도 갤러리</a></li><li>📺 <strong>만화·애니메이션의 뿌리</strong> — <a href=\"/manga-roots\">현대 작품과의 연결 고리</a></li></ul>",
+    "contributorHeading": "개발자·기여자 안내",
+    "contributorHtml": "<p>현재 이 프로젝트는 <strong>오픈소스(OSS) 공개를 위한 리팩토링 및 기능 확장</strong>을 진행하고 있습니다.</p><br/><p>👉 소스 코드 확인 및 기여는 <a href=\"https://github.com/satoshi-create/emakimono-next\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 저장소</a>에서 참여하실 수 있습니다.</p>"
+  },
+  "share": {
+    "groupLabel": "공유",
+    "x": "X에 공유",
+    "xDesc": "이 URL을 X(트위터)에 공유",
+    "line": "LINE에 공유",
+    "lineDesc": "이 URL을 LINE으로 공유",
+    "native": "공유하기",
+    "nativeDesc": "다른 앱으로 공유"
+  },
+  "scrollFeedback": {
+    "buttonLabel": "감상 소감",
+    "prompt": "가로 스크롤 감상 경험은 어떠셨나요?",
+    "endPrompt": "두루마리의 마지막 장면까지 감상하셨습니다",
+    "open": "의견 남기기",
+    "close": "닫기",
+    "dismiss": "무시",
+    "thanks": "소중한 의견 감사합니다",
+    "error": "피드백 전송에 실패했습니다",
+    "choices": {
+      "smooth": "매끄럽게 잘 움직임",
+      "laggy": "조금 버벅거림",
+      "hard_to_read": "글씨가 읽기 어려움",
+      "confusing": "조작법이 헷갈림",
+      "great": "최고의 감상 경험"
+    }
+  },
+  "pullPrompt": {
+    "shareText": "이 장면의 URL을 복사해 공유하기",
+    "shareAction": "복사",
+    "midFeedbackText": "스크롤 감상은 어떠신가요? 한 번 탭으로 알려주세요",
+    "midFeedbackAction": "답변하기",
+    "dismiss": "닫기"
+  },
+  "legal": {
+    "relatedLinks": "관련 페이지",
+    "contactButton": "문의 양식",
+    "socialLinksTitle": "운영자 링크"
+  },
+  "guide": {
+    "pagetitle": "사이트 이용 가이드",
+    "metaDesc": "작품 선택부터 조작 방법, 뷰어 기능, 장면 공유까지 가로 스크롤 그림 두루마리 감상법을 안내합니다.",
+    "breadcrumb": "Guide",
+    "sectionTitle": "이 사이트의 이용 방법",
+    "tocTitle": "목차",
+    "toc": {
+      "scroll": "가로 스크롤 감상법",
+      "features": "뷰어 주요 기능",
+      "share": "공유 및 기여 안내"
+    },
+    "scroll": {
+      "title": "가로 스크롤 감상법",
+      "step1": "홈 화면의 테마 카드, 전체 목록 또는 허브 페이지에서 원하는 작품을 선택하세요.",
+      "step2": "두루마리를 펼치듯 좌우 스와이프, 방향키, 마우스 휠 또는 하단 스크롤바로 이동할 수 있습니다.",
+      "step3": "각 두루마리는 장면(섹션) 단위로 나뉘어 있습니다. 목차나 #번호 URL, 이전/다음 버튼으로 이야기를 따라가 보세요."
+    },
+    "features": {
+      "title": "뷰어 주요 기능",
+      "ekotoba": "해설 및 현대어역 전환 — 하단 바에서 작품 해설, 현대어역, 원문(고문)을 전환할 수 있습니다.",
+      "nav": "목차 및 현재 위치 — 전체 두루마리 중 현재 어느 장면을 보고 있는지 한눈에 확인할 수 있습니다.",
+      "playback": "자동 재생 및 전체 화면 — 손을 대지 않고 연속 감상하거나 화면 가득 몰입할 수 있습니다.",
+      "zoom": "확대 및 세부 감상 — 돋보기 아이콘(또는 Ctrl + 휠 / 핀치 줌)을 사용해 섬세한 붓터치를 살펴보세요.",
+      "tips": "감상 팁 — 각 장면에서 잠시 멈춰 그림의 디테일을 음미해 보세요."
+    },
+    "share": {
+      "title": "공유 및 기여 안내",
+      "url": "특정 장면의 URL을 복사해 SNS나 수업 자료로 바로 공유할 수 있습니다.",
+      "contact": "문의 양식을 통해 의견이나 오류 제보를 보내실 수 있습니다.",
+      "github": "이 사이트는 오픈소스 프로젝트입니다. GitHub에서 해설 개선과 기능 개발에 참여하실 수 있습니다."
+    },
+    "faq": [
+      {
+        "q": "그림 두루마리는 어떻게 이동하나요?",
+        "a": "가로로 스크롤하여 이동합니다. 스마트폰에서는 좌우 스와이프, PC에서는 마우스 휠, 방향키 또는 가로 스크롤바를 사용하세요."
+      },
+      {
+        "q": "세로쓰기 고전인데 왜 가로 스크롤인가요?",
+        "a": "전통 그림 두루마리는 오른쪽에서 왼쪽으로 조금씩 펼쳐가며 장면 단위로 감상했습니다. 본 사이트는 그 감상 체험을 재현하고 있습니다."
+      },
+      {
+        "q": "특정 장면으로 바로 이동할 수 있나요?",
+        "a": "네, URL 뒤의 #번호, 뷰어 내 목차 또는 이전/다음 버튼을 통해 원하는 장면으로 즉시 이동할 수 있습니다."
+      },
+      {
+        "q": "해설이나 현대어역은 어떻게 보나요?",
+        "a": "화면 하단의 해설 바에 장면 제목과 해설이 기본 표시됩니다. 현대어역·원문이 있는 작품은 탭으로 전환할 수 있습니다."
+      }
+    ]
+  },
+  "ranking": {
+    "pagetitle": "그림 두루마리 인기 랭킹",
+    "metaDesc": "조회수 기준 인기 그림 두루마리 순위를 확인하고 가로 스크롤로 명작을 감상해 보세요.",
+    "breadcrumb": "인기 랭킹",
+    "sectionTitle": "그림 두루마리 인기 랭킹"
+  },
+  "kusouzuHub": {
+    "pagetitle": "구상도(九相図) 해설: 전 9단계 장면 목록 및 비교 감상",
+    "metaDesc": "불교 회화 구상도가 그리는 육신 변화의 9단계를 상세히 해설합니다. 가마쿠라·에도·메이지 시대의 구상도 명작을 가로 스크롤로 비교해 보세요.",
+    "breadcrumb": "구상도",
+    "introTitle": "구상도(九相図)란",
+    "intro": "생전의 아름다운 모습과 함께 사후 육신이 부패해 백골과 재로 돌아가는 9단계 과정을 그려 무상관(無常観)을 전하는 불교 회화입니다.",
+    "tips": "감상 팁 — 각 장면에서 잠시 멈춰 작품이 전하는 메시지를 음미해 보세요.",
+    "stageSectionTitle": "전 9단계 장면 일람",
+    "scrollSectionTitle": "구상도 작품 감상하기",
+    "stageNumber": "Phase {{stage}}",
+    "stageScrollCount": "{{count}}개 작품에서 감상 가능",
+    "stageNoScrolls": "수록 작품 준비 중",
+    "linkLabel": "구상도 특집 허브",
+    "hubGuide": "구상도 허브",
+    "hubGuideTitle": "구상도 허브 — 전 9단계 장면 비교",
+    "linkDesc": "구상도의 각 단계와 관련 두루마리 탐색",
+    "otherScrollsTitle": "기타 구상도 관련 작품",
+    "hubNudgeLabel": "구상도 허브로 돌아가기 — 전 9단계 장면 비교",
+    "peopleSectionTitle": "관련 인물",
+    "peopleIntro": "구상도의 모델로 전해지는 인물들입니다.",
+    "modelLinkLabel": "이 작품의 모델",
+    "representativeLinkLabel": "대표작 보기 — 구상도권(가마쿠라 시대)",
+    "stageViewIn": "{{scroll}}에서 보기",
+    "hubNudgeDesc": "가마쿠라·에도·메이지 시대의 구상도를 나란히 비교",
+    "linkedPublicBoardsAria": "이 허브와 연결된 공개 보드"
+  },
+  "choujuGigaHub": {
+    "pagetitle": "조수인물희화 — 특집 허브",
+    "pagetitleEn": "Chōjū-jinbutsu-giga — Hub",
+    "metaDesc": "헤이안~가마쿠라 시대의 풍자 걸작, 조수인물희화(갑·을·병·정 전 4권)를 고해상도 가로 스크롤로 감상하세요.",
+    "metaDescEn": "Browse all four scrolls of Chōjū-jinbutsu-giga (Frolicking Animals and Humans), Japan's oldest cartoon-like picture scrolls from the Heian-Kamakura period.",
+    "introTitle": "Chōjū-jinbutsu-giga",
+    "introTitleEn": "Chōjū-jinbutsu-giga",
+    "intro": "토끼, 개구리, 원숭이 등 동물들이 인간처럼 씨름하고 활을 쏘며 노니는 헤이안~가마쿠라 시대의 걸작 그림 두루마리입니다.",
+    "introEn": "A four-scroll satirical masterpiece from the Heian–Kamakura period featuring frolicking rabbits, frogs, and monkeys. Browse all four scrolls horizontally.",
+    "breadcrumb": "조수인물희화 — 허브",
+    "scrollSectionTitle": "전 4권 감상하기",
+    "scrollSectionTitleEn": "Explore the Scrolls",
+    "hubNudgeLabel": "조수인물희화 허브 보기",
+    "hubNudgeLabelEn": "View Chōjū-jinbutsu-giga hub",
+    "linkLabel": "조수인물희화 — 허브",
+    "linkDesc": "조수인물희화 전 4권 둘러보기",
+    "linkDescEn": "Browse all 4 scrolls of Chōjū-jinbutsu-giga",
+    "linkedPublicBoardsAria": "이 허브와 연결된 공개 보드",
+    "linkedPublicBoardLink": "공개 보드: {{title}}"
+  },
+  "hyakkiHub": {
+    "pagetitle": "Hyakki Yagyō & Tsukumogami",
+    "metaDesc": "백귀야행 그림 두루마리(도쿄대학본, 국립국회도서관본, 일문연본)와 츠쿠모가미 에마키를 가로 스크롤로 비교 감상하세요.",
+    "introTitle": "Hyakki Yagyō & Tsukumogami",
+    "intro": "한밤중에 행진하는 요괴들의 무리(백귀야행)와 오래된 기물이 정령이 되어 소동을 벌이는 츠쿠모가미 그림 두루마리를 비교해 보세요.",
+    "breadcrumb": "Hyakki Yagyō & Tsukumogami",
+    "scrollSectionTitle": "관련 두루마리 감상하기",
+    "hubNudgeLabel": "백귀야행·츠쿠모가미 허브 보기",
+    "linkLabel": "Hyakki Yagyō & Tsukumogami",
+    "linkDesc": "백귀야행 및 츠쿠모가미 그림 두루마리 가로 스크롤 감상",
+    "linkedPublicBoardsTitle": "공개 폴라로이드 보드",
+    "linkedPublicBoardsAria": "이 허브와 연결된 공개 보드",
+    "linkedPublicBoardUntitled": "제목 없는 공개 보드",
+    "linkedPublicBoardItemCount": " ({{count}})"
+  },
+  "rakuchuRakugaiHub": {
+    "pagetitle": "낙중낙외도 병풍 | 3대 명작 비교 감상",
+    "metaDesc": "교토의 시가지와 축제를 파노라마로 담은 낙중낙외도 병풍(후나키본·버크본·후쿠오카본)을 고해상도 가로 스크롤로 비교해 보세요.",
+    "introTitle": "낙중낙외도 병풍(洛中洛外図屏風)",
+    "intro": "센고쿠 시대부터 에도 시대에 걸쳐 교토의 거리 풍경과 사계절 축제를 정밀하게 그려낸 대형 병풍화입니다. 3대 명작을 비교 감상하세요.",
+    "breadcrumb": "Rakuchū-rakugai-zu",
+    "scrollSectionTitle": "병풍 작품 감상하기",
+    "hubNudgeLabel": "다른 낙중낙외도 병풍 비교하기",
+    "linkLabel": "낙중낙외도 병풍 (3종 비교)",
+    "linkDesc": "후나키본·버크본·후쿠오카본 병풍 비교",
+    "motifsSectionTitle": "구도 형식 및 주요 명소·모티프 비교",
+    "motifsSectionDesc": "각 작품에 어떤 명소와 거리 풍경이 그려져 있는지 비교해 보세요.",
+    "filterAll": "전체 형식",
+    "filterFirstForm": "제1형식 (센고쿠·초기형)",
+    "filterSecondForm": "제2형식 (에도 정형)",
+    "filterSecondVariant": "제2형식 (초기 계통 변형)",
+    "wingRight": "우척 (동쪽 화면)",
+    "wingLeft": "좌척 (서쪽 화면)",
+    "presentLabel": "수록됨",
+    "absentLabel": "미수록"
+  },
+  "discovery": {
+    "sectionTitle": "추천 그림 두루마리",
+    "sectionLead": "목록이나 랭킹에서 테마별 작품군으로 바로 이동해 오른쪽에서 왼쪽으로 펼치는 본연의 감상을 체험해 보세요.",
+    "watchHint": "가로 스크롤로 감상",
+    "groupYokai": "Hyakki Yagyō & Tsukumogami",
+    "groupRokudo": "육도윤회와 무상관 (지옥초지·아귀초지·구상도)",
+    "groupMonogatari": "이야기 그림 두루마리",
+    "ctaHyakkiHub": "백귀야행 허브",
+    "ctaKusouzuHub": "구상도 허브",
+    "ctaGenjiHub": "겐지 허브",
+    "groupChoju": "Chōjū-jinbutsu-giga",
+    "ctaChojuHub": "조수희화 허브",
+    "railTitle": "다음 감상 추천",
+    "railLead": "관련 테마나 최신 작품을 오른쪽에서 왼쪽으로 이어서 감상하세요.",
+    "railEmpty": "추천 작품이 아직 없습니다.",
+    "railCollapse": "닫기",
+    "railExpand": "작품 목록",
+    "railCollapseAria": "작품 목록 닫기",
+    "railExpandAria": "작품 목록 열기",
+    "ctaGallery": "에마키 목록",
+    "ctaRanking": "랭킹 보기"
+  },
+  "timeline": {
+    "pagetitle": "그림 두루마리·일본사 연표",
+    "metaDesc": "일본의 역사적 사건과 각 시대에 탄생한 그림 두루마리(에마키)를 대조한 연표입니다.",
+    "breadcrumb": "그림 두루마리·일본사 연표",
+    "sectionTitle": "그림 두루마리·일본사 연표",
+    "lead": "연호와 천황, 정치적 사건을 나란히 비교하며 언제 어떤 배경에서 그려졌는지 살펴보세요.",
+    "eraJump": "시대별 바로가기",
+    "comingSoon": "준비 중",
+    "nextEra": "다음 시대 ({{era}})",
+    "viewToggle": {
+      "label": "연표 표시",
+      "simple": "요약 보기",
+      "full": "전체 연표"
+    },
+    "embedTitle": "이 시대의 연표",
+    "embedEraTitle": "{{era}} 시대의 연표",
+    "viewFull": "전체 연표 보기",
+    "close": "닫기",
+    "tableHead": {
+      "year": "서기",
+      "emperor": "천황",
+      "eraName": "연호",
+      "politics": "역사적 사건",
+      "arts": "그림 두루마리·문학",
+      "regent": "섭정·관백",
+      "culture": "Culture"
+    },
+    "note": "* 성립 연대는 학설에 따라 차이가 있을 수 있습니다. 정확성에 관한 면책 조항은 이용약관을 참조하세요."
+  },
+  "personname": {
+    "emakiSectionTitle": "등장인물",
+    "worksTitle": "등장하는 그림 두루마리",
+    "worksTitleEn": "登場する絵巻",
+    "noWorks": "이 인물이 등장하는 그림 두루마리는 준비 중입니다.",
+    "noWorksEn": "この人物が登場する絵巻は準備中です。",
+    "listPagetitle": "등장인물 목록",
+    "listDesc": "그림 두루마리에 등장하는 인물들을 소개합니다."
+  },
+  "privacy": {
+    "pagetitle": "개인정보 처리방침",
+    "metaDesc": "emakimono.com의 개인정보 및 접속 데이터 처리 방침입니다.",
+    "breadcrumb": "개인정보 처리방침",
+    "sectionTitle": "개인정보 처리방침",
+    "updated": "최종 개정일: 2026년 11월 6일",
+    "intro": "emakimono.com(이하 '본 사이트')은 이용자의 개인정보를 존중합니다.",
+    "sections": {
+      "collected": {
+        "title": "수집하는 정보",
+        "body": "사이트 개선을 위해 다음 정보를 수집할 수 있습니다:",
+        "items": [
+          "Google Analytics 4 (GA4) — 페이지 조회수, 기기/브라우저 유형, 대략적인 접속 지역",
+          "Microsoft Clarity — 이용 패턴(클릭, 스크롤 동작 등)",
+          "웹 서버 접속 로그 — IP 주소, 리퍼러, User-Agent 등"
+        ]
+      },
+      "location": {
+        "title": "위치 정보",
+        "body": "본 사이트는 GPS 등 정밀한 위치 정보를 수집하지 않습니다."
+      },
+      "thirdParty": {
+        "title": "외부 서비스 이용",
+        "body": "본 사이트는 다음 외부 서비스를 이용하고 있습니다:",
+        "items": [
+          "Cloudinary — 이미지 전송 및 최적화",
+          "Notion — 문의 양식 접수",
+          "Google Analytics / Microsoft Clarity — 접속 통계 분석",
+          "Amazon 어소시에이트 — 본 사이트는 적격 구매를 통해 수익을 얻을 수 있습니다."
+        ]
+      },
+      "purpose": {
+        "title": "이용 목적 및 보관 기간",
+        "body": "수집된 데이터는 사이트 운영, 기능 개선 및 부정 이용 방지를 위해 사용됩니다."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "개인정보 처리방침에 관한 문의는 본 사이트의 문의 양식을 이용해 주세요."
+      }
+    }
+  },
+  "terms": {
+    "pagetitle": "이용약관",
+    "metaDesc": "emakimono.com의 이용약관, 금지 행위 및 면책 조항입니다.",
+    "breadcrumb": "이용약관",
+    "sectionTitle": "이용약관",
+    "updated": "최종 개정일: 2026년 7월 25일",
+    "intro": "본 약관은 emakimono.com(이하 '본 사이트')의 이용 조건을 규정합니다.",
+    "sections": {
+      "definitions": {
+        "title": "정의",
+        "body": "'본 사이트'란 emakimono.com 및 하위 도메인을 의미합니다."
+      },
+      "service": {
+        "title": "Service",
+        "body": "본 사이트는 가로 스크롤로 감상할 수 있는 그림 두루마리와 해설, 검색 기능을 제공합니다."
+      },
+      "prohibited": {
+        "title": "금지 행위",
+        "body": "이용자는 다음 행위를 해서는 안 됩니다:",
+        "items": [
+          "본 사이트의 콘텐츠를 허가 없이 무단 복제하거나 재배포하는 행위",
+          "자동화 도구를 사용하여 대량으로 데이터를 수집하는 행위",
+          "본 사이트의 정상적인 운영을 방해하는 행위",
+          "법령 또는 공공질서 및 미풍양속에 위반되는 행위"
+        ]
+      },
+      "disclaimer": {
+        "title": "해설의 정확성에 관한 면책",
+        "body": "본 사이트의 해설은 감상 참고용으로 제공되며, 학술적 완전성이나 정확성을 보증하지 않습니다."
+      },
+      "sensitive": {
+        "title": "민감한 표현에 대한 안내",
+        "body": "일부 작품(구상도, 지옥초지 등)에는 죽음과 시신의 부패 과정, 고통에 대한 묘사가 포함되어 있으므로 주의하여 감상해 주시기 바랍니다."
+      },
+      "operator": {
+        "title": "운영자",
+        "body": "사이트 운영에 관한 문의는 아래 버튼을 통해 연락해 주세요."
+      }
+    }
+  },
+  "copyright": {
+    "pagetitle": "저작권 및 라이선스",
+    "metaDesc": "그림 두루마리 이미지의 저작권, 퍼블릭 도메인, CC 라이선스 및 AI 이미지 생성 활용 가이드라인을 안내합니다.",
+    "breadcrumb": "저작권 및 라이선스",
+    "sectionTitle": "저작권 및 라이선스 — AI 이미지 생성 가이드라인",
+    "updated": "최종 개정일: 2026년 8월 9일",
+    "intro": "이 페이지에서는 그림 두루마리 이미지의 저작권과 라이선스 기준, 그리고 안전한 재사용 가이드라인을 안내합니다.",
+    "tocTitle": "목차",
+    "toc": {
+      "copyright": "저작권에 대하여",
+      "cc": "CC 라이선스",
+      "ai": "AI 이미지 생성 가이드라인",
+      "sources": "주요 소장 기관 라이선스"
+    },
+    "sections": {
+      "copyright": {
+        "title": "저작권 — 고전 그림 두루마리 원작은 퍼블릭 도메인입니다",
+        "body": "일본 저작권법상 원칙적으로 저작자 사후 70년이 경과하면 저작권이 소멸하므로 고전 원작 자체는 퍼블릭 도메인에 해당합니다.",
+        "points": [
+          "다만 '작품 원작'과 '디지털화된 이미지 데이터'는 별개이며, 디지털 이미지의 이용 조건은 소장 기관이 정한 라이선스에 따릅니다.",
+          "원작이 퍼블릭 도메인이라도 이미지 출처 기관의 이용 조건을 반드시 확인해 주세요.",
+          "이미지를 사용할 때는 각 작품 페이지에 명시된 출처 표기를 따라 주시기 바랍니다."
+        ],
+        "official": {
+          "title": "공식 안내 페이지",
+          "links": [
+            {
+              "name": "일본 문화청 — 저작권 제도 개요 (일본어)",
+              "url": "https://www.bunka.go.jp/seisaku/chosakuken/"
+            }
+          ]
+        }
+      },
+      "cc": {
+        "title": "CC 라이선스 (크리에이티브 커먼즈)",
+        "body": "크리에이티브 커먼즈(CC) 라이선스는 4가지 기본 조건의 조합으로 구성됩니다.",
+        "conditionsTitle": "4가지 기본 조건",
+        "conditions": [
+          {
+            "code": "BY",
+            "label": "Attribution",
+            "desc": "출처를 표시하면 이용 가능"
+          },
+          {
+            "code": "NC",
+            "label": "비영리 (NonCommercial)",
+            "desc": "영리 목적 이용 불가"
+          },
+          {
+            "code": "ND",
+            "label": "변경금지 (NoDerivatives)",
+            "desc": "이미지 수정·변형 불가"
+          },
+          {
+            "code": "SA",
+            "label": "동일조건변경허락 (ShareAlike)",
+            "desc": "2차 저작물도 동일한 라이선스로 공개해야 함"
+          }
+        ],
+        "tableTitle": "라이선스 조합 일람",
+        "columns": [
+          "라이선스",
+          "Attribution",
+          "영리 이용",
+          "수정·가공",
+          "요약"
+        ],
+        "rows": [
+          {
+            "name": "CC0",
+            "cells": [
+              "No",
+              "◯",
+              "◯"
+            ],
+            "summary": "조건 없음 — 완전 자유 이용"
+          },
+          {
+            "name": "CC BY",
+            "cells": [
+              "필요",
+              "◯",
+              "◯"
+            ],
+            "summary": "출처 표기 시 자유 이용"
+          },
+          {
+            "name": "CC BY-SA",
+            "cells": [
+              "필요",
+              "◯",
+              "◯ (동일 조건)"
+            ],
+            "summary": "출처 표기 및 동일 라이선스 유지 시 자유"
+          },
+          {
+            "name": "CC BY-NC",
+            "cells": [
+              "필요",
+              "✕",
+              "◯"
+            ],
+            "summary": "비영리 목적에 한해 자유 이용"
+          },
+          {
+            "name": "CC BY-ND",
+            "cells": [
+              "필요",
+              "◯",
+              "✕"
+            ],
+            "summary": "원본 그대로만 이용 가능"
+          }
+        ],
+        "note": "출처 표기 시에는 작품명, 작가, 소장 기관, 출처 URL, 라이선스명을 기재해 주세요.",
+        "official": {
+          "title": "크리에이티브 커먼즈 공식 페이지",
+          "links": [
+            {
+              "name": "Creative Commons — CC 라이선스 소개",
+              "url": "https://creativecommons.org/about/cclicenses/"
+            },
+            {
+              "name": "CC0 1.0 Universal",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            {
+              "name": "CC BY 4.0 라이선스 증서",
+              "url": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+            },
+            {
+              "name": "라이선스 선택 도구 (License Chooser)",
+              "url": "https://creativecommons.org/choose/"
+            }
+          ]
+        }
+      },
+      "ai": {
+        "title": "AI 이미지 생성 활용 가이드라인",
+        "body": "이미지 생성 AI에서 2차 창작을 할 때의 카테고리별 가이드라인입니다.",
+        "points": [
+          "퍼블릭 도메인 / CC0 이미지: AI 학습, 생성, 공개 및 상업적 이용이 모두 가능합니다.",
+          "CC BY 이미지: 생성 및 상업적 이용이 가능하나, 결과물 공개 시 필수 출처 표기를 첨부해야 합니다.",
+          "기관 독자 약관 이미지(예: ColBase): AI 학습 금지 조항이 있는지 반드시 약관을 확인하세요.",
+          "원본 이미지 자체의 재배포 금지: 소장 기관 이미지를 학습 데이터셋 형태로 재배포하거나 판매하지 마세요.",
+          "출처 사칭 금지: AI 생성물을 실제 소장품이나 기관 공식 제작물로 오인하게 표시하지 마세요.",
+          "AI 툴 자체의 최신 약관도 함께 확인해 주세요."
+        ]
+      },
+      "sources": {
+        "title": "주요 소장 기관의 라이선스 안내",
+        "body": "본 사이트가 참조하는 주요 디지털 아카이브 기관의 라이선스 정보입니다.",
+        "links": [
+          {
+            "name": "ColBase (Integrated Collections Database of the National Institutes for Cultural Heritage)",
+            "url": "https://colbase.nich.go.jp/?locale=en"
+          },
+          {
+            "name": "ColBase — Terms of Use",
+            "url": "https://colbase.nich.go.jp/pages/term?locale=en"
+          },
+          {
+            "name": "The British Museum — Copyright and Permissions",
+            "url": "https://www.britishmuseum.org/terms-use/copyright-and-permissions"
+          },
+          {
+            "name": "Wellcome Collection — Accessing our collections",
+            "url": "https://wellcomecollection.org/collections/accessing-our-collections"
+          },
+          {
+            "name": "The Metropolitan Museum of Art (MET) — Open Access",
+            "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"
+          },
+          {
+            "name": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/"
+          }
+        ]
+      },
+      "contact": {
+        "title": "면책 조항 및 문의",
+        "body": "이 페이지는 일반 정보 제공을 목적으로 하며 법적 조언이 아닙니다."
+      }
+    }
+  },
+  "byobuHub": {
+    "pagetitle": "병풍화 — 뵤부(Byōbu) 컬렉션",
+    "pagetitleEn": "Byōbu — Folding Screens",
+    "metaDesc": "국보 낙중낙외도 병풍(후나키본)을 비롯한 대형 병풍화 걸작들을 가로 스크롤로 감상해 보세요.",
+    "metaDescEn": "Browse byōbu (folding screens) as a list: the National Treasure Rakuchū-Rakugai-zu Byōbu (Funaki version) and other masterworks painted across pairs of six-panel screens, viewed with a horizontal scroll.",
+    "breadcrumb": "Byōbu",
+    "introTitle": "병풍화 — 뵤부(Byōbu)",
+    "introTitleEn": "Byōbu — Folding Screens",
+    "intro": "병풍(뵤부)은 접어서 보관하거나 넓게 펼쳐 공간을 장식하는 일본의 전통 회화 형식입니다.",
+    "introEn": "Byōbu are Japanese folding screens — pairs of six-panel surfaces that can be folded away or opened wide. Because they could be moved and viewed from any angle, artists filled them with sweeping cityscapes and seasonal scenery. Browse the folding-screen works in our collection.",
+    "scrollSectionTitle": "병풍화 작품 목록",
+    "scrollSectionTitleEn": "Works on folding screens",
+    "galleryLinkLabel": "그림 두루마리 목록 보기",
+    "galleryLinkLabelEn": "Browse the emaki gallery"
+  },
+  "emakiHub": {
+    "pagetitle": "에마키 성지순례 지도 — 교토 & 가마쿠라",
+    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
+    "metaDesc": "그림 두루마리가 탄생하고 전해진 교토와 가마쿠라의 명소를 지도로 둘러보세요.",
+    "metaDescEn": "Visit the places where emaki were created. Explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a sightseeing map of Kyoto and Kamakura, then unroll each scroll horizontally.",
+    "breadcrumb": "성지순례 지도",
+    "topBannerTitle": "성지순례 지도로 그림 두루마리 탐색하기",
+    "topBannerCta": "교토·가마쿠라 지도 열기 →",
+    "heroLead": "그림 두루마리와 그 작품이 태어난 장소를 따라가는 여행.",
+    "heroLeadEn": "Follow the scrolls, and the places they came from.",
+    "viewerBtn": "두루마리 펼치기",
+    "viewerBtnEn": "Unroll the scroll",
+    "comingSoon": "준비 중",
+    "comingSoonDesc": "곧 공개될 예정입니다.",
+    "comingSoonDescEn": "Coming soon. Please stay tuned.",
+    "themeFilter": "테마 필터",
+    "themeFilterEn": "Filter by theme",
+    "viewToggle": "보기 모드",
+    "grid": "카드",
+    "gridEn": "Cards",
+    "map": "지도",
+    "mapEn": "Map",
+    "openMap": "Google 지도에서 열기",
+    "openMapEn": "Open in Google Maps",
+    "spotLabel": "관련 명소",
+    "spotLabelEn": "Related site",
+    "sectionTitle": "관련 그림 두루마리 둘러보기",
+    "sectionTitleEn": "Browse the scrolls",
+    "sectionDesc": "선택한 지역과 인연이 깊은 그림 두루마리를 카드 또는 지도로 탐색하세요.",
+    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
+    "mapLinkLabel": "이 작품의 관련 명소를 성지순례 지도에서 보기",
+    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
+    "routesTitle": "추천 순례 코스",
+    "routesTitleEn": "Recommended Routes",
+    "routesDesc": "그림 두루마리가 제작되고 소장된 사찰과 박물관을 잇는 추천 산책 코스입니다.",
+    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
+    "routeDuration": "소요 시간",
+    "routeDurationEn": "Duration",
+    "routeViewOnMap": "지도에서 보기",
+    "routeViewOnMapEn": "View on map",
+    "mapFullscreenOpen": "지도 전체 화면 열기",
+    "mapFullscreenClose": "전체 화면 닫기",
+    "mapFullscreenOpenEn": "Open map in fullscreen",
+    "mapFullscreenCloseEn": "Close fullscreen",
+    "routesClose": "추천 코스 닫기",
+    "routesCloseEn": "Close recommended routes",
+    "routeStopEmaki": "에마키 관련 명소",
+    "routeStopEmakiEn": "Emaki-related site",
+    "routeStopSpot": "주변 관광 명소",
+    "routeStopSpotEn": "Sightseeing spot",
+    "mediaTitle": "만화·애니메이션 × 그림 두루마리",
+    "mediaTitleEn": "Manga & Anime × Emaki",
+    "mediaDesc": "현대 만화와 애니메이션의 세계관 속에는 헤이안~가마쿠라 그림 두루마리의 DNA가 살아 숨 쉬고 있습니다.",
+    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
+    "mediaViewEmaki": "이 두루마리 펼치기",
+    "mediaViewEmakiEn": "Unroll this scroll",
+    "mediaOfficial": "공식 사이트",
+    "mediaOfficialEn": "Official site",
+    "mediaTypeAnime": "Anime",
+    "mediaTypeAnimeEn": "Anime",
+    "mediaTypeManga": "Manga",
+    "mediaTypeMangaEn": "Manga"
+  },
+  "mangaRoots": {
+    "pagetitle": "만화와 애니메이션의 천년 뿌리",
+    "metaDesc": "12세기 교토의 그림 두루마리가 현대 애니메이션과 다크 판타지의 시각적 토대가 된 과정을 탐색하세요.",
+    "breadcrumb": "만화의 뿌리",
+    "heroTitle": "만화와 다크 판타지의 천년 역사를 발견하다",
+    "heroLead": "‘조수희화’에서 ‘주술회전’, ‘베르세르크’까지 — 중세 일본 그림 두루마리의 시각적 DNA를 살펴보세요.",
+    "ctaExplore": "인터랙티브 두루마리 감상하기",
+    "ctaExploreSub": "교토의 그림 두루마리 체험하기",
+    "navThemes": "과거와 현재",
+    "navNetwork": "연결 관계도",
+    "navMap": "Kyoto",
+    "navFeedback": "감상 남기기",
+    "themesTitle": "과거와 현재의 3가지 계보",
+    "themesDesc": "교토의 그림 두루마리에서 현대 만화·애니메이션으로 이어지는 시각적 계보입니다.",
+    "warning": "지옥초지와 구상도에는 고통과 신체 부패 묘사가 포함되어 있습니다.",
+    "modernLabel": "현대 작품",
+    "classicLabel": "고전 그림 두루마리",
+    "originTitle": "만화의 기원과 동물 의인화",
+    "originModern": "철완 아톰, 스튜디오 지브리(폼포코 너구리 대작전), 비스타즈, 오드 택시",
+    "originStory": "역동적인 선과 동물 풍자 — 오늘날 만화에도 살아 있는 시각 문법의 원점입니다.",
+    "hellTitle": "지옥과 다크 판타지의 설계도",
+    "hellModern": "Chainsaw Man, Hell's Paradise, Hozuki's Coolheadedness",
+    "hellStory": "기괴한 도깨비와 불교 지옥의 초현실적 공포 — 현대 다크 판타지 미학에 깊은 영향을 주었습니다.",
+    "curseTitle": "주술, 요괴 그리고 구상도",
+    "curseModern": "주술회전(주태구상도), 베르세르크, 도쿄 구울",
+    "curseStory": "보이지 않는 저주의 시각화와 구상도의 모티프는 현대 호러에서도 되살아납니다.",
+    "ctaChoju": "뷰어 실행: 조수인물희화",
+    "ctaJigoku": "뷰어 실행: 지옥초지",
+    "ctaGaki": "뷰어 실행: 아귀초지",
+    "ctaKusouzu": "뷰어 실행: 구상도",
+    "networkTitle": "어떻게 연결되어 있을까?",
+    "networkDesc": "그림 두루마리와 현대 작품이 공통 키워드로 연결되어 있습니다.",
+    "networkAria": "교토 그림 두루마리, 공통 키워드, 현대 만화·애니메이션을 잇는 네트워크 다이어그램",
+    "networkFullscreenOpen": "다이어그램 확대",
+    "networkFullscreenClose": "전체 화면 닫기",
+    "networkHint": "키워드를 탭하면 연결선이 강조됩니다.",
+    "emakiMetaTitle": "만화·애니메이션과의 연결",
+    "emakiMetaDesc": "공통 키워드로 연결된 편집부 비교 데이터입니다.",
+    "emakiMetaCta": "전체 네트워크 보기",
+    "typeAnime": "Anime",
+    "typeManga": "Manga",
+    "mapTitle": "교토 — 이 두루마리들이 태어난 곳",
+    "mapDesc": "고잔지, 교토국립박물관 등 관련 사찰과 박물관을 성지순례 지도에서 확인해 보세요.",
+    "mapCta": "교토 성지순례 지도 열기",
+    "mapCtaHint": "사찰 및 박물관 핀 보기 →",
+    "feedbackTitle": "감상 소감 공유하기",
+    "feedbackDesc": "천 년 전 그림 속에서 발견한 친숙함이나 놀라움을 들려주세요.",
+    "feedbackCta": "감상 남기기"
+  },
+  "ebikiHub": {
+    "pagetitle": "그림 색인(絵引) — 두루마리 속 서민의 일상",
+    "metaDesc": "미야모토 쓰네이치의 민속사와 가나가와대학 그림 색인 데이터베이스를 연결해 서민의 생활 도구를 탐색합니다.",
+    "breadcrumb": "Ebiki",
+    "introTitle": "두루마리 속 서민의 일상 — 미야모토 민속사 × 시부사와 그림 색인",
+    "intro": "가게 좌판, 짐 나르기, 놀이 등 그림 두루마리에 그려진 중세 서민의 생활 모습을 따라가 보세요.",
+    "filterLabel": "생활 영역별 필터",
+    "empty": "일치하는 항목이 없습니다.",
+    "attribution": "출처: 미야모토 쓰네이치 《그림 두루마리로 보는 일본 상민 생활사》 / 가나가와대학 일본상민문화연구소 《그림 색인》",
+    "filters": {
+      "all": "전체",
+      "labor_trade": "상업·노동",
+      "dwell": "주거",
+      "carry": "운반",
+      "eat": "식생활",
+      "play_ritual": "놀이·의례",
+      "body_life": "신체·생활",
+      "wear": "의복"
+    }
+  },
+  "polaroid": {
+    "modalAria": "폴라로이드 자르기 편집기",
+    "layoutSwitchAria": "프레임 레이아웃 모드",
+    "close": "닫기",
+    "modePolaroid": "📷 Polaroid",
+    "modeSenmen": "🪭 부채꼴(센멘)",
+    "themeSelectorAria": "테마 선택",
+    "themeLabel": "{{name}} 테마",
+    "themes": {
+      "white": "화이트",
+      "washi": "화지(한지)",
+      "sumi": "수묵(먹색)",
+      "miyabi": "Miyabi"
+    },
+    "chapterDecoration": "— {{chapter}} —",
+    "titleDecoration": "《{{title}}》",
+    "memoPlaceholder": "한 줄 메모 입력 (카드에 인쇄됩니다)",
+    "presetGroupAria": "빠른 리액션 문구",
+    "clear": "지우기",
+    "clearMemoAria": "메모 지우기",
+    "loading": "불러오는 중...",
+    "canvasFooter": "에마키모노 뷰어  |  emakimono.com",
+    "reactions": [
+      {
+        "emoji": "❤️",
+        "label": "이 장면 너무 좋아요",
+        "text": "❤️ 이 장면 너무 좋아요"
+      },
+      {
+        "emoji": "✨",
+        "label": "디테일이 엄청나요",
+        "text": "✨ 디테일이 엄청나요"
+      },
+      {
+        "emoji": "👏",
+        "label": "최고의 명장면",
+        "text": "👏 최고의 명장면"
+      },
+      {
+        "emoji": "😂",
+        "label": "표정이 너무 생생해요",
+        "text": "😂 표정이 너무 생생해요"
+      },
+      {
+        "emoji": "👀",
+        "label": "눈을 뗄 수가 없네요",
+        "text": "👀 눈을 뗄 수가 없네요"
+      }
+    ],
+    "footer": {
+      "postError": "보드 게시에 실패했습니다",
+      "pinToBoard": "📌 공개 보드에 붙이기",
+      "saveMedia": "이미지 / 동영상 저장",
+      "shareSns": "SNS에 공유",
+      "boardTypeAria": "게시할 보드 유형",
+      "publicBoard": "🌐 Public",
+      "personalBoard": "🔒 Personal",
+      "selectPublicBoardAria": "공개 보드 선택",
+      "sharedBoardDefault": "공유 보드",
+      "posting": "게시 중...",
+      "pinSubmit": "📌 붙이기",
+      "savePersonal": "🔒 개인 보드에 저장"
+    },
+    "shareSheet": {
+      "selectSaveFormat": "저장 형식 선택",
+      "selectSharePurpose": "공유 옵션 선택",
+      "polaroidImageTitle": "🖼️ 폴라로이드 이미지 (4:5)",
+      "polaroidImageDesc": "𝕏(트위터) 및 피드 게시용 표준 비율",
+      "fullScreenTitle": "📱 전체 화면 (9:16 사진)",
+      "fullScreenDesc": "Instagram 릴스 및 스토리용",
+      "recordingVideo": "🎥 동영상 생성 중... ({{progress}}%)",
+      "loopVideoTitle": "▶️ 5초 루프 동영상 (9:16)",
+      "loopVideoDesc": "YouTube Shorts, 릴스, TikTok용",
+      "xShareTitle": "𝕏 X(트위터)용 (4:5 이미지 + 캡션)",
+      "xShareDesc": "폴라로이드 이미지 복사 + 게시 문구 안내",
+      "igShareTitle": "📸 Instagram Reels / Stories (Photo)",
+      "igShareDesc": "9:16 세로 이미지를 클립보드에 복사",
+      "shortVideoShareTitle": "▶️ YouTube Shorts / 릴스 / TikTok (동영상 공유)",
+      "shortVideoSaveTitle": "▶️ YouTube Shorts / 릴스 / TikTok (동영상 저장 + 캡션)",
+      "shortVideoShareDesc": "9:16 루프 동영상을 앱으로 바로 공유",
+      "shortVideoSaveDesc": "9:16 루프 동영상 저장 및 캡션 복사",
+      "cancel": "취소",
+      "imageCopied": "✓ 이미지가 클립보드에 복사되었습니다",
+      "pasteStep1": "① 게시물 작성 창에 이미지를 붙여넣으세요 (Ctrl + V)",
+      "pasteStep2": "② 아래 버튼을 눌러 캡션을 복사한 뒤 붙여넣으세요",
+      "captionCopied": "캡션이 복사되었습니다!",
+      "copyCaptionAndClose": "캡션 복사 및 닫기"
+    }
+  },
+  "meta": {
+    "siteTitle": "Emakimono Viewer",
+    "siteDesc": "헤이안~가마쿠라 시대의 그림 두루마리를 가로 스크롤로 감상하세요.",
+    "siteLang": "ko",
+    "siteLocale": "ko_KR",
+    "siteType": "website",
+    "siteIcon": "/favicon.png"
+  },
+  "footer": {
+    "copyright": "© {{year}} emakimono.com. All rights reserved."
+  },
+  "notFound": {
+    "breadcrumb": "페이지를 찾을 수 없습니다",
+    "title": "페이지를 찾을 수 없습니다",
+    "ctaHome": "홈으로 돌아가기"
+  },
+  "languageSwitcher": {
+    "en": {
+      "short": "EN",
+      "ariaLabel": "English"
+    },
+    "ja": {
+      "short": "JA",
+      "ariaLabel": "日本語"
+    },
+    "zhHans": {
+      "short": "简体",
+      "ariaLabel": "简体中文"
+    },
+    "fr": {
+      "short": "FR",
+      "ariaLabel": "Français"
+    },
+    "ko": {
+      "short": "KO",
+      "ariaLabel": "한국어"
+    },
+    "es": {
+      "short": "ES",
+      "ariaLabel": "Español"
+    }
+  },
+  "rank": {
+    "badge": "#{{rank}}"
+  },
+  "list": {
+    "viewMode": "보기 방식",
+    "cards": "카드형",
+    "list": "목록형",
+    "sortAndFilterAria": "작품 목록 정렬 및 필터",
+    "sort": "정렬",
+    "sortOrderAria": "정렬 순서",
+    "newest": "최신순",
+    "byViews": "인기순",
+    "era": "시대",
+    "eraFilterAria": "시대 필터",
+    "allEras": "전체 시대",
+    "workCount": "{{count}}작품",
+    "paginationAria": "작품 목록 페이지 이동",
+    "prev": "이전",
+    "next": "다음",
+    "pageStatus": "{{totalPages}}페이지 중 {{page}}페이지 (총 {{total}}작품)"
+  },
+  "polaroidBoard": {
+    "pageTitle": "에마키 폴라로이드 화이트보드 | 에마키모노 뷰어",
+    "pageDesc": "그림 두루마리의 마음에 드는 장면을 폴라로이드로 오려내어 화이트보드에 배치하고 관찰 메모와 함께 공유해 보세요.",
+    "betaNotice": "폴라로이드 보드는 현재 베타 버전입니다. 기능과 레이아웃은 예고 없이 변경될 수 있습니다.",
+    "betaBadge": "베타",
+    "boardModeAria": "보드 모드 전환",
+    "homeAria": "홈",
+    "personalTab": "Personal",
+    "publicTab": "Public",
+    "exploreEmaki": "그림 두루마리 찾기",
+    "menuAria": "Menu",
+    "personalListLink": "개인 보드 목록",
+    "galleryHomeLink": "그림 두루마리 목록 (홈)",
+    "publicTabsAria": "공개 보드 탭",
+    "publicWhiteboardTitle": "공개 폴라로이드 화이트보드",
+    "loadingWhiteboard": "화이트보드 불러오는 중...",
+    "loadingBoard": "보드를 불러오는 중…",
+    "currentThemeLabel": "현재 주제",
+    "exitFullscreen": "전체 화면 종료 (ESC)",
+    "enterFullscreen": "보드 전체 화면",
+    "openFullBoard": "전체 보드 열기 →",
+    "exploreScrollsForTheme": "주제에 맞는 두루마리 찾기 →",
+    "relatedHubs": "관련 특집 허브",
+    "dragHint": "인터랙티브 보드: 카드나 배경 드래그로 이동 · 휠로 확대/축소",
+    "reset": "초기화",
+    "zoomOut": "축소",
+    "resetZoomPosition": "위치 및 배율 초기화",
+    "zoomIn": "확대",
+    "pinnedSuccess": "✨ 공개 보드에 내 폴라로이드를 붙였습니다!",
+    "emptyTitle": "아직 붙여진 폴라로이드가 없습니다",
+    "emptyDesc": "원하는 그림 두루마리를 열고 폴라로이드 도구를 실행한 뒤 '보드에 붙이기'를 누르면 이곳에 모입니다.",
+    "removeCard": "보드에서 떼기",
+    "close": "닫기",
+    "postToPublic": "공개 보드에 게시하기",
+    "noPublicBoardsYet": "공개 보드가 아직 없습니다 (목록에서 생성 →)",
+    "postToThisPublic": "이 공개 보드에 게시",
+    "cardTitleFormat": "《{{title}}》",
+    "versePlaceholder": "주제에 어울리는 한 줄 감상이나 시구를 남겨보세요...",
+    "notePlaceholder": "한 줄 관찰 메모를 입력하세요...",
+    "anonymousAuthor": "익명의 감상자",
+    "jumpToScene": "원본 장면으로 →",
+    "completed": "✓ 완료",
+    "countProgress": "{{current}}/{{target}}",
+    "countItems": "{{count}}개",
+    "onePerUserSuffix": " · 1인 1매",
+    "modeCoop": "협동",
+    "modeUtaawase": "시합(우타아와세)",
+    "modeUnique": "Unique",
+    "boardDefaultTitle": "보드",
+    "editBtn": "⚙️ 편집",
+    "openHubTitle": "「{{title}}」 특집 허브 열기",
+    "saveToPersonalTitle": "개인 보드에 저장",
+    "saveBtn": "💾 저장",
+    "closePanel": "패널 닫기",
+    "closeBtn": "✕ 닫기",
+    "themeTitlePlaceholder": "보드 주제 이름 입력...",
+    "personalTitlePlaceholder": "개인 보드 이름 입력...",
+    "themeDescPlaceholder": "주제 설명 입력 (Enter로 저장)",
+    "boardMemoPlaceholder": "보드 메모 또는 설명 입력...",
+    "relatedThemeHubs": "관련 특집 허브",
+    "addHubBtn": "+ 관련 허브 추가 ▾",
+    "authorLabel": "작성자:",
+    "authorPlaceholder": "감상자 A",
+    "updatedDone": "✓ 업데이트됨",
+    "refreshLatest": "새로고침",
+    "themeTabsAria": "주제 탭",
+    "untitledTheme": "제목 없는 주제",
+    "createPublicTheme": "새 공개 주제 만들기",
+    "createPersonalTheme": "새 개인 주제 만들기",
+    "newPublicThemeLabel": "🌐 새 공개 주제:",
+    "newPersonalThemeLabel": "🔒 새 개인 주제:",
+    "newThemeInputPlaceholder": "주제 이름 입력 (예: 조수인물희화 속 귀여운 동물 모음)",
+    "createBtn": "만들기",
+    "cancelBtn": "취소",
+    "badgeBestVerse": "👑 베스트 한 줄",
+    "badgeLeftTeam": "🌸 좌측 팀",
+    "badgeRightTeam": "🌊 우측 팀",
+    "badgeDuplicate": "⚠️ 중복 장면",
+    "personalPageTitle": "내 개인 폴라로이드 보드 목록 | 에마키모노 뷰어",
+    "personalListTab": "개인 보드 목록",
+    "publicListTab": "공개 보드 목록",
+    "backToGallery": "← 그림 두루마리 목록",
+    "personalHeading": "내 개인 폴라로이드 보드 목록",
+    "personalLead": "주제별로 개인 보드를 만들고 좋아하는 그림 두루마리의 폴라로이드를 자유롭게 배치해 보세요.",
+    "personalNamePlaceholder": "주제 이름 (예: 조수인물희화 속 개구리 모음)",
+    "creatingBtn": "생성 중...",
+    "createPersonalBtn": "+ 새 개인 보드 만들기",
+    "personalDescPlaceholder": "주제 설명 (선택 사항)",
+    "personalEmpty": "아직 개인 보드가 없습니다. 위 양식에서 새 보드를 만들어 보세요!",
+    "deleteBoardAria": "보드 삭제",
+    "deleteConfirm": "이 개인 보드를 삭제할까요? 보드에 붙인 폴라로이드도 함께 삭제됩니다.",
+    "polaroidCount": "{{count}} polaroids",
+    "openBtn": "열기 →",
+    "publicPageTitle": "모두의 공개 폴라로이드 보드 | 에마키모노 뷰어",
+    "publicHeading": "모두의 공개 폴라로이드 보드",
+    "publicLead": "누구나 자유롭게 감상하고 마음에 드는 장면을 붙일 수 있는 공개 갤러리 보드입니다.",
+    "loadingPublicBoards": "공개 보드 불러오는 중...",
+    "publicEmpty": "아직 공개 보드가 없습니다."
+  }
+}

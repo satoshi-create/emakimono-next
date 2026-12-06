@@ -11,7 +11,9 @@
     "title_fr": "La forme vivante (Seizensō)",
     "desc_fr": "Voici le corps vivant tel que nous le percevons au quotidien — teint animé, organes et squelette fonctionnant en harmonie. Cet état, appelé « Seizensō », reflète la beauté éphémère et la vitalité de l'existence mortelle, rappelant dans la contemplation bouddhique la nature transitoire de la vie.",
     "title_es": "La forma viviente (Seizensō)",
-    "desc_es": "Este es el cuerpo vivo tal como lo percibimos habitualmente: tez vibrante, con órganos y esqueleto funcionando en armonía. Este estado, conocido como «Seizensō», representa la belleza efímera y la vitalidad de la existencia mortal, recordatorio de la naturaleza transitoria de la vida en la contemplación budista."
+    "desc_es": "Este es el cuerpo vivo tal como lo percibimos habitualmente: tez vibrante, con órganos y esqueleto funcionando en armonía. Este estado, conocido como «Seizensō», representa la belleza efímera y la vitalidad de la existencia mortal, recordatorio de la naturaleza transitoria de la vida en la contemplación budista.",
+    "title_ko": "생전상(生前相) — 살아 있을 때의 모습",
+    "desc_ko": "생전의 아름다운 육신을 그린 장면으로, 혈색이 돌고 장기와 골격이 조화를 이루며 살아 숨 쉬는 모습입니다. 불교의 무상관 수행에서 덧없는 생명과 아름다움의 출발점을 일깨워 줍니다."
   },
   {
     "chapter": "新死相",
@@ -25,7 +27,9 @@
     "title_fr": "Le gonflement (Chōsō)",
     "desc_fr": "Une fois la vie partie, le corps entame sa métamorphose : des gaz s'accumulent à l'intérieur et déforment la silhouette jadis familière. Cette première étape de l'impermanence corporelle (« Chōsō ») annonce la dissolution des attachements terrestres.",
     "title_es": "La etapa de hinchazón (Chōsō)",
-    "desc_es": "Tras partir la vida, el recipiente comienza su transformación al acumularse gases en su interior, haciendo que la forma antes familiar se distienda de modo antinatural. Esta primera etapa de la impermanencia corporal, «Chōsō», marca el inicio del retorno del cuerpo a los elementos: un crudo recordatorio de que lo que apreciamos en vida pronto se vuelve irreconocible."
+    "desc_es": "Tras partir la vida, el recipiente comienza su transformación al acumularse gases en su interior, haciendo que la forma antes familiar se distienda de modo antinatural. Esta primera etapa de la impermanencia corporal, «Chōsō», marca el inicio del retorno del cuerpo a los elementos: un crudo recordatorio de que lo que apreciamos en vida pronto se vuelve irreconocible.",
+    "title_ko": "신사상(新死相) — 막 숨을 거둔 직후",
+    "desc_ko": "숨이 멎은 직후의 모습으로, 아직 생전의 윤곽이 남아 있으나 생기가 떠나가며 무상한 변화가 시작되는 순간을 포착했습니다."
   },
   {
     "chapter": "1",
@@ -39,7 +43,9 @@
     "title_fr": "Le gonflement (Chōsō)",
     "desc_fr": "Une fois la vie partie, le corps entame sa métamorphose : des gaz s'accumulent à l'intérieur et déforment la silhouette jadis familière. Cette première étape de l'impermanence corporelle (« Chōsō ») annonce la dissolution des attachements terrestres.",
     "title_es": "La etapa de hinchazón (Chōsō)",
-    "desc_es": "Tras partir la vida, el recipiente comienza su transformación al acumularse gases en su interior, haciendo que la forma antes familiar se distienda de modo antinatural. Esta primera etapa de la impermanencia corporal, «Chōsō», marca el inicio del retorno del cuerpo a los elementos: un crudo recordatorio de que lo que apreciamos en vida pronto se vuelve irreconocible."
+    "desc_es": "Tras partir la vida, el recipiente comienza su transformación al acumularse gases en su interior, haciendo que la forma antes familiar se distienda de modo antinatural. Esta primera etapa de la impermanencia corporal, «Chōsō», marca el inicio del retorno del cuerpo a los elementos: un crudo recordatorio de que lo que apreciamos en vida pronto se vuelve irreconocible.",
+    "title_ko": "창상(脹相) — 시신이 부풀어 오르는 단계",
+    "desc_ko": "목숨이 떠난 뒤 체내에 가스가 차오르며 생전의 익숙했던 모습이 부자연스럽게 부풀어 오르는 첫 번째 변화 단계입니다. 우리가 애착하던 육신이 순식간에 낯선 모습으로 변해감을 보여줍니다."
   },
   {
     "chapter": "2",
@@ -53,7 +59,9 @@
     "title_fr": "La rupture des chairs (Esō)",
     "desc_fr": "Le corps distendu cède davantage : la peau se déchire et les chairs perdent leur cohésion. Cette phase (« Esō ») révèle combien l'intégrité physique à laquelle nous nous attachons n'est qu'une illusion passagère.",
     "title_es": "La fase de ruptura (Esō)",
-    "desc_es": "La forma distendida cede ahora a una mayor disolución cuando la piel —antaño frontera entre el yo y el mundo— se rompe y desgarra. En esta fase «Esō», la carne tan cuidadosamente preservada en vida comienza a perder cohesión. La meditación sobre esta etapa revela cómo nuestro apego a la integridad corporal es solo una ilusión pasajera."
+    "desc_es": "La forma distendida cede ahora a una mayor disolución cuando la piel —antaño frontera entre el yo y el mundo— se rompe y desgarra. En esta fase «Esō», la carne tan cuidadosamente preservada en vida comienza a perder cohesión. La meditación sobre esta etapa revela cómo nuestro apego a la integridad corporal es solo una ilusión pasajera.",
+    "title_ko": "괴상(壊相) — 피부가 터지고 갈라지는 단계",
+    "desc_ko": "부풀어 오른 육신의 피부가 찢어지고 갈라지며 붕괴가 진행되는 단계입니다. 생전에 정성껏 가꾸던 살결이 결속력을 잃어가는 모습을 통해 육신의 완전함에 대한 집착이 일시적 환상임을 일깨웁니다."
   },
   {
     "chapter": "3",
@@ -67,7 +75,9 @@
     "title_fr": "L'effusion de sang (Kechizusō)",
     "desc_fr": "Des déchirures s'écoule le sang qui entretenait jadis la vie, venant imprégner la terre. Cette étape (« Kechizusō ») illustre le retour de l'essence vitale à la nature.",
     "title_es": "El estado ensangrentado (Kechizusō)",
-    "desc_es": "Del recipiente roto fluye la sangre —la esencia vital que antaño sostuvo la vida— regresando ahora a la tierra. Esta etapa «Kechizusō» presenta la vívida realidad de nuestra naturaleza corpórea: la sangre que una vez corrió al ritmo de la vida mancha ahora el suelo, símbolo conmovedor de la rendición del cuerpo a los procesos naturales."
+    "desc_es": "Del recipiente roto fluye la sangre —la esencia vital que antaño sostuvo la vida— regresando ahora a la tierra. Esta etapa «Kechizusō» presenta la vívida realidad de nuestra naturaleza corpórea: la sangre que una vez corrió al ritmo de la vida mancha ahora el suelo, símbolo conmovedor de la rendición del cuerpo a los procesos naturales.",
+    "title_ko": "혈도상(血塗相) — 피와 체액이 흘러내리는 단계",
+    "desc_ko": "터진 육신에서 생명을 지탱하던 피와 체액이 흘러나와 대지를 적시는 단계입니다. 한때 생명의 리듬으로 맥동하던 붉은 피가 자연의 순환 속으로 돌아가는 엄숙한 현실을 직시하게 합니다."
   },
   {
     "chapter": "4",
@@ -81,7 +91,9 @@
     "title_fr": "La liquéfaction purulente (Nōransō)",
     "desc_fr": "La décomposition progresse et les tissus se liquéfient en sanie, telle une bougie fondant à la flamme. Cette phase (« Nōransō ») manifeste la fragilité de toute forme matérielle.",
     "title_es": "La disolución purulenta (Nōransō)",
-    "desc_es": "A medida que avanza la descomposición, el cuerpo comienza a licuarse y los tejidos se deshacen en materia purulenta que se filtra como una vela derritiéndose bajo la llama. Esta etapa «Nōransō» revela la naturaleza impermanente de la forma física, mostrando que incluso nuestras percepciones más concretas del yo están sujetas a una profunda transformación."
+    "desc_es": "A medida que avanza la descomposición, el cuerpo comienza a licuarse y los tejidos se deshacen en materia purulenta que se filtra como una vela derritiéndose bajo la llama. Esta etapa «Nōransō» revela la naturaleza impermanente de la forma física, mostrando que incluso nuestras percepciones más concretas del yo están sujetas a una profunda transformación.",
+    "title_ko": "농란상(膿爛相) — 고름이 흐르고 녹아내리는 단계",
+    "desc_ko": "부패가 깊어지며 조직이 액화되어 촛농이 녹아내리듯 고름과 진물이 흘러내리는 단계입니다. 단단해 보이던 육체마저 흐르고 흩어지는 무상한 존재임을 가르칩니다."
   },
   {
     "chapter": "6",
@@ -95,7 +107,9 @@
     "title_fr": "La pâture des bêtes (Tansō)",
     "desc_fr": "La dépouille devient la nourriture d'autres êtres — renards, loups et rapaces se disputent les lambeaux de chair. Cette étape (« Tansō ») illustre le grand cycle d'interdépendance par lequel la matière retourne au tissu du vivant.",
     "title_es": "El festín de las bestias (Tansō)",
-    "desc_es": "Ahora el cuerpo se convierte en sustento para otros seres: zorros, lobos y milanos se disputan porciones de lo que antes se protegía celosamente como «yo». Esta etapa «Tansō» ilustra el gran ciclo de interdependencia, cuando la materia que reclamamos como propia regresa a la red de la vida."
+    "desc_es": "Ahora el cuerpo se convierte en sustento para otros seres: zorros, lobos y milanos se disputan porciones de lo que antes se protegía celosamente como «yo». Esta etapa «Tansō» ilustra el gran ciclo de interdependencia, cuando la materia que reclamamos como propia regresa a la red de la vida.",
+    "title_ko": "담상(噉相) — 새와 짐승들의 먹이가 되는 단계",
+    "desc_ko": "까마귀, 들개, 늑대 등 야생 짐승들이 몰려들어 시신을 뜯어먹고 사지가 사방으로 흩어지는 단계입니다. 나라고 집착하던 육신이 자연 생태계의 양분으로 되돌아갑니다."
   },
   {
     "chapter": "7",
@@ -109,7 +123,9 @@
     "title_fr": "La dispersion des membres (Sansō)",
     "desc_fr": "Le corps jadis unifié gît disloqué — tête, membres et viscères dispersés sans forme reconnaissable. Cette phase (« Sansō ») montre que ce que nous prenons pour un soi cohérent n'est qu'un assemblage temporaire d'éléments.",
     "title_es": "La dispersión de la forma (Sansō)",
-    "desc_es": "La forma antes unificada yace ahora en desorden: cabeza, extremidades y vísceras dispersas más allá de todo reconocimiento o recomposición. Esta fase «Sansō» revela la verdad última de la impermanencia física: aquello que percibimos como un yo coherente es solo una disposición temporal de elementos destinados a volver a sus estados separados."
+    "desc_es": "La forma antes unificada yace ahora en desorden: cabeza, extremidades y vísceras dispersas más allá de todo reconocimiento o recomposición. Esta fase «Sansō» revela la verdad última de la impermanencia física: aquello que percibimos como un yo coherente es solo una disposición temporal de elementos destinados a volver a sus estados separados.",
+    "title_ko": "산상(散相) — 짐승들에게 뜯겨 흩어지는 단계",
+    "desc_ko": "까마귀, 들개, 늑대 등 야생 짐승들이 몰려들어 시신을 뜯어먹고 사지가 사방으로 흩어지는 단계입니다. 나라고 집착하던 육신이 자연 생태계의 양분으로 되돌아갑니다."
   },
   {
     "chapter": "8",
@@ -123,6 +139,8 @@
     "title_fr": "Les ossements (Kotsusō)",
     "desc_fr": "Les chairs ayant disparu, il ne demeure que la charpente osseuse, tantôt encore grasse, tantôt blanchie par le temps et les éléments. Cette phase (« Kotsusō ») enseigne que même l'ossature la plus durable finira par retourner en poussière.",
     "title_es": "Los restos óseos (Kotsusō)",
-    "desc_es": "Ahora solo permanece el armazón duradero: algunos huesos aún conservan restos de grasa, mientras otros blanquean por el tiempo y los elementos. Ya estén agrupados o dispersos, estos restos esqueléticos de la fase «Kotsusō» representan los aspectos más resistentes de nuestra existencia física, aunque también ellos acabarán volviendo al polvo."
+    "desc_es": "Ahora solo permanece el armazón duradero: algunos huesos aún conservan restos de grasa, mientras otros blanquean por el tiempo y los elementos. Ya estén agrupados o dispersos, estos restos esqueléticos de la fase «Kotsusō» representan los aspectos más resistentes de nuestra existencia física, aunque también ellos acabarán volviendo al polvo.",
+    "title_ko": "골상(骨相) — 백골만 남는 단계",
+    "desc_ko": "살점이 모두 사라지고 기름기가 남은 뼈와 비바람에 바랜 하얀 해골만이 흩어져 있는 단계입니다. 가장 단단해 보이던 골격마저 결국 흙으로 돌아감을 일깨웁니다."
   }
 ]

@@ -22,25 +22,37 @@
       "name": "百鬼夜行",
       "id": "hyakki-yakou",
       "slug": "hyakki-yakou",
-      "name_zh": "百鬼夜行"
+      "name_zh": "百鬼夜行",
+      "nameen": "Night Parade of One Hundred Demons",
+      "name_fr": "Parade nocturne des cent démons",
+      "name_es": "Desfile nocturno de los cien demonios"
     },
     {
       "name": "妖怪",
       "id": "yokai",
       "slug": "yokai",
-      "name_zh": "妖怪"
+      "name_zh": "妖怪",
+      "nameen": "Yōkai",
+      "name_fr": "Yōkai",
+      "name_es": "Yōkai"
     },
     {
       "name": "付喪神",
       "id": "tsukumogami",
       "slug": "tsukumogami",
-      "name_zh": "付丧神"
+      "name_zh": "付丧神",
+      "nameen": "Tsukumogami",
+      "name_fr": "Tsukumogami",
+      "name_es": "Tsukumogami"
     },
     {
       "name": "絵巻",
       "id": "emaki",
       "slug": "emaki",
-      "name_zh": "绘卷"
+      "name_zh": "绘卷",
+      "nameen": "Emaki (Picture Scrolls)",
+      "name_fr": "Emaki (rouleaux peints)",
+      "name_es": "Emaki (rollos ilustrados)"
     }
   ],
   "kotobagaki": false,
@@ -239,5 +251,7 @@
   "era_fr": "Edo",
   "type_fr": "Emaki",
   "sourceImage_fr": "Collections numériques de la Bibliothèque nationale de la Diète",
-  "sourceAuthor_fr": "Bibliothèque nationale de la Diète"
+  "sourceAuthor_fr": "Bibliothèque nationale de la Diète",
+  "title_es": "Hyakki Yagyō Emaki (El desfile nocturno de los cien demonios, NDL A)",
+  "desc_es": "El Desfile Nocturno de los Cien Demonios (Hyakki Yagyō Emaki) de la colección de la Biblioteca Nacional de la Dieta. Conservando una secuencia iconográfica auténtica del linaje Shinju-an sin kotobagaki, esta versión retrata vívidamente la inquietante procesión de demonios y objetos animados (tsukumogami) —desde la vanguardia armada con lanzas y apariciones de damas de la corte hasta baúles, instrumentos musicales y utensilios rituales que cobran vida—, culminando en su frenética huida ante un orbe de fuego."
 }

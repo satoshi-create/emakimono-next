@@ -25,7 +25,8 @@
       "nameen": "Western Art",
       "name_zh": "西洋美术",
       "name_fr": "Art occidental",
-      "name_es": "Arte occidental"
+      "name_es": "Arte occidental",
+      "name_ko": "서양 미술"
     },
     {
       "name": "タペストリー",
@@ -34,7 +35,8 @@
       "nameen": "Tapestry",
       "name_zh": "挂毯",
       "name_fr": "Tapisserie",
-      "name_es": "Tapiz"
+      "name_es": "Tapiz",
+      "name_ko": "태피스트리"
     },
     {
       "name": "ノルマン・コンクエスト",
@@ -43,7 +45,8 @@
       "nameen": "Norman Conquest",
       "name_zh": "诺曼征服",
       "name_fr": "Conquête normande",
-      "name_es": "Conquista normanda"
+      "name_es": "Conquista normanda",
+      "name_ko": "노르만 정복"
     }
   ],
   "kotobagaki": false,
@@ -4624,5 +4627,7 @@
   ],
   "publishedAt": "2026-12-04",
   "title_es": "Tapiz de Bayeux",
-  "desc_es": "Monumental tela bordada del siglo XI de casi 70 metros de longitud que narra los acontecimientos que condujeron a la conquista normanda de Inglaterra en 1066. Presentada en formato de desplazamiento horizontal de izquierda a derecha (LTR), esta edición completa abarca los 58 paneles de escenas bordadas originales (I.–58.) y las inscripciones latinas organizadas en 9 capítulos narrativos."
+  "desc_es": "Monumental tela bordada del siglo XI de casi 70 metros de longitud que narra los acontecimientos que condujeron a la conquista normanda de Inglaterra en 1066. Presentada en formato de desplazamiento horizontal de izquierda a derecha (LTR), esta edición completa abarca los 58 paneles de escenas bordadas originales (I.–58.) y las inscripciones latinas organizadas en 9 capítulos narrativos.",
+  "title_ko": "바이외 태피스트리",
+  "desc_ko": "1066년 노르만인의 잉글랜드 정복 과정을 담은 총 길이 약 70m의 11세기 자수 직물입니다. 왼쪽에서 오른쪽(LTR)으로 펼쳐지는 가로 스크롤 형식으로 58개 장면 패널과 라틴어 명문을 모두 수록했습니다."
 }

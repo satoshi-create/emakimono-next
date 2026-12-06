@@ -16,6 +16,8 @@ const LOCALE_LABELS = {
   en: "English",
   "zh-Hans": "简体中文",
   fr: "Français (fr)",
+  es: "Español (es)",
+  ko: "한국어 (ko)",
 };
 
 /** @param {string} code */
@@ -38,6 +40,8 @@ const LOCALE_BTN_COLORS = {
   ja: "#6b21a8",
   "zh-Hans": "#0f766e",
   fr: "#1e3a8a",
+  es: "#b45309",
+  ko: "#0369a1",
 };
 
 const COMMON_TOP_SECTIONS = [

@@ -25,7 +25,8 @@
       "name_zh": "风俗画",
       "nameen": "Genre Painting",
       "name_fr": "Peinture de genre",
-      "name_es": "Pintura costumbrista"
+      "name_es": "Pintura costumbrista",
+      "name_ko": "풍속화"
     },
     {
       "name": "中国絵画",
@@ -34,7 +35,8 @@
       "name_zh": "中国绘画",
       "nameen": "Chinese Painting",
       "name_fr": "Peinture chinoise",
-      "name_es": "Pintura china"
+      "name_es": "Pintura china",
+      "name_ko": "중국 회화"
     },
     {
       "name": "清明節",
@@ -43,7 +45,8 @@
       "name_zh": "清明节",
       "nameen": "Qingming Festival",
       "name_fr": "Fête de Qingming",
-      "name_es": "Festival Qingming"
+      "name_es": "Festival Qingming",
+      "name_ko": "청명절"
     }
   ],
   "kotobagaki": false,
@@ -397,5 +400,10 @@
   "sourceImage_fr": "Qingming Shanghe Tu (Musée du Palais, Pékin)",
   "sourceAuthor_fr": "Zhang Zeduan (1085–1145)",
   "title_es": "El festival Qingming junto al río (Qingming Shanghe Tu)",
-  "desc_es": "El rollo completo de El festival Qingming junto al río (Qingming Shanghe Tu) del pintor de la dinastía Song del Norte Zhang Zeduan (Museo del Palacio, Pekín). Experimenta la vida cotidiana en la capital Bianjing —desde los senderos primaverales de las afueras y los bulliciosos barcos de grano del río Bian hasta el espectacular Puente Arcoíris y las animadas calles urbanas— en un rollo horizontal de alta resolución."
+  "desc_es": "El rollo completo de El festival Qingming junto al río (Qingming Shanghe Tu) del pintor de la dinastía Song del Norte Zhang Zeduan (Museo del Palacio, Pekín). Experimenta la vida cotidiana en la capital Bianjing —desde los senderos primaverales de las afueras y los bulliciosos barcos de grano del río Bian hasta el espectacular Puente Arcoíris y las animadas calles urbanas— en un rollo horizontal de alta resolución.",
+  "title_ko": "청명상하도 (장택단)",
+  "desc_ko": "북송의 화가 장택단이 그린 중국 회화사의 걸작 《청명상하도》(베이징 고궁박물원 소장) 전권입니다. 봄날 교외의 들길과 분주한 운하의 조운선, 무지개다리(홍교)와 활기 넘치는 수도 변경(카이펑)의 시가지 풍경을 고해상도 가로 스크롤로 감상하세요.",
+  "era_ko": "북송",
+  "type_ko": "그림 두루마리",
+  "author_ko": "장택단"
 }

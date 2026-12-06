@@ -12,7 +12,9 @@
     "desc_fr": "Le roi Édouard le Confesseur s'entretient avec Harold, comte de Wessex, à Westminster (scène I.). Harold chevauche vers Bosham accompagné de faucons et de chiens de chasse (scène 2.), prie à l'église, festoie dans sa demeure puis prend la mer à travers la Manche (scènes 3.–5.).",
     "title_fr": "Chapitre 1 : La cour du roi Édouard et le départ de Harold",
     "title_es": "Capítulo 1: La corte del rey Eduardo y la partida de Harold",
-    "desc_es": "El rey Eduardo el Confesor conversa con Harold, conde de Wessex, en Westminster (Panel I.). Harold cabalga hacia Bosham con halcones y perros de caza (Panel 2.), reza en la iglesia, celebra un banquete en su salón y zarpa a través del canal de la Mancha (Paneles 3.–5.)."
+    "desc_es": "El rey Eduardo el Confesor conversa con Harold, conde de Wessex, en Westminster (Panel I.). Harold cabalga hacia Bosham con halcones y perros de caza (Panel 2.), reza en la iglesia, celebra un banquete en su salón y zarpa a través del canal de la Mancha (Paneles 3.–5.).",
+    "title_ko": "제1장: 에드워드 왕의 궁정과 해럴드의 출발",
+    "desc_ko": "웨스트민스터에서 참회왕 에드워드가 웨식스 백작 해럴드와 대화하고(제1패널), 해럴드가 매와 사냥개를 이끌고 보샴으로 향해 교회에서 기도한 뒤 연회를 열고 해협을 건너 항해합니다(제2~5패널)."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "desc_fr": "Drossé par la tempête sur la côte du Ponthieu, Harold est capturé par le comte Guy (scènes 6.–7.) et conduit à Beaurain (scènes 8.–9.). Informé de sa détention, le duc Guillaume de Normandie dépêche des messagers pour exiger sa libération (scènes 10.–13.).",
     "title_fr": "Chapitre 2 : Débarquement dans le Ponthieu et capture par le comte Guy",
     "title_es": "Capítulo 2: Desembarco en Ponthieu y captura por el conde Guy",
-    "desc_es": "Desviado de su rumbo hasta la costa de Ponthieu, Harold es apresado por el conde Guy (Paneles 6.–7.) y conducido a Beaurain (Paneles 8.–9.). Informado de su captura, el duque Guillermo de Normandía envía mensajeros exigiendo la liberación de Harold (Paneles 10.–13.)."
+    "desc_es": "Desviado de su rumbo hasta la costa de Ponthieu, Harold es apresado por el conde Guy (Paneles 6.–7.) y conducido a Beaurain (Paneles 8.–9.). Informado de su captura, el duque Guillermo de Normandía envía mensajeros exigiendo la liberación de Harold (Paneles 10.–13.).",
+    "title_ko": "제2장: 퐁티외 표착과 기 백작의 억류",
+    "desc_ko": "항로를 벗어나 퐁티외 해안에 닿은 해럴드는 기 백작에게 붙잡혀 보랭으로 압송됩니다(제6~9패널). 소식을 들은 노르망디 공작 윌리엄은 사절을 보내 해럴드의 석방을 요구합니다(제10~13패널)."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "desc_fr": "Le comte Guy remet Harold au duc Guillaume à Eu (scène 14.), et Guillaume le conduit à son palais de Rouen (scène 15.), à côté d'une scène énigmatique mettant en présence un clerc et la noble dame Ælfgyva (scène 16.).",
     "title_fr": "Chapitre 3 : Rencontre avec le duc Guillaume et l'énigme d'Ælfgyva",
     "title_es": "Capítulo 3: Encuentro con el duque Guillermo y el misterio de Ælfgyva",
-    "desc_es": "El conde Guy entrega a Harold al duque Guillermo en Eu (Panel 14.), y Guillermo lo escolta hasta su palacio en Ruan (Panel 15.), junto a una enigmática escena en la que participan un clérigo y la dama noble Ælfgyva (Panel 16.)."
+    "desc_es": "El conde Guy entrega a Harold al duque Guillermo en Eu (Panel 14.), y Guillermo lo escolta hasta su palacio en Ruan (Panel 15.), junto a una enigmática escena en la que participan un clérigo y la dama noble Ælfgyva (Panel 16.).",
+    "title_ko": "제3장: 윌리엄 공작과의 대면과 엘프기바의 수수께끼",
+    "desc_ko": "기 백작이 외(Eu)에서 해럴드를 윌리엄 공작에게 인계하고(제14패널), 윌리엄은 그를 루앙 궁전으로 안내하며(제15패널) 성직자와 귀부인 엘프기바가 등장하는 수수께끼의 장면이 이어집니다(제16패널)."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "desc_fr": "Guillaume et Harold partent en campagne contre Conan II de Bretagne (scène 17.). Près du Mont-Saint-Michel, Harold sauve des soldats normands des sables mouvants du Couesnon (scène 18.). Après la prise de Dol, Rennes et Dinan (scènes 19.–21.), Guillaume remet des armes à Harold (scène 22.).",
     "title_fr": "Chapitre 4 : La campagne de Bretagne et l'adoubement de Harold",
     "title_es": "Capítulo 4: La campaña de Bretaña y la investidura de armas de Harold",
-    "desc_es": "Guillermo y Harold marchan contra Conan II de Bretaña (Panel 17.). Cerca del Monte Saint-Michel, Harold rescata a soldados normandos de las arenas movedizas del río Couesnon (Panel 18.). Tras tomar Dol, Rennes y Dinan (Paneles 19.–21.), Guillermo inviste de armas a Harold (Panel 22.)."
+    "desc_es": "Guillermo y Harold marchan contra Conan II de Bretaña (Panel 17.). Cerca del Monte Saint-Michel, Harold rescata a soldados normandos de las arenas movedizas del río Couesnon (Panel 18.). Tras tomar Dol, Rennes y Dinan (Paneles 19.–21.), Guillermo inviste de armas a Harold (Panel 22.).",
+    "title_ko": "제4장: 브르타뉴 원정과 해럴드의 기사 서임",
+    "desc_ko": "윌리엄과 해럴드가 브르타뉴의 코난 2세에 맞서 진군하며(제17패널), 몽생미셸 인근 쿠에농강의 유사에 빠진 병사들을 해럴드가 구출합니다(제18패널). 돌·렌·디낭을 공략한 뒤 윌리엄이 해럴드에게 무구를 수여합니다(제19~22패널)."
   },
   {
     "chapter": "5",
@@ -72,7 +80,9 @@
     "desc_fr": "Arrivé à Bayeux, Harold prête un serment solennel sur de saintes reliques devant le duc Guillaume (scène 23.), puis rembarque vers l'Angleterre et rend compte au roi Édouard (scènes 24.–25.).",
     "title_fr": "Chapitre 5 : Le serment sur les reliques à Bayeux et le retour en Angleterre",
     "title_es": "Capítulo 5: El juramento en Bayeux y el regreso a Inglaterra",
-    "desc_es": "Al llegar a Bayeux, Harold presta un solemne juramento sobre reliquias sagradas ante el duque Guillermo (Panel 23.), luego navega de regreso a Inglaterra e informa al rey Eduardo (Paneles 24.–25.)."
+    "desc_es": "Al llegar a Bayeux, Harold presta un solemne juramento sobre reliquias sagradas ante el duque Guillermo (Panel 23.), luego navega de regreso a Inglaterra e informa al rey Eduardo (Paneles 24.–25.).",
+    "title_ko": "제5장: 바이외의 맹세와 잉글랜드 귀환",
+    "desc_ko": "바이외에 도착한 해럴드가 윌리엄 공작 앞에서 성유물에 손을 얹고 엄숙한 맹세를 올린 뒤(제23패널), 잉글랜드로 귀항해 에드워드 왕에게 보고합니다(제24~25패널)."
   },
   {
     "chapter": "6",
@@ -87,7 +97,9 @@
     "desc_fr": "La dépouille du roi Édouard est portée à l'abbaye de Westminster (scène 26.), et Harold est couronné roi d'Angleterre (scènes 27.–30.). Bientôt la comète de Halley apparaît dans le ciel (scènes 31.–32.), et la nouvelle du couronnement de Harold parvient au duc Guillaume (scène 33.).",
     "title_fr": "Chapitre 6 : Mort du roi Édouard, couronnement de Harold et la comète",
     "title_es": "Capítulo 6: Muerte del rey Eduardo, coronación de Harold y el cometa",
-    "desc_es": "El cuerpo del rey Eduardo es llevado a la abadía de Westminster (Panel 26.), y Harold es coronado rey de Inglaterra (Paneles 27.–30.). Poco después aparece el cometa Halley en el cielo (Paneles 31.–32.), y la noticia de la coronación de Harold llega al duque Guillermo (Panel 33.)."
+    "desc_es": "El cuerpo del rey Eduardo es llevado a la abadía de Westminster (Panel 26.), y Harold es coronado rey de Inglaterra (Paneles 27.–30.). Poco después aparece el cometa Halley en el cielo (Paneles 31.–32.), y la noticia de la coronación de Harold llega al duque Guillermo (Panel 33.).",
+    "title_ko": "제6장: 에드워드 왕의 서거, 해럴드 즉위와 혜성",
+    "desc_ko": "에드워드 왕의 운구가 웨스트민스터 사원으로 옮겨지고(제26패널) 해럴드가 잉글랜드 왕으로 즉위합니다(제27~30패널). 곧 하늘에 핼리 혜성이 나타나고(제31~32패널) 해럴드 즉위 소식이 윌리엄에게 전해집니다(제33패널)."
   },
   {
     "chapter": "7",
@@ -102,7 +114,9 @@
     "desc_fr": "Le duc Guillaume ordonne la construction d'une flotte d'invasion ; les arbres sont abattus, les navires bâtis puis chargés d'armes et de vin (scènes 34.–36.), et l'armada traverse la Manche pour débarquer sans opposition à Pevensey (scènes 37.–39.).",
     "title_fr": "Chapitre 7 : Construction de la flotte normande et traversée de la Manche",
     "title_es": "Capítulo 7: Construcción de la flota normanda y cruce del canal",
-    "desc_es": "El duque Guillermo ordena construir una flota de invasión; se talan árboles, se edifican barcos y se cargan con armas y vino (Paneles 34.–36.), y la armada cruza el canal para desembarcar sin oposición en Pevensey (Paneles 37.–39.)."
+    "desc_es": "El duque Guillermo ordena construir una flota de invasión; se talan árboles, se edifican barcos y se cargan con armas y vino (Paneles 34.–36.), y la armada cruza el canal para desembarcar sin oposición en Pevensey (Paneles 37.–39.).",
+    "title_ko": "제7장: 노르만 함대 건조와 해협 도해",
+    "desc_ko": "윌리엄 공작의 명으로 침공 함대가 건조되어 나무를 베고 배를 지어 무기와 포도주를 실은 뒤(제34~36패널), 대함대가 해협을 건너 페번지에 무혈 상륙합니다(제37~39패널)."
   },
   {
     "chapter": "8",
@@ -117,7 +131,9 @@
     "desc_fr": "Débarqués en Angleterre, les Normands fourragent autour de Hastings, préparent le repas, tiennent un banquet (scènes 40.–42.), tiennent conseil et fortifient leur camp (scènes 43.–44.). Alerté par ses éclaireurs, Guillaume ordonne à ses chevaliers de s'armer et de marcher au combat (scènes 45.–50.).",
     "title_fr": "Chapitre 8 : Campement à Hastings et veille de la bataille",
     "title_es": "Capítulo 8: Campamento en Hastings y víspera de la batalla",
-    "desc_es": "Tras desembarcar en Inglaterra, los normandos forrajean alrededor de Hastings, cocinan, celebran un banquete (Paneles 40.–42.), deliberan y fortifican su campamento (Paneles 43.–44.). Al recibir informes de los exploradores, Guillermo ordena a sus caballeros armarse y avanzar (Paneles 45.–50.)."
+    "desc_es": "Tras desembarcar en Inglaterra, los normandos forrajean alrededor de Hastings, cocinan, celebran un banquete (Paneles 40.–42.), deliberan y fortifican su campamento (Paneles 43.–44.). Al recibir informes de los exploradores, Guillermo ordena a sus caballeros armarse y avanzar (Paneles 45.–50.).",
+    "title_ko": "제8장: 헤이스팅스 진영과 결전 전야",
+    "desc_ko": "잉글랜드에 상륙한 노르만군이 헤이스팅스 일대에서 식량을 조달해 연회를 열고(제40~42패널) 진지를 구축한 뒤(제43~44패널), 정찰 보고를 받은 윌리엄이 기사들에게 무장과 진격을 명합니다(제45~50패널)."
   },
   {
     "chapter": "9",
@@ -132,6 +148,8 @@
     "desc_fr": "La cavalerie normande charge le mur de boucliers et les frères de Harold tombent (scènes 51.–52.). L'évêque Odon et le duc Guillaume galvanisent leurs troupes (scènes 53.–54.) ; le roi Harold périt au combat (scènes 55.–56.) et l'armée anglaise rompt les rangs et prend la fuite (scènes 57.–58.).",
     "title_fr": "Chapitre 9 : La bataille de Hastings et la mort du roi Harold",
     "title_es": "Capítulo 9: La batalla de Hastings y la muerte del rey Harold",
-    "desc_es": "La caballería normanda carga contra el muro de escudos y caen los hermanos de Harold (Paneles 51.–52.). El obispo Odón y el duque Guillermo arengan a sus tropas (Paneles 53.–54.); el rey Harold cae en combate (Paneles 55.–56.), y el ejército inglés rompe filas y huye (Paneles 57.–58.)."
+    "desc_es": "La caballería normanda carga contra el muro de escudos y caen los hermanos de Harold (Paneles 51.–52.). El obispo Odón y el duque Guillermo arengan a sus tropas (Paneles 53.–54.); el rey Harold cae en combate (Paneles 55.–56.), y el ejército inglés rompe filas y huye (Paneles 57.–58.).",
+    "title_ko": "제9장: 헤이스팅스 전투와 해럴드 왕의 전사",
+    "desc_ko": "노르만 기병대가 방패벽을 돌파하며 해럴드의 형제들이 전사하고(제51~52패널), 오도 주교와 윌리엄 공작이 군사를 독려합니다(제53~54패널). 이윽고 해럴드 왕이 전사하면서(제55~56패널) 잉글랜드군이 패주합니다(제57~58패널)."
   }
 ]

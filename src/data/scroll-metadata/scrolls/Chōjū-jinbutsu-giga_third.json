@@ -23,7 +23,8 @@
       "name_zh": "戏画",
       "nameen": "Caricature",
       "name_fr": "Caricature",
-      "name_es": "Caricatura"
+      "name_es": "Caricatura",
+      "name_ko": "희화"
     },
     {
       "name": "動物",
@@ -32,7 +33,8 @@
       "name_zh": "动物",
       "nameen": "Animals",
       "name_fr": "Animaux",
-      "name_es": "Animales"
+      "name_es": "Animales",
+      "name_ko": "동물"
     },
     {
       "name": "鳥羽絵",
@@ -41,7 +43,8 @@
       "name_zh": "鸟羽绘",
       "nameen": "Toba-e",
       "name_fr": "Toba-e",
-      "name_es": "Toba-e"
+      "name_es": "Toba-e",
+      "name_ko": "도바에(풍자화)"
     },
     {
       "name": "遊戯",
@@ -50,7 +53,8 @@
       "name_zh": "游艺",
       "nameen": "Games & Play",
       "name_fr": "Jeux et divertissements",
-      "name_es": "Juegos y pasatiempos"
+      "name_es": "Juegos y pasatiempos",
+      "name_ko": "유희·놀이"
     },
     {
       "name": "年中行事",
@@ -59,7 +63,8 @@
       "name_zh": "年中行事",
       "nameen": "Annual Events",
       "name_fr": "Cérémonies annuelles",
-      "name_es": "Ceremonias anuales"
+      "name_es": "Ceremonias anuales",
+      "name_ko": "연중행사"
     },
     {
       "name": "仏教",
@@ -68,7 +73,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     }
   ],
   "kotobagaki": false,
@@ -396,5 +402,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
   "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 3 (Hei)",
-  "desc_es": "Réplica del tercer volumen de Chōjū-jinbutsu-giga (Chōjū-giga), datado entre los períodos Heian y Kamakura (siglos XII y XIII). Los seres humanos aparecen por primera vez en este volumen. La primera mitad («Caricaturas de personas») retrata con vivacidad a gente común jugando al sugoroku, compitiendo con gestos oculares y otros pasatiempos humorísticos. La segunda mitad muestra a ranas, monos y otros animales disfrutando de carreras de caballos y kemari, retomando el espíritu del primer volumen. Se ha señalado que ambas mitades fueron pintadas originalmente en el anverso y reverso de un mismo papel (ryōgami) y podrían pertenecer a épocas y artistas distintos."
+  "desc_es": "Réplica del tercer volumen de Chōjū-jinbutsu-giga (Chōjū-giga), datado entre los períodos Heian y Kamakura (siglos XII y XIII). Los seres humanos aparecen por primera vez en este volumen. La primera mitad («Caricaturas de personas») retrata con vivacidad a gente común jugando al sugoroku, compitiendo con gestos oculares y otros pasatiempos humorísticos. La segunda mitad muestra a ranas, monos y otros animales disfrutando de carreras de caballos y kemari, retomando el espíritu del primer volumen. Se ha señalado que ambas mitades fueron pintadas originalmente en el anverso y reverso de un mismo papel (ryōgami) y podrían pertenecer a épocas y artistas distintos.",
+  "title_ko": "조수인물희화 병권",
+  "desc_ko": "헤이안~가마쿠라 시대(12~13세기) 조수인물희화 병권의 모사본입니다. 이 권에서 처음으로 인간이 등장하며, 전반부에서는 쌍륙(스고로쿠)과 눈싸움 등을 즐기는 서민들의 모습을, 후반부에서는 경마와 축국(게마리)을 즐기는 동물들의 모습을 유쾌하게 그려냈습니다.",
+  "era_ko": "헤이안 시대",
+  "type_ko": "그림 두루마리"
 }

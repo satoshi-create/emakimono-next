@@ -23,7 +23,8 @@
       "name_zh": "戏画",
       "nameen": "Caricature",
       "name_fr": "Caricature",
-      "name_es": "Caricatura"
+      "name_es": "Caricatura",
+      "name_ko": "희화"
     },
     {
       "name": "遊戯",
@@ -32,7 +33,8 @@
       "name_zh": "游艺",
       "nameen": "Games & Play",
       "name_fr": "Jeux et divertissements",
-      "name_es": "Juegos y pasatiempos"
+      "name_es": "Juegos y pasatiempos",
+      "name_ko": "유희·놀이"
     },
     {
       "name": "鳥羽絵",
@@ -41,7 +43,8 @@
       "name_zh": "鸟羽绘",
       "nameen": "Toba-e",
       "name_fr": "Toba-e",
-      "name_es": "Toba-e"
+      "name_es": "Toba-e",
+      "name_ko": "도바에(풍자화)"
     },
     {
       "name": "仏教",
@@ -50,7 +53,8 @@
       "name_zh": "佛教",
       "nameen": "Buddhism",
       "name_fr": "Bouddhisme",
-      "name_es": "Budismo"
+      "name_es": "Budismo",
+      "name_ko": "불교"
     }
   ],
   "kotobagaki": false,
@@ -323,5 +327,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
   "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 4 (Tei)",
-  "desc_es": "Cuarto volumen (Tei) de Chōjū-jinbutsu-giga: seis capítulos centrados en figuras humanas —contiendas místicas entre monjes, la huida de los enanos y ritos conmemorativos— en un rollo horizontal de alta resolución con comentarios y zoom."
+  "desc_es": "Cuarto volumen (Tei) de Chōjū-jinbutsu-giga: seis capítulos centrados en figuras humanas —contiendas místicas entre monjes, la huida de los enanos y ritos conmemorativos— en un rollo horizontal de alta resolución con comentarios y zoom.",
+  "title_ko": "조수인물희화 정권",
+  "desc_ko": "조수인물희화 제4권(정권)입니다. 승려들의 신통력 대결, 난쟁이의 도주, 법회 의식 등 인간을 중심으로 한 여섯 장면을 고해상도 가로 스크롤과 해설, 확대 기능으로 감상할 수 있습니다.",
+  "era_ko": "가마쿠라 시대",
+  "type_ko": "그림 두루마리"
 }

@@ -22,19 +22,28 @@
       "name": "地獄",
       "id": "jigoku",
       "slug": "jigoku",
-      "name_zh": "地狱"
+      "name_zh": "地狱",
+      "nameen": "Hell (Jigoku)",
+      "name_fr": "Enfer (Jigoku)",
+      "name_es": "Infierno (Jigoku)"
     },
     {
       "name": "地獄草紙",
       "id": "jigokusoushi",
       "slug": "jigokusoushi",
-      "name_zh": "地狱草纸"
+      "name_zh": "地狱草纸",
+      "nameen": "Hell Scrolls (Jigokusōshi)",
+      "name_fr": "Rouleaux des enfers (Jigokusōshi)",
+      "name_es": "Rollos de los infiernos (Jigokusōshi)"
     },
     {
       "name": "仏教美術",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": true,
@@ -138,5 +147,7 @@
   "desc_fr": "Version d'Anjū-in du Jigoku-zōshi (Rouleau des Enfers), conservée au Musée national de Tokyo, illustrant les impitoyables supplices des différents compartiments de l'Enfer des Hurlements (Kyōkan Jigoku).",
   "era_fr": "Heian",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Jigoku-zōshi (ColBase)"
+  "sourceImage_fr": "Jigoku-zōshi (ColBase)",
+  "title_es": "Jigoku-zōshi (Rollo de los Infiernos, versión Anjū-in)",
+  "desc_es": "Versión Anjū-in del Jigoku-zōshi (Rollo de los Infiernos), conservada en el Museo Nacional de Tokio."
 }

@@ -22,31 +22,46 @@
       "name": "戯画",
       "id": "caricature",
       "slug": "caricature",
-      "name_zh": "戏画"
+      "name_zh": "戏画",
+      "nameen": "Caricature",
+      "name_fr": "Caricature",
+      "name_es": "Caricatura"
     },
     {
       "name": "動物",
       "id": "animal",
       "slug": "animal",
-      "name_zh": "动物"
+      "name_zh": "动物",
+      "nameen": "Animals",
+      "name_fr": "Animaux",
+      "name_es": "Animales"
     },
     {
       "name": "鳥羽絵",
       "id": "tobae",
       "slug": "tobae",
-      "name_zh": "鸟羽绘"
+      "name_zh": "鸟羽绘",
+      "nameen": "Toba-e",
+      "name_fr": "Toba-e",
+      "name_es": "Toba-e"
     },
     {
       "name": "年中行事",
       "id": "annualevent",
       "slug": "annualevent",
-      "name_zh": "年中行事"
+      "name_zh": "年中行事",
+      "nameen": "Annual Events",
+      "name_fr": "Cérémonies annuelles",
+      "name_es": "Ceremonias anuales"
     },
     {
       "name": "仏教",
       "id": "buddhism",
       "slug": "buddhism",
-      "name_zh": "佛教"
+      "name_zh": "佛教",
+      "nameen": "Buddhism",
+      "name_fr": "Bouddhisme",
+      "name_es": "Budismo"
     }
   ],
   "kotobagaki": false,
@@ -337,5 +352,7 @@
   "author_fr": "Toba Sōjō Kakuyū (attribué)",
   "era_fr": "Heian",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)"
+  "sourceImage_fr": "Chōjū-jinbutsu-giga, copie (ColBase)",
+  "title_es": "Chōjū-jinbutsu-giga (Caricaturas de animales y personas), Vol. 1 (Kō)",
+  "desc_es": "Copia del primer volumen de Chōjū-jinbutsu-giga (Chōjū-giga) del período Heian (siglo XII). Además de la célebre pelea entre un mono y una rana y el combate de sumo entre un conejo y una rana, se representa con gran expresividad a animales practicando diversos juegos populares en la capital (Miyako) de la época, como el dengaku y el tiro con arco apostado. En las versiones posteriores y facsímiles aparecen juegos como carreras de caballos, sugoroku (juego de tablero tradicional japonés) y salto de altura, motivos distintos a los del rollo conservado actualmente, lo que sugiere que el rollo original era mucho más extenso."
 }

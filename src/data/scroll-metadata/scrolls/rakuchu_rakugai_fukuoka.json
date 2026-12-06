@@ -25,7 +25,8 @@
       "name_zh": "洛中洛外图",
       "nameen": "Rakuchū-Rakugai-zu",
       "name_fr": "Rakuchū-Rakugai-zu",
-      "name_es": "Rakuchū-Rakugai-zu"
+      "name_es": "Rakuchū-Rakugai-zu",
+      "name_ko": "낙중낙외도"
     },
     {
       "name": "狩野孝信",
@@ -34,7 +35,8 @@
       "name_zh": "狩野孝信",
       "nameen": "Kanō Takanobu",
       "name_fr": "Kanō Takanobu",
-      "name_es": "Kanō Takanobu"
+      "name_es": "Kanō Takanobu",
+      "name_ko": "가노 다카노부"
     },
     {
       "name": "京都",
@@ -43,7 +45,8 @@
       "name_zh": "京都",
       "nameen": "Kyoto",
       "name_fr": "Kyoto",
-      "name_es": "Kioto"
+      "name_es": "Kioto",
+      "name_ko": "교토"
     },
     {
       "name": "南蛮風俗",
@@ -52,7 +55,8 @@
       "name_zh": "南蛮风俗",
       "nameen": "Nanban Culture",
       "name_fr": "Culture Nanban",
-      "name_es": "Cultura Nanban"
+      "name_es": "Cultura Nanban",
+      "name_ko": "남만 풍속"
     }
   ],
   "kotobagaki": false,
@@ -102,7 +106,8 @@
           "nameen": "Kanjin-zumo Wrestling and Teahouse",
           "name_zh": "观神相扑和茶馆",
           "name_es": "Lucha de sumo benéfica (kanjin-zumō) y casa de té",
-          "name_fr": "Sumo de bienfaisance (kanjin-zumō) et maison de thé près du pont Gojō"
+          "name_fr": "Sumo de bienfaisance (kanjin-zumō) et maison de thé près du pont Gojō",
+          "name_ko": "권진 스모와 찻집"
         }
       ]
     },
@@ -141,7 +146,8 @@
           "nameen": "Gojo Bridge and Barber Shop",
           "name_zh": "五条桥和理发店",
           "name_es": "Puente Gojō y barbería",
-          "name_fr": "Grand pont de Gojō et échoppe de barbier à son extrémité ouest"
+          "name_fr": "Grand pont de Gojō et échoppe de barbier à son extrémité ouest",
+          "name_ko": "고조 다리와 이발소"
         },
         {
           "id": "kiyomizu-dera",
@@ -151,7 +157,8 @@
           "nameen": "Kiyomizu-dera Temple",
           "name_zh": "清水寺",
           "name_es": "Templo Kiyomizu-dera",
-          "name_fr": "Temple Kiyomizu-dera"
+          "name_fr": "Temple Kiyomizu-dera",
+          "name_ko": "기요미즈데라"
         },
         {
           "id": "teramachi-armor-shops",
@@ -161,7 +168,8 @@
           "nameen": "Sword Polisher and Armor Shop on Teramachi Street",
           "name_zh": "寺町街上的磨剑店和盔甲店",
           "name_es": "Pulidor de espadas y armería en la calle Teramachi",
-          "name_fr": "Polisseurs de sabres et armuriers de la rue Teramachi-dōri"
+          "name_fr": "Polisseurs de sabres et armuriers de la rue Teramachi-dōri",
+          "name_ko": "데라마치 거리의 칼 연마소와 갑옷 가게"
         }
       ]
     },
@@ -200,7 +208,8 @@
           "nameen": "Yasaka Shrine (Gion Shrine)",
           "name_zh": "八坂神社（只园神社）",
           "name_es": "Santuario Yasaka (Santuario de Gion)",
-          "name_fr": "Sanctuaire Yasaka (sanctuaire de Gion)"
+          "name_fr": "Sanctuaire Yasaka (sanctuaire de Gion)",
+          "name_ko": "야사카 신사 (기온샤)"
         }
       ]
     },
@@ -239,7 +248,8 @@
           "nameen": "Seigan-ji Temple",
           "name_zh": "青岩寺",
           "name_es": "Templo Seigan-ji",
-          "name_fr": "Temple Seigan-ji"
+          "name_fr": "Temple Seigan-ji",
+          "name_ko": "세이간지"
         },
         {
           "id": "nanban-oharame-monkey-trainer",
@@ -249,7 +259,8 @@
           "nameen": "Nanban Visitors, Oharame, and Monkey Trainer",
           "name_zh": "南蛮游客、大原目、驯猴师",
           "name_es": "Visitantes nanban, vendedoras oharame y domador de monos",
-          "name_fr": "Marchands européens (Nanban), femmes d'Ōhara et montreur de singe"
+          "name_fr": "Marchands européens (Nanban), femmes d'Ōhara et montreur de singe",
+          "name_ko": "남만인과 오하라메, 원숭이 조련사"
         }
       ]
     },
@@ -288,7 +299,8 @@
           "nameen": "Artisan Shops and Townspeople",
           "name_zh": "工匠商店和城镇居民",
           "name_es": "Talleres artesanales y habitantes de la ciudad",
-          "name_fr": "Boutiques d'artisans et animation des citadins (machishū)"
+          "name_fr": "Boutiques d'artisans et animation des citadins (machishū)",
+          "name_ko": "장인 공방과 거리 사람들"
         }
       ]
     },
@@ -327,7 +339,8 @@
           "nameen": "Cherry Blossom Viewing at the Imperial Palace (Shishinden)",
           "name_zh": "皇居（紫心殿）赏花",
           "name_es": "Contemplación de cerezos en flor en el Palacio Imperial (Shishinden)",
-          "name_fr": "Contemplation raffinée des cerisiers en fleurs au pavillon Shishinden du Palais impérial"
+          "name_fr": "Contemplation raffinée des cerisiers en fleurs au pavillon Shishinden du Palais impérial",
+          "name_ko": "교토 어소 시신덴의 벚꽃놀이"
         }
       ]
     },
@@ -358,5 +371,9 @@
   "type_fr": "Byōbu",
   "sourceImage_fr": "Paravents Rakuchū-rakugai-zu (version de Fukuoka)",
   "title_es": "Biombos Rakuchū-rakugai-zu (Escenas dentro y fuera de la capital, versión Fukuoka)",
-  "desc_es": "Par de biombos de seis hojas (Bien Cultural Importante, anteriormente en la colección de la familia Kuroda) que retrata el paisaje urbano y los alrededores de Kioto desde el período Momoyama hasta principios del período Edo (alrededor de mediados de la era Keichō), atribuido a Kanō Takanobu. El biombo derecho captura el puente Gojō, la calle Teramachi, Kiyomizu-dera y el santuario de Gion, mientras que el biombo izquierdo abarca la calle Muromachi, el templo Seigan-ji y el Palacio Imperial de Kioto. Destaca por sus animadas escenas costumbristas de habitantes, comerciantes y visitantes nanban (portugueses y africanos)."
+  "desc_es": "Par de biombos de seis hojas (Bien Cultural Importante, anteriormente en la colección de la familia Kuroda) que retrata el paisaje urbano y los alrededores de Kioto desde el período Momoyama hasta principios del período Edo (alrededor de mediados de la era Keichō), atribuido a Kanō Takanobu. El biombo derecho captura el puente Gojō, la calle Teramachi, Kiyomizu-dera y el santuario de Gion, mientras que el biombo izquierdo abarca la calle Muromachi, el templo Seigan-ji y el Palacio Imperial de Kioto. Destaca por sus animadas escenas costumbristas de habitantes, comerciantes y visitantes nanban (portugueses y africanos).",
+  "title_ko": "중요문화재 낙중낙외도 병풍 (후쿠오카시박물관본)",
+  "desc_ko": "모모야마~에도 초기의 교토 시가지와 교외 풍속을 그린 6곡 1쌍 병풍화(전 가노 다카노부 필)입니다. 고조 다리와 기요미즈데라, 기온샤, 교토 어소의 벚꽃놀이 풍경과 상인·남만인(포르투갈인)들의 활기찬 일상을 생생하게 담아냈습니다.",
+  "era_ko": "에도 시대",
+  "type_ko": "병풍화"
 }

@@ -12,7 +12,9 @@
     "title_fr": "L'avant-garde crépusculaire et le début de la parade",
     "desc_fr": "Au-delà du frontispice rehaussé de poudre d'or s'ouvre la marche nocturne. Un esprit flottant dans les airs avec un éventail et une silhouette portant un grand sac ouvrent la voie, suivis d'un spectre se maquillant derrière une tenture, d'un monstre tirant la langue, d'une bête couverte d'écailles et d'un ogre rouge armé d'une grande hache.",
     "title_es": "La vanguardia del anochecer",
-    "desc_es": "Tras el frontispicio salpicado de oro comienza la procesión nocturna. Un espíritu flotante con abanico y una figura que carga un gran saco abren paso, seguidos por un demonio maquillándose tras una cortina, un monstruo de lengua larga, una bestia escamosa y un ogro rojo armado con hacha."
+    "desc_es": "Tras el frontispicio salpicado de oro comienza la procesión nocturna. Un espíritu flotante con abanico y una figura que carga un gran saco abren paso, seguidos por un demonio maquillándose tras una cortina, un monstruo de lengua larga, una bestia escamosa y un ogro rojo armado con hacha.",
+    "title_ko": "황혼의 선봉 행렬",
+    "desc_ko": "금박이 뿌려진 표지를 지나 밤의 행렬이 시작됩니다. 부채를 든 부유령과 큰 자루를 멘 요괴가 앞장서고, 휘장 뒤에서 화장하는 도깨비와 긴 혀의 괴물, 도끼를 든 붉은 오니가 뒤따릅니다."
   },
   {
     "chapter": "2",
@@ -27,7 +29,9 @@
     "title_fr": "Rassemblement dans la brume et amplification du cortège",
     "desc_fr": "Parmi les pins et les rochers embrumés, des créatures étranges rejoignent tour à tour le cortège. Sous le regard d'un personnage coiffé d'un eboshi tenant un chasse-mouches (hossu), défilent un lièvre spectre en robe vermillon, un esprit à trois yeux et une silhouette monastique coiffée d'un chapeau tressé, accompagnés de tambours et de nuées sombres.",
     "title_es": "Reunión en la bruma",
-    "desc_es": "Entre pinos y rocas envueltos en niebla se congregan extrañas criaturas. Pasan monjes y figuras singulares —incluidos un demonio conejo con túnica roja y un espíritu de tres ojos— mientras tambores de mano y remolinos de nubes oscuras engrosan el cortejo."
+    "desc_es": "Entre pinos y rocas envueltos en niebla se congregan extrañas criaturas. Pasan monjes y figuras singulares —incluidos un demonio conejo con túnica roja y un espíritu de tres ojos— mientras tambores de mano y remolinos de nubes oscuras engrosan el cortejo.",
+    "title_ko": "안개 속에 모여드는 요괴들",
+    "desc_ko": "안개 낀 소나무와 바위 사이로 기괴한 존재들이 모여듭니다. 붉은 승복을 입은 토끼 요괴와 외눈·삼안 요괴가 지나가며 소고 소리와 소용돌이치는 검은 구름이 행렬을 키웁니다."
   },
   {
     "chapter": "3",
@@ -42,7 +46,9 @@
     "title_fr": "Métamorphose des objets et bacchanale des cent démons",
     "desc_fr": "Au son des flûtes et des cliquettes, la ronde effrénée des tsukumogami et des spectres atteint son apogée : équilibristes sur échasses, joueur de tambour à tête de radis blanc, esprit de lampadaire, rokurokubi au cou démesuré, femme spectre bicéphale, créatures jaillissant d'un coffre brisé et grenouilles brandissant des feuilles de lotus emplissent la scène.",
     "title_es": "Pandemónium de objetos encantados",
-    "desc_es": "Acompañada por flautas y platillos, la juerga de espíritus y objetos domésticos animados alcanza su apogeo. Figuras sobre zancos, un tamborilero con cabeza de rábano daikon, espíritus de candelabros, un rokurokubi y criaturas que brotan de un arcón roto llenan la escena junto a demonios con cabeza de caldera y ranas portando hojas de loto."
+    "desc_es": "Acompañada por flautas y platillos, la juerga de espíritus y objetos domésticos animados alcanza su apogeo. Figuras sobre zancos, un tamborilero con cabeza de rábano daikon, espíritus de candelabros, un rokurokubi y criaturas que brotan de un arcón roto llenan la escena junto a demonios con cabeza de caldera y ranas portando hojas de loto.",
+    "title_ko": "기물 요괴들의 대혼란",
+    "desc_ko": "피리와 제금 소리에 맞춰 요괴와 기물 정령들의 잔치가 절정에 이릅니다. 죽마를 탄 요괴, 무 머리 북치기, 촛대 요괴, 로쿠로쿠비와 궤짝에서 쏟아진 요괴들이 화면을 가득 채웁니다."
   },
   {
     "chapter": "4",
@@ -57,7 +63,9 @@
     "title_fr": "Présage de l'aube et procession rituelle",
     "desc_fr": "Un démon lisant un rouleau déployé, un ogre rouge portant un étendard aux cinq couleurs, un tengu ailé et un esprit vêtu de paille transportant un chaudron enflammé s'avancent. La danse désordonnée cède place à un défilé ordonné et rituel, annonçant la fin prochaine de la nuit.",
     "title_es": "Presagio del alba cercana",
-    "desc_es": "Un demonio leyendo un rollo, un oni rojo portando un estandarte de cinco colores, un tengu alado y un espíritu cubierto de paja cargando un caldero en llamas avanzan. La caótica algarabía da paso a una solemne procesión ceremonial al acercarse el amanecer."
+    "desc_es": "Un demonio leyendo un rollo, un oni rojo portando un estandarte de cinco colores, un tengu alado y un espíritu cubierto de paja cargando un caldero en llamas avanzan. La caótica algarabía da paso a una solemne procesión ceremonial al acercarse el amanecer.",
+    "title_ko": "동틀 녘의 징조",
+    "desc_ko": "두루마리를 읽는 도깨비, 오색 깃발을 든 붉은 오니, 날개 달린 텐구와 불타는 가마솥을 멘 도롱이 요괴가 나아가며, 새벽이 다가옴에 따라 난장판이 엄숙한 행렬로 바뀝니다."
   },
   {
     "chapter": "5",
@@ -72,6 +80,8 @@
     "title_fr": "Apparition du disque solaire et dispersion des spectres",
     "desc_fr": "Les spectres rassemblés autour d'un coffre tressé prennent la fuite en tous sens, surpris par le disque solaire vermeil qui s'élève à l'orient. La lumière du jour met un terme à la cavalcade nocturne, et le rouleau s'achève paisiblement sur son colophon et son sceau rouge.",
     "title_es": "Amanecer y disolución",
-    "desc_es": "Los espíritus que merodean cerca de un cofre trenzado se dispersan confusos al aparecer el sol carmesí de la mañana. Disipado por la luz del alba, el fantástico desfile nocturno se desvanece de nuevo en el silencio, concluyendo el rollo."
+    "desc_es": "Los espíritus que merodean cerca de un cofre trenzado se dispersan confusos al aparecer el sol carmesí de la mañana. Disipado por la luz del alba, el fantástico desfile nocturno se desvanece de nuevo en el silencio, concluyendo el rollo.",
+    "title_ko": "일출과 요괴들의 소멸",
+    "desc_ko": "고리짝 근처에 머물던 요괴들이 붉은 아침 해가 떠오르자 혼비백산하여 흩어집니다. 여명의 빛에 흩어진 환상적인 밤의 행렬이 정적 속으로 사라지며 두루마리가 마무리됩니다."
   }
 ]

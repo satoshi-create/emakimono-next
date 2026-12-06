@@ -32,7 +32,7 @@ const Keywords = ({ sectiontitle, sectiontitleen, path, allTags }) => {
           title={
             locale === "en"
               ? "View a list of keywords !!"
-              : locale === "es" ? "Ver todas las palabras clave" : locale === "fr" ? "Voir tous les mots-clés" : locale === "zh-Hans" ? "查看全部关键词" : locale === "ja" ? "キーワード一覧を見る" : "View all keywords"
+              : locale === "ko" ? "전체 키워드 보기" : locale === "es" ? "Ver todas las palabras clave" : locale === "fr" ? "Voir tous les mots-clés" : locale === "zh-Hans" ? "查看全部关键词" : locale === "ja" ? "キーワード一覧を見る" : "View all keywords"
           }
           path={path}
           style={"tag"}

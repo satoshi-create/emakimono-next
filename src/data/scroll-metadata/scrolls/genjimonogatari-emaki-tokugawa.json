@@ -25,7 +25,8 @@
       "name_zh": "源氏绘",
       "nameen": "Genji Paintings",
       "name_fr": "Peintures du Genji",
-      "name_es": "Pinturas de Genji"
+      "name_es": "Pinturas de Genji",
+      "name_ko": "겐지에(겐지모노가타리 그림)"
     },
     {
       "name": "源氏物語",
@@ -34,7 +35,8 @@
       "name_zh": "源氏物语",
       "nameen": "The Tale of Genji",
       "name_fr": "Le Dit du Genji",
-      "name_es": "La historia de Genji"
+      "name_es": "La historia de Genji",
+      "name_ko": "겐지모노가타리"
     }
   ],
   "kotobagaki": true,
@@ -427,5 +429,9 @@
   "type_fr": "Emaki",
   "sourceImage_fr": "Genji Monogatari Emaki (Musée d'art Tokugawa, Bibliothèque nationale de la Diète, etc. ; fragment Wakamurasaki : Musée national de Tokyo)",
   "title_es": "Genji Monogatari Emaki (Rollo ilustrado de La historia de Genji)",
-  "desc_es": "Explora las secciones conservadas del Tesoro Nacional Rollos Ilustrados de La historia de Genji. Incluye las pinturas y kotobagaki del Museo de Arte Tokugawa con archivos de imagen disponibles, además del fragmento Wakamurasaki del Museo Nacional de Tokio (Yomogifu, Sekiya, Kashiwagi I–II, Yokobue, Takekawa, Hashihime, Sawarabi, Yadorigi y Azumaya). No incluye Kashiwagi III."
+  "desc_es": "Explora las secciones conservadas del Tesoro Nacional Rollos Ilustrados de La historia de Genji. Incluye las pinturas y kotobagaki del Museo de Arte Tokugawa con archivos de imagen disponibles, además del fragmento Wakamurasaki del Museo Nacional de Tokio (Yomogifu, Sekiya, Kashiwagi I–II, Yokobue, Takekawa, Hashihime, Sawarabi, Yadorigi y Azumaya). No incluye Kashiwagi III.",
+  "title_ko": "국보 겐지모노가타리 에마키 (도쿠가와미술관·도쿄국립박물관)",
+  "desc_ko": "현존하는 국보 겐지모노가타리 에마키의 회화와 사서(코토바가키)를 수록했습니다. 도쿠가와미술관 소장 첩(요모기후, 세키야, 가시와기, 요코부에, 다케카와, 하시히메, 사와라비, 야도리기, 아즈마야)과 도쿄국립박물관 소장 와카무라사키 단간을 가로 스크롤로 감상할 수 있습니다.",
+  "era_ko": "헤이안 시대",
+  "type_ko": "그림 두루마리"
 }

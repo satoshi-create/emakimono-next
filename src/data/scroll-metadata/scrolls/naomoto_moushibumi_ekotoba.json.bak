@@ -22,25 +22,37 @@
       "name": "説話",
       "id": "story",
       "slug": "story",
-      "name_zh": "说话"
+      "name_zh": "说话",
+      "nameen": "Tales (Setsuwa)",
+      "name_fr": "Récits (Setsuwa)",
+      "name_es": "Relatos (Setsuwa)"
     },
     {
       "name": "火事",
       "id": "fire",
       "slug": "fire",
-      "name_zh": "火灾"
+      "name_zh": "火灾",
+      "nameen": "Fires & Firefighting",
+      "name_fr": "Incendies",
+      "name_es": "Incendios"
     },
     {
       "name": "市場",
       "id": "market",
       "slug": "market",
-      "name_zh": "市场"
+      "name_zh": "市场",
+      "nameen": "Markets",
+      "name_fr": "Marchés",
+      "name_es": "Mercados"
     },
     {
       "name": "申文",
       "id": "request",
       "slug": "request",
-      "name_zh": "申文"
+      "name_zh": "申文",
+      "nameen": "Petitions (Mōshibumi)",
+      "name_fr": "Requêtes (Mōshibumi)",
+      "name_es": "Peticiones (Mōshibumi)"
     }
   ],
   "kotobagaki": true,
@@ -254,5 +266,7 @@
   "desc_fr": "Emaki de l'époque de Kamakura consacré au lettré Tachibana no Naomoto, qui présente une requête écrite (mōshibumi) pour obtenir un poste cumulé au ministère des Affaires populaires. Irrité par la franchise de ses propos, l'empereur Murakami s'enquiert pourtant du sort de ce mémoire lors de l'incendie du palais impérial de l'ère Tentoku (960), au cours duquel le miroir sacré est miraculeusement retrouvé suspendu au cerisier Sakon-no-sakura du pavillon Shishinden. Images d'après l'exemplaire de la Bibliothèque nationale de la Diète.",
   "era_fr": "Kamakura",
   "type_fr": "Emaki",
-  "sourceImage_fr": "Naomoto Mōshibumi Ekotoba (Bibliothèque nationale de la Diète)"
+  "sourceImage_fr": "Naomoto Mōshibumi Ekotoba (Bibliothèque nationale de la Diète)",
+  "title_es": "Naomoto Mōshibumi Ekotoba (Historia ilustrada de la petición de Tachibana no Naomoto)",
+  "desc_es": "Rollo manuscrito del período Kamakura sobre Tachibana no Naomoto, un erudito que solicita un cargo simultáneo; el emperador Murakami se ofende por la redacción de su súplica, pero durante el incendio del palacio del año Tentoku 4 pregunta por dicha petición, mientras el espejo sagrado es hallado en el cerezo Sakon del Shishinden. Imágenes de la copia de la Biblioteca Nacional de la Dieta."
 }
