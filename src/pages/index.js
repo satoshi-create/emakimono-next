@@ -1,4 +1,6 @@
 import HomeGalleryLink from "@/components/home/HomeGalleryLink";
+import HomeHero from "@/components/home/HomeHero";
+import { getHomeHeroConfig, HERO_START_SCENE_BY_SLUG } from "@/data/homeHeroConfig";
 import HomeHubSection from "@/components/home/HomeHubSection";
 import HomeLatestScrolls, {
   getLatestScrollTitleens,
@@ -105,7 +107,7 @@ const buildHomeJsonLd = ({
   );
 };
 
-const Home = ({ popularEmakis = [], themeHubs = [] }) => {
+const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {} }) => {
   const { t: tCommon } = useTranslation("common");
   const { t: meta } = useLocaleMeta();
   const { locale, defaultLocale } = useRouter();
@@ -155,19 +157,7 @@ const Home = ({ popularEmakis = [], themeHubs = [] }) => {
         jsonLd={jsonLd}
       />
       <Header fixed={false} />
-      <section
-        className="section-grid section-padding"
-        style={{ paddingTop: "1.25rem", paddingBottom: "1rem" }}
-      >
-        <div className="hero">
-          <h1 className="heroTitle" style={{ marginBottom: "0.5rem" }}>
-            {tCommon("home.hero.title")}
-          </h1>
-          <p className="heroDesc" style={{ marginBottom: 0 }}>
-            {tCommon("home.hero.desc")}
-          </p>
-        </div>
-      </section>
+      <HomeHero emakis={removeNestedArrayObj} heroScenesBySlug={heroScenesBySlug} />
       <TopRanking bcg="var(--clr-surface)" emakis={popularEmakis} />
       <HomeLatestScrolls />
       <HomePublicBoards />
@@ -236,10 +226,29 @@ export const getStaticProps = async ({ locale }) => {
     };
   });
 
+  const heroCfg = getHomeHeroConfig(locale ?? "ja");
+  const heroScenesBySlug = {};
+  for (const slug of heroCfg.slugs || []) {
+    const found = emakisData.find((item) => item.titleen === slug);
+    if (found && Array.isArray(found.emakis)) {
+      heroScenesBySlug[slug] = {
+        readingDirection: found.readingDirection || "rtl",
+        scenes: (() => {
+          const valid = found.emakis.filter((s) => s && s.src).map((s) => s.src);
+          if (valid.length === 0) return [];
+          const start = Math.max(0, Math.min(HERO_START_SCENE_BY_SLUG[slug] ?? 0, valid.length - 1));
+          const rotated = [...valid.slice(start), ...valid.slice(0, start)];
+          return rotated.slice(0, 6);
+        })(),
+      };
+    }
+  }
+
   return {
     props: {
       popularEmakis,
       themeHubs,
+      heroScenesBySlug,
       ...(await serverSideTranslations(locale ?? "ja", ["common"])),
     },
     // /ranking と同様。人気枠を初回 HTML に載せ CLS を防ぐ
