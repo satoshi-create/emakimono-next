@@ -11,10 +11,39 @@ import styles from "@/styles/SceneCommentaryBar.module.css";
 import jaMessages from "../../../../messages/ja.json";
 import enMessages from "../../../../messages/en.json";
 
+const VIEWER_PANEL_LABELS = {
+  panelTab: {
+    ja: "場面の解説",
+    en: "Scene Commentary",
+    es: "Comentario de escena",
+    fr: "Commentaire de scène",
+    "zh-Hans": "场景解说",
+    ko: "장면 해설",
+  },
+  chapterTab: {
+    ja: "章の解説",
+    en: "Chapter Commentary",
+    es: "Comentario del capítulo",
+    fr: "Commentaire du chapitre",
+    "zh-Hans": "章节解说",
+    ko: "장 해설",
+  },
+  folkloreChip: {
+    ja: "絵引",
+    en: "Folklore Index",
+    es: "Índice folclórico",
+    fr: "Index folklorique",
+    "zh-Hans": "绘引",
+    ko: "그림 색인",
+  },
+};
+
 function viewerPanelLabel(key, locale) {
+  const mapped = VIEWER_PANEL_LABELS[key]?.[locale];
+  if (mapped) return mapped;
   const ns =
     (locale === "en" ? enMessages : jaMessages).viewerPanel ?? {};
-  return ns[key] ?? key;
+  return ns[key] ?? VIEWER_PANEL_LABELS[key]?.en ?? key;
 }
 
 function resolveActivePanel(panels, activeSliceNumber) {
@@ -180,9 +209,17 @@ export function EmakiModeTabs({
             }}
           >
             {mode === "tansaku" || mode === "sou"
-              ? locale === "en"
-                ? "Explore"
-                : "探索"
+              ? t(`viewer.textMode.${mode}`, {
+                  defaultValue:
+                    {
+                      ja: "探索",
+                      en: "Explore",
+                      es: "Explorar",
+                      fr: "Explorer",
+                      "zh-Hans": "探索",
+                      ko: "탐색",
+                    }[locale] || "Explore",
+                })
               : t(`viewer.textMode.${mode}`)}
           </button>
           {mode === "desc" &&

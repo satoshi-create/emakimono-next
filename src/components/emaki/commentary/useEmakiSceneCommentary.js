@@ -504,63 +504,44 @@ const kobunHtml =
   const emakiChapterTitle = () => {
     if (!current) return "";
     const panelsArg = data?.panels;
-    if (locale === "zh-Hans") {
-      return (
-        ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          "title_zh",
-          current.genji_chapter,
-          panelsArg
-        ) ||
-        ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          "titleen",
-          current.genji_chapter,
-          panelsArg
-        )
-      );
+    const fromTexts =
+      locale === "ja"
+        ? ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            "title",
+            current.genji_chapter,
+            panelsArg
+          )
+        : ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            locale === "en"
+              ? "titleen"
+              : locale === "zh-Hans"
+                ? "title_zh"
+                : `title_${locale}`,
+            current.genji_chapter,
+            panelsArg
+          ) ||
+          ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            "titleen",
+            current.genji_chapter,
+            panelsArg
+          );
+    if (fromTexts) return fromTexts;
+    if (locale === "ja") {
+      return String(current.chapter || "").trim();
     }
-    if (locale && locale !== "ja" && locale !== "en" && locale !== "zh-Hans") {
-      return (
-        ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          `title_${locale}`,
-          current.genji_chapter,
-          panelsArg
-        ) ||
-        ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          "titleen",
-          current.genji_chapter,
-          panelsArg
-        )
-      );
-    }
-    return locale === "en"
-      ? ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          "titleen",
-          current.genji_chapter,
-          panelsArg
-        )
-      : ChaptersTitle(
-          titleen,
-          title,
-          current.chapter,
-          "title",
-          current.genji_chapter,
-          panelsArg
-        );
+    const locKey = `chapter_${locale}`;
+    return String(
+      current[locKey] || current.chapteren || current.chapter || ""
+    ).trim();
   };
 
   return {

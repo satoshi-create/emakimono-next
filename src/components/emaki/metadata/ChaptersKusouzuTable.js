@@ -1,15 +1,22 @@
 import Title from "@/components/ui/Title";
 import AllKusouzuChapters from "@/data/scroll-texts/kusouzu-chapters";
 import styles from "@/styles/ChaptersTable.module.css";
+import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
 import { faCircle, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 const ChaptersKusouzuTable = ({
   sectiontitle,
   sectiontitleen,
   KusouzuArrObj,
 }) => {
+  const { t } = useTranslation("common");
+  const { locale } = useRouter();
+  const ja = isJa(locale);
+
   const chapterKusouzuMatching = (contentTitle, stageId) =>
     KusouzuArrObj.filter((item) => item.title === contentTitle).some((item) =>
       item.kusouzuslug?.some((slug) => slug.id === stageId)
@@ -25,14 +32,16 @@ const ChaptersKusouzuTable = ({
         </colgroup>
         <thead className={styles.thead}>
           <tr>
-            <th>相</th>
-            <th>タイトル</th>
-            <th>解説</th>
-            <th>現代文</th>
+            <th>{t("kusouzuHub.tableStage")}</th>
+            <th>{t("kusouzuHub.tableTitle")}</th>
+            <th>{t("kusouzuHub.tableDesc")}</th>
+            <th>{t("kusouzuHub.tableModern")}</th>
             {KusouzuArrObj.map((item, i) => {
               return (
                 <th key={i} className={styles.contents}>
-                  {item.title}
+                  {getLocalizedField(item, "title", locale) ||
+                    item.titleen ||
+                    item.title}
                 </th>
               );
             })}
@@ -44,32 +53,44 @@ const ChaptersKusouzuTable = ({
               stage_en,
               stage_ch,
               title,
+              titleen,
               ruby,
               slug,
               desc,
+              descen,
               gendaibun,
             } = item;
+            const displayTitle =
+              getLocalizedField(item, "title", locale) || titleen || title;
+            const displayDesc =
+              getLocalizedField(item, "desc", locale) || descen || desc;
             return (
               <tr key={i}>
-                <td className={styles.chapter}>第{stage_ch}相</td>
+                <td className={styles.chapter}>
+                  {t("kusouzuHub.tableStageLabel", { stage: stage_ch })}
+                </td>
                 <td>
-                  <ruby>
-                    {title} <rp>(</rp>
-                    <rt>{ruby}</rt>
-                    <rp>)</rp>
-                  </ruby>
+                  {ja ? (
+                    <ruby>
+                      {title} <rp>(</rp>
+                      <rt>{ruby}</rt>
+                      <rp>)</rp>
+                    </ruby>
+                  ) : (
+                    displayTitle
+                  )}
                 </td>
                 <td className={styles.summary}>
                   <p
                     dangerouslySetInnerHTML={{
-                      __html: desc,
+                      __html: displayDesc,
                     }}
                   ></p>
                 </td>
                 <td className={styles.gendaibun}>
                   <p
                     dangerouslySetInnerHTML={{
-                      __html: gendaibun,
+                      __html: ja ? gendaibun : "",
                     }}
                   ></p>
                 </td>

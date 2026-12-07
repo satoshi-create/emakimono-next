@@ -197,7 +197,6 @@ const ShareButtons = ({
   );
 
   const polaroidLabel = t("polaroid.title");
-  const isEnLocale = locale === "en";
   const polaroidBtnRef = useRef(null);
   const [showPolaroidTip, setShowPolaroidTip] = useState(false);
   const [polaroidTipPos, setPolaroidTipPos] = useState(null);
@@ -292,9 +291,14 @@ const ShareButtons = ({
               }}
             >
               <span>
-                {isEnLocale
-                  ? "📷 Clip this scene to a board!"
-                  : "📷 ここから場面を切り抜けます！"}
+                {{
+                  ja: "📷 ここから場面を切り抜けます！",
+                  en: "📷 Clip this scene to a board!",
+                  "zh-Hans": "📷 从这里裁剪场景到画板！",
+                  fr: "📷 Découpez cette scène sur un tableau !",
+                  es: "📷 ¡Recorta esta escena en un tablero!",
+                  ko: "📷 여기서 장면을 보드에 잘라 붙여요!",
+                }[locale] || "📷 Clip this scene to a board!"}
               </span>
               <button
                 type="button"

@@ -330,7 +330,10 @@
     "pageTitle": "Directorio de temas curados y centros",
     "pageDesc": "Explora temas curados y colecciones especiales de rollos ilustrados y biombos japoneses, desde Chōjū-jinbutsu-giga y Kusōzu hasta Hyakki y Rakuchū-rakugai.",
     "exploreTheme": "Explorar tema →",
-    "newBadge": "Nuevo"
+    "newBadge": "Nuevo",
+    "featuredPolaroids": "Polaroids destacadas ({{count}})",
+    "openBoard": "Abrir el tablero →",
+    "exploreScrolls": "Explorar los rollos"
   },
   "keywordList": {
     "pageTitle": "Lista de palabras clave",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "Ver el rollo representativo — Kusōzu-maki (Kamakura)",
     "stageViewIn": "Ver en {{scroll}}",
     "hubNudgeDesc": "Compara kusōzu de los períodos Kamakura, Edo y Meiji lado a lado",
-    "linkedPublicBoardsAria": "Tableros públicos vinculados a este centro"
+    "linkedPublicBoardsAria": "Tableros públicos vinculados a este centro",
+    "tableStage": "Fase",
+    "tableTitle": "Título",
+    "tableDesc": "Descripción",
+    "tableModern": "Japonés moderno",
+    "tableStageLabel": "Fase {{stage}}",
+    "editionKamakura": "Kamakura",
+    "editionEitaku": "Meiji · Eitaku",
+    "editionDanrin": "Edo · Danrin"
   },
   "choujuGigaHub": {
     "pagetitle": "Chōjū-jinbutsu-giga — Centro temático",
@@ -528,7 +539,13 @@
     "wingRight": "Biombo derecho (este)",
     "wingLeft": "Biombo izquierdo (oeste)",
     "presentLabel": "Representado en",
-    "absentLabel": "No representado"
+    "absentLabel": "No representado",
+    "compositionSectionTitle": "Linajes de composición",
+    "compositionSectionDesc": "La disposición del biombo cambia según la época y el mecenas: compare el emparejamiento espacial de las pantallas derecha (este) e izquierda (oeste).",
+    "keyMotifsSectionTitle": "Motivos clave entre obras",
+    "keyMotifsSectionDesc": "Compare cómo se representan monumentos, ríos y festivales icónicos de Kioto en los tres biombos.",
+    "sightseeingSectionTitle": "Mapa turístico de Kioto y rutas recomendadas",
+    "sightseeingSectionDesc": "Explore en el mapa de Kioto templos, ríos y calles representados en los biombos Rakuchū-rakugai-zu, y siga rutas a pie seleccionadas."
   },
   "discovery": {
     "sectionTitle": "Rollos destacados para contemplar",
@@ -1101,7 +1118,8 @@
     "next": "Siguiente",
     "pageStatus": "Página {{page}} de {{totalPages}} ({{total}} obras)",
     "format": "Formato",
-    "allFormats": "Todos los formatos"
+    "allFormats": "Todos los formatos",
+    "reset": "Restablecer"
   },
   "polaroidBoard": {
     "pageTitle": "Pizarra Polaroid de Emaki | Visor de Emakimono",
@@ -1218,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "Explora todos los rollos narrativos, biombos y tapices por formato o época."
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "El relato de Genji: 54 capítulos",
+    "filterChaptersWithScroll": "Capítulos con rollos ({{count}})",
+    "filterChaptersAll": "Todos los capítulos ({{count}})",
+    "noResult": "No hay capítulos que coincidan.",
+    "scrollAvailable": "{{count}} rollo(s)",
+    "scrollNone": "Sin rollo",
+    "linkLabel": "Ver el hub del Relato de Genji",
+    "chapterGuide": "Guía del capítulo",
+    "chapterGuideTitle": "Sinopsis completa y notas de este capítulo",
+    "linkDesc": "Explore los 54 capítulos y sus rollos ilustrados.",
+    "chapterNumber": "Capítulo {{chapter}}"
   }
 }

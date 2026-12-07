@@ -13,9 +13,31 @@ import {
   isCrossLinkableMaster,
 } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
 import { RAKUCHU_RAKUGAI_HUB_PATH } from "@/libs/constants/links";
-import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
+import {
+  getLocalizedField,
+  getLocalizedSpotName,
+} from "@/utils/emakiDisplayTitle";
 import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+
+const KNOWN_CATEGORY_LABELS = {
+  "場面の解説": {
+    ja: "場面の解説",
+    en: "Scene Commentary",
+    es: "Comentario de escena",
+    fr: "Commentaire de scène",
+    "zh-Hans": "场景解说",
+    ko: "장면 해설",
+  },
+  絵引: {
+    ja: "絵引",
+    en: "Folklore Index",
+    es: "Índice folclórico",
+    fr: "Index folklorique",
+    "zh-Hans": "绘引",
+    ko: "그림 색인",
+  },
+};
 
 /** @type {Record<string, Record<string, unknown>> | null} */
 let rakuchuHubMotifVisualsCache = null;
@@ -145,19 +167,24 @@ const stripHtml = (html) =>
  * ① 作品 JSON 固有フィールド → ② rakuchuMotifMaster
  * @param {Record<string, unknown> | null | undefined} spot
  * @param {(typeof import("@/data/rakuchu-rakugai/rakuchuMotifMaster").RAKUCHU_SPOT_MASTERS)[number] | null | undefined} master
- * @param {boolean} isEn
+ * @param {string} [locale]
  */
-function resolveByobuSpotCategoryLabel(spot, master, isEn) {
+function resolveByobuSpotCategoryLabel(spot, master, locale = "ja") {
   if (!spot) return null;
-  const fromSpot = isEn
-    ? spot.categoryen || spot.category
-    : spot.category || spot.categoryen;
-  if (fromSpot) return String(fromSpot);
+  const localizeKnown = (raw) => {
+    const key = String(raw || "").trim();
+    const mapped = KNOWN_CATEGORY_LABELS[key];
+    if (!mapped) return key;
+    return mapped[locale] || mapped.en || key;
+  };
+  const fromSpot = getLocalizedField(spot, "category", locale);
+  if (fromSpot) return localizeKnown(fromSpot);
   const rawCategory = master?.category || null;
   if (!rawCategory) return null;
-  return isEn
-    ? rawCategory
-    : BYOBU_CATEGORY_JA[rawCategory] || rawCategory;
+  if (locale === "ja") {
+    return localizeKnown(BYOBU_CATEGORY_JA[rawCategory] || rawCategory);
+  }
+  return localizeKnown(rawCategory);
 }
 
 /**
@@ -298,7 +325,7 @@ export function useByobuSpotCommentary({
     const categoryLabel = resolveByobuSpotCategoryLabel(
       spot,
       rakuchuSpotMaster,
-      isEn
+      locale
     );
     return {
       spotTitle,

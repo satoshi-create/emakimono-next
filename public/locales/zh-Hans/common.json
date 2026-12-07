@@ -330,7 +330,10 @@
     "pageTitle": "主题特集 hub 一览",
     "pageDesc": "从鸟兽人物戏画、九相图、百鬼夜行、洛中洛外图到源氏物语，在各主题特集页横向滚动比较、欣赏绘卷与屏风作品。",
     "exploreTheme": "查看专题 →",
-    "newBadge": "新作"
+    "newBadge": "新作",
+    "featuredPolaroids": "本主题精选宝丽来（{{count}}）",
+    "openBoard": "在白板中查看全部并添加 →",
+    "exploreScrolls": "观赏收录作品"
   },
   "keywordList": {
     "pageTitle": "关键词一览",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "观看代表作——九相图卷（镰仓）",
     "stageViewIn": "在 {{scroll}} 中观看本相",
     "hubNudgeDesc": "并排比较镰仓、江户、明治九相图",
-    "linkedPublicBoardsAria": "链至本专题的公开展板"
+    "linkedPublicBoardsAria": "链至本专题的公开展板",
+    "tableStage": "相",
+    "tableTitle": "标题",
+    "tableDesc": "解说",
+    "tableModern": "现代日语",
+    "tableStageLabel": "第{{stage}}相",
+    "editionKamakura": "镰仓·九相图卷",
+    "editionEitaku": "明治·小林永濯",
+    "editionDanrin": "江户·檀林皇后"
   },
   "choujuGigaHub": {
     "pagetitle": "鸟兽人物戏画专题",
@@ -528,7 +539,13 @@
     "wingRight": "右屏（东侧）",
     "wingLeft": "左屏（西侧）",
     "presentLabel": "出现于",
-    "absentLabel": "未描绘"
+    "absentLabel": "未描绘",
+    "compositionSectionTitle": "构图形式比较",
+    "compositionSectionDesc": "屏风整体构图随时代与委托背景而变。可比较右屏（东侧）与左屏（西侧）的主景对照。",
+    "keyMotifsSectionTitle": "主要母题比较",
+    "keyMotifsSectionDesc": "可用图像对比京都代表性名所、河川与祭礼在三个传本中的不同画法。",
+    "sightseeingSectionTitle": "京都观光地图与推荐路线",
+    "sightseeingSectionDesc": "可将洛中洛外图屏风中的寺社、河川与街市对照今日京都地图，并按主题漫步推荐路线。"
   },
   "discovery": {
     "sectionTitle": "值得观看的绘卷",
@@ -1101,7 +1118,8 @@
     "next": "下一页",
     "pageStatus": "第 {{page}} / {{totalPages}} 页（共 {{total}} 件）",
     "format": "形式",
-    "allFormats": "全部形式"
+    "allFormats": "全部形式",
+    "reset": "重置"
   },
   "polaroidBoard": {
     "pageTitle": "绘卷拍立得白板 | 绘卷物浏览器",
@@ -1143,7 +1161,7 @@
     "versePlaceholder": "为主题题写一句感言或短诗...",
     "notePlaceholder": "写下简短备注或观赏笔记...",
     "anonymousAuthor": "匿名观赏者",
-    "jumpToScene": "前往原绘卷・位置 →",
+    "jumpToScene": "跳转到原绘卷场景 →",
     "completed": "✓ 已完成",
     "countProgress": "{{current}}/{{target}}张",
     "countItems": "{{count}}条",
@@ -1218,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "按形式或时代筛选浏览所有绘卷、屏风、长卷与叙事挂毯作品。"
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "源氏物语 五十四帖",
+    "filterChaptersWithScroll": "仅含绘卷的帖（{{count}}）",
+    "filterChaptersAll": "全部（{{count}}帖）",
+    "noResult": "没有符合条件的帖。",
+    "scrollAvailable": "绘卷 {{count}} 件",
+    "scrollNone": "无绘卷",
+    "linkLabel": "查看源氏物语 54帖主题页",
+    "chapterGuide": "帖指南",
+    "chapterGuideTitle": "本帖全文概要与解说",
+    "linkDesc": "可横断浏览源氏物语五十四帖及其绘卷。",
+    "chapterNumber": "第{{chapter}}帖"
   }
 }

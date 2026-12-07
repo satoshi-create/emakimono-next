@@ -6,6 +6,7 @@ import { useTranslation } from "next-i18next";
 import Title from "@/components/ui/Title";
 import styles from "@/styles/GenjiHub.module.css";
 import { pureImageUrl } from "@/utils/buildGenjiHubData";
+import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
 
 const filterBtnBase = {
   fontFamily: "var(--font-ui)",
@@ -21,7 +22,7 @@ const filterBtnBase = {
 export default function GenjiChaptersSection({ chapters = [] }) {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
-  const isEn = locale === "en";
+  const ja = isJa(locale);
   const [onlyWithScroll, setOnlyWithScroll] = useState(true);
   const scrollChaptersCount = chapters.filter((c) => c.hasScroll).length;
   const visibleChapters = onlyWithScroll
@@ -30,17 +31,7 @@ export default function GenjiChaptersSection({ chapters = [] }) {
 
   return (
     <section className={`section-grid section-padding ${styles.chapterSection}`}>
-      <Title
-        sectiontitle={
-          isEn
-            ? t("genjiHub.chapterSectionTitleEn", {
-                defaultValue: "The Tale of Genji: 54 Chapters",
-              })
-            : t("genjiHub.chapterSectionTitle", {
-                defaultValue: "源氏物語 五十四帖",
-              })
-        }
-      />
+      <Title sectiontitle={t("genjiHub.chapterSectionTitle")} />
       <div
         style={{
           display: "flex",
@@ -66,9 +57,6 @@ export default function GenjiChaptersSection({ chapters = [] }) {
         >
           {t("genjiHub.filterChaptersWithScroll", {
             count: scrollChaptersCount,
-            defaultValue: isEn
-              ? `Chapters with scrolls (${scrollChaptersCount})`
-              : `絵巻のある帖のみ（${scrollChaptersCount}）`,
           })}
         </button>
         <button
@@ -88,25 +76,27 @@ export default function GenjiChaptersSection({ chapters = [] }) {
         >
           {t("genjiHub.filterChaptersAll", {
             count: chapters.length,
-            defaultValue: isEn
-              ? `All chapters (${chapters.length})`
-              : `すべて（${chapters.length}帖）`,
           })}
         </button>
       </div>
       {visibleChapters.length === 0 ? (
-        <p className={styles.chapterEmpty}>
-          {t("genjiHub.noResult", {
-            defaultValue: isEn
-              ? "No chapters match your search."
-              : "該当する帖がありません。",
-          })}
-        </p>
+        <p className={styles.chapterEmpty}>{t("genjiHub.noResult")}</p>
       ) : (
         <ul className={styles.chapterGrid}>
           {visibleChapters.map((chapter) => {
             const thumbSrc =
               pureImageUrl(chapter.thumbnailUrl) || pureImageUrl(chapter.thumb);
+            const displayTitle =
+              getLocalizedField(chapter, "title", locale) ||
+              chapter.titleen ||
+              chapter.title;
+            const displayDesc =
+              (ja ? chapter.summary : null) ||
+              getLocalizedField(chapter, "desc", locale) ||
+              chapter.descen ||
+              chapter.summary ||
+              "";
+            const chapterNum = ja ? chapter.chapter_ch : chapter.chapter_en;
             return (
               <li key={chapter.slug}>
                 <Link href={`/genji/${chapter.slug}`}>
@@ -116,7 +106,7 @@ export default function GenjiChaptersSection({ chapters = [] }) {
                         <Image
                           className={styles.chapterThumb}
                           src={thumbSrc}
-                          alt={isEn ? chapter.titleen : chapter.title}
+                          alt={displayTitle}
                           layout="fill"
                           sizes="(max-width: 768px) 100vw, 25vw"
                         />
@@ -125,20 +115,18 @@ export default function GenjiChaptersSection({ chapters = [] }) {
                     <span className={styles.chapterCardBody}>
                       <span
                         className={`${styles.chapterNumberBadge} ${
-                          isEn ? styles.chapterNumberBadgeEn : ""
+                          ja ? "" : styles.chapterNumberBadgeEn
                         }`}
                       >
-                        {isEn
-                          ? `Chapter ${chapter.chapter_en}`
-                          : `第${chapter.chapter_ch}帖`}
+                        {t("genjiHub.chapterNumber", { chapter: chapterNum })}
                       </span>
-                      <h2 className={styles.chapterTitle}>
-                        {isEn ? chapter.titleen : chapter.title}
-                      </h2>
-                      <span className={styles.chapterRuby}>{chapter.ruby}</span>
-                      <span className={styles.chapterDesc}>
-                        {(isEn ? chapter.descen : chapter.summary) ?? ""}
-                      </span>
+                      <h2 className={styles.chapterTitle}>{displayTitle}</h2>
+                      {ja && (
+                        <span className={styles.chapterRuby}>
+                          {chapter.ruby}
+                        </span>
+                      )}
+                      <span className={styles.chapterDesc}>{displayDesc}</span>
                       <span
                         className={
                           chapter.hasScroll
@@ -148,13 +136,9 @@ export default function GenjiChaptersSection({ chapters = [] }) {
                       >
                         {chapter.hasScroll
                           ? t("genjiHub.scrollAvailable", {
-                              defaultValue: isEn
-                                ? `${chapter.scrollTitleens.length} scroll(s)`
-                                : `絵巻 ${chapter.scrollTitleens.length} 件`,
+                              count: chapter.scrollTitleens.length,
                             })
-                          : t("genjiHub.scrollNone", {
-                              defaultValue: isEn ? "No scroll" : "絵巻なし",
-                            })}
+                          : t("genjiHub.scrollNone")}
                       </span>
                     </span>
                   </a>

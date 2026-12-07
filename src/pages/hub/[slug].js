@@ -58,9 +58,6 @@ function buildDynamicHubJsonLd({
   const pageTitle = resolveHubTitle(hub, locale);
   const pageDesc = resolveHubDescription(hub, locale);
   const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
-  const isEn = locale === "en";
-  const isZh = locale === "zh-Hans";
-  const isFr = locale === "fr";
 
   const itemListElement = items
     .filter((item) => item.titleen)
@@ -126,9 +123,6 @@ export default function DynamicHubPage({
   const { t } = useTranslation("common");
   const { locale, defaultLocale, query } = useRouter();
   const { t: meta } = useLocaleMeta();
-  const isEn = locale === "en";
-  const isZh = locale === "zh-Hans";
-  const isFr = locale === "fr";
   const [linkedBoard, setLinkedBoard] = useState(null);
   const [relatedBoards, setRelatedBoards] = useState([]);
 
@@ -214,9 +208,9 @@ export default function DynamicHubPage({
             }}
           >
             <h2 style={{ margin: 0, fontSize: "1.2rem", fontWeight: 700 }}>
-              {isEn
-                ? `Featured Polaroids (${linkedPolaroidItems.length})`
-                : `このテーマの切り抜きポラロイド（${linkedPolaroidItems.length}枚）`}
+              {t("hubIndex.featuredPolaroids", {
+                count: linkedPolaroidItems.length,
+              })}
             </h2>
             <Link
               href={`/board?room=${encodeURIComponent(hub.linkedBoardId)}`}
@@ -224,7 +218,7 @@ export default function DynamicHubPage({
               passHref
             >
               <a style={{ fontSize: 13, fontWeight: 700, color: "#b45309" }}>
-                {isEn ? "Open Board →" : "ボードで全件見る・追加する →"}
+                {t("hubIndex.openBoard")}
               </a>
             </Link>
           </div>
@@ -269,7 +263,9 @@ export default function DynamicHubPage({
                   <div
                     style={{ fontSize: 11.5, color: "#6b7280", marginTop: 2 }}
                   >
-                    {isEn ? p.displayTitle : `『${p.displayTitle}』`}
+                    {locale === "ja"
+                      ? `『${p.displayTitle}』`
+                      : p.displayTitle}
                   </div>
                 )}
                 {(p.message || p.memo) && (
@@ -618,9 +614,7 @@ export default function DynamicHubPage({
           }}
         >
           <Title
-            sectiontitle={
-              locale === "en" ? "Composition Lineages" : "構図形式の比較"
-            }
+            sectiontitle={t("rakuchuRakugaiHub.compositionSectionTitle")}
           />
           <p
             className={choujuStyles.introLead}
@@ -631,9 +625,7 @@ export default function DynamicHubPage({
               lineHeight: 1.85,
             }}
           >
-            {locale === "en"
-              ? "Screen layout shifts by period and patron: compare the spatial pairing of the Right (East) and Left (West) screens."
-              : "時代や発注背景によって屏風全体の構図形式が異なります。右隻（東側）と左隻（西側）の主役の対比を比較できます。"}
+            {t("rakuchuRakugaiHub.compositionSectionDesc")}
           </p>
           <RakuchuCompositionSection
             motifVisuals={builtinHubData.motifVisuals}
@@ -649,9 +641,7 @@ export default function DynamicHubPage({
         className={`section-grid section-padding ${choujuStyles.scrollSection}`}
       >
         <Title
-          sectiontitle={
-            locale === "en" ? "Key Motifs Across Scrolls" : "主要モチーフの比較"
-          }
+          sectiontitle={t("rakuchuRakugaiHub.keyMotifsSectionTitle")}
         />
         <p
           className={choujuStyles.introLead}
@@ -662,9 +652,7 @@ export default function DynamicHubPage({
             lineHeight: 1.85,
           }}
         >
-          {locale === "en"
-            ? "Compare how iconic Kyoto landmarks, rivers, and festivals are depicted across the three screens."
-            : "京都を代表する名所・河川・祭礼が、3つの伝本それぞれにどのように描かれているかを図像で見比べられます。"}
+          {t("rakuchuRakugaiHub.keyMotifsSectionDesc")}
         </p>
         <RakuchuMotifSection
           motifVisuals={builtinHubData.motifVisuals}
@@ -678,11 +666,7 @@ export default function DynamicHubPage({
         className={`section-grid section-padding ${choujuStyles.scrollSection}`}
       >
         <Title
-          sectiontitle={
-            locale === "en"
-              ? "Kyoto Sightseeing Map & Recommended Routes"
-              : "京都観光マップ・おすすめルート"
-          }
+          sectiontitle={t("rakuchuRakugaiHub.sightseeingSectionTitle")}
         />
         <p
           className={choujuStyles.introLead}
@@ -693,9 +677,7 @@ export default function DynamicHubPage({
             lineHeight: 1.85,
           }}
         >
-          {locale === "en"
-            ? "Explore temples, rivers, and streets depicted in Rakuchu-Rakugai-zu screens on the map of Kyoto, and follow curated walking routes."
-            : "洛中洛外図屏風に描かれた寺社・河川・町並みを現在の京都地図と照らし合わせ、テーマ別の散策ルートを辿れます。"}
+          {t("rakuchuRakugaiHub.sightseeingSectionDesc")}
         </p>
         <RakuchuSightseeingMapSection locale={locale} />
       </section>
@@ -784,7 +766,7 @@ export default function DynamicHubPage({
       worksSection={{
         id: "works",
         emakis: items,
-        sectiontitle: locale === "en" ? "Explore the Scrolls" : "収録作品を鑑賞",
+        sectiontitle: t("hubIndex.exploreScrolls"),
         sectiontitleen: "Explore the Scrolls",
         columns: "three",
         needdesc: true,

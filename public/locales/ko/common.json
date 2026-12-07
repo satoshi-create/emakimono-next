@@ -330,7 +330,10 @@
     "pageTitle": "테마별 특집 & 허브 디렉토리",
     "pageDesc": "조수인물희화, 구상도, 백귀야행, 낙중낙외도 등 일본 그림 두루마리와 병풍화의 특별 컬렉션을 테마별로 탐색하세요.",
     "exploreTheme": "테마 탐색하기 →",
-    "newBadge": "신규"
+    "newBadge": "신규",
+    "featuredPolaroids": "이 테마의 폴라로이드 ({{count}})",
+    "openBoard": "보드에서 전체 보기·추가 →",
+    "exploreScrolls": "수록 작품 감상하기"
   },
   "keywordList": {
     "pageTitle": "키워드 목록",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "대표작 보기 — 구상도권(가마쿠라 시대)",
     "stageViewIn": "{{scroll}}에서 보기",
     "hubNudgeDesc": "가마쿠라·에도·메이지 시대의 구상도를 나란히 비교",
-    "linkedPublicBoardsAria": "이 허브와 연결된 공개 보드"
+    "linkedPublicBoardsAria": "이 허브와 연결된 공개 보드",
+    "tableStage": "상",
+    "tableTitle": "제목",
+    "tableDesc": "해설",
+    "tableModern": "현대어 역",
+    "tableStageLabel": "제{{stage}}상",
+    "editionKamakura": "가마쿠라·구상도권",
+    "editionEitaku": "메이지·고바야시 에이타쿠",
+    "editionDanrin": "에도·단린 황후"
   },
   "choujuGigaHub": {
     "pagetitle": "조수인물희화 — 특집 허브",
@@ -528,7 +539,13 @@
     "wingRight": "우척 (동쪽 화면)",
     "wingLeft": "좌척 (서쪽 화면)",
     "presentLabel": "수록됨",
-    "absentLabel": "미수록"
+    "absentLabel": "미수록",
+    "compositionSectionTitle": "구도 형식 비교",
+    "compositionSectionDesc": "시대와 발주 배경에 따라 병풍 전체의 구도 형식이 달라집니다. 우척(동쪽)과 좌척(서쪽)의 주역 대비를 비교할 수 있습니다.",
+    "keyMotifsSectionTitle": "주요 모티프 비교",
+    "keyMotifsSectionDesc": "교토를 대표하는 명소·하천·축제가 세 전본에 어떻게 그려졌는지 도상으로 비교할 수 있습니다.",
+    "sightseeingSectionTitle": "교토 관광 지도·추천 루트",
+    "sightseeingSectionDesc": "낙중낙외도 병풍에 그려진 사찰·하천·거리를 오늘날의 교토 지도와 맞춰 보며, 테마별 산책 루트를 따라갈 수 있습니다."
   },
   "discovery": {
     "sectionTitle": "추천 그림 두루마리",
@@ -1101,7 +1118,8 @@
     "next": "다음",
     "pageStatus": "{{totalPages}}페이지 중 {{page}}페이지 (총 {{total}}작품)",
     "format": "형식",
-    "allFormats": "모든 형식"
+    "allFormats": "모든 형식",
+    "reset": "초기화"
   },
   "polaroidBoard": {
     "pageTitle": "에마키 폴라로이드 화이트보드 | 에마키모노 뷰어",
@@ -1218,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "에마키, 병풍, 장권, 태피스트리 등 모든 소장 작품을 형식과 시대별로 감상하세요."
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "겐지 모노가타리 54첩",
+    "filterChaptersWithScroll": "두루마리가 있는 첩만 ({{count}})",
+    "filterChaptersAll": "전체 ({{count}}첩)",
+    "noResult": "해당하는 첩이 없습니다.",
+    "scrollAvailable": "두루마리 {{count}}건",
+    "scrollNone": "두루마리 없음",
+    "linkLabel": "겐지 모노가타리 54첩 허브 보기",
+    "chapterGuide": "첩 가이드",
+    "chapterGuideTitle": "이 첩의 전체 줄거리·해설",
+    "linkDesc": "겐지 모노가타리 54첩과 두루마리를 가로질러 감상할 수 있습니다.",
+    "chapterNumber": "제{{chapter}}첩"
   }
 }

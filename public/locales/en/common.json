@@ -330,7 +330,10 @@
     "pageTitle": "Curated Themes & Hub Directory",
     "pageDesc": "Explore curated themes and special collections of Japanese picture scrolls and folding screens—from Chōjū-jinbutsu-giga and Kusōzu to Hyakki and Rakuchū-rakugai.",
     "exploreTheme": "Explore theme →",
-    "newBadge": "New"
+    "newBadge": "New",
+    "featuredPolaroids": "Featured Polaroids ({{count}})",
+    "openBoard": "Open Board →",
+    "exploreScrolls": "Explore the Scrolls"
   },
   "keywordList": {
     "pageTitle": "Keyword list",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "View the representative scroll — Kusōzu-maki (Kamakura)",
     "stageViewIn": "View in {{scroll}}",
     "hubNudgeDesc": "Compare Kamakura, Edo, and Meiji kusōzu side by side",
-    "linkedPublicBoardsAria": "Public boards linked to this hub"
+    "linkedPublicBoardsAria": "Public boards linked to this hub",
+    "tableStage": "Stage",
+    "tableTitle": "Title",
+    "tableDesc": "Description",
+    "tableModern": "Modern Japanese",
+    "tableStageLabel": "Stage {{stage}}",
+    "editionKamakura": "Kamakura",
+    "editionEitaku": "Meiji · Eitaku",
+    "editionDanrin": "Edo · Danrin"
   },
   "choujuGigaHub": {
     "pagetitle": "Chōjū-jinbutsu-giga — Hub",
@@ -528,7 +539,13 @@
     "wingRight": "Right Screen (East)",
     "wingLeft": "Left Screen (West)",
     "presentLabel": "Depicted in",
-    "absentLabel": "Not depicted"
+    "absentLabel": "Not depicted",
+    "compositionSectionTitle": "Composition Lineages",
+    "compositionSectionDesc": "Screen layout shifts by period and patron: compare the spatial pairing of the Right (East) and Left (West) screens.",
+    "keyMotifsSectionTitle": "Key Motifs Across Scrolls",
+    "keyMotifsSectionDesc": "Compare how iconic Kyoto landmarks, rivers, and festivals are depicted across the three screens.",
+    "sightseeingSectionTitle": "Kyoto Sightseeing Map & Recommended Routes",
+    "sightseeingSectionDesc": "Explore temples, rivers, and streets depicted in Rakuchu-Rakugai-zu screens on the map of Kyoto, and follow curated walking routes."
   },
   "discovery": {
     "sectionTitle": "Featured scrolls to watch",
@@ -1219,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "Browse all picture scrolls, folding screens, handscrolls, and narrative tapestries by format or era."
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "The Tale of Genji: 54 Chapters",
+    "filterChaptersWithScroll": "Chapters with scrolls ({{count}})",
+    "filterChaptersAll": "All chapters ({{count}})",
+    "noResult": "No chapters match your search.",
+    "scrollAvailable": "{{count}} scroll(s)",
+    "scrollNone": "No scroll",
+    "linkLabel": "View the Tale of Genji hub",
+    "chapterGuide": "Chapter guide",
+    "chapterGuideTitle": "Full synopsis and notes for this chapter",
+    "linkDesc": "Browse all 54 chapters and their illustrated scrolls.",
+    "chapterNumber": "Chapter {{chapter}}"
   }
 }

@@ -330,7 +330,10 @@
     "pageTitle": "Répertoire des thèmes et hubs",
     "pageDesc": "Explorez des collections thématiques de rouleaux peints et de paravents japonais — du Chōjū-jinbutsu-giga et des Kusōzu aux Hyakki et Rakuchū-rakugai-zu.",
     "exploreTheme": "Explorer le thème →",
-    "newBadge": "Nouveau"
+    "newBadge": "Nouveau",
+    "featuredPolaroids": "Polaroids à la une ({{count}})",
+    "openBoard": "Ouvrir le tableau →",
+    "exploreScrolls": "Explorer les œuvres"
   },
   "keywordList": {
     "pageTitle": "Liste des mots-clés",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "Voir le rouleau de référence — Kusōzu-maki (Kamakura)",
     "stageViewIn": "Voir dans {{scroll}}",
     "hubNudgeDesc": "Comparez côte à côte les kusōzu des époques Kamakura, Edo et Meiji",
-    "linkedPublicBoardsAria": "Tableaux publics liés à ce hub"
+    "linkedPublicBoardsAria": "Tableaux publics liés à ce hub",
+    "tableStage": "Stade",
+    "tableTitle": "Titre",
+    "tableDesc": "Description",
+    "tableModern": "Japonais moderne",
+    "tableStageLabel": "Stade {{stage}}",
+    "editionKamakura": "Kamakura",
+    "editionEitaku": "Meiji · Eitaku",
+    "editionDanrin": "Edo · Danrin"
   },
   "choujuGigaHub": {
     "pagetitle": "Chōjū-jinbutsu-giga — Portail",
@@ -528,7 +539,13 @@
     "wingRight": "Paravent droit (Est)",
     "wingLeft": "Paravent gauche (Ouest)",
     "presentLabel": "Représenté dans",
-    "absentLabel": "Non représenté"
+    "absentLabel": "Non représenté",
+    "compositionSectionTitle": "Lignées de composition",
+    "compositionSectionDesc": "La composition du paravent varie selon l’époque et le commanditaire : comparez l’appariement spatial des écrans droit (est) et gauche (ouest).",
+    "keyMotifsSectionTitle": "Motifs clés à travers les œuvres",
+    "keyMotifsSectionDesc": "Comparez la représentation des lieux emblématiques, rivières et fêtes de Kyoto sur les trois paravents.",
+    "sightseeingSectionTitle": "Carte touristique de Kyoto et itinéraires recommandés",
+    "sightseeingSectionDesc": "Explorez sur la carte de Kyoto les temples, rivières et rues peints sur les paravents Rakuchū-rakugai-zu, et suivez des itinéraires de promenade."
   },
   "discovery": {
     "sectionTitle": "Rouleaux recommandés à découvrir",
@@ -1101,7 +1118,8 @@
     "next": "Suivant",
     "pageStatus": "Page {{page}} sur {{totalPages}} ({{total}} œuvres)",
     "format": "Format",
-    "allFormats": "Tous les formats"
+    "allFormats": "Tous les formats",
+    "reset": "Réinitialiser"
   },
   "polaroidBoard": {
     "pageTitle": "Tableau blanc Polaroid Emaki | Visionneuse d’Emakimono",
@@ -1218,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "Parcourez tous les rouleaux narratifs, paravents et tapisseries par format ou époque."
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "Le Dit du Genji : 54 chapitres",
+    "filterChaptersWithScroll": "Chapitres avec rouleaux ({{count}})",
+    "filterChaptersAll": "Tous les chapitres ({{count}})",
+    "noResult": "Aucun chapitre ne correspond.",
+    "scrollAvailable": "{{count}} rouleau(x)",
+    "scrollNone": "Pas de rouleau",
+    "linkLabel": "Voir le hub du Dit du Genji",
+    "chapterGuide": "Guide du chapitre",
+    "chapterGuideTitle": "Synopsis complet et notes de ce chapitre",
+    "linkDesc": "Parcourez les 54 chapitres et leurs rouleaux illustrés.",
+    "chapterNumber": "Chapitre {{chapter}}"
   }
 }

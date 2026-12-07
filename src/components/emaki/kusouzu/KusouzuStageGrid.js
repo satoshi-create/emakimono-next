@@ -2,6 +2,7 @@ import Image from "next/image";
 import Title from "@/components/ui/Title";
 import styles from "@/styles/KusouzuHub.module.css";
 import { cloudinaryThumbLoader } from "@/utils/cloudinaryUrl";
+import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
@@ -9,13 +10,10 @@ import { useRouter } from "next/router";
 const IMG_PROPS = { width: 533, height: 300, loading: "lazy" };
 const IMG_SIZES = "(max-width: 768px) 100vw, 280px";
 
-const SHORT_LABELS = {
-  kusouzumaki: { ja: "鎌倉・九相図巻", en: "Kamakura" },
-  kusouzu_kobayasieieitaku: { ja: "明治・小林永濯", en: "Meiji · Eitaku" },
-  "nine-stages-of-decay-empress-danrin": {
-    ja: "江戸・檀林皇后",
-    en: "Edo · Danrin",
-  },
+const EDITION_LABEL_KEYS = {
+  kusouzumaki: "kusouzuHub.editionKamakura",
+  kusouzu_kobayasieieitaku: "kusouzuHub.editionEitaku",
+  "nine-stages-of-decay-empress-danrin": "kusouzuHub.editionDanrin",
 };
 
 const StageThumb = ({ stage }) => {
@@ -49,24 +47,34 @@ const StageThumb = ({ stage }) => {
   return null;
 };
 
-const editionLabel = (edition, isEn) => {
-  const short = SHORT_LABELS[edition.titleen];
-  if (short) return isEn ? short.en : short.ja;
-  return isEn ? edition.titleen : edition.title;
+const editionLabel = (edition, locale, t) => {
+  const key = EDITION_LABEL_KEYS[edition.titleen];
+  if (key) return t(key);
+  return (
+    getLocalizedField(edition, "title", locale) ||
+    edition.titleen ||
+    edition.title
+  );
 };
 
 const KusouzuStageGrid = ({ stages }) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
+  const ja = isJa(locale);
 
   return (
     <section className={`section-grid section-padding ${styles.stageSection}`}>
       <Title sectiontitle={t("kusouzuHub.stageSectionTitle")} />
       <ul className={styles.stageGrid}>
         {stages.map((stage) => {
-          const isEn = locale === "en";
-          const displayTitle = isEn ? stage.titleen : stage.title;
-          const displayDesc = isEn ? stage.descen : stage.desc;
+          const displayTitle =
+            getLocalizedField(stage, "title", locale) ||
+            stage.titleen ||
+            stage.title;
+          const displayDesc =
+            getLocalizedField(stage, "desc", locale) ||
+            stage.descen ||
+            stage.desc;
           const editions = stage.editions ?? [];
           const hasImage = stage.thumbCloudinary || stage.thumb;
 
@@ -87,7 +95,7 @@ const KusouzuStageGrid = ({ stages }) => {
                         })}
                       </span>
                       <h3 className={styles.stageTitle}>
-                        {!isEn ? (
+                        {ja ? (
                           <ruby>
                             {stage.title} <rp>(</rp>
                             <rt>{stage.ruby}</rt>
@@ -109,7 +117,7 @@ const KusouzuStageGrid = ({ stages }) => {
                       <Link key={edition.titleen} href={edition.href}>
                         <a className={styles.stageCta}>
                           {t("kusouzuHub.stageViewIn", {
-                            scroll: editionLabel(edition, isEn),
+                            scroll: editionLabel(edition, locale, t),
                           })}
                         </a>
                       </Link>

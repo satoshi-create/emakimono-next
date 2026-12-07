@@ -1,33 +1,60 @@
 import Link from "next/link";
 
 const FALLBACK_UNTITLED = {
-  en: "View Community Polaroid Board",
   ja: "みんなのポラロイドボードを見る・貼る",
+  en: "View Community Polaroid Board",
+  "zh-Hans": "查看社区拍立得画板",
+  fr: "Voir le tableau polaroid communautaire",
+  es: "Ver el tablero polaroid comunitario",
+  ko: "커뮤니티 폴라로이드 보드 보기",
 };
 
-function isEnLocale(locale) {
-  return locale === "en" || locale === "en-US";
+function resolveBoardTitle(board, locale) {
+  if (!board || typeof board !== "object") return "";
+  if (locale === "ja") {
+    return (
+      (board.title && String(board.title).trim()) ||
+      (board.titleJa && String(board.titleJa).trim()) ||
+      ""
+    );
+  }
+  const locKey = `title_${locale}`;
+  const camel =
+    locale === "zh-Hans"
+      ? "titleZh"
+      : `title${locale.charAt(0).toUpperCase()}${locale.slice(1)}`;
+  return (
+    (board[locKey] && String(board[locKey]).trim()) ||
+    (board[camel] && String(board[camel]).trim()) ||
+    (board.titleEn && String(board.titleEn).trim()) ||
+    (board.title_en && String(board.title_en).trim()) ||
+    (board.title && String(board.title).trim()) ||
+    ""
+  );
 }
 
-function formatItemCount(count, itemCountLabel, en) {
+function formatItemCount(count, itemCountLabel, locale) {
   if (typeof itemCountLabel === "function") {
     return itemCountLabel(count);
   }
   if (typeof itemCountLabel === "string") {
     return itemCountLabel;
   }
-  return en ? ` (${count})` : `（${count}枚）`;
+  return locale === "ja" ? `（${count}枚）` : ` (${count})`;
 }
 
-function buildBoardLabel(board, en, untitledLabel, itemCountLabel) {
-  const untitled = untitledLabel || (en ? FALLBACK_UNTITLED.en : FALLBACK_UNTITLED.ja);
-  const base = (board.title && String(board.title).trim()) || untitled;
+function buildBoardLabel(board, locale, untitledLabel, itemCountLabel) {
+  const untitled =
+    untitledLabel ||
+    FALLBACK_UNTITLED[locale] ||
+    FALLBACK_UNTITLED.en;
+  const base = resolveBoardTitle(board, locale) || untitled;
   const hasCount =
     board.itemCount != null &&
     board.itemCount !== "" &&
     Number.isFinite(Number(board.itemCount));
   const countPart = hasCount
-    ? formatItemCount(Number(board.itemCount), itemCountLabel, en)
+    ? formatItemCount(Number(board.itemCount), itemCountLabel, locale)
     : "";
   return `📌 ${base}${countPart} →`;
 }
@@ -74,11 +101,16 @@ export function LinkedPublicBoards({
     return null;
   }
 
-  const en = isEnLocale(locale);
+  const navFallback = {
+    ja: "公開ポラロイドボードへのリンク",
+    en: "Linked public polaroid boards",
+    "zh-Hans": "相关公开拍立得画板链接",
+    fr: "Liens vers les tableaux polaroid publics",
+    es: "Enlaces a tableros polaroid públicos",
+    ko: "공개 폴라로이드 보드 링크",
+  };
   const navLabel =
-    ariaLabel ||
-    title ||
-    (en ? "Linked public polaroid boards" : "公開ポラロイドボードへのリンク");
+    ariaLabel || title || navFallback[locale] || navFallback.en;
 
   return (
     <nav aria-label={navLabel} className={className} style={wrapStyle}>
@@ -87,7 +119,12 @@ export function LinkedPublicBoards({
         if (!board || typeof board.id !== "string" || !board.id) {
           return null;
         }
-        const label = buildBoardLabel(board, en, untitledLabel, itemCountLabel);
+        const label = buildBoardLabel(
+          board,
+          locale,
+          untitledLabel,
+          itemCountLabel
+        );
         const href = `/board?room=${encodeURIComponent(board.id)}`;
         return (
           <Link key={board.id} href={href} locale={locale} passHref>

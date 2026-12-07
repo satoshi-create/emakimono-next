@@ -92,30 +92,29 @@ export function useSwitcherEmakiState({
   const panelGuards = usesPanelChapterGuards(data);
   const chapterLookup = panelGuards ? sceneChapterKeyForPill(data, item) : chapter;
   const panelsArg = data?.panels;
+  const titleField =
+    locale === "ja"
+      ? "title"
+      : locale === "en"
+        ? "titleen"
+        : locale === "zh-Hans"
+          ? "title_zh"
+          : `title_${locale}`;
   const chapterTitleFromTexts =
- locale === "ko"
-   ? ChaptersTitle(
-       data?.titleen,
-       data?.title,
-       chapterLookup,
-       "title_ko",
-       genjiChapter,
-       panelsArg
-     ) ||
-     ChaptersTitle(
-       data?.titleen,
-       data?.title,
-       chapterLookup,
-       "titleen",
-       genjiChapter,
-       panelsArg
-     )
-   : locale === "zh-Hans"
+    locale === "ja"
       ? ChaptersTitle(
           data?.titleen,
           data?.title,
           chapterLookup,
-          "title_zh",
+          "title",
+          genjiChapter,
+          panelsArg
+        )
+      : ChaptersTitle(
+          data?.titleen,
+          data?.title,
+          chapterLookup,
+          titleField,
           genjiChapter,
           panelsArg
         ) ||
@@ -126,52 +125,34 @@ export function useSwitcherEmakiState({
           "titleen",
           genjiChapter,
           panelsArg
-        )
-      : locale === "fr"
-        ? ChaptersTitle(
-            data?.titleen,
-            data?.title,
-            chapterLookup,
-            "title_fr",
-            genjiChapter,
-            panelsArg
-          ) ||
-          ChaptersTitle(
-            data?.titleen,
-            data?.title,
-            chapterLookup,
-            "titleen",
-            genjiChapter,
-            panelsArg
-          )
-        : locale === "en"
-          ? ChaptersTitle(
-              data?.titleen,
-              data?.title,
-              chapterLookup,
-              "titleen",
-              genjiChapter,
-              panelsArg
-            )
-          : ChaptersTitle(
-              data?.titleen,
-              data?.title,
-              chapterLookup,
-              "title",
-              genjiChapter,
-              panelsArg
-            );
+        );
+  const chapterFieldFallback = (() => {
+    if (!item) return "";
+    if (locale === "ja") {
+      return String(item.chapter || itemTitle || "").trim();
+    }
+    const locKey = `chapter_${locale}`;
+    return String(
+      item[locKey] || item.chapteren || item.chapter || ""
+    ).trim();
+  })();
+  const itemTitleFallback =
+    locale === "ja"
+      ? itemTitle
+      : locale === "en"
+        ? itemTitle
+        : locale === "ko"
+          ? itemTitleKo || itemTitle
+          : locale === "zh-Hans"
+            ? itemTitleZh || itemTitle
+            : locale === "fr"
+              ? itemTitleFr || itemTitle
+              : locale === "es"
+                ? itemTitleEs || itemTitle
+                : itemTitle;
   const chapterTitle =
     chapterTitleFromTexts ||
-    (panelGuards
-      ? ""
-      : (locale === "ko"
-       ? itemTitleKo || itemTitle
-       : locale === "zh-Hans"
-          ? itemTitleZh || itemTitle
-          : locale === "fr"
-            ? itemTitleFr || itemTitle
-            : itemTitle) || "");
+    (panelGuards ? "" : chapterFieldFallback || itemTitleFallback || "");
 
   const isByobu = isByobuScroll(data);
   const sectionStyle = buildSceneShellStyle(item, {

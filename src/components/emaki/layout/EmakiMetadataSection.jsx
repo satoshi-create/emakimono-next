@@ -116,7 +116,6 @@ const EmakiMetadataSection = ({
     fr: "À propos de cette œuvre",
     es: "Sobre esta obra",
     ko: "작품 소개",
-    ko: "작품 소개",
   };
   const currentIntroTitles = introTitleByType[typeen] || fallbackIntroTitle;
 
@@ -183,22 +182,24 @@ const EmakiMetadataSection = ({
           boards={relatedBoards}
           locale={locale}
           title={
-            locale === "ja"
-              ? "関連する公開ボード"
-              : locale === "es"
-                ? "Tableros públicos relacionados"
-                : locale === "fr"
-                  ? "Tableaux publics associés"
-                  : locale === "zh-Hans"
-                    ? "相关公开画板"
-                    : locale === "ko" ? "관련 공개 보드" : locale === "ko" ? "관련 공개 보드" : "Related Polaroid Public Boards"
+            {
+              ja: "関連する公開ボード",
+              en: "Related Public Boards",
+              es: "Tableros públicos relacionados",
+              fr: "Tableaux publics associés",
+              "zh-Hans": "相关公开画板",
+              ko: "관련 공개 보드",
+            }[locale] || "Related Public Boards"
           }
           ariaLabel={
-            locale === "ja"
-              ? "関連する公開ボード一覧"
-              : locale === "es"
-                ? "Lista de tableros públicos relacionados"
-                : locale === "ko" ? "관련 공개 보드 목록" : locale === "ko" ? "관련 공개 보드 목록" : "Related public boards list"
+            {
+              ja: "関連する公開ボード一覧",
+              en: "Related public boards list",
+              es: "Lista de tableros públicos relacionados",
+              fr: "Liste des tableaux publics associés",
+              "zh-Hans": "相关公开画板列表",
+              ko: "관련 공개 보드 목록",
+            }[locale] || "Related public boards list"
           }
         />
       )}
@@ -207,15 +208,14 @@ const EmakiMetadataSection = ({
       {/*メタ情報（出典・参考文献は折りたたみ表示）*/}
       <details className={styles.authority}>
         <summary className={styles.authoritySummary}>
-          {locale === "ja"
-            ? "出典・参考文献"
-            : locale === "zh-Hans"
-              ? "出处与参考文献"
-              : locale === "fr"
-                ? "Source et références"
-                : locale === "es"
-                  ? "Fuentes y referencias"
-                  : locale === "ko" ? "출처 및 참고문헌" : locale === "ko" ? "출처 및 참고문헌" : "Source & References"}
+          {{
+            ja: "出典・参考文献",
+            en: "Source & References",
+            "zh-Hans": "出处与参考文献",
+            fr: "Source et références",
+            es: "Fuentes y referencias",
+            ko: "출처 및 참고문헌",
+          }[locale] || "Source & References"}
         </summary>
         <SourceAttribution
           sourceImageUrl={sourceImageUrl}

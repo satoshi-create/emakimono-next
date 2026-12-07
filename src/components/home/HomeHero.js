@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getHomeHeroConfig, resolveHeroPrimaryCta } from "@/data/homeHeroConfig";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
 import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
@@ -15,6 +15,9 @@ function resolveSceneImageUrl(rawSrc) {
   return buildCloudinaryUrl(rawSrc, ["c_limit", "w_800", "f_auto", "q_auto:good"]);
 }
 
+// スクロール速度（px / 秒）
+const SCROLL_SPEED_PX_PER_SEC = 42;
+
 export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStatsBySlug = {} }) {
   const { locale = "ja" } = useRouter();
   const { t } = useTranslation("common");
@@ -27,6 +30,8 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
   }, [emakis, config]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const trackRef = useRef(null);
+
   useEffect(() => {
     setActiveIndex(0);
   }, [locale]);
@@ -36,20 +41,54 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
   const sceneBundle = activeWork ? heroScenesBySlug[activeWork.titleen] : null;
   const isLtr = (sceneBundle?.readingDirection || activeWork?.readingDirection) === "ltr";
 
-  const sceneUrls = useMemo(() => {
+  const stripUrls = useMemo(() => {
     if (!activeWork) return [];
     const rawList =
       Array.isArray(sceneBundle?.scenes) && sceneBundle.scenes.length > 0
         ? sceneBundle.scenes
         : Array.isArray(activeWork.emakis)
-          ? activeWork.emakis.filter((item) => item && item.src).slice(0, 6).map((s) => s.src)
+          ? activeWork.emakis.filter((item) => item && item.src).map((s) => s.src)
           : [];
-    const urls = rawList.map((src) => resolveSceneImageUrl(src)).filter(Boolean);
-    if (urls.length > 0) {
-      return isLtr ? urls : [...urls].reverse();
+    const baseUrls = rawList.map((src) => resolveSceneImageUrl(src)).filter(Boolean);
+    const ordered = baseUrls.length > 0
+      ? (isLtr ? baseUrls : [...baseUrls].reverse())
+      : (activeWork.thumb ? [activeWork.thumb] : []);
+    if (ordered.length === 0) return [];
+
+    const repeatCount = Math.max(1, Math.ceil(10 / ordered.length));
+    const expanded = [];
+    for (let i = 0; i < repeatCount; i += 1) {
+      expanded.push(...ordered);
     }
-    return activeWork.thumb ? [activeWork.thumb] : [];
+    return expanded;
   }, [activeWork, sceneBundle, isLtr]);
+
+  // requestAnimationFrame による実幅追従型シームレス無限ループ
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || stripUrls.length === 0) return undefined;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let distance = 0; // 0 〜 halfWidth の累積移動距離(px)
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        distance = (distance + SCROLL_SPEED_PX_PER_SEC * dt) % halfWidth;
+        // RTL: 左(-halfWidth)から右(0)へ流れる / LTR: 右(0)から左(-halfWidth)へ流れる
+        const translateX = isLtr ? -distance : -halfWidth + distance;
+        el.style.transform = `translate3d(${translateX}px, 0, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [stripUrls, activeWork?.titleen, isLtr]);
 
   const workTitle = activeWork ? emakiDisplayTitle(activeWork, locale) : "";
   const workEra = activeWork
@@ -65,21 +104,22 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
 
   return (
     <section className={styles.heroSection}>
-      {sceneUrls.length > 0 && (
+      {stripUrls.length > 0 && (
         <div className={styles.scrollTrackWrap} aria-hidden="true">
           <div
+            ref={trackRef}
             key={`${activeWork?.titleen || "hero"}-${isLtr ? "ltr" : "rtl"}`}
-            className={isLtr ? styles.scrollTrackLtr : styles.scrollTrackRtl}
+            className={styles.scrollTrack}
           >
             {[0, 1].map((dupIdx) => (
               <div key={dupIdx} className={styles.sceneStrip}>
-                {sceneUrls.map((url, imgIdx) => (
+                {stripUrls.map((url, imgIdx) => (
                   <img
                     key={`${dupIdx}-${imgIdx}`}
                     src={url}
                     alt=""
                     className={styles.sceneImg}
-                    loading={dupIdx === 0 && imgIdx < 4 ? "eager" : "lazy"}
+                    loading="eager"
                   />
                 ))}
               </div>

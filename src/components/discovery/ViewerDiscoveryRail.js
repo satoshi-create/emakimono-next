@@ -16,7 +16,32 @@ import { LinkedPublicBoards } from "@/components/hub/LinkedPublicBoards";
 import { fetchPublicBoards } from "@/libs/api/ugcApi";
 import { getHubBySlug, getHubSlugsForEmaki } from "@/libs/hubPages";
 import { filterBoardsForHubSlug } from "@/libs/hubPublicBoards";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedHubTitle } from "@/utils/emakiDisplayTitle";
+
+const RELATED_BOARDS_TITLE = {
+  ja: "関連する公開ボード",
+  en: "Related Public Boards",
+  es: "Tableros públicos relacionados",
+  fr: "Tableaux publics associés",
+  "zh-Hans": "相关公开画板",
+  ko: "관련 공개 보드",
+};
+const RELATED_BOARDS_ARIA = {
+  ja: "関連する公開ボード一覧",
+  en: "Related public boards list",
+  es: "Lista de tableros públicos relacionados",
+  fr: "Liste des tableaux publics associés",
+  "zh-Hans": "相关公开画板列表",
+  ko: "관련 공개 보드 목록",
+};
+const HUB_CTA_LABEL = {
+  ja: "特集ハブを見る",
+  en: "Explore theme hub",
+  es: "Explorar el hub temático",
+  fr: "Explorer le hub thématique",
+  "zh-Hans": "查看专题中心",
+  ko: "특집 허브 보기",
+};
 
 /**
  * YouTube 風「次に見る」レール。クラスター／最新を優先（累計ランキングではない）。
@@ -157,17 +182,13 @@ const ViewerDiscoveryRail = ({
 
   const resolvedTitle =
     !plan.ctaHref && primaryHub
-      ? locale === "en"
-        ? primaryHub.titleEn || primaryHub.titleJa
-        : primaryHub.titleJa
+      ? getLocalizedHubTitle(primaryHub, locale)
       : t(plan.titleKey);
 
   const resolvedCtaHref = plan.ctaHref || primaryHub?.path || null;
   const resolvedCtaLabel = plan.ctaHref
     ? t(plan.ctaKey)
-    : locale === "en"
-      ? "Explore theme hub"
-      : "特集ハブを見る";
+    : HUB_CTA_LABEL[locale] || HUB_CTA_LABEL.en;
 
   const stopRailAsideBubble = (e) => {
     if (
@@ -211,24 +232,8 @@ const ViewerDiscoveryRail = ({
           <LinkedPublicBoards
             boards={relatedBoards}
             locale={locale}
-            title={
-              locale === "ja"
-                ? "関連する公開ボード"
-                : locale === "es"
-                  ? "Tableros públicos relacionados"
-                  : locale === "fr"
-                    ? "Tableaux publics associés"
-                    : locale === "zh-Hans"
-                      ? "相关公开画板"
-                      : locale === "ko" ? "관련 공개 보드" : "Related Public Boards"
-            }
-            ariaLabel={
-              locale === "ja"
-                ? "関連する公開ボード一覧"
-                : locale === "es"
-                  ? "Lista de tableros públicos relacionados"
-                  : locale === "ko" ? "관련 공개 보드 목록" : "Related public boards list"
-            }
+            title={RELATED_BOARDS_TITLE[locale] || RELATED_BOARDS_TITLE.en}
+            ariaLabel={RELATED_BOARDS_ARIA[locale] || RELATED_BOARDS_ARIA.en}
           />
         </div>
       )}

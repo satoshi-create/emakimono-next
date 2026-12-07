@@ -330,7 +330,10 @@
     "pageTitle": "テーマ・特集ハブ一覧",
     "pageDesc": "鳥獣戯画・九相図・百鬼夜行・洛中洛外図・源氏物語など、テーマごとの特集一覧ページから作品を比較・鑑賞できます。",
     "exploreTheme": "特集ページを見る →",
-    "newBadge": "新着"
+    "newBadge": "新着",
+    "featuredPolaroids": "このテーマの切り抜きポラロイド（{{count}}枚）",
+    "openBoard": "ボードで全件見る・追加する →",
+    "exploreScrolls": "収録作品を鑑賞"
   },
   "keywordList": {
     "pageTitle": "キーワード一覧",
@@ -472,7 +475,15 @@
     "representativeLinkLabel": "代表作「九相図巻（鎌倉）」を見る",
     "stageViewIn": "{{scroll}}でこの相を鑑賞",
     "hubNudgeDesc": "鎌倉・江戸・明治の九相図を並べて比較",
-    "linkedPublicBoardsAria": "このハブにリンクされた公開ボード"
+    "linkedPublicBoardsAria": "このハブにリンクされた公開ボード",
+    "tableStage": "相",
+    "tableTitle": "タイトル",
+    "tableDesc": "解説",
+    "tableModern": "現代文",
+    "tableStageLabel": "第{{stage}}相",
+    "editionKamakura": "鎌倉・九相図巻",
+    "editionEitaku": "明治・小林永濯",
+    "editionDanrin": "江戸・檀林皇后"
   },
   "choujuGigaHub": {
     "pagetitle": "鳥獣人物戯画一覧",
@@ -528,7 +539,13 @@
     "wingRight": "右隻（東側）",
     "wingLeft": "左隻（西側）",
     "presentLabel": "描かれている伝本",
-    "absentLabel": "描写なし"
+    "absentLabel": "描写なし",
+    "compositionSectionTitle": "構図形式の比較",
+    "compositionSectionDesc": "時代や発注背景によって屏風全体の構図形式が異なります。右隻（東側）と左隻（西側）の主役の対比を比較できます。",
+    "keyMotifsSectionTitle": "主要モチーフの比較",
+    "keyMotifsSectionDesc": "京都を代表する名所・河川・祭礼が、3つの伝本それぞれにどのように描かれているかを図像で見比べられます。",
+    "sightseeingSectionTitle": "京都観光マップ・おすすめルート",
+    "sightseeingSectionDesc": "洛中洛外図屏風に描かれた寺社・河川・町並みを現在の京都地図と照らし合わせ、テーマ別の散策ルートを辿れます。"
   },
   "discovery": {
     "sectionTitle": "注目の絵巻を見る",
@@ -1219,5 +1236,18 @@
   },
   "allWorks": {
     "metaDesc": "絵巻・屏風・長巻・タペストリーなど、すべての収蔵作品を形式や時代で絞り込んで鑑賞できます。"
+  },
+  "genjiHub": {
+    "chapterSectionTitle": "源氏物語 五十四帖",
+    "filterChaptersWithScroll": "絵巻のある帖のみ（{{count}}）",
+    "filterChaptersAll": "すべて（{{count}}帖）",
+    "noResult": "該当する帖がありません。",
+    "scrollAvailable": "絵巻 {{count}} 件",
+    "scrollNone": "絵巻なし",
+    "linkLabel": "源氏物語 54帖ハブを見る",
+    "chapterGuide": "帖ガイド",
+    "chapterGuideTitle": "帖の全体あらすじ・解説",
+    "linkDesc": "源氏物語54帖と絵巻を横断して鑑賞できます。",
+    "chapterNumber": "第{{chapter}}帖"
   }
 }

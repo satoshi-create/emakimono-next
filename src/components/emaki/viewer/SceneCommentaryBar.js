@@ -359,20 +359,42 @@ const SceneCommentaryBar = ({
 
   const showFolkloreList =
     isFolkloreOpen && !isPlayMode && emaki.folkloreCount > 0;
+  const folkloreToggleDefaults = {
+    ja: {
+      count: `絵引（${emaki.folkloreCount}件）`,
+      plain: "絵引（生活誌・民具）",
+    },
+    en: {
+      count: `Folklore tags (${emaki.folkloreCount})`,
+      plain: "Folklore tags (daily life & tools)",
+    },
+    "zh-Hans": {
+      count: `绘引（${emaki.folkloreCount}）`,
+      plain: "绘引（生活志・民具）",
+    },
+    fr: {
+      count: `Index folklorique (${emaki.folkloreCount})`,
+      plain: "Index folklorique (vie quotidienne)",
+    },
+    es: {
+      count: `Índice folclórico (${emaki.folkloreCount})`,
+      plain: "Índice folclórico (vida cotidiana)",
+    },
+    ko: {
+      count: `그림 색인（${emaki.folkloreCount}건）`,
+      plain: "그림 색인（생활지・민구）",
+    },
+  };
+  const folkloreDefault =
+    folkloreToggleDefaults[locale] || folkloreToggleDefaults.en;
   const folkloreToggleLabel =
     emaki.folkloreCount > 0
       ? t("viewer.folkloreToggleCount", {
           count: emaki.folkloreCount,
-          defaultValue:
-            locale === "en"
-              ? `Folklore tags (${emaki.folkloreCount})`
-              : `絵引（${emaki.folkloreCount}件）`,
+          defaultValue: folkloreDefault.count,
         })
       : t("viewer.folkloreToggle", {
-          defaultValue:
-            locale === "en"
-              ? "Folklore tags (daily life & tools)"
-              : "絵引（生活誌・民具）",
+          defaultValue: folkloreDefault.plain,
         });
 
   const hasMultipleSections = byobu.isByobuSpotMode
