@@ -1,4 +1,4 @@
-import { getLocalizedField } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/EmakiInfo.module.css";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -26,17 +26,15 @@ const EmakiInfo = ({ value, isUIVisible = true }) => {
       }}
     >
       <h1 className={styles.title}>
-        {locale === "en"
-          ? titleen
-          : `${title}${edition ? ` ${edition}` : ""}`}
+        {emakiDisplayTitle(value, locale)}
       </h1>
       <Link href={`/era/${eraen}`}>
         <a className={styles.tag}>{`${
-          locale === "ja" ? `${era}時代` : getLocalizedField(data, "era", locale) || eraNameEn(eraen)
+          locale === "ja" ? `${era}時代` : getLocalizedField(value, "era", locale) || eraNameEn(eraen)
         }`}</a>
       </Link>
       <Link href={`/type/${typeen}`}>
-        <a className={styles.tag}>{`${locale === "ja" ? type : getLocalizedField(data, "type", locale) || typeen}`}</a>
+        <a className={styles.tag}>{`${locale === "ja" ? type : getLocalizedField(value, "type", locale) || typeen}`}</a>
       </Link>
       {isGenji && <GenjiHubLink />}
     </div>

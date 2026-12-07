@@ -1,0 +1,669 @@
+{
+  "updatedAt": "2026-12-07T01:48:21.170Z",
+  "reportCount": 21,
+  "latestReportDate": "2026-12-07",
+  "latestDateRange": null,
+  "previousReportDate": "2026-12-01",
+  "totals": {
+    "pageViews": 12777,
+    "sessions": 2770,
+    "pvWowPercent": -61.1,
+    "sessionsWowPercent": -45.9,
+    "nonDefaultPageViews": 11432,
+    "nonDefaultSharePercent": 89.5
+  },
+  "localeSummary": [
+    {
+      "locale": "ja",
+      "pageViews": 11329,
+      "sessions": 2290,
+      "pageCount": 116,
+      "pvSharePercent": 88.7,
+      "sessionSharePercent": 82.7,
+      "label": "ja",
+      "prevPageViews": 32121,
+      "prevSessions": 4783,
+      "pvDiff": -20792,
+      "pvWowPercent": -64.7,
+      "sessionDiff": -2493,
+      "sessionWowPercent": -52.1
+    },
+    {
+      "locale": "en",
+      "pageViews": 1345,
+      "sessions": 407,
+      "pageCount": 126,
+      "pvSharePercent": 10.5,
+      "sessionSharePercent": 14.7,
+      "label": "en",
+      "prevPageViews": 711,
+      "prevSessions": 317,
+      "pvDiff": 634,
+      "pvWowPercent": 89.2,
+      "sessionDiff": 90,
+      "sessionWowPercent": 28.4
+    },
+    {
+      "locale": "zh-Hans",
+      "pageViews": 103,
+      "sessions": 73,
+      "pageCount": 55,
+      "pvSharePercent": 0.8,
+      "sessionSharePercent": 2.6,
+      "label": "zh-Hans",
+      "prevPageViews": 53,
+      "prevSessions": 16,
+      "pvDiff": 50,
+      "pvWowPercent": 94.3,
+      "sessionDiff": 57,
+      "sessionWowPercent": 356.3
+    },
+    {
+      "locale": "fr",
+      "pageViews": 0,
+      "sessions": 0,
+      "pageCount": 0,
+      "pvSharePercent": 0,
+      "sessionSharePercent": 0,
+      "label": "fr",
+      "prevPageViews": 0,
+      "prevSessions": 0,
+      "pvDiff": 0,
+      "pvWowPercent": 0,
+      "sessionDiff": 0,
+      "sessionWowPercent": 0
+    },
+    {
+      "locale": "es",
+      "pageViews": 0,
+      "sessions": 0,
+      "pageCount": 0,
+      "pvSharePercent": 0,
+      "sessionSharePercent": 0,
+      "label": "es",
+      "prevPageViews": 0,
+      "prevSessions": 0,
+      "pvDiff": 0,
+      "pvWowPercent": 0,
+      "sessionDiff": 0,
+      "sessionWowPercent": 0
+    },
+    {
+      "locale": "ko",
+      "pageViews": 0,
+      "sessions": 0,
+      "pageCount": 0,
+      "pvSharePercent": 0,
+      "sessionSharePercent": 0,
+      "label": "ko",
+      "prevPageViews": 0,
+      "prevSessions": 0,
+      "pvDiff": 0,
+      "pvWowPercent": 0,
+      "sessionDiff": 0,
+      "sessionWowPercent": 0
+    }
+  ],
+  "recentWeeks": [
+    {
+      "reportDate": "2026-09-29",
+      "dateRange": null,
+      "totalPageViews": 2888,
+      "totalSessions": 1203,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 2604,
+          "sessions": 1062,
+          "pageCount": 56,
+          "pvSharePercent": 90.2,
+          "sessionSharePercent": 88.3
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 284,
+          "sessions": 141,
+          "pageCount": 39,
+          "pvSharePercent": 9.8,
+          "sessionSharePercent": 11.7
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-10-19",
+      "dateRange": null,
+      "totalPageViews": 3461,
+      "totalSessions": 1618,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 3236,
+          "sessions": 1513,
+          "pageCount": 61,
+          "pvSharePercent": 93.5,
+          "sessionSharePercent": 93.5
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 225,
+          "sessions": 105,
+          "pageCount": 35,
+          "pvSharePercent": 6.5,
+          "sessionSharePercent": 6.5
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-10-26",
+      "dateRange": null,
+      "totalPageViews": 14189,
+      "totalSessions": 5162,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 13735,
+          "sessions": 4917,
+          "pageCount": 68,
+          "pvSharePercent": 96.8,
+          "sessionSharePercent": 95.3
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 454,
+          "sessions": 245,
+          "pageCount": 45,
+          "pvSharePercent": 3.2,
+          "sessionSharePercent": 4.7
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-10-30",
+      "dateRange": null,
+      "totalPageViews": 14189,
+      "totalSessions": 5162,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 13735,
+          "sessions": 4917,
+          "pageCount": 68,
+          "pvSharePercent": 96.8,
+          "sessionSharePercent": 95.3
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 454,
+          "sessions": 245,
+          "pageCount": 45,
+          "pvSharePercent": 3.2,
+          "sessionSharePercent": 4.7
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-11-06",
+      "dateRange": null,
+      "totalPageViews": 13246,
+      "totalSessions": 5157,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 13005,
+          "sessions": 4999,
+          "pageCount": 72,
+          "pvSharePercent": 98.2,
+          "sessionSharePercent": 96.9
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 241,
+          "sessions": 158,
+          "pageCount": 37,
+          "pvSharePercent": 1.8,
+          "sessionSharePercent": 3.1
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-11-09",
+      "dateRange": null,
+      "totalPageViews": 14943,
+      "totalSessions": 4906,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 14269,
+          "sessions": 4690,
+          "pageCount": 78,
+          "pvSharePercent": 95.5,
+          "sessionSharePercent": 95.6
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 674,
+          "sessions": 216,
+          "pageCount": 40,
+          "pvSharePercent": 4.5,
+          "sessionSharePercent": 4.4
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-11-23",
+      "dateRange": null,
+      "totalPageViews": 44512,
+      "totalSessions": 6421,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 43321,
+          "sessions": 5944,
+          "pageCount": 113,
+          "pvSharePercent": 97.3,
+          "sessionSharePercent": 92.6
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 1191,
+          "sessions": 477,
+          "pageCount": 147,
+          "pvSharePercent": 2.7,
+          "sessionSharePercent": 7.4
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-11-30",
+      "dateRange": null,
+      "totalPageViews": 33915,
+      "totalSessions": 5159,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 32979,
+          "sessions": 4801,
+          "pageCount": 134,
+          "pvSharePercent": 97.2,
+          "sessionSharePercent": 93.1
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 888,
+          "sessions": 344,
+          "pageCount": 101,
+          "pvSharePercent": 2.6,
+          "sessionSharePercent": 6.7
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 48,
+          "sessions": 14,
+          "pageCount": 11,
+          "pvSharePercent": 0.1,
+          "sessionSharePercent": 0.3
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-12-01",
+      "dateRange": null,
+      "totalPageViews": 32885,
+      "totalSessions": 5116,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 32121,
+          "sessions": 4783,
+          "pageCount": 98,
+          "pvSharePercent": 97.7,
+          "sessionSharePercent": 93.5
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 711,
+          "sessions": 317,
+          "pageCount": 82,
+          "pvSharePercent": 2.2,
+          "sessionSharePercent": 6.2
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 53,
+          "sessions": 16,
+          "pageCount": 12,
+          "pvSharePercent": 0.2,
+          "sessionSharePercent": 0.3
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    },
+    {
+      "reportDate": "2026-12-07",
+      "dateRange": null,
+      "totalPageViews": 12777,
+      "totalSessions": 2770,
+      "byLocale": {
+        "ja": {
+          "locale": "ja",
+          "pageViews": 11329,
+          "sessions": 2290,
+          "pageCount": 116,
+          "pvSharePercent": 88.7,
+          "sessionSharePercent": 82.7
+        },
+        "en": {
+          "locale": "en",
+          "pageViews": 1345,
+          "sessions": 407,
+          "pageCount": 126,
+          "pvSharePercent": 10.5,
+          "sessionSharePercent": 14.7
+        },
+        "zh-Hans": {
+          "locale": "zh-Hans",
+          "pageViews": 103,
+          "sessions": 73,
+          "pageCount": 55,
+          "pvSharePercent": 0.8,
+          "sessionSharePercent": 2.6
+        },
+        "fr": {
+          "locale": "fr",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "es": {
+          "locale": "es",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        },
+        "ko": {
+          "locale": "ko",
+          "pageViews": 0,
+          "sessions": 0,
+          "pageCount": 0,
+          "pvSharePercent": 0,
+          "sessionSharePercent": 0
+        }
+      }
+    }
+  ]
+}

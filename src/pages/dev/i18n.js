@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
 
 import { buildI18nCoverageReport } from "@/libs/dev/i18nCoverage";
+import { readI18nWeeklyAnalytics } from "@/libs/dev/i18n/localeAnalytics";
+import LocaleAnalyticsTab from "@/components/dev/LocaleAnalyticsTab";
 
 const TABS = [
   { id: "allMissing", label: "未対応一覧（全データ横断）" },
@@ -10,6 +12,7 @@ const TABS = [
   { id: "scrollTexts", label: "絵巻シーン本文（28作品）" },
   { id: "common", label: "UI共通辞書（common.json）" },
   { id: "static", label: "静的データ（FAQ・Hub・年表）" },
+  { id: "analytics", label: "統計・アナリティクス（週次ログ）" },
 ];
 
 const pageStyle = {
@@ -678,7 +681,7 @@ function MetadataTab({ localeDefs, scrollMetadata }) {
   );
 }
 
-function AllMissingTab({ report, localeDefs }) {
+function AllMissingTab({ report = {}, localeDefs = [] }) {
   const [surfaceFilter, setSurfaceFilter] = useState("all");
   const [localeFilter, setLocaleFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -1445,7 +1448,7 @@ function StaticTab({ staticContents, localeDefs }) {
   );
 }
 
-export default function DevI18nPage({ report }) {
+export default function DevI18nPage({ report, weeklyAnalytics }) {
   const [activeTab, setActiveTab] = useState("allMissing");
   const localeDefs = report?.config?.localeDefs ?? [];
   const dashboardSummary = report?.dashboardSummary ?? [];
@@ -1504,6 +1507,9 @@ export default function DevI18nPage({ report }) {
           {activeTab === "common" && (
             <CommonTab common={report.common} localeDefs={localeDefs} />
           )}
+          {activeTab === "analytics" && (
+            <LocaleAnalyticsTab initialAnalytics={weeklyAnalytics} localeDefs={localeDefs} />
+          )}
           {activeTab === "static" && (
             <StaticTab staticContents={report.staticContents} localeDefs={localeDefs} />
           )}
@@ -1519,9 +1525,11 @@ export async function getServerSideProps() {
   }
 
   const report = await buildI18nCoverageReport();
+  const weeklyAnalytics = readI18nWeeklyAnalytics();
   return {
     props: {
       report: JSON.parse(JSON.stringify(report)),
+      weeklyAnalytics: JSON.parse(JSON.stringify(weeklyAnalytics)),
     },
   };
 }

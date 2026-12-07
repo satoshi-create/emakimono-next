@@ -53,9 +53,11 @@ export default function handler(req, res) {
     }
     const quiz = getQuizByIdForDev(canonicalId);
     if (!quiz) {
-      return res.status(404).json({
-        error: devQuizApiMessage(locale, "invalidQuizId"),
-        details: { field: "slug", canonicalId },
+      return res.status(200).json({
+        slug: canonicalId,
+        storage: getQuizRecordStorage(canonicalId),
+        sourcePath: getQuizTargetSourcePath(canonicalId),
+        questions: [],
       });
     }
     return res.status(200).json({

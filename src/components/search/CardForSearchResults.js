@@ -104,8 +104,8 @@ const CardForSearchResults = ({ emakis, columns, needdesc }) => {
               </div>
               {keyword && (
                 <div className={styles.keyword}>
-                  {keyword.slice(0, 3).map((item, index) => {
-                    const { name, slug, id } = item;
+                  {keyword.slice(0, 3).map((kw, index) => {
+                    const { slug } = kw;
                     return (
                       <Link href={`/keyword/${slug}`} key={index}>
                         <a className={styles.keywordLink}>

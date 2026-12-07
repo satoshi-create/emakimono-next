@@ -20,7 +20,8 @@
     "build:folklore": "node scripts/convert-ebiki-csv.js",
     "db:generate": "drizzle-kit generate --config drizzle.config.cjs",
     "db:push": "drizzle-kit push --config drizzle.config.cjs",
-    "db:studio": "drizzle-kit studio --config drizzle.config.cjs"
+    "db:studio": "drizzle-kit studio --config drizzle.config.cjs",
+    "analytics:i18n": "node scripts/analytics/sync_i18n_weekly.mjs"
   },
   "dependencies": {
     "@chakra-ui/button": "^2.0.14",

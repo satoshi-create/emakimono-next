@@ -57,7 +57,7 @@ const SiteHeaderControls = ({
         width={48}
         height={48}
       />
-      <Link href="/" prefetch={homeLinkPrefetch}>
+      <Link href="/" prefetch={homeLinkPrefetch ? undefined : false}>
         <a className={styles.title}>{t("header.siteTitle")}</a>
       </Link>
       <div className={styles.desktopOnly}>
