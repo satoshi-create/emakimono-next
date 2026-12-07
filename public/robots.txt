@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /dev/
+Disallow: /board/
 
 # Host
 Host: https://emakimono.com

@@ -254,7 +254,7 @@ export const getStaticProps = async ({ locale }) => {
           if (valid.length === 0) return [];
           const start = Math.max(0, Math.min(HERO_START_SCENE_BY_SLUG[slug] ?? 0, valid.length - 1));
           const rotated = [...valid.slice(start), ...valid.slice(0, start)];
-          return rotated.slice(0, 6);
+          return rotated;
         })(),
       };
     }

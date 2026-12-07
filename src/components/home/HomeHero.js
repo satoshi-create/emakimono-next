@@ -18,6 +18,9 @@ function resolveSceneImageUrl(rawSrc) {
 // スクロール速度（px / 秒）
 const SCROLL_SPEED_PX_PER_SEC = 42;
 
+/** HomeHero 再マウントでも進行距離を維持（workSlug:dir → px） */
+const heroScrollProgressMap = new Map();
+
 export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStatsBySlug = {} }) {
   const { locale = "ja" } = useRouter();
   const { t } = useTranslation("common");
@@ -31,6 +34,8 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
 
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef(null);
+  const distanceRef = useRef(0);
+  const scrollIdentityRef = useRef(null);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -41,7 +46,7 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
   const sceneBundle = activeWork ? heroScenesBySlug[activeWork.titleen] : null;
   const isLtr = (sceneBundle?.readingDirection || activeWork?.readingDirection) === "ltr";
 
-  const stripUrls = useMemo(() => {
+  const stripUrlsRaw = useMemo(() => {
     if (!activeWork) return [];
     const rawList =
       Array.isArray(sceneBundle?.scenes) && sceneBundle.scenes.length > 0
@@ -63,31 +68,87 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
     return expanded;
   }, [activeWork, sceneBundle, isLtr]);
 
-  // requestAnimationFrame による実幅追従型シームレス無限ループ
+  // 親再レンダーで配列参照が変わっても、URL中身が同一なら effect を再実行しない
+  const stripKey = stripUrlsRaw.join("|");
+  const stripUrls = useMemo(() => stripUrlsRaw, [stripKey]);
+
+  // 1セット実幅を固定計測し、境界でピクセル一致するシームレス無限ループ
   useEffect(() => {
+    const identity = `${activeWork?.titleen || ""}:${isLtr ? "ltr" : "rtl"}`;
+    // 再マウント時も Map から復元（useRef だけでは消える）
+    if (scrollIdentityRef.current !== identity) {
+      scrollIdentityRef.current = identity;
+      distanceRef.current = heroScrollProgressMap.get(identity) ?? 0;
+    } else {
+      distanceRef.current = heroScrollProgressMap.get(identity) ?? distanceRef.current;
+    }
+
     const el = trackRef.current;
-    if (!el || stripUrls.length === 0) return undefined;
+    const strip = el?.firstElementChild;
+    if (!el || !strip || stripUrls.length === 0) return;
 
     let rafId = 0;
+    let cancelled = false;
     let lastTime = performance.now();
-    let distance = 0; // 0 〜 halfWidth の累積移動距離(px)
+    let loopWidth = 0;
+
+    const measure = () => {
+      const w = strip.getBoundingClientRect().width;
+      if (w <= 0) return;
+      if (loopWidth > 0 && w !== loopWidth) {
+        distanceRef.current %= w;
+        heroScrollProgressMap.set(identity, distanceRef.current);
+      }
+      loopWidth = w;
+    };
 
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
-
-      const halfWidth = el.scrollWidth / 2;
-      if (halfWidth > 0) {
-        distance = (distance + SCROLL_SPEED_PX_PER_SEC * dt) % halfWidth;
-        // RTL: 左(-halfWidth)から右(0)へ流れる / LTR: 右(0)から左(-halfWidth)へ流れる
-        const translateX = isLtr ? -distance : -halfWidth + distance;
+      if (loopWidth > 0) {
+        distanceRef.current = (distanceRef.current + SCROLL_SPEED_PX_PER_SEC * dt) % loopWidth;
+        heroScrollProgressMap.set(identity, distanceRef.current);
+        // RTL: 左(-loopWidth)→右(0) / LTR: 右(0)→左(-loopWidth)
+        const translateX = isLtr ? -distanceRef.current : -loopWidth + distanceRef.current;
         el.style.transform = `translate3d(${translateX}px, 0, 0)`;
       }
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const imgs = Array.from(el.querySelectorAll("img"));
+    Promise.all(
+      imgs.map((img) =>
+        typeof img.decode === "function"
+          ? img.decode().catch(() => {})
+          : img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+              })
+      )
+    ).then(() => {
+      if (cancelled) return;
+      measure();
+      // RTL 初期位置を1セット分左へ（LTR は 0）— Map / distanceRef から復元
+      if (!isLtr && loopWidth > 0) {
+        el.style.transform = `translate3d(${-loopWidth + distanceRef.current}px, 0, 0)`;
+      } else if (isLtr && distanceRef.current > 0) {
+        el.style.transform = `translate3d(${-distanceRef.current}px, 0, 0)`;
+      }
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    });
+
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(strip);
+
+    return () => {
+      cancelled = true;
+      heroScrollProgressMap.set(identity, distanceRef.current);
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [stripUrls, activeWork?.titleen, isLtr]);
 
   const workTitle = activeWork ? emakiDisplayTitle(activeWork, locale) : "";
@@ -108,7 +169,6 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
         <div className={styles.scrollTrackWrap} aria-hidden="true">
           <div
             ref={trackRef}
-            key={`${activeWork?.titleen || "hero"}-${isLtr ? "ltr" : "rtl"}`}
             className={styles.scrollTrack}
           >
             {[0, 1].map((dupIdx) => (

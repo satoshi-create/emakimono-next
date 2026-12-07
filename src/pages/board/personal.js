@@ -69,6 +69,7 @@ export default function PersonalBoardsPage() {
         <title>
           {t("polaroidBoard.personalPageTitle")}
         </title>
+        <meta name="robots" content="noindex,nofollow" />
       </Head>
       <main
         style={{

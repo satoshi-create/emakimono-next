@@ -261,6 +261,7 @@ function DevSpotPickerPage() {
   <>
     <Head>
       <title>Spot Picker — CSV coordinate tool</title>
+      <meta name="robots" content="noindex,nofollow" />
     </Head>
     <div style={pageStyle}>
     <nav style={{ marginBottom: "1rem" }}>
