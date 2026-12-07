@@ -4,7 +4,7 @@ import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
 import styles from "@/styles/HomeLatestScrolls.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
-import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -166,8 +166,17 @@ const HomeLatestScrolls = () => {
           <div ref={trackRef} className={styles.track}>
           {latestItems.map((item) => {
             const isByobu =
+              item.typeen === "byobu" ||
               RAKUCHU_RAKUGAI_CLUSTER_TITLEEN.includes(item.titleen) ||
               item.type === "byobu";
+            const eraLabel =
+              formatEraLabel(item.eraen, locale) ||
+              getLocalizedField(item, "era", locale) ||
+              item.era;
+            const typeLabel =
+              formatTypeLabel(item.typeen, locale) ||
+              getLocalizedField(item, "type", locale) ||
+              item.type;
             return (
               <Link href={`/${item.titleen}`} key={item.titleen} prefetch={false}>
                 <a className={styles.card}>
@@ -205,23 +214,14 @@ const HomeLatestScrolls = () => {
                     </h3>
                     <div className={styles.typeRow}>
                       <span className={styles.era}>
-                        {locale === "ja"
-                          ? t("home.latest.eraPeriod", { era: item.era })
-                          : locale === "zh-Hans"
-                            ? item.era_zh || `${item.era}时代`
-                            : locale === "ko" && item.era_ko ? item.era_ko : item[`era_${locale}`] ||
-                              t("home.latest.eraPeriod", {
-                                era: item.eraen || item.era,
-                              })}
+                        {eraLabel}
                       </span>
                       <span
                         className={
                           isByobu ? styles.typeBadgeByobu : styles.typeBadgeEmaki
                         }
                       >
-                        {isByobu
-                          ? t("home.latest.typeByobu")
-                          : t("home.latest.typeEmaki")}
+                        {typeLabel}
                       </span>
                     </div>
                   </div>

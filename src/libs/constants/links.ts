@@ -62,7 +62,8 @@ export const navGroups = [
     id: "explore",
     labelKey: "nav.groupExplore",
     links: [
-      { labelKey: "nav.items.emaki.label", path: "/type/emaki" },
+      { labelKey: "home.galleryLink", path: "/emaki-hub" },
+      { labelKey: "nav.items.emakiHub.label", path: "/emaki" },
       { labelKey: "nav.items.byobu.label", path: BYOBU_HUB_PATH },
       { labelKey: "nav.items.themeHubs.label", path: "/hub" },
       {

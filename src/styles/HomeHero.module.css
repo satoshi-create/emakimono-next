@@ -280,3 +280,51 @@
     transform: translateY(3px);
   }
 }
+
+/* ヒーロー右上端のランキング・鑑賞数バッジ */
+.statsCornerBadge {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.5rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(18, 16, 14, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.statsRank {
+  color: #ffd166;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statsDivider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.statsViews {
+  color: rgba(255, 255, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .statsCornerBadge {
+    top: 0.75rem;
+    right: 0.85rem;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.72rem;
+  }
+}

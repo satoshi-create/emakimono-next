@@ -4,7 +4,7 @@ import { useTranslation } from "next-i18next";
 import { useEffect, useMemo, useState } from "react";
 import { getHomeHeroConfig, resolveHeroPrimaryCta } from "@/data/homeHeroConfig";
 import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
-import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/HomeHero.module.css";
 
 function resolveSceneImageUrl(rawSrc) {
@@ -15,7 +15,7 @@ function resolveSceneImageUrl(rawSrc) {
   return buildCloudinaryUrl(rawSrc, ["c_limit", "w_800", "f_auto", "q_auto:good"]);
 }
 
-export default function HomeHero({ emakis = [], heroScenesBySlug = {} }) {
+export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStatsBySlug = {} }) {
   const { locale = "ja" } = useRouter();
   const { t } = useTranslation("common");
   const config = useMemo(() => getHomeHeroConfig(locale), [locale]);
@@ -32,6 +32,7 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {} }) {
   }, [locale]);
 
   const activeWork = featuredWorks[activeIndex] || featuredWorks[0] || null;
+  const activeStats = activeWork ? heroStatsBySlug[activeWork.titleen] : null;
   const sceneBundle = activeWork ? heroScenesBySlug[activeWork.titleen] : null;
   const isLtr = (sceneBundle?.readingDirection || activeWork?.readingDirection) === "ltr";
 
@@ -52,14 +53,14 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {} }) {
 
   const workTitle = activeWork ? emakiDisplayTitle(activeWork, locale) : "";
   const workEra = activeWork
-    ? locale === "ja"
-      ? `${activeWork.era}時代`
-      : getLocalizedField(activeWork, "era", locale) || activeWork.eraen
+    ? formatEraLabel(activeWork.eraen, locale) ||
+      getLocalizedField(activeWork, "era", locale) ||
+      activeWork.eraen
     : "";
   const workType = activeWork
-    ? locale === "ja"
-      ? activeWork.type
-      : getLocalizedField(activeWork, "type", locale) || activeWork.typeen
+    ? formatTypeLabel(activeWork.typeen, locale) ||
+      getLocalizedField(activeWork, "type", locale) ||
+      activeWork.typeen
     : "";
 
   return (
@@ -87,6 +88,22 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {} }) {
         </div>
       )}
       <div className={styles.bgOverlay} />
+
+      {activeStats && (activeStats.rank || activeStats.views != null) && (
+        <div className={styles.statsCornerBadge} aria-label="Popularity stats">
+          {activeStats.rank ? (
+            <span className={styles.statsRank}>🏆 #{activeStats.rank}</span>
+          ) : null}
+          {activeStats.rank && activeStats.views != null ? (
+            <span className={styles.statsDivider} />
+          ) : null}
+          {activeStats.views != null ? (
+            <span className={styles.statsViews}>
+              👁 {Number(activeStats.views).toLocaleString()}
+            </span>
+          ) : null}
+        </div>
+      )}
 
       <div className={styles.innerContainer}>
         <div className={styles.textCol}>

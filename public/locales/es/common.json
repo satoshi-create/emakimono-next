@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "Raíces del manga"
+      },
+      "emakiHub": {
+        "label": "Emaki — Rollos narrativos"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "Contempla rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal: Chōjū-jinbutsu-giga, Rollos del Infierno, Rollos de los Espíritus Hambrientos, Kusōzu y más. Explora por tema.",
     "themeSectionTitle": "Explorar por tema",
     "latestSectionTitle": "Últimas obras",
-    "popularSectionTitle": "Emaki populares",
-    "popularMoreLink": "Ver más emaki populares",
+    "popularSectionTitle": "Obras populares",
+    "popularMoreLink": "Ver más obras populares",
     "latestNewBadge": "NEW",
     "latestOrderBadge": "#{{order}}",
-    "featuredSectionTitle": "Más rollos",
-    "galleryLink": "Ver galería de emaki",
+    "featuredSectionTitle": "Explorar más obras",
+    "galleryLink": "Explorar todas las obras",
     "hubTeaserSectionTitle": "Colecciones clásicas",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "Rollo (Emaki)",
       "typeByobu": "Byōbu",
       "prevWork": "Obra anterior",
-      "nextWork": "Obra siguiente"
+      "nextWork": "Obra siguiente",
+      "typeTapestry": "Tapices",
+      "typeHandscroll": "Rollos"
+    },
+    "formats": {
+      "all": "Todo",
+      "emaki": "Emaki",
+      "byobu": "Biombos",
+      "handscroll": "Rollos",
+      "tapestry": "Tapices"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "Browse the emaki gallery"
   },
   "emakiHub": {
-    "pagetitle": "Mapa turístico — Kioto y Kamakura",
-    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
-    "metaDesc": "Visita los lugares donde se crearon los emaki. Sigue rutas turísticas recomendadas por Kioto y Kamakura, explora Chōjū-jinbutsu-giga, los Rollos del Infierno y los Rollos de los Espíritus Hambrientos en un mapa, descubre sus vínculos con el manga y el anime, y desenrolla cada obra horizontalmente.",
-    "metaDescEn": "Visit the places where emaki were created. Explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a sightseeing map of Kyoto and Kamakura, then unroll each scroll horizontally.",
-    "breadcrumb": "Mapa turístico",
-    "topBannerTitle": "Explora los emaki en un mapa turístico",
-    "topBannerCta": "Explorar el mapa de Kioto y Kamakura →",
-    "heroLead": "Sigue los rollos y los lugares de donde provienen.",
-    "heroLeadEn": "Follow the scrolls, and the places they came from.",
-    "viewerBtn": "Desenrollar el rollo",
-    "viewerBtnEn": "Unroll the scroll",
-    "comingSoon": "Próximamente",
-    "comingSoonDesc": "Próximamente. Mantente atento.",
-    "comingSoonDescEn": "Coming soon. Please stay tuned.",
-    "themeFilter": "Filtrar por tema",
-    "themeFilterEn": "Filter by theme",
-    "viewToggle": "Modo de vista",
-    "grid": "Tarjetas",
-    "gridEn": "Cards",
-    "map": "Mapa",
-    "mapEn": "Map",
-    "openMap": "Abrir en Google Maps",
-    "openMapEn": "Open in Google Maps",
-    "spotLabel": "Sitio relacionado",
-    "spotLabelEn": "Related site",
-    "sectionTitle": "Explorar los rollos",
-    "sectionTitleEn": "Browse the scrolls",
-    "sectionDesc": "Descubre rollos vinculados a la región seleccionada, en tarjetas o en el mapa.",
-    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
-    "mapLinkLabel": "Ver los lugares relacionados con este rollo en el mapa turístico",
-    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
-    "routesTitle": "Rutas recomendadas",
-    "routesTitleEn": "Recommended Routes",
-    "routesDesc": "Rutas seleccionadas que conectan los lugares donde se conservaron y crearon los emaki.",
-    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
-    "routeDuration": "Duración",
-    "routeDurationEn": "Duration",
-    "routeViewOnMap": "Ver en el mapa",
-    "routeViewOnMapEn": "View on map",
-    "mapFullscreenOpen": "Abrir mapa en pantalla completa",
-    "mapFullscreenClose": "Cerrar pantalla completa",
-    "mapFullscreenOpenEn": "Open map in fullscreen",
-    "mapFullscreenCloseEn": "Close fullscreen",
-    "routesClose": "Cerrar rutas recomendadas",
-    "routesCloseEn": "Close recommended routes",
-    "routeStopEmaki": "Sitio relacionado con emaki",
-    "routeStopEmakiEn": "Emaki-related site",
-    "routeStopSpot": "Punto de interés turístico",
-    "routeStopSpotEn": "Sightseeing spot",
-    "mediaTitle": "Manga y anime × Emaki",
-    "mediaTitleEn": "Manga & Anime × Emaki",
-    "mediaDesc": "Los universos de muchas historias conocidas tienen sus raíces en los rollos ilustrados de los períodos Heian y Kamakura.",
-    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
-    "mediaViewEmaki": "Desenrollar este rollo",
-    "mediaViewEmakiEn": "Unroll this scroll",
-    "mediaOfficial": "Sitio oficial",
-    "mediaOfficialEn": "Official site",
-    "mediaTypeAnime": "Anime",
-    "mediaTypeAnimeEn": "Anime",
-    "mediaTypeManga": "Manga",
-    "mediaTypeMangaEn": "Manga"
+    "pagetitle": "Emaki — Rollos narrativos",
+    "metaDesc": "Los emaki son rollos narrativos horizontales japoneses que combinan caligrafía y pintura continua de derecha a izquierda.",
+    "breadcrumb": "Emaki — Rollos narrativos",
+    "introTitle": "Emaki — Rollos narrativos",
+    "intro": "Los emaki son rollos horizontales tradicionales de Japón en los que la caligrafía y la pintura se alternan de derecha a izquierda para desplegar relatos escena por escena.",
+    "scrollSectionTitle": "Obras en rollos narrativos",
+    "scrollSectionTitleEn": "Works on picture scrolls"
   },
   "mangaRoots": {
     "pagetitle": "Las raíces antiguas del manga y el anime",
@@ -1141,7 +1099,9 @@
     "paginationAria": "Paginación de la lista de emaki",
     "prev": "Anterior",
     "next": "Siguiente",
-    "pageStatus": "Página {{page}} de {{totalPages}} ({{total}} obras)"
+    "pageStatus": "Página {{page}} de {{totalPages}} ({{total}} obras)",
+    "format": "Formato",
+    "allFormats": "Todos los formatos"
   },
   "polaroidBoard": {
     "pageTitle": "Pizarra Polaroid de Emaki | Visor de Emakimono",
@@ -1255,5 +1215,8 @@
     "relatedPublicBoards": "Tableros públicos relacionados",
     "sourceAndReferences": "Fuentes y referencias",
     "references": "Referencias"
+  },
+  "allWorks": {
+    "metaDesc": "Explora todos los rollos narrativos, biombos y tapices por formato o época."
   }
 }

@@ -3,6 +3,8 @@ import { getAllHubPages, getHubSlugsForEmaki } from "@/libs/hubPages";
 import styles from "@/styles/CardA.module.css";
 import {
   emakiDisplayTitle,
+  formatEraLabel,
+  formatTypeLabel,
   getLocalizedField,
 } from "@/utils/emakiDisplayTitle";
 import { eraColor } from "@/utils/func";
@@ -10,18 +12,43 @@ import { faEye, faTrash, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
+import emakisData from "@/data/scroll-metadata";
+import { resolveRotatingThumb } from "@/data/thumbRotationConfig";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { useContext, useMemo } from "react";
 
-const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
-  const { locale } = useRouter();
+const normalizePath = (path) => {
+  if (!path) return "/";
+  const withoutQuery = path.split("?")[0].split("#")[0];
+  if (withoutQuery.length > 1 && withoutQuery.endsWith("/")) {
+    return withoutQuery.slice(0, -1);
+  }
+  return withoutQuery || "/";
+};
+
+const SingleCardA = ({
+  item,
+  sectiontitle,
+  columns,
+  needdesc,
+  variant,
+  onNavigateStart,
+}) => {
+  const { locale, asPath } = useRouter();
   const { t } = useTranslation("common");
   const { closeSearchModal, rankingData } = useContext(AppContext);
+  const resolvedThumbInfo = useMemo(() => {
+    const fullRecord = Array.isArray(emakisData)
+      ? emakisData.find((e) => e && e.titleen === item?.titleen)
+      : null;
+    return resolveRotatingThumb(fullRecord || item);
+  }, [item]);
   const {
     titleen,
     title,
     thumb,
+    thumbObjectPosition,
     edition,
     author,
     authoren,
@@ -87,8 +114,26 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
     }
   };
 
+  const handleCardClick = (e) => {
+    if (!onNavigateStart) {
+      closeSearchModal();
+      return;
+    }
+    const anchor = e.target.closest("a");
+    const href = anchor?.getAttribute("href");
+    if (!href || href.startsWith("#")) {
+      closeSearchModal();
+      return;
+    }
+    if (normalizePath(href) === normalizePath(asPath)) {
+      closeSearchModal();
+      return;
+    }
+    onNavigateStart();
+  };
+
   return (
-    <div className={styles.cardOuter} onClick={closeSearchModal}>
+    <div className={styles.cardOuter} onClick={handleCardClick}>
       {sectiontitle === "さまざまな絵巻" && (
         <h4 className={styles.subtype} id="alart" value="test">
           {sectiontitle === "さまざまな絵巻" && `${subtype}絵巻`}
@@ -126,10 +171,11 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
           <Link href={viewerHref}>
             <a className={styles.singleLink}>
               <Image
-                src={thumb}
+                src={resolvedThumbInfo.thumb || thumb}
                 alt={title}
                 layout="fill"
                 objectFit="cover"
+                objectPosition={resolvedThumbInfo.thumbObjectPosition || thumbObjectPosition || "center center"}
                 sizes="(max-width: 767px) 50vw, (max-width: 1200px) 25vw, 300px"
                 loading="lazy"
                 placeholder="blur"
@@ -141,7 +187,7 @@ const SingleCardA = ({ item, sectiontitle, columns, needdesc, variant }) => {
         <div className={styles.footer}>
           <div className={styles.cat}>
             <Link href={`/type/${typeen}`}>
-              <a className={styles.type}>{getLocalizedField(item, "type", locale) || type}</a>
+              <a className={styles.type}>{formatTypeLabel(typeen, locale) || getLocalizedField(item, "type", locale) || type}</a>
             </Link>
             <Link href={`/era/${eraen}`}>
               <a

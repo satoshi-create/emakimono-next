@@ -28,6 +28,14 @@
 }
 
 /* グリッドレイアウト */
+/* two — 検索モーダル等の 2〜3 カラム */
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
 /* three */
 .three {
   display: grid;
@@ -580,6 +588,11 @@
 }
 
 @media screen and (min-width: 1024px) {
+  .two {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
   .three,
   .four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -588,6 +601,7 @@
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {
+  .two,
   .three,
   .four {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -596,6 +610,11 @@
 }
 
 @media screen and (max-width: 767px) {
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
   .three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.625rem;

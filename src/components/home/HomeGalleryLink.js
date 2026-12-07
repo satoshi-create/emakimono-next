@@ -12,7 +12,7 @@ const HomeGalleryLink = ({ surface }) => {
         surface ? styles.wrapSurface : ""
       }`}
     >
-      <Link href="/type/emaki">
+      <Link href="/emaki-hub">
         <a>
           <button type="button" className={styles.btn}>
             {t("home.galleryLink")}

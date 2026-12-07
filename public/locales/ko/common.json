@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "만화의 뿌리"
+      },
+      "emakiHub": {
+        "label": "에마키 — 두루마리 그림"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "헤이안~가마쿠라 시대의 그림 두루마리(에마키)를 가로 스크롤로 감상하세요. 조수인물희화, 지옥초지, 아귀초지, 구상도 등 테마별로 탐색할 수 있습니다.",
     "themeSectionTitle": "테마별로 찾기",
     "latestSectionTitle": "최신 공개 작품",
-    "popularSectionTitle": "인기 그림 두루마리",
+    "popularSectionTitle": "인기 작품",
     "popularMoreLink": "인기 작품 더 보기",
     "latestNewBadge": "NEW",
     "latestOrderBadge": "#{{order}}",
-    "featuredSectionTitle": "추천 그림 두루마리",
-    "galleryLink": "그림 두루마리 전체 목록 보기",
+    "featuredSectionTitle": "더 많은 작품 둘러보기",
+    "galleryLink": "전체 작품 보기",
     "hubTeaserSectionTitle": "대표 특집 허브",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "그림 두루마리",
       "typeByobu": "병풍화",
       "prevWork": "이전 작품",
-      "nextWork": "다음 작품"
+      "nextWork": "다음 작품",
+      "typeTapestry": "태피스트리",
+      "typeHandscroll": "장권"
+    },
+    "formats": {
+      "all": "전체",
+      "emaki": "에마키",
+      "byobu": "병풍",
+      "handscroll": "장권",
+      "tapestry": "태피스트리"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "Browse the emaki gallery"
   },
   "emakiHub": {
-    "pagetitle": "에마키 성지순례 지도 — 교토 & 가마쿠라",
-    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
-    "metaDesc": "그림 두루마리가 탄생하고 전해진 교토와 가마쿠라의 명소를 지도로 둘러보세요.",
-    "metaDescEn": "Visit the places where emaki were created. Explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a sightseeing map of Kyoto and Kamakura, then unroll each scroll horizontally.",
-    "breadcrumb": "성지순례 지도",
-    "topBannerTitle": "성지순례 지도로 그림 두루마리 탐색하기",
-    "topBannerCta": "교토·가마쿠라 지도 열기 →",
-    "heroLead": "그림 두루마리와 그 작품이 태어난 장소를 따라가는 여행.",
-    "heroLeadEn": "Follow the scrolls, and the places they came from.",
-    "viewerBtn": "두루마리 펼치기",
-    "viewerBtnEn": "Unroll the scroll",
-    "comingSoon": "준비 중",
-    "comingSoonDesc": "곧 공개될 예정입니다.",
-    "comingSoonDescEn": "Coming soon. Please stay tuned.",
-    "themeFilter": "테마 필터",
-    "themeFilterEn": "Filter by theme",
-    "viewToggle": "보기 모드",
-    "grid": "카드",
-    "gridEn": "Cards",
-    "map": "지도",
-    "mapEn": "Map",
-    "openMap": "Google 지도에서 열기",
-    "openMapEn": "Open in Google Maps",
-    "spotLabel": "관련 명소",
-    "spotLabelEn": "Related site",
-    "sectionTitle": "관련 그림 두루마리 둘러보기",
-    "sectionTitleEn": "Browse the scrolls",
-    "sectionDesc": "선택한 지역과 인연이 깊은 그림 두루마리를 카드 또는 지도로 탐색하세요.",
-    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
-    "mapLinkLabel": "이 작품의 관련 명소를 성지순례 지도에서 보기",
-    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
-    "routesTitle": "추천 순례 코스",
-    "routesTitleEn": "Recommended Routes",
-    "routesDesc": "그림 두루마리가 제작되고 소장된 사찰과 박물관을 잇는 추천 산책 코스입니다.",
-    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
-    "routeDuration": "소요 시간",
-    "routeDurationEn": "Duration",
-    "routeViewOnMap": "지도에서 보기",
-    "routeViewOnMapEn": "View on map",
-    "mapFullscreenOpen": "지도 전체 화면 열기",
-    "mapFullscreenClose": "전체 화면 닫기",
-    "mapFullscreenOpenEn": "Open map in fullscreen",
-    "mapFullscreenCloseEn": "Close fullscreen",
-    "routesClose": "추천 코스 닫기",
-    "routesCloseEn": "Close recommended routes",
-    "routeStopEmaki": "에마키 관련 명소",
-    "routeStopEmakiEn": "Emaki-related site",
-    "routeStopSpot": "주변 관광 명소",
-    "routeStopSpotEn": "Sightseeing spot",
-    "mediaTitle": "만화·애니메이션 × 그림 두루마리",
-    "mediaTitleEn": "Manga & Anime × Emaki",
-    "mediaDesc": "현대 만화와 애니메이션의 세계관 속에는 헤이안~가마쿠라 그림 두루마리의 DNA가 살아 숨 쉬고 있습니다.",
-    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
-    "mediaViewEmaki": "이 두루마리 펼치기",
-    "mediaViewEmakiEn": "Unroll this scroll",
-    "mediaOfficial": "공식 사이트",
-    "mediaOfficialEn": "Official site",
-    "mediaTypeAnime": "Anime",
-    "mediaTypeAnimeEn": "Anime",
-    "mediaTypeManga": "Manga",
-    "mediaTypeMangaEn": "Manga"
+    "pagetitle": "에마키 — 일본 전통 두루마리 그림",
+    "metaDesc": "에마키는 글과 그림이 이어지며 오른쪽에서 왼쪽으로 펼쳐 감상하는 일본의 전통 가로 두루마리 회화입니다.",
+    "breadcrumb": "에마키 — 두루마리 그림",
+    "introTitle": "에마키 — Picture Scrolls",
+    "intro": "에마키는 이야기 글(고토바가키)과 회화가 번갈아 이어지며 오른쪽에서 왼쪽으로 두루마리를 펼쳐 시간의 흐름과 서사를 감상하는 일본 고유의 회화 형식입니다.",
+    "scrollSectionTitle": "에마키 소장 작품",
+    "scrollSectionTitleEn": "Works on picture scrolls"
   },
   "mangaRoots": {
     "pagetitle": "만화와 애니메이션의 천년 뿌리",
@@ -1141,7 +1099,9 @@
     "paginationAria": "작품 목록 페이지 이동",
     "prev": "이전",
     "next": "다음",
-    "pageStatus": "{{totalPages}}페이지 중 {{page}}페이지 (총 {{total}}작품)"
+    "pageStatus": "{{totalPages}}페이지 중 {{page}}페이지 (총 {{total}}작품)",
+    "format": "형식",
+    "allFormats": "모든 형식"
   },
   "polaroidBoard": {
     "pageTitle": "에마키 폴라로이드 화이트보드 | 에마키모노 뷰어",
@@ -1255,5 +1215,8 @@
     "relatedPublicBoards": "관련 공개 보드",
     "sourceAndReferences": "출처 및 참고문헌",
     "references": "참고문헌"
+  },
+  "allWorks": {
+    "metaDesc": "에마키, 병풍, 장권, 태피스트리 등 모든 소장 작품을 형식과 시대별로 감상하세요."
   }
 }

@@ -1,3 +1,4 @@
+import React from "react";
 import HomeGalleryLink from "@/components/home/HomeGalleryLink";
 import HomeHero from "@/components/home/HomeHero";
 import { getHomeHeroConfig, HERO_START_SCENE_BY_SLUG } from "@/data/homeHeroConfig";
@@ -107,7 +108,7 @@ const buildHomeJsonLd = ({
   );
 };
 
-const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {} }) => {
+const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {}, heroStatsBySlug = {} }) => {
   const { t: tCommon } = useTranslation("common");
   const { t: meta } = useLocaleMeta();
   const { locale, defaultLocale } = useRouter();
@@ -157,9 +158,13 @@ const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {} }) => 
         jsonLd={jsonLd}
       />
       <Header fixed={false} />
-      <HomeHero emakis={removeNestedArrayObj} heroScenesBySlug={heroScenesBySlug} />
-      <TopRanking bcg="var(--clr-surface)" emakis={popularEmakis} />
+      <HomeHero
+        emakis={removeNestedArrayObj}
+        heroScenesBySlug={heroScenesBySlug}
+        heroStatsBySlug={heroStatsBySlug}
+      />
       <HomeLatestScrolls />
+      <TopRanking bcg="var(--clr-surface)" emakis={popularEmakis} />
       <HomePublicBoards />
       <HomeHubSection hubs={themeHubs} surface />
       {allKeywords.length > 0 && (
@@ -187,9 +192,11 @@ const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {} }) => 
 
 export const getStaticProps = async ({ locale }) => {
   let popularEmakis = [];
+  let fullRanking = [];
   try {
     const pageViews = await fetchRankingPageViews();
-    popularEmakis = buildRankingData(pageViews, 4);
+    fullRanking = buildRankingData(pageViews, emakisData.length);
+    popularEmakis = fullRanking.slice(0, 4);
   } catch (error) {
     console.warn("Home getStaticProps: GA ranking fetch failed", error.message);
   }
@@ -228,7 +235,16 @@ export const getStaticProps = async ({ locale }) => {
 
   const heroCfg = getHomeHeroConfig(locale ?? "ja");
   const heroScenesBySlug = {};
+  const heroStatsBySlug = {};
+  const rankingMap = new Map(fullRanking.map((item, i) => [item.titleen, { ...item, rankIndex: i + 1 }]));
   for (const slug of heroCfg.slugs || []) {
+    const rItem = rankingMap.get(slug);
+    if (rItem) {
+      heroStatsBySlug[slug] = {
+        rank: rItem.rank || rItem.rankIndex || null,
+        views: rItem.views ?? rItem.pageViews ?? rItem.pv ?? null,
+      };
+    }
     const found = emakisData.find((item) => item.titleen === slug);
     if (found && Array.isArray(found.emakis)) {
       heroScenesBySlug[slug] = {
@@ -249,6 +265,7 @@ export const getStaticProps = async ({ locale }) => {
       popularEmakis,
       themeHubs,
       heroScenesBySlug,
+      heroStatsBySlug,
       ...(await serverSideTranslations(locale ?? "ja", ["common"])),
     },
     // /ranking と同様。人気枠を初回 HTML に載せ CLS を防ぐ

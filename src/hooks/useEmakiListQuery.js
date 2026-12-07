@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
-import { getLocalizedField } from "@/utils/emakiDisplayTitle";
+import {
+  formatEraLabel,
+  formatTypeLabel,
+  getLocalizedField,
+} from "@/utils/emakiDisplayTitle";
 
 export function getEmakiListInitialSortBy(query) {
   return query?.sort === "views" ? "views" : "newest";
@@ -27,6 +31,7 @@ export function useEmakiListQuery({
   locale,
   isEn,
   sortBy,
+  selectedType = "all",
   selectedEra,
   selectedHubSlug,
   hubFilterOptions,
@@ -46,13 +51,30 @@ export function useEmakiListQuery({
     return map;
   }, [rankingData]);
 
-  const eraOptions = useMemo(() => {
-    const set = new Set();
+  const typeOptions = useMemo(() => {
+    const map = new Map();
     emakis.forEach((it) => {
-      const eraLabel = getLocalizedField(it, "era", effectiveLocale);
-      if (eraLabel) set.add(eraLabel);
+      const key = String(it.typeen || "").trim().toLowerCase();
+      if (!key) return;
+      const label =
+        formatTypeLabel(key, effectiveLocale) ||
+        getLocalizedField(it, "type", effectiveLocale) ||
+        key;
+      if (!map.has(key)) map.set(key, { value: key, label });
     });
-    return Array.from(set);
+    return Array.from(map.values());
+  }, [emakis, effectiveLocale]);
+
+  const eraOptions = useMemo(() => {
+    const map = new Map();
+    emakis.forEach((it) => {
+      const key = String(it.eraen || "").trim().toLowerCase();
+      const label =
+        formatEraLabel(key, effectiveLocale) ||
+        getLocalizedField(it, "era", effectiveLocale);
+      if (label && !map.has(label)) map.set(label, label);
+    });
+    return Array.from(map.values());
   }, [emakis, effectiveLocale]);
 
   const displayedEmakis = useMemo(() => {
@@ -64,9 +86,17 @@ export function useEmakiListQuery({
 
   const processedEmakis = useMemo(() => {
     let list = displayedEmakis.map((item, _idx) => ({ ...item, _idx }));
+    if (selectedType && selectedType !== "all") {
+      list = list.filter(
+        (it) => String(it.typeen || "").trim().toLowerCase() === selectedType
+      );
+    }
     if (selectedEra !== "all") {
       list = list.filter((it) => {
-        const eraLabel = getLocalizedField(it, "era", effectiveLocale);
+        const key = String(it.eraen || "").trim().toLowerCase();
+        const eraLabel =
+          formatEraLabel(key, effectiveLocale) ||
+          getLocalizedField(it, "era", effectiveLocale);
         return eraLabel === selectedEra;
       });
     }
@@ -83,6 +113,7 @@ export function useEmakiListQuery({
     return list.map(({ _idx, ...rest }) => rest);
   }, [
     displayedEmakis,
+    selectedType,
     selectedEra,
     effectiveSortBy,
     pageViewMap,
@@ -99,7 +130,7 @@ export function useEmakiListQuery({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedHubSlug, selectedEra, effectiveSortBy]);
+  }, [selectedHubSlug, selectedType, selectedEra, effectiveSortBy]);
 
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
@@ -109,6 +140,7 @@ export function useEmakiListQuery({
     !preserveOrder && processedEmakis.length > PAGE_SIZE;
 
   return {
+    typeOptions,
     eraOptions,
     processedEmakis,
     paginatedEmakis,

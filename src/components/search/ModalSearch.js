@@ -1,34 +1,41 @@
-import CardForSearchResults from "@/components/search/CardForSearchResults";
+import CardA from "@/components/ui/CardA";
 import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/Search.css.module.css";
+import { formatEraLabel, formatTypeLabel } from "@/utils/emakiDisplayTitle";
 import ExtractingListData from "@/utils/ExtractingListData";
-import { authorItem, eraColor, typeItem } from "@/utils/func";
+import { authorItem, typeItem } from "@/utils/func";
 import { faClose, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
-import { useContext, useReducer, useRef, useState } from "react";
-import styled from "styled-components";
+import { useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { toRomaji } from "wanakana";
 
-const Button = styled.button`
-  &:focus {
-    background: ${(props) => eraColor(props.item)};
+const compareNewest = (a, b) => {
+  const pa = a.publishedAt;
+  const pb = b.publishedAt;
+  if (pa && pb) {
+    const byDate = pb.localeCompare(pa);
+    if (byDate !== 0) return byDate;
+    return b._idx - a._idx;
   }
-`;
+  if (pa && !pb) return -1;
+  if (!pa && pb) return 1;
+  return b._idx - a._idx;
+};
 
-// Reducer関数（データの更新を管理）
 const reducer = (state, action) => {
   switch (action.type) {
-    case "SET_FILTERED_DATA": // 検索結果をセット
+    case "SET_FILTERED_DATA":
       return {
         ...state,
         showData: action.payload,
         page: 1,
       };
-    case "RESET_DATA": // データをリセット（初期状態に戻す）
+    case "RESET_DATA":
       return {
         ...state,
-        showData: state.data, // 全件表示
+        showData: state.data,
         page: 1,
       };
     default:
@@ -37,186 +44,223 @@ const reducer = (state, action) => {
 };
 
 const ModalSearch = () => {
-  const { closeSearchModal } = useContext(AppContext);
-  const { locale } = useRouter();
-  const initialData = ExtractingListData(); // 初期データを取得
+  const { closeSearchModal, rankingData = [] } = useContext(AppContext);
+  const { t } = useTranslation("common");
+  const router = useRouter();
+  const { locale = "ja" } = router;
+  const initialData = ExtractingListData();
 
-  // useReducerで状態を管理
   const [state, dispatch] = useReducer(reducer, {
-    data: initialData, // 元データ
-    showData: initialData, // 全件表示
-    page: 1, // 現在のページ（ロードした回数）
+    data: initialData,
+    showData: initialData,
+    page: 1,
   });
 
-  const [searchKeyword, setSearchKeyword] = useState(""); // 検索キーワード
-  const [displayKeyword, setDisplayKeyword] = useState(""); // results for に表示する用
-  const [isComposing, setIsComposing] = useState(false); // 日本語入力中かどうか
-  const observerTarget = useRef(); // スクロール監視対象の要素
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [displayKeyword, setDisplayKeyword] = useState("");
+  const [isComposing, setIsComposing] = useState(false);
+  const [selectedType, setSelectedType] = useState("all");
+  const [selectedEra, setSelectedEra] = useState("all");
+  const [selectedAuthor, setSelectedAuthor] = useState("all");
+  const [sortBy, setSortBy] = useState("newest");
+  const [viewMode, setViewMode] = useState("card");
+  const [isNavigating, setIsNavigating] = useState(false);
+  const isNavigatingRef = useRef(false);
+  const observerTarget = useRef();
 
-  const filterData = (keyword, updateDisplay = true) => {
-    if (keyword.trim() === "") {
-      // 入力が空の場合、すべてのデータを表示
+  const pageViewMap = useMemo(() => {
+    const map = new Map();
+    rankingData.forEach((r) => {
+      if (r?.titleen != null) map.set(r.titleen, Number(r.pageView) || 0);
+    });
+    return map;
+  }, [rankingData]);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  useEffect(() => {
+    const finishNavigation = () => {
+      if (!isNavigatingRef.current) return;
+      isNavigatingRef.current = false;
+      setIsNavigating(false);
+      closeSearchModal();
+    };
+    router.events.on("routeChangeComplete", finishNavigation);
+    router.events.on("routeChangeError", finishNavigation);
+    return () => {
+      router.events.off("routeChangeComplete", finishNavigation);
+      router.events.off("routeChangeError", finishNavigation);
+    };
+  }, [router.events, closeSearchModal]);
+
+  const handleNavigateStart = () => {
+    isNavigatingRef.current = true;
+    setIsNavigating(true);
+  };
+
+  const applyFilters = ({
+    keyword = searchKeyword,
+    type = selectedType,
+    era = selectedEra,
+    author = selectedAuthor,
+    sort = sortBy,
+    updateDisplay = true,
+  } = {}) => {
+    let next = state.data;
+
+    if (keyword.trim()) {
+      const romajiKeyword = toRomaji(keyword);
+      const regx = new RegExp(romajiKeyword, "i");
+      next = next.filter((item) => {
+        const title = toRomaji(
+          (item.title || "") +
+            (item.edition || "") +
+            (item.titleen || "") +
+            (item.title_en || "") +
+            (item.author || "") +
+            (item.authoren || "")
+        );
+        return regx.test(title);
+      });
+      if (updateDisplay) setDisplayKeyword(keyword);
+    } else if (updateDisplay) {
+      setDisplayKeyword("");
+    }
+
+    if (type !== "all") {
+      const normalized = String(type || "").trim().toLowerCase();
+      next = next.filter(
+        (item) => String(item.typeen || "").trim().toLowerCase() === normalized
+      );
+    }
+
+    if (era !== "all") {
+      const normalized = String(era || "").trim().toLowerCase();
+      next = next.filter(
+        (item) => String(item.eraen || "").trim().toLowerCase() === normalized
+      );
+    }
+
+    if (author !== "all") {
+      next =
+        locale === "ja"
+          ? next.filter((item) => item.author === author)
+          : next.filter((item) => item.authoren === author);
+    }
+
+    const indexed = next.map((item, _idx) => ({ ...item, _idx }));
+    if (sort === "views") {
+      indexed.sort(
+        (a, b) =>
+          (pageViewMap.get(b.titleen) || 0) - (pageViewMap.get(a.titleen) || 0)
+      );
+    } else {
+      indexed.sort(compareNewest);
+    }
+    next = indexed.map(({ _idx, ...rest }) => rest);
+
+    const hasFilter =
+      keyword.trim() ||
+      type !== "all" ||
+      era !== "all" ||
+      author !== "all" ||
+      sort !== "newest";
+
+    if (!hasFilter) {
       dispatch({ type: "RESET_DATA" });
       return;
     }
 
-    // 入力文字列をローマ字に変換
-    const romajiKeyword = toRomaji(keyword);
-
-    // 大文字・小文字を区別しない正規表現
-    const regx = new RegExp(romajiKeyword, "i");
-    const filteredData = state.data.filter((item) => {
-      // データ内のタイトルをローマ字に変換
-      const title = toRomaji(
-        item.title + item.edition + item.titleen + item.author + item.authoren
-      );
-
-      // ローマ字またはそのままの文字列で一致するかを確認
-      return regx.test(title);
-    });
-
-    // 検索結果を更新
-    dispatch({
-      type: "SET_FILTERED_DATA",
-      payload: filteredData,
-    });
-    if (updateDisplay) {
-      setDisplayKeyword(keyword); // 手動入力時のみ更新
-    }
+    dispatch({ type: "SET_FILTERED_DATA", payload: next });
   };
 
   const handleInput = (e) => {
     const keyword = e.currentTarget.value;
     setSearchKeyword(keyword);
-    // 日本語入力中でもリアルタイムフィルタリングを実行
-    filterData(keyword, true);
+    applyFilters({ keyword, updateDisplay: true });
   };
 
   const handleCompositionStart = () => {
-    setIsComposing(true); // 日本語入力開始
+    setIsComposing(true);
   };
 
   const handleCompositionEnd = (e) => {
-    setIsComposing(false); // 日本語入力終了
-    // 入力が確定した時点でフィルタリングをもう一度実行
-    filterData(e.currentTarget.value);
+    setIsComposing(false);
+    applyFilters({ keyword: e.currentTarget.value });
   };
 
-  /**
-   * IntersectionObserver を使用してスクロールを監視
-   * 一番下の要素が表示されたら新しいデータをロード
-   */
-  // useEffect(() => {
-  //   const observer = new IntersectionObserver(
-  //     (entries) => {
-  //       const target = entries[0];
-  //       // console.log("🟢 Observer triggered!", target.isIntersecting); // デバッグ用
-  //       if (target.isIntersecting) {
-  //         // console.log("🔵 Loading more items...");
-  //         loadMoreItems(); // 追加データを読み込む
-  //       }
-  //     },
-  //     { threshold: 0.1 } // 100%表示されたら実行
-  //   );
-
-  //   if (observerTarget.current) {
-  //     observer.observe(observerTarget.current);
-  //     // console.log("✅ Observer is set on target");
-  //   } else {
-  //     console.error("❌ observerTarget is null");
-  //   }
-
-  //   return () => {
-  //     if (observerTarget.current) observer.unobserve(observerTarget.current);
-  //   };
-  // }, [state.showData, loadMoreItems]); // showData が更新されたら監視をセットし直す
-
-  /**
-   * 無限スクロールで追加データを読み込む
-   */
-  // const loadMoreItems = useCallback(() => {
-  //   const start = state.page * ITEMS_PER_PAGE; // 次のデータの開始位置
-  //   const end = start + ITEMS_PER_PAGE; // 次のデータの終了位置
-  //   const newItems = state.data.slice(start, end); // 次の10件を取得
-
-  //   if (newItems.length > 0) {
-  //     dispatch({
-  //       type: "SET_FILTERED_DATA",
-  //       payload: [...state.showData, ...newItems],
-  //     });
-  //     state.page++; // ページを1つ増やす
-  //   }
-  // }, [state.page, state.data, state.showData, dispatch]);
-
-  const types = typeItem(state.data).sort((a, b) =>
-    a.total > b.total ? -1 : 1
+  const types = useMemo(
+    () => typeItem(state.data).sort((a, b) => (a.total > b.total ? -1 : 1)),
+    [state.data]
   );
 
-  const authors = authorItem(state.data).sort((a, b) =>
-    a.total > b.total ? -1 : 1
+  const eras = useMemo(() => {
+    const map = new Map();
+    state.data.forEach((item) => {
+      const key = String(item.eraen || "").trim().toLowerCase();
+      if (!key) return;
+      if (!map.has(key)) {
+        map.set(key, {
+          eraen: key,
+          era: item.era,
+          label: formatEraLabel(key, locale) || item.era || key,
+        });
+      }
+    });
+    return Array.from(map.values());
+  }, [state.data, locale]);
+
+  const authors = useMemo(
+    () => authorItem(state.data).sort((a, b) => (a.total > b.total ? -1 : 1)),
+    [state.data]
   );
 
-  const eras = [
-    { era: "平安", eraen: "heiann" },
-    { era: "鎌倉", eraen: "kamakura" },
-    { era: "室町", eraen: "muromachi" },
-    // { era: "安土・桃山", eraen: "aduchimomoyama" },
-    // { era: "江戸", eraen: "edo" },
-    // { era: "明治", eraen: "meiji" },
-  ];
-
-  const selectAll = (e) => {
-    dispatch({ type: "RESET_DATA" });
-    setSearchKeyword("");
-    return;
-  };
-
-  const selectTypes = (e) => {
-    const el = e.target.value;
-    const selectTypeItems =
-      locale === "en"
-        ? state.data.filter((item) => item.typeen === el)
-        : state.data.filter((item) => item.type === el);
-    dispatch({ type: "SET_FILTERED_DATA", payload: selectTypeItems });
-    setSearchKeyword(""); // 🔹 検索ボックスは空のまま
-    setDisplayKeyword(el); // 🔹 "results for" にのみ表示
-  };
-
-  const selectEras = (e) => {
-    const el = e.target.value;
-    const selectEraItems =
-      locale === "en"
-        ? state.data.filter((item) => item.eraen === el)
-        : state.data.filter((item) => item.era === el);
-
-    dispatch({ type: "SET_FILTERED_DATA", payload: selectEraItems });
-    setSearchKeyword(""); // 🔹 検索ボックスは空のまま
-    setDisplayKeyword(el); // 🔹 "results for" にのみ表示
-  };
-
-  const selectAuthor = (e) => {
-    const el = e.target.value;
-    const selectAuthorItems =
-      locale === "en"
-        ? state.data.filter((item) => item.authoren === el)
-        : state.data.filter((item) => item.author === el);
-
-    dispatch({ type: "SET_FILTERED_DATA", payload: selectAuthorItems });
-    setSearchKeyword(""); // 🔹 検索ボックスは空のまま
-    setDisplayKeyword(el); // 🔹 "results for" にのみ表示
-  };
+  const hasActiveConditions =
+    Boolean(searchKeyword.trim()) ||
+    selectedType !== "all" ||
+    selectedEra !== "all" ||
+    selectedAuthor !== "all" ||
+    sortBy !== "newest";
 
   const handleReset = () => {
-    setSearchKeyword(""); // 🔹 検索ボックスを空にする
-    setDisplayKeyword(""); // 🔹 "results for" もクリア
-    dispatch({ type: "RESET_DATA" }); // 🔹 検索結果を初期状態に戻す
+    setSearchKeyword("");
+    setDisplayKeyword("");
+    setSelectedType("all");
+    setSelectedEra("all");
+    setSelectedAuthor("all");
+    setSortBy("newest");
+    dispatch({ type: "RESET_DATA" });
   };
 
   return (
     <div className={`${styles.modal}`}>
-      <div className={styles.MuiBackdrop} onClick={closeSearchModal}></div>
+      <div
+        className={styles.MuiBackdrop}
+        onClick={isNavigating ? undefined : closeSearchModal}
+      ></div>
       <div className={styles.container}>
-        <div className={`${styles.closebtn} btn`} onClick={closeSearchModal}>
+        {isNavigating && (
+          <div
+            className={styles.navigatingOverlay}
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <div className={styles.spinner} aria-hidden="true" />
+            <p className={styles.navigatingText}>
+              Loading... / 読み込み中...
+            </p>
+          </div>
+        )}
+        <div
+          className={`${styles.closebtn} btn`}
+          onClick={isNavigating ? undefined : closeSearchModal}
+        >
           <FontAwesomeIcon icon={faClose} />
         </div>
         <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
@@ -228,88 +272,149 @@ const ModalSearch = () => {
             id="search-keyword"
             type="text"
             value={searchKeyword}
-            onChange={handleInput} // 入力時のイベント
-            onCompositionStart={handleCompositionStart} // 日本語入力開始時
-            onCompositionEnd={handleCompositionEnd} // 日本語入力確定時
+            onChange={handleInput}
+            onCompositionStart={handleCompositionStart}
+            onCompositionEnd={handleCompositionEnd}
             placeholder={
-              locale == "en" ? "Search Emaki Gallary" : "絵巻を検索する"
+              locale === "ja" ? "作品を検索する" : "Search Works & Scrolls"
             }
           />
-          {/* 🔹 リセットボタンを追加 */}
           {searchKeyword && (
             <button
               type="button"
               className={styles.resetButton}
-              onClick={handleReset}
+              onClick={() => {
+                setSearchKeyword("");
+                applyFilters({ keyword: "" });
+              }}
+              aria-label={locale === "ja" ? "キーワードをクリア" : "Clear keyword"}
             >
               ✖
             </button>
           )}
         </form>
-        <div className={styles.underline}></div>
-        <div className={`${styles.selectbtn} scrollbar`}>
-          <button
-            value={"全ての作品"}
-            className={styles.typeselectbtn}
-            onClick={(e) => selectAll(e)}
+        <div className={styles.toolbar}>
+          <select
+            className={styles.toolbarSelect}
+            value={selectedType}
+            onChange={(e) => {
+              const type = e.target.value;
+              setSelectedType(type);
+              applyFilters({ type });
+            }}
+            aria-label={locale === "ja" ? "形式" : "Format"}
           >
-            {locale == "en" ? "View All Contents" : "全ての作品"}
-          </button>
-          <div className={styles.typeselect}>
-            <h4>{locale == "en" ? "View by Genre" : "タイプから見る"}</h4>
-            <div className={styles.selectbtnbox}>
-              {types.map((item, i) => (
-                <button
-                  key={i}
-                  value={locale == "en" ? item.typeen : item.type}
-                  onClick={(e) => selectTypes(e)}
-                  className={styles.typeselectbtn}
-                >
-                  {locale == "en" ? item.typeen : item.type}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className={styles.eraselect}>
-            <h4>{locale == "en" ? "View by Date" : "制作年から見る"}</h4>
-            <div className={styles.selectbtnbox}>
-              {eras.map((item, i) => (
-                <Button
-                  item={locale == "en" ? item.eraen : item.era}
-                  key={i}
-                  value={locale == "en" ? item.eraen : item.era}
-                  onClick={(e) => selectEras(e)}
-                  className={styles.eraselectbtn}
-                >
-                  {locale == "en" ? item.eraen : item.era}
-                </Button>
-              ))}
-            </div>
-          </div>
-          <div className={styles.authorselect}>
-            <h4>{locale == "en" ? "View by Artist" : "絵師から見る"}</h4>
-            <div className={styles.selectbtnbox}>
-              {authors.map((item, i) => (
-                <button
-                  key={i}
-                  value={locale == "en" ? item.authoren : item.author}
-                  onClick={(e) => selectAuthor(e)}
-                  className={styles.typeselectbtn}
-                >
-                  {locale == "en" ? item.authoren : item.author}
-                </button>
-              ))}
-            </div>
+            <option value="all">{locale === "ja" ? "形式" : "Format"}</option>
+            {types.map((item) => {
+              const label =
+                formatTypeLabel(item.typeen, locale) ||
+                item.type ||
+                item.typeen;
+              return (
+                <option key={item.typeen} value={item.typeen}>
+                  {label}
+                </option>
+              );
+            })}
+          </select>
+          <select
+            className={styles.toolbarSelect}
+            value={selectedEra}
+            onChange={(e) => {
+              const era = e.target.value;
+              setSelectedEra(era);
+              applyFilters({ era });
+            }}
+            aria-label={locale === "ja" ? "時代" : "Era"}
+          >
+            <option value="all">{locale === "ja" ? "時代" : "Era"}</option>
+            {eras.map((item) => (
+              <option key={item.eraen} value={item.eraen}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+          <select
+            className={styles.toolbarSelect}
+            value={selectedAuthor}
+            onChange={(e) => {
+              const author = e.target.value;
+              setSelectedAuthor(author);
+              applyFilters({ author });
+            }}
+            aria-label={locale === "ja" ? "絵師" : "Artist"}
+          >
+            <option value="all">{locale === "ja" ? "絵師" : "Artist"}</option>
+            {authors.map((item) => {
+              const value = locale === "ja" ? item.author : item.authoren;
+              return (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              );
+            })}
+          </select>
+          <select
+            className={styles.toolbarSelect}
+            value={sortBy}
+            onChange={(e) => {
+              const sort = e.target.value;
+              setSortBy(sort);
+              applyFilters({ sort });
+            }}
+            aria-label={t("list.sort")}
+          >
+            <option value="newest">{t("list.newest")}</option>
+            <option value="views">{t("list.byViews")}</option>
+          </select>
+          {hasActiveConditions && (
+            <button
+              type="button"
+              className={styles.filterReset}
+              onClick={handleReset}
+            >
+              {t("list.reset", locale === "ja" ? "リセット" : "Reset")}
+            </button>
+          )}
+          <div className={styles.viewToggle} role="tablist" aria-label="View">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "card"}
+              className={viewMode === "card" ? styles.viewToggleActive : ""}
+              onClick={() => setViewMode("card")}
+            >
+              {locale === "ja" ? "カード" : "Cards"}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "list"}
+              className={viewMode === "list" ? styles.viewToggleActive : ""}
+              onClick={() => setViewMode("list")}
+            >
+              {locale === "ja" ? "リスト" : "List"}
+            </button>
           </div>
         </div>
         <div className={`${styles.contents} scrollbar`}>
-          <p className={styles.resultsmsg}>
-            Results for <span>&quot;{displayKeyword}&quot;</span>
-          </p>
           {state.showData.length > 0 ? (
             <>
-              <CardForSearchResults emakis={state.showData} />
-              <div ref={observerTarget} style={{ height: "100px" }}></div>
+              {displayKeyword && (
+                <p className={styles.resultsmsg}>
+                  Results for <span>&quot;{displayKeyword}&quot;</span>
+                </p>
+              )}
+              <CardA
+                emakis={state.showData}
+                columns="two"
+                hideToolbar
+                listChrome="contentOnly"
+                viewMode={viewMode}
+                onViewModeChange={setViewMode}
+                onNavigateStart={handleNavigateStart}
+              />
+              <div ref={observerTarget} style={{ height: "40px" }}></div>
             </>
           ) : (
             <p className={styles.noresultsmsg}>

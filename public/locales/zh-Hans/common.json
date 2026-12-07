@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "漫画源流"
+      },
+      "emakiHub": {
+        "label": "绘卷 — 叙事画卷"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "横向滚动观赏平安至镰仓时期的绘卷——鸟兽人物戏画、地狱绘卷、饿鬼绘卷、九相图等。可按主题浏览。",
     "themeSectionTitle": "按主题浏览",
     "latestSectionTitle": "最新作品",
-    "popularSectionTitle": "热门绘卷",
-    "popularMoreLink": "查看更多热门绘卷",
+    "popularSectionTitle": "热门作品",
+    "popularMoreLink": "查看更多热门作品",
     "latestNewBadge": "NEW",
     "latestOrderBadge": "#{{order}}",
-    "featuredSectionTitle": "更多绘卷",
-    "galleryLink": "浏览绘卷馆",
+    "featuredSectionTitle": "更多馆藏作品",
+    "galleryLink": "浏览全部作品",
     "hubTeaserSectionTitle": "经典专题",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "绘卷",
       "typeByobu": "屏风",
       "prevWork": "上一部作品",
-      "nextWork": "下一部作品"
+      "nextWork": "下一部作品",
+      "typeTapestry": "挂毯",
+      "typeHandscroll": "长卷"
+    },
+    "formats": {
+      "all": "全部",
+      "emaki": "绘卷",
+      "byobu": "屏风",
+      "handscroll": "长卷",
+      "tapestry": "挂毯"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "浏览绘卷馆"
   },
   "emakiHub": {
-    "pagetitle": "观光地图——京都·镰仓",
-    "pagetitleEn": "观光地图——京都·镰仓",
-    "metaDesc": "走访绘卷诞生之地。沿京都·镰仓推荐路线，在地图上探索鸟兽人物戏画、地狱与饿鬼绘卷等，发现与动漫关联，再横向展开各卷。",
-    "metaDescEn": "走访绘卷故乡。在京都·镰仓观光地图上探索鸟兽人物戏画、地狱与饿鬼绘卷等，再横向展开。",
-    "breadcrumb": "观光地图",
-    "topBannerTitle": "在观光地图上探索绘卷",
-    "topBannerCta": "打开京都·镰仓观光地图 →",
-    "heroLead": "跟随绘卷，也跟随其故乡。",
-    "heroLeadEn": "跟随绘卷，也跟随其故乡。",
-    "viewerBtn": "展开绘卷",
-    "viewerBtnEn": "展开绘卷",
-    "comingSoon": "即将上线",
-    "comingSoonDesc": "即将上线，敬请期待。",
-    "comingSoonDescEn": "即将上线，敬请期待。",
-    "themeFilter": "按主题筛选",
-    "themeFilterEn": "按主题筛选",
-    "viewToggle": "视图模式",
-    "grid": "卡片",
-    "gridEn": "卡片",
-    "map": "地图",
-    "mapEn": "地图",
-    "openMap": "在 Google 地图中打开",
-    "openMapEn": "在 Google 地图中打开",
-    "spotLabel": "相关地点",
-    "spotLabelEn": "相关地点",
-    "sectionTitle": "浏览作品",
-    "sectionTitleEn": "浏览作品",
-    "sectionDesc": "以卡片或地图发现所选地区相关绘卷。",
-    "sectionDescEn": "以卡片或地图发现所选地区相关绘卷。",
-    "mapLinkLabel": "在观光地图上查看本绘卷相关地点",
-    "mapLinkLabelEn": "在观光地图上查看本绘卷相关地点",
-    "routesTitle": "推荐路线",
-    "routesTitleEn": "推荐路线",
-    "routesDesc": "串联绘卷典藏与诞生之地的精选路线。",
-    "routesDescEn": "串联绘卷典藏与诞生之地的精选路线。",
-    "routeDuration": "所需时间",
-    "routeDurationEn": "所需时间",
-    "routeViewOnMap": "在地图中查看",
-    "routeViewOnMapEn": "在地图中查看",
-    "mapFullscreenOpen": "全屏打开地图",
-    "mapFullscreenClose": "关闭全屏",
-    "mapFullscreenOpenEn": "全屏打开地图",
-    "mapFullscreenCloseEn": "关闭全屏",
-    "routesClose": "关闭推荐路线",
-    "routesCloseEn": "关闭推荐路线",
-    "routeStopEmaki": "绘卷相关地点",
-    "routeStopEmakiEn": "绘卷相关地点",
-    "routeStopSpot": "观光景点",
-    "routeStopSpotEn": "观光景点",
-    "mediaTitle": "漫画·动画 × 绘卷",
-    "mediaTitleEn": "漫画·动画 × 绘卷",
-    "mediaDesc": "熟悉故事的世界观，往往根植于平安至镰仓绘卷。",
-    "mediaDescEn": "熟悉故事的世界观，往往根植于平安至镰仓绘卷。",
-    "mediaViewEmaki": "展开这幅绘卷",
-    "mediaViewEmakiEn": "展开这幅绘卷",
-    "mediaOfficial": "官方网站",
-    "mediaOfficialEn": "官方网站",
-    "mediaTypeAnime": "动画",
-    "mediaTypeAnimeEn": "动画",
-    "mediaTypeManga": "漫画",
-    "mediaTypeMangaEn": "漫画"
+    "pagetitle": "绘卷 — 日本传统横向叙事画卷",
+    "metaDesc": "绘卷是将书法词书与连续绘画结合、自右向左展开欣赏的日本传统横向画卷。在线赏析《鸟兽人物戏画》《源氏物语绘卷》等名作。",
+    "breadcrumb": "绘卷 — 叙事画卷",
+    "introTitle": "绘卷 — Picture Scrolls",
+    "intro": "绘卷是日本独特的横向叙事绘画形式，文字（词书）与图画交替衔接，随着画卷自右向左徐徐展开，呈现出时间流逝与故事情节的推移。",
+    "scrollSectionTitle": "绘卷馆藏作品",
+    "scrollSectionTitleEn": "Works on picture scrolls"
   },
   "mangaRoots": {
     "pagetitle": "漫画与动画的古老根源",
@@ -1141,7 +1099,9 @@
     "paginationAria": "绘卷列表分页",
     "prev": "上一页",
     "next": "下一页",
-    "pageStatus": "第 {{page}} / {{totalPages}} 页（共 {{total}} 件）"
+    "pageStatus": "第 {{page}} / {{totalPages}} 页（共 {{total}} 件）",
+    "format": "形式",
+    "allFormats": "全部形式"
   },
   "polaroidBoard": {
     "pageTitle": "绘卷拍立得白板 | 绘卷物浏览器",
@@ -1255,5 +1215,8 @@
     "relatedPublicBoards": "相关公开画板",
     "sourceAndReferences": "出处与参考文献",
     "references": "参考文献"
+  },
+  "allWorks": {
+    "metaDesc": "按形式或时代筛选浏览所有绘卷、屏风、长卷与叙事挂毯作品。"
   }
 }

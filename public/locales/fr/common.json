@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "Racines du manga"
+      },
+      "emakiHub": {
+        "label": "Emaki — Rouleaux narratifs"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "Admirez les rouleaux peints des époques Heian–Kamakura par défilement horizontal — Chōjū-jinbutsu-giga, rouleaux des Enfers, des Esprits affamés, Kusōzu et bien d’autres. Explorez par thème.",
     "themeSectionTitle": "Explorer par thème",
     "latestSectionTitle": "Dernières œuvres ajoutées",
-    "popularSectionTitle": "Emaki populaires",
-    "popularMoreLink": "Voir plus d’emaki populaires",
+    "popularSectionTitle": "Œuvres populaires",
+    "popularMoreLink": "Voir plus d'œuvres populaires",
     "latestNewBadge": "NOUVEAU",
     "latestOrderBadge": "n° {{order}}",
-    "featuredSectionTitle": "Autres rouleaux",
-    "galleryLink": "Voir la galerie d’emaki",
+    "featuredSectionTitle": "Découvrir d'autres œuvres",
+    "galleryLink": "Explorer toutes les œuvres",
     "hubTeaserSectionTitle": "Hubs classiques",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "Rouleau (Emaki)",
       "typeByobu": "Byōbu",
       "prevWork": "Œuvre précédente",
-      "nextWork": "Œuvre suivante"
+      "nextWork": "Œuvre suivante",
+      "typeTapestry": "Tapisseries",
+      "typeHandscroll": "Rouleaux"
+    },
+    "formats": {
+      "all": "Tout",
+      "emaki": "Emaki",
+      "byobu": "Paravents",
+      "handscroll": "Rouleaux",
+      "tapestry": "Tapisseries"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "Parcourir la galerie d’emaki"
   },
   "emakiHub": {
-    "pagetitle": "Carte touristique — Kyoto et Kamakura",
-    "pagetitleEn": "Carte touristique — Kyoto et Kamakura",
-    "metaDesc": "Visitez les lieux où furent créés les emaki. Parcourez des itinéraires touristiques à Kyoto et Kamakura, explorez le Chōjū-jinbutsu-giga, les rouleaux des Enfers et des Esprits affamés sur une carte, puis déroulez chaque œuvre horizontalement.",
-    "metaDescEn": "Visitez les lieux où furent créés les emaki. Explorez sur une carte touristique de Kyoto et Kamakura le Chōjū-jinbutsu-giga, les rouleaux des Enfers et des Esprits affamés, puis déroulez chaque œuvre horizontalement.",
-    "breadcrumb": "Carte touristique",
-    "topBannerTitle": "Explorez les emaki sur une carte touristique",
-    "topBannerCta": "Explorer la carte de Kyoto et Kamakura →",
-    "heroLead": "Suivez les rouleaux et les lieux qui les ont vus naître.",
-    "heroLeadEn": "Suivez les rouleaux et les lieux qui les ont vus naître.",
-    "viewerBtn": "Dérouler le rouleau",
-    "viewerBtnEn": "Dérouler le rouleau",
-    "comingSoon": "Bientôt disponible",
-    "comingSoonDesc": "Bientôt disponible. Restez à l’écoute.",
-    "comingSoonDescEn": "Bientôt disponible. Restez à l’écoute.",
-    "themeFilter": "Filtrer par thème",
-    "themeFilterEn": "Filtrer par thème",
-    "viewToggle": "Mode d’affichage",
-    "grid": "Cartes",
-    "gridEn": "Cartes",
-    "map": "Carte",
-    "mapEn": "Carte",
-    "openMap": "Ouvrir dans Google Maps",
-    "openMapEn": "Ouvrir dans Google Maps",
-    "spotLabel": "Lieu associé",
-    "spotLabelEn": "Lieu associé",
-    "sectionTitle": "Parcourir les rouleaux",
-    "sectionTitleEn": "Parcourir les rouleaux",
-    "sectionDesc": "Découvrez les rouleaux liés à la région sélectionnée, sous forme de cartes ou sur la carte.",
-    "sectionDescEn": "Découvrez les rouleaux liés à la région sélectionnée, sous forme de cartes ou sur la carte.",
-    "mapLinkLabel": "Voir les lieux associés à ce rouleau sur la carte touristique",
-    "mapLinkLabelEn": "Voir les lieux associés à ce rouleau sur la carte touristique",
-    "routesTitle": "Itinéraires recommandés",
-    "routesTitleEn": "Itinéraires recommandés",
-    "routesDesc": "Parcours sélectionnés reliant les lieux de création et de conservation des emaki.",
-    "routesDescEn": "Parcours sélectionnés reliant les lieux de création et de conservation des emaki.",
-    "routeDuration": "Durée",
-    "routeDurationEn": "Durée",
-    "routeViewOnMap": "Voir sur la carte",
-    "routeViewOnMapEn": "Voir sur la carte",
-    "mapFullscreenOpen": "Afficher la carte en plein écran",
-    "mapFullscreenClose": "Quitter le plein écran",
-    "mapFullscreenOpenEn": "Afficher la carte en plein écran",
-    "mapFullscreenCloseEn": "Quitter le plein écran",
-    "routesClose": "Fermer les itinéraires recommandés",
-    "routesCloseEn": "Fermer les itinéraires recommandés",
-    "routeStopEmaki": "Site lié aux emaki",
-    "routeStopEmakiEn": "Site lié aux emaki",
-    "routeStopSpot": "Point d’intérêt touristique",
-    "routeStopSpotEn": "Point d’intérêt touristique",
-    "mediaTitle": "Manga et animé × Emaki",
-    "mediaTitleEn": "Manga et animé × Emaki",
-    "mediaDesc": "L’imaginaire de nombreuses œuvres contemporaines plonge ses racines dans les rouleaux peints des époques Heian–Kamakura.",
-    "mediaDescEn": "L’imaginaire de nombreuses œuvres contemporaines plonge ses racines dans les rouleaux peints des époques Heian–Kamakura.",
-    "mediaViewEmaki": "Dérouler ce rouleau",
-    "mediaViewEmakiEn": "Dérouler ce rouleau",
-    "mediaOfficial": "Site officiel",
-    "mediaOfficialEn": "Site officiel",
-    "mediaTypeAnime": "Animé",
-    "mediaTypeAnimeEn": "Animé",
-    "mediaTypeManga": "Manga",
-    "mediaTypeMangaEn": "Manga"
+    "pagetitle": "Emaki — Rouleaux narratifs",
+    "metaDesc": "Les emaki sont des rouleaux narratifs horizontaux japonais mêlant calligraphie et peinture, déroulés de droite à gauche.",
+    "breadcrumb": "Emaki — Rouleaux narratifs",
+    "introTitle": "Emaki — Rouleaux narratifs",
+    "intro": "Les emaki sont des rouleaux horizontaux japonais où textes calligraphiés et scènes peintes se succèdent de droite à gauche, dévoilant le récit au fil du déroulement. Parcourez notre collection.",
+    "scrollSectionTitle": "Œuvres sur rouleaux narratifs",
+    "scrollSectionTitleEn": "Works on picture scrolls"
   },
   "mangaRoots": {
     "pagetitle": "Les racines antiques du manga et de l’animation",
@@ -1141,7 +1099,9 @@
     "paginationAria": "Pagination de la liste des emaki",
     "prev": "Précédent",
     "next": "Suivant",
-    "pageStatus": "Page {{page}} sur {{totalPages}} ({{total}} œuvres)"
+    "pageStatus": "Page {{page}} sur {{totalPages}} ({{total}} œuvres)",
+    "format": "Format",
+    "allFormats": "Tous les formats"
   },
   "polaroidBoard": {
     "pageTitle": "Tableau blanc Polaroid Emaki | Visionneuse d’Emakimono",
@@ -1255,5 +1215,8 @@
     "relatedPublicBoards": "Tableaux publics associés",
     "sourceAndReferences": "Source et références",
     "references": "Références"
+  },
+  "allWorks": {
+    "metaDesc": "Parcourez tous les rouleaux narratifs, paravents et tapisseries par format ou époque."
   }
 }

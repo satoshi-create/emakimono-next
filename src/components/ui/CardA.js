@@ -29,14 +29,23 @@ const CardA = ({
   forceLtrGrid = false,
   defaultViewMode = "card",
   hideToolbar = false,
+  viewMode: viewModeProp,
+  onViewModeChange,
+  onNavigateStart,
 }) => {
-  const { locale } = useRouter();
+  const router = useRouter();
+  const { locale, asPath } = router;
   const { t } = useTranslation("common");
-  const { rankingData = [] } = useContext(AppContext) || {};
+  const { rankingData = [], closeSearchModal } = useContext(AppContext) || {};
   const sectionRef = useRef(null);
-  const [viewMode, setViewMode] = useState(defaultViewMode);
+  const [viewModeState, setViewModeState] = useState(defaultViewMode);
+  const viewMode = viewModeProp ?? viewModeState;
+  const setViewMode = onViewModeChange ?? setViewModeState;
   const [selectedHubSlug, setSelectedHubSlug] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
+  const initialType =
+    typeof router.query?.type === "string" ? router.query.type.toLowerCase() : "all";
+  const [selectedType, setSelectedType] = useState(initialType);
   const [selectedEra, setSelectedEra] = useState("all");
   const showListChrome = listChrome !== "contentOnly";
   const showToggle =
@@ -60,6 +69,7 @@ const CardA = ({
   }, [emakis, showToggle]);
 
   const {
+    typeOptions,
     eraOptions,
     processedEmakis,
     paginatedEmakis,
@@ -73,6 +83,7 @@ const CardA = ({
     rankingData,
     locale,
     sortBy,
+    selectedType,
     selectedEra,
     selectedHubSlug,
     hubFilterOptions,
@@ -87,7 +98,11 @@ const CardA = ({
   return (
     <section
       ref={sectionRef}
-      className={columns !== "searchbox" && "section-grid section-padding"}
+      className={
+        !hideToolbar && columns !== "searchbox"
+          ? "section-grid section-padding"
+          : undefined
+      }
       style={{ background: bcg }}
     >
       <div className={emakiStyles.listHeader}>
@@ -128,6 +143,9 @@ const CardA = ({
               <EmakiListToolbar
                 sortBy={sortBy}
                 onSortChange={setSortBy}
+                selectedType={selectedType}
+                onTypeChange={setSelectedType}
+                typeOptions={typeOptions}
                 selectedEra={selectedEra}
                 onEraChange={setSelectedEra}
                 eraOptions={eraOptions}
@@ -159,6 +177,7 @@ const CardA = ({
                 key={i}
                 variant={variant}
                 viewMode={viewMode}
+                onNavigateStart={onNavigateStart}
               />
             );
           }
@@ -185,9 +204,30 @@ const CardA = ({
               ? (safePage - 1) * PAGE_SIZE + i + 1
               : null);
 
+          const listHref = `/${item.titleen}`;
+          const handleListClick = () => {
+            if (!onNavigateStart) {
+              closeSearchModal?.();
+              return;
+            }
+            const normalize = (path) => {
+              if (!path) return "/";
+              const withoutQuery = path.split("?")[0].split("#")[0];
+              if (withoutQuery.length > 1 && withoutQuery.endsWith("/")) {
+                return withoutQuery.slice(0, -1);
+              }
+              return withoutQuery || "/";
+            };
+            if (normalize(listHref) === normalize(asPath)) {
+              closeSearchModal?.();
+              return;
+            }
+            onNavigateStart();
+          };
+
           return (
-            <Link href={`/${item.titleen}`} key={i} passHref prefetch={false}>
-              <a className={styles.listItem}>
+            <Link href={listHref} key={i} passHref prefetch={false}>
+              <a className={styles.listItem} onClick={handleListClick}>
                 <div className={styles.listThumb}>
                   {item.thumb && (
                     <Image

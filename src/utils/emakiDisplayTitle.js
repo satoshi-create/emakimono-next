@@ -198,3 +198,75 @@ export function getLocalizedEntityName(entity, locale) {
     ""
   );
 }
+
+const TYPE_LABELS = {
+  emaki: {
+    ja: "絵巻",
+    en: "Picture Scroll (Emaki)",
+    "zh-Hans": "绘卷",
+    fr: "Rouleau narratif (Emaki)",
+    es: "Rollo narrativo (Emaki)",
+    ko: "에마키 (두루마리 그림)",
+  },
+  byobu: {
+    ja: "屏風",
+    en: "Folding Screen",
+    "zh-Hans": "屏风",
+    fr: "Paravent",
+    es: "Biombo",
+    ko: "병풍",
+  },
+  handscroll: {
+    ja: "長巻",
+    en: "Handscroll",
+    "zh-Hans": "长卷",
+    fr: "Rouleau horizontal",
+    es: "Rollo horizontal",
+    ko: "장권",
+  },
+  tapestry: {
+    ja: "タペストリー",
+    en: "Tapestry",
+    "zh-Hans": "挂毯",
+    fr: "Tapisserie",
+    es: "Tapiz",
+    ko: "태피스트리",
+  },
+  birdseye: {
+    ja: "鳥瞰図",
+    en: "Bird's-eye View",
+    "zh-Hans": "鸟瞰图",
+    fr: "Vue à vol d'oiseau",
+    es: "Vista aérea",
+    ko: "조감도",
+  },
+};
+
+const ERA_LABELS = {
+  heiann: { ja: "平安時代", en: "Heian", "zh-Hans": "平安时代", fr: "Époque de Heian", es: "Período Heian", ko: "헤이안 시대" },
+  heian: { ja: "平安時代", en: "Heian", "zh-Hans": "平安时代", fr: "Époque de Heian", es: "Período Heian", ko: "헤이안 시대" },
+  kamakura: { ja: "鎌倉時代", en: "Kamakura", "zh-Hans": "镰仓时代", fr: "Époque de Kamakura", es: "Período Kamakura", ko: "가마쿠라 시대" },
+  muromachi: { ja: "室町時代", en: "Muromachi", "zh-Hans": "室町时代", fr: "Époque de Muromachi", es: "Período Muromachi", ko: "무로마치 시대" },
+  aduchimomoyama: { ja: "安土桃山時代", en: "Azuchi-Momoyama", "zh-Hans": "安土桃山时代", fr: "Époque Azuchi-Momoyama", es: "Período Azuchi-Momoyama", ko: "아즈치모모야마 시대" },
+  "azuchi-momoyama": { ja: "安土桃山時代", en: "Azuchi-Momoyama", "zh-Hans": "安土桃山时代", fr: "Époque Azuchi-Momoyama", es: "Período Azuchi-Momoyama", ko: "아즈치모모야마 시대" },
+  "azuchi-momoyama-edo": { ja: "安土桃山〜江戸時代", en: "Azuchi-Momoyama – Edo", "zh-Hans": "安土桃山至江户时代", fr: "Azuchi-Momoyama – Edo", es: "Azuchi-Momoyama – Edo", ko: "아즈치모모야마~에도 시대" },
+  edo: { ja: "江戸時代", en: "Edo", "zh-Hans": "江户时代", fr: "Époque d'Edo", es: "Período Edo", ko: "에도 시대" },
+  meiji: { ja: "明治時代", en: "Meiji", "zh-Hans": "明治时代", fr: "Ère Meiji", es: "Era Meiji", ko: "메이지 시대" },
+  showa: { ja: "昭和時代", en: "Shōwa", "zh-Hans": "昭和时代", fr: "Ère Shōwa", es: "Era Shōwa", ko: "쇼와 시대" },
+  "northern-song": { ja: "北宋時代", en: "Northern Song", "zh-Hans": "北宋", fr: "Song du Nord", es: "Song del Norte", ko: "북송 시대" },
+  medieval: { ja: "中世（11世紀）", en: "Medieval (11th c.)", "zh-Hans": "中世纪（11世纪）", fr: "Moyen Âge (XIe s.)", es: "Medieval (s. XI)", ko: "중세 (11세기)" },
+};
+
+export function formatTypeLabel(rawType, locale = "en") {
+  const key = String(rawType || "").trim().toLowerCase();
+  const entry = TYPE_LABELS[key];
+  if (entry) return entry[locale] || entry.en;
+  return rawType || "";
+}
+
+export function formatEraLabel(rawEra, locale = "en") {
+  const key = String(rawEra || "").trim().toLowerCase();
+  const entry = ERA_LABELS[key];
+  if (entry) return entry[locale] || entry.en;
+  return rawEra || "";
+}

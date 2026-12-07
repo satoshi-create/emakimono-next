@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "マンガのルーツ"
+      },
+      "emakiHub": {
+        "label": "絵巻物一覧"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "鳥獣人物戯画・地獄草紙・餓鬼草紙・九相図など、平安〜鎌倉の絵巻物を横スクロールで鑑賞できるサイト。テーマ別ハブから作品を選べます。",
     "themeSectionTitle": "テーマで選ぶ",
     "latestSectionTitle": "最新の作品",
-    "popularSectionTitle": "いま人気の絵巻",
-    "popularMoreLink": "いま人気の絵巻をもっと見る",
+    "popularSectionTitle": "人気の作品",
+    "popularMoreLink": "人気の作品をもっと見る",
     "latestNewBadge": "NEW",
     "latestOrderBadge": "#{{order}}",
-    "featuredSectionTitle": "その他の絵巻",
-    "galleryLink": "絵巻一覧を見る",
+    "featuredSectionTitle": "収蔵作品一覧",
+    "galleryLink": "すべての作品を見る",
     "hubTeaserSectionTitle": "名作ハブ",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "絵巻",
       "typeByobu": "屏風",
       "prevWork": "前の作品",
-      "nextWork": "次の作品"
+      "nextWork": "次の作品",
+      "typeTapestry": "タペストリー",
+      "typeHandscroll": "長巻"
+    },
+    "formats": {
+      "all": "すべて",
+      "emaki": "絵巻",
+      "byobu": "屏風",
+      "handscroll": "長巻",
+      "tapestry": "タペストリー"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "Browse the emaki gallery"
   },
   "emakiHub": {
-    "pagetitle": "観光マップ 京都・鎌倉編",
-    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
-    "metaDesc": "京都・鎌倉のゆかりの地を訪ねながら、絵巻物を観光マップで巡るページ。おすすめ観光ルートで名所を結び、鳥獣人物戯画・地獄草紙・餓鬼草紙などのピンを地図で探して横スクロールのビューアで鑑賞できます。漫画・アニメとの関連も紹介します。",
-    "metaDescEn": "Explore emaki tied to Kyoto (Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls) and Kamakura (Tale of Heiji, Tsuchigumo, Mongol Invasion) on a sightseeing map, then unroll each scroll horizontally.",
-    "breadcrumb": "観光マップ",
-    "topBannerTitle": "絵巻物を観光マップで巡る",
-    "topBannerCta": "京都・鎌倉編の観光マップを見る →",
-    "heroLead": "絵巻物を、場所とともに辿る。",
-    "heroLeadEn": "Follow the scrolls, and the places they came from.",
-    "viewerBtn": "横スクロールで見る",
-    "viewerBtnEn": "Unroll the scroll",
-    "comingSoon": "準備中",
-    "comingSoonDesc": "公開準備中です。もうしばらくお待ちください。",
-    "comingSoonDescEn": "Coming soon. Please stay tuned.",
-    "themeFilter": "テーマで絞り込む",
-    "themeFilterEn": "Filter by theme",
-    "viewToggle": "表示モード",
-    "grid": "カード",
-    "gridEn": "Cards",
-    "map": "マップ",
-    "mapEn": "Map",
-    "openMap": "Google マップで開く",
-    "openMapEn": "Open in Google Maps",
-    "spotLabel": "ゆかりの地",
-    "spotLabelEn": "Related site",
-    "sectionTitle": "作品を巡る",
-    "sectionTitleEn": "Browse the scrolls",
-    "sectionDesc": "選択した地域ゆかりの絵巻を、カードまたはマップから探せます。",
-    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
-    "mapLinkLabel": "この絵巻のゆかりの地を観光マップで見る",
-    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
-    "routesTitle": "おすすめの観光ルート",
-    "routesTitleEn": "Recommended Routes",
-    "routesDesc": "絵巻のゆかりの地を結んだ、おすすめの巡り方をご紹介します。",
-    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
-    "routeDuration": "所要時間",
-    "routeDurationEn": "Duration",
-    "routeViewOnMap": "地図で見る",
-    "routeViewOnMapEn": "View on map",
-    "mapFullscreenOpen": "地図を全画面で見る",
-    "mapFullscreenClose": "全画面を閉じる",
-    "mapFullscreenOpenEn": "Open map in fullscreen",
-    "mapFullscreenCloseEn": "Close fullscreen",
-    "routesClose": "おすすめルートを閉じる",
-    "routesCloseEn": "Close recommended routes",
-    "routeStopEmaki": "絵巻ゆかりの地",
-    "routeStopEmakiEn": "Emaki-related site",
-    "routeStopSpot": "観光スポット",
-    "routeStopSpotEn": "Sightseeing spot",
-    "mediaTitle": "漫画・アニメと絵巻",
-    "mediaTitleEn": "Manga & Anime × Emaki",
-    "mediaDesc": "親しみのある物語・作品の世界観は、実は平安〜鎌倉の絵巻にその原点があります。",
-    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
-    "mediaViewEmaki": "この絵巻を見る",
-    "mediaViewEmakiEn": "Unroll this scroll",
-    "mediaOfficial": "公式サイト",
-    "mediaOfficialEn": "Official site",
-    "mediaTypeAnime": "アニメ",
-    "mediaTypeAnimeEn": "Anime",
-    "mediaTypeManga": "マンガ",
-    "mediaTypeMangaEn": "Manga"
+    "pagetitle": "絵巻物 — 横スクロールで物語を辿る",
+    "metaDesc": "鳥獣人物戯画、源氏物語絵巻、百鬼夜行絵巻、地獄草紙など、日本の名作絵巻物を横スクロールで鑑賞できます。",
+    "breadcrumb": "絵巻物",
+    "introTitle": "絵巻物 — Picture Scrolls",
+    "intro": "絵巻物は、詞書（物語の文章）と絵が交互に連なり、右から左へと巻き広げながら時間の流れや物語の展開を味わう日本独自の横長絵画形式です。当館収蔵の絵巻コレクションを一望できます。",
+    "scrollSectionTitle": "収蔵絵巻一覧",
+    "scrollSectionTitleEn": "Picture Scrolls Collection"
   },
   "mangaRoots": {
     "pagetitle": "マンガ・アニメのルーツとなる京都の絵巻",
@@ -1141,7 +1099,10 @@
     "paginationAria": "絵巻一覧ページ送り",
     "prev": "前へ",
     "next": "次へ",
-    "pageStatus": "{{page}} / {{totalPages}} ページ（全{{total}}件）"
+    "pageStatus": "{{page}} / {{totalPages}} ページ（全{{total}}件）",
+    "format": "形式",
+    "allFormats": "すべての形式",
+    "reset": "リセット"
   },
   "polaroidBoard": {
     "pageTitle": "絵巻ポラロイド・ホワイトボード | 絵巻物ビューアー",
@@ -1255,5 +1216,8 @@
     "relatedPublicBoards": "関連する公開ボード",
     "sourceAndReferences": "出典・参考文献",
     "references": "参考文献"
+  },
+  "allWorks": {
+    "metaDesc": "絵巻・屏風・長巻・タペストリーなど、すべての収蔵作品を形式や時代で絞り込んで鑑賞できます。"
   }
 }

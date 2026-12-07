@@ -15,8 +15,8 @@
   "desc": "北宋の画家・張択端による中国絵画史上の最高傑作『清明上河図』（北京故宮博物院蔵）の全巻公開版です。都・汴京（開封）の郊外の春景色から、汴河の賑わい、虹橋のクライマックス、城門と繁華街・酒楼の活気まで、800人以上の人々の営みを高精細な横スクロールで鑑賞できます。",
   "descen": "The complete scroll of Along the River During the Qingming Festival (Qingming Shanghe Tu) by Northern Song painter Zhang Zeduan (Palace Museum, Beijing). Experience daily life in the capital city of Bianjing—from suburban spring paths and bustling Bian River grain boats to the dramatic Rainbow Bridge and lively city streets—in high-resolution horizontal scroll.",
   "readMore": false,
-  "type": "絵巻",
-  "typeen": "emaki",
+  "type": "長巻",
+  "typeen": "handscroll",
   "keyword": [
     {
       "name": "風俗画",

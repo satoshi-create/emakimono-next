@@ -221,6 +221,9 @@
       },
       "mangaRoots": {
         "label": "Roots of Manga"
+      },
+      "emakiHub": {
+        "label": "Emaki — Picture Scrolls"
       }
     }
   },
@@ -229,12 +232,12 @@
     "metaDesc": "View Heian–Kamakura picture scrolls with horizontal scrolling — Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls, Kusōzu, and more. Browse by theme.",
     "themeSectionTitle": "Browse by theme",
     "latestSectionTitle": "Latest works",
-    "popularSectionTitle": "Popular emaki",
-    "popularMoreLink": "View more popular emaki",
+    "popularSectionTitle": "Popular Works",
+    "popularMoreLink": "View more popular works",
     "latestNewBadge": "NEW",
     "latestOrderBadge": "#{{order}}",
-    "featuredSectionTitle": "More scrolls",
-    "galleryLink": "View emaki gallery",
+    "featuredSectionTitle": "Explore More Works",
+    "galleryLink": "Explore All Works",
     "hubTeaserSectionTitle": "Classic hubs",
     "themes": {
       "satire": {
@@ -310,7 +313,16 @@
       "typeEmaki": "Emaki",
       "typeByobu": "Byobu",
       "prevWork": "Previous work",
-      "nextWork": "Next work"
+      "nextWork": "Next work",
+      "typeTapestry": "Tapestries",
+      "typeHandscroll": "Handscrolls"
+    },
+    "formats": {
+      "all": "All",
+      "emaki": "Emaki",
+      "byobu": "Folding Screens",
+      "handscroll": "Handscrolls",
+      "tapestry": "Tapestries"
     }
   },
   "hubIndex": {
@@ -860,67 +872,13 @@
     "galleryLinkLabelEn": "Browse the emaki gallery"
   },
   "emakiHub": {
-    "pagetitle": "Sightseeing Map — Kyoto & Kamakura",
-    "pagetitleEn": "Sightseeing Map — Kyoto & Kamakura",
-    "metaDesc": "Visit the places where emaki were created. Follow recommended sightseeing routes around Kyoto and Kamakura, explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a map, discover their ties to manga and anime, then unroll each scroll horizontally.",
-    "metaDescEn": "Visit the places where emaki were created. Explore Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls and more on a sightseeing map of Kyoto and Kamakura, then unroll each scroll horizontally.",
-    "breadcrumb": "Sightseeing Map",
-    "topBannerTitle": "Explore emaki on a sightseeing map",
-    "topBannerCta": "Explore the Kyoto & Kamakura map →",
-    "heroLead": "Follow the scrolls, and the places they came from.",
-    "heroLeadEn": "Follow the scrolls, and the places they came from.",
-    "viewerBtn": "Unroll the scroll",
-    "viewerBtnEn": "Unroll the scroll",
-    "comingSoon": "Coming soon",
-    "comingSoonDesc": "Coming soon. Please stay tuned.",
-    "comingSoonDescEn": "Coming soon. Please stay tuned.",
-    "themeFilter": "Filter by theme",
-    "themeFilterEn": "Filter by theme",
-    "viewToggle": "View mode",
-    "grid": "Cards",
-    "gridEn": "Cards",
-    "map": "Map",
-    "mapEn": "Map",
-    "openMap": "Open in Google Maps",
-    "openMapEn": "Open in Google Maps",
-    "spotLabel": "Related site",
-    "spotLabelEn": "Related site",
-    "sectionTitle": "Browse the scrolls",
-    "sectionTitleEn": "Browse the scrolls",
-    "sectionDesc": "Discover scrolls tied to the selected region, as cards or on the map.",
-    "sectionDescEn": "Discover scrolls tied to the selected region, as cards or on the map.",
-    "mapLinkLabel": "See this scroll's related places on the sightseeing map",
-    "mapLinkLabelEn": "See this scroll's related places on the sightseeing map",
-    "routesTitle": "Recommended Routes",
-    "routesTitleEn": "Recommended Routes",
-    "routesDesc": "Handpicked routes linking the places where emaki were kept and created.",
-    "routesDescEn": "Handpicked routes linking the places where emaki were kept and created.",
-    "routeDuration": "Duration",
-    "routeDurationEn": "Duration",
-    "routeViewOnMap": "View on map",
-    "routeViewOnMapEn": "View on map",
-    "mapFullscreenOpen": "Open map in fullscreen",
-    "mapFullscreenClose": "Close fullscreen",
-    "mapFullscreenOpenEn": "Open map in fullscreen",
-    "mapFullscreenCloseEn": "Close fullscreen",
-    "routesClose": "Close recommended routes",
-    "routesCloseEn": "Close recommended routes",
-    "routeStopEmaki": "Emaki-related site",
-    "routeStopEmakiEn": "Emaki-related site",
-    "routeStopSpot": "Sightseeing spot",
-    "routeStopSpotEn": "Sightseeing spot",
-    "mediaTitle": "Manga & Anime × Emaki",
-    "mediaTitleEn": "Manga & Anime × Emaki",
-    "mediaDesc": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
-    "mediaDescEn": "The worldviews behind familiar stories often have their roots in Heian–Kamakura picture scrolls.",
-    "mediaViewEmaki": "Unroll this scroll",
-    "mediaViewEmakiEn": "Unroll this scroll",
-    "mediaOfficial": "Official site",
-    "mediaOfficialEn": "Official site",
-    "mediaTypeAnime": "Anime",
-    "mediaTypeAnimeEn": "Anime",
-    "mediaTypeManga": "Manga",
-    "mediaTypeMangaEn": "Manga"
+    "pagetitle": "Emaki — Picture Scrolls",
+    "metaDesc": "Emaki are traditional Japanese horizontal narrative handscrolls combining calligraphy and painting. Unroll masterpieces like Chōjū-jinbutsu-giga and The Tale of Genji.",
+    "breadcrumb": "Emaki — Picture Scrolls",
+    "introTitle": "Emaki — Picture Scrolls",
+    "intro": "Emaki are traditional Japanese horizontal narrative scrolls in which calligraphy and continuous painting alternate from right to left, unfolding stories and the passage of time scene by scene. Browse the picture scrolls in our collection.",
+    "scrollSectionTitle": "Works on picture scrolls",
+    "scrollSectionTitleEn": "Works on picture scrolls"
   },
   "mangaRoots": {
     "pagetitle": "The Ancient Roots of Manga & Anime",
@@ -1141,7 +1099,10 @@
     "paginationAria": "Emaki list pagination",
     "prev": "Prev",
     "next": "Next",
-    "pageStatus": "Page {{page}} of {{totalPages}} ({{total}} works)"
+    "pageStatus": "Page {{page}} of {{totalPages}} ({{total}} works)",
+    "format": "Format",
+    "allFormats": "All formats",
+    "reset": "Reset"
   },
   "polaroidBoard": {
     "pageTitle": "Emaki Polaroid Whiteboard | Emakimono Viewer",
@@ -1255,5 +1216,8 @@
     "relatedPublicBoards": "Related Public Boards",
     "sourceAndReferences": "Source & References",
     "references": "References"
+  },
+  "allWorks": {
+    "metaDesc": "Browse all picture scrolls, folding screens, handscrolls, and narrative tapestries by format or era."
   }
 }

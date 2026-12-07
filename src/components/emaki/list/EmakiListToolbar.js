@@ -4,6 +4,9 @@ import { useTranslation } from "next-i18next";
 const EmakiListToolbar = ({
   sortBy,
   onSortChange,
+  selectedType = "all",
+  onTypeChange,
+  typeOptions = [],
   selectedEra,
   onEraChange,
   eraOptions,
@@ -29,6 +32,26 @@ const EmakiListToolbar = ({
           <option value="views">{t("list.byViews")}</option>
         </select>
       </label>
+
+      {Array.isArray(typeOptions) && typeOptions.length > 1 && onTypeChange && (
+        <label className={styles.field}>
+          <span className={styles.label}>{t("list.format", "Format")}</span>
+          <select
+            className={styles.select}
+            value={selectedType}
+            onChange={(e) => onTypeChange(e.target.value)}
+            aria-label={t("list.formatFilterAria", "Filter by format")}
+          >
+            <option value="all">{t("list.allFormats", "All formats")}</option>
+            {typeOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
       <label className={styles.field}>
         <span className={styles.label}>{t("list.era")}</span>
         <select
@@ -45,6 +68,7 @@ const EmakiListToolbar = ({
           ))}
         </select>
       </label>
+
       <span className={styles.count}>
         {t("list.workCount", { count: workCount })}
       </span>
