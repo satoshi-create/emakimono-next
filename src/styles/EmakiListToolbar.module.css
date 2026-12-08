@@ -53,3 +53,31 @@
     flex-wrap: nowrap;
   }
 }
+/* mobile-toolbar-compact */
+@media screen and (max-width: 639px) {
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+  }
+  .field {
+    width: 100%;
+    min-width: 0;
+  }
+  .label {
+    display: none;
+  }
+  .select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.28rem 1.25rem 0.28rem 0.35rem;
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+  }
+  .count {
+    justify-self: end;
+    font-size: 0.68rem;
+  }
+}

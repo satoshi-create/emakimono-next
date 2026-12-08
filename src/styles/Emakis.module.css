@@ -116,3 +116,13 @@
     flex: 0 0 calc(33% - 2rem);
   }
 }
+
+/* mobile-list-header-controls */
+@media screen and (max-width: 639px) {
+  .listHeaderControls {
+    width: 100%;
+    margin-left: 0;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+}

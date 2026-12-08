@@ -1142,6 +1142,7 @@
     "exitFullscreen": "退出全屏 (ESC)",
     "enterFullscreen": "全屏查看",
     "openFullBoard": "打开此白板 →",
+    "homeMobileViewBoards": "查看大家的剪裁板 →",
     "exploreScrollsForTheme": "查找符合主题的绘卷 →",
     "relatedHubs": "相关专题",
     "dragHint": "可交互白板：拖拽卡片或背景 · 滚轮缩放",

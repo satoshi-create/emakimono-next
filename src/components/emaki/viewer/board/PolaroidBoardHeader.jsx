@@ -26,122 +26,42 @@ export function PolaroidBoardHeader({
   }, [menuOpen]);
 
   return (
-    <header
-      className={styles.header}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        padding: "8px 16px",
-        minHeight: 48,
-      }}
-    >
-      {/* 左：個人・公開切り替えピル ＋ ベータ版周知バッジ */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <span
-          title={
-            t("polaroidBoard.betaNotice")
-          }
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-            padding: "3px 9px",
-            borderRadius: 999,
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: "0.04em",
-            color: "#92400e",
-            background: "#fef3c7",
-            border: "1px solid #f59e0b",
-            whiteSpace: "nowrap",
-          }}
-        >
+    <header className={`${styles.header} ${styles.boardHeaderBar}`}>
+      <div className={styles.boardHeaderLeft}>
+        <span title={t("polaroidBoard.betaNotice")} className={styles.betaPill}>
           <span>BETA</span>
-          <span style={{ fontWeight: 500, fontSize: 10.5 }}>
-            {t("polaroidBoard.betaBadge")}
-          </span>
+          <span className={styles.betaSubText}>{t("polaroidBoard.betaBadge")}</span>
         </span>
         <div
           role="group"
           aria-label={t("polaroidBoard.boardModeAria")}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            background: "#f1f5f9",
-            padding: 3,
-            borderRadius: 999,
-            border: "1px solid #cbd5e1",
-          }}
+          className={styles.modeSwitchGroup}
         >
-            <Link href="/" locale={locale} passHref>
-              <a
-                aria-label={t("polaroidBoard.homeAria")}
-                title={t("polaroidBoard.homeAria")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 30,
-                  height: 30,
-                  borderRadius: 999,
-                  border: "1px solid #cbd5e1",
-                  background: "#ffffff",
-                  color: "#1e293b",
-                  fontSize: 14,
-                  textDecoration: "none",
-                  flexShrink: 0,
-                }}
-              >
-                <span aria-hidden="true">🏠</span>
-              </a>
-            </Link>
+          <Link href="/" locale={locale} passHref>
+            <a
+              aria-label={t("polaroidBoard.homeAria")}
+              title={t("polaroidBoard.homeAria")}
+              className={styles.homeIconBtn}
+            >
+              <span aria-hidden="true">🏠</span>
+            </a>
+          </Link>
           <button
             type="button"
             onClick={() => {
               if (isCollabMode && onSwitchToPersonal) onSwitchToPersonal();
             }}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "4px 12px",
-              borderRadius: 999,
-              border: "none",
-              fontSize: 12,
-              fontWeight: !isCollabMode ? 700 : 500,
-              background: !isCollabMode ? "#ffffff" : "transparent",
-              color: !isCollabMode ? "#0f172a" : "#64748b",
-              boxShadow: !isCollabMode ? "0 1px 3px rgba(15, 23, 42, 0.12)" : "none",
-              cursor: !isCollabMode ? "default" : "pointer",
-              whiteSpace: "nowrap",
-            }}
+            className={`${styles.modeTabBtn} ${!isCollabMode ? styles.modeTabPersonalActive : ""}`}
           >
             <span aria-hidden="true">🔒</span>
             <span>{t("polaroidBoard.personalTab")}</span>
           </button>
-
           <button
             type="button"
             onClick={() => {
               if (!isCollabMode && onSwitchToPublic) onSwitchToPublic();
             }}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "4px 12px",
-              borderRadius: 999,
-              border: "none",
-              fontSize: 12,
-              fontWeight: isCollabMode ? 700 : 500,
-              background: isCollabMode ? "#dcfce7" : "transparent",
-              color: isCollabMode ? "#166534" : "#64748b",
-              boxShadow: isCollabMode ? "0 1px 3px rgba(22, 101, 52, 0.14)" : "none",
-              cursor: isCollabMode ? "default" : "pointer",
-              whiteSpace: "nowrap",
-            }}
+            className={`${styles.modeTabBtn} ${isCollabMode ? styles.modeTabPublicActive : ""}`}
           >
             <span aria-hidden="true">🌐</span>
             <span>{t("polaroidBoard.publicTab")}</span>
@@ -149,107 +69,43 @@ export function PolaroidBoardHeader({
         </div>
       </div>
 
-        {/* 右上：絵巻一覧導線 ＋ ハンバーガーメニュー */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Link href="/type/emaki" locale={locale} passHref>
-            <a
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                padding: "6px 12px",
-                borderRadius: 999,
-                border: "1px solid #cbd5e1",
-                background: "#ffffff",
-                color: "#1e293b",
-                fontSize: 12,
-                fontWeight: 600,
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {t("polaroidBoard.exploreEmaki")}
-            </a>
-          </Link>
-        <div ref={menuRef} style={{ position: "relative" }}>
-        <button
-          type="button"
-          aria-label={t("polaroidBoard.menuAria")}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 34,
-            height: 34,
-            borderRadius: 8,
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
-            color: "#1e293b",
-            fontSize: 16,
-            cursor: "pointer",
-          }}
-        >
-          ☰
-        </button>
-
-        {menuOpen && (
-          <div
-            style={{
-              position: "absolute",
-              right: 0,
-              top: "calc(100% + 6px)",
-              minWidth: 200,
-              background: "#ffffff",
-              border: "1px solid #e2e8f0",
-              borderRadius: 10,
-              boxShadow: "0 10px 25px rgba(15, 23, 42, 0.12)",
-              padding: 6,
-              zIndex: 60,
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-            }}
+      <div className={styles.boardHeaderRight}>
+        <Link href="/type/emaki" locale={locale} passHref>
+          <a className={styles.exploreLinkBtn}>{t("polaroidBoard.exploreEmaki")}</a>
+        </Link>
+        <div ref={menuRef} className={styles.menuWrap}>
+          <button
+            type="button"
+            aria-label={t("polaroidBoard.menuAria")}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className={styles.hamburgerBtn}
           >
-            <Link href="/board/personal" locale={locale} passHref>
-              <a
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  color: "#1e293b",
-                  textDecoration: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-              <span>🔒</span>
-              <span>{t("polaroidBoard.personalListLink")}</span>
-            </a>
-          </Link>
-          <div style={{ height: 1, background: "#f1f5f9", margin: "4px 0" }} />
-            <Link href="/" locale={locale} passHref>
-              <a
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  color: "#475569",
-                  textDecoration: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                <span>🖼️</span>
-                <span>{t("polaroidBoard.galleryHomeLink")}</span>
-              </a>
-            </Link>
-          </div>
-        )}
+            ☰
+          </button>
+          {menuOpen && (
+            <div className={styles.dropdownMenu}>
+              <Link href="/type/emaki" locale={locale} passHref>
+                <a onClick={() => setMenuOpen(false)} className={`${styles.dropdownItem} ${styles.mobileOnlyMenuItem}`}>
+                  <span>📜</span>
+                  <span>{t("polaroidBoard.exploreEmaki")}</span>
+                </a>
+              </Link>
+              <Link href="/board/personal" locale={locale} passHref>
+                <a onClick={() => setMenuOpen(false)} className={styles.dropdownItem}>
+                  <span>🔒</span>
+                  <span>{t("polaroidBoard.personalListLink")}</span>
+                </a>
+              </Link>
+              <div className={styles.dropdownDivider} />
+              <Link href="/" locale={locale} passHref>
+                <a onClick={() => setMenuOpen(false)} className={styles.dropdownItem}>
+                  <span>🖼️</span>
+                  <span>{t("polaroidBoard.galleryHomeLink")}</span>
+                </a>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </header>

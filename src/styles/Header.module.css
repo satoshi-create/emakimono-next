@@ -1,9 +1,9 @@
 .header {
-  /* ページ本文（地図オーバーレイ等）より上にヘッダーを重ねる（SP のハンバーガーボタンを守る） */
-  /* クリック式サブメニューが本文に隠れないよう z-index を確保 */
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--clr-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   gap: 10px;
 }
 

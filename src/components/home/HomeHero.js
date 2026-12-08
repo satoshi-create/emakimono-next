@@ -7,12 +7,29 @@ import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
 import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/HomeHero.module.css";
 
-function resolveSceneImageUrl(rawSrc) {
+/** 完全な Cloudinary upload URL の w_* を差し替え（無い場合は変換群を挿入） */
+function optimizeCloudinaryUploadUrl(url, width) {
+  if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) {
+    return url;
+  }
+  if (/\bw_\d+\b/.test(url)) {
+    return url.replace(/\bw_\d+\b/g, `w_${width}`);
+  }
+  return url.replace("/upload/", `/upload/c_limit,w_${width},f_auto,q_auto:good/`);
+}
+
+function resolveSceneImageUrl(rawSrc, isMobile = false) {
   if (!rawSrc) return "";
-  if (rawSrc.startsWith("http://") || rawSrc.startsWith("https://") || rawSrc.startsWith("/")) {
+  const width = isMobile ? 400 : 800;
+  const transforms = ["c_limit", `w_${width}`, "f_auto", "q_auto:good"];
+
+  if (rawSrc.startsWith("http://") || rawSrc.startsWith("https://")) {
+    return optimizeCloudinaryUploadUrl(rawSrc, width);
+  }
+  if (rawSrc.startsWith("/")) {
     return rawSrc;
   }
-  return buildCloudinaryUrl(rawSrc, ["c_limit", "w_800", "f_auto", "q_auto:good"]);
+  return buildCloudinaryUrl(rawSrc, transforms);
 }
 
 // スクロール速度（px / 秒）
@@ -33,6 +50,7 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
   }, [emakis, config]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const trackRef = useRef(null);
   const distanceRef = useRef(0);
   const scrollIdentityRef = useRef(null);
@@ -40,6 +58,21 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
   useEffect(() => {
     setActiveIndex(0);
   }, [locale]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return undefined;
+    }
+    const mql = window.matchMedia("(max-width: 768px)");
+    const sync = () => setIsMobile(mql.matches);
+    sync();
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", sync);
+      return () => mql.removeEventListener("change", sync);
+    }
+    mql.addListener(sync);
+    return () => mql.removeListener(sync);
+  }, []);
 
   const activeWork = featuredWorks[activeIndex] || featuredWorks[0] || null;
   const activeStats = activeWork ? heroStatsBySlug[activeWork.titleen] : null;
@@ -54,7 +87,8 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
         : Array.isArray(activeWork.emakis)
           ? activeWork.emakis.filter((item) => item && item.src).map((s) => s.src)
           : [];
-    const baseUrls = rawList.map((src) => resolveSceneImageUrl(src)).filter(Boolean);
+    const capped = isMobile ? rawList.slice(0, 6) : rawList;
+    const baseUrls = capped.map((src) => resolveSceneImageUrl(src, isMobile)).filter(Boolean);
     const ordered = baseUrls.length > 0
       ? (isLtr ? baseUrls : [...baseUrls].reverse())
       : (activeWork.thumb ? [activeWork.thumb] : []);
@@ -66,7 +100,7 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
       expanded.push(...ordered);
     }
     return expanded;
-  }, [activeWork, sceneBundle, isLtr]);
+  }, [activeWork, sceneBundle, isLtr, isMobile]);
 
   // 親再レンダーで配列参照が変わっても、URL中身が同一なら effect を再実行しない
   const stripKey = stripUrlsRaw.join("|");
@@ -173,15 +207,21 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
           >
             {[0, 1].map((dupIdx) => (
               <div key={dupIdx} className={styles.sceneStrip}>
-                {stripUrls.map((url, imgIdx) => (
+                {stripUrls.map((url, imgIdx) => {
+                  const isPriority = dupIdx === 0 && imgIdx < 3;
+                  return (
                   <img
                     key={`${dupIdx}-${imgIdx}`}
                     src={url}
                     alt=""
                     className={styles.sceneImg}
                     loading="eager"
+                    {...(isPriority
+                      ? { fetchPriority: "high" }
+                      : { decoding: "async" })}
                   />
-                ))}
+                  );
+                })}
               </div>
             ))}
           </div>

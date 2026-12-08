@@ -6,7 +6,6 @@
  * Related: EmakiConteiner.js (consumer), measurementUtils.js (events).
  * Edit targeted blocks only — do not split this file without a plan.
  */
-import BottomNavigation from "@/components/navigation/BottomNavigation";
 
 import {
   resetScrollPositionStore,
@@ -453,7 +452,6 @@ function MyApp({ Component, pageProps, router }) {
           <Component {...pageProps} />
         </div>
         {isSearchModalOpen && <ModalSearch />}
-        <BottomNavigation />
       </ChakraProvider>
     </AppContext.Provider>
     </>

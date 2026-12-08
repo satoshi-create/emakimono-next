@@ -141,8 +141,99 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
     return null;
   }
 
+  const locBoard = resolvePublicBoardLocale(activeBoard, router.locale);
+  const mobileThemeTitle =
+    locBoard.prompt || locBoard.description || locBoard.title || t("polaroidBoard.publicWhiteboardTitle");
+
   return (
     <>
+      {/* スマホ: キャンバス非表示・導線バナーのみ（ジェスチャー干渉・ズームバー重なり防止） */}
+      <section
+        className="show-on-mobile"
+        aria-label={t("polaroidBoard.publicWhiteboardTitle")}
+        style={{
+          width: "100%",
+          padding: "16px",
+          backgroundColor: sectionBg,
+          borderBottom: `1px solid ${surface.barBorder}`,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+            padding: "16px 18px",
+            borderRadius: 12,
+            border: `1px solid ${surface.barBorder}`,
+            background: "rgba(255, 252, 246, 0.98)",
+            boxShadow: "0 4px 16px rgba(15, 23, 42, 0.08)",
+          }}
+        >
+          <div
+            style={{
+              borderLeft: `4px solid ${defaultTone.accent}`,
+              paddingLeft: 12,
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              minWidth: 0,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 800,
+                color: defaultTone.accent,
+                letterSpacing: "0.08em",
+              }}
+            >
+              {t("polaroidBoard.currentThemeLabel")}
+            </span>
+            <div
+              style={{
+                fontSize: 16,
+                fontWeight: 800,
+                color: surface.barText,
+                lineHeight: 1.35,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+              }}
+            >
+              {isLoadingList ? t("polaroidBoard.loadingWhiteboard") : `「${mobileThemeTitle}」`}
+            </div>
+          </div>
+          <Link href="/board?room=b_e8083cc721" locale={router.locale} passHref>
+            <a
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "100%",
+                boxSizing: "border-box",
+                fontSize: 13,
+                fontWeight: 700,
+                padding: "10px 14px",
+                borderRadius: 8,
+                background: defaultTone.accent,
+                color: "#ffffff",
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                boxShadow: "0 2px 8px rgba(138, 109, 59, 0.25)",
+              }}
+            >
+              {t("polaroidBoard.homeMobileViewBoards")}
+            </a>
+          </Link>
+        </div>
+      </section>
+
+      <div className="hide-on-mobile">
       {!isFullscreen && !isLoadingList && boards.length > 0 && (
         <div
           role="tablist"
@@ -697,6 +788,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
         </button>
       </div>
     </section>
+      </div>
     </>
   );
 }
