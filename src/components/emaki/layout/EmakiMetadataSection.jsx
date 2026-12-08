@@ -38,6 +38,7 @@ const EmakiMetadataSection = ({
   eraTagTextColor = false,
   showRepresentativeLink = false,
   tagCloud = null,
+  inModal = false,
 }) => {
   const { t } = useTranslation("common");
   const {
@@ -72,7 +73,7 @@ const EmakiMetadataSection = ({
   const [relatedBoards, setRelatedBoards] = useState([]);
 
   useEffect(() => {
-    if (!hubSlugs.length) {
+    if (inModal || !hubSlugs.length) {
       setRelatedBoards([]);
       return undefined;
     }
@@ -101,7 +102,7 @@ const EmakiMetadataSection = ({
     return () => {
       cancelled = true;
     };
-  }, [hubSlugs]);
+  }, [hubSlugs, inModal]);
 
   const introTitleByType = {
     emaki: { ja: "絵巻の紹介", en: "Introduction to Emaki", "zh-Hans": "绘卷简介", fr: "Présentation du emaki", es: "Introducción al emaki", ko: "그림 두루마리(에마키) 소개" },
@@ -157,6 +158,8 @@ const EmakiMetadataSection = ({
           </a>
         </Link>
       </div>
+      {!inModal && (
+        <>
       <span
         className={styles.borderline}
         style={{ margin: "1rem 0 0.5rem 0" }}
@@ -204,9 +207,11 @@ const EmakiMetadataSection = ({
         />
       )}
       <MangaRootsEmakiLink titleen={titleen} locale={locale} />
+        </>
+      )}
       {tagCloud}
       {/*メタ情報（出典・参考文献は折りたたみ表示）*/}
-      <details className={styles.authority}>
+      <details className={styles.authority} open={inModal}>
         <summary className={styles.authoritySummary}>
           {{
             ja: "出典・参考文献",

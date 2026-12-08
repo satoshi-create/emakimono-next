@@ -42,6 +42,7 @@ import {
   faList,
   faTimeline,
   faXmark,
+  faCircleInfo,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import dynamic from "next/dynamic";
@@ -70,6 +71,9 @@ const SceneCommentaryBar = ({
   allSpots = [],
   onSelectSpot,
   isZoomed = false,
+  portraitFooterMeta = null,
+  onOpenMetadataModal = null,
+  onOpenSectionIndexModal = null,
 }) => {
   const { handleToId, orientation } = useContext(AppContext);
   const router = useRouter();
@@ -339,7 +343,9 @@ const SceneCommentaryBar = ({
   });
   const readMoreLabel = locale === "en" ? "More ▾" : "もっと見る";
 
+  const isPortraitInline = orientation === "portrait" && !shell.cardFloats;
   const toggleExpanded = () => {
+    if (isPortraitInline) return;
     const next = !shell.expanded;
     if (next) {
       gtag.event("scene_modal_open", {
@@ -422,7 +428,7 @@ const SceneCommentaryBar = ({
     >
       <div
         ref={shell.barRef}
-        className={`${styles.bar} ${isLtr ? styles.ltr : ""}`}
+        className={`${styles.bar} ${isPortraitInline ? styles.portraitInlineBar : ""} ${isLtr ? styles.ltr : ""}`}
         data-orientation={orientation}
         data-fullscreen={shell.cardFloats ? "true" : "false"}
         data-expanded={shell.expanded ? "true" : "false"}
@@ -776,105 +782,161 @@ const SceneCommentaryBar = ({
             </>
           )}
           <div className={styles.utilityActions}>
-            <ByobuSpotFooterNav
-              isByobuSpotMode={byobu.isByobuSpotMode}
-              activeByobuSpot={byobu.activeByobuSpot}
-              allSpots={allSpots}
-              spotActiveIndex={byobu.spotActiveIndex}
-              locale={locale}
-              handleNavigateSpot={byobu.handleNavigateSpot}
-              prevSpot={byobu.prevSpot}
-              nextSpot={byobu.nextSpot}
-            />
-            <div className={styles.utilityActionsEnd}>
-              <FolkloreToggleButton
-                count={emaki.folkloreCount}
-                open={isFolkloreOpen}
-                disabled={isPlayMode}
-                label={folkloreToggleLabel}
-                onToggle={() => {
-                  onIdleActivity?.();
-                  setIsFolkloreOpen((v) => {
-                    const next = !v;
-                    if (next) shell.setViewMode("commentary");
-                    return next;
-                  });
-                }}
-              />
-              {hasMultipleSections && (
-                <button
-                  type="button"
-                  className={`${styles.listBtn} ${
-                    shell.viewMode === "index" ? styles.listBtnActive : ""
-                  }`}
-                  onClick={() => {
-                    setIsFolkloreOpen(false);
-                    shell.setViewMode((v) =>
-                      v === "index" ? "commentary" : "index"
-                    );
-                  }}
-                  aria-label={
-                    shell.viewMode === "index"
-                      ? t("viewer.backToCommentary")
-                      : t("viewer.sectionList")
-                  }
-                  aria-expanded={shell.viewMode === "index"}
-                  title={
-                    shell.viewMode === "index"
-                      ? t("viewer.backToCommentary")
-                      : t("viewer.sectionList")
-                  }
-                >
-                  <FontAwesomeIcon icon={faList} />
-                </button>
-              )}
-              {emaki.eraen && (
-                <EmakiEraTimeline
-                  eraen={emaki.eraen}
-                  t={t}
-                  trigger={(open) =>
-                    open ? (
-                      <button
-                        type="button"
-                        className={styles.timelineBtn}
-                        onClick={open}
-                        aria-haspopup="dialog"
-                        aria-label={t("timeline.embedTitle")}
-                        title={t("timeline.embedTitle")}
-                      >
-                        <FontAwesomeIcon icon={faTimeline} />
-                      </button>
-                    ) : (
-                      <Link href="/timeline">
-                        <a
-                          className={styles.timelineBtn}
-                          aria-label={t("timeline.embedTitle")}
-                          title={t("timeline.embedTitle")}
-                        >
-                          <FontAwesomeIcon icon={faTimeline} />
-                        </a>
-                      </Link>
-                    )
-                  }
+            {orientation === "portrait" && !byobu.isByobuSpotMode && portraitFooterMeta ? (
+              <div className={styles.portraitMetaRow}>
+                <div className={styles.portraitMetaFooter}>
+                  {portraitFooterMeta.titleNode}
+                  {portraitFooterMeta.subNode}
+                </div>
+                <div className={styles.utilityActionsEnd}>
+                  {onOpenMetadataModal && (
+                    <button
+                      type="button"
+                      className={styles.listBtn}
+                      onClick={onOpenMetadataModal}
+                      aria-label={t("viewer.workInfo", {
+                        defaultValue: locale === "ja" ? "作品情報・関連作品" : "Work info & related",
+                      })}
+                      title={t("viewer.workInfo", {
+                        defaultValue: locale === "ja" ? "作品情報・関連作品" : "Work info & related",
+                      })}
+                    >
+                      <FontAwesomeIcon icon={faCircleInfo} />
+                    </button>
+                  )}
+                  {hasMultipleSections && (
+                    <button
+                      type="button"
+                      className={`${styles.listBtn} ${
+                        shell.viewMode === "index" ? styles.listBtnActive : ""
+                      }`}
+                      onClick={() => {
+                        setIsFolkloreOpen(false);
+                        if (onOpenSectionIndexModal) {
+                          onOpenSectionIndexModal({
+                            indexRows: emaki.indexRows,
+                            activeIndex: emaki.activeIndex,
+                            onNavigate: emaki.handleNavigate,
+                            onSectionStep: emaki.handleSectionStep,
+                            isLtr,
+                          });
+                          return;
+                        }
+                        shell.setViewMode((v) =>
+                          v === "index" ? "commentary" : "index"
+                        );
+                      }}
+                      aria-label={t("viewer.sectionList")}
+                      title={t("viewer.sectionList")}
+                    >
+                      <FontAwesomeIcon icon={faList} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <>
+                <ByobuSpotFooterNav
+                  isByobuSpotMode={byobu.isByobuSpotMode}
+                  activeByobuSpot={byobu.activeByobuSpot}
+                  allSpots={allSpots}
+                  spotActiveIndex={byobu.spotActiveIndex}
+                  locale={locale}
+                  handleNavigateSpot={byobu.handleNavigateSpot}
+                  prevSpot={byobu.prevSpot}
+                  nextSpot={byobu.nextSpot}
                 />
-              )}
-              <button
-                type="button"
-                className={styles.closeBtn}
-                onClick={() => {
-                  shell.setViewMode("commentary");
-                  shell.setClosed(true);
-                }}
-                aria-label={t("viewer.closeCommentaryBar", {
-                  defaultValue:
-                    locale === "en"
-                      ? "Close commentary bar"
-                      : "解説バーを閉じる",
-                })}
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
-            </div>
+                <div className={styles.utilityActionsEnd}>
+                  <FolkloreToggleButton
+                    count={emaki.folkloreCount}
+                    open={isFolkloreOpen}
+                    disabled={isPlayMode}
+                    label={folkloreToggleLabel}
+                    onToggle={() => {
+                      onIdleActivity?.();
+                      setIsFolkloreOpen((v) => {
+                        const next = !v;
+                        if (next) shell.setViewMode("commentary");
+                        return next;
+                      });
+                    }}
+                  />
+                  {hasMultipleSections && (
+                    <button
+                      type="button"
+                      className={`${styles.listBtn} ${
+                        shell.viewMode === "index" ? styles.listBtnActive : ""
+                      }`}
+                      onClick={() => {
+                        setIsFolkloreOpen(false);
+                        shell.setViewMode((v) =>
+                          v === "index" ? "commentary" : "index"
+                        );
+                      }}
+                      aria-label={
+                        shell.viewMode === "index"
+                          ? t("viewer.backToCommentary")
+                          : t("viewer.sectionList")
+                      }
+                      aria-expanded={shell.viewMode === "index"}
+                      title={
+                        shell.viewMode === "index"
+                          ? t("viewer.backToCommentary")
+                          : t("viewer.sectionList")
+                      }
+                    >
+                      <FontAwesomeIcon icon={faList} />
+                    </button>
+                  )}
+                  {emaki.eraen && (
+                    <EmakiEraTimeline
+                      eraen={emaki.eraen}
+                      t={t}
+                      trigger={(open) =>
+                        open ? (
+                          <button
+                            type="button"
+                            className={styles.timelineBtn}
+                            onClick={open}
+                            aria-haspopup="dialog"
+                            aria-label={t("timeline.embedTitle")}
+                            title={t("timeline.embedTitle")}
+                          >
+                            <FontAwesomeIcon icon={faTimeline} />
+                          </button>
+                        ) : (
+                          <Link href="/timeline">
+                            <a
+                              className={styles.timelineBtn}
+                              aria-label={t("timeline.embedTitle")}
+                              title={t("timeline.embedTitle")}
+                            >
+                              <FontAwesomeIcon icon={faTimeline} />
+                            </a>
+                          </Link>
+                        )
+                      }
+                    />
+                  )}
+                  <button
+                    type="button"
+                    className={styles.closeBtn}
+                    onClick={() => {
+                      shell.setViewMode("commentary");
+                      shell.setClosed(true);
+                    }}
+                    aria-label={t("viewer.closeCommentaryBar", {
+                      defaultValue:
+                        locale === "en"
+                          ? "Close commentary bar"
+                          : "解説バーを閉じる",
+                    })}
+                  >
+                    <FontAwesomeIcon icon={faXmark} />
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -47,6 +47,9 @@ const EmakiContainer = ({
   theaterSuppressRef,
   railPinFromExpandRef,
   railPinScrollLeftRef,
+  portraitFooterMeta = null,
+  onOpenMetadataModal = null,
+  onOpenSectionIndexModal = null,
 }) => {
   // 1. オーケストレーターフック接続
   const {
@@ -239,7 +242,12 @@ const EmakiContainer = ({
         {layoutState.hasCommentaryData &&
           !layoutState.ebikiPickerEnabled &&
           !layoutState.isEditSpotsMode && (
-            <SceneCommentaryBar {...commentaryBarProps} />
+            <SceneCommentaryBar
+              {...commentaryBarProps}
+              portraitFooterMeta={portraitFooterMeta}
+              onOpenMetadataModal={onOpenMetadataModal}
+              onOpenSectionIndexModal={onOpenSectionIndexModal}
+            />
           )}
       </div>
     </div>

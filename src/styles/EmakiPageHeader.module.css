@@ -88,12 +88,37 @@
   }
 
   .center {
+    grid-auto-columns: 26px minmax(0, 1fr) auto auto auto auto;
+  }
+
+  .header {
+    padding: 0.55rem 0;
+  }
+
+  .sociallinks {
+    display: none;
+  }
+
+  .title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .favicon {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .center {
     grid-auto-columns: 30px minmax(0, 1fr) auto auto auto auto auto;
   }
 
   .header {
-    /* 絵巻ビューア通常表示: ヘッダー上下の余白をコンパクトにし、
-       キャンバスと下部メタ情報へ縦の余裕を回す */
     padding: 0.7rem 0;
   }
 

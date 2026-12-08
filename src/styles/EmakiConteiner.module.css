@@ -17,13 +17,14 @@
 }
 
 .prt {
-  position: sticky;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 26;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
   background-color: white;
-  /* 同様にコンテンツ幅で親を押し広げない */
   min-width: 0;
 }
 
@@ -108,4 +109,19 @@
 :global(html:not(.fullscreen-enabled)) :global(.entry-container[data-commentary-float]) .container {
   --vh-float: var(--vh-75);
   height: var(--vh-75);
+}
+
+
+/* portrait-entry-flex */
+.prt :global(.entry-container) {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.prt :global(.entry-container) > div:last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }

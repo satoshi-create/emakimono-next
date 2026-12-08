@@ -132,7 +132,6 @@ export function useEmakiSceneCommentary({
 
   // 3. 段目次行
   const indexRows = useMemo(() => {
-    if (viewMode !== "index") return [];
     const isEn = locale === "en";
     const panelsArg = data?.panels;
     return filterEkotobas.map((item) => ({

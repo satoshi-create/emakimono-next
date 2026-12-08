@@ -9,7 +9,12 @@
 }
 .breadcrumbs {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .breadcrumbs > * {
   font-family: var(--font-ui);
@@ -17,18 +22,37 @@
   font-size: clamp(14px, 0.9vw, 18px);
   color: #aba4a2;
   text-transform: capitalize;
+  white-space: nowrap;
 }
 .breadcrumbs > a {
   transition: var(--transition);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.breadcrumbs > a:first-child {
+  flex-shrink: 0;
 }
 .breadcrumbs > a:hover {
   opacity: 0.6;
+}
+.breadcrumbs > span,
+.breadcrumbs > svg {
+  flex-shrink: 0;
+}
+.breadcrumbs > *:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* portrait */
 .prt {
   display: block;
   margin: 0 0 0.3rem 0.1rem;
+  min-width: 0;
+  overflow: hidden;
 }
 .prt .breadcrumbs > * {
   font-size: 10px;

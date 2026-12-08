@@ -221,7 +221,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
     if (ori === "landscape") {
       return (
         <>
-          {!full && <EmakiHeader />}
+          {/* TEMP_HIDE_DEV_DELETE: {!full && <EmakiHeader />} */}
           {!full && <EmakiBreadcrumbs {...breadcrumbProps} />}
           <EmakiLandscapContent
             data={emaki}
@@ -297,29 +297,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
       <SceneLikeCountsProvider emakiId={data.titleen}>
         {matchMediaContainer(toggleFullscreen, orientation)}
       </SceneLikeCountsProvider>
-      {process.env.NODE_ENV === "development" && data?.titleen ? (
-        <button
-          type="button"
-          onClick={handleDevDeleteScroll}
-          aria-label="開発用: 作品削除"
-          style={{
-            position: "fixed",
-            bottom: 20,
-            right: 20,
-            zIndex: 9999,
-            padding: "8px 12px",
-            fontSize: "12px",
-            cursor: "pointer",
-            background: "#fff",
-            border: "1px solid #c62828",
-            color: "#c62828",
-            borderRadius: "6px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
-          }}
-        >
-          開発用: 作品削除 🗑
-        </button>
-      ) : null}
+      {/* TEMP_HIDE_DEV_DELETE: floating delete button */}
     </>
   );
 };
