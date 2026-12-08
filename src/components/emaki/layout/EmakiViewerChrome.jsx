@@ -96,8 +96,8 @@ export function EmakiViewerChrome({
           )}
         </div>
       )}
-      {scroll && (
-        <FullScreen isUIVisible={isUIVisible} isBarFloating={commentaryFloating || isZoomed} />
+      {scroll && !isZoomed && (
+        <FullScreen isUIVisible={isUIVisible} isBarFloating={commentaryFloating} />
       )}
       {scroll && !isEditSpotsMode && (
         <WheelScrollIndicator
@@ -105,7 +105,7 @@ export function EmakiViewerChrome({
           onToastComplete={() => setShowWheelToast(false)}
         />
       )}
-      {scroll && !isEditSpotsMode && (
+      {scroll && !isEditSpotsMode && !isZoomed && (
         <PositionIndicator
           indicatorElRef={indicatorElRef}
           isScrolling={isScrolling}
@@ -113,7 +113,7 @@ export function EmakiViewerChrome({
           isLtr={isLtr}
         />
       )}
-      {scroll && !isEditSpotsMode && onToggleTheater && (
+      {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && (
         <div className={zoomStyles.theaterAnchor}>
           <ActionButton
             icon={<TbRectangle style={{ fontSize: "1.5em" }} aria-hidden />}
@@ -131,7 +131,7 @@ export function EmakiViewerChrome({
           />
         </div>
       )}
-      {scroll && (
+      {scroll && !isZoomed && (
         <>
           <div className={zoomStyles.toggleAnchor}>
             <ActionButton

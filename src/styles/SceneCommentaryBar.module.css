@@ -62,6 +62,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   width: 100%;
 }
 
@@ -367,26 +368,31 @@
 .reopenBar[data-fullscreen="true"] {
   position: absolute;
   left: auto;
-  right: 1rem;
-  /* バー本体と同じく、全画面ボタンの上に浮かせる */
-  bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  right: 0.75rem;
+  width: auto;
+  /* ズームツールバー右上・右端寄り */
+  bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px));
   background: transparent;
   box-shadow: none;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  padding: 0;
 }
 
 .reopenBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 6px 12px;
   pointer-events: auto;
   border: 1px solid var(--bar-border, rgba(0, 0, 0, 0.12));
   border-radius: 999px;
   background: var(--bar-surface-solid, #fff);
   color: var(--clr-accent);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: var(--font-ui);
+  white-space: nowrap;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -398,6 +404,8 @@
 /* バー本体と段一覧（バー内スワップ）の配置基準ラッパー。
    フルスクリーン時の右下カード配置は .wrap が担う */
 .wrap {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   position: relative;
   width: 100%;
   z-index: 60;
@@ -422,8 +430,45 @@
   max-height: calc(100vh - 6.5rem - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   border-radius: 12px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  /* 全画面・ズーム中はすりガラス調で絵巻をうっすら透かす */
+  background: rgba(255, 252, 246, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* フローティングカード右上の明示クローズ（×） */
+.floatCloseBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--clr-text-muted, #666);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.floatCloseBtn:hover {
+  color: var(--clr-accent);
+  background: rgba(255, 255, 255, 0.95);
+  transform: scale(1.08);
+}
+@media (pointer: coarse) {
+  .floatCloseBtn {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -432,16 +477,24 @@
     left: 0.625rem;
     width: auto;
     min-width: 0;
-    bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    /* 中央下部のズーム＆ポラロイドツールバー（約 3.5rem）の直上へ */
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .reopenBar[data-fullscreen="true"] {
+    left: auto;
+    right: 0.75rem;
+    width: auto;
+    transform: none;
+    justify-content: flex-end;
+    bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px));
   }
   .bar[data-fullscreen="true"] {
-    max-height: min(34vh, 240px);
+    max-height: min(28vh, 195px);
   }
   .wrap[data-fullscreen="true"] .sectionIndex {
     max-height: min(42vh, 280px);
   }
 }
-
 @media (max-height: 800px) {
   .bar[data-fullscreen="true"] {
     max-height: min(
@@ -484,6 +537,7 @@
   padding: 4px 6px 4px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   max-height: min(300px, 44vh);
 }
 
@@ -573,6 +627,7 @@
 .bar[data-fullscreen="true"] .titleLine {
   cursor: grab;
   touch-action: none;
+  padding-right: 36px; /* 右上 × とタイトルが重ならない余白 */
 }
 .bar[data-fullscreen="true"] .titleLine :global(button) {
   cursor: pointer;
@@ -633,6 +688,14 @@
 .reopenBar.ltr[data-fullscreen="true"] {
   left: 1rem;
   right: auto;
+}
+@media (max-width: 768px) {
+  .reopenBar.ltr[data-fullscreen="true"] {
+    left: 0.75rem;
+    right: auto;
+    transform: none;
+    justify-content: flex-start;
+  }
 }
 .sectionIndex.ltr {
   direction: ltr;
@@ -742,6 +805,7 @@
   justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   cursor: default;
   padding: 6px 14px 10px;
 }

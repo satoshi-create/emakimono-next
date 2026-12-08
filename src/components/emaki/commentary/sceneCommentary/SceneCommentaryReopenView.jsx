@@ -1,5 +1,5 @@
 /**
- * コメントバー閉じ状態 — 再表示ピル。
+ * コメントバー閉じ状態 — 再表示ピル（全画面時は右下隅の1行コンパクト）。
  */
 import styles from "@/styles/SceneCommentaryBar.module.css";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
@@ -25,7 +25,7 @@ export function SceneCommentaryReopenView({
         onClick={() => shell.setClosed(false)}
         aria-label={showLabel}
       >
-        <FontAwesomeIcon icon={faBookOpen} />
+        <FontAwesomeIcon icon={faBookOpen} aria-hidden="true" />
         <span>{showLabel}</span>
       </button>
       {folkloreChrome}

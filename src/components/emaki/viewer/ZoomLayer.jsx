@@ -89,6 +89,22 @@ const ZoomLayer = ({
     }
   };
 
+  // コメンタリーバー内起点の pointer はパン開始しない（兄弟オーバーレイ経由の保険）
+  const guardedHandlers = useMemo(() => {
+    if (!handlers) return handlers;
+    const skipIfBar = (fn) => (e) => {
+      if (e?.target?.closest?.("[data-commentary-bar]")) return;
+      return fn?.(e);
+    };
+    return {
+      ...handlers,
+      onPointerDown: skipIfBar(handlers.onPointerDown),
+      onPointerMove: skipIfBar(handlers.onPointerMove),
+      onPointerUp: skipIfBar(handlers.onPointerUp),
+      onPointerCancel: skipIfBar(handlers.onPointerCancel),
+    };
+  }, [handlers]);
+
   // [2] 同期・副作用 (Effects)
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -218,7 +234,7 @@ const ZoomLayer = ({
       role="dialog"
       aria-modal="true"
       aria-label="Zoom view"
-      {...handlers}
+      {...guardedHandlers}
     >
       {/* ビューポート測定用ステージ */}
       <div ref={stageRef} className={styles.stage}>

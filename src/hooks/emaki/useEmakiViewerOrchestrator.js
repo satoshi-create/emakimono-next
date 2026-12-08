@@ -35,6 +35,7 @@ import useEmakiViewerLifecycle, {
 import { useEmakiPrompts } from "@/hooks/emaki/useEmakiPrompts";
 import { isByobuScroll, isSpotGuideScroll } from "@/utils/isByobuScroll";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
+import { resolveViewerLayoutMode } from "@/theme/colorMode";
 import { useCallback, useContext, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
@@ -293,7 +294,6 @@ export default function useEmakiViewerOrchestrator({
   // =============================================================================
   const {
     commentaryFloating,
-    viewerLayout,
     isEditSpotsMode,
     isSpotEditMode,
     isQuizEditMode,
@@ -319,12 +319,6 @@ export default function useEmakiViewerOrchestrator({
     setOepnSidebar,
     handleRailTouchStart,
     handleRailTouchEnd,
-  });
-
-  const viewerTopInset = useViewerTopInset({
-    commentaryFloating,
-    toggleFullscreen,
-    entryContainerRef,
   });
 
   const handleViewerDoubleTap = useCallback(() => {
@@ -368,6 +362,25 @@ export default function useEmakiViewerOrchestrator({
             : isByobuScroll(data)
               ? 8
               : undefined,
+  });
+
+  // ズーム中はデスクトップ全画面と同様にコメンタリーをフローティング化し、
+  // portrait の vh-45→vh-100 遷移でインフローバーが下にはみ出してクリップされるのを防ぐ。
+  const commentaryFloatingEffective = Boolean(commentaryFloating || isZoomed);
+  const viewerLayoutEffective = useMemo(
+    () =>
+      resolveViewerLayoutMode({
+        data,
+        commentaryFloating: commentaryFloatingEffective,
+        isFullscreen: Boolean(toggleFullscreen || isZoomed),
+      }),
+    [data, commentaryFloatingEffective, toggleFullscreen, isZoomed]
+  );
+
+  const viewerTopInset = useViewerTopInset({
+    commentaryFloating: commentaryFloatingEffective,
+    toggleFullscreen: Boolean(toggleFullscreen || isZoomed),
+    entryContainerRef,
   });
 
   useEmakiZoomAnalyticsEffects({
@@ -501,8 +514,8 @@ export default function useEmakiViewerOrchestrator({
     layoutState: {
       orientation,
       toggleFullscreen,
-      commentaryFloating,
-      viewerLayout,
+      commentaryFloating: commentaryFloatingEffective,
+      viewerLayout: viewerLayoutEffective,
       viewerTopInset,
       hasCommentaryData,
       isByobu,
@@ -536,7 +549,7 @@ export default function useEmakiViewerOrchestrator({
       handleToggleEditSpots,
       handleToggleEditQuiz,
       isUIVisible,
-      commentaryFloating,
+      commentaryFloating: commentaryFloatingEffective,
       showWheelToast,
       setShowWheelToast,
       indicatorElRef,
@@ -630,9 +643,9 @@ export default function useEmakiViewerOrchestrator({
     commentaryBarProps: {
       data,
       navIndex: liveSceneIndex,
-      isFullscreen: toggleFullscreen,
+      isFullscreen: Boolean(toggleFullscreen || isZoomed),
       isZoomed,
-      commentaryFloating,
+      commentaryFloating: commentaryFloatingEffective,
       openPolaroidModal: handleOpenPolaroidModal,
       entryContainerRef,
       isPlayMode,

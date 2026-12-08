@@ -22,13 +22,14 @@ import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { useLocaleMeta } from "@/utils/func";
 import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
 import { useRouter } from "next/router";
-import { useContext, useEffect, useMemo, useRef } from "react";
+import {useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 // TODO:スマホ版横向きのページにタイトルと絵師名を追加する
 
 const Emaki = ({ data, locale, locales, slug }) => {
+  const [isPortraitZoomed, setIsPortraitZoomed] = useState(false);
   const { t } = useLocaleMeta();
   const { t: tc } = useTranslation("common");
   const router = useRouter();
@@ -237,10 +238,11 @@ const Emaki = ({ data, locale, locales, slug }) => {
         </>
       );
     } else if (ori === "portrait") {
+      const effectiveFull = full || isPortraitZoomed;
       return (
         <>
-          {!full && <EmakiHeader />}
-          {!full && <EmakiBreadcrumbs orientation={orientation} {...breadcrumbProps} />}
+          {!effectiveFull && <EmakiHeader />}
+          {!effectiveFull && <EmakiBreadcrumbs orientation={orientation} {...breadcrumbProps} />}
           <EmakiPortraitContent
             data={emaki}
             emaki={emaki}
@@ -248,7 +250,8 @@ const Emaki = ({ data, locale, locales, slug }) => {
             scroll={true}
             selectedRef={selectedRef}
             navIndex={navIndex}
-            viewerFullscreen={full}
+            viewerFullscreen={effectiveFull}
+            onZoomChange={setIsPortraitZoomed}
             showHyakkiHubLink={isHyakki}
             showRakuchuRakugaiHubLink={isRakuchuRakugai}
           />

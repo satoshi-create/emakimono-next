@@ -35,6 +35,7 @@ const EmakiPortraitContent = ({
   navIndex,
   articleRef,
   viewerFullscreen = false,
+  onZoomChange = null,
 }) => {
   const { rankingData } = useContext(AppContext);
   const [isMetaModalOpen, setIsMetaModalOpen] = useState(false);
@@ -163,6 +164,7 @@ const EmakiPortraitContent = ({
         showChojuGigaHubLink={isChojuGiga}
         showHyakkiHubLink={isHyakki}
         portraitFooterMeta={portraitFooterMeta}
+        onZoomChange={onZoomChange}
         onOpenMetadataModal={() => {
           setMetaModalTab("info");
           setSectionIndexModal(null);

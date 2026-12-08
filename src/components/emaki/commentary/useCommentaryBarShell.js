@@ -191,6 +191,24 @@ export function useCommentaryBarShell({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [viewMode, isFolkloreOpen, setIsFolkloreOpen]);
 
+  // 5b. バー内ジェスチャの背後伝播遮断（React 委譲では entry-container の
+  //     ネイティブ touch/wheel を止められないため）。
+  //     pointerdown/touchstart は React の click・DnD を壊すので止めない。
+  useEffect(() => {
+    if (closed) return undefined;
+    const el = wrapRef.current;
+    if (!el) return undefined;
+    const stopBubble = (e) => {
+      e.stopPropagation();
+    };
+    el.addEventListener("wheel", stopBubble, { passive: true });
+    el.addEventListener("touchmove", stopBubble, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", stopBubble);
+      el.removeEventListener("touchmove", stopBubble);
+    };
+  }, [closed, expanded, viewMode]);
+
   return {
     isLtr,
     expanded,

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 /**
  * EmakiConteiner.js
  *
@@ -50,6 +51,7 @@ const EmakiContainer = ({
   portraitFooterMeta = null,
   onOpenMetadataModal = null,
   onOpenSectionIndexModal = null,
+  onZoomChange = null,
 }) => {
   // 1. オーケストレーターフック接続
   const {
@@ -83,6 +85,10 @@ const EmakiContainer = ({
     railPinFromExpandRef,
     railPinScrollLeftRef,
   });
+
+  useEffect(() => {
+    onZoomChange?.(Boolean(layoutState?.isZoomed));
+  }, [layoutState?.isZoomed, onZoomChange]);
 
   const { backgroundImage } = data;
 

@@ -161,6 +161,19 @@ const SceneCommentaryBar = ({
     };
   }, [shell.closed, isZoomed, shell.setClosed, barWrapRef]);
 
+  const wasZoomedRef = useRef(isZoomed);
+  useEffect(() => {
+    // ズーム開始直後は細部鑑賞を優先し、右下ピルへ収納する
+    if (!wasZoomedRef.current && isZoomed) {
+      shell.setClosed(true);
+    }
+    // ズーム解除時は必ずコメンタリーバーを開いた状態へ戻す（pill 残留防止）
+    if (wasZoomedRef.current && !isZoomed) {
+      shell.setClosed(false);
+    }
+    wasZoomedRef.current = isZoomed;
+  }, [isZoomed, shell.setClosed]);
+
   const byobu = useByobuSpotCommentary({
     data,
     allSpots,
@@ -267,23 +280,32 @@ const SceneCommentaryBar = ({
   );
 
   if (shell.closed) {
-    const defaultShow =
-      locale === "en" ? "Show commentary" : "解説を表示";
-    let showLabel = t("viewer.showCommentary", {
-      defaultValue: defaultShow,
+    const compactDefault = locale === "en" ? "Commentary" : "解説";
+    let showLabel = t("viewer.showCommentaryCompact", {
+      defaultValue: compactDefault,
     });
     const spot = byobu.activeByobuSpot;
     if (byobu.isByobuSpotMode && spot) {
       const name = getLocalizedSpotName(spot, locale);
+      // 全画面・ズーム中は1行ピルを維持するため短いラベルを優先
       showLabel =
-        locale === "ja" ? `${name}の解説` : `Show: ${name}`;
+        shell.cardFloats
+          ? compactDefault
+          : locale === "ja"
+            ? `${name}の解説`
+            : `Show: ${name}`;
     }
     return (
       <div
         ref={shell.barRef}
         className={`${styles.reopenBar} ${isLtr ? styles.ltr : ""}`}
+        data-commentary-bar="true"
         data-orientation={orientation}
         data-fullscreen={shell.cardFloats ? "true" : "false"}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
       >
         <button
           type="button"
@@ -413,6 +435,7 @@ const SceneCommentaryBar = ({
       className={`${styles.wrap} ${shell.isCardDragging ? styles.dragging : ""} ${
         isLtr ? styles.ltr : ""
       }`}
+      data-commentary-bar="true"
       data-viewer-mode={viewerLayout.viewerMode}
       data-layout-placement={viewerLayout.layoutPlacement}
       data-fullscreen={shell.cardFloats ? "true" : "false"}
@@ -425,6 +448,8 @@ const SceneCommentaryBar = ({
           : null),
       }}
       onDoubleClick={shell.onCardDoubleClick}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
     >
       <div
         ref={shell.barRef}
@@ -435,6 +460,24 @@ const SceneCommentaryBar = ({
         data-text-mode={emaki.activeMode}
         data-content-tab={emaki.contentTab}
       >
+        {shell.cardFloats ? (
+          <button
+            type="button"
+            className={styles.floatCloseBtn}
+            onClick={() => {
+              shell.setViewMode("commentary");
+              shell.setClosed(true);
+            }}
+            aria-label={t("viewer.closeCommentaryBar", {
+              defaultValue:
+                locale === "en"
+                  ? "Close commentary bar"
+                  : "解説バーを閉じる",
+            })}
+          >
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+        ) : null}
         <div
           className={styles.header}
           onPointerDown={shell.onCardPointerDown}
@@ -782,7 +825,10 @@ const SceneCommentaryBar = ({
             </>
           )}
           <div className={styles.utilityActions}>
-            {orientation === "portrait" && !byobu.isByobuSpotMode && portraitFooterMeta ? (
+            {orientation === "portrait" &&
+            !byobu.isByobuSpotMode &&
+            portraitFooterMeta &&
+            !(isFullscreen || isZoomed) ? (
               <div className={styles.portraitMetaRow}>
                 <div className={styles.portraitMetaFooter}>
                   {portraitFooterMeta.titleNode}

@@ -105,7 +105,8 @@
   left: 50%;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  z-index: 1;
+  /* コメンタリーバー（z-index:60）より前面。レイヤー内スタックでも確実に操作可能にする */
+  z-index: 70;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -114,6 +115,7 @@
   background: var(--clr-surface);
   box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   font-family: var(--font-ui);
+  pointer-events: auto;
 }
 
 .hintBubble {

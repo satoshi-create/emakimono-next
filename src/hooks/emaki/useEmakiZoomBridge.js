@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import {
   computeZoomStripRange,
   sceneIndexAtContentX,
@@ -147,6 +147,24 @@ export default function useEmakiZoomBridge({
     () => collectZoomSlices(zoomCenterIndex, zoomStageMetrics),
     [collectZoomSlices, zoomCenterIndex, zoomStageMetrics]
   );
+
+  // portrait ズーム時の vh-45→vh-100 等でステージ寸法が変わったらストリップを追従させる
+  useEffect(() => {
+    if (!isZoomed) return undefined;
+    const update = () => {
+      const h = entryContainerRef.current?.clientHeight || 0;
+      const w = articleRef.current?.clientWidth || 0;
+      if (!(h > 0 || w > 0)) return;
+      setZoomStageMetrics((prev) =>
+        prev.height === h && prev.width === w
+          ? prev
+          : { height: h, width: w }
+      );
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [isZoomed, articleRef, entryContainerRef]);
 
   // ---------------------------------------------------------------------------
   // [フロー 2] ズーム突入時の中央合わせ（PanX 計算）

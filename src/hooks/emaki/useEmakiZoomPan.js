@@ -38,6 +38,10 @@ const PROGRAMMATIC_TRANSITION_MS = 550;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const isFiniteNumber = (value) =>
   typeof value === "number" && Number.isFinite(value);
+// コメンタリーバー内ジェスチャはパン／ズームの対象外（React stopPropagation は
+// ルート委譲のため entry-container のネイティブリスナーを止められない）
+const isCommentaryBarTarget = (target) =>
+  Boolean(target?.closest?.("[data-commentary-bar]"));
 
 export default function useEmakiZoomPan({
   onOpen,
@@ -483,7 +487,9 @@ export default function useEmakiZoomPan({
     [requestZoomRef, resetZoom]
   );
 
-  // ズーム進入直後（ref 実測後・ペイント前）にカーソル基準の初期倍率・パンを確定する
+  // ズーム進入直後（ref 実測後・ペイント前）にカーソル基準の初期倍率・パンを確定する。
+  // applyScale* を deps に入れない: portrait の vh 変更で getFitScale が揺れると
+  // 初期 focusScale へ巻き戻り、見た目上ズーム UI が消えたように見えるため。
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
     const { x, y, scale: focusScale, centerAtFocus } = focusPointRef.current;
@@ -493,9 +499,10 @@ export default function useEmakiZoomPan({
       applyScaleAtPoint(focusScale, x, y);
     }
     return undefined;
-  }, [isZoomed, focusRevision, applyScaleAtPoint, applyScaleCenteringFocus]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- focusRevision / isZoomed のみで再実行
+  }, [isZoomed, focusRevision]);
 
-  // リサイズ / 向き変更で可動域が変わるため再補正
+  // リサイズ / 向き変更で可動域が変わるため再補正（現在倍率を維持してクランプのみ）
   useEffect(() => {
     if (!isZoomed) return undefined;
     const onResize = () => applyScale(scaleRef.current);
@@ -530,6 +537,7 @@ export default function useEmakiZoomPan({
     const onWheel = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
       if (isPausedRef.current) return;
+      if (isCommentaryBarTarget(event.target)) return;
       // ポラロイドモーダル等の外部ダイアログ内操作のみを除外（自前の ZoomLayer は除外しない）
       const dialogEl = event.target.closest?.('[role="dialog"], [aria-modal="true"]');
       if (dialogEl && !zoomRef.current?.contains(dialogEl) && !event.target.closest?.(".ZoomLayer_layer__5nAV7")) {
@@ -584,6 +592,7 @@ export default function useEmakiZoomPan({
 
     const onTouchStart = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) return;
       if (event.target.closest?.("button, a, [role='button']")) return;
       const touches = event.touches;
       const t = touchRef.current;
@@ -661,6 +670,11 @@ export default function useEmakiZoomPan({
 
     const onTouchMove = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) {
+        // バー内起点の残留モードを破棄（パン継続を防ぐ）
+        if (touchRef.current.mode) touchRef.current.mode = null;
+        return;
+      }
       const touches = event.touches;
       const t = touchRef.current;
       if (touches.length >= 2) {
@@ -800,6 +814,7 @@ export default function useEmakiZoomPan({
   const onPointerDown = useCallback(
     (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) return;
       // コントロールUI（ボタン）上の押下時はドラッグを開始せず、通常のclickを通す
       if (event.target.closest?.("button, a, [role='button']")) return;
 
