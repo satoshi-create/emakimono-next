@@ -286,6 +286,7 @@ const ZoomLayer = ({
                   alt=""
                   draggable={false}
                   loading={s.key === centerKey ? "eager" : "lazy"}
+                  fetchpriority={s.key === centerKey ? "high" : "low"}
                   onError={() => {
                     if (process.env.NODE_ENV !== "production") {
                       console.warn("[ZoomLayer] ImageLoadError", { key: s.key, src: s.src });

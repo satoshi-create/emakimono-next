@@ -9,6 +9,7 @@ import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButt
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
 import PortraitCommentaryBar from "@/components/emaki/viewer/PortraitCommentaryBar";
+import { resolveActivePanel } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import GenjiHubLink from "@/components/genji/GenjiHubLink";
 import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import {
@@ -258,15 +259,6 @@ const SceneCommentaryBar = ({
     [canSectionSwipe, isLtr, emaki.handleSectionStep]
   );
 
-  const sectionPageLabel =
-    !byobu.isByobuSpotMode &&
-    Array.isArray(emaki.indexRows) &&
-    emaki.indexRows.length > 1 &&
-    Number.isInteger(emaki.activeIndex) &&
-    emaki.activeIndex >= 0
-      ? `${emaki.activeIndex + 1} / ${emaki.indexRows.length}`
-      : null;
-
   const isPortraitInlineShell =
     orientation === "portrait" && !shell.cardFloats;
 
@@ -314,6 +306,40 @@ const SceneCommentaryBar = ({
       emaki.current?.index ??
       (imageOrdinal > 0 ? imageOrdinal : 1)
     );
+  })();
+
+  const panelsForNav =
+    !byobu.isByobuSpotMode &&
+    emaki.contentTab === "panel" &&
+    Array.isArray(data?.panels) &&
+    data.panels.length > 0
+      ? data.panels
+      : null;
+  const sectionPageLabel = (() => {
+    if (panelsForNav) {
+      if (
+        Number.isInteger(emaki.selectedPanelIndex) &&
+        emaki.selectedPanelIndex >= 0 &&
+        emaki.selectedPanelIndex < panelsForNav.length
+      ) {
+        return `${emaki.selectedPanelIndex + 1} / ${panelsForNav.length}`;
+      }
+      const activePanel =
+        resolveActivePanel(panelsForNav, activeSliceNumber) ?? panelsForNav[0];
+      const idx = panelsForNav.indexOf(activePanel);
+      if (idx >= 0) return `${idx + 1} / ${panelsForNav.length}`;
+      return `1 / ${panelsForNav.length}`;
+    }
+    if (
+      !byobu.isByobuSpotMode &&
+      Array.isArray(emaki.indexRows) &&
+      emaki.indexRows.length > 1 &&
+      Number.isInteger(emaki.activeIndex) &&
+      emaki.activeIndex >= 0
+    ) {
+      return `${emaki.activeIndex + 1} / ${emaki.indexRows.length}`;
+    }
+    return null;
   })();
 
   const baseShareTitle =

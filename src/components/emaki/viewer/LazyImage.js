@@ -26,7 +26,10 @@ import {
   isHydratedImageKey,
   registerHydratedImageKey,
 } from "@/libs/viewer/imageHydration";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import {
+  buildCloudflareImageUrl,
+  isCdnImageConfig,
+} from "@/utils/cloudflareImageUrl";
 import styles from "@/styles/LazyImage.module.css";
 import Image from "next/image";
 import { useContext, useEffect, useRef, useState } from "react";
@@ -255,25 +258,19 @@ const LazyImage = ({
   }, [isSkeletonVisible, uniqueIndex, toggleFullscreen, emakiId]);
 
   // ---------------------------------------------------------------------------
-  // [計算関数] Cloudinary loader と responsive sizes
+  // [計算関数] Cloudflare Image loader と responsive sizes
   // ---------------------------------------------------------------------------
-  const cloudinaryLoader = ({ src: loaderSrc, width: loaderWidth, quality }) => {
+  const cloudflareLoader = ({ src: loaderSrc, width: loaderWidth, quality }) => {
+    void quality;
     const requestWidth = isByobu
       ? loaderWidth
       : Math.min(loaderWidth, EMAKI_IMAGE_MAX_WIDTH);
-    let url = buildCloudinaryUrl(
-      loaderSrc,
-      [
-        "c_limit",
-        `w_${requestWidth}`,
-        "f_auto",
-        isByobu && quality ? `q_${quality}` : "q_auto:eco",
-      ],
-      {
-        delivery: src?.delivery,
-        r2Key: src?.r2Key,
-      }
-    );
+    let url = buildCloudflareImageUrl(loaderSrc, [], {
+      purpose: "display",
+      requestWidth,
+      delivery: src?.delivery,
+      r2Key: src?.r2Key,
+    });
     if (retryCount > 0) {
       url += url.includes("?") ? `&retry=${retryCount}` : `?retry=${retryCount}`;
     }
@@ -295,10 +292,12 @@ const LazyImage = ({
 
   const isEager = evaluateIsEager();
 
+  const useCdnLoader = isCdnImageConfig(config);
   const imageSrc =
-    config !== "cloudinary" && retryCount > 0 && src?.src
+    !useCdnLoader && retryCount > 0 && src?.src
       ? `${src.src}${src.src.includes("?") ? "&" : "?"}retry=${retryCount}`
       : src?.src;
+  const isPriorityImage = uniqueIndex === 0;
 
   return (
     <div
@@ -321,12 +320,15 @@ const LazyImage = ({
       )}
       <Image
         key={`${hydrateKey ?? imageUrl}:${retryCount}`}
-        loader={config === "cloudinary" ? cloudinaryLoader : undefined}
+        loader={useCdnLoader ? cloudflareLoader : undefined}
         src={imageSrc}
         width={width}
         height={height}
         alt={alt}
-        priority={uniqueIndex === 0}
+        priority={isPriorityImage}
+        fetchpriority={
+          isPriorityImage ? "high" : isEager ? "auto" : "low"
+        }
         loading={isEager ? "eager" : "lazy"}
         lazyBoundary={isPlayMode ? "2400px" : "1600px"}
         layout="responsive"

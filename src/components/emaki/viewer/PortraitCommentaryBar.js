@@ -14,6 +14,7 @@ import {
   EmakiFolkloreListHeader,
   EmakiModeTabs,
   EmakiSceneBodyContent,
+  resolveActivePanel,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import PortraitDiscoverySlot from "@/components/emaki/viewer/PortraitDiscoverySlot";
@@ -171,6 +172,7 @@ export default function PortraitCommentaryBar({
           readMoreLabel={readMoreLabel}
           panels={data?.panels}
           activeSliceNumber={activeSliceNumber}
+          selectedPanelIndex={emaki.selectedPanelIndex}
         />
       </span>
     );
@@ -191,56 +193,108 @@ export default function PortraitCommentaryBar({
       </div>
     );
 
-    const useSideNav =
+    const panels = data?.panels;
+    const usePanelNav =
+      isPanelTab && Array.isArray(panels) && panels.length > 1;
+    const useChapterNav =
+      !usePanelNav &&
       hasMultipleSections &&
       Array.isArray(emaki.indexRows) &&
       emaki.indexRows.length > 1;
 
-    if (!useSideNav) return bodyNode;
+    if (!usePanelNav && !useChapterNav) return bodyNode;
 
-    const total = emaki.indexRows.length;
-    const cur = Number.isInteger(emaki.activeIndex) ? emaki.activeIndex : 0;
-    const prevIdx = cur > 0 ? cur - 1 : null;
-    const nextIdx = cur < total - 1 ? cur + 1 : null;
-    const prevRow = prevIdx !== null ? emaki.indexRows[prevIdx] : null;
-    const nextRow = nextIdx !== null ? emaki.indexRows[nextIdx] : null;
-    const leftItem = isLtr
-      ? prevRow
-        ? { idx: prevIdx, row: prevRow }
-        : null
-      : nextRow
-        ? { idx: nextIdx, row: nextRow }
-        : null;
-    const rightItem = isLtr
-      ? nextRow
-        ? { idx: nextIdx, row: nextRow }
-        : null
-      : prevRow
-        ? { idx: prevIdx, row: prevRow }
-        : null;
+    let leftItem = null;
+    let rightItem = null;
+    let onNav = null;
+    let navAria = locale === "ja" ? "前後の段へ移動" : "Section navigation";
+    let emptyPrev =
+      locale === "ja" ? "前の段なし" : "No previous section";
+    let emptyNext = locale === "ja" ? "次の段なし" : "No next section";
+
+    if (usePanelNav) {
+      navAria =
+        locale === "ja" ? "前後の場面へ移動" : "Panel navigation";
+      emptyPrev =
+        locale === "ja" ? "前の場面なし" : "No previous panel";
+      emptyNext = locale === "ja" ? "次の場面なし" : "No next panel";
+      const hasExplicitPanel =
+        Number.isInteger(emaki.selectedPanelIndex) &&
+        emaki.selectedPanelIndex >= 0 &&
+        emaki.selectedPanelIndex < panels.length;
+      const activePanel = hasExplicitPanel
+        ? panels[emaki.selectedPanelIndex]
+        : (resolveActivePanel(panels, activeSliceNumber) ?? panels[0]);
+      const cur = hasExplicitPanel
+        ? emaki.selectedPanelIndex
+        : Math.max(0, panels.indexOf(activePanel));
+      const prevIdx = cur > 0 ? cur - 1 : null;
+      const nextIdx = cur < panels.length - 1 ? cur + 1 : null;
+      const prevTitle =
+        prevIdx !== null
+          ? panels[prevIdx]?.title ||
+            panels[prevIdx]?.titleen ||
+            `Panel ${prevIdx + 1}`
+          : null;
+      const nextTitle =
+        nextIdx !== null
+          ? panels[nextIdx]?.title ||
+            panels[nextIdx]?.titleen ||
+            `Panel ${nextIdx + 1}`
+          : null;
+      leftItem = isLtr
+        ? prevIdx !== null
+          ? { idx: prevIdx, title: prevTitle }
+          : null
+        : nextIdx !== null
+          ? { idx: nextIdx, title: nextTitle }
+          : null;
+      rightItem = isLtr
+        ? nextIdx !== null
+          ? { idx: nextIdx, title: nextTitle }
+          : null
+        : prevIdx !== null
+          ? { idx: prevIdx, title: prevTitle }
+          : null;
+      onNav = (idx) => emaki.handleNavigatePanel?.(idx);
+    } else {
+      const total = emaki.indexRows.length;
+      const cur = Number.isInteger(emaki.activeIndex) ? emaki.activeIndex : 0;
+      const prevIdx = cur > 0 ? cur - 1 : null;
+      const nextIdx = cur < total - 1 ? cur + 1 : null;
+      const prevRow = prevIdx !== null ? emaki.indexRows[prevIdx] : null;
+      const nextRow = nextIdx !== null ? emaki.indexRows[nextIdx] : null;
+      leftItem = isLtr
+        ? prevRow
+          ? { idx: prevIdx, title: prevRow.title }
+          : null
+        : nextRow
+          ? { idx: nextIdx, title: nextRow.title }
+          : null;
+      rightItem = isLtr
+        ? nextRow
+          ? { idx: nextIdx, title: nextRow.title }
+          : null
+        : prevRow
+          ? { idx: prevIdx, title: prevRow.title }
+          : null;
+      onNav = (idx) => emaki.handleNavigate(idx);
+    }
 
     return (
       <div
         className={styles.bodyRow}
         role="navigation"
-        aria-label={
-          locale === "ja" ? "前後の段へ移動" : "Section navigation"
-        }
+        aria-label={navAria}
       >
         <button
           type="button"
           className={styles.bodyNavBtn}
           disabled={!leftItem}
-          aria-label={
-            leftItem
-              ? leftItem.row.title
-              : locale === "ja"
-                ? "前の段なし"
-                : "No previous section"
-          }
+          aria-label={leftItem ? leftItem.title : emptyPrev}
           onClick={(e) => {
             e.stopPropagation();
-            if (leftItem) emaki.handleNavigate(leftItem.idx);
+            if (leftItem) onNav(leftItem.idx);
           }}
         >
           <span aria-hidden="true">‹</span>
@@ -250,16 +304,10 @@ export default function PortraitCommentaryBar({
           type="button"
           className={styles.bodyNavBtn}
           disabled={!rightItem}
-          aria-label={
-            rightItem
-              ? rightItem.row.title
-              : locale === "ja"
-                ? "次の段なし"
-                : "No next section"
-          }
+          aria-label={rightItem ? rightItem.title : emptyNext}
           onClick={(e) => {
             e.stopPropagation();
-            if (rightItem) emaki.handleNavigate(rightItem.idx);
+            if (rightItem) onNav(rightItem.idx);
           }}
         >
           <span aria-hidden="true">›</span>
@@ -373,9 +421,13 @@ export default function PortraitCommentaryBar({
                 <span
                   className={styles.sectionPageIndicator}
                   aria-label={
-                    locale === "ja"
-                      ? `段 ${sectionPageLabel}`
-                      : `Section ${sectionPageLabel}`
+                    emaki.contentTab === "panel"
+                      ? locale === "ja"
+                        ? `場面 ${sectionPageLabel}`
+                        : `Panel ${sectionPageLabel}`
+                      : locale === "ja"
+                        ? `段 ${sectionPageLabel}`
+                        : `Section ${sectionPageLabel}`
                   }
                 >
                   {sectionPageLabel}
@@ -446,9 +498,7 @@ export default function PortraitCommentaryBar({
                   activeByobuSpot={byobu.activeByobuSpot}
                   categoryLabel={spotDisplay?.categoryLabel}
                 />
-              ) : !selectedSpot &&
-                (!Array.isArray(emaki.availableModes) ||
-                  emaki.availableModes.length <= 1) ? null : (
+              ) : (
                 <EmakiModeTabs
                   showModeTabs={showModeTabs}
                   isByobuSpotMode={byobu.isByobuSpotMode}

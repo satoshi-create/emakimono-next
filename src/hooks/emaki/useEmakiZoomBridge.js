@@ -4,7 +4,7 @@ import {
   sceneIndexAtContentX,
   sceneWidthPx,
 } from "@/utils/emakiContentWindow";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { isByobuScroll } from "@/utils/isByobuScroll";
 import {
   ZOOM_STRIP_MIN_SLICES,
@@ -117,21 +117,12 @@ export default function useEmakiZoomBridge({
           if (!item?.src) continue;
           list.push({
             key: i,
-            src: buildCloudinaryUrl(
-              item.src,
-              [
-                "c_limit",
-                `w_${Math.max(2000, Math.round(item.srcWidth || 0))}`,
-                "e_sharpen:80",
-                "f_auto",
-                "q_auto:best",
-              ],
-              {
-                workTitleEn: data?.titleen,
-                delivery: item.delivery,
-                r2Key: item.r2Key,
-              }
-            ),
+            src: buildCloudflareImageUrl(item.src, [], {
+              purpose: "zoom",
+              workTitleEn: data?.titleen,
+              delivery: item.delivery,
+              r2Key: item.r2Key,
+            }),
             srcWidth: item.srcWidth || 0,
             srcHeight: item.srcHeight || 0,
             spots: item.spots || [],

@@ -46,7 +46,7 @@ function viewerPanelLabel(key, locale) {
   return ns[key] ?? VIEWER_PANEL_LABELS[key]?.en ?? key;
 }
 
-function resolveActivePanel(panels, activeSliceNumber) {
+export function resolveActivePanel(panels, activeSliceNumber) {
   if (!Array.isArray(panels) || panels.length === 0 || activeSliceNumber == null) {
     return null;
   }
@@ -67,6 +67,27 @@ function resolveActivePanel(panels, activeSliceNumber) {
       return range[0] <= sliceNum && sliceNum <= range[1];
     }) ?? null
   );
+}
+
+/** panels[i] の先頭画像スライス → emakis 配列上の linkId（index） */
+export function findEmakiLinkIdForPanel(emakis, panel) {
+  if (!Array.isArray(emakis) || !panel) return -1;
+  const pid = Number(panel.id ?? panel.panel_id);
+  if (Number.isFinite(pid)) {
+    const byPanelId = emakis.findIndex(
+      (e) => e?.cat === "image" && Number(e.panel_id) === pid
+    );
+    if (byPanelId >= 0) return byPanelId;
+  }
+  const start = Number(panel.slice_range?.[0]);
+  if (!Number.isFinite(start) || start < 1) return -1;
+  let imgCount = 0;
+  for (let i = 0; i < emakis.length; i += 1) {
+    if (emakis[i]?.cat !== "image") continue;
+    imgCount += 1;
+    if (imgCount === start) return i;
+  }
+  return -1;
 }
 
 function formatPanelSceneTitle(title, panelId, locale) {
@@ -325,6 +346,7 @@ export function EmakiSceneBodyContent({
   readMoreLabel,
   panels,
   activeSliceNumber,
+  selectedPanelIndex = null,
 }) {
   if (isByobuSpotMode) return null;
 
@@ -365,8 +387,13 @@ export function EmakiSceneBodyContent({
   const hasPanels = Array.isArray(panels) && panels.length > 0;
 
   if (hasPanels && contentTab === "panel") {
-    const activePanel =
-      resolveActivePanel(panels, activeSliceNumber) ?? panels[0];
+    const hasExplicitPanel =
+      Number.isInteger(selectedPanelIndex) &&
+      selectedPanelIndex >= 0 &&
+      selectedPanelIndex < panels.length;
+    const activePanel = hasExplicitPanel
+      ? panels[selectedPanelIndex]
+      : (resolveActivePanel(panels, activeSliceNumber) ?? panels[0]);
     const panelCopy = panelLocalizedStrings(activePanel, locale);
     const summaryText = panelCopy.summary ?? "";
     const summaryCollapsed =

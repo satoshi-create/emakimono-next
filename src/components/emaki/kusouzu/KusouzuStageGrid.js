@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Title from "@/components/ui/Title";
 import styles from "@/styles/KusouzuHub.module.css";
-import { cloudinaryThumbLoader } from "@/utils/cloudinaryUrl";
+import { cloudflareThumbLoader } from "@/utils/cloudflareImageUrl";
 import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
@@ -22,7 +22,7 @@ const StageThumb = ({ stage }) => {
   if (stage.thumbCloudinary) {
     return (
       <Image
-        loader={cloudinaryThumbLoader}
+        loader={cloudflareThumbLoader}
         src={stage.thumbCloudinary}
         alt={alt}
         {...IMG_PROPS}

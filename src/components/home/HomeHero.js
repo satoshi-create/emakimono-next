@@ -3,33 +3,19 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getHomeHeroConfig, resolveHeroPrimaryCta } from "@/data/homeHeroConfig";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/HomeHero.module.css";
 
-/** 完全な Cloudinary upload URL の w_* を差し替え（無い場合は変換群を挿入） */
-function optimizeCloudinaryUploadUrl(url, width) {
-  if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) {
-    return url;
-  }
-  if (/\bw_\d+\b/.test(url)) {
-    return url.replace(/\bw_\d+\b/g, `w_${width}`);
-  }
-  return url.replace("/upload/", `/upload/c_limit,w_${width},f_auto,q_auto:good/`);
-}
-
 function resolveSceneImageUrl(rawSrc, isMobile = false) {
   if (!rawSrc) return "";
-  const width = isMobile ? 400 : 800;
-  const transforms = ["c_limit", `w_${width}`, "f_auto", "q_auto:good"];
-
-  if (rawSrc.startsWith("http://") || rawSrc.startsWith("https://")) {
-    return optimizeCloudinaryUploadUrl(rawSrc, width);
-  }
   if (rawSrc.startsWith("/")) {
     return rawSrc;
   }
-  return buildCloudinaryUrl(rawSrc, transforms);
+  return buildCloudflareImageUrl(rawSrc, [], {
+    purpose: "display",
+    requestWidth: isMobile ? 800 : 1600,
+  });
 }
 
 // スクロール速度（px / 秒）
@@ -217,7 +203,7 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
                     className={styles.sceneImg}
                     loading="eager"
                     {...(isPriority
-                      ? { fetchPriority: "high" }
+                      ? { fetchpriority: "high" }
                       : { decoding: "async" })}
                   />
                   );

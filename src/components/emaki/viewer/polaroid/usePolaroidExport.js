@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { trackPolaroidExportSuccess } from "@/libs/api/measurementUtils";
 import QRCode from "qrcode";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { recordEmakiLoopVideo } from "@/utils/emakiVideoRecorder";
 import {
   FORMATS,
@@ -69,11 +69,15 @@ export function usePolaroidExport({
     const prevIdx = findPanoramaIndex(curIdx - 1, -1);
     const nextIdx = findPanoramaIndex(curIdx + 1, 1);
     if (prevIdx != null && !prev?.naturalWidth) {
-      const prevUrl = scenes[prevIdx]?.src ? buildCloudinaryUrl(scenes[prevIdx].src) : null;
+      const prevUrl = scenes[prevIdx]?.src
+        ? buildCloudflareImageUrl(scenes[prevIdx].src, [], { purpose: "full" })
+        : null;
       prev = await loadCrossOriginImage(prevUrl);
     }
     if (nextIdx != null && !next?.naturalWidth) {
-      const nextUrl = scenes[nextIdx]?.src ? buildCloudinaryUrl(scenes[nextIdx].src) : null;
+      const nextUrl = scenes[nextIdx]?.src
+        ? buildCloudflareImageUrl(scenes[nextIdx].src, [], { purpose: "full" })
+        : null;
       next = await loadCrossOriginImage(nextUrl);
     }
     loadedImagesRef.current = { prev, current: img, next };

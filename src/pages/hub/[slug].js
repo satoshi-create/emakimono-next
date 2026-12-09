@@ -25,7 +25,7 @@ import { buildGenjiHubData } from "@/utils/buildGenjiHubData";
 import GenjiChaptersSection from "@/components/genji/GenjiChaptersSection";
 import { buildChojuGigaHubData } from "@/utils/buildChojuGigaHubData";
 import { buildChojuGigaHubJsonLd } from "@/utils/buildChojuGigaHubJsonLd";
-import { createCloudinaryHeroLoader } from "@/utils/cloudinaryUrl";
+import { createCloudflareHeroLoader } from "@/utils/cloudflareImageUrl";
 import { buildKusouzuHubData } from "@/utils/buildKusouzuHubData";
 import { buildKusouzuHubJsonLd } from "@/utils/buildKusouzuHubJsonLd";
 import KusouzuHubIntro from "@/components/emaki/kusouzu/KusouzuHubIntro";
@@ -45,7 +45,7 @@ import styles from "@/styles/ByobuHub.module.css";
 import choujuStyles from "@/styles/ChoujuGigaHub.module.css";
 import kusouzuStyles from "@/styles/KusouzuHub.module.css";
 
-const choujuHeroLoader = createCloudinaryHeroLoader("g_auto");
+const choujuHeroLoader = createCloudflareHeroLoader("g_auto");
 
 function buildDynamicHubJsonLd({
   locale,

@@ -2,7 +2,7 @@ import chapters from "@/data/scroll-texts/genji-chapters";
 import emakisMetadata from "@/data/scroll-metadata";
 import { isWithdrawnScroll } from "@/libs/constants/withdrawnScrolls";
 import { removeNestedEmakisObj } from "@/utils/func";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 /** Scroll has at least one Genji chapter mapping in metadata. */
 export function isGenjiScroll(emaki) {
@@ -21,8 +21,16 @@ function resolveSceneImage(scene) {
   const src = pureImageUrl(scene.src);
   if (!src) return null;
   if (/^https?:\/\//.test(src)) return src;
-  if (scene.config === "cloudinary" || /^v\d+\//.test(src)) {
-    return buildCloudinaryUrl(src, ["c_limit", "w_800", "f_auto", "q_auto:good"]);
+  if (
+    scene.config === "cloudinary" ||
+    scene.config === "cloudflare" ||
+    scene.config === "r2" ||
+    /^v\d+\//.test(src)
+  ) {
+    return buildCloudflareImageUrl(src, [], {
+      purpose: "display",
+      requestWidth: 800,
+    });
   }
   return src.startsWith("/") ? src : `/${src}`;
 }

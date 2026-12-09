@@ -2,7 +2,7 @@ import emakisMetadata from "@/data/scroll-metadata";
 import { RAKUCHU_SPOT_MASTERS } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
 import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks";
 import { isWithdrawnScroll } from "@/libs/constants/withdrawnScrolls";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { removeNestedEmakisObj } from "@/utils/func";
 
 /** @param {string | null | undefined} image */
@@ -15,7 +15,7 @@ function toMotifImageUrl(image) {
   ) {
     return image;
   }
-  return buildCloudinaryUrl(image);
+  return buildCloudflareImageUrl(image);
 }
 
 /** @type {Record<string, { preferredSpotId?: string, dx?: number, dy?: number, zoom?: number }>} */

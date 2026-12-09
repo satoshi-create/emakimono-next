@@ -54,6 +54,8 @@
 
 .title {
   -webkit-line-clamp: 2;
+  font-size: clamp(1.02rem, 2.6vw, 1.3rem);
+  line-height: 1.35;
 }
 
 .bodyRow {
@@ -396,4 +398,6 @@
 .bodyText,
 .gendaibun {
   max-width: 64ch;
+  font-size: clamp(0.9rem, 2.1vw, 1.08rem);
+  line-height: 1.65;
 }

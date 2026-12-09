@@ -1,4 +1,4 @@
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 // サムネイルを自動切り替えする周期（日数）: 7 = 週替わり, 1 = 日替わり
 export const THUMB_ROTATION_DAYS = 7;
@@ -105,7 +105,7 @@ export function resolveRotatingThumb(rawItem, nowMs = Date.now()) {
 
     if (chosenScene?.src) {
       return {
-        thumb: buildCloudinaryUrl(chosenScene.src),
+        thumb: buildCloudflareImageUrl(chosenScene.src),
         thumbObjectPosition: position,
       };
     }
@@ -117,7 +117,7 @@ export function resolveRotatingThumb(rawItem, nowMs = Date.now()) {
     const maxCandidates = Math.min(imageOnlyScenes.length, 5);
     const slot = (periodIndex + hashSlug(slug)) % maxCandidates;
     return {
-      thumb: buildCloudinaryUrl(imageOnlyScenes[slot].src),
+      thumb: buildCloudflareImageUrl(imageOnlyScenes[slot].src),
       thumbObjectPosition: "center center",
     };
   }

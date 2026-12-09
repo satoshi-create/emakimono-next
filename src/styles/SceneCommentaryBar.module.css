@@ -114,7 +114,7 @@
 
 .title {
   font-weight: 700;
-  font-size: clamp(1.02rem, 2.6vw, 1.3rem);
+  font-size: 0.9rem;
   line-height: 1.35;
   white-space: normal;
   word-break: break-word;
@@ -162,6 +162,7 @@
   padding: 0 14px 4px;
   width: 100%;
   min-width: 0;
+  flex-shrink: 0;
   box-sizing: border-box;
 }
 .modeTab {
@@ -205,8 +206,8 @@
 
 .bodyText,
 .gendaibun {
-  font-size: clamp(0.9rem, 2.1vw, 1.08rem);
-  line-height: 1.65;
+  font-size: 0.82rem;
+  line-height: 1.5;
   color: var(--bar-text, #333);
   font-family: var(--font-story);
   display: block;

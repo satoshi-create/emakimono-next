@@ -1,11 +1,11 @@
 import { getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/PersonProfile.module.css";
-import { createCloudinaryHeroLoader } from "@/utils/cloudinaryUrl";
+import { createCloudflareHeroLoader } from "@/utils/cloudflareImageUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
-const heroLoader = createCloudinaryHeroLoader("g_face");
+const heroLoader = createCloudflareHeroLoader("g_face");
 
 // フォールバックヒーロー画像: 九相図ハブと同じ画像（kuso-zu-emaki）
 // personprofiles.json の person.heroCloudinary で個別指定できる

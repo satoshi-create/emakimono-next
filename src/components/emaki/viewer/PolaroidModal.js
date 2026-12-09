@@ -23,7 +23,7 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import styles from "@/styles/PolaroidModal.module.css";
 import reactionStyles from "./PolaroidModal.module.css";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 // --- レンダリング定数・カラーテーマ ---
 import {
@@ -154,7 +154,8 @@ export function PolaroidModal({
   const currentScene = scenes[selectedIndex] || scenes[0];
   const rawSrc = currentScene?.src ?? "";
   const src = rawSrc
-    ? buildCloudinaryUrl(rawSrc, [], {
+    ? buildCloudflareImageUrl(rawSrc, [], {
+        purpose: "full",
         workTitleEn: resolvedWorkTitleEn,
         delivery: currentScene?.delivery,
         r2Key: currentScene?.r2Key,

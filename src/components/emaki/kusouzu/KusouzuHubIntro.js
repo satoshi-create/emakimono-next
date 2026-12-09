@@ -1,9 +1,9 @@
 import Image from "next/image";
 import styles from "@/styles/KusouzuHub.module.css";
-import { createCloudinaryHeroLoader } from "@/utils/cloudinaryUrl";
+import { createCloudflareHeroLoader } from "@/utils/cloudflareImageUrl";
 import { useTranslation } from "next-i18next";
 
-const heroLoader = createCloudinaryHeroLoader("g_face");
+const heroLoader = createCloudflareHeroLoader("g_face");
 
 const KusouzuHubIntro = ({ heroThumb, heroCloudinary }) => {
   const { t } = useTranslation("common");
