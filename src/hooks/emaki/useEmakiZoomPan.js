@@ -467,8 +467,6 @@ export default function useEmakiZoomPan({
       cursorRef.current.x,
       cursorRef.current.y
     );
-    // 等倍まで縮小したら通常スクロール状態へ自動復帰する（モードレス）
-    if (applied <= getFitScale() + MIN_SCALE_EPSILON) resetZoom();
     return applied;
   }, [applyScaleAtPoint, endProgrammaticTransition, getFitScale, resetZoom]);
 
@@ -586,8 +584,6 @@ export default function useEmakiZoomPan({
         scale: next,
       };
       const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
-      // 等倍まで縮小したら通常スクロール状態へ自動復帰する（モードレス）
-      if (applied <= getFitScale() + MIN_SCALE_EPSILON) resetZoom();
     };
 
     const onTouchStart = (event) => {
@@ -707,17 +703,6 @@ export default function useEmakiZoomPan({
         const minScale = getFitScale();
         const rawTarget = t.startScale * ratio;
         if (rawTarget > t.peakScale) t.peakScale = rawTarget;
-        // ピンチイン: 等倍まで縮小した時点で通常スクロール状態へ自動復帰する
-        if (
-          rawTarget <= minScale + MIN_SCALE_EPSILON &&
-          t.peakScale > minScale + PINCH_PEAK_EPSILON
-        ) {
-          t.mode = "pinch";
-          t.exited = true;
-          event.preventDefault();
-          resetZoom();
-          return;
-        }
         const target = clamp(rawTarget, minScale, maxScale);
         // ピンチ中心を基準に拡大縮小し、指の移動分は平行移動として加算する
         focusPointRef.current = {

@@ -55,13 +55,19 @@ export function useCommentaryBarShell({
   const barRef = useRef(null);
   const prevOrientationRef = useRef(orientation);
 
-  // 2b. 作品遷移を記録（デフォルトは開いた状態のまま；× で閉じた状態のみユーザー操作で維持）
+  // 2b. 作品遷移を記録（スマホ・タブレット横画面時は鑑賞妨害を防ぐためデフォルトで閉じる）
   useEffect(() => {
     const key = `${workKey ?? ""}`.trim();
     if (!key || typeof window === "undefined") return;
     if (initializedCompactKeyRef.current === key) return;
     initializedCompactKeyRef.current = key;
-  }, [workKey]);
+    if (
+      window.matchMedia("(max-width: 1023px)").matches &&
+      orientation === "landscape"
+    ) {
+      setClosed(true);
+    }
+  }, [workKey, orientation]);
 
   // 3. スマホ横向き時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
   useEffect(() => {
@@ -72,6 +78,7 @@ export function useCommentaryBarShell({
     if (orientation === "landscape") {
       setViewMode("commentary");
       setIsFolkloreOpen?.(false);
+      setClosed(true);
     }
   }, [orientation, setIsFolkloreOpen]);
 

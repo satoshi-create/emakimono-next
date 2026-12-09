@@ -323,8 +323,7 @@ export default function useEmakiViewerOrchestrator({
 
   const handleViewerDoubleTap = useCallback(() => {
     touchDoubleTapAtRef.current = Date.now();
-    handleFullScreen("landscape");
-  }, [handleFullScreen]);
+  }, []);
 
   const {
     handleZoomOpenWithTrack,

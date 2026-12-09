@@ -252,3 +252,37 @@
     text-decoration: underline;
   }
 }
+
+/* ナッジ設計: 最優先ピックカードと段階開示ボタン */
+.primaryNudgeCard {
+  border: 1.5px solid var(--clr-accent, #c2410c);
+  background: rgba(255, 247, 237, 0.75);
+}
+.nudgeBadge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--clr-accent, #c2410c);
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.expandMoreBtn {
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.expandMoreBtn:hover {
+  background: #f1f5f9;
+}

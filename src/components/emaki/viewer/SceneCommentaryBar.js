@@ -824,6 +824,67 @@ const SceneCommentaryBar = ({
               })()}
             </>
           )}
+          {orientation === "portrait" &&
+            !byobu.isByobuSpotMode &&
+            hasMultipleSections &&
+            Array.isArray(emaki.indexRows) &&
+            emaki.indexRows.length > 1 &&
+            !(isFullscreen || isZoomed) && (() => {
+              const total = emaki.indexRows.length;
+              const cur = Number.isInteger(emaki.activeIndex) ? emaki.activeIndex : 0;
+              const prevIdx = cur > 0 ? cur - 1 : null;
+              const nextIdx = cur < total - 1 ? cur + 1 : null;
+              const prevRow = prevIdx !== null ? emaki.indexRows[prevIdx] : null;
+              const nextRow = nextIdx !== null ? emaki.indexRows[nextIdx] : null;
+              // RTL絵巻は右→左へ進むため「次へ」を左側、「前へ」を右側に配置して進行方向と一致させる
+              const leftItem = isLtr
+                ? (prevRow ? { idx: prevIdx, row: prevRow, dir: "prev" } : null)
+                : (nextRow ? { idx: nextIdx, row: nextRow, dir: "next" } : null);
+              const rightItem = isLtr
+                ? (nextRow ? { idx: nextIdx, row: nextRow, dir: "next" } : null)
+                : (prevRow ? { idx: prevIdx, row: prevRow, dir: "prev" } : null);
+              if (!leftItem && !rightItem) return null;
+              return (
+                <div
+                  className={styles.sectionCarouselStrip}
+                  role="navigation"
+                  aria-label={locale === "ja" ? "前後の段へ移動" : "Adjacent sections"}
+                >
+                  {leftItem ? (
+                    <button
+                      type="button"
+                      className={`${styles.sectionCarouselBtn} ${styles.sectionCarouselLeft}`}
+                      onClick={() => emaki.handleNavigate(leftItem.idx)}
+                    >
+                      <span className={styles.sectionCarouselDir}>
+                        {leftItem.dir === "next"
+                          ? (locale === "ja" ? "← 次の段" : "← Next")
+                          : (locale === "ja" ? "← 前の段" : "← Prev")}
+                      </span>
+                      <span className={styles.sectionCarouselTitle}>{leftItem.row.title}</span>
+                    </button>
+                  ) : (
+                    <span className={styles.sectionCarouselSpacer} />
+                  )}
+                  {rightItem ? (
+                    <button
+                      type="button"
+                      className={`${styles.sectionCarouselBtn} ${styles.sectionCarouselRight}`}
+                      onClick={() => emaki.handleNavigate(rightItem.idx)}
+                    >
+                      <span className={styles.sectionCarouselDir}>
+                        {rightItem.dir === "next"
+                          ? (locale === "ja" ? "次の段 →" : "Next →")
+                          : (locale === "ja" ? "前の段 →" : "Prev →")}
+                      </span>
+                      <span className={styles.sectionCarouselTitle}>{rightItem.row.title}</span>
+                    </button>
+                  ) : (
+                    <span className={styles.sectionCarouselSpacer} />
+                  )}
+                </div>
+              );
+            })()}
           <div className={styles.utilityActions}>
             {orientation === "portrait" &&
             !byobu.isByobuSpotMode &&

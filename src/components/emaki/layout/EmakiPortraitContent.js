@@ -410,6 +410,7 @@ const EmakiPortraitContent = ({
             </div>
             <div style={{ padding: "8px 10px 20px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
               <CommentarySectionIndex
+                variant="modal"
                 indexRows={sectionIndexModal.indexRows}
                 activeIndex={sectionIndexModal.activeIndex}
                 onNavigate={(idx) => {

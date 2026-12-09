@@ -222,7 +222,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
     if (ori === "landscape") {
       return (
         <>
-          {/* TEMP_HIDE_DEV_DELETE: {!full && <EmakiHeader />} */}
+          {!full && <EmakiHeader />}
           {!full && <EmakiBreadcrumbs {...breadcrumbProps} />}
           <EmakiLandscapContent
             data={emaki}
