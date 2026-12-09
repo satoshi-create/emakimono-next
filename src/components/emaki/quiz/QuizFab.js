@@ -25,11 +25,12 @@ function logDebug(tag, ...args) {
 const QuizFab = ({
   onOpen,
   isUIVisible = true,
+  isZoomed = false,
   mode = "start",
   variant = "float",
 }) => {
   const { t } = useTranslation("common");
-  const { orientation, toggleFullscreen } = useContext(AppContext);
+  const { orientation, toggleFullscreen, isFullScreen } = useContext(AppContext);
   const [mounted, setMounted] = useState(false);
   const fabWrapRef = useRef(null);
 
@@ -116,6 +117,10 @@ const QuizFab = ({
     }, 100);
     return () => clearTimeout(timerId);
   }, [variant, mode, isUIVisible, mounted, orientation, toggleFullscreen]);
+
+  if (isPortrait && (isZoomed || toggleFullscreen)) {
+    return null;
+  }
 
   const label =
     mode === "resume" ? t("quiz.resumeLabel") : t("quiz.fabLabel");

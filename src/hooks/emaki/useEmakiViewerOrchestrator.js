@@ -582,6 +582,7 @@ export default function useEmakiViewerOrchestrator({
       canShowQuizChrome,
       openQuizUi,
       isUIVisible,
+      isZoomed,
       fabMode,
       activeQuiz,
       quizSession,

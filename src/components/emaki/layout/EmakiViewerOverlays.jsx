@@ -48,6 +48,7 @@ export function EmakiViewerOverlays({
   canShowQuizChrome,
   openQuizUi,
   isUIVisible,
+  isZoomed = false,
   fabMode,
   activeQuiz,
   quizSession,
@@ -99,6 +100,7 @@ export function EmakiViewerOverlays({
         <QuizFab
           onOpen={openQuizUi}
           isUIVisible={isUIVisible}
+          isZoomed={isZoomed}
           mode={fabMode}
           variant="float"
         />

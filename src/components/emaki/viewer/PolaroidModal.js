@@ -308,393 +308,399 @@ export function PolaroidModal({
           {t("polaroid.modalAria")}
         </h2>
 
-        {/* --- A. ポラロイド / 扇面 モード切替タブ ＋ 閉じるボタン --- */}
-        <div
-          role="tablist"
-          aria-label={t("polaroid.layoutSwitchAria")}
-          style={{
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "2px 32px 8px",
-          }}
-        >
-          <button
-            type="button"
-            className={styles.headerCloseBtn}
-            onClick={handleModalClose}
-            aria-label={t("polaroid.close")}
-            title={t("polaroid.close")}
-            style={{ position: "absolute", right: 0, top: 0 }}
-          >
-            ✕
-          </button>
+        {/* 左: プレビュー / 右: 操作（横画面時のみ2カラム化。縦・デスクトップは縦積み維持） */}
+        <div className={styles.landscapePreviewCol}>
+          {/* --- B. 写真表示フレーム（切り出しコンポーネント） --- */}
+          <PolaroidPreviewFrame
+            curDh={curDh}
+            curDw={curDw}
+            curSlot={curSlot}
+            currentScene={currentScene}
+            currentTheme={currentTheme}
+            dragging={dragging}
+            frameRef={frameRef}
+            handleFrameWheel={handleFrameWheel}
+            handlePointerDown={handlePointerDown}
+            handlePointerMove={handlePointerMove}
+            handlePointerUp={handlePointerUp}
+            isEn={isEn}
+            isLtr={isLtr}
+            layoutMode={layoutMode}
+            nextDh={nextDh}
+            nextDw={nextDw}
+            nextSlot={nextSlot}
+            prevDh={prevDh}
+            prevDw={prevDw}
+            prevSlot={prevSlot}
+            src={src}
+            stripTransform={stripTransform}
+          />
+        </div>
+
+        <div className={styles.landscapeControlsCol}>
+          {/* --- A. ポラロイド / 扇面 モード切替タブ ＋ 閉じるボタン --- */}
           <div
+            role="tablist"
+            aria-label={t("polaroid.layoutSwitchAria")}
+            className={styles.layoutTabRow}
             style={{
-              display: "inline-flex",
-              background:
-                currentTheme === "sumi"
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.06)",
-              padding: "3px",
-              borderRadius: "999px",
-              border:
-                currentTheme === "sumi"
-                  ? "1px solid rgba(201, 158, 68, 0.35)"
-                  : "1px solid rgba(0, 0, 0, 0.08)",
-              gap: "3px",
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px 32px 8px",
             }}
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={layoutMode === "polaroid"}
-              onClick={() => {
-                if (layoutMode !== "polaroid") {
-                  setLayoutMode("polaroid");
-                }
-              }}
-              style={{
-                padding: "4px 14px",
-                borderRadius: "999px",
-                fontSize: "11px",
-                fontWeight: "600",
-                border: "none",
-                cursor: "pointer",
-                transition: "all 0.15s ease",
-                background:
-                  layoutMode === "polaroid"
-                    ? currentTheme === "sumi"
-                      ? "#cfa554"
-                      : "#ffffff"
-                    : "transparent",
-                color:
-                  layoutMode === "polaroid"
-                    ? "#1f2937"
-                    : currentTheme === "sumi"
-                      ? "rgba(247, 241, 230, 0.75)"
-                      : "#4b5563",
-                boxShadow:
-                  layoutMode === "polaroid"
-                    ? "0 1px 3px rgba(0, 0, 0, 0.16)"
-                    : "none",
-              }}
+              className={styles.headerCloseBtn}
+              onClick={handleModalClose}
+              aria-label={t("polaroid.close")}
+              title={t("polaroid.close")}
+              style={{ position: "absolute", right: 0, top: 0 }}
             >
-              {t("polaroid.modePolaroid")}
+              ✕
             </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={layoutMode === "senmen"}
-              onClick={() => {
-                if (layoutMode !== "senmen") {
-                  setLayoutMode("senmen");
-                }
-              }}
+            <div
               style={{
-                padding: "4px 14px",
-                borderRadius: "999px",
-                fontSize: "11px",
-                fontWeight: "600",
-                border: "none",
-                cursor: "pointer",
-                transition: "all 0.15s ease",
+                display: "inline-flex",
                 background:
-                  layoutMode === "senmen"
-                    ? currentTheme === "sumi"
-                      ? "#cfa554"
-                      : "#ffffff"
-                    : "transparent",
-                color:
-                  layoutMode === "senmen"
-                    ? "#1f2937"
-                    : currentTheme === "sumi"
-                      ? "rgba(247, 241, 230, 0.75)"
-                      : "#4b5563",
-                boxShadow:
-                  layoutMode === "senmen"
-                    ? "0 1px 3px rgba(0, 0, 0, 0.16)"
-                    : "none",
+                  currentTheme === "sumi"
+                    ? "rgba(255, 255, 255, 0.1)"
+                    : "rgba(0, 0, 0, 0.06)",
+                padding: "3px",
+                borderRadius: "999px",
+                border:
+                  currentTheme === "sumi"
+                    ? "1px solid rgba(201, 158, 68, 0.35)"
+                    : "1px solid rgba(0, 0, 0, 0.08)",
+                gap: "3px",
               }}
             >
-              {t("polaroid.modeSenmen")}
-            </button>
-          </div>
-        </div>
-
-        {/* --- B. 写真表示フレーム（切り出しコンポーネント） --- */}
-        <PolaroidPreviewFrame
-          curDh={curDh}
-          curDw={curDw}
-          curSlot={curSlot}
-          currentScene={currentScene}
-          currentTheme={currentTheme}
-          dragging={dragging}
-          frameRef={frameRef}
-          handleFrameWheel={handleFrameWheel}
-          handlePointerDown={handlePointerDown}
-          handlePointerMove={handlePointerMove}
-          handlePointerUp={handlePointerUp}
-          isEn={isEn}
-          isLtr={isLtr}
-          layoutMode={layoutMode}
-          nextDh={nextDh}
-          nextDw={nextDw}
-          nextSlot={nextSlot}
-          prevDh={prevDh}
-          prevDw={prevDw}
-          prevSlot={prevSlot}
-          src={src}
-          stripTransform={stripTransform}
-        />
-
-        {/* --- C. 和紙・墨・雅などのテーマセレクタ（ポラロイド・扇面共通で4色切替） --- */}
-        <div className={styles.themeSelector} role="radiogroup" aria-label={t("polaroid.themeSelectorAria")}>
-          {Object.values(THEMES).map((th) => (
-            <button
-              key={th.id}
-              type="button"
-              className={`${styles.themeDot} ${currentTheme === th.id ? styles.themeDotActive : ""}`}
-              style={{
-                backgroundColor: th.bg,
-                borderColor:
-                  currentTheme === th.id
-                    ? th.id === "sumi"
-                      ? "#cfa554"
-                      : "#2c3e50"
-                    : th.border || "#d1d5db",
-              }}
-              onClick={() => {
-                if (currentTheme !== th.id) {
-                  trackPolaroidThemeChange({ theme: th.id, scrollId });
-                  setCurrentTheme(th.id);
-                }
-              }}
-              title={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
-              aria-label={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
-            />
-          ))}
-        </div>
-
-        {/* --- D. キャプション & ひとこと入力エリア --- */}
-        <div
-          className={`${styles.captionArea} ${styles.captionEditZone}`}
-          style={
-            layoutMode === "senmen"
-              ? {
-                  background: "transparent",
-                  marginTop: "4px",
-                  paddingTop: "2px",
-                }
-              : undefined
-          }
-        >
-          {displayChapter && (
-            <h3
-              className={styles.captionTitle}
-              style={{
-                color: THEMES[currentTheme]?.titleColor,
-                ...(layoutMode === "senmen"
-                  ? {
-                      background: "transparent",
-                      letterSpacing: "0.08em",
-                      fontSize: "15px",
-                    }
-                  : {}),
-              }}
-            >
-              {t("polaroid.chapterDecoration", { chapter: displayChapter })}
-            </h3>
-          )}
-          {displayTitle && (
-            <p className={styles.captionSubtitle} style={{ color: THEMES[currentTheme]?.subColor }}>
-              {t("polaroid.titleDecoration", { title: displayTitle })}
-            </p>
-          )}
-
-          <div
-            className={reactionStyles.messagePresetRow}
-            role="group"
-            aria-label={presetGroupAriaLabel}
-          >
-            {messageReactions.map((item) => (
               <button
-                key={item.text}
                 type="button"
-                className={`${reactionStyles.messagePresetEmojiBtn} ${
-                  message === item.text
-                    ? reactionStyles.messagePresetEmojiBtnActive
-                    : ""
-                }`}
-                title={item.label}
-                aria-label={item.label}
-                aria-pressed={message === item.text}
-                onClick={() => handleMessagePresetToggle(item.text)}
+                role="tab"
+                aria-selected={layoutMode === "polaroid"}
+                onClick={() => {
+                  if (layoutMode !== "polaroid") {
+                    setLayoutMode("polaroid");
+                  }
+                }}
+                style={{
+                  padding: "4px 14px",
+                  borderRadius: "999px",
+                  fontSize: "11px",
+                  fontWeight: "600",
+                  border: "none",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
+                  background:
+                    layoutMode === "polaroid"
+                      ? currentTheme === "sumi"
+                        ? "#cfa554"
+                        : "#ffffff"
+                      : "transparent",
+                  color:
+                    layoutMode === "polaroid"
+                      ? "#1f2937"
+                      : currentTheme === "sumi"
+                        ? "rgba(247, 241, 230, 0.75)"
+                        : "#4b5563",
+                  boxShadow:
+                    layoutMode === "polaroid"
+                      ? "0 1px 3px rgba(0, 0, 0, 0.16)"
+                      : "none",
+                }}
               >
-                {item.emoji}
+                {t("polaroid.modePolaroid")}
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={layoutMode === "senmen"}
+                onClick={() => {
+                  if (layoutMode !== "senmen") {
+                    setLayoutMode("senmen");
+                  }
+                }}
+                style={{
+                  padding: "4px 14px",
+                  borderRadius: "999px",
+                  fontSize: "11px",
+                  fontWeight: "600",
+                  border: "none",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
+                  background:
+                    layoutMode === "senmen"
+                      ? currentTheme === "sumi"
+                        ? "#cfa554"
+                        : "#ffffff"
+                      : "transparent",
+                  color:
+                    layoutMode === "senmen"
+                      ? "#1f2937"
+                      : currentTheme === "sumi"
+                        ? "rgba(247, 241, 230, 0.75)"
+                        : "#4b5563",
+                  boxShadow:
+                    layoutMode === "senmen"
+                      ? "0 1px 3px rgba(0, 0, 0, 0.16)"
+                      : "none",
+                }}
+              >
+                {t("polaroid.modeSenmen")}
+              </button>
+            </div>
+          </div>
+
+          {/* --- C. 和紙・墨・雅などのテーマセレクタ（ポラロイド・扇面共通で4色切替） --- */}
+          <div className={styles.themeSelector} role="radiogroup" aria-label={t("polaroid.themeSelectorAria")}>
+            {Object.values(THEMES).map((th) => (
+              <button
+                key={th.id}
+                type="button"
+                className={`${styles.themeDot} ${currentTheme === th.id ? styles.themeDotActive : ""}`}
+                style={{
+                  backgroundColor: th.bg,
+                  borderColor:
+                    currentTheme === th.id
+                      ? th.id === "sumi"
+                        ? "#cfa554"
+                        : "#2c3e50"
+                      : th.border || "#d1d5db",
+                }}
+                onClick={() => {
+                  if (currentTheme !== th.id) {
+                    trackPolaroidThemeChange({ theme: th.id, scrollId });
+                    setCurrentTheme(th.id);
+                  }
+                }}
+                title={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
+                aria-label={t("polaroid.themeLabel", { name: t(`polaroid.themes.${th.id}`) })}
+              />
             ))}
           </div>
 
-          {/* メッセージ ＆ 投稿者名 入力フォーム（横並び） */}
-          <div className={styles.messageComposerRow}>
-            <div
-              className={`${styles.messageInputWrap} ${
-                message ? styles.messageInputWrapFilled : styles.messageInputWrapEmpty
-              }`}
-            >
-              <span className={styles.messageInputIcon} aria-hidden="true">
-                ✏️
-              </span>
-              <input
-                type="text"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder={messagePlaceholder}
-                maxLength={MESSAGE_MAX}
-                className={styles.messageInputField}
+          {/* --- D. キャプション & ひとこと入力エリア --- */}
+          <div
+            className={`${styles.captionArea} ${styles.captionEditZone}`}
+            style={
+              layoutMode === "senmen"
+                ? {
+                    background: "transparent",
+                    marginTop: "4px",
+                    paddingTop: "2px",
+                  }
+                : undefined
+            }
+          >
+            {displayChapter && (
+              <h3
+                className={styles.captionTitle}
                 style={{
-                  color: THEMES[currentTheme]?.msgColor || "#333",
-                  fontStyle: message ? "italic" : "normal",
-                }}
-              />
-              {message && (
-                <button
-                  type="button"
-                  onClick={() => setMessage("")}
-                  className={styles.messageClearBtn}
-                  title={t("polaroid.clear")}
-                  aria-label={t("polaroid.clearMemoAria")}
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            <div
-              style={{
-                flex: "0 1 38%",
-                minWidth: 0,
-                display: "flex",
-                alignItems: "center",
-                background: "rgba(255, 255, 255, 0.9)",
-                border: "1px solid #cbd5e1",
-                borderRadius: "8px",
-                padding: "5px 8px",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "11px",
-                  marginRight: "4px",
-                  opacity: 0.65,
-                  userSelect: "none",
-                  flexShrink: 0,
+                  color: THEMES[currentTheme]?.titleColor,
+                  ...(layoutMode === "senmen"
+                    ? {
+                        background: "transparent",
+                        letterSpacing: "0.08em",
+                        fontSize: "15px",
+                      }
+                    : {}),
                 }}
               >
-                👤
-              </span>
-              <input
-                type="text"
-                maxLength={40}
-                defaultValue={
-                  typeof window !== "undefined"
-                    ? window.localStorage.getItem("emakimono_polaroid_author_v1") || ""
-                    : ""
-                }
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (typeof window !== "undefined") {
-                    try {
-                      window.localStorage.setItem("emakimono_polaroid_author_v1", val);
-                      window.dispatchEvent(new Event("emakimono-author-change"));
-                    } catch {}
-                  }
-                }}
-                placeholder={isEn ? "Name (opt.)" : "投稿者名（任意）"}
-                aria-label={isEn ? "Author name" : "投稿者名"}
+                {t("polaroid.chapterDecoration", { chapter: displayChapter })}
+              </h3>
+            )}
+            {displayTitle && (
+              <p className={styles.captionSubtitle} style={{ color: THEMES[currentTheme]?.subColor }}>
+                {t("polaroid.titleDecoration", { title: displayTitle })}
+              </p>
+            )}
+
+            <div
+              className={reactionStyles.messagePresetRow}
+              role="group"
+              aria-label={presetGroupAriaLabel}
+            >
+              {messageReactions.map((item) => (
+                <button
+                  key={item.text}
+                  type="button"
+                  className={`${reactionStyles.messagePresetEmojiBtn} ${
+                    message === item.text
+                      ? reactionStyles.messagePresetEmojiBtnActive
+                      : ""
+                  }`}
+                  title={item.label}
+                  aria-label={item.label}
+                  aria-pressed={message === item.text}
+                  onClick={() => handleMessagePresetToggle(item.text)}
+                >
+                  {item.emoji}
+                </button>
+              ))}
+            </div>
+
+            {/* メッセージ ＆ 投稿者名 入力フォーム（横並び） */}
+            <div className={styles.messageComposerRow}>
+              <div
+                className={`${styles.messageInputWrap} ${
+                  message ? styles.messageInputWrapFilled : styles.messageInputWrapEmpty
+                }`}
+              >
+                <span className={styles.messageInputIcon} aria-hidden="true">
+                  ✏️
+                </span>
+                <input
+                  type="text"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={messagePlaceholder}
+                  maxLength={MESSAGE_MAX}
+                  className={styles.messageInputField}
+                  style={{
+                    color: THEMES[currentTheme]?.msgColor || "#333",
+                    fontStyle: message ? "italic" : "normal",
+                  }}
+                />
+                {message && (
+                  <button
+                    type="button"
+                    onClick={() => setMessage("")}
+                    className={styles.messageClearBtn}
+                    title={t("polaroid.clear")}
+                    aria-label={t("polaroid.clearMemoAria")}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <div
                 style={{
-                  flex: 1,
+                  flex: "0 1 38%",
                   minWidth: 0,
-                  border: "none",
-                  outline: "none",
-                  background: "transparent",
-                  fontSize: "12px",
-                  color: "#0f172a",
+                  display: "flex",
+                  alignItems: "center",
+                  background: "rgba(255, 255, 255, 0.9)",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "8px",
+                  padding: "5px 8px",
                 }}
-              />
+              >
+                <span
+                  style={{
+                    fontSize: "11px",
+                    marginRight: "4px",
+                    opacity: 0.65,
+                    userSelect: "none",
+                    flexShrink: 0,
+                  }}
+                >
+                  👤
+                </span>
+                <input
+                  type="text"
+                  maxLength={40}
+                  defaultValue={
+                    typeof window !== "undefined"
+                      ? window.localStorage.getItem("emakimono_polaroid_author_v1") || ""
+                      : ""
+                  }
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (typeof window !== "undefined") {
+                      try {
+                        window.localStorage.setItem("emakimono_polaroid_author_v1", val);
+                        window.dispatchEvent(new Event("emakimono-author-change"));
+                      } catch {}
+                    }
+                  }}
+                  placeholder={isEn ? "Name (opt.)" : "投稿者名（任意）"}
+                  aria-label={isEn ? "Author name" : "投稿者名"}
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    border: "none",
+                    outline: "none",
+                    background: "transparent",
+                    fontSize: "12px",
+                    color: "#0f172a",
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
 
+          {/* コピー結果通知トースト */}
+          {(copiedStep || feedbackMessage) && (
+            <p
+              className={styles.feedbackToast}
+              style={{
+                margin: "4px 0 0",
+                fontSize: "0.725rem",
+                textAlign: "center",
+                color: copiedStep === "text" ? "#16a34a" : "#2563eb",
+              }}
+            >
+              {feedbackMessage ||
+                (copiedStep === "image"
+                  ? isEn
+                    ? "✓ Image copied (paste with Ctrl+V, then tap again to copy caption)"
+                    : "✓ 画像をコピーしました（投稿欄に Ctrl+V 貼付後、もう一度押すと本文コピー）"
+                  : isEn
+                  ? "✓ Caption and URL copied!"
+                  : "✓ 本文・URLもコピーしました！")}
+            </p>
+          )}
 
-        {/* コピー結果通知トースト */}
-        {(copiedStep || feedbackMessage) && (
-          <p
-            style={{
-              margin: "4px 0 0",
-              fontSize: "0.725rem",
-              textAlign: "center",
-              color: copiedStep === "text" ? "#16a34a" : "#2563eb",
+          {/* --- F. フッター操作ボタン（切り出しコンポーネント） --- */}
+          <PolaroidModalFooter
+            coverScale={coverScale}
+            cropCx={cropCx}
+            cropCy={cropCy}
+            cropCz={cropCz}
+            currentTheme={currentTheme}
+            displayChapter={displayChapter}
+            layoutMode={layoutMode}
+            displayTitle={displayTitle}
+            isEn={isEn}
+            isLtr={isLtr}
+            isOpen={isOpen}
+            message={message}
+            nextSlot={nextSlot}
+            pan={pan}
+            prevSlot={prevSlot}
+            scrollId={scrollId}
+            selectedIndex={selectedIndex}
+            src={src}
+            zoom={zoom}
+            preferBoardDrawerOpen={Boolean(copiedStep || feedbackMessage)}
+            onOpenSaveSheet={() => {
+              trackPolaroidSheetOpen({
+                sheetMode: "save",
+                scrollId,
+                sceneIndex: selectedIndex,
+              });
+              setSheetMode("save");
+              setShareStep("select");
+              setIsShareSheetOpen(true);
             }}
-          >
-            {feedbackMessage ||
-              (copiedStep === "image"
-                ? isEn
-                  ? "✓ Image copied (paste with Ctrl+V, then tap again to copy caption)"
-                  : "✓ 画像をコピーしました（投稿欄に Ctrl+V 貼付後、もう一度押すと本文コピー）"
-                : isEn
-                ? "✓ Caption and URL copied!"
-                : "✓ 本文・URLもコピーしました！")}
-          </p>
-        )}
-
-        {/* --- F. フッター操作ボタン（切り出しコンポーネント） --- */}
-        <PolaroidModalFooter
-          coverScale={coverScale}
-          cropCx={cropCx}
-          cropCy={cropCy}
-          cropCz={cropCz}
-          currentTheme={currentTheme}
-          displayChapter={displayChapter}
-          layoutMode={layoutMode}
-          displayTitle={displayTitle}
-          isEn={isEn}
-          isLtr={isLtr}
-          isOpen={isOpen}
-          message={message}
-          nextSlot={nextSlot}
-          pan={pan}
-          prevSlot={prevSlot}
-          scrollId={scrollId}
-          selectedIndex={selectedIndex}
-          src={src}
-          zoom={zoom}
-          preferBoardDrawerOpen={Boolean(copiedStep || feedbackMessage)}
-          onOpenSaveSheet={() => {
-            trackPolaroidSheetOpen({
-              sheetMode: "save",
-              scrollId,
-              sceneIndex: selectedIndex,
-            });
-            setSheetMode("save");
-            setShareStep("select");
-            setIsShareSheetOpen(true);
-          }}
-          onOpenShareSheet={() => {
-            trackPolaroidSheetOpen({
-              sheetMode: "share",
-              scrollId,
-              sceneIndex: selectedIndex,
-            });
-            setFeedbackMessage(null);
-            setSheetMode("share");
-            setShareStep("select");
-            setIsShareSheetOpen(true);
-          }}
-          onCloseModal={handleModalClose}
-        />
+            onOpenShareSheet={() => {
+              trackPolaroidSheetOpen({
+                sheetMode: "share",
+                scrollId,
+                sceneIndex: selectedIndex,
+              });
+              setFeedbackMessage(null);
+              setSheetMode("share");
+              setShareStep("select");
+              setIsShareSheetOpen(true);
+            }}
+            onCloseModal={handleModalClose}
+          />
+        </div>
 
         {/* --- G. 共有・保存ボトムシート（切り出しコンポーネント） --- */}
         <PolaroidShareSheet

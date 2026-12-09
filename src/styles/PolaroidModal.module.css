@@ -813,3 +813,199 @@
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* 縦積み時: コントロール列は contents にして「タブ→プレビュー→操作」の元順を維持 */
+.landscapePreviewCol {
+  width: 100%;
+  order: 2;
+}
+
+.landscapeControlsCol {
+  display: contents;
+}
+
+.layoutTabRow {
+  order: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.themeSelector {
+  order: 3;
+}
+
+.captionArea {
+  order: 4;
+}
+
+.feedbackToast {
+  order: 5;
+  width: 100%;
+}
+
+.footer {
+  order: 6;
+}
+
+/* スマホ横画面（低高さ）: 左右2カラム */
+@media (orientation: landscape) and (max-height: 560px) {
+  .overlay {
+    padding: 0.4rem;
+  }
+
+  .modalContent {
+    max-width: min(780px, 94vw);
+    width: 100%;
+  }
+
+  .card {
+    max-width: min(780px, 94vw);
+    max-height: 92dvh;
+    height: 92dvh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 8px 10px;
+    align-items: stretch;
+  }
+
+  .landscapePreviewCol {
+    order: unset;
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    align-self: stretch;
+  }
+
+  /* プレビュー枠をカード高さ内にアスペクト比維持で収める（aspect-* は Tailwind 側） */
+  .landscapePreviewCol [data-polaroid-frame] {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    max-height: 100%;
+    margin: 0 auto;
+    flex: 0 1 auto;
+    /* max-height 拘束時に幅を縮めて縦はみ出しを防ぐ */
+    overflow: hidden;
+  }
+
+  .landscapeControlsCol {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    order: unset;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 2px;
+    padding-right: 2px;
+  }
+
+  .layoutTabRow,
+  .themeSelector,
+  .captionArea,
+  .feedbackToast,
+  .footer {
+    order: unset;
+  }
+
+  .layoutTabRow {
+    padding: 0 28px 4px !important;
+    flex-shrink: 0;
+  }
+
+  .headerCloseBtn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+
+  .themeSelector {
+    margin: 2px 0;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .themeDot {
+    width: 18px;
+    height: 18px;
+  }
+
+  .captionArea {
+    margin-top: 0;
+  }
+
+  .captionEditZone {
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+
+  .captionTitle {
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .captionSubtitle {
+    font-size: 0.68rem;
+    margin-top: 1px;
+  }
+
+  .messageComposerRow {
+    margin: 2px auto 0;
+    gap: 4px;
+  }
+
+  .messageInputWrap {
+    padding: 3px 6px;
+  }
+
+  .messageInputField {
+    font-size: 11px;
+  }
+
+  .footer {
+    margin-top: 2px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .cardActionsZone {
+    gap: 4px;
+  }
+
+  .primaryActionsRow {
+    gap: 6px;
+  }
+
+  .saveBtn,
+  .closeBtn,
+  .shareBtn {
+    padding: 6px 4px;
+    font-size: 0.72rem;
+  }
+
+  .boardDrawerToggle {
+    height: 30px;
+    font-size: 0.7rem;
+    padding: 0 8px;
+  }
+
+  .boardSelect,
+  .publicPinBtn,
+  .personalCompactBtn {
+    height: 30px;
+    font-size: 0.7rem;
+  }
+}

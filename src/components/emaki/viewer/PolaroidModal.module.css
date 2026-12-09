@@ -39,3 +39,16 @@
   box-shadow: 0 0 0 1px rgba(44, 62, 80, 0.18);
   transform: scale(1.08);
 }
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .messagePresetRow {
+    margin: 4px auto 2px;
+    gap: 5px;
+  }
+
+  .messagePresetEmojiBtn {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+}
