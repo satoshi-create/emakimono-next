@@ -1,0 +1,399 @@
+/* 縦画面インライン解説バー専用スタイル
+   SceneCommentaryBar.module.css の共有クラスと併用（dual className）する。
+   重複セレクタなし・override はフラットクラスに集約。 */
+
+/* wrap: 親が portraitInlineBar を含むときの高さ拘束 */
+.wrap {
+  flex: 1 1 auto;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.portraitInlineBar {
+  position: relative;
+  z-index: 26;
+  flex: 1 1 auto;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--bar-bg, #fffcf6);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* header: flex 1 1 0 + 天井内 overflow（最終仕様を1定義に統合） */
+.header {
+  flex: 1 1 0;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  cursor: default;
+  padding: clamp(12px, 2.4vw, 18px) clamp(16px, 3.6vw, 32px) 4px;
+}
+
+.titleLine {
+  flex-shrink: 0;
+}
+
+.titleBtn {
+  cursor: default;
+}
+
+.title {
+  -webkit-line-clamp: 2;
+}
+
+.bodyRow {
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  gap: 2px;
+  padding: 0 clamp(4px, 1.2vw, 10px);
+}
+
+/* body: 内部縦スクロール（最終仕様を1定義に統合） */
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px clamp(16px, 3.6vw, 32px) 10px;
+}
+
+.bodyRow .body {
+  padding: 4px 6px 8px;
+}
+
+.inlineDiscoverySlot {
+  flex: 1 1 0px;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* utilityActions: flex 0 0 auto 固定フッター */
+.utilityActions {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-height: 52px;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  padding: 6px 12px max(10px, env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+/* スマホ縦画面フッター内のメタ情報A */
+.portraitMetaFooter {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 6px;
+  overflow: hidden;
+}
+.portraitMetaTitleRow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+}
+.portraitMetaTitle {
+  display: block;
+  width: 100%;
+  font-weight: 700;
+  font-size: clamp(0.7rem, 3.3vw, 0.84rem);
+  line-height: 1.25;
+  color: var(--clr-black, #141414);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.portraitMetaSubRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.portraitMetaRank {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b8860b;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.portraitMetaAuthor {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--clr-text-muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+.portraitMetaDivider {
+  opacity: 0.5;
+  margin: 0 1px;
+}
+.portraitMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.portraitMetaRow .portraitMetaFooter {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.portraitMetaRow .utilityActionsEnd {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.metaListBtn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.9rem;
+}
+.portraitMetaBottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.portraitInlineBar[data-view-mode="index"] .titleLine {
+  display: none;
+}
+
+/* 段番号インジケータ */
+.sectionPageIndicator {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  background: rgba(148, 163, 184, 0.18);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+/* 巻物進行目盛りバー */
+.scrollSegmentBar {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  height: 5px;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+.scrollSegmentBar.ltr {
+  flex-direction: row;
+}
+.scrollSegment {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.scrollSegmentPassed {
+  background: rgba(194, 65, 12, 0.35);
+}
+.scrollSegmentCurrent {
+  background: var(--clr-accent, #c2410c);
+}
+
+/* 段ステッパーピル（将来/設計B） */
+.sectionStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+.sectionStepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--clr-accent, #c2410c);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.sectionStepBtn:active:not(:disabled) {
+  background: rgba(194, 65, 12, 0.12);
+}
+.sectionStepBtn:disabled {
+  color: rgba(100, 116, 139, 0.35);
+  cursor: default;
+}
+.sectionStepLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #334155;
+  padding: 0 3px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* 本文左右の段ナビ矢印 */
+.bodyNavBtn {
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 28px;
+  max-width: 34px;
+  align-self: center;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--clr-accent, #c2410c);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.bodyNavBtn:active:not(:disabled) {
+  background: rgba(194, 65, 12, 0.1);
+}
+.bodyNavBtn:disabled {
+  color: rgba(100, 116, 139, 0.28);
+  cursor: default;
+}
+
+/* 関連作品カード */
+.inlineDiscoveryInner {
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px clamp(12px, 3vw, 28px) 6px;
+  box-sizing: border-box;
+}
+.inlineDiscoveryLabel {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--clr-text-muted, #64748b);
+  letter-spacing: 0.02em;
+}
+.inlineDiscoveryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+.inlineDiscoveryCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  max-height: 56px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  color: inherit;
+}
+.inlineDiscoveryThumb,
+.inlineDiscoveryThumbPh {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+.inlineDiscoveryTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--clr-text, #141414);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bodyText,
+.gendaibun {
+  max-width: 64ch;
+}

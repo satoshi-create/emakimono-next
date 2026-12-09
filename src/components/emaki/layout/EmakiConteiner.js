@@ -135,6 +135,14 @@ const EmakiContainer = ({
             scroll &&
             !layoutState.toggleFullscreen &&
             "hidden",
+          ...(layoutState.orientation === "portrait" && !layoutState.toggleFullscreen
+            ? {
+                flex: "1 1 auto",
+                minHeight: 0,
+                display: "flex",
+                flexDirection: "column",
+              }
+            : null),
           width: layoutState.toggleFullscreen ? "100%" : undefined,
           height: layoutState.toggleFullscreen ? "100%" : undefined,
           position: "relative",

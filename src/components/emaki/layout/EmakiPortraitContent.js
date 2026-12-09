@@ -5,7 +5,7 @@ import ViewerDiscoveryRail from "@/components/discovery/ViewerDiscoveryRail";
 import CustomTagCloud from "@/components/keyword/CustomTagCloud";
 import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/EmakiPortraitContent.module.css";
-import barStyles from "@/styles/SceneCommentaryBar.module.css";
+import barStyles from "@/styles/PortraitCommentaryBar.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { isChojuGigaScroll } from "@/utils/buildChojuGigaHubData";
