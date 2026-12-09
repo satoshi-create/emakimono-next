@@ -37,12 +37,25 @@ const QuizFab = ({
     setMounted(true);
   }, []);
 
+  const isPortrait = orientation === "portrait";
+
+  const resolveFloatPortalTarget = () => {
+    if (typeof document === "undefined") return null;
+    // SP縦: 絵巻キャンバス領域（フッター／コメンタリーバーより上）に配置
+    if (isPortrait) {
+      return (
+        document.querySelector(".emaki-canvas-overlay-root") ||
+        document.querySelector(".entry-container") ||
+        document.body
+      );
+    }
+    return document.querySelector(".entry-container") || document.body;
+  };
+
   useEffect(() => {
     if (!mounted || typeof document === "undefined") return;
     const portalTarget =
-      variant === "float"
-        ? document.querySelector(".entry-container") || document.body
-        : null;
+      variant === "float" ? resolveFloatPortalTarget() : null;
     const timerId = setTimeout(() => {
       requestAnimationFrame(() => {
         const el = fabWrapRef.current;
@@ -107,8 +120,8 @@ const QuizFab = ({
   const label =
     mode === "resume" ? t("quiz.resumeLabel") : t("quiz.fabLabel");
 
-  // float（PC / SP横）はナビ idle に連動。bar（SP縦）は非連動
-  const hideWithIdle = false;
+  // float（PC / SP横 / SP縦キャンバス）はナビ idle に連動。bar は非連動
+  const hideWithIdle = variant === "float" && !isUIVisible;
 
   const fabElement = (
     <div
@@ -116,7 +129,9 @@ const QuizFab = ({
       className={`${styles.fabWrap} ${hideWithIdle ? styles.fabHidden : ""}`}
       style={
         variant === "float"
-          ? { position: "absolute", left: "16px", bottom: "16px", zIndex: 70 }
+          ? isPortrait
+            ? { position: "absolute", left: "12px", bottom: "14px", zIndex: 70 }
+            : { position: "absolute", left: "16px", bottom: "16px", zIndex: 70 }
           : undefined
       }
       data-variant={variant}
@@ -125,7 +140,7 @@ const QuizFab = ({
     >
       <button
         type="button"
-        className={styles.fab}
+        className={`${styles.fab}${isPortrait && variant === "float" ? ` ${styles.fabIconOnly}` : ""}`}
         onClick={onOpen}
         aria-label={label}
         title={label}
@@ -135,7 +150,15 @@ const QuizFab = ({
           className={styles.fabIcon}
           aria-hidden
         />
-        <span className={styles.fabLabel}>{label}</span>
+        <span
+          className={
+            isPortrait && variant === "float"
+              ? styles.fabLabelSrOnly
+              : styles.fabLabel
+          }
+        >
+          {label}
+        </span>
       </button>
     </div>
   );
@@ -145,10 +168,7 @@ const QuizFab = ({
     mounted &&
     typeof document !== "undefined"
   ) {
-    return createPortal(
-      fabElement,
-      document.querySelector(".entry-container") || document.body
-    );
+    return createPortal(fabElement, resolveFloatPortalTarget());
   }
 
   return fabElement;

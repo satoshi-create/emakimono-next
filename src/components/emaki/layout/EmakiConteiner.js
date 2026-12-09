@@ -22,6 +22,10 @@ import styles from "@/styles/EmakiConteiner.module.css";
 import commentaryStyles from "@/styles/SceneCommentaryBar.module.css";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
 
+const QuizFab = dynamic(
+  () => import("@/components/emaki/quiz/QuizFab"),
+  { ssr: false }
+);
 const EndNudgeCard = dynamic(
   () => import("@/components/emaki/viewer/EndNudgeCard"),
   { ssr: false }
@@ -249,6 +253,23 @@ const EmakiContainer = ({
             />
           )}
         </article>
+        {/* SP縦 QuizFab(float) のポータル先: 絵巻キャンバス領域（コメンタリーバーより上） */}
+        {layoutState.orientation === "portrait" && (
+          <div
+            className="emaki-canvas-overlay-root"
+            aria-hidden
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom:
+                "var(--commentary-bar-full-h, var(--commentary-bar-h, 0px))",
+              pointerEvents: "none",
+              zIndex: 65,
+            }}
+          />
+        )}
         <ZoomLayer {...zoomLayerProps} />
         {layoutState.ebikiPickerEnabled && (
           <EbikiCoordinatePickerHud {...ebikiHudProps} />
@@ -261,6 +282,16 @@ const EmakiContainer = ({
               portraitFooterMeta={portraitFooterMeta}
               onOpenMetadataModal={onOpenMetadataModal}
               onOpenSectionIndexModal={onOpenSectionIndexModal}
+              quizFab={
+                commentaryBarProps.canShowQuizChrome ? (
+                  <QuizFab
+                    onOpen={commentaryBarProps.openQuizUi}
+                    isUIVisible={commentaryBarProps.isUIVisible}
+                    mode={commentaryBarProps.fabMode}
+                    variant="bar"
+                  />
+                ) : null
+              }
             />
           )}
       </div>

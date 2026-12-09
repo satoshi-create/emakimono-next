@@ -14,6 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import emakisData from "@/data/scroll-metadata";
 import { resolveRotatingThumb } from "@/data/thumbRotationConfig";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { useContext, useMemo } from "react";
@@ -155,6 +156,9 @@ const SingleCardA = ({
                 loading="lazy"
                 placeholder="blur"
                 blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkmF/vAwADMQFs4YXxygAAAABJRU5ErkJggg=="
+                unoptimized={isCloudflareDeliveredUrl(
+                  resolvedThumbInfo.thumb || thumb
+                )}
               />
             </a>
           </Link>

@@ -1,11 +1,12 @@
 import { getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/PersonProfile.module.css";
-import { createCloudflareHeroLoader } from "@/utils/cloudflareImageUrl";
+import {
+  buildCloudflareImageUrl,
+  isCloudflareDeliveredUrl,
+} from "@/utils/cloudflareImageUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-
-const heroLoader = createCloudflareHeroLoader("g_face");
 
 // フォールバックヒーロー画像: 九相図ハブと同じ画像（kuso-zu-emaki）
 // personprofiles.json の person.heroCloudinary で個別指定できる
@@ -24,7 +25,11 @@ const PersonProfile = ({ person }) => {
 
   const displayName = getLocalizedEntityName(person, locale);
   const displayBio = locale === "ja" ? bio : getLocalizedField(person, "bio", locale) || bioen || bio;
-  const heroSrc = person.heroCloudinary || HERO_CLOUDINARY;
+  const heroSrc = buildCloudflareImageUrl(
+    person.heroCloudinary || HERO_CLOUDINARY,
+    [],
+    { purpose: "display", requestWidth: 1600 }
+  );
   const links =
     Array.isArray(featuredLinks) && featuredLinks.length > 0
       ? featuredLinks
@@ -36,7 +41,6 @@ const PersonProfile = ({ person }) => {
     <section className={styles.hero}>
       <div className={styles.heroImageWrap}>
         <Image
-          loader={heroLoader}
           src={heroSrc}
           alt="九相図巻"
           width={2100}
@@ -44,6 +48,7 @@ const PersonProfile = ({ person }) => {
           sizes="100vw"
           priority
           className={styles.heroImage}
+          unoptimized={isCloudflareDeliveredUrl(heroSrc)}
         />
       </div>
       <div className={styles.heroText}>

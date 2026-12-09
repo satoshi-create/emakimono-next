@@ -13,10 +13,20 @@
  */
 export const R2_UPLOAD_BASE = "https://assets.emakimono.com";
 
+export const DISPLAY_WIDTH_MOBILE = 800;
+export const DISPLAY_WIDTH_DESKTOP = 1600;
+
 const LEGACY_CLOUDINARY_HOST = "res.cloudinary.com";
 
-const DISPLAY_WIDTH_MOBILE = 800;
-const DISPLAY_WIDTH_DESKTOP = 1600;
+/** Cloudflare R2 / Image Transformations 済み URL（Vercel `/_next/image` を通さない） */
+export function isCloudflareDeliveredUrl(src) {
+  if (typeof src !== "string" || !src) return false;
+  return (
+    src.includes("/cdn-cgi/image/") ||
+    src.startsWith(R2_UPLOAD_BASE) ||
+    src.includes("assets.emakimono.com")
+  );
+}
 
 function resolveWorkTitleEn(publicId, options = {}) {
   if (options?.workTitleEn) {
@@ -102,7 +112,8 @@ export function isCloudflareImageTransformEnabled(options = {}) {
   );
 }
 
-export function bucketDisplayWidth(requestWidth) {
+export function bucketDisplayWidth(requestWidth, options = {}) {
+  if (options?.forceMobileBucket) return DISPLAY_WIDTH_MOBILE;
   const w = Number(requestWidth);
   if (!Number.isFinite(w) || w <= 0) return DISPLAY_WIDTH_DESKTOP;
   return w <= DISPLAY_WIDTH_MOBILE
@@ -198,7 +209,9 @@ export function buildCloudflareImageUrl(src, _transforms = [], options = {}) {
     return rawUrl;
   }
 
-  const bucketWidth = bucketDisplayWidth(options?.requestWidth);
+  const bucketWidth = bucketDisplayWidth(options?.requestWidth, {
+    forceMobileBucket: options?.forceMobileBucket,
+  });
   return applyImageTransform(rawUrl, bucketWidth);
 }
 

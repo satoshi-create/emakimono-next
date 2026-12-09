@@ -52,6 +52,7 @@ const SceneCommentaryBar = ({
   isFullscreen = false,
   commentaryFloating = false,
   entryContainerRef,
+  quizFab = null,
   isPlayMode = false,
   onIdlePauseChange,
   onIdleActivity,
@@ -222,11 +223,19 @@ const SceneCommentaryBar = ({
     : emaki.hasMultipleSections;
 
   const sectionSwipeRef = useRef(null);
+  const canPanelSwipe =
+    orientation === "portrait" &&
+    !isZoomed &&
+    !byobu.isByobuSpotMode &&
+    emaki.contentTab === "panel" &&
+    Array.isArray(data?.panels) &&
+    data.panels.length > 1;
+
   const canSectionSwipe =
     orientation === "portrait" &&
     !isZoomed &&
     !byobu.isByobuSpotMode &&
-    hasMultipleSections;
+    (canPanelSwipe || hasMultipleSections);
 
   const onSectionSwipeStart = useCallback(
     (e) => {
@@ -254,9 +263,36 @@ const SceneCommentaryBar = ({
       start.fired = true;
       // RTL: 左→右で次の段 / LTR: 右→左（カルーセル）で次の段
       const goNext = isLtr ? dx < 0 : dx > 0;
+      if (canPanelSwipe) {
+        const panels = data.panels;
+        const hasExplicit =
+          Number.isInteger(emaki.selectedPanelIndex) &&
+          emaki.selectedPanelIndex >= 0 &&
+          emaki.selectedPanelIndex < panels.length;
+        const activePanel = hasExplicit
+          ? panels[emaki.selectedPanelIndex]
+          : (resolveActivePanel(panels, activeSliceNumber) ?? panels[0]);
+        const cur = hasExplicit
+          ? emaki.selectedPanelIndex
+          : Math.max(0, panels.indexOf(activePanel));
+        const nextIdx = goNext ? cur + 1 : cur - 1;
+        if (nextIdx >= 0 && nextIdx < panels.length) {
+          emaki.handleNavigatePanel?.(nextIdx);
+        }
+        return;
+      }
       emaki.handleSectionStep(goNext ? 1 : -1);
     },
-    [canSectionSwipe, isLtr, emaki.handleSectionStep]
+    [
+      canSectionSwipe,
+      canPanelSwipe,
+      isLtr,
+      data?.panels,
+      emaki.selectedPanelIndex,
+      emaki.handleNavigatePanel,
+      emaki.handleSectionStep,
+      activeSliceNumber,
+    ]
   );
 
   const isPortraitInlineShell =
@@ -384,6 +420,7 @@ const SceneCommentaryBar = ({
       onTouchMove={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
       >
+        {quizFab}
         <button
           type="button"
           className={styles.reopenBtn}
@@ -691,6 +728,7 @@ const SceneCommentaryBar = ({
             activeSliceNumber={activeSliceNumber}
           />
           <div className={styles.utilityActions}>
+            {quizFab}
             <ByobuSpotFooterNav
               isByobuSpotMode={byobu.isByobuSpotMode}
               activeByobuSpot={byobu.activeByobuSpot}

@@ -14,6 +14,7 @@ import {
   emakiDisplayTitle,
   getLocalizedField,
 } from "@/utils/emakiDisplayTitle";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import { useContext, useMemo, useRef, useState } from "react";
 
 const CardA = ({
@@ -236,6 +237,7 @@ const CardA = ({
                       layout="fill"
                       objectFit="cover"
                       sizes="112px"
+                      unoptimized={isCloudflareDeliveredUrl(item.thumb)}
                     />
                   )}
                 </div>

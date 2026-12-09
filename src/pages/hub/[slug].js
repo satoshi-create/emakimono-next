@@ -25,7 +25,10 @@ import { buildGenjiHubData } from "@/utils/buildGenjiHubData";
 import GenjiChaptersSection from "@/components/genji/GenjiChaptersSection";
 import { buildChojuGigaHubData } from "@/utils/buildChojuGigaHubData";
 import { buildChojuGigaHubJsonLd } from "@/utils/buildChojuGigaHubJsonLd";
-import { createCloudflareHeroLoader } from "@/utils/cloudflareImageUrl";
+import {
+  buildCloudflareImageUrl,
+  isCloudflareDeliveredUrl,
+} from "@/utils/cloudflareImageUrl";
 import { buildKusouzuHubData } from "@/utils/buildKusouzuHubData";
 import { buildKusouzuHubJsonLd } from "@/utils/buildKusouzuHubJsonLd";
 import KusouzuHubIntro from "@/components/emaki/kusouzu/KusouzuHubIntro";
@@ -44,8 +47,6 @@ import { useTranslation } from "next-i18next";
 import styles from "@/styles/ByobuHub.module.css";
 import choujuStyles from "@/styles/ChoujuGigaHub.module.css";
 import kusouzuStyles from "@/styles/KusouzuHub.module.css";
-
-const choujuHeroLoader = createCloudflareHeroLoader("g_auto");
 
 function buildDynamicHubJsonLd({
   locale,
@@ -329,14 +330,18 @@ export default function DynamicHubPage({
               <div className={choujuStyles.heroImageWrap}>
                 {builtinHubData.heroCloudinary ? (
                   <Image
-                    loader={choujuHeroLoader}
-                    src={builtinHubData.heroCloudinary}
+                    src={buildCloudflareImageUrl(
+                      builtinHubData.heroCloudinary,
+                      [],
+                      { purpose: "display", requestWidth: 1600 }
+                    )}
                     alt={t("choujuGigaHub.introTitle")}
                     width={1600}
                     height={900}
                     sizes="100vw"
                     priority
                     className={choujuStyles.heroImage}
+                    unoptimized
                   />
                 ) : (
                   <Image
@@ -347,6 +352,9 @@ export default function DynamicHubPage({
                     sizes="100vw"
                     priority
                     className={choujuStyles.heroImage}
+                    unoptimized={isCloudflareDeliveredUrl(
+                      builtinHubData.heroThumb
+                    )}
                   />
                 )}
               </div>

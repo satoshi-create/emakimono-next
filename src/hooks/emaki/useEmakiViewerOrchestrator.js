@@ -654,6 +654,7 @@ export default function useEmakiViewerOrchestrator({
       onClearSelectedSpot,
       allSpots,
       onSelectSpot: onSelectSpotFromCommentary,
+      canShowQuizChrome,
       openQuizUi,
       isUIVisible,
       fabMode,

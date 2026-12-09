@@ -1,4 +1,5 @@
 import styles from "@/styles/CardC.module.css";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -22,6 +23,7 @@ const SingleCardC = ({ item, i, variant }) => {
             className={styles.image}
             loading="lazy"
             blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkmF/vAwADMQFs4YXxygAAAABJRU5ErkJggg=="
+            unoptimized={isCloudflareDeliveredUrl(thumb)}
           />
         </a>
       </Link>
