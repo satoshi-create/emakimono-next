@@ -48,6 +48,12 @@
   flex-shrink: 0;
 }
 
+/* 共有・ポラロイド: 375px でも折り返さないタップ領域 */
+.titleActions :global(button) {
+  min-width: 32px;
+  min-height: 32px;
+}
+
 .titleBtn {
   cursor: default;
 }

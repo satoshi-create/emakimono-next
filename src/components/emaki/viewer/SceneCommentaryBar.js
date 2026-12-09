@@ -555,6 +555,8 @@ const SceneCommentaryBar = ({
           sectionSwipeRef.current = null;
         }}
         folkloreChrome={folkloreChrome}
+        openPolaroidModal={openPolaroidModal}
+        baseShareTitle={baseShareTitle}
       />
     );
   }

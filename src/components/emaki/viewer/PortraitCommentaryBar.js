@@ -17,7 +17,9 @@ import {
   resolveActivePanel,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
+import ShareButtons from "@/components/emaki/viewer/ShareButtons";
 import PortraitDiscoverySlot from "@/components/emaki/viewer/PortraitDiscoverySlot";
+import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import shared from "@/styles/SceneCommentaryBar.module.css";
 import styles from "@/styles/PortraitCommentaryBar.module.css";
 import {
@@ -72,6 +74,8 @@ export default function PortraitCommentaryBar({
   onSectionSwipeCancel,
   isFolkloreOpen,
   folkloreChrome,
+  openPolaroidModal,
+  baseShareTitle = "",
 }) {
   const spotDisplay = byobu.isByobuSpotMode
     ? byobu.spotDisplay
@@ -413,7 +417,7 @@ export default function PortraitCommentaryBar({
               </span>
             </button>
             <div
-              className={shared.titleActions}
+              className={`${shared.titleActions} ${styles.titleActions}`}
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => e.stopPropagation()}
             >
@@ -452,6 +456,28 @@ export default function PortraitCommentaryBar({
                   variant="bar"
                 />
               ) : null}
+              <ShareButtons
+                variant="share"
+                navIndex={
+                  byobu.isByobuSpotMode
+                    ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
+                    : navIndex
+                }
+                emakiId={titleen}
+                openPolaroidModal={openPolaroidModal}
+                shareTitle={resolveCommentaryShareTitle({
+                  baseShareTitle,
+                  byobu,
+                  spotDisplay,
+                  emaki,
+                  locale,
+                })}
+                spotId={
+                  byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
+                    ? String(byobu.activeByobuSpot.id)
+                    : undefined
+                }
+              />
             </div>
           </div>
 
