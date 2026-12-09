@@ -522,13 +522,16 @@
  * ブレークポイントは SceneCommentaryBar の SP 判定と揃える
  */
 @media (max-width: 1023px) {
+  /* SP縦: キャンバス左下にアイコンのみ円形フロート（バー内 fab は非表示） */
   .fabWrap[data-variant="float"][data-orientation="portrait"] {
-    display: none;
+    display: inline-flex;
+    pointer-events: auto;
+    left: 12px;
+    bottom: 14px;
   }
 
   .fabWrap[data-variant="bar"][data-orientation="portrait"] {
-    display: inline-flex;
-    pointer-events: auto;
+    display: none;
   }
 
   .fabWrap[data-variant="bar"][data-orientation="landscape"] {
@@ -541,21 +544,18 @@
     bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .fabWrap[data-variant="bar"][data-orientation="portrait"] .fab {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.75rem;
-    gap: 0.3rem;
-    max-width: 100%;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  .fabWrap[data-variant="float"][data-orientation="portrait"] .fabIconOnly {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    gap: 0;
+    margin-bottom: 0;
+    border-radius: 9999px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14);
   }
 
-  .fabWrap[data-variant="bar"][data-orientation="portrait"] .fabIcon {
-    font-size: 0.85rem;
-  }
-
-  .fabWrap[data-variant="bar"][data-orientation="portrait"] .fabLabel {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .fabWrap[data-variant="float"][data-orientation="portrait"] .fabIcon {
+    font-size: 1.05rem;
   }
 
   .fabWrap[data-variant="float"][data-orientation="landscape"] .fab {
@@ -568,6 +568,18 @@
   .fabWrap[data-variant="float"][data-orientation="landscape"] .fabIcon {
     font-size: 0.8rem;
   }
+}
+
+.fabLabelSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* 追加するスタイル */

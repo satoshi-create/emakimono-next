@@ -147,6 +147,11 @@ const ViewerDiscoveryRail = ({
   }, [hubSlugs]);
 
   const [relatedBoards, setRelatedBoards] = useState([]);
+  const [showAllDiscovery, setShowAllDiscovery] = useState(false);
+
+  useEffect(() => {
+    setShowAllDiscovery(false);
+  }, [data?.titleen]);
 
   useEffect(() => {
     if (!hubSlugs.length) {
@@ -241,170 +246,107 @@ const ViewerDiscoveryRail = ({
       byobuItems.length === 0 &&
       scrollItems.length === 0 ? (
         <p className={styles.empty}>{t("discovery.railEmpty")}</p>
-      ) : (
-        <ul className={styles.list}>
-          {relatedItems.map((item) => (
-            <li key={item.titleen}>
-              <Link href={`/${item.titleen}`} prefetch={false}>
-                <a className={styles.card} onClick={stopRailAsideBubble}>
-                  {item.thumb && (
-                    <span className={styles.thumbWrap}>
-                      <Image
-                        src={item.thumb}
-                        alt=""
-                        width={112}
-                        height={63}
-                        sizes="112px"
-                        loading="lazy"
-                      />
+      ) : (() => {
+        // ナッジ設計: 1) 最優先ピック(最大2件) 2) 初期表示の関連・話題作(最大3件) 3) 残りは折りたたみ
+        const primaryPicks =
+          relatedItems.length > 0
+            ? relatedItems.slice(0, 2)
+            : scrollItems.slice(0, 1);
+        const primaryIds = new Set(primaryPicks.map((i) => i.titleen));
+        const secondaryPool = [
+          ...relatedItems.slice(2),
+          ...scrollItems.filter((i) => !primaryIds.has(i.titleen)),
+          ...byobuItems.filter((i) => !primaryIds.has(i.titleen)),
+        ];
+        const initialSecondary = secondaryPool.slice(0, 3);
+        const hiddenSecondary = secondaryPool.slice(3);
+
+        const renderCard = (item, isPrimary = false) => (
+          <li key={item.titleen}>
+            <Link href={`/${item.titleen}`} prefetch={false}>
+              <a
+                className={`${styles.card} ${isPrimary ? styles.primaryNudgeCard : ""}`}
+                onClick={(e) => {
+                  stopRailAsideBubble(e);
+                  onClose?.();
+                }}
+              >
+                {item.thumb && (
+                  <span className={styles.thumbWrap}>
+                    <Image
+                      src={item.thumb}
+                      alt=""
+                      width={112}
+                      height={63}
+                      sizes="112px"
+                      loading="lazy"
+                    />
+                  </span>
+                )}
+                <span className={styles.body}>
+                  {isPrimary && (
+                    <span className={styles.nudgeBadge}>
+                      {locale === "ja" ? "次に観るおすすめ" : "Recommended Next"}
                     </span>
                   )}
-                  <span className={styles.body}>
-                    <span className={styles.itemTitle}>
-                      {emakiDisplayTitle(item, locale)}
-                      {locale === "ja" && item.edition
-                        ? ` ${item.edition}`
-                        : ""}
-                    </span>
-                    <div className={styles.metaRow}>
-                      <span className={styles.hint}>
-                        {t("discovery.watchHint")}
-                      </span>
-                      {typeof item.pageView === "number" && (
-                        <span className={styles.viewCount}>
-                          <span className={styles.viewIcon} aria-hidden="true">
-                            👁
-                          </span>
-                          {item.pageView.toLocaleString()}
-                        </span>
-                      )}
-                    </div>
+                  <span className={styles.itemTitle}>
+                    {emakiDisplayTitle(item, locale)}
+                    {locale === "ja" && item.edition ? ` ${item.edition}` : ""}
                   </span>
-                </a>
-              </Link>
-            </li>
-          ))}
-          {byobuItems.length > 0 && (
-            <>
-              <li className={styles.sectionHeader} aria-hidden="true">
-                <span className={styles.sectionTitle}>
-                  {locale === "ja"
-                    ? "洛中洛外図屏風（特集）"
-                    : locale === "es"
-                      ? "Biombos Rakuchū-rakugai-zu"
-                      : locale === "fr"
-                        ? "Paravents Rakuchū-rakugai-zu"
-                        : locale === "ko" ? "낙중낙외도 병풍 (특집)" : locale === "ko" ? "낙중낙외도 병풍 (특집)" : "Rakuchū Rakugai Screens"}
-                </span>
-              </li>
-              {byobuItems.map((item) => (
-                <li key={item.titleen}>
-                  <Link href={`/${item.titleen}`} prefetch={false}>
-                    <a className={styles.card} onClick={stopRailAsideBubble}>
-                      {item.thumb && (
-                        <span className={styles.thumbWrap}>
-                          <Image
-                            src={item.thumb}
-                            alt=""
-                            width={112}
-                            height={63}
-                            sizes="112px"
-                            loading="lazy"
-                          />
+                  <div className={styles.metaRow}>
+                    <span className={styles.hint}>
+                      {t("discovery.watchHint")}
+                    </span>
+                    {typeof item.pageView === "number" && (
+                      <span className={styles.viewCount}>
+                        <span className={styles.viewIcon} aria-hidden="true">
+                          👁
                         </span>
-                      )}
-                      <span className={styles.body}>
-                        <span className={styles.itemTitle}>
-                          {emakiDisplayTitle(item, locale)}
-                          {locale === "ja" && item.edition
-                            ? ` ${item.edition}`
-                            : ""}
-                        </span>
-                        <div className={styles.metaRow}>
-                          <span className={styles.hint}>
-                            {t("discovery.watchHint")}
-                          </span>
-                          {typeof item.pageView === "number" && (
-                            <span className={styles.viewCount}>
-                              <span
-                                className={styles.viewIcon}
-                                aria-hidden="true"
-                              >
-                                👁
-                              </span>
-                              {item.pageView.toLocaleString()}
-                            </span>
-                          )}
-                        </div>
+                        {item.pageView.toLocaleString()}
                       </span>
-                    </a>
-                  </Link>
-                </li>
-              ))}
-            </>
-          )}
-          {scrollItems.length > 0 && (
-            <>
-              <li className={styles.sectionHeader} aria-hidden="true">
-                <span className={styles.sectionTitle}>
-                  {locale === "ja"
-                    ? "おすすめ・人気の絵巻"
-                    : locale === "es"
-                      ? "Rollos recomendados"
-                      : locale === "fr"
-                        ? "Rouleaux recommandés"
-                        : "Recommended Scrolls"}
+                    )}
+                  </div>
                 </span>
-              </li>
-              {scrollItems.map((item) => (
-                <li key={item.titleen}>
-                  <Link href={`/${item.titleen}`} prefetch={false}>
-                    <a className={styles.card} onClick={stopRailAsideBubble}>
-                      {item.thumb && (
-                        <span className={styles.thumbWrap}>
-                          <Image
-                            src={item.thumb}
-                            alt=""
-                            width={112}
-                            height={63}
-                            sizes="112px"
-                            loading="lazy"
-                          />
-                        </span>
-                      )}
-                      <span className={styles.body}>
-                        <span className={styles.itemTitle}>
-                          {emakiDisplayTitle(item, locale)}
-                          {locale === "ja" && item.edition
-                            ? ` ${item.edition}`
-                            : ""}
-                        </span>
-                        <div className={styles.metaRow}>
-                          <span className={styles.hint}>
-                            {t("discovery.watchHint")}
-                          </span>
-                          {typeof item.pageView === "number" && (
-                            <span className={styles.viewCount}>
-                              <span
-                                className={styles.viewIcon}
-                                aria-hidden="true"
-                              >
-                                👁
-                              </span>
-                              {item.pageView.toLocaleString()}
-                            </span>
-                          )}
-                        </div>
-                      </span>
-                    </a>
-                  </Link>
+              </a>
+            </Link>
+          </li>
+        );
+
+        return (
+          <>
+            <ul className={styles.list}>
+              {primaryPicks.map((item) => renderCard(item, true))}
+              {initialSecondary.length > 0 && (
+                <li className={styles.sectionHeader} aria-hidden="true">
+                  <span className={styles.sectionTitle}>
+                    {locale === "ja" ? "あわせて鑑賞したい作品" : "More to Explore"}
+                  </span>
                 </li>
-              ))}
-            </>
-          )}
-        </ul>
-      )}
-      <Link href="/type/emaki?sort=views" prefetch={false}>
+              )}
+              {initialSecondary.map((item) => renderCard(item, false))}
+              {showAllDiscovery &&
+                hiddenSecondary.map((item) => renderCard(item, false))}
+            </ul>
+            {hiddenSecondary.length > 0 && (
+              <button
+                type="button"
+                className={styles.expandMoreBtn}
+                onClick={(e) => {
+                  stopRailAsideBubble(e);
+                  setShowAllDiscovery((prev) => !prev);
+                }}
+              >
+                {showAllDiscovery
+                  ? (locale === "ja" ? "表示を減らす" : "Show fewer")
+                  : (locale === "ja"
+                      ? `他の関連作品をすべて見る（+${hiddenSecondary.length}件）`
+                      : `Show all related works (+${hiddenSecondary.length})`)}
+              </button>
+            )}
+          </>
+        );
+      })()}
+            <Link href="/type/emaki?sort=views" prefetch={false}>
         <a className={styles.rankingLink} onClick={stopRailAsideBubble}>
           {t("discovery.ctaRanking")}
         </a>

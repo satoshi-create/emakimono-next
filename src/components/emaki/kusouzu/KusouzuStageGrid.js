@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Title from "@/components/ui/Title";
 import styles from "@/styles/KusouzuHub.module.css";
-import { cloudinaryThumbLoader } from "@/utils/cloudinaryUrl";
+import {
+  buildCloudflareImageUrl,
+  isCloudflareDeliveredUrl,
+} from "@/utils/cloudflareImageUrl";
 import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
@@ -20,14 +23,18 @@ const StageThumb = ({ stage }) => {
   const alt = stage.title;
 
   if (stage.thumbCloudinary) {
+    const src = buildCloudflareImageUrl(stage.thumbCloudinary, [], {
+      purpose: "display",
+      requestWidth: 800,
+    });
     return (
       <Image
-        loader={cloudinaryThumbLoader}
-        src={stage.thumbCloudinary}
+        src={src}
         alt={alt}
         {...IMG_PROPS}
         sizes={IMG_SIZES}
         className={styles.stageThumb}
+        unoptimized
       />
     );
   }
@@ -40,6 +47,7 @@ const StageThumb = ({ stage }) => {
         {...IMG_PROPS}
         sizes={IMG_SIZES}
         className={styles.stageThumb}
+        unoptimized={isCloudflareDeliveredUrl(stage.thumb)}
       />
     );
   }

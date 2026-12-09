@@ -8,10 +8,11 @@ import {
   getChapterCustomData,
   getChapterFieldRaw,
 } from "@/utils/emakiChapterText";
+import { findEmakiLinkIdForPanel } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import { findRelatedScenesByMotif } from "@/utils/motifNetwork";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import useFolkloreForScroll from "@/hooks/emaki/useFolkloreForScroll";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { resolveEbikiScrollTarget } from "@/utils/resolveQuizJump";
 import { triggerEbikiSpotlight } from "@/utils/triggerEbikiSpotlight";
 import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
@@ -132,7 +133,6 @@ export function useEmakiSceneCommentary({
 
   // 3. 段目次行
   const indexRows = useMemo(() => {
-    if (viewMode !== "index") return [];
     const isEn = locale === "en";
     const panelsArg = data?.panels;
     return filterEkotobas.map((item) => ({
@@ -208,11 +208,10 @@ export function useEmakiSceneCommentary({
           : "")
       ),
       thumb: chapterThumbMap.has(item.chapter)
-        ? buildCloudinaryUrl(chapterThumbMap.get(item.chapter), [
-            "w_160",
-            "f_auto",
-            "q_auto:good",
-          ])
+        ? buildCloudflareImageUrl(chapterThumbMap.get(item.chapter), [], {
+            purpose: "display",
+            requestWidth: 800,
+          })
         : null,
     }));
   }, [viewMode, filterEkotobas, chapterThumbMap, locale, titleen, title, data?.panels]);
@@ -437,13 +436,38 @@ const kobunHtml =
     }
   };
 
-  const handleNavigate = (ekotobaIndex) => {
+  const handleNavigate = useCallback((ekotobaIndex) => {
     const target = filterEkotobas[ekotobaIndex];
     if (!target) return;
-    handleToId(target.linkId);
+    // 段の読み始め位置へ端揃え（RTL=右端、LTR=左端）。絵引の中央吸着とは分離する。
+    handleToId(target.linkId, { edgeAlign: true, isLtr });
     setViewMode("commentary");
     setIsFolkloreOpen(false);
-  };
+  }, [filterEkotobas, handleToId, isLtr, setViewMode, setIsFolkloreOpen]);
+
+  const [selectedPanelIndex, setSelectedPanelIndex] = useState(null);
+  const prevNavIndexRef = useRef(navIndex);
+  useEffect(() => {
+    if (prevNavIndexRef.current !== navIndex) {
+      prevNavIndexRef.current = navIndex;
+      setSelectedPanelIndex(null);
+    }
+  }, [navIndex]);
+
+  const handleNavigatePanel = useCallback(
+    (panelIndex) => {
+      const panels = data?.panels;
+      if (!Array.isArray(panels) || !panels[panelIndex]) return;
+      setSelectedPanelIndex(panelIndex);
+      const linkId = findEmakiLinkIdForPanel(emakis, panels[panelIndex]);
+      if (linkId >= 0 && typeof handleToId === "function") {
+        handleToId(linkId, { edgeAlign: true, isLtr });
+      }
+      setViewMode("commentary");
+      setIsFolkloreOpen(false);
+    },
+    [data?.panels, emakis, handleToId, isLtr, setViewMode, setIsFolkloreOpen]
+  );
 
   const prevSectionIndex = activeIndex > 0 ? activeIndex - 1 : null;
   const nextSectionIndex =
@@ -453,12 +477,11 @@ const kobunHtml =
 
   const handleSectionStep = useCallback(
     (delta) => {
-      if (!isLtr) return;
       const target =
         delta < 0 ? prevSectionIndex : delta > 0 ? nextSectionIndex : null;
       if (target != null) handleNavigate(target);
     },
-    [isLtr, prevSectionIndex, nextSectionIndex, handleNavigate]
+    [prevSectionIndex, nextSectionIndex, handleNavigate]
   );
 
   const handleFolkloreSelect = (item) => {
@@ -494,11 +517,10 @@ const kobunHtml =
 
   const sceneThumbSrc =
     current?.chapter && chapterThumbMap.has(current.chapter)
-      ? buildCloudinaryUrl(chapterThumbMap.get(current.chapter), [
-          "w_160",
-          "f_auto",
-          "q_auto:good",
-        ])
+      ? buildCloudflareImageUrl(chapterThumbMap.get(current.chapter), [], {
+          purpose: "display",
+          requestWidth: 800,
+        })
       : null;
 
   const emakiChapterTitle = () => {
@@ -571,6 +593,8 @@ const kobunHtml =
     hasFolklore,
     handleTextMode,
     handleNavigate,
+    selectedPanelIndex,
+    handleNavigatePanel,
     handleSectionStep,
     isLtr,
     handleFolkloreSelect,

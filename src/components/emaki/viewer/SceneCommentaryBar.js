@@ -8,6 +8,8 @@ import FolkloreDetailSheet from "@/components/emaki/folklore/FolkloreDetailSheet
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
+import PortraitCommentaryBar from "@/components/emaki/viewer/PortraitCommentaryBar";
+import { resolveActivePanel } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import GenjiHubLink from "@/components/genji/GenjiHubLink";
 import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import {
@@ -15,7 +17,6 @@ import {
   resolveViewerLayoutMode,
 } from "@/theme/colorMode";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
-import { getMotifDefinition } from "@/utils/motifNetwork";
 import { emakiDisplayTitle, getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 import {
   useCommentaryBarShell,
@@ -24,19 +25,9 @@ import {
 } from "@/components/emaki/commentary/useCommentaryBarShell";
 import { useByobuSpotCommentary } from "@/components/emaki/commentary/useByobuSpotCommentary";
 import { useEmakiSceneCommentary } from "@/components/emaki/commentary/useEmakiSceneCommentary";
-import {
-  ByobuSpotIndexSection,
-  ByobuSpotCategoryLine,
-  ByobuSpotClampText,
-  ByobuSpotPersistentActions,
-  ByobuSpotFooterNav,
-} from "@/components/emaki/commentary/ByobuSpotCommentaryView";
-import {
-  EmakiSectionIndex,
-  EmakiFolkloreListHeader,
-  EmakiModeTabs,
-  EmakiSceneBodyContent,
-} from "@/components/emaki/commentary/EmakiSceneCommentaryView";
+import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
+import { SceneCommentaryBarBodyView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarBodyView";
+import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import {
   faBookOpen,
   faList,
@@ -47,7 +38,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 
 const EmakiEraTimeline = dynamic(
@@ -61,6 +52,7 @@ const SceneCommentaryBar = ({
   isFullscreen = false,
   commentaryFloating = false,
   entryContainerRef,
+  quizFab = null,
   isPlayMode = false,
   onIdlePauseChange,
   onIdleActivity,
@@ -70,6 +62,9 @@ const SceneCommentaryBar = ({
   allSpots = [],
   onSelectSpot,
   isZoomed = false,
+  portraitFooterMeta = null,
+  onOpenMetadataModal = null,
+  onOpenSectionIndexModal = null,
 }) => {
   const { handleToId, orientation } = useContext(AppContext);
   const router = useRouter();
@@ -157,6 +152,26 @@ const SceneCommentaryBar = ({
     };
   }, [shell.closed, isZoomed, shell.setClosed, barWrapRef]);
 
+  const wasZoomedRef = useRef(isZoomed);
+  useEffect(() => {
+    // ズーム開始直後は細部鑑賞を優先し、右下ピルへ収納する
+    if (!wasZoomedRef.current && isZoomed) {
+      shell.setClosed(true);
+    }
+    // ズーム解除時の自動復元は縦画面 or デスクトップ大画面のみ。
+    // スマホ・タブレット横画面は閉じ状態（右下ピル）を維持する。
+    if (wasZoomedRef.current && !isZoomed) {
+      const isLandscapeCompact =
+        orientation === "landscape" &&
+        typeof window !== "undefined" &&
+        window.innerWidth <= 1023;
+      if (!isLandscapeCompact) {
+        shell.setClosed(false);
+      }
+    }
+    wasZoomedRef.current = isZoomed;
+  }, [isZoomed, orientation, shell.setClosed]);
+
   const byobu = useByobuSpotCommentary({
     data,
     allSpots,
@@ -188,6 +203,7 @@ const SceneCommentaryBar = ({
     isLtr,
   });
 
+
   useCommentaryBarMetrics({
     barRef: shell.barRef,
     wrapRef: shell.wrapRef,
@@ -201,6 +217,86 @@ const SceneCommentaryBar = ({
     cardPos: shell.cardPos,
     selectedSpot,
   });
+
+  const hasMultipleSections = byobu.isByobuSpotMode
+    ? allSpots.length > 1
+    : emaki.hasMultipleSections;
+
+  const sectionSwipeRef = useRef(null);
+  const canPanelSwipe =
+    orientation === "portrait" &&
+    !isZoomed &&
+    !byobu.isByobuSpotMode &&
+    emaki.contentTab === "panel" &&
+    Array.isArray(data?.panels) &&
+    data.panels.length > 1;
+
+  const canSectionSwipe =
+    orientation === "portrait" &&
+    !isZoomed &&
+    !byobu.isByobuSpotMode &&
+    (canPanelSwipe || hasMultipleSections);
+
+  const onSectionSwipeStart = useCallback(
+    (e) => {
+      if (!canSectionSwipe || !e.touches?.[0]) return;
+      const t = e.touches[0];
+      sectionSwipeRef.current = {
+        x: t.clientX,
+        y: t.clientY,
+        fired: false,
+      };
+    },
+    [canSectionSwipe]
+  );
+
+  const onSectionSwipeEnd = useCallback(
+    (e) => {
+      const start = sectionSwipeRef.current;
+      sectionSwipeRef.current = null;
+      if (!canSectionSwipe || !start || start.fired) return;
+      const t = e.changedTouches?.[0];
+      if (!t) return;
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (!(Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4)) return;
+      start.fired = true;
+      // RTL: 左→右で次の段 / LTR: 右→左（カルーセル）で次の段
+      const goNext = isLtr ? dx < 0 : dx > 0;
+      if (canPanelSwipe) {
+        const panels = data.panels;
+        const hasExplicit =
+          Number.isInteger(emaki.selectedPanelIndex) &&
+          emaki.selectedPanelIndex >= 0 &&
+          emaki.selectedPanelIndex < panels.length;
+        const activePanel = hasExplicit
+          ? panels[emaki.selectedPanelIndex]
+          : (resolveActivePanel(panels, activeSliceNumber) ?? panels[0]);
+        const cur = hasExplicit
+          ? emaki.selectedPanelIndex
+          : Math.max(0, panels.indexOf(activePanel));
+        const nextIdx = goNext ? cur + 1 : cur - 1;
+        if (nextIdx >= 0 && nextIdx < panels.length) {
+          emaki.handleNavigatePanel?.(nextIdx);
+        }
+        return;
+      }
+      emaki.handleSectionStep(goNext ? 1 : -1);
+    },
+    [
+      canSectionSwipe,
+      canPanelSwipe,
+      isLtr,
+      data?.panels,
+      emaki.selectedPanelIndex,
+      emaki.handleNavigatePanel,
+      emaki.handleSectionStep,
+      activeSliceNumber,
+    ]
+  );
+
+  const isPortraitInlineShell =
+    orientation === "portrait" && !shell.cardFloats;
 
   if (!emaki.current && !byobu.isByobuSpotMode) return null;
 
@@ -248,6 +344,40 @@ const SceneCommentaryBar = ({
     );
   })();
 
+  const panelsForNav =
+    !byobu.isByobuSpotMode &&
+    emaki.contentTab === "panel" &&
+    Array.isArray(data?.panels) &&
+    data.panels.length > 0
+      ? data.panels
+      : null;
+  const sectionPageLabel = (() => {
+    if (panelsForNav) {
+      if (
+        Number.isInteger(emaki.selectedPanelIndex) &&
+        emaki.selectedPanelIndex >= 0 &&
+        emaki.selectedPanelIndex < panelsForNav.length
+      ) {
+        return `${emaki.selectedPanelIndex + 1} / ${panelsForNav.length}`;
+      }
+      const activePanel =
+        resolveActivePanel(panelsForNav, activeSliceNumber) ?? panelsForNav[0];
+      const idx = panelsForNav.indexOf(activePanel);
+      if (idx >= 0) return `${idx + 1} / ${panelsForNav.length}`;
+      return `1 / ${panelsForNav.length}`;
+    }
+    if (
+      !byobu.isByobuSpotMode &&
+      Array.isArray(emaki.indexRows) &&
+      emaki.indexRows.length > 1 &&
+      Number.isInteger(emaki.activeIndex) &&
+      emaki.activeIndex >= 0
+    ) {
+      return `${emaki.activeIndex + 1} / ${emaki.indexRows.length}`;
+    }
+    return null;
+  })();
+
   const baseShareTitle =
     locale === "en"
       ? emakiDisplayTitle(data, locale)
@@ -263,24 +393,34 @@ const SceneCommentaryBar = ({
   );
 
   if (shell.closed) {
-    const defaultShow =
-      locale === "en" ? "Show commentary" : "解説を表示";
-    let showLabel = t("viewer.showCommentary", {
-      defaultValue: defaultShow,
+    const compactDefault = locale === "en" ? "Commentary" : "解説";
+    let showLabel = t("viewer.showCommentaryCompact", {
+      defaultValue: compactDefault,
     });
     const spot = byobu.activeByobuSpot;
     if (byobu.isByobuSpotMode && spot) {
       const name = getLocalizedSpotName(spot, locale);
+      // 全画面・ズーム中は1行ピルを維持するため短いラベルを優先
       showLabel =
-        locale === "ja" ? `${name}の解説` : `Show: ${name}`;
+        shell.cardFloats
+          ? compactDefault
+          : locale === "ja"
+            ? `${name}の解説`
+            : `Show: ${name}`;
     }
     return (
       <div
         ref={shell.barRef}
         className={`${styles.reopenBar} ${isLtr ? styles.ltr : ""}`}
+        data-commentary-bar="true"
         data-orientation={orientation}
         data-fullscreen={shell.cardFloats ? "true" : "false"}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
       >
+        {quizFab}
         <button
           type="button"
           className={styles.reopenBtn}
@@ -303,31 +443,6 @@ const SceneCommentaryBar = ({
     ? byobu.spotDisplay
     : emaki.emakiSpotDisplay;
 
-  const plainBody =
-    emaki.activeMode === "desc"
-      ? emaki.chapterTexts.desc
-      : emaki.activeMode === "gendaibun"
-        ? emaki.chapterTexts.gendaibun
-        : emaki.activeMode === "tansaku" || emaki.activeMode === "sou"
-          ? (emaki.tansakuData?.summary || "").replace(/<[^>]+>/g, "").trim()
-          : emaki.chapterTexts.kobun;
-  const hasBody = byobu.isByobuSpotMode
-    ? byobu.activeByobuSpot
-      ? Boolean(spotDisplay?.spotBody)
-      : true
-    : emaki.activeMode === "tansaku" || emaki.activeMode === "sou"
-      ? Boolean(
-          emaki.tansakuData &&
-            (emaki.tansakuData.prompt ||
-              (Array.isArray(emaki.tansakuData.motifs) &&
-                emaki.tansakuData.motifs.length > 0) ||
-              emaki.tansakuData.motif ||
-              emaki.tansakuData.summary)
-        )
-      : plainBody.length > 0;
-  const splitAt =
-    locale === "en" ? plainBody.search(/\.\s/) : plainBody.indexOf("。");
-  const hasRest = hasBody && splitAt >= 0 && splitAt < plainBody.length - 1;
   const showModeTabs =
     !byobu.isByobuSpotMode && emaki.availableModes.length >= 1;
 
@@ -339,7 +454,9 @@ const SceneCommentaryBar = ({
   });
   const readMoreLabel = locale === "en" ? "More ▾" : "もっと見る";
 
+  const isPortraitInline = isPortraitInlineShell;
   const toggleExpanded = () => {
+    if (isPortraitInline) return;
     const next = !shell.expanded;
     if (next) {
       gtag.event("scene_modal_open", {
@@ -397,9 +514,50 @@ const SceneCommentaryBar = ({
           defaultValue: folkloreDefault.plain,
         });
 
-  const hasMultipleSections = byobu.isByobuSpotMode
-    ? allSpots.length > 1
-    : emaki.hasMultipleSections;
+  if (isPortraitInline && !(isFullscreen || isZoomed)) {
+    return (
+      <PortraitCommentaryBar
+        data={data}
+        navIndex={navIndex}
+        locale={locale}
+        t={t}
+        isLtr={isLtr}
+        orientation={orientation}
+        shell={shell}
+        emaki={emaki}
+        byobu={byobu}
+        viewerThemeStyle={viewerThemeStyle}
+        viewerLayout={viewerLayout}
+        chapterTitle={chapterTitle}
+        sectionPageLabel={sectionPageLabel}
+        hasMultipleSections={hasMultipleSections}
+        showFolkloreList={showFolkloreList}
+        showModeTabs={showModeTabs}
+        folkloreToggleLabel={folkloreToggleLabel}
+        readMoreLabel={readMoreLabel}
+        activeSliceNumber={activeSliceNumber}
+        title={title}
+        titleen={titleen}
+        allSpots={allSpots}
+        selectedSpot={selectedSpot}
+        onClearSelectedSpot={onClearSelectedSpot}
+        onSelectSpotFromCommentary={onSelectSpotFromCommentary}
+        onIdleActivity={onIdleActivity}
+        isPlayMode={isPlayMode}
+        setIsFolkloreOpen={setIsFolkloreOpen}
+        isFolkloreOpen={isFolkloreOpen}
+        portraitFooterMeta={portraitFooterMeta}
+        onOpenMetadataModal={onOpenMetadataModal}
+        onOpenSectionIndexModal={onOpenSectionIndexModal}
+        onSectionSwipeStart={onSectionSwipeStart}
+        onSectionSwipeEnd={onSectionSwipeEnd}
+        onSectionSwipeCancel={() => {
+          sectionSwipeRef.current = null;
+        }}
+        folkloreChrome={folkloreChrome}
+      />
+    );
+  }
 
   return (
     <div
@@ -407,6 +565,7 @@ const SceneCommentaryBar = ({
       className={`${styles.wrap} ${shell.isCardDragging ? styles.dragging : ""} ${
         isLtr ? styles.ltr : ""
       }`}
+      data-commentary-bar="true"
       data-viewer-mode={viewerLayout.viewerMode}
       data-layout-placement={viewerLayout.layoutPlacement}
       data-fullscreen={shell.cardFloats ? "true" : "false"}
@@ -419,6 +578,13 @@ const SceneCommentaryBar = ({
           : null),
       }}
       onDoubleClick={shell.onCardDoubleClick}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchStart={onSectionSwipeStart}
+      onTouchEnd={onSectionSwipeEnd}
+      onTouchCancel={() => {
+        sectionSwipeRef.current = null;
+      }}
+      onTouchMove={(e) => e.stopPropagation()}
     >
       <div
         ref={shell.barRef}
@@ -429,6 +595,24 @@ const SceneCommentaryBar = ({
         data-text-mode={emaki.activeMode}
         data-content-tab={emaki.contentTab}
       >
+        {shell.cardFloats ? (
+          <button
+            type="button"
+            className={styles.floatCloseBtn}
+            onClick={() => {
+              shell.setViewMode("commentary");
+              shell.setClosed(true);
+            }}
+            aria-label={t("viewer.closeCommentaryBar", {
+              defaultValue:
+                locale === "en"
+                  ? "Close commentary bar"
+                  : "解説バーを閉じる",
+            })}
+          >
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+        ) : null}
         <div
           className={styles.header}
           onPointerDown={shell.onCardPointerDown}
@@ -453,7 +637,8 @@ const SceneCommentaryBar = ({
                 {chapterTitle}
               </span>
             </button>
-            {emaki.isGenji && emaki.current?.genji_chapter ? (
+
+            {orientation !== "portrait" && emaki.isGenji && emaki.current?.genji_chapter ? (
               <GenjiHubLink
                 genjieslug={
                   connectGenjiChapters(emaki.current.genji_chapter, "path") ||
@@ -463,7 +648,7 @@ const SceneCommentaryBar = ({
                 linkClassName={styles.genjiGuidePill}
               />
             ) : null}
-            {emaki.isKusouzu ? (
+            {orientation !== "portrait" && emaki.isKusouzu ? (
               <KusouzuHubLink
                 variant="icon"
                 linkClassName={styles.genjiGuidePill}
@@ -493,289 +678,57 @@ const SceneCommentaryBar = ({
                   variant="bar"
                 />
               ) : null}
-              {(() => {
-                let currentShareTitle = baseShareTitle;
-                if (byobu.isByobuSpotMode && spotDisplay?.spotTitle) {
-                  currentShareTitle = spotDisplay.spotTitle;
-                } else if (
-                  (emaki.activeMode === "tansaku" || emaki.activeMode === "sou") &&
-                  emaki.tansakuData
-                ) {
-                  const activeMotif = getMotifDefinition(emaki.selectedMotifId);
-                  let prompt = null;
-                  const isEn = router.locale === "en";
-                  if (
-                    isEn &&
-                    emaki.souData?.promptsEn &&
-                    emaki.selectedMotifId &&
-                    emaki.souData.promptsEn[emaki.selectedMotifId]
-                  ) {
-                    prompt = String(
-                      emaki.souData.promptsEn[emaki.selectedMotifId]
-                    ).replace(/[\s\.…・]+$/, "");
-                  } else if (
-                    !isEn &&
-                    emaki.souData?.prompts &&
-                    emaki.selectedMotifId &&
-                    emaki.souData.prompts[emaki.selectedMotifId]
-                  ) {
-                    prompt = String(
-                      emaki.souData.prompts[emaki.selectedMotifId]
-                    ).replace(/[\s\.…・]+$/, "");
-                  } else if (activeMotif) {
-                    const motifPrompt = isEn
-                      ? activeMotif.promptEn || activeMotif.prompt
-                      : activeMotif.prompt;
-                    if (motifPrompt) {
-                      prompt = String(motifPrompt).replace(/[\s\.…・]+$/, "");
-                    }
-                  } else if (emaki.souData) {
-                    const scenePrompt = isEn
-                      ? emaki.souData.promptEn || emaki.souData.prompt
-                      : emaki.souData.prompt;
-                    if (scenePrompt) {
-                      prompt = String(scenePrompt).replace(/[\s\.…・]+$/, "");
-                    }
-                  } else if (activeMotif) {
-                    const label = isEn
-                      ? activeMotif.labelEn || activeMotif.label
-                      : activeMotif.label;
-                    if (label) {
-                      prompt = isEn
-                        ? `What was the artist's intent behind the depiction of "${label}"?`
-                        : `「${label}」の描写から読み解く、絵師の意図とは？`;
-                    }
+              {orientation !== "portrait" ? (
+                <ShareButtons
+                  variant="share"
+                  navIndex={
+                    byobu.isByobuSpotMode
+                      ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
+                      : navIndex
                   }
-                  const tag = activeMotif?.label ? `#${activeMotif.label}` : "";
-                  const sceneName = emaki.current?.title
-                    ? `【${emaki.current.title}】`
-                    : "";
-                  if (prompt) {
-                    currentShareTitle =
-                      `💡 ${prompt}${tag ? ` ── ${tag}` : ""}\n${sceneName} ${baseShareTitle}`.trim();
-                  } else if (tag) {
-                    currentShareTitle =
-                      `${tag}\n${sceneName} ${baseShareTitle}`.trim();
+                  emakiId={titleen}
+                  openPolaroidModal={openPolaroidModal}
+                  shareTitle={resolveCommentaryShareTitle({
+                    baseShareTitle,
+                    byobu,
+                    spotDisplay,
+                    emaki,
+                    locale,
+                  })}
+                  spotId={
+                    byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
+                      ? String(byobu.activeByobuSpot.id)
+                      : undefined
                   }
-                }
-                return (
-                  <ShareButtons
-                    variant="share"
-                    navIndex={
-                      byobu.isByobuSpotMode
-                        ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
-                        : navIndex
-                    }
-                    emakiId={titleen}
-                    openPolaroidModal={openPolaroidModal}
-                    shareTitle={currentShareTitle}
-                    spotId={
-                      byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
-                        ? String(byobu.activeByobuSpot.id)
-                        : undefined
-                    }
-                  />
-                );
-              })()}
+                />
+              ) : null}
             </div>
           </div>
-          {shell.viewMode === "index" ? (
-            byobu.isByobuSpotMode ? (
-              <ByobuSpotIndexSection
-                viewMode={shell.viewMode}
-                isByobuSpotMode={byobu.isByobuSpotMode}
-                spotActiveIndex={byobu.spotActiveIndex}
-                spotIndexRows={byobu.spotIndexRows}
-                handleNavigateSpot={byobu.handleNavigateSpot}
-                t={t}
-              />
-            ) : (
-              <EmakiSectionIndex
-                viewMode={shell.viewMode}
-                isByobuSpotMode={byobu.isByobuSpotMode}
-                activeIndex={emaki.activeIndex}
-                indexRows={emaki.indexRows}
-                handleNavigate={emaki.handleNavigate}
-                onSectionStep={emaki.handleSectionStep}
-                isLtr={isLtr}
-                t={t}
-              />
-            )
-          ) : showFolkloreList ? (
-            <EmakiFolkloreListHeader
-              showFolkloreList={showFolkloreList}
-              showModeTabs={showModeTabs}
-              availableModes={emaki.availableModes}
-              handleTextMode={emaki.handleTextMode}
-              t={t}
-              chapterFolkloreItems={emaki.chapterFolkloreItems}
-              sceneThumbSrc={emaki.sceneThumbSrc}
-              handleFolkloreSelect={emaki.handleFolkloreSelect}
-              onIdleActivity={onIdleActivity}
-              folkloreToggleLabel={folkloreToggleLabel}
-            />
-          ) : (
-            <>
-              {byobu.isByobuSpotMode && byobu.activeByobuSpot ? (
-                <ByobuSpotCategoryLine
-                  isByobuSpotMode={byobu.isByobuSpotMode}
-                  activeByobuSpot={byobu.activeByobuSpot}
-                  categoryLabel={spotDisplay?.categoryLabel}
-                />
-              ) : (
-                <EmakiModeTabs
-                showModeTabs={showModeTabs}
-                isByobuSpotMode={byobu.isByobuSpotMode}
-                availableModes={emaki.availableModes}
-                contentTab={emaki.contentTab}
-                activeMode={emaki.activeMode}
-                locale={locale}
-                t={t}
-                handleTextMode={emaki.handleTextMode}
-                selectedSpot={selectedSpot}
-                spotDisplay={emaki.emakiSpotDisplay}
-                setIsFolkloreOpen={setIsFolkloreOpen}
-                setViewMode={shell.setViewMode}
-                setContentTab={emaki.setContentTab}
-                onClearSelectedSpot={onClearSelectedSpot}
-                panels={data?.panels}
-              />
-              )}
-              {byobu.isByobuSpotMode ? (
-                <>
-                  <button
-                    type="button"
-                    className={styles.body}
-                    onClick={toggleExpanded}
-                    aria-expanded={shell.expanded}
-                    aria-label={
-                      shell.expanded
-                        ? t("viewer.closeDetails")
-                        : t("viewer.seeDetailsOfSection")
-                    }
-                  >
-                    <span className={styles.bodyText}>
-                      <ByobuSpotClampText
-                        isByobuSpotMode={byobu.isByobuSpotMode}
-                        activeByobuSpot={byobu.activeByobuSpot}
-                        locale={locale}
-                        spotDisplay={byobu.spotDisplay}
-                      />
-                    </span>
-                  </button>
-                  <div
-                    style={{
-                      padding: "0 14px 6px",
-                      width: "100%",
-                      flex: "0 0 auto",
-                    }}
-                    onClick={(e) => e.stopPropagation()}
-                    onKeyDown={(e) => e.stopPropagation()}
-                  >
-                    <ByobuSpotPersistentActions
-                      isByobuSpotMode={byobu.isByobuSpotMode}
-                      activeByobuSpot={byobu.activeByobuSpot}
-                      locale={locale}
-                      allSpots={allSpots}
-                      onSelectSpot={onSelectSpotFromCommentary}
-                      spotDisplay={byobu.spotDisplay}
-                      crossEditionLinks={byobu.crossEditionLinks}
-                      hubComparisonLink={byobu.hubComparisonLink}
-                      titleen={titleen}
-                    />
-                  </div>
-                </>
-              ) : (() => {
-                const isPanelTab = emaki.contentTab === "panel";
-                const bodyCommon = {
-                  className: styles.body,
-                  onClick: toggleExpanded,
-                  "aria-expanded": shell.expanded,
-                  "aria-label": shell.expanded
-                    ? t("viewer.closeDetails")
-                    : t("viewer.seeDetailsOfSection"),
-                };
-                const textWrapClass = isPanelTab
-                  ? styles.bodyTextPanelRoot
-                  : `${styles.bodyText} ${
-                      emaki.activeMode === "kobun" &&
-                      emaki.contentTab === "scene"
-                        ? styles.bodyTextClassical
-                        : ""
-                    }`;
-                const bodyInner = (
-                  <span className={textWrapClass}>
-                    {(emaki.contentTab === "spot" && selectedSpot) &&
-                    spotDisplay ? (
-                      <EmakiSceneBodyContent
-                        isByobuSpotMode={false}
-                        contentTab={emaki.contentTab}
-                        selectedSpot={selectedSpot}
-                        spotDisplay={emaki.emakiSpotDisplay}
-                        activeMode={emaki.activeMode}
-                        tansakuData={emaki.tansakuData}
-                        titleen={titleen}
-                        filterEkotobas={emaki.filterEkotobas}
-                        handleNavigate={emaki.handleNavigate}
-                        setSelectedMotifId={emaki.setSelectedMotifId}
-                        relatedScenes={emaki.relatedScenes}
-                        selectedMotifId={emaki.selectedMotifId}
-                        souData={emaki.souData}
-                        chapterTexts={emaki.chapterTexts}
-                        expanded={shell.expanded}
-                        locale={locale}
-                        readMoreLabel={readMoreLabel}
-                        panels={data?.panels}
-                        activeSliceNumber={activeSliceNumber}
-                      />
-                    ) : (
-                      <EmakiSceneBodyContent
-                        isByobuSpotMode={false}
-                        contentTab={emaki.contentTab}
-                        selectedSpot={selectedSpot}
-                        spotDisplay={emaki.emakiSpotDisplay}
-                        activeMode={emaki.activeMode}
-                        tansakuData={emaki.tansakuData}
-                        titleen={titleen}
-                        filterEkotobas={emaki.filterEkotobas}
-                        handleNavigate={emaki.handleNavigate}
-                        setSelectedMotifId={emaki.setSelectedMotifId}
-                        relatedScenes={emaki.relatedScenes}
-                        selectedMotifId={emaki.selectedMotifId}
-                        souData={emaki.souData}
-                        chapterTexts={emaki.chapterTexts}
-                        expanded={shell.expanded}
-                        locale={locale}
-                        readMoreLabel={readMoreLabel}
-                        panels={data?.panels}
-                        activeSliceNumber={activeSliceNumber}
-                      />
-                    )}
-                  </span>
-                );
-                return isPanelTab ? (
-                  <div
-                    {...bodyCommon}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggleExpanded();
-                      }
-                    }}
-                  >
-                    {bodyInner}
-                  </div>
-                ) : (
-                  <button type="button" {...bodyCommon}>
-                    {bodyInner}
-                  </button>
-                );
-              })()}
-            </>
-          )}
+          <SceneCommentaryBarBodyView
+            shell={shell}
+            byobu={byobu}
+            emaki={emaki}
+            allSpots={allSpots}
+            t={t}
+            isLtr={isLtr}
+            showFolkloreList={showFolkloreList}
+            showModeTabs={showModeTabs}
+            folkloreToggleLabel={folkloreToggleLabel}
+            onIdleActivity={onIdleActivity}
+            selectedSpot={selectedSpot}
+            spotDisplay={spotDisplay}
+            locale={locale}
+            onClearSelectedSpot={onClearSelectedSpot}
+            setIsFolkloreOpen={setIsFolkloreOpen}
+            data={data}
+            toggleExpanded={toggleExpanded}
+            onSelectSpotFromCommentary={onSelectSpotFromCommentary}
+            titleen={titleen}
+            readMoreLabel={readMoreLabel}
+            activeSliceNumber={activeSliceNumber}
+          />
           <div className={styles.utilityActions}>
+            {quizFab}
             <ByobuSpotFooterNav
               isByobuSpotMode={byobu.isByobuSpotMode}
               activeByobuSpot={byobu.activeByobuSpot}

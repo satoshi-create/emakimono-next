@@ -7,6 +7,7 @@ const CommentarySectionIndex = ({
   onNavigate,
   onSectionStep,
   isLtr = false,
+  variant = "inline",
   t,
 }) => {
   const activeItemRef = useRef(null);
@@ -32,7 +33,7 @@ const CommentarySectionIndex = ({
 
   return (
     <nav
-      className={`${styles.sectionIndex} ${isLtr ? styles.ltr : ""}`}
+      className={`${styles.sectionIndex} ${isLtr ? styles.ltr : ""} ${variant === "modal" ? styles.modalSectionIndex : ""}`}
       aria-label={t("viewer.sectionList")}
       onKeyDown={onKeyDown}
     >

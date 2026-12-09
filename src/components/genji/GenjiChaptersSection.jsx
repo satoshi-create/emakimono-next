@@ -7,6 +7,7 @@ import Title from "@/components/ui/Title";
 import styles from "@/styles/GenjiHub.module.css";
 import { pureImageUrl } from "@/utils/buildGenjiHubData";
 import { getLocalizedField, isJa } from "@/utils/emakiDisplayTitle";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 
 const filterBtnBase = {
   fontFamily: "var(--font-ui)",
@@ -109,6 +110,7 @@ export default function GenjiChaptersSection({ chapters = [] }) {
                           alt={displayTitle}
                           layout="fill"
                           sizes="(max-width: 768px) 100vw, 25vw"
+                          unoptimized={isCloudflareDeliveredUrl(thumbSrc)}
                         />
                       </span>
                     )}

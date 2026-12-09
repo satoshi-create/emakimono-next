@@ -7,6 +7,10 @@ const HelpModal = dynamic(
   () => import("@/components/emaki/viewer/HelpModal"),
   { ssr: false }
 );
+const QuizFab = dynamic(
+  () => import("@/components/emaki/quiz/QuizFab"),
+  { ssr: false }
+);
 const QuizModal = dynamic(
   () => import("@/components/emaki/quiz/QuizModal"),
   { ssr: false }
@@ -41,6 +45,11 @@ export function EmakiViewerOverlays({
   polaroidInitialPan,
   polaroidModalKey,
   handleClosePolaroidModal,
+  canShowQuizChrome,
+  openQuizUi,
+  isUIVisible,
+  isZoomed = false,
+  fabMode,
   activeQuiz,
   quizSession,
   quizUi,
@@ -85,6 +94,15 @@ export function EmakiViewerOverlays({
           onClose={handleClosePolaroidModal}
           title={data?.title}
           titleen={data?.titleen}
+        />
+      )}
+      {canShowQuizChrome && (
+        <QuizFab
+          onOpen={openQuizUi}
+          isUIVisible={isUIVisible}
+          isZoomed={isZoomed}
+          mode={fabMode}
+          variant="float"
         />
       )}
       {scroll && activeQuiz && quizSession && quizUi === "open" && (

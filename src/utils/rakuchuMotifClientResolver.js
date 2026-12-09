@@ -2,7 +2,7 @@ import funakiScroll from "@/data/scroll-metadata/scrolls/rakuchu_rakugai_funaki.
 import fukuokaScroll from "@/data/scroll-metadata/scrolls/rakuchu_rakugai_fukuoka.json";
 import metScroll from "@/data/scroll-metadata/scrolls/rakuchu_rakugai_met.json";
 import { RAKUCHU_SPOT_MASTERS } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 export const BYOBU_SPOT_LIKE_INDEX_OFFSET = 1000;
 
@@ -47,7 +47,7 @@ function toMotifImageUrl(image) {
   ) {
     return image;
   }
-  return buildCloudinaryUrl(image);
+  return buildCloudflareImageUrl(image);
 }
 
 /**

@@ -14,6 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import emakisData from "@/data/scroll-metadata";
 import { resolveRotatingThumb } from "@/data/thumbRotationConfig";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { useContext, useMemo } from "react";
@@ -141,32 +142,7 @@ const SingleCardA = ({
         </h4>
       )}
       <div className={styles.card} style={{ position: "relative" }}>
-        {process.env.NODE_ENV === "development" && titleen ? (
-          <button
-            type="button"
-            aria-label="開発: 作品削除"
-            onClick={handleDevDeleteScroll}
-            style={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-              zIndex: 20,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 32,
-              height: 32,
-              padding: 0,
-              border: "1px solid rgba(185, 28, 28, 0.5)",
-              borderRadius: 6,
-              backgroundColor: "rgba(220, 38, 38, 0.9)",
-              color: "#fff",
-              cursor: "pointer",
-            }}
-          >
-            <FontAwesomeIcon icon={faTrash} style={{ fontSize: 14 }} />
-          </button>
-        ) : null}
+        {/* TEMP_HIDE_DEV_DELETE: card delete button */}
         <div className={styles.single} style={{ position: "relative" }}>
           <Link href={viewerHref}>
             <a className={styles.singleLink}>
@@ -180,6 +156,9 @@ const SingleCardA = ({
                 loading="lazy"
                 placeholder="blur"
                 blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkmF/vAwADMQFs4YXxygAAAABJRU5ErkJggg=="
+                unoptimized={isCloudflareDeliveredUrl(
+                  resolvedThumbInfo.thumb || thumb
+                )}
               />
             </a>
           </Link>

@@ -97,12 +97,7 @@ export default function useEmakiViewportState({
       if (Date.now() < suppressClickUntilRef.current) return;
       setOepnSidebar(false);
     },
-    onDoubleClick: (e) => {
-      if (e.target.closest("button, a, [role='button']")) return;
-      if (Date.now() < suppressClickUntilRef.current) return;
-      if (Date.now() - touchDoubleTapAtRef.current < 600) return;
-      handleFullScreen("landscape");
-    },
+
     onTouchStart: (e) => {
       handleRailTouchStart(e);
       if (isPlayMode) {

@@ -58,9 +58,9 @@ export const MANUAL_IMAGE_LOOKAHEAD = 2;
 export const MANUAL_IMAGE_LOOKAHEAD_CONSTRAINED = 1;
 
 /**
- * 通常絵巻の Cloudinary 要求幅上限（px）。
- * 教室 desktop / 高 DPR / フルスクリーンで next/image が 2560–3840 を選んでも
- * 転送をここでキャップする。屏風（byobu）は対象外。
+ * 通常絵巻の next/image 要求幅上限（px）。
+ * Cloudflare 側では 800 / 1600 バケツへ丸める前段のキャップ。
+ * 屏風（byobu）は対象外。
  */
 export const EMAKI_IMAGE_MAX_WIDTH = 2048;
 

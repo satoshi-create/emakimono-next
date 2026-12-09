@@ -1,16 +1,15 @@
 import EmakiConteiner from "@/components/emaki/layout/EmakiConteiner";
 import EmakiMetadataSection from "@/components/emaki/layout/EmakiMetadataSection";
+import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySectionIndex";
 import ViewerDiscoveryRail from "@/components/discovery/ViewerDiscoveryRail";
 import CustomTagCloud from "@/components/keyword/CustomTagCloud";
-import Footer from "@/components/layout/Footer";
 import { AppContext } from "@/context/AppContext";
-import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
 import styles from "@/styles/EmakiPortraitContent.module.css";
+import barStyles from "@/styles/PortraitCommentaryBar.module.css";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { isChojuGigaScroll } from "@/utils/buildChojuGigaHubData";
 import { isHyakkiClusterScroll } from "@/utils/buildHyakkiHubData";
-import { isByobuScroll } from "@/utils/isByobuScroll";
 import {
   emakiDisplayTitle,
   getLocalizedField,
@@ -20,15 +19,13 @@ import {
   keywordItem,
   useLocaleData,
 } from "@/utils/func";
-import { faEye, faHeart, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faTrophy, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import parse from "html-react-parser";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useContext, useMemo } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "next-i18next";
-import { getScrollCompositionForm } from "@/data/rakuchu-rakugai/rakuchuMotifMaster";
-import { RAKUCHU_RAKUGAI_HUB_PATH } from "@/libs/constants/links";
 
 const EmakiPortraitContent = ({
   data,
@@ -38,9 +35,12 @@ const EmakiPortraitContent = ({
   navIndex,
   articleRef,
   viewerFullscreen = false,
+  onZoomChange = null,
 }) => {
   const { rankingData } = useContext(AppContext);
-  const { totalCount } = useSceneLikeCounts();
+  const [isMetaModalOpen, setIsMetaModalOpen] = useState(false);
+  const [metaModalTab, setMetaModalTab] = useState("info");
+  const [sectionIndexModal, setSectionIndexModal] = useState(null);
 
   const router = useRouter();
   const locale = localeProp ?? router.locale;
@@ -60,7 +60,6 @@ const EmakiPortraitContent = ({
     titleen,
   } = data;
 
-  // ランキング順位・閲覧数を検索
   const rankInfo = useMemo(() => {
     const index = rankingData.findIndex((item) => item.titleen === titleen);
     if (index < 0) return null;
@@ -105,13 +104,55 @@ const EmakiPortraitContent = ({
   const isKusouzu = isKusouzuScroll(data);
   const isChojuGiga = isChojuGigaScroll(data);
   const isHyakki = isHyakkiClusterScroll(data);
-  // 屏風（舟木本 等）は縦持ちでスライス幅が極小（約116px）になり、拡大時の
-  // ラスタ解像度が不足する。高さにフロア（480px）を設けて初期レイアウト寸法を
-  // 底上げする。buildSceneShellStyle 側の section 幅計算と必ず同値に保つこと。
-  const isByobu = isByobuScroll(data);
+
+  const portraitFooterMeta = useMemo(() => {
+    const displayTitle = `${emakiDisplayTitle(data, locale)}${
+      locale === "ja" && edition ? ` ${edition}` : ""
+    }`;
+    const authorLabel = author ? getLocalizedField(scrollMeta, "author", locale) : "";
+    return {
+      titleNode: (
+        <div className={barStyles.portraitMetaTitleRow}>
+          <span className={barStyles.portraitMetaTitle} title={displayTitle}>
+            {displayTitle}
+          </span>
+        </div>
+      ),
+      subNode: (
+        <div className={barStyles.portraitMetaSubRow}>
+          {rankInfo && (
+            <Link href="/type/emaki?sort=views">
+              <a className={barStyles.portraitMetaRank}>
+                <FontAwesomeIcon icon={faTrophy} aria-hidden />
+                <span>
+                  {locale === "en" ? `#${rankInfo.rank}` : `${rankInfo.rank}位`}
+                </span>
+                <span className={barStyles.portraitMetaDivider}>|</span>
+                <FontAwesomeIcon icon={faEye} aria-hidden />
+                <span>{Number(rankInfo.pageView).toLocaleString()}</span>
+              </a>
+            </Link>
+          )}
+          {author && (
+            <Link href={`/author/${authoren}`}>
+              <a className={barStyles.portraitMetaAuthor} title={authorLabel}>
+                {authorLabel}
+              </a>
+            </Link>
+          )}
+        </div>
+      ),
+    };
+  }, [data, scrollMeta, locale, edition, rankInfo, author, authoren]);
+
+  // 作品遷移時はメタ／目次モーダルを必ず閉じる（背後遷移で開いたまま残さない）
+  useEffect(() => {
+    setIsMetaModalOpen(false);
+    setSectionIndexModal(null);
+  }, [router.asPath, data?.titleen]);
 
   return (
-    <>
+    <div className={styles.portraitViewportShell}>
       <EmakiConteiner
         key={data.id}
         data={{ ...data }}
@@ -119,11 +160,7 @@ const EmakiPortraitContent = ({
         selectedRef={selectedRef}
         navIndex={navIndex}
         articleRef={articleRef}
-        height={
-          viewerFullscreen
-            ? "var(--vh-100)"
-            : "var(--vh-45)"
-        }
+        height={viewerFullscreen ? "var(--vh-100)" : "var(--vh-45)"}
         editionLinks={[
           ...editionLinks,
           ...(isKusouzu ? LinksToKusouzu : []),
@@ -132,108 +169,272 @@ const EmakiPortraitContent = ({
         showKusouzuHubLink={isKusouzu}
         showChojuGigaHubLink={isChojuGiga}
         showHyakkiHubLink={isHyakki}
+        portraitFooterMeta={portraitFooterMeta}
+        onZoomChange={onZoomChange}
+        onOpenMetadataModal={() => {
+          setMetaModalTab("info");
+          setSectionIndexModal(null);
+          setIsMetaModalOpen(true);
+        }}
+        onOpenSectionIndexModal={(payload) => {
+          setIsMetaModalOpen(false);
+          setSectionIndexModal(payload);
+        }}
       />
-      {!viewerFullscreen && (
-      <div className={`${styles.wrapper} section-grid`}>
-        <div className={styles.container}>
-          <div className={styles.metadataA}>
-            <div className={styles.titleRow}>
-              <div className={styles.titleLeading}>
-                <h3 className={styles.title}>
-                  {emakiDisplayTitle(data, locale)}{" "}
-                  {locale === "ja" && edition}
-                </h3>
-                {totalCount > 0 && (
-                  <span
-                    className={styles.totalLikesBadge}
-                    aria-label={t("ui.totalLikes")}
-                    title={t("ui.totalLikes")}
-                  >
-                    <FontAwesomeIcon icon={faHeart} aria-hidden />
-                    {totalCount.toLocaleString()}
-                  </span>
-                )}
-                {rankInfo && (
-                  <Link href="/type/emaki?sort=views">
-                    <a className={styles.rankTag}>
-                      <FontAwesomeIcon
-                        icon={faTrophy}
-                        className={styles.rankIcon}
-                      />
-                      {locale === "en"
-                        ? `#${rankInfo.rank}`
-                        : `${rankInfo.rank}位`}
-                      <span className={styles.rankDivider}>|</span>
-                      <FontAwesomeIcon
-                        icon={faEye}
-                        className={styles.rankViewIcon}
-                      />
-                      {Number(rankInfo.pageView).toLocaleString()}
-                    </a>
-                  </Link>
-                )}
-                {getScrollCompositionForm(data?.titleen) && (
-                  <Link
-                    href={`${RAKUCHU_RAKUGAI_HUB_PATH}?form=${getScrollCompositionForm(data?.titleen).formId}#composition`}
-                  >
-                    <a
-                      className={styles.compositionBadge}
-                      title={
-                        locale === "en"
-                          ? "View Rakuchū-rakugai-zu composition & motifs"
-                          : "洛中洛外図の構図形式と主要モチーフを見る"
-                      }
-                    >
-                      <span>
-                        {locale === "en"
-                          ? getScrollCompositionForm(data?.titleen).badgeEn
-                          : getScrollCompositionForm(data?.titleen).badgeJa}
-                      </span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </Link>
-                )}
-              </div>
+      {!viewerFullscreen && isMetaModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={emakiDisplayTitle(data, locale)}
+          onClick={() => setIsMetaModalOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1200,
+            background: "rgba(15, 23, 42, 0.55)",
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%",
+              maxWidth: "680px",
+              maxHeight: "84vh",
+              background: "#ffffff",
+              borderTopLeftRadius: "16px",
+              borderTopRightRadius: "16px",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+              boxShadow: "0 -8px 30px rgba(0, 0, 0, 0.22)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                padding: "14px 16px 10px",
+                borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
+                flexShrink: 0,
+              }}
+            >
+              <strong
+                style={{
+                  fontSize: "0.95rem",
+                  lineHeight: 1.35,
+                  color: "#0f172a",
+                  minWidth: 0,
+                }}
+              >
+                {emakiDisplayTitle(data, locale)}
+                {locale === "ja" && edition ? ` ${edition}` : ""}
+              </strong>
+              <button
+                type="button"
+                onClick={() => setIsMetaModalOpen(false)}
+                aria-label={t("ui.close", { defaultValue: "Close" })}
+                style={{
+                  border: "none",
+                  background: "#f1f5f9",
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "999px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  color: "#334155",
+                  flexShrink: 0,
+                }}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
             </div>
-            {author && (
-              <Link href={`/author/${authoren}`}>
-                <a className={styles.authorLink}>
-                  <h4 className={styles.author}>
-                    {getLocalizedField(scrollMeta, "author", locale)}
-                  </h4>
-                </a>
-              </Link>
-            )}
-          </div>
-
-          <EmakiMetadataSection
-            data={scrollMeta}
-            emaki={scrollMeta}
-            locale={locale}
-            styles={styles}
-            descContent={parse(locale === "ja" ? descJa : getLocalizedField(scrollMeta, "desc", locale) || descEn || descJa)}
-            tagCloud={
-              keyword && (
-                <div className={styles.tagCloud}>
-                  <CustomTagCloud
-                    tags={filterdKeywords(keyword, allKeywords)}
-                    emakiPage={true}
-                    compact
+            <div
+              role="tablist"
+              aria-label={locale === "ja" ? "詳細情報タブ" : "Work details tabs"}
+              style={{
+                display: "flex",
+                borderBottom: "1px solid #e2e8f0",
+                background: "#f8fafc",
+                padding: "0 16px",
+                gap: "8px",
+                flexShrink: 0,
+              }}
+            >
+              {[
+                {
+                  id: "info",
+                  label: locale === "ja" ? "作品情報" : "Work Info",
+                },
+                {
+                  id: "related",
+                  label: locale === "ja" ? "関連・次に見る" : "Related & Next",
+                },
+              ].map((tab) => {
+                const active = metaModalTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setMetaModalTab(tab.id)}
+                    style={{
+                      flex: 1,
+                      padding: "10px 8px",
+                      border: "none",
+                      borderBottom: active
+                        ? "2px solid #0f172a"
+                        : "2px solid transparent",
+                      background: "transparent",
+                      fontWeight: active ? 700 : 500,
+                      fontSize: "0.85rem",
+                      color: active ? "#0f172a" : "#64748b",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              style={{
+                padding: "14px 16px 24px",
+                overflowY: "auto",
+                display: "flex",
+                flexDirection: "column",
+                gap: "1rem",
+              }}
+            >
+              {metaModalTab === "info" ? (
+                <EmakiMetadataSection
+                  data={scrollMeta}
+                  emaki={scrollMeta}
+                  locale={locale}
+                  styles={styles}
+                  inModal={true}
+                  descContent={parse(
+                    locale === "ja"
+                      ? descJa
+                      : getLocalizedField(scrollMeta, "desc", locale) ||
+                          descEn ||
+                          descJa
+                  )}
+                  tagCloud={
+                    keyword && (
+                      <div className={styles.tagCloud}>
+                        <CustomTagCloud
+                          tags={filterdKeywords(keyword, allKeywords)}
+                          emakiPage={true}
+                          compact
+                        />
+                      </div>
+                    )
+                  }
+                />
+              ) : (
+                <div className={styles.discoveryBelow}>
+                  <ViewerDiscoveryRail
+                    data={data}
+                    onClose={() => setIsMetaModalOpen(false)}
                   />
                 </div>
-              )
-            }
-          />
-
-          {/* {(typeen === "seiyoukaiga" || keyword) && <CardC data={data} />} */}
-          <div className={styles.discoveryBelow}>
-            <ViewerDiscoveryRail data={data} />
+              )}
+            </div>
           </div>
         </div>
-      </div>
       )}
-      {!viewerFullscreen && <Footer />}
-    </>
+      {!viewerFullscreen && sectionIndexModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("viewer.sectionList")}
+          onClick={() => setSectionIndexModal(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1200,
+            background: "rgba(15, 23, 42, 0.55)",
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%",
+              maxWidth: "680px",
+              maxHeight: "80vh",
+              background: "#ffffff",
+              borderTopLeftRadius: "16px",
+              borderTopRightRadius: "16px",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+              boxShadow: "0 -8px 30px rgba(0, 0, 0, 0.22)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                padding: "14px 16px 12px",
+                borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+                flexShrink: 0,
+              }}
+            >
+              <strong style={{ fontSize: "0.95rem", lineHeight: 1.35, color: "#0f172a" }}>
+                {t("viewer.sectionList")}
+              </strong>
+              <button
+                type="button"
+                onClick={() => setSectionIndexModal(null)}
+                aria-label={t("ui.close", { defaultValue: "Close" })}
+                style={{
+                  border: "none",
+                  background: "#f1f5f9",
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "999px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  color: "#334155",
+                  flexShrink: 0,
+                }}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </div>
+            <div style={{ padding: "8px 10px 20px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
+              <CommentarySectionIndex
+                variant="modal"
+                indexRows={sectionIndexModal.indexRows}
+                activeIndex={sectionIndexModal.activeIndex}
+                onNavigate={(idx) => {
+                  sectionIndexModal.onNavigate?.(idx);
+                  setSectionIndexModal(null);
+                }}
+                onSectionStep={sectionIndexModal.onSectionStep}
+                isLtr={sectionIndexModal.isLtr}
+                t={t}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

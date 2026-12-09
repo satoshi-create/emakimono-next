@@ -38,6 +38,10 @@ const PROGRAMMATIC_TRANSITION_MS = 550;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const isFiniteNumber = (value) =>
   typeof value === "number" && Number.isFinite(value);
+// コメンタリーバー内ジェスチャはパン／ズームの対象外（React stopPropagation は
+// ルート委譲のため entry-container のネイティブリスナーを止められない）
+const isCommentaryBarTarget = (target) =>
+  Boolean(target?.closest?.("[data-commentary-bar]"));
 
 export default function useEmakiZoomPan({
   onOpen,
@@ -96,8 +100,7 @@ export default function useEmakiZoomPan({
   const onDoubleTapRef = useRef(onDoubleTap);
   onDoubleTapRef.current = onDoubleTap;
 
-  // 最小倍率（これ以上縮小させない = 背景露出を防ぐ）。
-  // 縦幅の fit に加え、ストリップ幅がステージ幅に満たない場合の横幅カバーも考慮する
+  // フィット倍率（縦幅・横幅カバー）。一覧性のため最小倍率はこれの 50% まで許可する。
   // （改修Bで収集枚数を動的化しても、巻頭・巻末や極端な狭幅では不足しうるため）。
   const getFitScale = useCallback(() => {
     const stage = stageRef.current;
@@ -116,6 +119,12 @@ export default function useEmakiZoomPan({
       maxScale
     );
   }, [maxScale]);
+
+  // ズーム中の縮小下限（fit の約 50%）。自動解除はせず × 等の手動操作のみで解除する。
+  const getMinScale = useCallback(
+    () => Math.max(0.1, getFitScale() * 0.5),
+    [getFitScale]
+  );
 
   // scale 倍時の可動域（transform-origin: center center 前提）。
   // 未マウント / 未実測（幅 0）は「可動域 0」ではなく null（未知）を返し、
@@ -297,7 +306,7 @@ export default function useEmakiZoomPan({
   const commitScale = useCallback(
     (nextScale, nextX, nextY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const safeScale = clamp(raw, getFitScale(), maxScale);
+      const safeScale = clamp(raw, getMinScale(), maxScale);
       const [x, y] = clampPan(nextX, nextY, safeScale);
       scaleRef.current = safeScale;
       panRef.current = { x, y };
@@ -308,7 +317,7 @@ export default function useEmakiZoomPan({
       requestRasterRefresh();
       return safeScale;
     },
-    [clampPan, getFitScale, maxScale, requestRasterRefresh]
+    [clampPan, getMinScale, maxScale, requestRasterRefresh]
   );
 
   const applyScale = useCallback(
@@ -321,7 +330,7 @@ export default function useEmakiZoomPan({
   const applyScaleAtPoint = useCallback(
     (nextScale, focusX, focusY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const targetScale = clamp(raw, getFitScale(), maxScale);
+      const targetScale = clamp(raw, getMinScale(), maxScale);
       // ズームレイヤー未マウント（wheel 進入と同一タスク）でも基準点を取れるよう、
       // entry-container をフォールバックに使う。
       const stage = stageRef.current || containerRef?.current;
@@ -352,14 +361,14 @@ export default function useEmakiZoomPan({
       });
       return commitScale(targetScale, nextX, nextY);
     },
-    [commitScale, containerRef, getFitScale, maxScale]
+    [commitScale, containerRef, getMinScale, maxScale]
   );
 
   // 指定 viewport 座標がステージ中央に来るよう pan を確定する（スポット着地向け）
   const applyScaleCenteringFocus = useCallback(
     (nextScale, focusX, focusY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const targetScale = clamp(raw, getFitScale(), maxScale);
+      const targetScale = clamp(raw, getMinScale(), maxScale);
       const stage = stageRef.current || containerRef?.current;
       if (!stage || !isFiniteNumber(focusX) || !isFiniteNumber(focusY)) {
         return commitScale(targetScale, panRef.current.x, panRef.current.y);
@@ -377,7 +386,7 @@ export default function useEmakiZoomPan({
       );
       return commitScale(targetScale, nextX, nextY);
     },
-    [commitScale, containerRef, getFitScale, maxScale]
+    [commitScale, containerRef, getMinScale, maxScale]
   );
 
   const resetZoom = useCallback(() => {
@@ -463,10 +472,8 @@ export default function useEmakiZoomPan({
       cursorRef.current.x,
       cursorRef.current.y
     );
-    // 等倍まで縮小したら通常スクロール状態へ自動復帰する（モードレス）
-    if (applied <= getFitScale() + MIN_SCALE_EPSILON) resetZoom();
     return applied;
-  }, [applyScaleAtPoint, endProgrammaticTransition, getFitScale, resetZoom]);
+  }, [applyScaleAtPoint, endProgrammaticTransition]);
 
   // 右下ズームボタン: 等倍（FALLBACK_MIN_SCALE）⇔ 既定倍率（DEFAULT_SCALE）をトグルする。
   // focusX / focusY 未指定なら表示中央基準で拡大する。
@@ -483,7 +490,9 @@ export default function useEmakiZoomPan({
     [requestZoomRef, resetZoom]
   );
 
-  // ズーム進入直後（ref 実測後・ペイント前）にカーソル基準の初期倍率・パンを確定する
+  // ズーム進入直後（ref 実測後・ペイント前）にカーソル基準の初期倍率・パンを確定する。
+  // applyScale* を deps に入れない: portrait の vh 変更で getFitScale が揺れると
+  // 初期 focusScale へ巻き戻り、見た目上ズーム UI が消えたように見えるため。
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
     const { x, y, scale: focusScale, centerAtFocus } = focusPointRef.current;
@@ -493,9 +502,10 @@ export default function useEmakiZoomPan({
       applyScaleAtPoint(focusScale, x, y);
     }
     return undefined;
-  }, [isZoomed, focusRevision, applyScaleAtPoint, applyScaleCenteringFocus]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- focusRevision / isZoomed のみで再実行
+  }, [isZoomed, focusRevision]);
 
-  // リサイズ / 向き変更で可動域が変わるため再補正
+  // リサイズ / 向き変更で可動域が変わるため再補正（現在倍率を維持してクランプのみ）
   useEffect(() => {
     if (!isZoomed) return undefined;
     const onResize = () => applyScale(scaleRef.current);
@@ -530,6 +540,7 @@ export default function useEmakiZoomPan({
     const onWheel = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
       if (isPausedRef.current) return;
+      if (isCommentaryBarTarget(event.target)) return;
       // ポラロイドモーダル等の外部ダイアログ内操作のみを除外（自前の ZoomLayer は除外しない）
       const dialogEl = event.target.closest?.('[role="dialog"], [aria-modal="true"]');
       if (dialogEl && !zoomRef.current?.contains(dialogEl) && !event.target.closest?.(".ZoomLayer_layer__5nAV7")) {
@@ -578,12 +589,11 @@ export default function useEmakiZoomPan({
         scale: next,
       };
       const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
-      // 等倍まで縮小したら通常スクロール状態へ自動復帰する（モードレス）
-      if (applied <= getFitScale() + MIN_SCALE_EPSILON) resetZoom();
     };
 
     const onTouchStart = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) return;
       if (event.target.closest?.("button, a, [role='button']")) return;
       const touches = event.touches;
       const t = touchRef.current;
@@ -661,6 +671,11 @@ export default function useEmakiZoomPan({
 
     const onTouchMove = (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) {
+        // バー内起点の残留モードを破棄（パン継続を防ぐ）
+        if (touchRef.current.mode) touchRef.current.mode = null;
+        return;
+      }
       const touches = event.touches;
       const t = touchRef.current;
       if (touches.length >= 2) {
@@ -690,20 +705,9 @@ export default function useEmakiZoomPan({
           return;
         }
         const ratio = dist > 0 && t.startDist > 0 ? dist / t.startDist : 1;
-        const minScale = getFitScale();
+        const minScale = getMinScale();
         const rawTarget = t.startScale * ratio;
         if (rawTarget > t.peakScale) t.peakScale = rawTarget;
-        // ピンチイン: 等倍まで縮小した時点で通常スクロール状態へ自動復帰する
-        if (
-          rawTarget <= minScale + MIN_SCALE_EPSILON &&
-          t.peakScale > minScale + PINCH_PEAK_EPSILON
-        ) {
-          t.mode = "pinch";
-          t.exited = true;
-          event.preventDefault();
-          resetZoom();
-          return;
-        }
         const target = clamp(rawTarget, minScale, maxScale);
         // ピンチ中心を基準に拡大縮小し、指の移動分は平行移動として加算する
         focusPointRef.current = {
@@ -795,11 +799,12 @@ export default function useEmakiZoomPan({
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getFitScale, resetZoom, maxScale, beginRasterSession, endRasterSession]);
+  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getMinScale, resetZoom, maxScale, beginRasterSession, endRasterSession]);
 
   const onPointerDown = useCallback(
     (event) => {
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
+      if (isCommentaryBarTarget(event.target)) return;
       // コントロールUI（ボタン）上の押下時はドラッグを開始せず、通常のclickを通す
       if (event.target.closest?.("button, a, [role='button']")) return;
 

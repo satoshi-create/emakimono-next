@@ -4,6 +4,7 @@ import Title from "@/components/ui/Title";
 import styles from "@/styles/CardB.module.css";
 import { eraColor } from "@/utils/func";
 import parse from "html-react-parser";
+import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -93,6 +94,7 @@ const CardB = ({
                       loading="lazy"
                       placeholder="blur"
                       blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkmF/vAwADMQFs4YXxygAAAABJRU5ErkJggg=="
+                      unoptimized={isCloudflareDeliveredUrl(src)}
                     />
                     <div
                       className={styles.info}

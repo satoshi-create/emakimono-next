@@ -22,13 +22,14 @@ import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { useLocaleMeta } from "@/utils/func";
 import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
 import { useRouter } from "next/router";
-import { useContext, useEffect, useMemo, useRef } from "react";
+import {useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 // TODO:スマホ版横向きのページにタイトルと絵師名を追加する
 
 const Emaki = ({ data, locale, locales, slug }) => {
+  const [isPortraitZoomed, setIsPortraitZoomed] = useState(false);
   const { t } = useLocaleMeta();
   const { t: tc } = useTranslation("common");
   const router = useRouter();
@@ -237,10 +238,11 @@ const Emaki = ({ data, locale, locales, slug }) => {
         </>
       );
     } else if (ori === "portrait") {
+      const effectiveFull = full || isPortraitZoomed;
       return (
         <>
-          {!full && <EmakiHeader />}
-          {!full && <EmakiBreadcrumbs orientation={orientation} {...breadcrumbProps} />}
+          {!effectiveFull && <EmakiHeader />}
+          {!effectiveFull && <EmakiBreadcrumbs orientation={orientation} {...breadcrumbProps} />}
           <EmakiPortraitContent
             data={emaki}
             emaki={emaki}
@@ -248,7 +250,8 @@ const Emaki = ({ data, locale, locales, slug }) => {
             scroll={true}
             selectedRef={selectedRef}
             navIndex={navIndex}
-            viewerFullscreen={full}
+            viewerFullscreen={effectiveFull}
+            onZoomChange={setIsPortraitZoomed}
             showHyakkiHubLink={isHyakki}
             showRakuchuRakugaiHubLink={isRakuchuRakugai}
           />
@@ -297,29 +300,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
       <SceneLikeCountsProvider emakiId={data.titleen}>
         {matchMediaContainer(toggleFullscreen, orientation)}
       </SceneLikeCountsProvider>
-      {process.env.NODE_ENV === "development" && data?.titleen ? (
-        <button
-          type="button"
-          onClick={handleDevDeleteScroll}
-          aria-label="開発用: 作品削除"
-          style={{
-            position: "fixed",
-            bottom: 20,
-            right: 20,
-            zIndex: 9999,
-            padding: "8px 12px",
-            fontSize: "12px",
-            cursor: "pointer",
-            background: "#fff",
-            border: "1px solid #c62828",
-            color: "#c62828",
-            borderRadius: "6px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
-          }}
-        >
-          開発用: 作品削除 🗑
-        </button>
-      ) : null}
+      {/* TEMP_HIDE_DEV_DELETE: floating delete button */}
     </>
   );
 };

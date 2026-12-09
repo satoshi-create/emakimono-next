@@ -6,9 +6,6 @@ import {
   trackImageLoadSlow,
 } from "@/libs/api/measurementUtils";
 import {
-  EMAKI_IMAGE_MAX_WIDTH,
-} from "@/libs/constants/viewerPlayback";
-import {
   getManualLookahead,
   isEagerLoad,
 } from "@/libs/viewer/imageEagerPolicy";
@@ -26,10 +23,15 @@ import {
   isHydratedImageKey,
   registerHydratedImageKey,
 } from "@/libs/viewer/imageHydration";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import {
+  buildCloudflareImageUrl,
+  DISPLAY_WIDTH_DESKTOP,
+  DISPLAY_WIDTH_MOBILE,
+  isCdnImageConfig,
+} from "@/utils/cloudflareImageUrl";
 import styles from "@/styles/LazyImage.module.css";
 import Image from "next/image";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 
 // =============================================================================
 // デバッグスイッチ
@@ -79,6 +81,7 @@ const LazyImage = ({
   const [isSkeletonVisible, setSkeletonVisible] = useState(!alreadyHydrated);
   const [isImageLoaded, setImageLoaded] = useState(alreadyHydrated);
   const [retryCount, setRetryCount] = useState(0);
+  const [isPortrait, setIsPortrait] = useState(false);
 
   // ---------------------------------------------------------------------------
   // 2. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
@@ -115,6 +118,19 @@ const LazyImage = ({
       isMountedRef.current = false;
       if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
     };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(orientation: portrait)");
+    const sync = () => setIsPortrait(Boolean(mq.matches));
+    sync();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", sync);
+      return () => mq.removeEventListener("change", sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
   }, []);
 
   // ---------------------------------------------------------------------------
@@ -255,30 +271,38 @@ const LazyImage = ({
   }, [isSkeletonVisible, uniqueIndex, toggleFullscreen, emakiId]);
 
   // ---------------------------------------------------------------------------
-  // [計算関数] Cloudinary loader と responsive sizes
+  // [計算関数] Cloudflare 表示幅（縦画面・非フルスクリーンは常に 800）と sizes
   // ---------------------------------------------------------------------------
-  const cloudinaryLoader = ({ src: loaderSrc, width: loaderWidth, quality }) => {
-    const requestWidth = isByobu
-      ? loaderWidth
-      : Math.min(loaderWidth, EMAKI_IMAGE_MAX_WIDTH);
-    let url = buildCloudinaryUrl(
-      loaderSrc,
-      [
-        "c_limit",
-        `w_${requestWidth}`,
-        "f_auto",
-        isByobu && quality ? `q_${quality}` : "q_auto:eco",
-      ],
-      {
-        delivery: src?.delivery,
-        r2Key: src?.r2Key,
-      }
-    );
+  const useCdnLoader = isCdnImageConfig(config);
+  const forceMobileBucket = !toggleFullscreen && isPortrait;
+  const cdnRequestWidth = forceMobileBucket
+    ? DISPLAY_WIDTH_MOBILE
+    : isByobu
+      ? DISPLAY_WIDTH_DESKTOP
+      : DISPLAY_WIDTH_DESKTOP;
+
+  const cdnImageSrc = useMemo(() => {
+    if (!useCdnLoader || !src?.src) return null;
+    let url = buildCloudflareImageUrl(src.src, [], {
+      purpose: "display",
+      requestWidth: cdnRequestWidth,
+      forceMobileBucket,
+      delivery: src?.delivery,
+      r2Key: src?.r2Key,
+    });
     if (retryCount > 0) {
       url += url.includes("?") ? `&retry=${retryCount}` : `?retry=${retryCount}`;
     }
     return url;
-  };
+  }, [
+    useCdnLoader,
+    src?.src,
+    src?.delivery,
+    src?.r2Key,
+    cdnRequestWidth,
+    forceMobileBucket,
+    retryCount,
+  ]);
 
   const ratioStr = (width / height).toFixed(4);
   const portraitSizes = isByobu
@@ -287,18 +311,20 @@ const LazyImage = ({
   const landscapeSizes = isByobu
     ? `max(calc(${ratioStr} * 75vh), 480px)`
     : `calc(${ratioStr} * 75vh)`;
+  // 非フルスクリーンの縦画面は CSS 上も 800px にキャップ（DPR 由来の過大要求を抑止）
   const imageSizes = toggleFullscreen
     ? isByobu
       ? `calc(${ratioStr} * 100vh)`
       : `(orientation: portrait) ${portraitSizes}, ${landscapeSizes}`
-    : `(orientation: portrait) ${portraitSizes}, ${landscapeSizes}`;
+    : `(orientation: portrait) min(800px, ${portraitSizes}), ${landscapeSizes}`;
 
   const isEager = evaluateIsEager();
 
   const imageSrc =
-    config !== "cloudinary" && retryCount > 0 && src?.src
+    !useCdnLoader && retryCount > 0 && src?.src
       ? `${src.src}${src.src.includes("?") ? "&" : "?"}retry=${retryCount}`
       : src?.src;
+  const isPriorityImage = uniqueIndex === 0;
 
   return (
     <div
@@ -320,18 +346,21 @@ const LazyImage = ({
         />
       )}
       <Image
-        key={`${hydrateKey ?? imageUrl}:${retryCount}`}
-        loader={config === "cloudinary" ? cloudinaryLoader : undefined}
-        src={imageSrc}
+        key={`${hydrateKey ?? imageUrl}:${retryCount}:${cdnRequestWidth}`}
+        src={useCdnLoader ? cdnImageSrc : imageSrc}
         width={width}
         height={height}
         alt={alt}
-        priority={uniqueIndex === 0}
+        priority={isPriorityImage}
+        fetchpriority={
+          isPriorityImage ? "high" : isEager ? "auto" : "low"
+        }
         loading={isEager ? "eager" : "lazy"}
         lazyBoundary={isPlayMode ? "2400px" : "1600px"}
         layout="responsive"
         sizes={imageSizes}
         quality={toggleFullscreen ? 92 : 85}
+        unoptimized={useCdnLoader}
         placeholder={alreadyHydrated ? "empty" : "blur"}
         blurDataURL={alreadyHydrated ? undefined : PAPER_COLOR_BLUR_DATA_URL}
         onLoadStart={() => {

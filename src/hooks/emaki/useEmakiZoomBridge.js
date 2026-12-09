@@ -1,10 +1,10 @@
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import {
   computeZoomStripRange,
   sceneIndexAtContentX,
   sceneWidthPx,
 } from "@/utils/emakiContentWindow";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { isByobuScroll } from "@/utils/isByobuScroll";
 import {
   ZOOM_STRIP_MIN_SLICES,
@@ -117,21 +117,12 @@ export default function useEmakiZoomBridge({
           if (!item?.src) continue;
           list.push({
             key: i,
-            src: buildCloudinaryUrl(
-              item.src,
-              [
-                "c_limit",
-                `w_${Math.max(2000, Math.round(item.srcWidth || 0))}`,
-                "e_sharpen:80",
-                "f_auto",
-                "q_auto:best",
-              ],
-              {
-                workTitleEn: data?.titleen,
-                delivery: item.delivery,
-                r2Key: item.r2Key,
-              }
-            ),
+            src: buildCloudflareImageUrl(item.src, [], {
+              purpose: "zoom",
+              workTitleEn: data?.titleen,
+              delivery: item.delivery,
+              r2Key: item.r2Key,
+            }),
             srcWidth: item.srcWidth || 0,
             srcHeight: item.srcHeight || 0,
             spots: item.spots || [],
@@ -147,6 +138,24 @@ export default function useEmakiZoomBridge({
     () => collectZoomSlices(zoomCenterIndex, zoomStageMetrics),
     [collectZoomSlices, zoomCenterIndex, zoomStageMetrics]
   );
+
+  // portrait ズーム時の vh-45→vh-100 等でステージ寸法が変わったらストリップを追従させる
+  useEffect(() => {
+    if (!isZoomed) return undefined;
+    const update = () => {
+      const h = entryContainerRef.current?.clientHeight || 0;
+      const w = articleRef.current?.clientWidth || 0;
+      if (!(h > 0 || w > 0)) return;
+      setZoomStageMetrics((prev) =>
+        prev.height === h && prev.width === w
+          ? prev
+          : { height: h, width: w }
+      );
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [isZoomed, articleRef, entryContainerRef]);
 
   // ---------------------------------------------------------------------------
   // [フロー 2] ズーム突入時の中央合わせ（PanX 計算）

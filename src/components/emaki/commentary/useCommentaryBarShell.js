@@ -55,13 +55,19 @@ export function useCommentaryBarShell({
   const barRef = useRef(null);
   const prevOrientationRef = useRef(orientation);
 
-  // 2b. 作品遷移を記録（デフォルトは開いた状態のまま；× で閉じた状態のみユーザー操作で維持）
+  // 2b. 作品遷移を記録（スマホ・タブレット横画面時は鑑賞妨害を防ぐためデフォルトで閉じる）
   useEffect(() => {
     const key = `${workKey ?? ""}`.trim();
     if (!key || typeof window === "undefined") return;
     if (initializedCompactKeyRef.current === key) return;
     initializedCompactKeyRef.current = key;
-  }, [workKey]);
+    if (
+      window.matchMedia("(max-width: 1023px)").matches &&
+      orientation === "landscape"
+    ) {
+      setClosed(true);
+    }
+  }, [workKey, orientation]);
 
   // 3. スマホ横向き時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
   useEffect(() => {
@@ -72,6 +78,7 @@ export function useCommentaryBarShell({
     if (orientation === "landscape") {
       setViewMode("commentary");
       setIsFolkloreOpen?.(false);
+      setClosed(true);
     }
   }, [orientation, setIsFolkloreOpen]);
 
@@ -190,6 +197,24 @@ export function useCommentaryBarShell({
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [viewMode, isFolkloreOpen, setIsFolkloreOpen]);
+
+  // 5b. バー内ジェスチャの背後伝播遮断（React 委譲では entry-container の
+  //     ネイティブ touch/wheel を止められないため）。
+  //     pointerdown/touchstart は React の click・DnD を壊すので止めない。
+  useEffect(() => {
+    if (closed) return undefined;
+    const el = wrapRef.current;
+    if (!el) return undefined;
+    const stopBubble = (e) => {
+      e.stopPropagation();
+    };
+    el.addEventListener("wheel", stopBubble, { passive: true });
+    el.addEventListener("touchmove", stopBubble, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", stopBubble);
+      el.removeEventListener("touchmove", stopBubble);
+    };
+  }, [closed, expanded, viewMode]);
 
   return {
     isLtr,

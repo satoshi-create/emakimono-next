@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import {
   PHOTO_DW,
   PHOTO_DH,
@@ -214,7 +214,8 @@ export function usePolaroidPanZoom({
 
     const buildSceneUrl = (scene) =>
       scene?.src
-        ? buildCloudinaryUrl(scene.src, [], {
+        ? buildCloudflareImageUrl(scene.src, [], {
+            purpose: "full",
             workTitleEn,
             delivery: scene.delivery,
             r2Key: scene.r2Key,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { toCloudinaryUploadRedirect } from "@/utils/cloudinaryUrl";
+import { toCloudflareUploadRedirect } from "@/utils/cloudflareImageUrl";
 
 const VALID_LOCALES = new Set(["ja", "en", "zh-Hans", "fr", "es", "ko"]);
 const DEFAULT_LOCALE = "en";
@@ -27,9 +27,9 @@ function pathnameForLocale(locale: string): string {
 export function middleware(request: NextRequest) {
   const { pathname, locale } = request.nextUrl;
 
-  const cloudinaryUrl = toCloudinaryUploadRedirect(pathname);
-  if (cloudinaryUrl) {
-    return NextResponse.redirect(cloudinaryUrl, 308);
+  const redirectUrl = toCloudflareUploadRedirect(pathname);
+  if (redirectUrl) {
+    return NextResponse.redirect(redirectUrl, 308);
   }
 
   // ルートURLかつロケール未指定（= default のときだけ実行）

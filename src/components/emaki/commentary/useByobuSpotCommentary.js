@@ -18,7 +18,7 @@ import {
   getLocalizedSpotName,
 } from "@/utils/emakiDisplayTitle";
 import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
-import { buildCloudinaryUrl } from "@/utils/cloudinaryUrl";
+import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 const KNOWN_CATEGORY_LABELS = {
   "場面の解説": {
@@ -277,11 +277,10 @@ export function useByobuSpotCommentary({
         title: rowTitle,
         desc: stripHtml(String(desc || "")),
         thumb: row.sliceSrc
-          ? buildCloudinaryUrl(row.sliceSrc, [
-              "w_160",
-              "f_auto",
-              "q_auto:good",
-            ])
+          ? buildCloudflareImageUrl(row.sliceSrc, [], {
+              purpose: "display",
+              requestWidth: 800,
+            })
           : null,
       };
     });
