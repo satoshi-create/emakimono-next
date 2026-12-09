@@ -266,7 +266,10 @@ const ViewerDiscoveryRail = ({
             <Link href={`/${item.titleen}`} prefetch={false}>
               <a
                 className={`${styles.card} ${isPrimary ? styles.primaryNudgeCard : ""}`}
-                onClick={stopRailAsideBubble}
+                onClick={(e) => {
+                  stopRailAsideBubble(e);
+                  onClose?.();
+                }}
               >
                 {item.thumb && (
                   <span className={styles.thumbWrap}>

@@ -167,12 +167,19 @@ const SceneCommentaryBar = ({
     if (!wasZoomedRef.current && isZoomed) {
       shell.setClosed(true);
     }
-    // ズーム解除時は必ずコメンタリーバーを開いた状態へ戻す（pill 残留防止）
+    // ズーム解除時の自動復元は縦画面 or デスクトップ大画面のみ。
+    // スマホ・タブレット横画面は閉じ状態（右下ピル）を維持する。
     if (wasZoomedRef.current && !isZoomed) {
-      shell.setClosed(false);
+      const isLandscapeCompact =
+        orientation === "landscape" &&
+        typeof window !== "undefined" &&
+        window.innerWidth <= 1023;
+      if (!isLandscapeCompact) {
+        shell.setClosed(false);
+      }
     }
     wasZoomedRef.current = isZoomed;
-  }, [isZoomed, shell.setClosed]);
+  }, [isZoomed, orientation, shell.setClosed]);
 
   const byobu = useByobuSpotCommentary({
     data,
@@ -429,6 +436,53 @@ const SceneCommentaryBar = ({
     ? allSpots.length > 1
     : emaki.hasMultipleSections;
 
+  const sectionSwipeRef = useRef(null);
+  const canSectionSwipe =
+    orientation === "portrait" &&
+    !isZoomed &&
+    !byobu.isByobuSpotMode &&
+    hasMultipleSections;
+
+  const onSectionSwipeStart = useCallback(
+    (e) => {
+      if (!canSectionSwipe || !e.touches?.[0]) return;
+      const t = e.touches[0];
+      sectionSwipeRef.current = {
+        x: t.clientX,
+        y: t.clientY,
+        fired: false,
+      };
+    },
+    [canSectionSwipe]
+  );
+
+  const onSectionSwipeEnd = useCallback(
+    (e) => {
+      const start = sectionSwipeRef.current;
+      sectionSwipeRef.current = null;
+      if (!canSectionSwipe || !start || start.fired) return;
+      const t = e.changedTouches?.[0];
+      if (!t) return;
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (!(Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4)) return;
+      start.fired = true;
+      // RTL: 左→右で次の段 / LTR: 右→左（カルーセル）で次の段
+      const goNext = isLtr ? dx < 0 : dx > 0;
+      emaki.handleSectionStep(goNext ? 1 : -1);
+    },
+    [canSectionSwipe, isLtr, emaki.handleSectionStep]
+  );
+
+  const sectionPageLabel =
+    !byobu.isByobuSpotMode &&
+    Array.isArray(emaki.indexRows) &&
+    emaki.indexRows.length > 1 &&
+    Number.isInteger(emaki.activeIndex) &&
+    emaki.activeIndex >= 0
+      ? `${emaki.activeIndex + 1} / ${emaki.indexRows.length}`
+      : null;
+
   return (
     <div
       ref={shell.wrapRef}
@@ -449,6 +503,11 @@ const SceneCommentaryBar = ({
       }}
       onDoubleClick={shell.onCardDoubleClick}
       onWheel={(e) => e.stopPropagation()}
+      onTouchStart={onSectionSwipeStart}
+      onTouchEnd={onSectionSwipeEnd}
+      onTouchCancel={() => {
+        sectionSwipeRef.current = null;
+      }}
       onTouchMove={(e) => e.stopPropagation()}
     >
       <div
@@ -502,6 +561,11 @@ const SceneCommentaryBar = ({
                 {chapterTitle}
               </span>
             </button>
+            {sectionPageLabel && orientation === "portrait" && !isZoomed ? (
+              <span className={styles.sectionPageIndicator} aria-hidden="true">
+                {sectionPageLabel}
+              </span>
+            ) : null}
             {emaki.isGenji && emaki.current?.genji_chapter ? (
               <GenjiHubLink
                 genjieslug={
@@ -824,67 +888,6 @@ const SceneCommentaryBar = ({
               })()}
             </>
           )}
-          {orientation === "portrait" &&
-            !byobu.isByobuSpotMode &&
-            hasMultipleSections &&
-            Array.isArray(emaki.indexRows) &&
-            emaki.indexRows.length > 1 &&
-            !(isFullscreen || isZoomed) && (() => {
-              const total = emaki.indexRows.length;
-              const cur = Number.isInteger(emaki.activeIndex) ? emaki.activeIndex : 0;
-              const prevIdx = cur > 0 ? cur - 1 : null;
-              const nextIdx = cur < total - 1 ? cur + 1 : null;
-              const prevRow = prevIdx !== null ? emaki.indexRows[prevIdx] : null;
-              const nextRow = nextIdx !== null ? emaki.indexRows[nextIdx] : null;
-              // RTL絵巻は右→左へ進むため「次へ」を左側、「前へ」を右側に配置して進行方向と一致させる
-              const leftItem = isLtr
-                ? (prevRow ? { idx: prevIdx, row: prevRow, dir: "prev" } : null)
-                : (nextRow ? { idx: nextIdx, row: nextRow, dir: "next" } : null);
-              const rightItem = isLtr
-                ? (nextRow ? { idx: nextIdx, row: nextRow, dir: "next" } : null)
-                : (prevRow ? { idx: prevIdx, row: prevRow, dir: "prev" } : null);
-              if (!leftItem && !rightItem) return null;
-              return (
-                <div
-                  className={styles.sectionCarouselStrip}
-                  role="navigation"
-                  aria-label={locale === "ja" ? "前後の段へ移動" : "Adjacent sections"}
-                >
-                  {leftItem ? (
-                    <button
-                      type="button"
-                      className={`${styles.sectionCarouselBtn} ${styles.sectionCarouselLeft}`}
-                      onClick={() => emaki.handleNavigate(leftItem.idx)}
-                    >
-                      <span className={styles.sectionCarouselDir}>
-                        {leftItem.dir === "next"
-                          ? (locale === "ja" ? "← 次の段" : "← Next")
-                          : (locale === "ja" ? "← 前の段" : "← Prev")}
-                      </span>
-                      <span className={styles.sectionCarouselTitle}>{leftItem.row.title}</span>
-                    </button>
-                  ) : (
-                    <span className={styles.sectionCarouselSpacer} />
-                  )}
-                  {rightItem ? (
-                    <button
-                      type="button"
-                      className={`${styles.sectionCarouselBtn} ${styles.sectionCarouselRight}`}
-                      onClick={() => emaki.handleNavigate(rightItem.idx)}
-                    >
-                      <span className={styles.sectionCarouselDir}>
-                        {rightItem.dir === "next"
-                          ? (locale === "ja" ? "次の段 →" : "Next →")
-                          : (locale === "ja" ? "前の段 →" : "Prev →")}
-                      </span>
-                      <span className={styles.sectionCarouselTitle}>{rightItem.row.title}</span>
-                    </button>
-                  ) : (
-                    <span className={styles.sectionCarouselSpacer} />
-                  )}
-                </div>
-              );
-            })()}
           <div className={styles.utilityActions}>
             {orientation === "portrait" &&
             !byobu.isByobuSpotMode &&

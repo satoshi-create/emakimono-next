@@ -220,7 +220,7 @@ function MyApp({ Component, pageProps, router }) {
   // スクロール実行を統合した handleToId
   // realign: 共有 hash 入場のみ。ResizeObserver の apply("auto") は smooth を潰すため段クリック等では使わない
   const handleToIdRef = useRef(null);
-  const handleToId = useCallback((id, { realign = false, offsetPercent = 0, behavior } = {}) => {
+  const handleToId = useCallback((id, { realign = false, offsetPercent = 0, behavior, edgeAlign = false, isLtr = false } = {}) => {
     // 目次・ハブ・絵引ジャンプ: 連番拘束を一時解除し着地先を正本にする
     scrollPositionStore.isProgrammaticScroll = true;
     setnavIndex(id);
@@ -243,7 +243,7 @@ function MyApp({ Component, pageProps, router }) {
           }
           return;
         }
-        handleToIdRef.current(id, { realign, offsetPercent, behavior });
+        handleToIdRef.current(id, { realign, offsetPercent, behavior, edgeAlign, isLtr });
       };
       window.setTimeout(runDeferred, 500);
       return;
@@ -265,14 +265,24 @@ function MyApp({ Component, pageProps, router }) {
       if (maxScroll <= 0) return false;
 
       const nodeRect = targetSection.getBoundingClientRect();
-      // offsetPercent: 0=右端, 50=中央, 100=左端（ピッカー / CSV と同じ）
-      // RTL 負値 scrollLeft: 画面座標は ΔscrollLeft と逆向きに動く
-      // → .ebikiSpot（window 中央）へ吸着: sl + (pointVX - centerVX)
-      const t = Math.min(1, Math.max(0, (Number(offsetPercent) || 0) / 100));
-      const pointVX = nodeRect.right - nodeRect.width * t;
-      const centerVX = window.innerWidth / 2;
-      const targetScrollLeft =
-        scrollContainer.scrollLeft + (pointVX - centerVX);
+      let targetScrollLeft;
+      if (edgeAlign) {
+        // 段ジャンプ: RTL は右端同士、LTR は左端同士をビューポート端へ揃える
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const delta = isLtr
+          ? nodeRect.left - containerRect.left
+          : nodeRect.right - containerRect.right;
+        targetScrollLeft = scrollContainer.scrollLeft + delta;
+      } else {
+        // offsetPercent: 0=右端, 50=中央, 100=左端（ピッカー / CSV と同じ）
+        // RTL 負値 scrollLeft: 画面座標は ΔscrollLeft と逆向きに動く
+        // → .ebikiSpot（window 中央）へ吸着: sl + (pointVX - centerVX)
+        const t = Math.min(1, Math.max(0, (Number(offsetPercent) || 0) / 100));
+        const pointVX = nodeRect.right - nodeRect.width * t;
+        const centerVX = window.innerWidth / 2;
+        targetScrollLeft =
+          scrollContainer.scrollLeft + (pointVX - centerVX);
+      }
       scrollContainer.scrollTo({
         left: targetScrollLeft,
         behavior: scrollBehavior,

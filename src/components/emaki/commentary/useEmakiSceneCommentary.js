@@ -436,13 +436,14 @@ const kobunHtml =
     }
   };
 
-  const handleNavigate = (ekotobaIndex) => {
+  const handleNavigate = useCallback((ekotobaIndex) => {
     const target = filterEkotobas[ekotobaIndex];
     if (!target) return;
-    handleToId(target.linkId);
+    // 段の読み始め位置へ端揃え（RTL=右端、LTR=左端）。絵引の中央吸着とは分離する。
+    handleToId(target.linkId, { edgeAlign: true, isLtr });
     setViewMode("commentary");
     setIsFolkloreOpen(false);
-  };
+  }, [filterEkotobas, handleToId, isLtr, setViewMode, setIsFolkloreOpen]);
 
   const prevSectionIndex = activeIndex > 0 ? activeIndex - 1 : null;
   const nextSectionIndex =
@@ -452,12 +453,11 @@ const kobunHtml =
 
   const handleSectionStep = useCallback(
     (delta) => {
-      if (!isLtr) return;
       const target =
         delta < 0 ? prevSectionIndex : delta > 0 ? nextSectionIndex : null;
       if (target != null) handleNavigate(target);
     },
-    [isLtr, prevSectionIndex, nextSectionIndex, handleNavigate]
+    [prevSectionIndex, nextSectionIndex, handleNavigate]
   );
 
   const handleFolkloreSelect = (item) => {

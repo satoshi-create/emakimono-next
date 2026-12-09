@@ -24,7 +24,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import parse from "html-react-parser";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "next-i18next";
 
 const EmakiPortraitContent = ({
@@ -144,6 +144,12 @@ const EmakiPortraitContent = ({
       ),
     };
   }, [data, scrollMeta, locale, edition, rankInfo, author, authoren]);
+
+  // 作品遷移時はメタ／目次モーダルを必ず閉じる（背後遷移で開いたまま残さない）
+  useEffect(() => {
+    setIsMetaModalOpen(false);
+    setSectionIndexModal(null);
+  }, [router.asPath, data?.titleen]);
 
   return (
     <div className={styles.portraitViewportShell}>
@@ -335,7 +341,10 @@ const EmakiPortraitContent = ({
                 />
               ) : (
                 <div className={styles.discoveryBelow}>
-                  <ViewerDiscoveryRail data={data} />
+                  <ViewerDiscoveryRail
+                    data={data}
+                    onClose={() => setIsMetaModalOpen(false)}
+                  />
                 </div>
               )}
             </div>

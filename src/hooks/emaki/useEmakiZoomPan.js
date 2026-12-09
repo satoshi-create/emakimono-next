@@ -100,8 +100,7 @@ export default function useEmakiZoomPan({
   const onDoubleTapRef = useRef(onDoubleTap);
   onDoubleTapRef.current = onDoubleTap;
 
-  // 最小倍率（これ以上縮小させない = 背景露出を防ぐ）。
-  // 縦幅の fit に加え、ストリップ幅がステージ幅に満たない場合の横幅カバーも考慮する
+  // フィット倍率（縦幅・横幅カバー）。一覧性のため最小倍率はこれの 50% まで許可する。
   // （改修Bで収集枚数を動的化しても、巻頭・巻末や極端な狭幅では不足しうるため）。
   const getFitScale = useCallback(() => {
     const stage = stageRef.current;
@@ -120,6 +119,12 @@ export default function useEmakiZoomPan({
       maxScale
     );
   }, [maxScale]);
+
+  // ズーム中の縮小下限（fit の約 50%）。自動解除はせず × 等の手動操作のみで解除する。
+  const getMinScale = useCallback(
+    () => Math.max(0.1, getFitScale() * 0.5),
+    [getFitScale]
+  );
 
   // scale 倍時の可動域（transform-origin: center center 前提）。
   // 未マウント / 未実測（幅 0）は「可動域 0」ではなく null（未知）を返し、
@@ -301,7 +306,7 @@ export default function useEmakiZoomPan({
   const commitScale = useCallback(
     (nextScale, nextX, nextY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const safeScale = clamp(raw, getFitScale(), maxScale);
+      const safeScale = clamp(raw, getMinScale(), maxScale);
       const [x, y] = clampPan(nextX, nextY, safeScale);
       scaleRef.current = safeScale;
       panRef.current = { x, y };
@@ -312,7 +317,7 @@ export default function useEmakiZoomPan({
       requestRasterRefresh();
       return safeScale;
     },
-    [clampPan, getFitScale, maxScale, requestRasterRefresh]
+    [clampPan, getMinScale, maxScale, requestRasterRefresh]
   );
 
   const applyScale = useCallback(
@@ -325,7 +330,7 @@ export default function useEmakiZoomPan({
   const applyScaleAtPoint = useCallback(
     (nextScale, focusX, focusY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const targetScale = clamp(raw, getFitScale(), maxScale);
+      const targetScale = clamp(raw, getMinScale(), maxScale);
       // ズームレイヤー未マウント（wheel 進入と同一タスク）でも基準点を取れるよう、
       // entry-container をフォールバックに使う。
       const stage = stageRef.current || containerRef?.current;
@@ -356,14 +361,14 @@ export default function useEmakiZoomPan({
       });
       return commitScale(targetScale, nextX, nextY);
     },
-    [commitScale, containerRef, getFitScale, maxScale]
+    [commitScale, containerRef, getMinScale, maxScale]
   );
 
   // 指定 viewport 座標がステージ中央に来るよう pan を確定する（スポット着地向け）
   const applyScaleCenteringFocus = useCallback(
     (nextScale, focusX, focusY) => {
       const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const targetScale = clamp(raw, getFitScale(), maxScale);
+      const targetScale = clamp(raw, getMinScale(), maxScale);
       const stage = stageRef.current || containerRef?.current;
       if (!stage || !isFiniteNumber(focusX) || !isFiniteNumber(focusY)) {
         return commitScale(targetScale, panRef.current.x, panRef.current.y);
@@ -381,7 +386,7 @@ export default function useEmakiZoomPan({
       );
       return commitScale(targetScale, nextX, nextY);
     },
-    [commitScale, containerRef, getFitScale, maxScale]
+    [commitScale, containerRef, getMinScale, maxScale]
   );
 
   const resetZoom = useCallback(() => {
@@ -468,7 +473,7 @@ export default function useEmakiZoomPan({
       cursorRef.current.y
     );
     return applied;
-  }, [applyScaleAtPoint, endProgrammaticTransition, getFitScale, resetZoom]);
+  }, [applyScaleAtPoint, endProgrammaticTransition]);
 
   // 右下ズームボタン: 等倍（FALLBACK_MIN_SCALE）⇔ 既定倍率（DEFAULT_SCALE）をトグルする。
   // focusX / focusY 未指定なら表示中央基準で拡大する。
@@ -700,7 +705,7 @@ export default function useEmakiZoomPan({
           return;
         }
         const ratio = dist > 0 && t.startDist > 0 ? dist / t.startDist : 1;
-        const minScale = getFitScale();
+        const minScale = getMinScale();
         const rawTarget = t.startScale * ratio;
         if (rawTarget > t.peakScale) t.peakScale = rawTarget;
         const target = clamp(rawTarget, minScale, maxScale);
@@ -794,7 +799,7 @@ export default function useEmakiZoomPan({
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getFitScale, resetZoom, maxScale, beginRasterSession, endRasterSession]);
+  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getMinScale, resetZoom, maxScale, beginRasterSession, endRasterSession]);
 
   const onPointerDown = useCallback(
     (event) => {
