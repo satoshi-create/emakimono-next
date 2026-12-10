@@ -324,7 +324,7 @@ export default function HubIndexPage({ hubs }) {
   return (
     <HubPageShell
       meta={{
-        pagetitle: `${pageTitle} | ${meta.siteTitle}`,
+        pagetitle: pageTitle,
         pageDesc,
         jsonLd,
       }}

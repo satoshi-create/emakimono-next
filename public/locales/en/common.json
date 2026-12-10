@@ -7,7 +7,8 @@
     "typePageDesc": "Browse {{name}} works with horizontal scrolling.",
     "eraGalleryTitle": "{{name}} Period Scrolls",
     "eraPageDesc": "Explore picture scrolls from the {{name}} period with horizontal scrolling.",
-    "authorGalleryTitle": "Works by {{name}}"
+    "authorGalleryTitle": "{{name}} Paintings & Handscrolls ({{count}} Works)",
+    "authorPageDesc": "Explore {{count}} digitized works by {{name}}, including {{featured}}. View full handscrolls online with interactive horizontal scrolling, zoom, and scene-by-scene commentary."
   },
   "search": "Search",
   "source": "Source",
@@ -327,8 +328,8 @@
   },
   "hubIndex": {
     "badge": "CURATED THEMES",
-    "pageTitle": "Curated Themes & Hub Directory",
-    "pageDesc": "Explore curated themes and special collections of Japanese picture scrolls and folding screens—from Chōjū-jinbutsu-giga and Kusōzu to Hyakki and Rakuchū-rakugai.",
+    "pageTitle": "Curated Emakimono Themes & Hub Directory",
+    "pageDesc": "Explore 5 curated Japanese handscroll themes—Chōjū-giga, Tale of Genji, Kusōzu, Hyakki Yagyō, and Rakuchū-Rakugai—with interactive horizontal scrolling and high-resolution zoom.",
     "exploreTheme": "Explore theme →",
     "newBadge": "New",
     "featuredPolaroids": "Featured Polaroids ({{count}})",

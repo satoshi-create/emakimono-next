@@ -16,20 +16,21 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const Kusouzu = ({ title, titleen, posts, slug }) => {
   const { locale } = useRouter();
+  const pageTitle =
+    locale === "en"
+      ? `"${titleen}" — Kusōzu (Nine Stages of Decay) Handscrolls`
+      : locale === "zh-Hans"
+        ? `九相图「${title}（${titleen}）」赏析与场景一览`
+        : `九相図「${title}」の解説・場面一覧｜横スクロール鑑賞`;
   const tPageDesc =
     locale === "en"
-      ? `From the list of the Nine stages of decay, you can enjoy nine-phase diagrams drawn on the theme of the "${title}" scrolling vertically or horizontally.`
-      : `九相図一覧より「${title}」巻をテーマに描いた九相図を、縦書き、横スクロールで楽しむことができます。`;
+      ? `Explore "${titleen}" scenes across Japanese Kusōzu (Nine Stages of Decay) handscrolls with interactive horizontal scrolling, high-resolution zoom, and Buddhist art commentary.`
+      : locale === "zh-Hans"
+        ? `在线横向滚动欣赏九相图「${title}（${titleen}）」相关绘卷场景，支持高清细节缩放与佛教无常观艺术解说。`
+        : `九相図の「${title}」を描いた絵巻場面を横スクロールと高精細ズームで鑑賞できます。仏教における無常観の表現や各絵巻の描写の違いを解説付きで比較・閲覧できます。`;
   return (
     <>
-      <Head
-        pagetitle={
-          locale === "en"
-            ? `"${titleen}" from the list of the Nine stages of decay`
-            : `九相図一覧より「${title}」`
-        }
-        pageDesc={tPageDesc}
-      />
+      <Head pagetitle={pageTitle} pageDesc={tPageDesc} />
       <Header />
       <Breadcrumbs
         name={locale === "en" ? titleen : title}

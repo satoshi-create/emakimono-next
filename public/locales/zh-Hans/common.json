@@ -7,7 +7,8 @@
     "typePageDesc": "{{name}}作品列表页面，支持横向滚动欣赏。",
     "eraGalleryTitle": "{{name}}时代绘卷一览",
     "eraPageDesc": "{{name}}时代绘卷列表页面，支持横向滚动欣赏。",
-    "authorGalleryTitle": "{{name}}作品一览"
+    "authorGalleryTitle": "{{name}}绘卷作品一览（共{{count}}件・附解说）",
+    "authorPageDesc": "收录画师{{name}}创作的《{{featured}}》等共{{count}}件作品，支持横向卷轴滚动、高清缩放与逐段解说鉴赏。"
   },
   "search": "搜索",
   "source": "来源",
@@ -327,8 +328,8 @@
   },
   "hubIndex": {
     "badge": "主题特集",
-    "pageTitle": "主题特集 hub 一览",
-    "pageDesc": "从鸟兽人物戏画、九相图、百鬼夜行、洛中洛外图到源氏物语，在各主题特集页横向滚动比较、欣赏绘卷与屏风作品。",
+    "pageTitle": "主题特集与名作分类一览｜横向卷轴高清鉴赏",
+    "pageDesc": "汇集鸟兽人物戏画、源氏物语绘卷、九相图、百鬼夜行绘卷、洛中洛外图屏风五大主题特集，支持横向卷轴滚动与高清细节缩放的在线阅卷导航。",
     "exploreTheme": "查看专题 →",
     "newBadge": "新作",
     "featuredPolaroids": "本主题精选宝丽来（{{count}}）",

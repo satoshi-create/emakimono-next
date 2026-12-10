@@ -7,7 +7,8 @@
     "typePageDesc": "{{name}}一覧のページです。絵巻物を横スクロールで楽しめます。",
     "eraGalleryTitle": "{{name}}時代の絵巻一覧",
     "eraPageDesc": "{{name}}時代の絵巻物一覧ページです。横スクロールで鑑賞できます。",
-    "authorGalleryTitle": "{{name}}の作品一覧"
+    "authorGalleryTitle": "{{name}}の絵巻作品一覧（全{{count}}点・解説付き）",
+    "authorPageDesc": "絵師・{{name}}が描いた{{featured}}など全{{count}}作品を収録。高精細横スクロールビューアーで場面ごとの解説や現代語訳とともに鑑賞できます。"
   },
   "search": "検索",
   "source": "出典",
@@ -327,8 +328,8 @@
   },
   "hubIndex": {
     "badge": "テーマ別特集",
-    "pageTitle": "テーマ・特集ハブ一覧",
-    "pageDesc": "鳥獣戯画・九相図・百鬼夜行・洛中洛外図・源氏物語など、テーマごとの特集一覧ページから作品を比較・鑑賞できます。",
+    "pageTitle": "テーマ・特集ハブ一覧｜有名絵巻を横スクロールで比較鑑賞",
+    "pageDesc": "鳥獣人物戯画・源氏物語絵巻・九相図・百鬼夜行絵巻・洛中洛外図屏風の5大テーマ特集から、日本の名作絵巻を横スクロールと高精細ズームで無料鑑賞・比較できる特集ハブ一覧です。",
     "exploreTheme": "特集ページを見る →",
     "newBadge": "新着",
     "featuredPolaroids": "このテーマの切り抜きポラロイド（{{count}}枚）",

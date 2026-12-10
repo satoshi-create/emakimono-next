@@ -17,9 +17,21 @@ import { useTranslation } from "next-i18next";
 const Author = ({ taxonomyMeta, posts, slug }) => {
   const { locale } = useRouter();
   const { t } = useTranslation("common");
-  const name = getLocalizedField(taxonomyMeta, "author", locale);
-  const pageTitle = t("taxonomy.authorGalleryTitle", { name });
-  const pageDesc = t("taxonomy.typePageDesc", { name });
+  const rawName = getLocalizedField(taxonomyMeta, "author", locale);
+  const name =
+    locale === "en" &&
+    typeof rawName === "string" &&
+    /^[a-z0-9]+(-[a-z0-9]+)+$/.test(rawName)
+      ? rawName
+          .split("-")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(" ")
+      : rawName;
+  const count = posts?.length || 1;
+  const featured =
+    getLocalizedField(posts?.[0], "title", locale) || name;
+  const pageTitle = t("taxonomy.authorGalleryTitle", { name, count });
+  const pageDesc = t("taxonomy.authorPageDesc", { name, count, featured });
 
   return (
     <>
