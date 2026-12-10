@@ -28,8 +28,7 @@ export default function useEmakiPolaroidBridge({
   zoomCenterIndex,
   liveSceneIndex,
 }) {
-  // data は将来の拡張用に受け取り（現行フローでは未参照）
-  void data;
+  const scrollId = typeof data?.titleen === "string" ? data.titleen : "";
 
   // ---------------------------------------------------------------------------
   // 1. 状態管理（State）
@@ -174,7 +173,7 @@ export default function useEmakiPolaroidBridge({
 
     trackPolaroidOpen({
       source: "zoom_capture",
-      scrollId: typeof titleen === "string" ? titleen : "",
+      scrollId,
       sceneIndex: targetIndex,
     });
   }, [
@@ -242,7 +241,7 @@ export default function useEmakiPolaroidBridge({
 
     trackPolaroidOpen({
       source: "commentary",
-      scrollId: typeof titleen === "string" ? titleen : "",
+      scrollId,
       sceneIndex: targetIndex,
     });
   }, [articleRef, liveSceneIndex, processedEmakis]);
