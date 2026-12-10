@@ -138,31 +138,32 @@ export const ESHI_NO_SOSHI_TOHAKU_QUIZ: QuizDefinition = {
       id: "q5",
       order: 5,
       promptJa:
-        "第5段で、願いの返事が延びて春半ばになり「盛者必衰」を悟った絵師は、わが子をどこへ遣わしましたか？",
+        "物語の締めくくりとなる第5段の画面で、質素な室内に座る絵師は目の前の紙に向かって何をしていますか？",
       promptEn:
-        "In Section 5, when the reply dragged on into mid-spring and the painter realized that all prosperity must decline, where did he send his son?",
+        "In Section 5, the closing scene of the scroll, what is the painter doing over the paper in front of him inside his modest room?",
       choices: [
         {
           id: "A",
-          labelJa: "真言修行の霊場（山寺）",
-          labelEn: "A sacred mountain site for Shingon Buddhist practice",
+          labelJa: "筆を手に取り、自らの想いや絵師としての真実を書き記している",
+          labelEn:
+            "Holding a brush to write down his thoughts and the truth of his craft",
         },
         {
           id: "B",
-          labelJa: "鎌倉幕府の将軍のもと",
-          labelEn: "The court of the Shogun in Kamakura",
+          labelJa: "琵琶や横笛を並べて宴の音楽を奏でている",
+          labelEn: "Playing a biwa and flute for a celebratory banquet",
         },
         {
           id: "C",
-          labelJa: "宋（中国）へ渡る貿易船",
-          labelEn: "A merchant ship bound for Song China",
+          labelJa: "鎧兜を身につけて合戦へ出陣する支度をしている",
+          labelEn: "Putting on armor to depart for battle",
         },
       ],
       correctIndex: 0,
       explanationJa:
-        "妻子や財宝への執着を断ち切った絵師は、一人の子を真言修行の霊場へ送り出し、自らは絵師としての真の姿を後世に書き残す決意を記しています。",
+        "朝廷からの返事が延びる中で無常を悟り、わが子を真言修行の霊場へ送り出した絵師が、最後に筆を執って自らの道の真の姿を後世に書き残す場面です。",
       explanationEn:
-        "Cutting his attachments to family and possessions, he sent his only son to a Shingon practice site and resolved to record the true state of his craft for posterity.",
+        "Realizing the impermanence of worldly fortune and having sent his son to a Shingon practice site, the painter takes up his brush to record the true state of his craft for posterity.",
       target: { x: 6.4, y: 49.5, w: 5.2, h: 81.7, scale: 4.6 },
     },
   ],
