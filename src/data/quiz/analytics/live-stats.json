@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T08:33:38.252Z",
+  "updatedAt": "2026-12-10T02:55:38.598Z",
   "quizzes": {
     "eshi-no-soshi_tohaku-quiz": {
       "summary": {
@@ -39,32 +39,33 @@
     },
     "choju-giga-ko": {
       "summary": {
-        "totalCompletions": 3,
+        "totalCompletions": 6,
         "scoreDistribution": {
+          "0": 2,
           "1": 1,
-          "2": 1,
+          "2": 2,
           "5": 1
         }
       },
       "questions": {
         "q1": {
-          "attempts": 3,
-          "correctCount": 1
+          "attempts": 6,
+          "correctCount": 2
         },
         "q2": {
-          "attempts": 3,
-          "correctCount": 3
+          "attempts": 6,
+          "correctCount": 4
         },
         "q3": {
-          "attempts": 3,
+          "attempts": 6,
           "correctCount": 2
         },
         "q4": {
-          "attempts": 3,
+          "attempts": 6,
           "correctCount": 1
         },
         "q5": {
-          "attempts": 3,
+          "attempts": 6,
           "correctCount": 1
         }
       }

@@ -3,6 +3,7 @@ import styles from "@/styles/QuizModal.module.css";
 import quizStats from "@/data/quiz/quizStats";
 import { trackQuizShareChallenge } from "@/libs/api/measurementUtils";
 import { getQuizNavigation } from "@/data/quiz";
+import { isQuizQuestionSceneJumpable } from "@/utils/resolveQuizJump";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
@@ -43,6 +44,9 @@ const QuizResult = ({
   quizSession,
   hostTitleen,
   completedQuizIds = [],
+  questions = [],
+  answers = [],
+  onJumpQuestion,
 }) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
@@ -203,6 +207,52 @@ const QuizResult = ({
               : "結果をシェア / 友達に挑戦状を送る"}
           </button>
         </div>
+
+        {questions.length > 0 && (
+          <section className={styles.reviewSection}>
+            <h3 className={styles.reviewTitle}>
+              {t("quiz.reviewScenesTitle")}
+            </h3>
+            <ul className={styles.reviewList}>
+              {questions.map((q, i) => {
+                const answer = answers.find((a) => a.questionId === q.id);
+                const prompt = isEn ? q.promptEn : q.promptJa;
+                const jumpLabel = isEn ? q.jumpLabelEn : q.jumpLabelJa;
+                const canJump = isQuizQuestionSceneJumpable(q);
+                return (
+                  <li key={q.id || i} className={styles.reviewItem}>
+                    <div className={styles.reviewHeader}>
+                      <span className={styles.reviewQNum}>Q{i + 1}</span>
+                      {answer && (
+                        <span
+                          className={
+                            answer.correct
+                              ? styles.reviewStatusCorrect
+                              : styles.reviewStatusWrong
+                          }
+                          aria-hidden="true"
+                        >
+                          {answer.correct ? "✓" : "×"}
+                        </span>
+                      )}
+                    </div>
+                    <p className={styles.reviewQuestionText}>{prompt}</p>
+                    {canJump && onJumpQuestion && (
+                      <button
+                        type="button"
+                        className={styles.reviewJumpBtn}
+                        onClick={() => onJumpQuestion(q)}
+                      >
+                        {jumpLabel || t("quiz.seeScene")} →
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
         {(() => {
           // props の命名ゆらぎ（quiz, quizDef, quizSession, hostTitleen）を安全に吸収
           const currentDef = quiz || quizDef;

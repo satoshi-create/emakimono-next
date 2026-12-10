@@ -696,3 +696,98 @@
 .subNavDivider {
   color: #cbd5e1;
 }
+
+.reviewSection {
+  margin: 0.75rem 0 1rem;
+}
+
+.reviewTitle {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+}
+
+.reviewList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.reviewItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: var(--clr-surface);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  min-width: 0;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.reviewQNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--clr-text-muted);
+  background: rgba(20, 20, 20, 0.05);
+}
+
+.reviewStatusCorrect {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--clr-accent-green);
+  line-height: 1;
+}
+
+.reviewStatusWrong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #c45c5c;
+  line-height: 1;
+}
+
+.reviewQuestionText {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--clr-text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.reviewJumpBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.1rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(84, 137, 106, 0.14);
+  color: var(--clr-accent-green);
+  border: 1px solid rgba(84, 137, 106, 0.35);
+}
+
+.reviewJumpBtn:hover {
+  background: rgba(84, 137, 106, 0.22);
+}

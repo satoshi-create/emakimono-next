@@ -143,6 +143,7 @@
     "scoreLabel": "{{score}} / {{total}} correct",
     "questionProgress": "Question {{current}} / {{total}}",
     "seeScene": "See this scene",
+    "reviewScenesTitle": "Explore Featured Scenes in the Scroll",
     "expandDocked": "Expand",
     "dockedAriaLabel": "Quiz explanation mini card",
     "exploreMore": "Explore more scrolls",

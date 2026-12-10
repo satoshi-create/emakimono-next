@@ -245,8 +245,15 @@ const QuizModal = ({
     });
   };
 
-  const handleJump = () => {
-    const jumpQuestion = questionForJump ?? question;
+  const handleJump = (targetQuestion) => {
+    // onClick から SyntheticEvent が渡る場合は無視（明示指定の設問オブジェクトのみ採用）
+    const isDomOrReactEvent =
+      targetQuestion &&
+      typeof targetQuestion === "object" &&
+      ("nativeEvent" in targetQuestion || "preventDefault" in targetQuestion);
+    const explicitQuestion =
+      targetQuestion && !isDomOrReactEvent ? targetQuestion : null;
+    const jumpQuestion = explicitQuestion ?? questionForJump ?? question;
     if (!isQuizQuestionSceneJumpable(jumpQuestion)) return;
 
     const target = jumpQuestion?.target;
@@ -257,6 +264,12 @@ const QuizModal = ({
     ) {
       const nextJumpCount = jumpCount + 1;
       patchSession({ jumpCount: nextJumpCount });
+      trackQuizJumpToScene({
+        emakiId,
+        quizId: quiz.id,
+        questionId: jumpQuestion.id,
+        toScene: jumpQuestion.linkId ?? 0,
+      });
       onMinimizeAndJumpLocal?.(undefined, undefined, jumpQuestion);
       return;
     }
@@ -271,19 +284,19 @@ const QuizModal = ({
       trackQuizJumpToScene({
         emakiId,
         quizId: quiz.id,
-        questionId: question.id,
+        questionId: jumpQuestion.id,
         toScene: resolved.linkId,
         toChapter: resolved.chapter,
       });
       patchSession(basePatch);
-      onMinimizeAndJumpLocal?.(resolved.linkId, resolved.spotId, question);
+      onMinimizeAndJumpLocal?.(resolved.linkId, resolved.spotId, jumpQuestion);
       return;
     }
 
     trackQuizJumpToScene({
       emakiId,
       quizId: quiz.id,
-      questionId: question.id,
+      questionId: jumpQuestion.id,
       toScene: resolved.linkId ?? 0,
       toChapter: resolved.chapter,
     });
@@ -387,6 +400,9 @@ const QuizModal = ({
             score={score}
             total={total}
             resultLinks={quiz.resultLinks}
+            questions={quiz.questions}
+            answers={answers}
+            onJumpQuestion={(q) => handleJump(q)}
             onRetry={handleRetry}
             onClose={onClose}
             onAbandon={onAbandon}
@@ -422,7 +438,7 @@ const QuizModal = ({
               onNext={handleNext}
               onJump={
                 isQuizQuestionSceneJumpable(questionForJump)
-                  ? handleJump
+                  ? () => handleJump()
                   : undefined
               }
             />

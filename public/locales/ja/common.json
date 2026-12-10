@@ -143,6 +143,7 @@
     "scoreLabel": "{{score}} / {{total}} 問正解",
     "questionProgress": "{{current}} / {{total}} 問",
     "seeScene": "その場面を見る",
+    "reviewScenesTitle": "登場した場面を絵巻で見返す",
     "expandDocked": "通常表示に戻す",
     "dockedAriaLabel": "クイズ解説ミニカード",
     "exploreMore": "ほかの絵巻も見てみよう",

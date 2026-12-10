@@ -522,9 +522,9 @@ export default function useEmakiQuizController({
   const openQuizUi = useCallback(() => {
     if (!quizModule) return;
     if (!activeQuiz) return;
+    // 進行中・完了済みいずれも既存セッションを維持（リセットは QuizResult の onRetry のみ）
     if (
       quizSession &&
-      !quizSession.done &&
       quizSession.quizId === activeQuiz.id &&
       (!quizSession.hostTitleen || quizSession.hostTitleen === data?.titleen)
     ) {

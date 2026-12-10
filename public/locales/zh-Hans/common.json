@@ -143,6 +143,7 @@
     "scoreLabel": "答对 {{score}} / {{total}} 题",
     "questionProgress": "第 {{current}} / {{total}} 题",
     "seeScene": "查看该场景",
+    "reviewScenesTitle": "在绘卷中回顾登场场景",
     "exploreMore": "探索更多绘卷",
     "hideFab": "隐藏测验按钮",
     "showFab": "再次显示测验按钮",
