@@ -43,7 +43,7 @@ export const CHOJU_GIGA_HEI_QUIZ: QuizDefinition = {
       correctIndex: 1,
       explanationJa: "丙巻は前半（第1〜7段）が囲碁や双六など庶民の遊戯を描く「人間戯画」、後半（第8〜14段）が動物たちが登場する「動物戯画」という二部構成になっています。",
       explanationEn: "Scroll 3 features caricatures of humans playing games in the first half (ch 1-7) and animals in the second half (ch 8-14).",
-      jump: { type: "chapter", chapter: 1 },
+      target: { x: 96.5, y: 50.4, w: 4.5, h: 91.3, scale: 4.6 },
       jumpLabelJa: "前半 人間の遊戯（囲碁）を見る",
       jumpLabelEn: "View First Half: Human Games"
     },
@@ -61,7 +61,7 @@ export const CHOJU_GIGA_HEI_QUIZ: QuizDefinition = {
       correctIndex: 1,
       explanationJa: "和紙の表に人間、裏に動物が描かれており、江戸時代に紙を薄く2枚に剥ぎ分ける「相剥（あいへ）ぎ」の技術で1本の巻物に仕立て直されました。第8段（闘鶏）から後半の動物編が始まります。",
       explanationEn: "Originally painted on the recto and verso of single sheets, they were later split into two using paper-splitting techniques. Animal scenes begin at chapter 8.",
-      jump: { type: "chapter", chapter: 8 },
+      target: { x: 47.3, y: 49.2, w: 2.7, h: 97.5, scale: 4.6 },
       jumpLabelJa: "後半 動物戯画の始まりを見る",
       jumpLabelEn: "View Beginning of Animal Scenes"
     },
@@ -79,7 +79,7 @@ export const CHOJU_GIGA_HEI_QUIZ: QuizDefinition = {
       correctIndex: 0,
       explanationJa: "第5段「首引き ― 忍耐の試練」では、首に縄を掛け合って踏ん張る庶民の真剣かつユーモラスな力比べが描かれています。",
       explanationEn: "Chapter 5 depicts 'Kubihiki', where opponents strain against each other with a rope looped around their necks in a test of endurance.",
-      jump: { type: "chapter", chapter: 5 },
+      target: { x: 76.1, y: 50.3, w: 4.6, h: 91.8, scale: 4.6 },
       jumpLabelJa: "首引きのシーンを見る",
       jumpLabelEn: "View Neck-pulling Scene"
     },
@@ -97,7 +97,7 @@ export const CHOJU_GIGA_HEI_QUIZ: QuizDefinition = {
       correctIndex: 0,
       explanationJa: "第10段「猿たちの競馬祭り」では、貴族の宮廷行事であった競馬を猿たちが行うという見立てで、疾走感とユーモア豊かに描かれています。",
       explanationEn: "Chapter 10 depicts monkeys staging their own version of aristocratic horse racing (Kurabeuma), combining speed with comedy.",
-      jump: { type: "chapter", chapter: 10 },
+      target: { x: 43.6, y: 49.1, w: 4.6, h: 96.9, scale: 4.6 },
       jumpLabelJa: "猿たちの競馬を見る",
       jumpLabelEn: "View Monkeys' Horse Racing"
     },

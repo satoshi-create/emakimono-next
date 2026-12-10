@@ -133,7 +133,7 @@ export const CHOJU_GIGA_KOU_QUIZ: QuizDefinition = {
         "カエルの口から伸びる細い線は、吐き出した息や笑い声を視覚化したもの。現代の「吹き出し」や「効果線」のルーツと言われています。",
       explanationEn:
         "The thin lines from the frog’s mouth visualize exhaled breath or laughter—often cited as an early ancestor of speech balloons and speed lines.",
-      jump: { type: "chapter", chapter: 6 },
+      target: { x: 27, y: 49.2, w: 3.3, h: 92.1, scale: 4.6 },
       jumpLabelJa: "相撲のシーンを見る",
       jumpLabelEn: "See the sumo scene",
     },
@@ -154,7 +154,7 @@ export const CHOJU_GIGA_KOU_QUIZ: QuizDefinition = {
         "丸いハスの葉を的に見立てて弓矢で競い合っています。草花を器用に使って人間の貴族の遊びを真似（パロディ）しています。",
       explanationEn:
         "A round lotus leaf stands in as the target. Clever use of plants parodies aristocratic pastimes.",
-      jump: { type: "chapter", chapter: 2 },
+      target: { x: 76.1, y: 49.3, w: 2.8, h: 94.9, scale: 4.6 },
       jumpLabelJa: "弓比べのシーンを見る",
       jumpLabelEn: "See the archery scene",
     },

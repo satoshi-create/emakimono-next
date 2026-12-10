@@ -42,13 +42,35 @@ const QUIZ_ID_ALIASES = {
   "kusouzu_wellcome_noble_lady": "kusouzu_wellcome_noble_lady-quiz",
 };
 
+const NORMALIZED_QUIZ_ID_ALIASES = Object.fromEntries(
+  Object.entries(QUIZ_ID_ALIASES).map(([k, v]) => [
+    k
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/-/g, "_")
+      .toLowerCase(),
+    v,
+  ])
+);
+
 export function resolveQuizId(raw) {
-  const key = String(raw ?? "").trim();
+  let key = String(raw ?? "").trim();
   if (!key) return "";
+  try {
+    key = decodeURIComponent(key).trim();
+  } catch {}
   if (QUIZ_ID_ALIASES[key]) return QUIZ_ID_ALIASES[key];
   const underscored = key.replace(/-/g, "_");
   if (QUIZ_ID_ALIASES[underscored]) return QUIZ_ID_ALIASES[underscored];
   const dashed = key.replace(/_/g, "-");
   if (QUIZ_ID_ALIASES[dashed]) return QUIZ_ID_ALIASES[dashed];
+  const normalized = key
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/-/g, "_")
+    .toLowerCase();
+  if (NORMALIZED_QUIZ_ID_ALIASES[normalized]) {
+    return NORMALIZED_QUIZ_ID_ALIASES[normalized];
+  }
   return key;
 }

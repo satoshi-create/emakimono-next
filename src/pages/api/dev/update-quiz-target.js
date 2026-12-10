@@ -23,9 +23,10 @@ function formatScale(val) {
 function normalizeTarget(raw) {
   const x = clampAndRound(raw?.x);
   const y = clampAndRound(raw?.y);
-  const w = clampAndRound(raw?.w);
-  const h = clampAndRound(raw?.h);
-  if (x === null || y === null || w === null || h === null) return null;
+  if (x === null || y === null) return null;
+  const w = raw?.w === undefined || raw?.w === null ? 10 : clampAndRound(raw.w);
+  const h = raw?.h === undefined || raw?.h === null ? 50 : clampAndRound(raw.h);
+  if (w === null || h === null) return null;
   const scale =
     raw?.scale === undefined || raw?.scale === null
       ? 4.6
@@ -137,6 +138,15 @@ export default function handler(req, res) {
   }
 
   const result = applyQuestionTargetUpdates(canonicalId, normalizedItems);
+  if (!result.ok && result.error === "no_updates") {
+    return res.status(200).json({
+      ok: true,
+      quizId: canonicalId,
+      updatedCount: 0,
+      storage: getQuizRecordStorage(canonicalId),
+      sourcePath: getQuizTargetSourcePath(canonicalId),
+    });
+  }
   if (!result.ok) {
     const status = result.error === "invalid_quiz_id" ? 400 : 400;
     const key =

@@ -83,11 +83,7 @@ export const CHOJU_GIGA_OTSU_QUIZ: QuizDefinition = {
         "乙巻の前半には馬や牛、犬など日本に実在する身近な動物が描かれ、後半には当時日本にいなかった象や虎、空想上の霊獣（麒麟・獏・龍など）が登場します。",
       explanationEn:
         "The first half features domestic Japanese animals, while the second half features exotic and mythical beasts.",
-      jump: {
-        type: "scroll",
-        titleen: "Chōjū-jinbutsu-giga_second",
-        chapter: 14,
-      },
+      target: { x: 7.3, y: 47.8, w: 3.8, h: 91.5, scale: 4.6 },
       jumpLabelJa: "英知の象のシーンを見る",
       jumpLabelEn: "View the Wise Elephant scene",
     },
@@ -127,11 +123,7 @@ export const CHOJU_GIGA_OTSU_QUIZ: QuizDefinition = {
         "平安時代の絵師は本物の生きた象を見たことがなかったため、仏画や中国からの伝聞をもとに、想像力を膨らませて描いたと言われています。",
       explanationEn:
         "Painters in the Heian period had never seen a live elephant, so they drew them based on hearsay and imported Buddhist art.",
-      jump: {
-        type: "scroll",
-        titleen: "Chōjū-jinbutsu-giga_second",
-        chapter: 14,
-      },
+      target: { x: 7, y: 50, w: 3.7, h: 90.4, scale: 4.6 },
       jumpLabelJa: "象の描写を見る",
       jumpLabelEn: "Observe the Elephant",
     },
@@ -169,11 +161,7 @@ export const CHOJU_GIGA_OTSU_QUIZ: QuizDefinition = {
         "古代中国の伝説上の霊獣・獏は、様々な動物の特徴を組み合わせた姿と伝えられており、乙巻でもその伝承に基づいた幻想的な姿で描かれています。",
       explanationEn:
         "The mythical Baku is traditionally depicted as a composite chimera of various animals.",
-      jump: {
-        type: "scroll",
-        titleen: "Chōjū-jinbutsu-giga_second",
-        chapter: 15,
-      },
+      target: { x: 3.5, y: 52.9, w: 2.6, h: 89.6, scale: 4.6 },
       jumpLabelJa: "霊獣 獏のシーンを見る",
       jumpLabelEn: "View Baku scene",
     },
@@ -247,11 +235,7 @@ export const CHOJU_GIGA_OTSU_QUIZ: QuizDefinition = {
         "中国の吉兆を示す聖獣・麒麟は、鹿の胴体に牛の尾、馬の蹄、頭に角を持つ姿とされ、優れた君主の治世に現れると信じられていました。",
       explanationEn:
         "The mythical Kirin has a deer's body, an ox's tail, and horse hooves, symbolizing peace and auspicious signs.",
-      jump: {
-        type: "scroll",
-        titleen: "Chōjū-jinbutsu-giga_second",
-        chapter: 8,
-      },
+      target: { x: 37.9, y: 52.3, w: 4.5, h: 93.4, scale: 4.6 },
       jumpLabelJa: "霊獣 麒麟のシーンを見る",
       jumpLabelEn: "View Kirin scene",
     },

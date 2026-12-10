@@ -43,7 +43,7 @@ export const CHOJU_GIGA_TEI_QUIZ: QuizDefinition = {
       correctIndex: 1,
       explanationJa: "「鳥獣人物戯画」の名を持ちながら、丁巻には動物が一切描かれておらず、全編を通して人間たちの儀式や競技、風刺劇のみで構成されています。",
       explanationEn: "Despite being part of the Chōjū-giga, Scroll 4 features only humans, focusing entirely on satire of rituals and contests.",
-      jump: { type: "chapter", chapter: 1 },
+      target: { x: 97.2, y: 50.2, w: 4.5, h: 96.7, scale: 4.6 },
       jumpLabelJa: "丁巻の冒頭シーンを見る",
       jumpLabelEn: "View Beginning of Scroll 4"
     },
@@ -61,7 +61,7 @@ export const CHOJU_GIGA_TEI_QUIZ: QuizDefinition = {
       correctIndex: 1,
       explanationJa: "第8段「公卿たちの論義の座」では、簡略化された他の貴人の顔立ちに対し、1人だけ実在の特定の人物をモデルにしたかのようなリアルな肖像画風（似絵）のタッチで描かれています。",
       explanationEn: "In Chapter 8, while courtiers are drawn in simplified caricature, one individual is depicted in a realistic portrait style (Nise-e).",
-      jump: { type: "chapter", chapter: 8 },
+      target: { x: 30.7, y: 49, w: 2.5, h: 91.3, scale: 4.6 },
       jumpLabelJa: "公卿たちの論義シーンを見る",
       jumpLabelEn: "View Court Nobles Scene"
     },
@@ -79,7 +79,7 @@ export const CHOJU_GIGA_TEI_QUIZ: QuizDefinition = {
       correctIndex: 1,
       explanationJa: "丁巻は甲・乙・丙巻の端正な描線とは異なり、まるで一気に描き殴ったかのような、荒々しくも卓越したスピード感のある筆致（草名・略筆）が特徴です。第4段の流鏑馬などでその疾走感がよく表れています。",
       explanationEn: "Scroll 4 is marked by dynamic, rough, and rapid brushwork. Chapter 4's Yabusame mounted archery vividly displays this dynamic speed.",
-      jump: { type: "chapter", chapter: 4 },
+      target: { x: 67.6, y: 49.9, w: 5.5, h: 94.6, scale: 4.6 },
       jumpLabelJa: "疾走する流鏑馬の場面を見る",
       jumpLabelEn: "View Yabusame Scene"
     },
@@ -97,7 +97,7 @@ export const CHOJU_GIGA_TEI_QUIZ: QuizDefinition = {
       correctIndex: 0,
       explanationJa: "第2段「神秘の験くらべ」では、奇術や呪術の力で奇跡を起こして勝負する様子がユーモラスに描かれ、当時の宗教界や説話のパロディが展開されています。",
       explanationEn: "Chapter 2 depicts 'Genkurabe', where ascetics compete in supernatural feats, parodying contemporary religious tales.",
-      jump: { type: "chapter", chapter: 2 },
+      target: { x: 88.6, y: 50, w: 4.4, h: 85, scale: 4.6 },
       jumpLabelJa: "神秘の験くらべを見る",
       jumpLabelEn: "View Genkurabe Scene"
     },

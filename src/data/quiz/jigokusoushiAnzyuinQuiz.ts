@@ -70,7 +70,6 @@ export const JIGOKUSOUSHI_ANZYUIN_QUIZ: QuizDefinition = {
       explanationEn:
         "According to the text, those who committed killing, stealing, lust, and lies, and cleverly praised alcohol to make precept-keepers drink, fall into Hatsukaru, where they are attacked by red-hot iron dogs and iron-beaked vultures.",
       target: { x: 82.2, y: 53.2, w: 7.5, h: 85.8, scale: 4.6 },
-      jump: { type: "chapter", chapter: 1 },
       jumpLabelJa: "関連シーン（第1段）を見る",
       jumpLabelEn: "View Related Scene (Chapter 1)",
     },
@@ -113,7 +112,6 @@ export const JIGOKUSOUSHI_ANZYUIN_QUIZ: QuizDefinition = {
       explanationEn:
         "In Kamatsumushi, as karmic retribution for diluting sake to profit, countless worms spring from the sinners' own bodies and devour their flesh down to the bone marrow.",
       target: { x: 61.2, y: 47.9, w: 9.3, h: 91.7, scale: 4.6 },
-      jump: { type: "chapter", chapter: 2 },
       jumpLabelJa: "関連シーン（第2段）を見る",
       jumpLabelEn: "View Related Scene (Chapter 2)",
     },
@@ -155,7 +153,6 @@ export const JIGOKUSOUSHI_ANZYUIN_QUIZ: QuizDefinition = {
       explanationEn:
         "In Unkamu, where those who intoxicated and toyed with precept-keepers fall, sinners are cast into fire 200 cubits thick, burning away completely only to revive and be burned again in an endless cycle.",
       target: { x: 37.7, y: 48.4, w: 10, h: 92.9, scale: 4.6 },
-      jump: { type: "chapter", chapter: 3 },
       jumpLabelJa: "関連シーン（第3段）を見る",
       jumpLabelEn: "View Related Scene (Chapter 3)",
     },
@@ -182,7 +179,6 @@ export const JIGOKUSOUSHI_ANZYUIN_QUIZ: QuizDefinition = {
       explanationEn:
         "In Uenkaseki, flaming stones rain from the sky while sinners are forced to swim endlessly in the Nepputsu River, a boiling mixture of molten copper, molten tin, and hot blood.",
       target: { x: 9.2, y: 45.6, w: 10.7, h: 91, scale: 4.6 },
-      jump: { type: "chapter", chapter: 4 },
       jumpLabelJa: "関連シーン（第4段）を見る",
       jumpLabelEn: "View Related Scene (Chapter 4)",
     },

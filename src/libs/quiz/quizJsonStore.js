@@ -25,15 +25,28 @@ function safeQuizFileName(quizId) {
 }
 
 /** titleen / slug / 別名 → ディスク上のクイズ JSON id */
+function safeDecodeUriKey(raw) {
+  const str = String(raw ?? "").trim();
+  if (!str) return "";
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+}
+
 function normalizeQuizLookupKey(raw) {
-  return String(raw ?? "")
+  return safeDecodeUriKey(raw)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .replace(/-/g, "_")
     .toLowerCase();
 }
 
 export function resolveQuizRecordId(rawKey) {
-  const direct = safeQuizFileName(resolveQuizId(rawKey));
+  const decodedKey = safeDecodeUriKey(rawKey);
+  const direct = safeQuizFileName(resolveQuizId(decodedKey));
   if (direct && isTypescriptQuizId(direct)) {
     return direct;
   }
