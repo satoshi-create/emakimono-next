@@ -28,6 +28,7 @@ import {
   DISPLAY_WIDTH_DESKTOP,
   DISPLAY_WIDTH_MOBILE,
   isCdnImageConfig,
+  R2_UPLOAD_BASE,
 } from "@/utils/cloudflareImageUrl";
 import styles from "@/styles/LazyImage.module.css";
 import Image from "next/image";
@@ -81,7 +82,7 @@ const LazyImage = ({
   const [isSkeletonVisible, setSkeletonVisible] = useState(!alreadyHydrated);
   const [isImageLoaded, setImageLoaded] = useState(alreadyHydrated);
   const [retryCount, setRetryCount] = useState(0);
-  const [isPortrait, setIsPortrait] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(null);
 
   // ---------------------------------------------------------------------------
   // 2. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
@@ -89,6 +90,9 @@ const LazyImage = ({
   const containerRef = useRef(null);
   const retryTimerRef = useRef(null);
   const isMountedRef = useRef(true);
+  const isPageUnloadingRef = useRef(false);
+  /** 画面内（読み込み対象）かどうか。画面外スクロール後の (cancelled) を無視する */
+  const shouldHydrateRef = useRef(true);
   const isImageLoadedRef = useRef(alreadyHydrated);
   const loadStartTimeRef = useRef(null);
   const hasTrackedRef = useRef(false);
@@ -117,6 +121,19 @@ const LazyImage = ({
     return () => {
       isMountedRef.current = false;
       if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const markUnloading = () => {
+      isPageUnloadingRef.current = true;
+    };
+    window.addEventListener("beforeunload", markUnloading);
+    window.addEventListener("pagehide", markUnloading);
+    return () => {
+      window.removeEventListener("beforeunload", markUnloading);
+      window.removeEventListener("pagehide", markUnloading);
     };
   }, []);
 
@@ -255,8 +272,11 @@ const LazyImage = ({
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
+          shouldHydrateRef.current = true;
           startFallbackTimer();
         } else {
+          // 画面外: ブラウザが (cancelled) しても load_error にしない
+          shouldHydrateRef.current = false;
           clearFallbackTimer();
         }
       },
@@ -281,20 +301,35 @@ const LazyImage = ({
       ? DISPLAY_WIDTH_DESKTOP
       : DISPLAY_WIDTH_DESKTOP;
 
+  // 1回目は CF Transform（display）、リトライ時はオリジナル R2 URL（full）へフォールバック
   const cdnImageSrc = useMemo(() => {
+    if (isPortrait == null) return null;
     if (!useCdnLoader || !src?.src) return null;
+    if (retryCount === 0) {
+      return buildCloudflareImageUrl(src.src, [], {
+        purpose: "display",
+        requestWidth: cdnRequestWidth,
+        forceMobileBucket,
+        delivery: src?.delivery,
+        r2Key: src?.r2Key,
+      });
+    }
     let url = buildCloudflareImageUrl(src.src, [], {
-      purpose: "display",
-      requestWidth: cdnRequestWidth,
-      forceMobileBucket,
+      purpose: "full",
       delivery: src?.delivery,
       r2Key: src?.r2Key,
     });
-    if (retryCount > 0) {
+    // R2 以外（ローカル配信・外部 URL 等）は従来どおり ?retry= を付与
+    const isR2Original =
+      typeof url === "string" &&
+      url.startsWith(R2_UPLOAD_BASE) &&
+      !url.includes("/cdn-cgi/image/");
+    if (!isR2Original) {
       url += url.includes("?") ? `&retry=${retryCount}` : `?retry=${retryCount}`;
     }
     return url;
   }, [
+    isPortrait,
     useCdnLoader,
     src?.src,
     src?.delivery,
@@ -345,8 +380,9 @@ const LazyImage = ({
           }}
         />
       )}
+      {isPortrait != null && (
       <Image
-        key={`${hydrateKey ?? imageUrl}:${retryCount}:${cdnRequestWidth}`}
+        key={`${hydrateKey ?? imageUrl}:${retryCount}`}
         src={useCdnLoader ? cdnImageSrc : imageSrc}
         width={width}
         height={height}
@@ -416,21 +452,39 @@ const LazyImage = ({
           setImageLoaded(true);
           setSkeletonVisible(false);
         }}
-        onError={() => {
+        onError={(e) => {
           // -------------------------------------------------------------------
-          // [フロー 4] エラー（onError）— 同一配信元で1回リトライ後のみ load_error 計測
+          // [フロー 4] onError — 1回目 CF Transform → 失敗時はオリジナル R2 へフォールバック。
+          // キャンセル（アンマウント / ページ遷移 / 画面外）以外で失敗した場合のみ load_error を計測。
           // -------------------------------------------------------------------
+          if (!isMountedRef.current || isPageUnloadingRef.current) return;
+          if (
+            typeof document !== "undefined" &&
+            document.visibilityState === "hidden"
+          ) {
+            return;
+          }
+          if (!shouldHydrateRef.current) return;
+          const targetSrc =
+            e?.currentTarget?.currentSrc || e?.currentTarget?.src || "";
+          if (
+            !targetSrc ||
+            targetSrc.startsWith("data:") ||
+            targetSrc === PAPER_COLOR_BLUR_DATA_URL
+          ) {
+            return;
+          }
           if (retryCount < 1) {
             if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
             resetLoadStartTime();
             retryTimerRef.current = setTimeout(() => {
               retryTimerRef.current = null;
-              if (!isMountedRef.current) return;
+              if (!isMountedRef.current || isPageUnloadingRef.current) return;
+              if (!shouldHydrateRef.current) return;
               setRetryCount((prev) => prev + 1);
             }, 500);
             return;
           }
-          if (!isMountedRef.current) return;
           if (!hasTrackedRef.current && emakiId) {
             trackImageFallback(emakiId, uniqueIndex, "load_error");
             hasTrackedRef.current = true;
@@ -451,6 +505,7 @@ const LazyImage = ({
         }}
         className={styles.imageReady}
       />
+      )}
     </div>
   );
 };
