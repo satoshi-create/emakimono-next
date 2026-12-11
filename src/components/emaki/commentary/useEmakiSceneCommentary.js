@@ -290,13 +290,13 @@ const gendaibunRaw =
     getLocalizedField(current, "gendaibun", locale),
     genjiCh
   ) ||
-  (locale !== "ja" && !isEn
+  (locale !== "ja"
     ? getChapterFieldRaw(
         titleen,
         title,
         current.chapter,
-        "gendaibunen",
-        current.gendaibunen || "",
+        "gendaibun",
+        current.gendaibun || "",
         genjiCh
       )
     : "");
