@@ -35,7 +35,7 @@
 
 .barFramed {
   padding: 0.1rem 0.35rem 0.1rem 0.15rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
@@ -60,7 +60,7 @@
 
 .overlayFramed {
   padding: 0.12em 0.32em 0.12em 0.14em;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 @media (max-width: 1023px), (pointer: coarse) {

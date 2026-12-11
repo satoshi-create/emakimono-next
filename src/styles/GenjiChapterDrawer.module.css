@@ -70,7 +70,7 @@
   font-weight: 700;
   color: #fff;
   background: var(--clr-accent);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 2px 8px;
 }
 
@@ -123,7 +123,7 @@
   flex: 0 0 auto;
   padding: 3px 12px;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
   color: var(--clr-text-muted, #666);
   font-family: var(--font-ui);
@@ -164,7 +164,7 @@
   gap: 4px;
   padding: 6px 14px;
   border: 1px solid var(--clr-accent);
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(255, 140, 119, 0.08);
   color: var(--clr-accent);
   font-size: 0.78rem;

@@ -235,7 +235,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
         left: 10,
         zIndex: 5,
         padding: "2px 8px",
-        borderRadius: 999,
+        borderRadius: 2,
         fontSize: 10.5,
         fontWeight: 800,
         background: ruleBadge.bg,

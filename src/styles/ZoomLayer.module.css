@@ -111,7 +111,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--clr-surface);
   box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
   font-family: var(--font-ui);
@@ -172,7 +172,7 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
   color: var(--clr-text);
   font-size: 1.1rem;

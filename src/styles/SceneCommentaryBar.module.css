@@ -170,7 +170,7 @@
   max-width: 100%;
   padding: 2px 10px;
   border: 1px solid var(--bar-border, rgba(0, 0, 0, 0.12));
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
   color: var(--clr-text-muted, #666);
   font-family: var(--font-ui);
@@ -387,7 +387,7 @@
   padding: 6px 12px;
   pointer-events: auto;
   border: 1px solid var(--bar-border, rgba(0, 0, 0, 0.12));
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--bar-surface-solid, #fff);
   color: var(--clr-accent);
   font-size: 0.78rem;
@@ -453,7 +453,7 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(255, 255, 255, 0.72);
   color: var(--clr-text-muted, #666);
   font-size: 0.9rem;
@@ -513,7 +513,7 @@
   margin-left: 0.35rem;
   padding: 2px 10px;
   border: 1px solid var(--clr-accent);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--era-soft-bg, rgba(255, 140, 119, 0.12));
   color: var(--clr-accent);
   font-weight: 700;
@@ -599,7 +599,7 @@
   font-weight: 700;
   color: #fff;
   background: var(--clr-accent);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 2px 8px;
 }
 
@@ -648,7 +648,7 @@
   margin-left: 2px;
   padding: 3px 10px;
   border: 1px solid var(--era-accent, #ff8c77);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--era-soft-bg, rgba(255, 140, 119, 0.12));
   color: var(--era-accent, #ff8c77);
   font-family: var(--font-ui);

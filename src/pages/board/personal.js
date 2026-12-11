@@ -101,7 +101,7 @@ export default function PersonalBoardsPage() {
                   alignItems: "center",
                   background: "#f1f5f9",
                   padding: 3,
-                  borderRadius: 999,
+                  borderRadius: 2,
                   border: "1px solid #cbd5e1",
                 }}
               >
@@ -113,7 +113,7 @@ export default function PersonalBoardsPage() {
                     alignItems: "center",
                     gap: 5,
                     padding: "5px 12px",
-                    borderRadius: 999,
+                    borderRadius: 2,
                     fontSize: 12,
                     fontWeight: 700,
                     background: "#ffffff",
@@ -287,7 +287,7 @@ export default function PersonalBoardsPage() {
                             fontSize: 11,
                             fontWeight: 700,
                             padding: "2px 8px",
-                            borderRadius: 999,
+                            borderRadius: 2,
                             background: "#f1f5f9",
                             color: "#334155",
                             marginBottom: 8,

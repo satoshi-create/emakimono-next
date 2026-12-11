@@ -369,7 +369,7 @@ export function PolaroidModal({
                     ? "rgba(255, 255, 255, 0.1)"
                     : "rgba(0, 0, 0, 0.06)",
                 padding: "3px",
-                borderRadius: "999px",
+                borderRadius: 2,
                 border:
                   currentTheme === "sumi"
                     ? "1px solid rgba(201, 158, 68, 0.35)"
@@ -388,7 +388,7 @@ export function PolaroidModal({
                 }}
                 style={{
                   padding: "4px 14px",
-                  borderRadius: "999px",
+                  borderRadius: 2,
                   fontSize: "11px",
                   fontWeight: "600",
                   border: "none",
@@ -425,7 +425,7 @@ export function PolaroidModal({
                 }}
                 style={{
                   padding: "4px 14px",
-                  borderRadius: "999px",
+                  borderRadius: 2,
                   fontSize: "11px",
                   fontWeight: "600",
                   border: "none",

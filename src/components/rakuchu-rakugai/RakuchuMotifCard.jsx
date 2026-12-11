@@ -187,7 +187,7 @@ export function RakuchuMotifCard({
             alignItems: "center",
             gap: 3,
             padding: "2px 6px",
-            borderRadius: 999,
+            borderRadius: 2,
             border: "1px solid #d8d0c3",
             background: "#f4f1ea",
             color: liked ? "#be123c" : "#6b5d4f",
@@ -234,7 +234,7 @@ export function RakuchuMotifCard({
               onClick={() => setScrollIndex(availIdx)}
               style={{
                 padding: "2px 8px",
-                borderRadius: 999,
+                borderRadius: 2,
                 border: active
                   ? `1px solid ${theme.borderColor}`
                   : "1px solid #d8d0c3",
@@ -463,7 +463,7 @@ export function RakuchuMotifCard({
             alignItems: "center",
             gap: 4,
             padding: "4px 8px",
-            borderRadius: 999,
+            borderRadius: 2,
             border: "1px solid #d8d0c3",
             background: "#f4f1ea",
             color: liked ? "#be123c" : "#6b5d4f",
@@ -500,7 +500,7 @@ export function RakuchuMotifCard({
                 onClick={() => setScrollIndex(availIdx)}
                 style={{
                   padding: "5px 10px",
-                  borderRadius: 999,
+                  borderRadius: 2,
                   border: active
                     ? `1px solid ${theme.borderColor}`
                     : "1px solid #d8d0c3",

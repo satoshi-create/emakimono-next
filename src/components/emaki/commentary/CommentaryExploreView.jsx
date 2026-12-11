@@ -268,7 +268,7 @@ const CommentaryExploreView = ({
                   cursor: "pointer",
                   width: isActive ? "14px" : "5px",
                   height: "5px",
-                  borderRadius: "9999px",
+                  borderRadius: 2,
                   backgroundColor: isActive
                     ? "var(--era-accent)"
                     : "var(--bar-divider, #d6d3d1)",

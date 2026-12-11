@@ -596,7 +596,7 @@ export default function SpotEditOverlay({
                   fontSize: "10px",
                   fontWeight: 800,
                   lineHeight: 1.2,
-                  borderRadius: "999px",
+                  borderRadius: 2,
                   userSelect: "none",
                 }}
               >

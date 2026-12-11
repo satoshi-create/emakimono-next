@@ -79,7 +79,7 @@ const linkStyle = {
   alignItems: "center",
   gap: 6,
   padding: "7px 14px",
-  borderRadius: 999,
+  borderRadius: 2,
   background: "#fffbeb",
   border: "1px solid #d97706",
   color: "#b45309",

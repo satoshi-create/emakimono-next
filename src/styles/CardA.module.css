@@ -447,7 +447,7 @@
 .controlChip {
   font-size: 0.72rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--clr-grey-light, #ddd);
   background: #fff;
   color: var(--clr-black);

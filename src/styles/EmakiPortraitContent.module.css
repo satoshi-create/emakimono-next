@@ -68,7 +68,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.12rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid #c59b27;
   background: rgb(197 155 39 / 0.12);
   color: #8a6405;
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgb(255 140 119 / 0.12);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);
@@ -204,7 +204,7 @@
 .linkedbutton {
   background: var(--clr-accent-02);
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: 2px;
   transition: var(--transition);
   font-family: var(--font-ui);
   padding: 0.5rem;

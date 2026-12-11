@@ -387,7 +387,7 @@ const styles = {
     zIndex: 500,
     background: "#1e293b",
     color: "#ffffff",
-    borderRadius: 9999,
+    borderRadius: 2,
     padding: "10px 16px",
     boxShadow: "0 4px 12px rgba(15, 23, 42, 0.25)",
     border: "none",

@@ -162,7 +162,7 @@ export function RakuchuMotifSection({
             onClick={() => setIsExpanded((v) => !v)}
             style={{
               padding: "10px 20px",
-              borderRadius: 999,
+              borderRadius: 2,
               border: "1px solid #d8d0c3",
               background: "#f4f1ea",
               color: "#3b3228",

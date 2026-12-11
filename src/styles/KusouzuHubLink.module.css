@@ -6,7 +6,7 @@
   flex: 0 0 auto;
   padding: 3px 10px;
   border: 1px solid var(--clr-accent, #ff8c77);
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgb(255 140 119 / 0.08);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);

@@ -10,7 +10,7 @@
   background: rgba(255, 252, 246, 0.96);
   border: 1px solid rgba(120, 113, 108, 0.25);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 5px 12px 5px 16px;
   width: max-content;
   max-width: min(88vw, 640px);

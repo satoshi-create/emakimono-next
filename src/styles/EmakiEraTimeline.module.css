@@ -27,7 +27,7 @@
 .summaryBadge {
   display: inline-block;
   padding: 0.125rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 2px;
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -132,7 +132,7 @@
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--clr-grey-light);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--clr-surface);
   color: var(--clr-text-muted);
   font-size: 1.125rem;

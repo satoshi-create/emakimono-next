@@ -120,7 +120,7 @@
   border: 1px solid #c9c4b8;
   background: rgba(255, 255, 255, 0.72);
   color: #374151;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 4px 10px;
   font-size: 11px;
   line-height: 1.35;
@@ -445,7 +445,7 @@
   margin-left: auto;
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid rgb(20 20 20 / 0.14);
   background: rgb(255 255 255 / 0.9);
   color: var(--clr-text);

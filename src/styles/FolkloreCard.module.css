@@ -36,7 +36,7 @@
 .tag {
   font-size: 0.72rem;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(84, 137, 106, 0.14);
   color: #2f5a3f;
 }
@@ -44,7 +44,7 @@
 .era {
   font-size: 0.72rem;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(0, 0, 0, 0.05);
   color: var(--clr-text-muted);
 }

@@ -265,7 +265,7 @@
   font-weight: 700;
   color: #fff;
   background: var(--clr-accent, #c2410c);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 1px 8px;
   margin-bottom: 3px;
   line-height: 1.4;

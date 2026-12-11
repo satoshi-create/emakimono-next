@@ -328,7 +328,7 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid #c59b27;
   background: rgb(197 155 39 / 0.12);
   color: #8a6405;
@@ -365,7 +365,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgb(255 140 119 / 0.12);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);
@@ -405,7 +405,7 @@
   margin-top: 0.5rem;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: 2px;
   color: var(--clr-accent-02);
   font-family: var(--font-ui);
   font-size: 13px;
@@ -422,7 +422,7 @@
   align-self: center;
   background: var(--clr-accent-02);
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: 2px;
   transition: var(--transition);
   font-family: var(--font-ui);
   padding: 0.5rem 1rem;

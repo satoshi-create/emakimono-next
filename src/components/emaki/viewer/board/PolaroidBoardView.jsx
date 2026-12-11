@@ -221,7 +221,7 @@ export function PolaroidBoardView() {
             alignItems: "center",
             gap: 10,
             padding: "10px 18px",
-            borderRadius: 999,
+            borderRadius: 2,
             backgroundColor: "#1e293b",
             color: "#ffffff",
             fontSize: 13,
