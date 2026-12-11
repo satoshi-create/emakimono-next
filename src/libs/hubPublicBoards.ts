@@ -39,6 +39,11 @@ export function extractHubSlugsFromBoardDescription(
 export type HubBoardSummary = {
   id?: string;
   title?: string;
+  title_en?: string;
+  title_zh?: string;
+  title_fr?: string;
+  title_es?: string;
+  title_ko?: string;
   description?: string;
   itemCount?: number;
 };

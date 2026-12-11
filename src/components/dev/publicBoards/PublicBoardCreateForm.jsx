@@ -20,6 +20,8 @@ export function PublicBoardCreateForm({
   const {
     title,
     setTitle,
+    titleEn,
+    setTitleEn,
     description,
     setDescription,
     odaiPrompt,
@@ -52,6 +54,18 @@ export function PublicBoardCreateForm({
           required
           style={inputStyle}
           placeholder="例: 春の絵巻コラージュ"
+        />
+        <label style={labelStyle} htmlFor="board-title-en">
+          英語タイトル（任意・LinkedPublicBoards の en 表示用）
+        </label>
+        <input
+          id="board-title-en"
+          type="text"
+          value={titleEn}
+          onChange={(e) => setTitleEn(e.target.value)}
+          maxLength={120}
+          style={inputStyle}
+          placeholder="e.g. Animals in Emaki"
         />
         <label style={labelStyle} htmlFor="board-odai-prompt">
           お題ミッション（任意・120文字まで）

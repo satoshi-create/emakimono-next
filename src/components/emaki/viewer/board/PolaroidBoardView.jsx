@@ -319,7 +319,7 @@ export function PolaroidBoardView() {
                 ...it,
                 likedIds: likedIds[it.id] ? [it.id] : [],
               }));
-              const ruleBadgeMap = computeCardRuleBadges(itemsWithLikes, odaiMeta, isEn);
+              const ruleBadgeMap = computeCardRuleBadges(itemsWithLikes, odaiMeta, isEn, t);
 
               return items.map((item) => {
                 const ruleBadge = ruleBadgeMap.get(item.id) || null;

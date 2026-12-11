@@ -184,7 +184,7 @@ export function getBoardCardPermissions(
  * お題ルール（utaawase / unique / coop）に基づき、全カードのルールバッジマップ（id -> badge）を算出する
  * 新しい対戦・協力ルールを追加する場合はここにケースを1つ追加するだけでカード表示へ反映される。
  */
-export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false) {
+export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false, t = null) {
   const badgeMap = new Map();
   if (!Array.isArray(items) || items.length === 0 || !odaiMeta) {
     return badgeMap;
@@ -206,21 +206,21 @@ export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false)
       const total = getTotalLikes(it);
       if (maxLikes > 0 && total === maxLikes) {
         badgeMap.set(it.id, {
-          label: isEn ? "👑 Best Verse" : "👑 ベスト一句",
+          label: typeof t === "function" ? t("polaroidBoard.badgeBestVerse") : isEn ? "👑 Best Verse" : "👑 ベスト一句",
           bg: "#fef3c7",
           color: "#92400e",
           border: "#f59e0b",
         });
       } else if (idx % 2 === 0) {
         badgeMap.set(it.id, {
-          label: isEn ? "🌸 Left Team" : "🌸 左方（紅組）",
+          label: typeof t === "function" ? t("polaroidBoard.badgeLeftTeam") : isEn ? "🌸 Left Team" : "🌸 左方（紅組）",
           bg: "#ffe4e6",
           color: "#9f1239",
           border: "#fda4af",
         });
       } else {
         badgeMap.set(it.id, {
-          label: isEn ? "🌊 Right Team" : "🌊 右方（白組）",
+          label: typeof t === "function" ? t("polaroidBoard.badgeRightTeam") : isEn ? "🌊 Right Team" : "🌊 右方（白組）",
           bg: "#e0f2fe",
           color: "#075985",
           border: "#7dd3fc",
@@ -241,7 +241,7 @@ export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false)
       const key = String(it.displayChapter || it.displayTitle || "").trim();
       if (key && (counts.get(key) || 0) >= 2) {
         badgeMap.set(it.id, {
-          label: isEn ? "⚠️ Duplicate Scene" : "⚠️ かぶり中！",
+          label: typeof t === "function" ? t("polaroidBoard.badgeDuplicate") : isEn ? "⚠️ Duplicate Scene" : "⚠️ かぶり中！",
           bg: "#fee2e2",
           color: "#991b1b",
           border: "#fca5a5",

@@ -89,10 +89,37 @@ async function handleGet(req, res, boardId) {
     const board = boards[0];
 
     res.setHeader("Cache-Control", "no-store");
+    const titleI18n = {};
+    try {
+      const odaiMatch =
+        typeof board.description === "string" &&
+        board.description.match(/<!--odai:(\{[\s\S]*?\})-->/);
+      if (odaiMatch) {
+        const parsed = JSON.parse(odaiMatch[1]);
+        for (const key of [
+          "title_en",
+          "title_zh",
+          "title_fr",
+          "title_es",
+          "title_ko",
+        ]) {
+          const loc = key.slice("title_".length);
+          const camel = `title${loc.charAt(0).toUpperCase()}${loc.slice(1)}`;
+          const raw = parsed?.[key] ?? parsed?.[camel];
+          if (typeof raw === "string" && raw.trim()) {
+            titleI18n[key] = raw.trim();
+          }
+        }
+      }
+    } catch {
+      /* ignore malformed odai */
+    }
+
     return res.status(200).json({
       board: {
         id: board.id,
         title: board.title,
+        ...titleI18n,
         description: board.description || "",
         visibility: board.visibility || "unlisted",
         isOwner: board.createdByHash === visitorHash,

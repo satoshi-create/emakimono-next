@@ -11,6 +11,7 @@ import {
 
 export function useDevPublicBoards() {
   const [title, setTitle] = useState("");
+  const [titleEn, setTitleEn] = useState("");
   const [description, setDescription] = useState("");
   const [odaiPrompt, setOdaiPrompt] = useState("");
   const [odaiMode, setOdaiMode] = useState("coop");
@@ -52,6 +53,7 @@ export function useDevPublicBoards() {
 
   const resetCreateForm = useCallback(() => {
     setTitle("");
+    setTitleEn("");
     setDescription("");
     setOdaiPrompt("");
     setOdaiMode("coop");
@@ -83,6 +85,7 @@ export function useDevPublicBoards() {
                 mode: odaiMode,
                 targetCount: 0,
                 onePerUser: odaiOnePerUser,
+                title_en: titleEn.trim(),
               },
               relatedHubSlugs
             ),
@@ -103,6 +106,7 @@ export function useDevPublicBoards() {
     },
     [
       title,
+      titleEn,
       description,
       odaiPrompt,
       odaiMode,
@@ -234,6 +238,8 @@ export function useDevPublicBoards() {
     createForm: {
       title,
       setTitle,
+      titleEn,
+      setTitleEn,
       description,
       setDescription,
       odaiPrompt,

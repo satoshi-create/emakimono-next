@@ -166,6 +166,7 @@ export default function DynamicHubPage({
     if (hub?.linkedBoardId) {
       const existing = byId.get(hub.linkedBoardId);
       byId.set(hub.linkedBoardId, {
+        ...(linkedBoard || {}),
         ...(existing || {}),
         id: hub.linkedBoardId,
         title: existing?.title || linkedBoard?.title,

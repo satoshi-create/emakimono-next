@@ -55,18 +55,38 @@ function normalizeInitialItem(raw, boardId, visitorHash, fallbackAuthor, index) 
 // 2. エントリポイント（POST: コラボボード新規発行）
 // =============================================================================
 
-function extractBoardSortOrder(description) {
+function parseOdaiFromDescription(description) {
   if (typeof description !== "string") return null;
   const match = description.match(/<!--odai:(\{[\s\S]*?\})-->/);
   if (!match) return null;
   try {
-    const parsed = JSON.parse(match[1]);
-    return typeof parsed?.sortOrder === "number" && Number.isFinite(parsed.sortOrder)
-      ? parsed.sortOrder
-      : null;
+    return JSON.parse(match[1]);
   } catch {
     return null;
   }
+}
+
+function extractBoardSortOrder(description) {
+  const parsed = parseOdaiFromDescription(description);
+  return typeof parsed?.sortOrder === "number" && Number.isFinite(parsed.sortOrder)
+    ? parsed.sortOrder
+    : null;
+}
+
+/** odai 内の多言語タイトルを API レスポンス用フィールドへ展開 */
+function extractBoardTitleI18n(description) {
+  const parsed = parseOdaiFromDescription(description);
+  if (!parsed || typeof parsed !== "object") return {};
+  const out = {};
+  for (const key of ["title_en", "title_zh", "title_fr", "title_es", "title_ko"]) {
+    const loc = key.slice("title_".length);
+    const camel = `title${loc.charAt(0).toUpperCase()}${loc.slice(1)}`;
+    const raw = parsed[key] ?? parsed[camel];
+    if (typeof raw === "string" && raw.trim()) {
+      out[key] = raw.trim();
+    }
+  }
+  return out;
 }
 
 async function handleGetPublicBoards(req, res) {
@@ -107,6 +127,7 @@ async function handleGetPublicBoards(req, res) {
       .map((b) => ({
         id: b.id,
         title: b.title,
+        ...extractBoardTitleI18n(b.description),
         description: b.description || "",
         visibility: b.visibility,
         itemCount: Number(b.itemCount ?? 0),
