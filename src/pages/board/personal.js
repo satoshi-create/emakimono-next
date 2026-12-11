@@ -101,7 +101,7 @@ export default function PersonalBoardsPage() {
                   alignItems: "center",
                   background: "#f1f5f9",
                   padding: 3,
-                  borderRadius: 999,
+                  borderRadius: 2,
                   border: "1px solid #cbd5e1",
                 }}
               >
@@ -113,7 +113,7 @@ export default function PersonalBoardsPage() {
                     alignItems: "center",
                     gap: 5,
                     padding: "5px 12px",
-                    borderRadius: 999,
+                    borderRadius: 2,
                     fontSize: 12,
                     fontWeight: 700,
                     background: "#ffffff",
@@ -150,7 +150,7 @@ export default function PersonalBoardsPage() {
           style={{
             background: "#f9fafb",
             border: "1px solid #e5e7eb",
-            borderRadius: 12,
+            borderRadius: 0,
             padding: 16,
             marginBottom: 28,
           }}
@@ -175,7 +175,7 @@ export default function PersonalBoardsPage() {
                 style={{
                   flex: "1 1 260px",
                   padding: "9px 12px",
-                  borderRadius: 8,
+                  borderRadius: 0,
                   border: "1px solid #d1d5db",
                   fontSize: 14,
                   background: "#fff",
@@ -186,7 +186,7 @@ export default function PersonalBoardsPage() {
                 disabled={creating}
                 style={{
                   padding: "9px 16px",
-                  borderRadius: 8,
+                  borderRadius: 0,
                   border: "none",
                   background: "#111827",
                   color: "#fff",
@@ -209,7 +209,7 @@ export default function PersonalBoardsPage() {
               style={{
                 width: "100%",
                 padding: "8px 12px",
-                borderRadius: 8,
+                borderRadius: 0,
                 border: "1px solid #d1d5db",
                 fontSize: 13,
                 background: "#fff",
@@ -240,7 +240,7 @@ export default function PersonalBoardsPage() {
                   key={b.id}
                   style={{
                     position: "relative",
-                    borderRadius: 12,
+                    borderRadius: 0,
                     border: "1px solid #e5e7eb",
                     background: "#fff",
                     boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
@@ -259,7 +259,7 @@ export default function PersonalBoardsPage() {
                         border: "1px solid #e5e7eb",
                         background: "#fff",
                         color: "#9ca3af",
-                        borderRadius: 6,
+                        borderRadius: 0,
                         fontSize: 12,
                         padding: "2px 8px",
                         cursor: "pointer",
@@ -287,7 +287,7 @@ export default function PersonalBoardsPage() {
                             fontSize: 11,
                             fontWeight: 700,
                             padding: "2px 8px",
-                            borderRadius: 999,
+                            borderRadius: 2,
                             background: "#f1f5f9",
                             color: "#334155",
                             marginBottom: 8,

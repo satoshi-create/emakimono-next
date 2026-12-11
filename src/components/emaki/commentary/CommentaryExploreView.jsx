@@ -221,7 +221,7 @@ const CommentaryExploreView = ({
                   color: "var(--bar-text-muted, #9ca3af)",
                   border: "1px solid var(--bar-border, #d1d5db)",
                   padding: "0 0.25rem",
-                  borderRadius: "0.125rem",
+                  borderRadius: "0",
                   lineHeight: "1.2",
                   display: "inline-block",
                   verticalAlign: "middle",
@@ -268,7 +268,7 @@ const CommentaryExploreView = ({
                   cursor: "pointer",
                   width: isActive ? "14px" : "5px",
                   height: "5px",
-                  borderRadius: "9999px",
+                  borderRadius: 2,
                   backgroundColor: isActive
                     ? "var(--era-accent)"
                     : "var(--bar-divider, #d6d3d1)",

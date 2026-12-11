@@ -19,7 +19,7 @@ function ThumbStack({ thumbs = [], title }) {
           minHeight: 120,
           background:
             "linear-gradient(145deg, #f5f0e8 0%, #e8e0d4 50%, #ddd4c4 100%)",
-          borderRadius: 8,
+          borderRadius: 0,
           border: "1px solid rgba(20, 20, 20, 0.08)",
         }}
       />
@@ -43,7 +43,7 @@ function ThumbStack({ thumbs = [], title }) {
             inset: "6px 4px 2px 8px",
             background:
               "linear-gradient(145deg, #f7f2ea 0%, #ebe3d6 60%, #e0d6c6 100%)",
-            borderRadius: 6,
+            borderRadius: 0,
             border: "1px solid rgba(20, 20, 20, 0.1)",
             transform: "rotate(-3deg)",
             boxShadow: "0 2px 6px rgba(0,0,0,0.06)",
@@ -55,7 +55,7 @@ function ThumbStack({ thumbs = [], title }) {
             width: "88%",
             height: "90%",
             margin: "6% auto 0",
-            borderRadius: 6,
+            borderRadius: 0,
             overflow: "hidden",
             border: "1px solid rgba(20, 20, 20, 0.12)",
             boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
@@ -109,7 +109,7 @@ function ThumbStack({ thumbs = [], title }) {
             height: "86%",
             zIndex: layer.z,
             transform: `rotate(${layer.rotate})`,
-            borderRadius: 6,
+            borderRadius: 0,
             overflow: "hidden",
             border: "1px solid rgba(20, 20, 20, 0.14)",
             boxShadow: "0 4px 14px rgba(0,0,0,0.14)",
@@ -209,7 +209,7 @@ export function HomeHubSection({ hubs = [], surface = true }) {
                   minHeight: 148,
                   background: "#ffffff",
                   border: "1px solid rgba(20, 20, 20, 0.09)",
-                  borderRadius: 10,
+                  borderRadius: 0,
                   overflow: "hidden",
                   textDecoration: "none",
                   color: "inherit",
@@ -246,7 +246,7 @@ export function HomeHubSection({ hubs = [], surface = true }) {
                         color: "#57534e",
                         background: "rgba(20, 20, 20, 0.05)",
                         border: "1px solid rgba(20, 20, 20, 0.08)",
-                        borderRadius: 4,
+                        borderRadius: 0,
                         padding: "2px 8px",
                         marginBottom: 8,
                       }}

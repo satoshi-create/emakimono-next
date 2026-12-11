@@ -36,7 +36,7 @@ export const smallButtonStyle = {
   padding: "6px 12px",
   background: "#eef2f7",
   color: "#1a1a1a",
-  borderRadius: "6px",
+  borderRadius: "0",
   border: "1px solid #c8ccd4",
   fontSize: "0.82rem",
   fontWeight: 500,
@@ -57,7 +57,7 @@ export const successButtonStyle = {
 
 export const questionCardStyle = {
   border: "1px solid #e2e6ec",
-  borderRadius: "10px",
+  borderRadius: "0",
   padding: "1rem 1.1rem",
   marginBottom: "0.85rem",
   background: "#fafbfc",

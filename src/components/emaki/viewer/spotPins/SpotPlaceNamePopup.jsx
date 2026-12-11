@@ -62,14 +62,14 @@ export default function SpotPlaceNamePopup({
     background: "rgb(20 20 20 / 0.96)",
     color: "#fff",
     fontSize: 12,
-    borderRadius: 8,
+    borderRadius: 0,
     boxShadow: "0 4px 16px rgb(0 0 0 / 0.4)",
     border: "1px solid #666",
   };
 
   const inputStyle = {
     padding: "4px 6px",
-    borderRadius: 4,
+    borderRadius: 0,
     border: "1px solid #666",
     background: "#222",
     color: "#fff",
@@ -155,7 +155,7 @@ export default function SpotPlaceNamePopup({
                       width: "100%",
                       textAlign: "left",
                       padding: "5px 6px",
-                      borderRadius: 4,
+                      borderRadius: 0,
                       border: "1px solid #444",
                       background: "#2a2a2a",
                       color: "#fff",
@@ -202,7 +202,7 @@ export default function SpotPlaceNamePopup({
                           marginTop: 2,
                           padding: "1px 5px",
                           fontSize: 10,
-                          borderRadius: 4,
+                          borderRadius: 0,
                           background: "#444",
                           color: "#ccc",
                         }}
@@ -238,7 +238,7 @@ export default function SpotPlaceNamePopup({
               background: "transparent",
               color: "#aaa",
               border: "1px solid #555",
-              borderRadius: 6,
+              borderRadius: 0,
               cursor: "pointer",
             }}
           >
@@ -305,7 +305,7 @@ export default function SpotPlaceNamePopup({
               background: "#54896a",
               color: "#fff",
               border: "none",
-              borderRadius: 6,
+              borderRadius: 0,
               fontWeight: 600,
               cursor: "pointer",
             }}

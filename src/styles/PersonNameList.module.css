@@ -83,7 +83,7 @@
   color: var(--clr-text-muted);
   border: 1px solid var(--clr-grey-light);
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 2px;
   margin-top: -0.25rem;
 }
 

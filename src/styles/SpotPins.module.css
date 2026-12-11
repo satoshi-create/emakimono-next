@@ -42,7 +42,7 @@
   color: rgb(20 20 20);
   background-color: rgb(255 255 255 / 92%);
   border: 1px solid rgb(20 20 20);
-  border-radius: 2px;
+  border-radius: 0;
   box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
   font-family: var(--font-classical);
   font-size: clamp(0.62rem, 0.5rem + 0.5vw, 0.85rem);
@@ -92,7 +92,7 @@
 }
 .pinPower .dot {
   background-color: #4b2e83;
-  border-radius: 1px;
+  border-radius: 0;
 }
 
 .pinTemple {
@@ -114,7 +114,7 @@
   background-color: #1d6fa5;
   width: 0.55em;
   height: 0.32em;
-  border-radius: 999px;
+  border-radius: 2px;
 }
 
 .pinTown {
@@ -125,7 +125,7 @@
 .pinTown .dot {
   background-color: #c58b2a;
   transform: rotate(45deg);
-  border-radius: 1px;
+  border-radius: 0;
 }
 
 .label {

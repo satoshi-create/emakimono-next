@@ -4,7 +4,7 @@
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
 import styles from "@/styles/SceneCommentaryBar.module.css";
-import { faList, faTimeline, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faList, faTimeline } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -114,22 +114,6 @@ export function SceneCommentaryUtilityView({
             }
           />
         ) : null}
-        <button
-          type="button"
-          className={styles.closeBtn}
-          onClick={() => {
-            shell.setViewMode("commentary");
-            shell.setClosed(true);
-          }}
-          aria-label={t("viewer.closeCommentaryBar", {
-            defaultValue:
-              locale === "en"
-                ? "Close commentary bar"
-                : "解説バーを閉じる",
-          })}
-        >
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
       </div>
     </div>
   );

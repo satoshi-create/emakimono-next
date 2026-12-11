@@ -44,7 +44,7 @@
   font-family: var(--font-ui);
   font-size: 0.8rem;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 2px;
   cursor: pointer;
 }
 

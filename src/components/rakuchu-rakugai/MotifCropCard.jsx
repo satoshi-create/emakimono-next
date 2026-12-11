@@ -17,7 +17,7 @@ export function MotifCropCard({
         style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: 10,
+          borderRadius: 0,
           background:
             "repeating-linear-gradient(-12deg, #f4efe6 0, #f4efe6 8px, #ebe4d8 8px, #ebe4d8 16px)",
           border: "2px dashed rgba(120, 90, 60, 0.35)",
@@ -45,7 +45,7 @@ export function MotifCropCard({
       style={{
         position: "relative",
         overflow: "hidden",
-        borderRadius: 10,
+        borderRadius: 0,
         width: "100%",
         background: "#1a1510",
         ...style,

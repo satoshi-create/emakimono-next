@@ -95,6 +95,7 @@ export default function useEmakiViewerOrchestrator({
   // 内部ブリッジ Ref
   const enterZoomRef = useRef(null);
   const zoomToSlicePercentRef = useRef(null);
+  const isZoomedRef = useRef(false);
   const touchDoubleTapAtRef = useRef(0);
   const contentWindowMountedRef = useRef(new Set());
   const contentWindowEmakiRef = useRef(data.id);
@@ -232,6 +233,7 @@ export default function useEmakiViewerOrchestrator({
     liveSceneIndex,
     articleRef,
     zoomToSlicePercentRef,
+    isZoomedRef,
   });
 
   const shareTitle =
@@ -350,6 +352,7 @@ export default function useEmakiViewerOrchestrator({
     onDoubleTap: handleViewerDoubleTap,
     containerRef: entryContainerRef,
     requestZoomRef: enterZoomRef,
+    orientation,
     maxScale:
       typeof data?.maxScale === "number"
         ? data.maxScale
@@ -362,6 +365,7 @@ export default function useEmakiViewerOrchestrator({
               ? 8
               : undefined,
   });
+  isZoomedRef.current = Boolean(isZoomed);
 
   // ズーム中はデスクトップ全画面と同様にコメンタリーをフローティング化し、
   // portrait の vh-45→vh-100 遷移でインフローバーが下にはみ出してクリップされるのを防ぐ。

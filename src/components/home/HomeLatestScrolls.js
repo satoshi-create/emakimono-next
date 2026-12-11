@@ -1,4 +1,6 @@
 import HomeGalleryLink from "@/components/home/HomeGalleryLink";
+import EmakiMetaBadges from "@/components/ui/EmakiMetaBadges";
+import { eraColor } from "@/utils/func";
 import Title from "@/components/ui/Title";
 import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks";
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
@@ -193,37 +195,29 @@ const HomeLatestScrolls = () => {
                     />
                   </div>
                   <div className={styles.body}>
-                    <div className={styles.metaRow}>
-                      <span className={styles.orderBadge}>
-                        {t("home.latestOrderBadge", { order: item.order })}
-                      </span>
-                      {item.order === 1 && (
-                        <span className={styles.newBadge}>
-                          {t("home.latestNewBadge")}
-                        </span>
-                      )}
-                      {item.publishedAt && (
-                        <span className={styles.date}>
-                          {formatPublishedAt(item.publishedAt, locale, t)}
-                        </span>
-                      )}
-                    </div>
+                    <EmakiMetaBadges
+                      layout="stacked"
+                      size="sm"
+                      orderLabel={t("home.latestOrderBadge", {
+                        order: item.order,
+                      })}
+                      newLabel={
+                        item.order === 1 ? t("home.latestNewBadge") : undefined
+                      }
+                      typeLabel={typeLabel}
+                      isByobu={isByobu}
+                      eraLabel={eraLabel}
+                      eraColor={eraColor(item.era || item.eraen)}
+                      dateLabel={
+                        item.publishedAt
+                          ? formatPublishedAt(item.publishedAt, locale, t)
+                          : undefined
+                      }
+                    />
                     <h3 className={styles.title}>
                       {scrollTitleForLocale(item, locale)}
                       {locale === "ja" && item.edition ? ` ${item.edition}` : ""}
                     </h3>
-                    <div className={styles.typeRow}>
-                      <span className={styles.era}>
-                        {eraLabel}
-                      </span>
-                      <span
-                        className={
-                          isByobu ? styles.typeBadgeByobu : styles.typeBadgeEmaki
-                        }
-                      >
-                        {typeLabel}
-                      </span>
-                    </div>
                   </div>
                 </a>
               </Link>

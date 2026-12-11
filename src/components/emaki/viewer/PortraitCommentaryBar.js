@@ -16,10 +16,7 @@ import {
   EmakiSceneBodyContent,
   resolveActivePanel,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
-import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
-import ShareButtons from "@/components/emaki/viewer/ShareButtons";
-import PortraitDiscoverySlot from "@/components/emaki/viewer/PortraitDiscoverySlot";
-import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
+import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import shared from "@/styles/SceneCommentaryBar.module.css";
 import styles from "@/styles/PortraitCommentaryBar.module.css";
 import {
@@ -81,67 +78,110 @@ export default function PortraitCommentaryBar({
     ? byobu.spotDisplay
     : emaki.emakiSpotDisplay;
 
-  const discoveryEnabled =
-    !byobu.isByobuSpotMode &&
-    shell.viewMode === "commentary" &&
-    !showFolkloreList;
-
-  const discoveryRemeasureKey = [
-    shell.closed,
-    shell.viewMode,
-    shell.expanded,
-    emaki.activeMode,
-    emaki.contentTab,
-    emaki.activeIndex,
-    navIndex,
-    byobu.isByobuSpotMode ? "byobu" : "emaki",
-  ].join("|");
-
   const renderBody = () => {
     if (byobu.isByobuSpotMode) {
-      return (
-        <>
-          <button
-            type="button"
-            className={`${shared.body} ${styles.body}`}
-            onClick={() => {}}
-            aria-expanded={shell.expanded}
-            aria-label={
-              shell.expanded
-                ? t("viewer.closeDetails")
-                : t("viewer.seeDetailsOfSection")
-            }
-          >
-            <span className={`${shared.bodyText} ${styles.bodyText}`}>
-              <ByobuSpotClampText
-                isByobuSpotMode={byobu.isByobuSpotMode}
-                activeByobuSpot={byobu.activeByobuSpot}
-                locale={locale}
-                spotDisplay={byobu.spotDisplay}
-              />
-            </span>
-          </button>
-          <div
-            style={{
-              padding: "0 14px 6px",
-              width: "100%",
-              flex: "0 0 auto",
-            }}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            <ByobuSpotPersistentActions
+      const clampBody = (
+        <button
+          type="button"
+          className={`${shared.body} ${styles.body}`}
+          onClick={() => {}}
+          aria-expanded={shell.expanded}
+          aria-label={
+            shell.expanded
+              ? t("viewer.closeDetails")
+              : t("viewer.seeDetailsOfSection")
+          }
+        >
+          <span className={`${shared.bodyText} ${styles.bodyText}`}>
+            <ByobuSpotClampText
               isByobuSpotMode={byobu.isByobuSpotMode}
               activeByobuSpot={byobu.activeByobuSpot}
               locale={locale}
-              allSpots={allSpots}
-              onSelectSpot={onSelectSpotFromCommentary}
               spotDisplay={byobu.spotDisplay}
-              crossEditionLinks={byobu.crossEditionLinks}
-              hubComparisonLink={byobu.hubComparisonLink}
-              titleen={titleen}
             />
+          </span>
+        </button>
+      );
+      const actionsRow = (
+        <div
+          className={styles.byobuActionsRow}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          <ByobuSpotPersistentActions
+            isByobuSpotMode={byobu.isByobuSpotMode}
+            activeByobuSpot={byobu.activeByobuSpot}
+            locale={locale}
+            allSpots={allSpots}
+            onSelectSpot={onSelectSpotFromCommentary}
+            spotDisplay={byobu.spotDisplay}
+            crossEditionLinks={byobu.crossEditionLinks}
+            hubComparisonLink={byobu.hubComparisonLink}
+            titleen={titleen}
+          />
+        </div>
+      );
+
+      const canSpotNav =
+        Boolean(byobu.activeByobuSpot) &&
+        Array.isArray(allSpots) &&
+        allSpots.length > 1;
+      if (!canSpotNav) {
+        return (
+          <>
+            {clampBody}
+            {actionsRow}
+          </>
+        );
+      }
+
+      const prev = byobu.prevSpot;
+      const next = byobu.nextSpot;
+      const leftItem = isLtr ? prev : next;
+      const rightItem = isLtr ? next : prev;
+      const emptyPrev =
+        locale === "ja" ? "前のスポットなし" : "No previous spot";
+      const emptyNext =
+        locale === "ja" ? "次のスポットなし" : "No next spot";
+
+      return (
+        <>
+          <div
+            className={styles.bodyRow}
+            role="navigation"
+            aria-label={
+              locale === "ja" ? "前後のスポットへ移動" : "Spot navigation"
+            }
+          >
+            <button
+              type="button"
+              className={styles.bodyNavBtn}
+              disabled={!leftItem}
+              aria-label={leftItem ? leftItem.title : isLtr ? emptyPrev : emptyNext}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (leftItem) byobu.handleNavigateSpot(leftItem.index);
+              }}
+            >
+              <span aria-hidden="true">‹</span>
+            </button>
+            {clampBody}
+            <button
+              type="button"
+              className={styles.bodyNavBtn}
+              disabled={!rightItem}
+              aria-label={
+                rightItem ? rightItem.title : isLtr ? emptyNext : emptyPrev
+              }
+              onClick={(e) => {
+                e.stopPropagation();
+                if (rightItem) byobu.handleNavigateSpot(rightItem.index);
+              }}
+            >
+              <span aria-hidden="true">›</span>
+            </button>
           </div>
+          {actionsRow}
         </>
       );
     }
@@ -398,88 +438,30 @@ export default function PortraitCommentaryBar({
           onPointerCancel={shell.onCardPointerCancel}
           onClickCapture={shell.onCardClickCapture}
         >
-          <div className={`${shared.titleLine} ${styles.titleLine}`}>
-            <button
-              type="button"
-              className={`${shared.titleBtn} ${styles.titleBtn}`}
-              aria-expanded={shell.expanded}
-              aria-label={
-                shell.expanded
-                  ? t("viewer.closeDetails")
-                  : t("viewer.seeDetailsOfSection")
-              }
-            >
-              <span
-                className={`${shared.title} ${styles.title}`}
-                style={{ color: "var(--era-text)" }}
-              >
-                {chapterTitle}
-              </span>
-            </button>
-            <div
-              className={`${shared.titleActions} ${styles.titleActions}`}
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
-              {sectionPageLabel ? (
-                <span
-                  className={styles.sectionPageIndicator}
-                  aria-label={
-                    emaki.contentTab === "panel"
-                      ? locale === "ja"
-                        ? `場面 ${sectionPageLabel}`
-                        : `Panel ${sectionPageLabel}`
-                      : locale === "ja"
-                        ? `段 ${sectionPageLabel}`
-                        : `Section ${sectionPageLabel}`
-                  }
-                >
-                  {sectionPageLabel}
-                </span>
-              ) : null}
-              {(byobu.isByobuSpotMode
-                ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
-                : emaki.current != null) ? (
-                <SceneLikeButton
-                  titleen={titleen}
-                  title={title}
-                  chapter={
-                    byobu.isByobuSpotMode
-                      ? byobu.activeByobuSpot?.name
-                      : emaki.current?.chapter
-                  }
-                  index={
-                    byobu.isByobuSpotMode
-                      ? byobu.spotLikeSceneIndex
-                      : emaki.current?.linkId
-                  }
-                  variant="bar"
-                />
-              ) : null}
-              <ShareButtons
-                variant="share"
-                navIndex={
-                  byobu.isByobuSpotMode
-                    ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
-                    : navIndex
-                }
-                emakiId={titleen}
-                openPolaroidModal={openPolaroidModal}
-                shareTitle={resolveCommentaryShareTitle({
-                  baseShareTitle,
-                  byobu,
-                  spotDisplay,
-                  emaki,
-                  locale,
-                })}
-                spotId={
-                  byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
-                    ? String(byobu.activeByobuSpot.id)
-                    : undefined
-                }
-              />
-            </div>
-          </div>
+          <SceneCommentaryBarHeaderView
+            shell={shell}
+            chapterTitle={chapterTitle}
+            toggleExpanded={() => {}}
+            t={t}
+            emaki={emaki}
+            byobu={byobu}
+            titleen={titleen}
+            title={title}
+            baseShareTitle={baseShareTitle}
+            spotDisplay={spotDisplay}
+            locale={locale}
+            navIndex={navIndex}
+            openPolaroidModal={openPolaroidModal}
+            sectionPageLabel={sectionPageLabel}
+            showHubLinks={false}
+            showShare
+            showCloseButton={false}
+            titleLineClassName={styles.titleLine}
+            titleBtnClassName={styles.titleBtn}
+            titleClassName={styles.title}
+            titleActionsClassName={styles.titleActions}
+            sectionPageClassName={styles.sectionPageIndicator}
+          />
 
           {shell.viewMode === "index" ? (
             byobu.isByobuSpotMode ? (
@@ -547,15 +529,8 @@ export default function PortraitCommentaryBar({
             </>
           )}
 
-          <PortraitDiscoverySlot
-            data={data}
-            locale={locale}
-            enabled={discoveryEnabled}
-            remeasureKey={discoveryRemeasureKey}
-          />
-
           <div className={`${shared.utilityActions} ${styles.utilityActions}`}>
-            {!byobu.isByobuSpotMode && portraitFooterMeta ? (
+            {portraitFooterMeta ? (
               <div className={styles.portraitMetaRow}>
                 <div className={styles.portraitMetaFooter}>
                   {portraitFooterMeta.titleNode}
@@ -591,6 +566,12 @@ export default function PortraitCommentaryBar({
                       }`}
                       onClick={() => {
                         setIsFolkloreOpen(false);
+                        if (byobu.isByobuSpotMode) {
+                          shell.setViewMode((v) =>
+                            v === "index" ? "commentary" : "index"
+                          );
+                          return;
+                        }
                         if (onOpenSectionIndexModal) {
                           onOpenSectionIndexModal({
                             indexRows: emaki.indexRows,

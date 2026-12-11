@@ -31,7 +31,7 @@
   grid-template-columns: minmax(2vw, auto) 1fr minmax(2vw, auto);
   grid-template-rows: 2vw auto 1fr 2vw;
   background-color: white;
-  border-radius: 8px;
+  border-radius: 0;
   width: 90vw;
   height: 90vh;
   max-width: 1200px;
@@ -71,8 +71,8 @@
   grid-column: 2;
   grid-row: 3;
   font-size: 1.5rem;
-  border: 1px solid white;
-  border-radius: 50%;
+  border: none;
+  border-radius: 0;
   /* padding: 0.5rem; */
   display: grid;
   place-items: center;
@@ -81,8 +81,8 @@
 .prev:hover,
 .next:hover {
   /* border: 1px solid var(--clr-black); */
-  box-shadow: var(--shadow-1);
-  transform: scale(1.2);
+  box-shadow: none;
+  transform: scale(1.08);
 }
 .prev {
   justify-self: flex-start;

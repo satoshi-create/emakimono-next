@@ -38,7 +38,7 @@
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   font-family: var(--font-ui);
@@ -99,7 +99,7 @@
 
 .sheetContent::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .titleBlock {
@@ -126,7 +126,7 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(0, 0, 0, 0.06);
   color: var(--clr-text);
   cursor: pointer;
@@ -149,7 +149,7 @@
   width: 100%;
   max-height: 110px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 0;
   background: rgba(0, 0, 0, 0.04);
 }
 
@@ -158,7 +158,7 @@
   font-size: 0.72rem;
   line-height: 1.2;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
 }
 
 .tag {
@@ -178,7 +178,7 @@
   font-weight: 700;
   color: var(--clr-accent);
   background: rgb(255 140 119 / 0.12);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 2px 10px;
   text-decoration: none;
   font-family: var(--font-ui);

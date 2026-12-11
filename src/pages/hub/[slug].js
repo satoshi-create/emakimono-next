@@ -6,36 +6,30 @@ import { useRouter } from "next/router";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import HubMinimalTemplate from "@/components/hub/HubMinimalTemplate";
 import { filterBoardsForHubSlug } from "@/libs/hubPublicBoards";
-import emakisData from "@/data/scroll-metadata";
 import { useLocaleMeta } from "@/hooks/useLocale";
 import { buildLocaleUrl, SITE_ORIGIN } from "@/libs/constants/dataSiteMeta";
-import {
-  filterEmakisForHub,
-  getAllHubPages,
-  getHubBySlug,
-} from "@/libs/hubPages";
+import { getAllHubPages } from "@/libs/hubPages";
 import {
   resolveHubDescription,
   resolveHubTitle,
 } from "@/libs/hubLocale";
 import { fetchCollabBoard, fetchPublicBoards } from "@/libs/api/ugcApi";
-import { removeNestedEmakisObj } from "@/utils/emakiList";
 import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
-import { buildGenjiHubData } from "@/utils/buildGenjiHubData";
+import {
+  buildDynamicHubJsonLd,
+  buildHubPageProps,
+  mergeHubBoardLinks,
+} from "@/utils/buildHubPageProps";
 import GenjiChaptersSection from "@/components/genji/GenjiChaptersSection";
-import { buildChojuGigaHubData } from "@/utils/buildChojuGigaHubData";
 import { buildChojuGigaHubJsonLd } from "@/utils/buildChojuGigaHubJsonLd";
 import {
   buildCloudflareImageUrl,
   isCloudflareDeliveredUrl,
 } from "@/utils/cloudflareImageUrl";
-import { buildKusouzuHubData } from "@/utils/buildKusouzuHubData";
 import { buildKusouzuHubJsonLd } from "@/utils/buildKusouzuHubJsonLd";
 import KusouzuHubIntro from "@/components/emaki/kusouzu/KusouzuHubIntro";
 import KusouzuHubPeople from "@/components/emaki/kusouzu/KusouzuHubPeople";
 import KusouzuStageGrid from "@/components/emaki/kusouzu/KusouzuStageGrid";
-import { buildHyakkiHubData } from "@/utils/buildHyakkiHubData";
-import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
 import {
   RakuchuCompositionSection,
   RakuchuMotifSection,
@@ -47,73 +41,6 @@ import { useTranslation } from "next-i18next";
 import styles from "@/styles/ByobuHub.module.css";
 import choujuStyles from "@/styles/ChoujuGigaHub.module.css";
 import kusouzuStyles from "@/styles/KusouzuHub.module.css";
-
-function buildDynamicHubJsonLd({
-  locale,
-  defaultLocale,
-  meta,
-  hub,
-  items,
-  hubDirectoryTitle,
-}) {
-  const pageTitle = resolveHubTitle(hub, locale);
-  const pageDesc = resolveHubDescription(hub, locale);
-  const pageUrl = buildLocaleUrl(locale, hub.path, defaultLocale);
-
-  const itemListElement = items
-    .filter((item) => item.titleen)
-    .map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: emakiDisplayTitle(item, locale),
-      url: buildLocaleUrl(locale, `/${item.titleen}`, defaultLocale),
-    }));
-
-  const graph = [
-    {
-      "@type": "CollectionPage",
-      "@id": pageUrl,
-      name: pageTitle,
-      description: pageDesc,
-      url: pageUrl,
-      isPartOf: { "@type": "WebSite", name: meta.siteTitle, url: SITE_ORIGIN },
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: itemListElement.length,
-        itemListElement,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: meta.siteTitle,
-          item: buildLocaleUrl(locale, "/", defaultLocale),
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: hubDirectoryTitle,
-          item: buildLocaleUrl(locale, "/hub", defaultLocale),
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: pageTitle,
-          item: pageUrl,
-        },
-      ],
-    },
-  ];
-
-  return JSON.stringify(
-    { "@context": "https://schema.org", "@graph": graph },
-    null,
-    " "
-  );
-}
 
 export default function DynamicHubPage({
   hub,
@@ -158,22 +85,15 @@ export default function DynamicHubPage({
     };
   }, [hub?.slug]);
 
-  const hubBoardLinks = useMemo(() => {
-    const byId = new Map();
-    relatedBoards.forEach((board) => {
-      if (board?.id) byId.set(board.id, board);
-    });
-    if (hub?.linkedBoardId) {
-      const existing = byId.get(hub.linkedBoardId);
-      byId.set(hub.linkedBoardId, {
-        ...(linkedBoard || {}),
-        ...(existing || {}),
-        id: hub.linkedBoardId,
-        title: existing?.title || linkedBoard?.title,
-      });
-    }
-    return Array.from(byId.values());
-  }, [relatedBoards, hub?.linkedBoardId, linkedBoard?.title]);
+  const hubBoardLinks = useMemo(
+    () =>
+      mergeHubBoardLinks({
+        relatedBoards,
+        linkedBoard,
+        linkedBoardId: hub?.linkedBoardId,
+      }),
+    [relatedBoards, hub?.linkedBoardId, linkedBoard]
+  );
 
   if (!hub) return null;
 
@@ -238,7 +158,7 @@ export default function DynamicHubPage({
                 style={{
                   background: "#ffffff",
                   border: "1px solid rgba(20, 20, 20, 0.1)",
-                  borderRadius: 10,
+                  borderRadius: 0,
                   padding: 10,
                   boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
                 }}
@@ -251,7 +171,7 @@ export default function DynamicHubPage({
                       width: "100%",
                       aspectRatio: "4 / 3",
                       objectFit: "cover",
-                      borderRadius: 6,
+                      borderRadius: 0,
                       display: "block",
                     }}
                   />
@@ -795,30 +715,14 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params, locale }) {
-  const hub = getHubBySlug(params?.slug);
-  if (!hub) {
+  const built = buildHubPageProps({ slug: params?.slug, locale });
+  if (built.notFound) {
     return { notFound: true };
   }
 
-  const slug = params?.slug;
-  let builtinHubData = null;
-  if (slug === "chouju-giga") builtinHubData = buildChojuGigaHubData();
-  else if (slug === "kusouzu") builtinHubData = buildKusouzuHubData();
-  else if (slug === "hyakki") builtinHubData = buildHyakkiHubData();
-  else if (slug === "rakuchu-rakugai") builtinHubData = buildRakuchuRakugaiHubData();
-
-  const items = builtinHubData
-    ? []
-    : filterEmakisForHub(emakisData, hub).map((item) =>
-        removeNestedEmakisObj(item)
-      );
-
   return {
     props: {
-      hub,
-      items,
-      builtinHubData,
-      genjiChapters: slug === "genji-world" ? buildGenjiHubData().chapters : null,
+      ...built.props,
       ...(await serverSideTranslations(locale ?? "ja", ["common"])),
     },
     revalidate: 60,

@@ -38,7 +38,7 @@
 }
 
 .image {
-  border-radius: 12px;
+  border-radius: 0;
   width: 100%;
   max-width: 120px;
   height: auto;

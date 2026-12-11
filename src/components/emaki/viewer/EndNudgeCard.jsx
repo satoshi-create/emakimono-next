@@ -50,7 +50,7 @@ const EndNudgeCard = ({
           transition: "opacity 0.5s ease, transform 0.5s ease",
           background: "rgba(255,255,255,0.92)",
           backdropFilter: "blur(8px)",
-          borderRadius: "10px",
+          borderRadius: "0",
           boxShadow: "0 2px 16px rgba(0,0,0,0.15)",
           overflow: "hidden",
           display: "flex",
@@ -128,7 +128,7 @@ const EndNudgeCard = ({
                 width={48}
                 height={27}
                 alt={item.title}
-                style={{ borderRadius: "4px", objectFit: "cover" }}
+                style={{ borderRadius: "0", objectFit: "cover" }}
               />
               <span
                 style={{

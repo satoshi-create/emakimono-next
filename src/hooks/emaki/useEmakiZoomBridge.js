@@ -19,6 +19,7 @@ import {
   panoramaUToStripXContentPx,
   slicePercentToPanoramaUV,
 } from "@/libs/viewer/emakiCameraEngine";
+import { clampSpotJumpScale } from "@/hooks/emaki/useEmakiSpotNavigation";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -381,12 +382,17 @@ export default function useEmakiZoomBridge({
         totalFullWidthPx
       );
 
-      const startScale =
+      const rawStartScale =
         typeof fitScale === "number"
           ? fitScale
           : typeof targetScale === "number" && Number.isFinite(targetScale)
             ? targetScale
             : undefined;
+      // スマホ縦のスポットジャンプは fitScale 含め上限クランプ（PC・横は据え置き）
+      const startScale =
+        typeof rawStartScale === "number"
+          ? clampSpotJumpScale(rawStartScale)
+          : rawStartScale;
       logDebug("JUMP_3_PAN", {
         sliceIndex: rawIdx,
         centerIndex,

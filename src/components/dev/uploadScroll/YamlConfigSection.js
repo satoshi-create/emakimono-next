@@ -26,7 +26,7 @@ export function YamlConfigSection({
     return {
       marginTop: 12,
       padding: "12px 14px",
-      borderRadius: 8,
+      borderRadius: 0,
       border: `1px solid ${hasErr ? "#fca5a5" : "#86efac"}`,
       background: hasErr ? "#fef2f2" : "#f0fdf4",
     };
@@ -55,7 +55,7 @@ export function YamlConfigSection({
             minWidth: 220,
             fontSize: 13,
             padding: "8px 10px",
-            borderRadius: 8,
+            borderRadius: 0,
             border: "1px solid #cbd5e1",
             background: "#fff",
           }}

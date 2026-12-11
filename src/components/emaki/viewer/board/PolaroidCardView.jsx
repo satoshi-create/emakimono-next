@@ -33,7 +33,6 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
 }) {
   const titleColor = theme.titleColor || "#1c1917";
   const subColor = theme.subColor || "#57534e";
-  const linkColor = theme.linkColor || "#78350f";
 
   const { t } = useTranslation("common");
   return (
@@ -47,7 +46,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
         backgroundColor: theme.bg || "#ffffff",
         backgroundImage: theme.textureUrl ? `url(${theme.textureUrl})` : "none",
         border: theme.border || "1.5px solid #8a6d3b",
-        borderRadius: 10,
+        borderRadius: 0,
         padding: "10px 10px 12px",
         boxShadow: "0 4px 12px rgba(28, 25, 23, 0.10)",
         color: titleColor,
@@ -144,7 +143,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
                 color: titleColor,
                 background: "rgba(255,255,255,0.65)",
                 border: "1px solid rgba(138, 109, 59, 0.35)",
-                borderRadius: 6,
+                borderRadius: 0,
                 padding: "4px 6px",
                 resize: "none",
                 outline: "none",
@@ -183,7 +182,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               color: "#92400e",
               background: "#fef3c7",
               padding: "2px 8px",
-              borderRadius: 999,
+              borderRadius: 4,
             }}
           >
             by {item.authorName || t("polaroidBoard.anonymousAuthor")}
@@ -211,7 +210,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
           style={{
             fontSize: 11,
             padding: "2px 7px",
-            borderRadius: 999,
+            borderRadius: 4,
             border: "1px solid rgba(0,0,0,0.14)",
             background: isLiked ? "#fef2f2" : "#fff",
             color: isLiked ? "#dc2626" : "#374151",
@@ -226,9 +225,11 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
             <a
               onPointerDown={(e) => e.stopPropagation()}
               style={{
-                fontWeight: 700,
-                color: linkColor,
+                fontSize: 10.5,
+                fontWeight: 500,
+                color: subColor,
                 textDecoration: "none",
+                opacity: 0.85,
               }}
             >
               {t("polaroidBoard.jumpToScene")}

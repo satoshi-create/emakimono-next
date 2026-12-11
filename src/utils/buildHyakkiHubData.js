@@ -1,6 +1,7 @@
 import emakisMetadata from "@/data/scroll-metadata";
 import { HYAKKI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks";
 import { isWithdrawnScroll } from "@/libs/constants/withdrawnScrolls";
+import { pickEmakiLocalizedFields } from "@/utils/emakiDisplayTitle";
 import { removeNestedEmakisObj } from "@/utils/func";
 
 const TITLEEN_SET = new Set(HYAKKI_CLUSTER_TITLEEN);
@@ -27,22 +28,15 @@ export function buildHyakkiHubData() {
   const scrolls = HYAKKI_CLUSTER_TITLEEN.map((titleen) => byTitleen.get(titleen))
     .filter(Boolean)
     .map((emaki) => ({
-      titleen: emaki.titleen,
       type: emaki.type ?? "絵巻",
       typeen: emaki.typeen ?? "Emaki",
-      title: emaki.title,
-      title_en: emaki.title_en ?? null,
-      title_zh: emaki.title_zh ?? null,
-      title_fr: emaki.title_fr ?? null,
-      title_es: emaki.title_es ?? null,
-      title_ko: emaki.title_ko ?? null,
+      ...pickEmakiLocalizedFields(emaki),
+      titleen: emaki.titleen,
       thumb: emaki.thumb ?? null,
       era: emaki.era ?? null,
       eraen: emaki.eraen ?? null,
       author: emaki.author ?? null,
       authoren: emaki.authoren ?? null,
-      desc: emaki.desc ?? null,
-      descen: emaki.descen ?? null,
       edition: emaki.edition ?? null,
     }));
 

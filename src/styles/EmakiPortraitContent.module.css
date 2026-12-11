@@ -68,7 +68,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.12rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid #c59b27;
   background: rgb(197 155 39 / 0.12);
   color: #8a6405;
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgb(255 140 119 / 0.12);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);
@@ -127,19 +127,19 @@
 }
 
 .portraitImage {
-  border-radius: 50%;
-  border: 3px solid white;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   background: rgb(61, 61, 61);
 }
 
 .name {
   transition: var(--transition);
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   text-align: center;
 }
 
 .keywodtTitle {
-  font-size: small;
+  font-size: var(--text-size-prt);
   color: var(--clr-link);
   font-weight: 600;
 }
@@ -148,7 +148,7 @@
   display: flex;
   justify-content: left;
   column-gap: 0.5rem;
-  font-size: 0.6rem;
+  font-size: clamp(0.7rem, 0.65rem + 0.3vw, 0.8125rem);
   font-family: var(--font-ui);
   font-weight: 500;
 }
@@ -175,7 +175,7 @@
 .title {
   align-self: center;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--title-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: none;
@@ -195,7 +195,7 @@
 
 .author {
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: none;
@@ -204,7 +204,7 @@
 .linkedbutton {
   background: var(--clr-accent-02);
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: 2px;
   transition: var(--transition);
   font-family: var(--font-ui);
   padding: 0.5rem;
@@ -274,7 +274,7 @@
   font-family: var(--font-ui);
   background: rgb(245 245 245);
   padding: 1rem;
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .metadataB .metaBtitle:nth-child(1) {
@@ -334,8 +334,25 @@
 }
 
 .desc {
-  font-size: 0.9rem;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
+}
+
+/* タブレット縦帯: メタ見出し・ラベルが小さくなりすぎないよう統一 */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  .name,
+  .cat {
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  }
+  .rankTag,
+  .compositionBadge {
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9rem);
+  }
+  .authority,
+  .refLabel,
+  .authoritySummary {
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  }
 }
 
 .authority {
@@ -380,7 +397,7 @@
 
 .tagCloud {
   /* border: 1px solid #d1d1d1; */
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   background-color:rgb(255 255 255 / 92%);
 }

@@ -248,7 +248,7 @@ export default function SpotPinsEditSaveBar({
 
   const modeBtn = (mode, label) => ({
     padding: "4px 10px",
-    borderRadius: 6,
+    borderRadius: 0,
     fontSize: 12,
     fontWeight: 600,
     cursor: "pointer",
@@ -276,7 +276,7 @@ export default function SpotPinsEditSaveBar({
             background: "rgb(20 20 20 / 0.94)",
             color: "#fff",
             fontSize: 13,
-            borderRadius: 10,
+            borderRadius: 0,
             boxShadow: "0 4px 20px rgb(0 0 0 / 0.35)",
           }}
         >
@@ -289,7 +289,7 @@ export default function SpotPinsEditSaveBar({
               <span
                 style={{
                   padding: "4px 10px",
-                  borderRadius: 6,
+                  borderRadius: 0,
                   background: isQuizMode ? "#6b21a8" : "#2d6a4f",
                   color: "#fff",
                   fontSize: 12,
@@ -312,7 +312,7 @@ export default function SpotPinsEditSaveBar({
                   border: placeModeEnabled
                     ? "1px solid #54896a"
                     : "1px solid #888",
-                  borderRadius: 6,
+                  borderRadius: 0,
                   cursor: "pointer",
                   fontWeight: 600,
                 }}
@@ -365,7 +365,7 @@ export default function SpotPinsEditSaveBar({
                   background: "#ff8c77",
                   color: "#111",
                   border: "none",
-                  borderRadius: 6,
+                  borderRadius: 0,
                   fontWeight: 600,
                   cursor: saving ? "wait" : "pointer",
                   opacity: count === 0 ? 0.5 : 1,
@@ -382,7 +382,7 @@ export default function SpotPinsEditSaveBar({
                   background: "transparent",
                   color: "#ccc",
                   border: "1px solid #666",
-                  borderRadius: 6,
+                  borderRadius: 0,
                   cursor: "pointer",
                 }}
               >

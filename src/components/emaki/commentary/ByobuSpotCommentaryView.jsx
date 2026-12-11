@@ -4,6 +4,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySectionIndex";
 import { resolveByobuSpotLinkChips } from "@/components/emaki/commentary/useByobuSpotCommentary";
 import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
@@ -49,7 +50,7 @@ const EDITION_CHIP_STYLE = {
   alignItems: "center",
   gap: "3px",
   padding: "2px 8px",
-  borderRadius: "9999px",
+  borderRadius: 2,
   fontSize: "11.5px",
   lineHeight: 1.4,
   textDecoration: "none",
@@ -63,7 +64,7 @@ const HUB_CHIP_STYLE = {
   alignItems: "center",
   gap: "3px",
   padding: "2px 8px",
-  borderRadius: "9999px",
+  borderRadius: 2,
   fontSize: "11.5px",
   lineHeight: 1.4,
   textDecoration: "none",
@@ -175,6 +176,7 @@ export function ByobuSpotClampText({
   locale,
   spotDisplay,
 }) {
+  const { t } = useTranslation("common");
   if (!isByobuSpotMode) return null;
 
   if (!activeByobuSpot) {
@@ -187,7 +189,22 @@ export function ByobuSpotClampText({
     );
   }
 
-  if (!spotDisplay?.spotBody) return null;
+  if (!spotDisplay?.spotBody) {
+    const emptyLabel = spotDisplay?.spotTitle
+      ? t("viewer.spotBodyEmptyNamed", { name: spotDisplay.spotTitle })
+      : t("viewer.spotBodyEmpty");
+    return (
+      <span
+        style={{
+          color: "var(--bar-text-muted)",
+          display: "inline-block",
+          minHeight: "2.5em",
+        }}
+      >
+        {emptyLabel}
+      </span>
+    );
+  }
 
   return (
     <span style={{ color: "var(--bar-text)" }}>{spotDisplay.spotBody}</span>
@@ -348,15 +365,17 @@ export function ByobuSpotFooterNav({
         justifyContent: "space-between",
         flex: 1,
         minWidth: 0,
-        gap: "8px",
+        gap: "6px",
         marginRight: "auto",
+        maxWidth: "100%",
       }}
       onClick={(e) => e.stopPropagation()}
     >
       <div
         style={{
-          flex: 1,
+          flex: "1 1 0",
           minWidth: 0,
+          maxWidth: "42%",
           display: "flex",
           justifyContent: "flex-start",
         }}
@@ -386,6 +405,7 @@ export function ByobuSpotFooterNav({
             opacity: next ? 1 : 0.4,
             cursor: next ? "pointer" : "default",
             color: "var(--bar-text)",
+            maxWidth: "100%",
           }}
           onClick={(e) => {
             e.stopPropagation();
@@ -411,15 +431,17 @@ export function ByobuSpotFooterNav({
           fontSize: "12px",
           fontWeight: 500,
           color: "var(--bar-text-muted)",
-          flexShrink: 0,
+          flex: "0 0 auto",
+          fontVariantNumeric: "tabular-nums",
         }}
       >
         {`${spotActiveIndex + 1} / ${allSpots.length}`}
       </span>
       <div
         style={{
-          flex: 1,
+          flex: "1 1 0",
           minWidth: 0,
+          maxWidth: "42%",
           display: "flex",
           justifyContent: "flex-end",
         }}
@@ -449,6 +471,7 @@ export function ByobuSpotFooterNav({
             opacity: prev ? 1 : 0.4,
             cursor: prev ? "pointer" : "default",
             color: "var(--bar-text)",
+            maxWidth: "100%",
           }}
           onClick={(e) => {
             e.stopPropagation();

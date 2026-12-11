@@ -311,7 +311,7 @@ export function PolaroidModalFooter({
               alignItems: "center",
               background: "#f1f5f9",
               padding: 2,
-              borderRadius: 999,
+              borderRadius: 2,
               border: "1px solid #cbd5e1",
               flexShrink: 0,
             }}
@@ -321,7 +321,7 @@ export function PolaroidModalFooter({
               onClick={() => setBoardTargetMode("public")}
               style={{
                 padding: "4px 9px",
-                borderRadius: 999,
+                borderRadius: 2,
                 border: "none",
                 fontSize: 11,
                 fontWeight: effectiveMode === "public" ? 700 : 500,
@@ -338,7 +338,7 @@ export function PolaroidModalFooter({
               onClick={() => setBoardTargetMode("personal")}
               style={{
                 padding: "4px 9px",
-                borderRadius: 999,
+                borderRadius: 2,
                 border: "none",
                 fontSize: 11,
                 fontWeight: effectiveMode === "personal" ? 700 : 500,

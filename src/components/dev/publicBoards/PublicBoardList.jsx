@@ -59,7 +59,7 @@ export function PublicBoardList({
                       <span
                         style={{
                           padding: "2px 7px",
-                          borderRadius: "6px",
+                          borderRadius: "0",
                           fontSize: "0.75rem",
                           fontWeight: 700,
                           background: "#eef2ff",
@@ -96,7 +96,7 @@ export function PublicBoardList({
                           padding: "0.35rem 0.6rem",
                           background: "#fef3c7",
                           border: "1px solid #fcd34d",
-                          borderRadius: "6px",
+                          borderRadius: "0",
                           fontSize: "0.85rem",
                           color: "#92400e",
                           fontWeight: 600,
@@ -148,7 +148,7 @@ export function PublicBoardList({
                         background: "#f8fafc",
                         color: index === 0 ? "#94a3b8" : "#334155",
                         border: "1px solid #cbd5e1",
-                        borderRadius: "6px",
+                        borderRadius: "0",
                         fontSize: "0.85rem",
                         fontWeight: 700,
                         cursor: index === 0 || isBusy ? "not-allowed" : "pointer",
@@ -167,7 +167,7 @@ export function PublicBoardList({
                         background: "#f8fafc",
                         color: index === boards.length - 1 ? "#94a3b8" : "#334155",
                         border: "1px solid #cbd5e1",
-                        borderRadius: "6px",
+                        borderRadius: "0",
                         fontSize: "0.85rem",
                         fontWeight: 700,
                         cursor:
@@ -190,7 +190,7 @@ export function PublicBoardList({
                         border: `1px solid ${
                           board.visibility === "public" ? "#fcd34d" : "#93c5fd"
                         }`,
-                        borderRadius: "6px",
+                        borderRadius: "0",
                         fontSize: "0.85rem",
                         fontWeight: 600,
                         cursor: "pointer",
@@ -213,7 +213,7 @@ export function PublicBoardList({
                         background: "#fee2e2",
                         color: "#b91c1c",
                         border: "1px solid #fecaca",
-                        borderRadius: "6px",
+                        borderRadius: "0",
                         fontSize: "0.85rem",
                         fontWeight: 600,
                         cursor: "pointer",

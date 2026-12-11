@@ -6,7 +6,7 @@
   flex: 0 0 auto;
   padding: 3px 10px;
   border: 1px solid var(--clr-accent, #ff8c77);
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: rgb(255 140 119 / 0.08);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);
@@ -49,7 +49,7 @@
   background: var(--clr-surface);
   border: 1px solid rgb(84 137 106 / 0.35);
   border-left: 3px solid var(--clr-accent-green);
-  border-radius: 4px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--clr-text);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -138,7 +138,7 @@
   padding: 0.6rem 0.9rem;
   background: var(--clr-surface);
   border: 1px dashed rgb(84 137 106 / 0.5);
-  border-radius: 4px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--clr-text);
   max-width: 28rem;

@@ -67,7 +67,7 @@ export function RakuchuCompositionSection({
               onClick={() => setSelectedForm(id)}
               style={{
                 padding: "8px 14px",
-                borderRadius: 8,
+                borderRadius: 0,
                 border: active ? "1px solid #c59b27" : "1px solid #d8d0c3",
                 background: active ? "#f3e6c8" : "#f4f1ea",
                 color: active ? "#5c4200" : "#3b3228",

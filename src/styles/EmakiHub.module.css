@@ -34,7 +34,7 @@
   margin-top: 2rem;
   padding: 0.35rem;
   background: rgb(255 255 255 / 0.08);
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
 }
 
 .regionTab {
@@ -44,7 +44,7 @@
   gap: 0.1rem;
   padding: 0.6rem 1.6rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: rgb(255 255 255 / 0.75);
   font-family: var(--font-ui);
@@ -100,14 +100,14 @@
   padding: 0.4rem;
   background: rgb(255 255 255 / 0.92);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
 }
 
 .themeTab {
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--clr-grey-light);
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: var(--clr-surface);
   color: var(--clr-text);
   font-family: var(--font-ui);
@@ -131,7 +131,7 @@
   position: relative;
   /* 地図内オーバーレイ（1100 等）をコンテキスト内に閉じ込め、ヘッダーより上に出ないようにする */
   z-index: 0;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid rgb(211 211 211 / 0.6);
 }
@@ -162,7 +162,7 @@
   align-items: center;
   justify-content: center;
   min-height: 60vh;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid rgb(211 211 211 / 0.6);
   color: var(--clr-text-muted);
   font-family: var(--font-ui);
@@ -180,7 +180,7 @@
   width: 40px;
   height: 40px;
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 10px;
+  border-radius: 0;
   background: rgb(255 255 255 / 0.94);
   color: var(--clr-text);
   font-family: var(--font-ui);
@@ -244,7 +244,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 0;
   background: rgb(0 0 0 / 0.06);
   margin-bottom: 0.5rem;
 }
@@ -254,7 +254,7 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 10;
-  border-radius: 8px;
+  border-radius: 0;
   background: linear-gradient(135deg, #f0f2f5, #e2e6ea);
   color: var(--clr-text-muted);
   font-family: var(--font-story);
@@ -292,7 +292,7 @@
   display: inline-block;
   margin-top: 0.6rem;
   padding: 0.4rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--clr-accent);
   color: #fff;
   font-size: 0.8rem;
@@ -307,7 +307,7 @@
   display: inline-block;
   margin-top: 0.6rem;
   padding: 0.4rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--clr-grey-light);
   color: #fff;
   font-size: 0.8rem;
@@ -329,7 +329,7 @@
   max-width: 1200px;
   margin: 1.25rem auto 0;
   padding: 0.9rem 1.5rem;
-  border-radius: 12px;
+  border-radius: 0;
   background: linear-gradient(
     to right,
     rgb(255 140 119 / 0.12),
@@ -405,7 +405,7 @@
   padding: 1rem;
   background: rgb(255 255 255 / 0.97);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 4px 20px rgb(0 0 0 / 0.16);
   font-family: var(--font-ui);
 }
@@ -506,7 +506,7 @@
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
   background: var(--clr-text);
   color: #fff;
   font-family: var(--font-ui);
@@ -537,7 +537,7 @@
   padding: 1.3rem;
   background: var(--clr-surface);
   border: 1px solid rgb(211 211 211 / 0.5);
-  border-radius: 12px;
+  border-radius: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -572,7 +572,7 @@
   gap: 0.35rem;
   flex-shrink: 0;
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: var(--clr-accent-green);
   color: #fff;
   font-family: var(--font-ui);
@@ -623,7 +623,7 @@
   width: 56px;
   height: 42px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 0;
   background: rgb(0 0 0 / 0.06);
 }
 
@@ -641,7 +641,7 @@
 .stopBadgeEmaki,
 .stopBadgeSpot {
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   font-family: var(--font-ui);
   font-size: 0.66rem;
   font-weight: 700;
@@ -681,7 +681,7 @@
   gap: 0.4rem;
   padding: 0.6rem 1rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--clr-accent);
   color: #fff;
   font-family: var(--font-ui);
@@ -708,7 +708,7 @@
   overflow: hidden;
   background: var(--clr-surface);
   border: 1px solid rgb(211 211 211 / 0.5);
-  border-radius: 12px;
+  border-radius: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -750,7 +750,7 @@
 .mediaTypeBadge {
   align-self: flex-start;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: rgb(84 137 106 / 0.14);
   color: var(--clr-accent-green);
   font-family: var(--font-ui);
@@ -793,7 +793,7 @@
 .mediaBtn {
   display: inline-block;
   padding: 0.5rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--clr-accent);
   color: #fff;
   font-family: var(--font-ui);

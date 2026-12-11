@@ -13,7 +13,7 @@ const filterBtnBase = {
   fontFamily: "var(--font-ui)",
   fontSize: "0.875rem",
   padding: "0.5rem 0.875rem",
-  borderRadius: "4px",
+  borderRadius: "0",
   border: "1px solid rgb(211 211 211 / 0.8)",
   cursor: "pointer",
   background: "var(--clr-bg)",

@@ -7,7 +7,8 @@
  *
  * ジェスチャ（2本指ピンチ / Ctrl・⌘+ホイール / ズーム中のホイール）は
  * entry-container（containerRef）へ常時登録し、通常スクロールからズーム状態へ
- * モードレスに移行する。等倍（1.0）まで縮小すると通常スクロールへ自動復帰する。
+ * モードレスに移行する。スマホ縦（portrait + max-width:767px）以外では等倍
+ * （1.0）まで縮小すると通常スクロールへ自動復帰する。スマホ縦のみ × 等の手動解除。
  *
  * pan はコンテンツ実寸（.strip）と可視領域（.stage）から算出した可動域へ
  * 常にクランプする。縮小時の最小倍率は「画像の縦幅がコンテナ縦幅に収まる fit」
@@ -50,6 +51,8 @@ export default function useEmakiZoomPan({
   requestZoomRef,
   maxScale: maxScaleProp,
   isPaused = false,
+  /** AppContext の向き。"portrait" | "landscape" | "" */
+  orientation = "",
 } = {}) {
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
@@ -57,6 +60,20 @@ export default function useEmakiZoomPan({
   const maxScale = isFiniteNumber(maxScaleProp)
     ? clamp(maxScaleProp, FALLBACK_MIN_SCALE, HARD_MAX_SCALE)
     : MAX_SCALE;
+
+  // スマホ縦のみ手動解除（× / Escape / トグル）。PC・TB・横はピンチ/ホイールで自動復帰。
+  const [isNarrowViewport, setIsNarrowViewport] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsNarrowViewport(Boolean(mq.matches));
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+  const manualExitOnly = orientation === "portrait" && isNarrowViewport;
+  const manualExitOnlyRef = useRef(manualExitOnly);
+  manualExitOnlyRef.current = manualExitOnly;
 
   const [isZoomed, setIsZoomed] = useState(false);
   const [focusRevision, setFocusRevision] = useState(0);
@@ -120,10 +137,13 @@ export default function useEmakiZoomPan({
     );
   }, [maxScale]);
 
-  // ズーム中の縮小下限（fit の約 50%）。自動解除はせず × 等の手動操作のみで解除する。
+  // スマホ縦: fit の約 50% まで縮小可（自動解除なし）。それ以外: 等倍が下限（到達で自動復帰）。
   const getMinScale = useCallback(
-    () => Math.max(0.1, getFitScale() * 0.5),
-    [getFitScale]
+    () =>
+      manualExitOnly
+        ? Math.max(0.1, getFitScale() * 0.5)
+        : FALLBACK_MIN_SCALE,
+    [getFitScale, manualExitOnly]
   );
 
   // scale 倍時の可動域（transform-origin: center center 前提）。
@@ -472,8 +492,15 @@ export default function useEmakiZoomPan({
       cursorRef.current.x,
       cursorRef.current.y
     );
+    if (
+      !manualExitOnlyRef.current &&
+      applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON
+    ) {
+      resetZoom();
+      return FALLBACK_MIN_SCALE;
+    }
     return applied;
-  }, [applyScaleAtPoint, endProgrammaticTransition]);
+  }, [applyScaleAtPoint, endProgrammaticTransition, resetZoom]);
 
   // 右下ズームボタン: 等倍（FALLBACK_MIN_SCALE）⇔ 既定倍率（DEFAULT_SCALE）をトグルする。
   // focusX / focusY 未指定なら表示中央基準で拡大する。
@@ -589,6 +616,14 @@ export default function useEmakiZoomPan({
         scale: next,
       };
       const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
+      // 縮小で等倍付近に達したら通常スクロールへ復帰（スマホ縦は手動のみ）
+      if (
+        !manualExitOnlyRef.current &&
+        delta > 0 &&
+        applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON
+      ) {
+        resetZoom();
+      }
     };
 
     const onTouchStart = (event) => {
@@ -715,7 +750,18 @@ export default function useEmakiZoomPan({
           y: t.prevCenterY,
           scale: target,
         };
-        applyScaleAtPoint(target, t.prevCenterX, t.prevCenterY);
+        const applied = applyScaleAtPoint(target, t.prevCenterX, t.prevCenterY);
+        // 一度拡大したうえで等倍付近までピンチインしたら自動復帰（スマホ縦は手動のみ）
+        if (
+          !manualExitOnlyRef.current &&
+          t.peakScale > FALLBACK_MIN_SCALE + PINCH_PEAK_EPSILON &&
+          (rawTarget <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON ||
+            applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON)
+        ) {
+          resetZoom();
+          event.preventDefault();
+          return;
+        }
         const [nextX, nextY] = clampPan(
           panRef.current.x + (cx - t.prevCenterX),
           panRef.current.y + (cy - t.prevCenterY),

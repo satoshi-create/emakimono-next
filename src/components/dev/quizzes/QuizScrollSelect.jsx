@@ -21,7 +21,7 @@ const STATUS_FILTER_OPTIONS = [
 function filterPillStyle(active) {
   return {
     padding: "6px 12px",
-    borderRadius: "8px",
+    borderRadius: "0",
     border: active ? "2px solid #2d6a4f" : "1px solid #c8ccd4",
     background: active ? "#e8f5ef" : "#f4f6f8",
     fontWeight: active ? 700 : 500,

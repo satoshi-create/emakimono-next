@@ -8,7 +8,7 @@
   box-sizing: border-box;
   background: var(--clr-surface);
   border: 1px solid rgb(20 20 20 / 0.08);
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .head {
@@ -29,20 +29,21 @@
 }
 
 .closeBtn {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgb(20 20 20 / 0.12);
-  border-radius: 4px;
-  background: var(--clr-bg);
+  padding: 0.15rem 0.25rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--clr-text-muted);
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .closeBtn:focus-visible {
-  border-color: var(--clr-accent);
   color: var(--clr-link);
+  text-decoration: underline;
 }
 
 @media screen and (max-width: 1023px) {
@@ -147,7 +148,7 @@
   gap: 0.625rem;
   align-items: center;
   padding: 0.4rem;
-  border-radius: 6px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--clr-text);
   border: 1px solid transparent;
@@ -164,7 +165,7 @@
   width: clamp(96px, 7.5vw, 136px);
   aspect-ratio: 16 / 9;
   height: auto;
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background: #7c7c7cc9;
   line-height: 0;
@@ -234,8 +235,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .closeBtn:hover {
-    border-color: var(--clr-accent);
     color: var(--clr-link);
+    text-decoration: underline;
   }
 
   .hubCta:hover {
@@ -247,42 +248,37 @@
     background: var(--clr-bg);
   }
 
-  .rankingLink:hover {
+  .rankingLink:hover,
+  .expandMoreBtn:hover {
     color: var(--clr-link);
     text-decoration: underline;
   }
 }
 
-/* ナッジ設計: 最優先ピックカードと段階開示ボタン */
+/* ナッジ設計: 最優先ピックはカード輪郭のみ（バッジ装飾なし） */
 .primaryNudgeCard {
-  border: 1.5px solid var(--clr-accent, #c2410c);
-  background: rgba(255, 247, 237, 0.75);
+  border: 1px solid var(--clr-accent, #c2410c);
+  background: transparent;
 }
 .nudgeBadge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #fff;
-  background: var(--clr-accent, #c2410c);
-  border-radius: 999px;
-  padding: 1px 8px;
-  margin-bottom: 3px;
-  line-height: 1.4;
+  display: none;
 }
 .expandMoreBtn {
-  width: 100%;
-  margin: 8px 0 4px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #f8fafc;
-  color: #334155;
-  font-size: 0.78rem;
-  font-weight: 600;
+  align-self: flex-end;
+  width: auto;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--clr-text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s ease;
+  text-decoration: none;
 }
-.expandMoreBtn:hover {
-  background: #f1f5f9;
+.expandMoreBtn:focus-visible {
+  color: var(--clr-link);
+  text-decoration: underline;
 }

@@ -129,11 +129,7 @@ const EmakiContainer = ({
         }`}
         style={{
           ...buildViewerThemeStyle(data),
-          borderRadius:
-            layoutState.orientation === "landscape" &&
-            scroll &&
-            layoutState.toggleFullscreen === false &&
-            "12px",
+          borderRadius: 0,
           overflow:
             layoutState.orientation === "landscape" &&
             scroll &&

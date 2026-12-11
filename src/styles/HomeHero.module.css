@@ -251,7 +251,7 @@
   font-size: 0.74rem;
   font-weight: 600;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
@@ -277,7 +277,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.82rem 1.6rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control, 6px);
   background: var(--clr-accent, #c84b31);
   color: #ffffff;
   font-weight: 700;
@@ -297,7 +297,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.82rem 1.35rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control, 6px);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.36);
@@ -331,7 +331,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
   background: rgba(18, 16, 14, 0.45);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -341,7 +341,7 @@
   width: 8px;
   height: 8px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   border: none;
   background: rgba(255, 255, 255, 0.45);
   cursor: pointer;
@@ -393,7 +393,7 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.36rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: rgba(18, 16, 14, 0.62);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.22);

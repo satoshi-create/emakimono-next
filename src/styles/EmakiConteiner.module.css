@@ -3,7 +3,7 @@
   grid-column: 1;
   position: relative;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
+  border-radius: 0;
   /* グリッドアイテムの min-width: auto が絵巻コンテンツ幅まで
      グリッドトラックを押し広げるのを防ぐ */
   min-width: 0;
@@ -63,7 +63,7 @@
   height: 100%;
   background-color: #ffc2c2e6;
   z-index: 100;
-  border-radius: 5%;
+  border-radius: 0;
 }
 
 .rl {

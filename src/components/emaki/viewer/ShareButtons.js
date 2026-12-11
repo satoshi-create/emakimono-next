@@ -279,7 +279,7 @@ const ShareButtons = ({
                 alignItems: "center",
                 gap: "6px",
                 padding: "6px 10px",
-                borderRadius: "8px",
+                borderRadius: "0",
                 backgroundColor: "#5c431d",
                 color: "#ffffff",
                 fontSize: "11px",
@@ -400,7 +400,7 @@ const ShareButtons = ({
                     ? "rgba(34, 197, 94, 0.08)"
                     : "transparent",
                   border: "none",
-                  borderRadius: "0.25rem",
+                  borderRadius: "0",
                   cursor: "pointer",
                   textAlign: "left",
                   transition: "background-color 0.15s ease",

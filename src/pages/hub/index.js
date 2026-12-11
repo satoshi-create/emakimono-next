@@ -105,7 +105,7 @@ export default function HubIndexPage({ hubs }) {
           color: "#92400e",
           background: "#fef3c7",
           border: "1px solid #fde68a",
-          borderRadius: 999,
+          borderRadius: 2,
           padding: "3px 10px",
           marginBottom: 10,
         }}
@@ -163,7 +163,7 @@ export default function HubIndexPage({ hubs }) {
                   flexDirection: "column",
                   background: "#ffffff",
                   border: "1px solid rgba(20, 20, 20, 0.1)",
-                  borderRadius: 12,
+                  borderRadius: 0,
                   overflow: "hidden",
                   textDecoration: "none",
                   color: "inherit",
@@ -216,7 +216,7 @@ export default function HubIndexPage({ hubs }) {
                         fontSize: 11,
                         fontWeight: 700,
                         padding: "3px 9px",
-                        borderRadius: 999,
+                        borderRadius: 2,
                       }}
                     >
                       {t("home.hubSection.workCount", { count: hub.workCount })}
@@ -256,7 +256,7 @@ export default function HubIndexPage({ hubs }) {
                           fontSize: 10,
                           fontWeight: 700,
                           padding: "2px 7px",
-                          borderRadius: 999,
+                          borderRadius: 2,
                           background: "#ecfdf5",
                           color: "#047857",
                           border: "1px solid #a7f3d0",

@@ -79,7 +79,43 @@ html {
   --shadow-2: 0 5px 15px rgba(0, 0, 0, 20%);
   --shadowR: -10px 15px 10px rgba(0, 0, 0, 0.2);
   --transition: all 0.3s linear;
-  --borderRadius: 0.5rem;
+  --borderRadius: 0;
+  --radius-surface: 0px;
+  --radius-badge: 4px;
+  --radius-control: 6px;
+}
+
+/* スマホ縦: 端末縦幅に応じて絵巻コンテナ高さ（--vh-45）を段階引き上げ */
+@media (orientation: portrait) and (max-width: 767px) and (min-height: 740px) {
+  :root {
+    --vh-45: 50vh;
+  }
+}
+@media (orientation: portrait) and (max-width: 767px) and (min-height: 840px) {
+  :root {
+    --vh-45: 54vh;
+  }
+}
+@media (orientation: portrait) and (max-width: 767px) and (min-height: 920px) {
+  :root {
+    --vh-45: 57vh;
+  }
+}
+
+/* タブレット縦: フォント一段上げ + 絵巻縦幅を広げ下半分の過大余白を抑える */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --text-size-prt: clamp(1rem, 0.75rem + 1.1vw, 1.375rem);
+    --title-size-prt: clamp(1.125rem, 0.85rem + 1.6vw, 1.75rem);
+    --vh-45: 58vh;
+  }
+}
+/* スマホ・タブレット横: コメンタリーバーとの干渉を避けるため縦幅を抑える */
+@media (orientation: landscape) and (max-width: 1023px) {
+  :root {
+    --vh-85: 72vh;
+    --vh-75: 65vh;
+  }
 }
 
 body {
@@ -350,7 +386,7 @@ button {
   box-sizing: border-box;
   width: 120px;
   height: 80px;
-  border-radius: 5px;
+  border-radius: 0;
   transition: opacity .3s;
   opacity: 0;
   background: rgba(0, 0, 0, .7);
@@ -448,6 +484,32 @@ button {
     --vh-75: 75dvh;
     --vh-45: 45dvh;
   }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 740px) {
+    :root {
+      --vh-45: 50dvh;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 840px) {
+    :root {
+      --vh-45: 54dvh;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 920px) {
+    :root {
+      --vh-45: 57dvh;
+    }
+  }
+  @media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+    :root {
+      --vh-45: 58dvh;
+    }
+  }
+  @media (orientation: landscape) and (max-width: 1023px) {
+    :root {
+      --vh-85: 72dvh;
+      --vh-75: 65dvh;
+    }
+  }
 }
 
 /* アドレスバー出し入れによるレイアウト安定化（svh = small viewport） */
@@ -458,10 +520,36 @@ button {
       --vh-45: 45svh;
     }
   }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 740px) {
+    :root {
+      --vh-45: 50svh;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 840px) {
+    :root {
+      --vh-45: 54svh;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 767px) and (min-height: 920px) {
+    :root {
+      --vh-45: 57svh;
+    }
+  }
+  @media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+    :root {
+      --vh-45: 58svh;
+    }
+  }
   @media (orientation: landscape) {
     :root {
       --vh-85: 85svh;
       --vh-75: 75svh;
+    }
+  }
+  @media (orientation: landscape) and (max-width: 1023px) {
+    :root {
+      --vh-85: 72svh;
+      --vh-75: 65svh;
     }
   }
 }

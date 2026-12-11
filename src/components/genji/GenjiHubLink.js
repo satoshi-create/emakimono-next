@@ -35,7 +35,7 @@ const GenjiHubLink = ({ genjieslug, variant = "tag", linkClassName }) => {
           rel="noopener noreferrer"
         >
           <span className={styles.label}>{guideLabel}</span>
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true"> ↗</span>
         </a>
       </Link>
     );

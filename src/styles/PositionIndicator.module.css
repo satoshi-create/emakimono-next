@@ -33,7 +33,7 @@
   width: 120px;
   height: 3px;
   background-color: rgba(128, 128, 128, 0.4);
-  border-radius: 1.5px;
+  border-radius: 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@
   .track {
     width: 180px;
     height: 4.5px;
-    border-radius: 2.25px;
+    border-radius: 0;
   }
 }
 

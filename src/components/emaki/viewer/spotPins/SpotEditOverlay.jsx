@@ -596,7 +596,7 @@ export default function SpotEditOverlay({
                   fontSize: "10px",
                   fontWeight: 800,
                   lineHeight: 1.2,
-                  borderRadius: "999px",
+                  borderRadius: 2,
                   userSelect: "none",
                 }}
               >
@@ -615,7 +615,7 @@ export default function SpotEditOverlay({
                 fontSize: "11px",
                 fontWeight: 700,
                 lineHeight: 1.3,
-                borderRadius: "3px",
+                borderRadius: "0",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -647,7 +647,7 @@ export default function SpotEditOverlay({
                   background: "rgba(0,0,0,0.75)",
                   color: "#fca5a5",
                   border: "1px solid rgba(252,165,165,0.5)",
-                  borderRadius: 3,
+                  borderRadius: 0,
                   cursor: "pointer",
                   transform: `scale(${invZoom})`,
                   transformOrigin: "100% 0",

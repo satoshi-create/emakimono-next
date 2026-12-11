@@ -111,7 +111,7 @@ export function RakuchuMotifSection({
                 alignItems: "center",
                 gap: 7,
                 padding: "8px 14px",
-                borderRadius: 6,
+                borderRadius: 0,
                 border: active
                   ? `1px solid ${filterTheme.borderColor}`
                   : "1px solid #d8d0c3",
@@ -162,7 +162,7 @@ export function RakuchuMotifSection({
             onClick={() => setIsExpanded((v) => !v)}
             style={{
               padding: "10px 20px",
-              borderRadius: 999,
+              borderRadius: 2,
               border: "1px solid #d8d0c3",
               background: "#f4f1ea",
               color: "#3b3228",

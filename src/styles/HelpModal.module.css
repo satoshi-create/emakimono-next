@@ -28,7 +28,7 @@
 
 .modal {
   background: rgba(255, 255, 255, 0.96);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 1.25rem 1.75rem 1.5rem;
   max-width: 360px;
   width: 88%;
@@ -60,7 +60,7 @@
   padding: 0.25rem 0.5rem;
   line-height: 1;
   transition: opacity 0.2s;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .closeBtn:hover {

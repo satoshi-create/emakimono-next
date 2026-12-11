@@ -255,7 +255,6 @@ export function EmakiModeTabs({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 2,
-                paddingRight: 4,
               }}
             >
               <button
@@ -265,8 +264,10 @@ export function EmakiModeTabs({
                 className={styles.modeTab}
                 style={{
                   border: "none",
+                  borderBottom: "none",
                   background: "transparent",
                   padding: 0,
+                  marginBottom: 0,
                   boxShadow: "none",
                 }}
                 onClick={() => {
@@ -294,12 +295,13 @@ export function EmakiModeTabs({
                   onClearSelectedSpot?.();
                 }}
                 style={{
-                  padding: "0 4px",
+                  padding: "0 2px",
                   border: "none",
                   background: "transparent",
                   cursor: "pointer",
                   lineHeight: 1,
-                  opacity: 0.75,
+                  opacity: 0.65,
+                  fontSize: "0.85rem",
                 }}
               >
                 ×

@@ -4,7 +4,7 @@
   box-sizing: border-box;
   background: var(--clr-surface);
   border: 1px solid rgb(211 211 211 / 0.5);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem 1rem 0.75rem;
 }
 
@@ -50,7 +50,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 10px;
+  border-radius: 0;
   background: rgb(255 255 255 / 0.94);
   color: var(--clr-text);
   font-size: 0.95rem;
@@ -124,7 +124,7 @@
   min-height: 56px;
   background: #fff;
   border: 1.5px solid var(--clr-accent);
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +162,7 @@
   min-height: 60px;
   background: #fff;
   border: 1.5px solid var(--clr-accent-green);
-  border-radius: 14px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -202,7 +202,7 @@
   justify-content: center;
   background: rgb(84 137 106 / 0.16);
   border: 1.4px solid var(--clr-accent-green);
-  border-radius: 22px;
+  border-radius: 0;
   cursor: pointer;
 }
 

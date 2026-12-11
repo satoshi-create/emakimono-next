@@ -50,7 +50,7 @@
   font-size: 0.72rem;
   line-height: 1.2;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   cursor: pointer;
   max-width: 14rem;
   overflow: hidden;

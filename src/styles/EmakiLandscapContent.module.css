@@ -185,14 +185,14 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.75rem 0.5rem 0.75rem 0.75rem;
-  background: rgba(30, 41, 59, 0.85);
+  background: rgba(30, 41, 59, 0.78);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: none;
   border-right: none;
-  border-radius: 8px 0 0 8px;
+  border-radius: 0;
   font-size: 0.8125rem;
   cursor: pointer;
-  box-shadow: -2px 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: -1px 2px 6px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(4px);
   transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   opacity: 0.75;
@@ -328,7 +328,7 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   border: 1px solid #c59b27;
   background: rgb(197 155 39 / 0.12);
   color: #8a6405;
@@ -365,7 +365,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   background: rgb(255 140 119 / 0.12);
   color: var(--clr-accent, #ff8c77);
   font-family: var(--font-ui);
@@ -405,7 +405,7 @@
   margin-top: 0.5rem;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: var(--radius-control, 6px);
   color: var(--clr-accent-02);
   font-family: var(--font-ui);
   font-size: 13px;
@@ -422,12 +422,12 @@
   align-self: center;
   background: var(--clr-accent-02);
   border: 1px solid var(--clr-accent-02);
-  border-radius: 5rem;
+  border-radius: var(--radius-control, 6px);
   transition: var(--transition);
   font-family: var(--font-ui);
   padding: 0.5rem 1rem;
   color: var(--clr-white);
-  font-size: medium;
+  font-size: 1rem;
   white-space: nowrap;
   text-align: center;
   flex-shrink: 0;
@@ -454,14 +454,14 @@
 }
 
 .portraitImage {
-  border-radius: 50%;
-  border: 3px solid white;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   background: rgb(61, 61, 61);
 }
 
 .name {
   transition: var(--transition);
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   text-align: center;
 }
 
@@ -469,14 +469,14 @@
   display: flex;
   justify-content: left;
   column-gap: 0.5rem;
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   font-family: var(--font-ui);
   font-weight: 500;
 }
 
 .cat>* {
   padding: 0.1rem 0.4rem 0;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-badge, 4px);
   color: rgb(71 71 71);
   border: 1px solid var(--clr-grey-light);
   font-weight: 100;
@@ -491,7 +491,7 @@
 .title {
   align-self: center;
   font-weight: 600;
-  font-size: x-large;
+  font-size: var(--title-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -531,7 +531,7 @@
 
 .author {
   font-weight: 600;
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -544,7 +544,7 @@
   background: rgb(245 245 245);
   /* padding: 1.5rem; */
   padding: 2rem 1.5rem;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 .metadataB .metaBtitle:nth-child(1) {
@@ -580,7 +580,7 @@ background-color: var(--border-color, black);
 }
 
 .desc {
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
 }
 
@@ -641,10 +641,23 @@ background-color: var(--border-color, black);
 }
 
 .keywodtTitle {
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-link);
   font-weight: 600;
   transition: var(--transition);
+}
+
+/* タブレット縦帯: メタ見出し・ラベルを読みやすいサイズへ */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  .name,
+  .cat {
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  }
+  .authority,
+  .refLabel,
+  .authoritySummary {
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  }
 }
 
 .keywodtTitle:hover {
@@ -657,7 +670,7 @@ background-color: var(--border-color, black);
 
 .tagCloud {
   border: 1px solid rgb(209 209 209);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   margin-top: 0.5rem;
 }

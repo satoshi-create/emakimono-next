@@ -48,10 +48,21 @@
   flex-shrink: 0;
 }
 
-/* 共有・ポラロイド: 375px でも折り返さないタップ領域 */
+/* 共有・カメラ・いいね: コンパクトに高さ揃え（〜30px） */
 .titleActions :global(button) {
-  min-width: 32px;
-  min-height: 32px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.titleActions > span:not(.sectionPageIndicator) {
+  height: 28px;
+  max-height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-control, 6px);
+  box-sizing: border-box;
+  align-self: center;
 }
 
 .titleBtn {
@@ -67,7 +78,7 @@
 .bodyRow {
   display: flex;
   align-items: stretch;
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   width: 100%;
@@ -75,7 +86,7 @@
   padding: 0 clamp(4px, 1.2vw, 10px);
 }
 
-/* body: 内部縦スクロール（最終仕様を1定義に統合） */
+/* body: 余白を吸収しフッターを下端へ接地 */
 .body {
   flex: 1 1 auto;
   min-width: 0;
@@ -92,28 +103,38 @@
   padding: 4px 6px 8px;
 }
 
+/* 関連作品インライン挿入は無効化（余白確保をやめる） */
 .inlineDiscoverySlot {
-  flex: 1 1 0px;
+  display: none;
+  flex: 0 0 0;
   min-height: 0;
+  height: 0;
   overflow: hidden;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-/* utilityActions: flex 0 0 auto 固定フッター */
+/* utilityActions: カード下端に接地（本文が flex:1 で余白吸収） */
 .utilityActions {
   flex: 0 0 auto;
   flex-shrink: 0;
   min-height: 52px;
-  margin-top: 0;
+  margin-top: auto;
   display: flex;
   align-items: center;
   padding: 6px 12px max(10px, env(safe-area-inset-bottom, 0px));
   background: #ffffff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: none;
+}
+
+/* 屏風スポット: 本文下の伝本チップ行（375px 見切れ防止） */
+.byobuActionsRow {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0 clamp(10px, 2.4vw, 16px) 6px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* スマホ縦画面フッター内のメタ情報A */
@@ -217,7 +238,7 @@
   align-self: center;
   margin-left: 2px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-badge, 4px);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -266,10 +287,10 @@
   gap: 2px;
   height: 26px;
   padding: 0 4px;
-  border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  border-radius: var(--radius-control, 6px);
+  border: none;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
   flex-shrink: 0;
 }
 .sectionStepBtn {
@@ -280,7 +301,7 @@
   height: 22px;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: var(--clr-accent, #c2410c);
   font-size: 0.95rem;
@@ -317,7 +338,7 @@
   justify-content: center;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: var(--clr-accent, #c2410c);
   font-size: 1.35rem;
@@ -372,9 +393,9 @@
   min-height: 0;
   max-height: 56px;
   padding: 4px 6px;
-  border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.78);
+  border-radius: 0;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   color: inherit;
 }
@@ -383,7 +404,7 @@
   flex: 0 0 auto;
   width: 56px;
   height: 36px;
-  border-radius: 4px;
+  border-radius: 0;
   object-fit: cover;
   background: #e2e8f0;
 }
