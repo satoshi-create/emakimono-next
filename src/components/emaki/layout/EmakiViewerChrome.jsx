@@ -1,4 +1,3 @@
-import EmakiInfo from "@/components/emaki/metadata/EmakiInfo";
 import EmakiNavigation from "@/components/emaki/navigation/EmakiNavigation";
 import ActionButton from "@/components/emaki/viewer/ActionButton";
 import FullScreen from "@/components/emaki/viewer/FullScreen";
@@ -172,9 +171,6 @@ export function EmakiViewerChrome({
             onStopPlayMode={stopPlayMode}
           />
         </>
-      )}
-      {scroll && toggleFullscreen && (
-        <EmakiInfo value={data} isUIVisible={isUIVisible} />
       )}
     </>
   );
