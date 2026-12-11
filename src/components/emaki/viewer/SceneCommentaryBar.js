@@ -153,24 +153,27 @@ const SceneCommentaryBar = ({
   }, [shell.closed, isZoomed, shell.setClosed, barWrapRef]);
 
   const wasZoomedRef = useRef(isZoomed);
+  const wasOpenBeforeZoomRef = useRef(false);
   useEffect(() => {
-    // ズーム開始直後は細部鑑賞を優先し、右下ピルへ収納する
+    // ズーム開始直後は細部鑑賞を優先し、右下ピルへ収納する（開始前の開閉状態を記録）
     if (!wasZoomedRef.current && isZoomed) {
+      wasOpenBeforeZoomRef.current = !shell.closed;
       shell.setClosed(true);
     }
-    // ズーム解除時の自動復元は縦画面 or デスクトップ大画面のみ。
-    // スマホ・タブレット横画面は閉じ状態（右下ピル）を維持する。
+    // ズーム解除時の自動復元は、ズーム前に開いていた非タッチ大画面（デスクトップ）のみ。
+    // スマホ・タブレット（縦横問わず）や元々閉じていた場合は閉じ状態（右下ピル）を維持する。
     if (wasZoomedRef.current && !isZoomed) {
-      const isLandscapeCompact =
-        orientation === "landscape" &&
+      const isTouchOrTablet =
         typeof window !== "undefined" &&
-        window.innerWidth <= 1023;
-      if (!isLandscapeCompact) {
+        (window.matchMedia("(pointer: coarse)").matches ||
+          window.innerWidth <= 1023);
+      if (wasOpenBeforeZoomRef.current && !isTouchOrTablet) {
         shell.setClosed(false);
       }
+      wasOpenBeforeZoomRef.current = false;
     }
     wasZoomedRef.current = isZoomed;
-  }, [isZoomed, orientation, shell.setClosed]);
+  }, [isZoomed, shell.closed, shell.setClosed]);
 
   const byobu = useByobuSpotCommentary({
     data,
