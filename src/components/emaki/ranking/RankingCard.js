@@ -88,7 +88,7 @@ function Top3Hero({ items, locale }) {
                   bg={eraColor(first.era) || "gray.500"}
                   color="white"
                   textTransform="none"
-                  borderRadius="2px"
+                  borderRadius="4px"
                   px={2}
                   flexShrink={0}
                   whiteSpace="nowrap"
@@ -179,7 +179,7 @@ function Top3Hero({ items, locale }) {
                           bg={eraColor(item.era) || "gray.500"}
                           color="white"
                           textTransform="none"
-                          borderRadius="2px"
+                          borderRadius="4px"
                           px={2}
                           fontSize="xs"
                           flexShrink={0}
@@ -288,7 +288,7 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                         bg={eraColor(item.era) || "gray.200"}
                         color={eraColor(item.era) ? "white" : "gray.600"}
                         textTransform="none"
-                        borderRadius="2px"
+                        borderRadius="4px"
                         px={2}
                         fontSize="0.6rem"
                         flexShrink={0}
@@ -302,7 +302,7 @@ function RankingList({ items, startRank, maxPageView, locale }) {
                             key={kw.id || kw.name}
                             variant="outline"
                             colorScheme="gray"
-                            borderRadius="2px"
+                            borderRadius="4px"
                             px={2}
                             fontSize="0.6rem"
                             textTransform="none"
@@ -390,7 +390,7 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
             colorScheme="gray"
             cursor="pointer"
             onClick={() => setSelectedEra(null)}
-            borderRadius="2px"
+            borderRadius="4px"
           >
             {locale === "en" ? "All" : "すべて"}
           </Tag>
@@ -404,7 +404,7 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
                 size="lg"
                 cursor="pointer"
                 onClick={() => setSelectedEra(era)}
-                borderRadius="2px"
+                borderRadius="4px"
                 bg={isActive ? color || "gray.600" : "transparent"}
                 color={isActive ? "white" : color || "gray.600"}
                 border="1px solid"

@@ -32,7 +32,7 @@
     width: 200px;
     height: 40px;
     border: 1px solid #cecece;
-    border-radius: 0;
+    border-radius: var(--radius-control, 6px);
     box-shadow: var(--clr-grey-light);
     display: grid;
     grid-template-columns: auto 1fr;

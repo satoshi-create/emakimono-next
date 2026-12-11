@@ -182,7 +182,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               color: "#92400e",
               background: "#fef3c7",
               padding: "2px 8px",
-              borderRadius: 2,
+              borderRadius: 4,
             }}
           >
             by {item.authorName || t("polaroidBoard.anonymousAuthor")}
@@ -210,7 +210,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
           style={{
             fontSize: 11,
             padding: "2px 7px",
-            borderRadius: 2,
+            borderRadius: 4,
             border: "1px solid rgba(0,0,0,0.14)",
             background: isLiked ? "#fef2f2" : "#fff",
             color: isLiked ? "#dc2626" : "#374151",

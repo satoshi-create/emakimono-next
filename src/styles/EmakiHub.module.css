@@ -34,7 +34,7 @@
   margin-top: 2rem;
   padding: 0.35rem;
   background: rgb(255 255 255 / 0.08);
-  border-radius: 2px;
+  border-radius: var(--radius-control, 6px);
 }
 
 .regionTab {
@@ -44,7 +44,7 @@
   gap: 0.1rem;
   padding: 0.6rem 1.6rem;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: rgb(255 255 255 / 0.75);
   font-family: var(--font-ui);
@@ -107,7 +107,7 @@
 .themeTab {
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--clr-grey-light);
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   background: var(--clr-surface);
   color: var(--clr-text);
   font-family: var(--font-ui);
@@ -506,7 +506,7 @@
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--radius-control, 6px);
   background: var(--clr-text);
   color: #fff;
   font-family: var(--font-ui);
@@ -572,7 +572,7 @@
   gap: 0.35rem;
   flex-shrink: 0;
   padding: 0.3rem 0.7rem;
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   background: var(--clr-accent-green);
   color: #fff;
   font-family: var(--font-ui);
@@ -641,7 +641,7 @@
 .stopBadgeEmaki,
 .stopBadgeSpot {
   padding: 0.15rem 0.5rem;
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   font-family: var(--font-ui);
   font-size: 0.66rem;
   font-weight: 700;
@@ -750,7 +750,7 @@
 .mediaTypeBadge {
   align-self: flex-start;
   padding: 0.2rem 0.6rem;
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   background: rgb(84 137 106 / 0.14);
   color: var(--clr-accent-green);
   font-family: var(--font-ui);

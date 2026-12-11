@@ -600,24 +600,22 @@ const SceneCommentaryBar = ({
         data-text-mode={emaki.activeMode}
         data-content-tab={emaki.contentTab}
       >
-        {shell.cardFloats ? (
-          <button
-            type="button"
-            className={styles.floatCloseBtn}
-            onClick={() => {
-              shell.setViewMode("commentary");
-              shell.setClosed(true);
-            }}
-            aria-label={t("viewer.closeCommentaryBar", {
-              defaultValue:
-                locale === "en"
-                  ? "Close commentary bar"
-                  : "解説バーを閉じる",
-            })}
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
-        ) : null}
+        <button
+          type="button"
+          className={styles.floatCloseBtn}
+          onClick={() => {
+            shell.setViewMode("commentary");
+            shell.setClosed(true);
+          }}
+          aria-label={t("viewer.closeCommentaryBar", {
+            defaultValue:
+              locale === "en"
+                ? "Close commentary bar"
+                : "解説バーを閉じる",
+          })}
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
         <div
           className={styles.header}
           onPointerDown={shell.onCardPointerDown}
@@ -816,22 +814,6 @@ const SceneCommentaryBar = ({
                   }
                 />
               )}
-              <button
-                type="button"
-                className={styles.closeBtn}
-                onClick={() => {
-                  shell.setViewMode("commentary");
-                  shell.setClosed(true);
-                }}
-                aria-label={t("viewer.closeCommentaryBar", {
-                  defaultValue:
-                    locale === "en"
-                      ? "Close commentary bar"
-                      : "解説バーを閉じる",
-                })}
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
             </div>
           </div>
         </div>

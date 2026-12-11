@@ -19,7 +19,7 @@
 .btn {
   width: 80%;
   padding: 0.5rem;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-control, 6px);
   font-size: clamp(1.2rem, 1.0844rem + 0.4931vw, 1.4rem);
   font-weight: 500;
   transition: var(--transition);

@@ -1,4 +1,5 @@
 import { AppContext } from "@/context/AppContext";
+import EmakiMetaBadges from "@/components/ui/EmakiMetaBadges";
 import { getAllHubPages, getHubSlugsForEmaki } from "@/libs/hubPages";
 import styles from "@/styles/CardA.module.css";
 import {
@@ -8,7 +9,7 @@ import {
   getLocalizedField,
 } from "@/utils/emakiDisplayTitle";
 import { eraColor } from "@/utils/func";
-import { faEye, faTrash, faTrophy } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
@@ -164,33 +165,28 @@ const SingleCardA = ({
           </Link>
         </div>
         <div className={styles.footer}>
-          <div className={styles.cat}>
-            <Link href={`/type/${typeen}`}>
-              <a className={styles.type}>{formatTypeLabel(typeen, locale) || getLocalizedField(item, "type", locale) || type}</a>
-            </Link>
-            <Link href={`/era/${eraen}`}>
-              <a
-                className={`${styles.era}`}
-                style={{
-                  border: eraColor(era),
-                  backgroundColor: eraColor(era),
-                  color: eraColor(era) ? "white" : "black",
-                }}
-              >
-                {locale === "ja"
-                  ? `${era}時代`
-                  : getLocalizedField(item, "era", locale) || `${eraen} period`}
-              </a>
-            </Link>
-            {rankInfo && (
-              <Link href="/type/emaki?sort=views">
-                <a className={styles.rankBadge}>
-                  <FontAwesomeIcon icon={faTrophy} className={styles.rankBadgeIcon} />
-                  {t("rank.badge", { rank: rankInfo.rank })}
-                </a>
-              </Link>
-            )}
-          </div>
+          <EmakiMetaBadges
+            className={styles.cat}
+            typeLabel={
+              formatTypeLabel(typeen, locale) ||
+              getLocalizedField(item, "type", locale) ||
+              type
+            }
+            typeHref={typeen ? `/type/${typeen}` : undefined}
+            isByobu={typeen === "byobu"}
+            eraLabel={
+              locale === "ja"
+                ? `${era}時代`
+                : getLocalizedField(item, "era", locale) || `${eraen} period`
+            }
+            eraHref={eraen ? `/era/${eraen}` : undefined}
+            eraColor={eraColor(era)}
+            rankLabel={
+              rankInfo ? t("rank.badge", { rank: rankInfo.rank }) : undefined
+            }
+            rankHref={rankInfo ? "/type/emaki?sort=views" : undefined}
+            showRankIcon={Boolean(rankInfo)}
+          />
           <div className={styles.contentBlock}>
             <Link href={viewerHref}>
               <a>

@@ -53,8 +53,8 @@
 .themeDot {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  border: 2px solid transparent;
+  border-radius: 2px;
+  border: 1px solid transparent;
   cursor: pointer;
   padding: 0;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -62,12 +62,12 @@
 }
 
 .themeDot:hover {
-  transform: scale(1.15);
+  transform: scale(1.08);
 }
 
 .themeDotActive {
-  transform: scale(1.15);
-  box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.3);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px rgba(44, 62, 80, 0.28);
 }
 
 .captionArea {
@@ -446,9 +446,9 @@
   width: 28px;
   height: 28px;
   border-radius: 2px;
-  border: 1px solid rgb(20 20 20 / 0.14);
-  background: rgb(255 255 255 / 0.9);
-  color: var(--clr-text);
+  border: none;
+  background: rgb(255 255 255 / 0.72);
+  color: var(--clr-text-muted, #666);
   font-size: 0.85rem;
   line-height: 1;
   display: inline-flex;

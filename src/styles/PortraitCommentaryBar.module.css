@@ -217,7 +217,7 @@
   align-self: center;
   margin-left: 2px;
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -266,10 +266,10 @@
   gap: 2px;
   height: 26px;
   padding: 0 4px;
-  border-radius: 2px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  border-radius: var(--radius-control, 6px);
+  border: none;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
   flex-shrink: 0;
 }
 .sectionStepBtn {
@@ -280,7 +280,7 @@
   height: 22px;
   padding: 0;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: var(--clr-accent, #c2410c);
   font-size: 0.95rem;
@@ -317,7 +317,7 @@
   justify-content: center;
   padding: 0;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--radius-control, 6px);
   background: transparent;
   color: var(--clr-accent, #c2410c);
   font-size: 1.35rem;
@@ -373,8 +373,8 @@
   max-height: 56px;
   padding: 4px 6px;
   border-radius: 0;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   color: inherit;
 }

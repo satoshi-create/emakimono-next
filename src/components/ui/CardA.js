@@ -1,4 +1,5 @@
 import EmakiListToolbar from "@/components/emaki/list/EmakiListToolbar";
+import EmakiMetaBadges from "@/components/ui/EmakiMetaBadges";
 import SingleCardA from "@/components/ui/SingleCardA";
 import Title from "@/components/ui/Title";
 import { useEmakiListQuery, PAGE_SIZE } from "@/hooks/useEmakiListQuery";
@@ -243,11 +244,15 @@ const CardA = ({
                 </div>
                 <div className={styles.listBody}>
                   <div className={styles.listRowTags}>
-                    <span className={styles.badgeType}>{typeLabel}</span>
-                    {era && <span className={styles.badgeEra}>{era}</span>}
-                    {rank != null && (
-                      <span className={styles.badgeRank}>{rank}位</span>
-                    )}
+                    <EmakiMetaBadges
+                      size="sm"
+                      typeLabel={typeLabel}
+                      isByobu={item.typeen === "byobu"}
+                      eraLabel={era || undefined}
+                      rankLabel={
+                        rank != null ? t("rank.badge", { rank }) : undefined
+                      }
+                    />
                   </div>
                   <div className={styles.listRowTitle}>
                     <h3 className={styles.listTitle}>{title}</h3>

@@ -140,35 +140,14 @@
   flex: 1;
 }
 
+/* レイアウト枠のみ（見た目は EmakiMetaBadges.module.css が正本） */
 .cat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  column-gap: 0.5rem;
-  row-gap: 0.25rem;
-  font-size: 0.7rem;
   padding: 0.15rem 0;
-  font-family: var(--title-font2);
-  font-weight: 500;
 }
 
-.cat>* {
-  padding: 0.1rem 0.4rem 0;
-  border-radius: var(--borderRadius);
-  color: var(--clr-black);
-  border: 1px solid var(--clr-grey-light);
-  font-weight: 100;
-  transition: var(--transition);
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.cat>.type:hover,
-.cat>div:hover,
-.cat>.era:hover {
-  opacity: 0.6;
+.cat a:hover,
+.cat span:hover {
+  opacity: 0.85;
 }
 
 .contentBlock {
@@ -302,7 +281,7 @@
 .badgeEra,
 .badgeRank {
   padding: 0.1rem 0.4rem 0;
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-badge, 4px);
   border: 1px solid var(--clr-grey-light);
   font-family: var(--title-font2);
   font-weight: 100;
@@ -447,7 +426,7 @@
 .controlChip {
   font-size: 0.72rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 2px;
+  border-radius: var(--radius-badge, 4px);
   border: 1px solid var(--clr-grey-light, #ddd);
   background: #fff;
   color: var(--clr-black);
@@ -634,14 +613,7 @@
   }
 
   .cat {
-    column-gap: 0.25rem;
-    row-gap: 0.2rem;
-    font-size: 0.6rem;
     padding: 0.35rem 0;
-  }
-
-  .cat > * {
-    padding: 0.1rem 0.25rem 0;
   }
 
   .title {

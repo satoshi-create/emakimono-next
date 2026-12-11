@@ -80,6 +80,9 @@ html {
   --shadowR: -10px 15px 10px rgba(0, 0, 0, 0.2);
   --transition: all 0.3s linear;
   --borderRadius: 0;
+  --radius-surface: 0px;
+  --radius-badge: 4px;
+  --radius-control: 6px;
 }
 
 body {
