@@ -585,7 +585,7 @@ export function PolaroidModal({
                   alignItems: "center",
                   background: "rgba(255, 255, 255, 0.9)",
                   border: "1px solid #cbd5e1",
-                  borderRadius: "8px",
+                  borderRadius: "0",
                   padding: "5px 8px",
                 }}
               >

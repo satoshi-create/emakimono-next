@@ -94,7 +94,7 @@
   height: 100%;
   background: var(--clr-surface);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 4px;
+  border-radius: 0;
   color: var(--clr-text);
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -172,7 +172,7 @@
   color: var(--clr-accent-green);
   background: rgb(84 137 106 / 0.1);
   padding: 0.2rem 0.6rem;
-  border-radius: 3px;
+  border-radius: 0;
   margin-top: auto;
   padding-top: 0.2rem;
   padding-bottom: 0.2rem;
@@ -202,7 +202,7 @@
   color: var(--clr-bg);
   background: var(--clr-accent-green);
   border: 1px solid var(--clr-accent-green);
-  border-radius: 3px;
+  border-radius: 0;
   padding: 0.4rem 0.6rem;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -239,7 +239,7 @@
 .scrollCard {
   background: var(--clr-bg);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -321,7 +321,7 @@
   color: var(--clr-accent-green);
   background: rgb(84 137 106 / 0.1);
   padding: 0.15rem 0.45rem;
-  border-radius: 3px;
+  border-radius: 0;
   white-space: nowrap;
 }
 
@@ -374,7 +374,7 @@
   padding: 1.25rem 1rem;
   background: var(--clr-surface);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 4px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--clr-text);
   text-align: center;

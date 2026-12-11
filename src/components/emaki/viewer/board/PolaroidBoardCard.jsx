@@ -282,7 +282,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
             fontSize: 11,
             fontWeight: 600,
             padding: "4px 8px",
-            borderRadius: 6,
+            borderRadius: 0,
             border: "1px solid #a7f3d0",
             background: "#ecfdf5",
             color: "#047857",
@@ -309,7 +309,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
                   style={{
                     fontSize: 11,
                     padding: "4px 6px",
-                    borderRadius: 6,
+                    borderRadius: 0,
                     border: "1px solid #d1d5db",
                     background: "#fff",
                   }}
@@ -328,7 +328,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
                     fontSize: 11,
                     fontWeight: 700,
                     padding: "4px 8px",
-                    borderRadius: 6,
+                    borderRadius: 0,
                     border: "none",
                     background: "#059669",
                     color: "#fff",

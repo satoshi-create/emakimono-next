@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { parseOdaiMeta } from "@/components/emaki/viewer/board/polaroidBoardPolicy";
 
 const FALLBACK_UNTITLED = {
   ja: "みんなのポラロイドボードを見る・貼る",
@@ -9,27 +10,41 @@ const FALLBACK_UNTITLED = {
   ko: "커뮤니티 폴라로이드 보드 보기",
 };
 
+function pickTrimmed(...candidates) {
+  for (const c of candidates) {
+    if (typeof c === "string" && c.trim()) return c.trim();
+  }
+  return "";
+}
+
 function resolveBoardTitle(board, locale) {
   if (!board || typeof board !== "object") return "";
+  const odai =
+    typeof board.description === "string"
+      ? parseOdaiMeta(board.description)
+      : null;
+
   if (locale === "ja") {
-    return (
-      (board.title && String(board.title).trim()) ||
-      (board.titleJa && String(board.titleJa).trim()) ||
-      ""
-    );
+    return pickTrimmed(board.title, board.titleJa, odai?.title);
   }
+
   const locKey = `title_${locale}`;
   const camel =
     locale === "zh-Hans"
       ? "titleZh"
       : `title${locale.charAt(0).toUpperCase()}${locale.slice(1)}`;
-  return (
-    (board[locKey] && String(board[locKey]).trim()) ||
-    (board[camel] && String(board[camel]).trim()) ||
-    (board.titleEn && String(board.titleEn).trim()) ||
-    (board.title_en && String(board.title_en).trim()) ||
-    (board.title && String(board.title).trim()) ||
-    ""
+
+  return pickTrimmed(
+    board[locKey],
+    board[camel],
+    odai?.[locKey],
+    odai?.[camel],
+    board.titleEn,
+    board.title_en,
+    odai?.titleEn,
+    odai?.title_en,
+    board.title,
+    odai?.title
   );
 }
 

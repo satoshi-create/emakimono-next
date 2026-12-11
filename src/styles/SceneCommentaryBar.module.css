@@ -432,7 +432,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
   /* 全画面・ズーム中はすりガラス調で絵巻をうっすら透かす */
   background: rgba(255, 252, 246, 0.85);
@@ -549,7 +549,7 @@
   width: 100%;
   padding: 6px 8px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
   text-align: left;
@@ -568,7 +568,7 @@
   height: 28px;
   object-fit: cover;
   object-position: left center;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--bar-subtle-bg, #f0ece6);
 }
 
@@ -725,13 +725,13 @@
 .bar[data-orientation="portrait"] .indexItem {
   padding: 2px 8px;
   gap: 6px;
-  border-radius: 5px;
+  border-radius: 0;
   min-height: 22px;
 }
 .bar[data-orientation="portrait"] .indexThumb {
   width: 24px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 .bar[data-orientation="portrait"] .indexDesc {
   display: none;
@@ -757,7 +757,7 @@
 .modalSectionIndex .indexItem {
   padding: 10px;
   gap: 12px;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid rgba(15, 23, 42, 0.1);
   background: #fff;
   align-items: flex-start;
@@ -765,7 +765,7 @@
 .modalSectionIndex .indexThumb {
   width: 112px;
   height: 64px;
-  border-radius: 6px;
+  border-radius: 0;
   object-fit: cover;
   flex-shrink: 0;
   background: #f1f5f9;

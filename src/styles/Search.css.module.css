@@ -4,7 +4,7 @@
   grid-template-columns: 1fr;
   grid-template-rows: auto auto 1fr;
   background-color: var(--clr-white);
-  border-radius: 8px;
+  border-radius: 0;
   width: 90vw;
   height: 90vh;
   position: relative;
@@ -46,7 +46,7 @@
 .toolbarSelect {
   font-size: 0.78rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--clr-grey-light, #ddd);
   background: #fff;
   font-family: var(--title-font2);
@@ -61,7 +61,7 @@
 .viewToggle button {
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--clr-grey-light, #ddd);
   background: #fff;
   cursor: pointer;
@@ -121,7 +121,7 @@
 .typeselectbtn,
 .eraselectbtn {
   padding: 0 0.5rem;
-  border-radius: 6px;
+  border-radius: 0;
   transition: var(--transition);
   align-self: flex-start;
 }
@@ -180,7 +180,7 @@
 .filterReset {
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid var(--clr-grey-light, #ddd);
   background: #fff;
   cursor: pointer;
@@ -234,7 +234,7 @@
   justify-content: center;
   gap: 1rem;
   background-color: var(--clr-white);
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .spinner {

@@ -189,7 +189,7 @@
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-right: none;
-  border-radius: 8px 0 0 8px;
+  border-radius: 0;
   font-size: 0.8125rem;
   cursor: pointer;
   box-shadow: -2px 4px 12px rgba(0, 0, 0, 0.15);
@@ -544,7 +544,7 @@
   background: rgb(245 245 245);
   /* padding: 1.5rem; */
   padding: 2rem 1.5rem;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 .metadataB .metaBtitle:nth-child(1) {
@@ -657,7 +657,7 @@ background-color: var(--border-color, black);
 
 .tagCloud {
   border: 1px solid rgb(209 209 209);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   margin-top: 0.5rem;
 }

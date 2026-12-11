@@ -7,7 +7,7 @@
   background: var(--clr-surface);
   border: 1px solid rgb(84 137 106 / 0.35);
   border-left: 3px solid var(--clr-accent-green);
-  border-radius: 4px;
+  border-radius: 0;
   max-width: 28rem;
   box-sizing: border-box;
 }
@@ -53,5 +53,5 @@
 .loading {
   min-height: 8rem;
   background: var(--clr-surface);
-  border-radius: 12px;
+  border-radius: 0;
 }

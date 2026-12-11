@@ -56,7 +56,7 @@ function BoardCardPhoto({ item }) {
         height: `${CARD_PHOTO_H}px`,
         overflow: "hidden",
         background: "#1f2937",
-        borderRadius: 4,
+        borderRadius: 0,
       }}
     >
       {item.src ? (
@@ -164,7 +164,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
             flexDirection: "column",
             gap: 12,
             padding: "16px 18px",
-            borderRadius: 12,
+            borderRadius: 0,
             border: `1px solid ${surface.barBorder}`,
             background: "rgba(255, 252, 246, 0.98)",
             boxShadow: "0 4px 16px rgba(15, 23, 42, 0.08)",
@@ -217,7 +217,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                 fontSize: 13,
                 fontWeight: 700,
                 padding: "10px 14px",
-                borderRadius: 8,
+                borderRadius: 0,
                 background: defaultTone.accent,
                 color: "#ffffff",
                 textDecoration: "none",
@@ -310,7 +310,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                   borderBottom: isActive
                     ? `2px solid ${sectionBg}`
                     : `1px solid ${surface.barBorder}`,
-                  borderRadius: "10px 10px 0 0",
+                  borderRadius: "0",
                   cursor: "pointer",
                   whiteSpace: "nowrap",
                   transition: "background-color 0.15s ease, color 0.15s ease",
@@ -454,7 +454,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                     WebkitUserSelect: "none",
                     zIndex: item.zIndex || 1,
                     transform: `translate3d(${item.boardX}px, ${item.boardY}px, 0) rotate(${item.rotate || 0}deg)`,
-                    borderRadius: 6,
+                    borderRadius: 0,
                     padding: "11px 11px 12px",
                     boxShadow: isSelected
                       ? "0 16px 34px rgba(0, 0, 0, 0.18)"

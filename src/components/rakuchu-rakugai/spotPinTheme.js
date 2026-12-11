@@ -11,7 +11,7 @@ export const SPOT_KIND_THEME = {
     dotStyle: {
       width: 8,
       height: 8,
-      borderRadius: 1,
+      borderRadius: 0,
       backgroundColor: "#4b2e83",
     },
   },
@@ -50,7 +50,7 @@ export const SPOT_KIND_THEME = {
     dotStyle: {
       width: 7,
       height: 7,
-      borderRadius: 1,
+      borderRadius: 0,
       transform: "rotate(45deg)",
       backgroundColor: "#c58b2a",
     },

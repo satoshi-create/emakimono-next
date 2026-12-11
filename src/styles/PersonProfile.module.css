@@ -111,7 +111,7 @@
   color: var(--clr-accent-green);
   border: 1px solid rgb(84 137 106 / 0.4);
   padding: 0.5rem 0.9rem;
-  border-radius: 4px;
+  border-radius: 0;
   transition: background 0.2s ease, color 0.2s ease;
 }
 

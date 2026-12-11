@@ -49,7 +49,7 @@ function ScoreBar({ dist, maxCount }) {
               style={{
                 height: `${h}px`,
                 background: "#54896a",
-                borderRadius: "4px 4px 0 0",
+                borderRadius: "0",
               }}
               title={`${score}点: ${count}回`}
             />
@@ -97,7 +97,7 @@ function QuestionRow({ qid, stat, prevAttempts }) {
               color: dropOff >= 10 ? "#be123c" : "#64748b",
               background: dropOff >= 10 ? "#ffe4e6" : "#f1f5f9",
               padding: "1px 5px",
-              borderRadius: "4px",
+              borderRadius: "0",
             }}
             title={analyticsMsg.retentionFromPrevTitle.replace(
               "{prevAttempts}",
@@ -118,7 +118,7 @@ function QuestionRow({ qid, stat, prevAttempts }) {
               color: "#b45309",
               background: "#fef3c7",
               padding: "2px 6px",
-              borderRadius: "4px",
+              borderRadius: "0",
             }}
           >
             {analyticsMsg.hardQuestionBadge}
@@ -282,7 +282,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           }}
           style={{
             padding: "0.45rem 0.85rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #0f766e",
             background: "#f0fdfa",
             color: "#0f766e",
@@ -334,7 +334,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           }}
           style={{
             padding: "0.45rem 0.8rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #cbd5e1",
             background: "#fff",
             color: "#334155",
@@ -380,7 +380,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           }}
           style={{
             padding: "0.45rem 0.8rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #cbd5e1",
             background: "#fff",
             color: "#334155",
@@ -490,7 +490,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
                   fontSize: "0.8rem",
                   background: "#ffffff",
                   border: "1px solid #fcd34d",
-                  borderRadius: "6px",
+                  borderRadius: "0",
                   padding: "0.3rem 0.6rem",
                   cursor: "pointer",
                   color: "#78350f",
@@ -513,7 +513,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           marginBottom: "1rem",
           padding: "0.75rem",
           background: "#f8fafc",
-          borderRadius: "8px",
+          borderRadius: "0",
           border: "1px solid #e2e8f0",
         }}
       >
@@ -524,7 +524,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           placeholder="作品名・ID・集計キーで検索…"
           style={{
             padding: "0.4rem 0.65rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #cbd5e1",
             fontSize: "0.85rem",
             minWidth: "210px",
@@ -536,7 +536,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           onChange={(e) => setStatusFilter(e.target.value)}
           style={{
             padding: "0.4rem 0.65rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #cbd5e1",
             fontSize: "0.85rem",
             background: "#fff",
@@ -552,7 +552,7 @@ export function QuizAnalyticsPanel({ onEditQuiz }) {
           onChange={(e) => setSortBy(e.target.value)}
           style={{
             padding: "0.4rem 0.65rem",
-            borderRadius: "6px",
+            borderRadius: "0",
             border: "1px solid #cbd5e1",
             fontSize: "0.85rem",
             background: "#fff",

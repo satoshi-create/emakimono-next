@@ -263,7 +263,7 @@ export function RakuchuMotifCard({
           style={{
             width: 96,
             height: 68,
-            borderRadius: 6,
+            borderRadius: 0,
             overflow: "hidden",
             flexShrink: 0,
           }}
@@ -285,7 +285,7 @@ export function RakuchuMotifCard({
               onClick={() => onJumpToCurrentScroll(popupViewHref)}
               style={{
                 padding: "5px 10px",
-                borderRadius: 6,
+                borderRadius: 0,
                 border: "none",
                 background: "#c2410c",
                 color: "#fff",
@@ -303,7 +303,7 @@ export function RakuchuMotifCard({
               style={{
                 display: "block",
                 padding: "5px 10px",
-                borderRadius: 6,
+                borderRadius: 0,
                 background: "#c2410c",
                 color: "#fff",
                 fontSize: 11.5,
@@ -351,7 +351,7 @@ export function RakuchuMotifCard({
         flexDirection: "column",
         gap,
         padding,
-        borderRadius: 6,
+        borderRadius: 0,
         boxSizing: "border-box",
         border: highlighted
           ? `2px solid ${theme.accentColor}`
@@ -373,7 +373,7 @@ export function RakuchuMotifCard({
               style={{
                 width: "100%",
                 padding: "8px 12px",
-                borderRadius: 6,
+                borderRadius: 0,
                 border: `1px solid ${theme.borderColor}`,
                 background: theme.pillBg,
                 color: theme.textColor,
@@ -391,7 +391,7 @@ export function RakuchuMotifCard({
               style={{
                 display: "block",
                 padding: "8px 12px",
-                borderRadius: 6,
+                borderRadius: 0,
                 border: `1px solid ${theme.borderColor}`,
                 background: theme.pillBg,
                 color: theme.textColor,

@@ -194,7 +194,7 @@ const QuizResult = ({
               padding: "8px 16px",
               backgroundColor: "#2563eb",
               color: "#ffffff",
-              borderRadius: "6px",
+              borderRadius: "0",
               fontWeight: 600,
               border: "none",
               cursor: "pointer",

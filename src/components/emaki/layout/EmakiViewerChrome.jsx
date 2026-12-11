@@ -62,7 +62,7 @@ export function EmakiViewerChrome({
                 padding: "6px 10px",
                 fontSize: 12,
                 fontWeight: 600,
-                borderRadius: 6,
+                borderRadius: 0,
                 border: "1px solid rgba(255, 255, 255, 0.35)",
                 background: isSpotEditMode
                   ? "rgba(255, 140, 119, 0.92)"
@@ -82,7 +82,7 @@ export function EmakiViewerChrome({
                 padding: "6px 10px",
                 fontSize: 12,
                 fontWeight: 600,
-                borderRadius: 6,
+                borderRadius: 0,
                 border: "1px solid rgba(255, 255, 255, 0.35)",
                 background: isQuizEditMode
                   ? "rgba(255, 140, 119, 0.92)"

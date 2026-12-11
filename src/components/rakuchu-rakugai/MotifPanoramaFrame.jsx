@@ -293,7 +293,7 @@ export function MotifPanoramaFrame({
     flex: 1,
     minWidth: 0,
     padding: "14px 18px",
-    borderRadius: 12,
+    borderRadius: 0,
     border: "1px solid #d8d0c3",
     background: "rgba(248, 244, 236, 0.92)",
     boxShadow: "0 2px 8px rgba(31, 26, 20, 0.04)",
@@ -359,7 +359,7 @@ export function MotifPanoramaFrame({
       <div
         style={{
           width: "100%",
-          borderRadius: 12,
+          borderRadius: 0,
           border: "1px solid #d8d0c3",
           background: "#faf7f2",
           boxShadow: "0 2px 12px rgba(31, 26, 20, 0.06)",

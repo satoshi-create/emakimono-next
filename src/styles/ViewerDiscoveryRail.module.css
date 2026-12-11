@@ -8,7 +8,7 @@
   box-sizing: border-box;
   background: var(--clr-surface);
   border: 1px solid rgb(20 20 20 / 0.08);
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .head {
@@ -31,7 +31,7 @@
 .closeBtn {
   padding: 0.2rem 0.55rem;
   border: 1px solid rgb(20 20 20 / 0.12);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--clr-bg);
   color: var(--clr-text-muted);
   font-family: var(--font-ui);
@@ -147,7 +147,7 @@
   gap: 0.625rem;
   align-items: center;
   padding: 0.4rem;
-  border-radius: 6px;
+  border-radius: 0;
   text-decoration: none;
   color: var(--clr-text);
   border: 1px solid transparent;
@@ -164,7 +164,7 @@
   width: clamp(96px, 7.5vw, 136px);
   aspect-ratio: 16 / 9;
   height: auto;
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background: #7c7c7cc9;
   line-height: 0;
@@ -274,7 +274,7 @@
   width: 100%;
   margin: 8px 0 4px;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 0;
   border: 1px solid rgba(15, 23, 42, 0.14);
   background: #f8fafc;
   color: #334155;

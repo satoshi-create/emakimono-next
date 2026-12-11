@@ -124,7 +124,7 @@ export function PolaroidBoardTabs({
             justifyContent: "center",
             width: 26,
             height: 26,
-            borderRadius: 6,
+            borderRadius: 0,
             border: isCreating ? "1px solid #94a3b8" : "none",
             background: isCreating ? "#ffffff" : "transparent",
             color: "#334155",
@@ -171,7 +171,7 @@ export function PolaroidBoardTabs({
               maxWidth: 340,
               fontSize: 12.5,
               padding: "5px 9px",
-              borderRadius: 6,
+              borderRadius: 0,
               border: "1px solid #cbd5e1",
             }}
           />
@@ -180,7 +180,7 @@ export function PolaroidBoardTabs({
             disabled={!draftTitle.trim() || submitting}
             style={{
               padding: "5px 12px",
-              borderRadius: 6,
+              borderRadius: 0,
               border: "none",
               background: "#0f172a",
               color: "#ffffff",
@@ -199,7 +199,7 @@ export function PolaroidBoardTabs({
             }}
             style={{
               padding: "5px 8px",
-              borderRadius: 6,
+              borderRadius: 0,
               border: "1px solid #e2e8f0",
               background: "#f8fafc",
               color: "#64748b",

@@ -163,7 +163,7 @@ export default function HubIndexPage({ hubs }) {
                   flexDirection: "column",
                   background: "#ffffff",
                   border: "1px solid rgba(20, 20, 20, 0.1)",
-                  borderRadius: 12,
+                  borderRadius: 0,
                   overflow: "hidden",
                   textDecoration: "none",
                   color: "inherit",

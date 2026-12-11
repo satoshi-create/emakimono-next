@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 
-const card = { background: "#fff", border: "1px solid #e2e6ec", borderRadius: "12px", padding: "1.25rem 1.35rem", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", marginBottom: "1.25rem" };
+const card = { background: "#fff", border: "1px solid #e2e6ec", borderRadius: "0", padding: "1.25rem 1.35rem", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", marginBottom: "1.25rem" };
 const h2Style = { fontSize: "1.05rem", fontWeight: 600, margin: "0 0 0.75rem 0" };
 const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginBottom: "1.25rem" };
-const statCard = { background: "#fff", border: "1px solid #e2e6ec", borderRadius: "12px", padding: "1rem 1.15rem", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" };
+const statCard = { background: "#fff", border: "1px solid #e2e6ec", borderRadius: "0", padding: "1rem 1.15rem", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" };
 const statVal = { fontSize: "1.35rem", fontWeight: 700, margin: "0.35rem 0 0 0" };
 const tbl = { width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem" };
 const th = { textAlign: "left", padding: "0.5rem 0.65rem", borderBottom: "2px solid #e2e6ec", background: "#f8fafc", fontWeight: 600, whiteSpace: "nowrap" };
 const td = { padding: "0.5rem 0.65rem", borderBottom: "1px solid #eef1f5", verticalAlign: "middle" };
-const btn = { padding: "0.5rem 1rem", borderRadius: "8px", border: "1px solid #1e40af", background: "#1e40af", color: "#fff", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer" };
+const btn = { padding: "0.5rem 1rem", borderRadius: "0", border: "1px solid #1e40af", background: "#1e40af", color: "#fff", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer" };
 
 function WowBadge({ percent, diff }) {
   if (percent === null || percent === undefined) return <span style={{ color: "#94a3b8", fontSize: "0.75rem" }}>—</span>;
@@ -17,7 +17,7 @@ function WowBadge({ percent, diff }) {
   const color = percent === 0 ? "#92400e" : pos ? "#166534" : "#991b1b";
   const sign = pos ? "+" : "";
   return (
-    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: "6px", background: bg, color, fontWeight: 600, fontSize: "0.75rem" }}>
+    <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: "0", background: bg, color, fontWeight: 600, fontSize: "0.75rem" }}>
       {sign}{percent}%{diff !== null && diff !== undefined ? ` (${sign}${diff.toLocaleString()})` : ""}
     </span>
   );
@@ -76,8 +76,8 @@ export default function LocaleAnalyticsTab({ initialAnalytics, localeDefs = [] }
             {busy ? "集計中…" : "週次ログを再集計・同期"}
           </button>
         </div>
-        {err ? <div style={{ padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #fecaca", background: "#fef2f2", fontSize: "0.8125rem", marginBottom: "1rem" }}>{err}</div> : null}
-        {msg ? <div style={{ padding: "0.75rem 1rem", borderRadius: "8px", border: "1px solid #bbf7d0", background: "#f0fdf4", fontSize: "0.8125rem", marginBottom: "1rem" }}>{msg}</div> : null}
+        {err ? <div style={{ padding: "0.75rem 1rem", borderRadius: "0", border: "1px solid #fecaca", background: "#fef2f2", fontSize: "0.8125rem", marginBottom: "1rem" }}>{err}</div> : null}
+        {msg ? <div style={{ padding: "0.75rem 1rem", borderRadius: "0", border: "1px solid #bbf7d0", background: "#f0fdf4", fontSize: "0.8125rem", marginBottom: "1rem" }}>{msg}</div> : null}
         <div style={grid}>
           <div style={statCard}>
             <div style={{ fontSize: "0.8rem", color: "#555" }}>最新週 総ページビュー（PV）</div>
@@ -162,7 +162,7 @@ export default function LocaleAnalyticsTab({ initialAnalytics, localeDefs = [] }
                     <td style={td}>{(w.totalSessions || 0).toLocaleString()}</td>
                     {localeDefs.map((l) => <td key={l.code} style={td}>{(w.byLocale?.[l.code]?.pageViews ?? 0).toLocaleString()}</td>)}
                     <td style={{ ...td, minWidth: "180px" }}>
-                      <div style={{ width: `${Math.max(4, barWidthPct)}%`, height: "12px", display: "flex", borderRadius: "4px", overflow: "hidden", background: "#e2e8f0" }}>
+                      <div style={{ width: `${Math.max(4, barWidthPct)}%`, height: "12px", display: "flex", borderRadius: "0", overflow: "hidden", background: "#e2e8f0" }}>
                         {localeDefs.map((l) => {
                           const share = w.byLocale?.[l.code]?.pvSharePercent ?? 0;
                           const barStyle = { width: share + "%", background: l.btnColor || "#1e40af" };

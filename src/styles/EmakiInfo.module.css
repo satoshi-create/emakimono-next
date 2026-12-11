@@ -30,7 +30,7 @@
   font-weight: 300;
   border: 1px solid white;
   padding: 0.25rem 0.5rem;
-  border-radius: 0.8rem;
+  border-radius: 0;
   color: white;
   transition: var(--transition);
 }

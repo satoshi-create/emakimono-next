@@ -137,6 +137,33 @@ export function getLocalizedField(item, baseKey, locale) {
 }
 
 /**
+ * 作品オブジェクトから多言語 title / desc 系フィールドを漏れなく抽出する。
+ * ハブ scrolls 組み立てでスプレッドし、ロケール虫食いを防ぐ。
+ *
+ * @param {Record<string, any>} item
+ * @returns {Record<string, any>}
+ */
+export function pickEmakiLocalizedFields(item) {
+  if (!item || typeof item !== "object") return {};
+  const out = {};
+  for (const [key, value] of Object.entries(item)) {
+    if (value == null || value === "") continue;
+    const isTitle =
+      key === "title" ||
+      key === "titleen" ||
+      key === "titlezh" ||
+      key.startsWith("title_");
+    const isDesc =
+      key === "desc" ||
+      key === "descen" ||
+      key === "desczh" ||
+      key.startsWith("desc_");
+    if (isTitle || isDesc) out[key] = value;
+  }
+  return out;
+}
+
+/**
  * Locale-aware display title for an emaki scroll.
  * URL / analytics id remains `titleen`; optional `title_en` is English UI/SEO only.
  *

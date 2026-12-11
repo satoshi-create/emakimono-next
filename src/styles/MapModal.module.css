@@ -31,7 +31,7 @@
   grid-template-columns: minmax(2vw, auto) 1fr minmax(2vw, auto);
   grid-template-rows: 2vw auto 1fr 2vw;
   background-color: white;
-  border-radius: 8px;
+  border-radius: 0;
   width: 90vw;
   height: 90vh;
   max-width: 1200px;

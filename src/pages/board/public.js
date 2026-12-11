@@ -165,7 +165,7 @@ export default function PublicBoardsPage() {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: 16,
-                    borderRadius: 12,
+                    borderRadius: 0,
                     border: "1px solid #e5e7eb",
                     background: "#fff",
                     color: "inherit",

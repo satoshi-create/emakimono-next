@@ -72,7 +72,7 @@
 .viewToggle {
   display: inline-flex;
   border: 1px solid var(--clr-grey-light, #e0e0e0);
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--clr-surface, #f9fbff);
 }

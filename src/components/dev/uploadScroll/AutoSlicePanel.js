@@ -62,7 +62,7 @@ export function AutoSlicePanel({
       style={{
         marginBottom: 16,
         border: "1px solid #e2e8f0",
-        borderRadius: 8,
+        borderRadius: 0,
         padding: "12px 14px",
         background: "#f8fafc",
       }}
@@ -135,7 +135,7 @@ export function AutoSlicePanel({
                     padding: "5px 10px",
                     fontSize: 12,
                     fontWeight: previewFitMode === mode ? 700 : 500,
-                    borderRadius: 6,
+                    borderRadius: 0,
                     border: previewFitMode === mode ? "1px solid #0284c7" : "1px solid #cbd5e1",
                     background: previewFitMode === mode ? "#e0f2fe" : "#fff",
                     color: "#334155",
@@ -191,7 +191,7 @@ export function AutoSlicePanel({
                       maxWidth: "100%",
                       overflowX: previewFitMode === "scroll" ? "auto" : "hidden",
                       overflowY: "auto",
-                      borderRadius: 8,
+                      borderRadius: 0,
                       border: "1px solid #cbd5e1",
                       padding: 8,
                       background: "#fff",
@@ -249,7 +249,7 @@ export function AutoSlicePanel({
                                 color: "#fff",
                                 background: "rgba(15, 23, 42, 0.75)",
                                 padding: "2px 6px",
-                                borderRadius: 4,
+                                borderRadius: 0,
                                 pointerEvents: "none",
                               }}
                             >
@@ -330,7 +330,7 @@ export function AutoSlicePanel({
                 padding: "6px 10px",
                 fontSize: 13,
                 fontWeight: sliceMode === mode ? 700 : 500,
-                borderRadius: 6,
+                borderRadius: 0,
                 border: sliceMode === mode ? "1px solid #0284c7" : "1px solid #cbd5e1",
                 background: sliceMode === mode ? "#e0f2fe" : "#fff",
                 color: "#334155",
@@ -465,7 +465,7 @@ export function AutoSlicePanel({
                 style={{
                   padding: "6px 10px",
                   fontSize: 13,
-                  borderRadius: 6,
+                  borderRadius: 0,
                   border: "1px solid #cbd5e1",
                   background: "#fff",
                   cursor: "pointer",
@@ -479,7 +479,7 @@ export function AutoSlicePanel({
                 style={{
                   padding: "6px 10px",
                   fontSize: 13,
-                  borderRadius: 6,
+                  borderRadius: 0,
                   border: "1px solid #cbd5e1",
                   background: "#fff",
                   cursor: "pointer",
@@ -529,7 +529,7 @@ export function AutoSlicePanel({
               padding: "8px 14px",
               fontSize: 14,
               fontWeight: 600,
-              borderRadius: 6,
+              borderRadius: 0,
               border: "1px solid #0ea5e9",
               background: isSlicing ? "#e2e8f0" : "#0284c7",
               color: isSlicing ? "#64748b" : "#fff",
@@ -546,7 +546,7 @@ export function AutoSlicePanel({
               style={{
                 padding: "8px 12px",
                 fontSize: 13,
-                borderRadius: 6,
+                borderRadius: 0,
                 border: "1px solid #cbd5e1",
                 background: "#fff",
                 color: "#475569",
@@ -564,7 +564,7 @@ export function AutoSlicePanel({
               style={{
                 padding: "8px 12px",
                 fontSize: 13,
-                borderRadius: 6,
+                borderRadius: 0,
                 border: "1px solid #fca5a5",
                 background: "#fff",
                 color: "#b91c1c",

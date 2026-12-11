@@ -111,7 +111,7 @@ export function RakuchuMotifSection({
                 alignItems: "center",
                 gap: 7,
                 padding: "8px 14px",
-                borderRadius: 6,
+                borderRadius: 0,
                 border: active
                   ? `1px solid ${filterTheme.borderColor}`
                   : "1px solid #d8d0c3",

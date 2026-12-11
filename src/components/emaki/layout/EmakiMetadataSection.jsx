@@ -265,7 +265,7 @@ const EmakiMetadataSection = ({
                             color: "#b45309",
                             backgroundColor: "#fef3c7",
                             padding: "1px 4px",
-                            borderRadius: "3px",
+                            borderRadius: "0",
                             marginLeft: "6px",
                             verticalAlign: "middle",
                             display: "inline-block",

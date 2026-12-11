@@ -24,7 +24,7 @@
 
 .modal {
   background: rgba(255, 255, 255, 0.98);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 0;
   max-width: 420px;
   width: min(92%, 420px);
@@ -84,7 +84,7 @@
   color: var(--clr-text-muted);
   padding: 0.35rem 0.5rem;
   line-height: 1;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .closeBtn:hover {
@@ -128,7 +128,7 @@
   color: #4a5568;
   background-color: #edf2f7;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 0;
   letter-spacing: 0.02em;
 }
 
@@ -154,7 +154,7 @@
   width: 100%;
   text-align: left;
   padding: 0.7rem 0.85rem;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid rgba(20, 20, 20, 0.12);
   background: var(--clr-surface);
   font-family: var(--font-ui);
@@ -194,7 +194,7 @@
 .feedback {
   margin: 0;
   padding: 0.75rem 0.85rem;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--clr-surface);
 }
 
@@ -271,7 +271,7 @@
 .resultLinks {
   margin: 0 0 0.25rem;
   padding: 0.75rem 0.85rem;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--clr-surface);
 }
 
@@ -322,7 +322,7 @@
 .distributionContainer {
   background-color: #f7fafc;
   border: 1px solid #edf2f7;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 12px 10px 10px;
   margin-bottom: 20px;
 }
@@ -367,7 +367,7 @@
   max-width: 28px;
   height: 38px;
   background-color: #e2e8f0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -376,7 +376,7 @@
 .distributionBarFill {
   width: 100%;
   background-color: #cbd5e0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0;
   transition: height 0.3s ease;
 }
 
@@ -501,7 +501,7 @@
     width: 100%;
     max-width: none;
     max-height: min(85dvh, 100%);
-    border-radius: 16px 16px 0 0;
+    border-radius: 0;
   }
 
   .modalHeader {
@@ -586,7 +586,7 @@
 .resultNavigationContainer {
   margin-top: 16px;
   background: #f8fafc;
-  border-radius: 12px;
+  border-radius: 0;
   padding: 14px;
   border: 1px solid #e2e8f0;
 }
@@ -609,7 +609,7 @@
   padding: 8px 10px;
   font-size: 13px;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 0;
   background: #ffffff;
   color: #2563eb;
   border: 1px solid #bfdbfe;
@@ -661,7 +661,7 @@
   padding: 8px 10px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  border-radius: 0;
   text-decoration: none;
   font-size: 13px;
   color: #1e293b;
@@ -722,7 +722,7 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 0.7rem 0.8rem;
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--clr-surface);
   border: 1px solid rgba(20, 20, 20, 0.06);
   min-width: 0;
@@ -741,7 +741,7 @@
   min-width: 1.75rem;
   height: 1.35rem;
   padding: 0 0.35rem;
-  border-radius: 6px;
+  border-radius: 0;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.02em;

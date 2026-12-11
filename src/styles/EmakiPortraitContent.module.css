@@ -274,7 +274,7 @@
   font-family: var(--font-ui);
   background: rgb(245 245 245);
   padding: 1rem;
-  border-radius: 20px;
+  border-radius: 0;
 }
 
 .metadataB .metaBtitle:nth-child(1) {
@@ -380,7 +380,7 @@
 
 .tagCloud {
   /* border: 1px solid #d1d1d1; */
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   background-color:rgb(255 255 255 / 92%);
 }

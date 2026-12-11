@@ -10,7 +10,7 @@ export function SpotPinLabel({ spotPin, href }) {
         alignItems: "center",
         gap: 5,
         padding: "4px 9px",
-        borderRadius: 6,
+        borderRadius: 0,
         border: `1px solid ${spotPin.borderColor}`,
         background: spotPin.bg,
         boxShadow: "0 2px 8px rgba(0, 0, 0, 0.22)",

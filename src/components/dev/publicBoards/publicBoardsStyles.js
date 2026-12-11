@@ -34,7 +34,7 @@ export const navRowStyle = {
 export const cardStyle = {
   background: "#fff",
   border: "1px solid #e2e6ec",
-  borderRadius: "12px",
+  borderRadius: "0",
   padding: "1.25rem 1.35rem",
   marginBottom: "1rem",
   boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
@@ -58,7 +58,7 @@ export const inputStyle = {
   boxSizing: "border-box",
   padding: "0.6rem 0.75rem",
   border: "1px solid #c8ccd4",
-  borderRadius: "8px",
+  borderRadius: "0",
   fontSize: "0.95rem",
   marginBottom: "0.85rem",
 };
@@ -74,7 +74,7 @@ export const linkButtonStyle = {
   padding: "10px 18px",
   background: "#1e40af",
   color: "#fff",
-  borderRadius: "8px",
+  borderRadius: "0",
   textDecoration: "none",
   fontSize: "0.9rem",
   fontWeight: 500,

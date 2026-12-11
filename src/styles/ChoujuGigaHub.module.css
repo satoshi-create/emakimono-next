@@ -94,7 +94,7 @@
 .scrollCard {
   background: var(--clr-bg);
   border: 1px solid rgb(211 211 211 / 0.6);
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -188,7 +188,7 @@
   color: var(--clr-accent-green);
   background: rgb(84 137 106 / 0.1);
   padding: 0.15rem 0.45rem;
-  border-radius: 3px;
+  border-radius: 0;
   white-space: nowrap;
 }
 

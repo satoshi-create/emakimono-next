@@ -82,7 +82,7 @@ const SiteHeaderControls = ({
               padding: "4px 8px",
               fontSize: 12,
               fontWeight: 600,
-              borderRadius: 6,
+              borderRadius: 0,
               border: "1px solid #d1d5db",
               background: "#111827",
               color: "#fff",

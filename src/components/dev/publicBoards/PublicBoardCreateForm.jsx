@@ -186,7 +186,7 @@ export function PublicBoardCreateForm({
                       padding: "4px 8px",
                       background: "#eef2ff",
                       border: "1px solid #c7d2fe",
-                      borderRadius: "6px",
+                      borderRadius: "0",
                       fontSize: "0.82rem",
                     }}
                   >
