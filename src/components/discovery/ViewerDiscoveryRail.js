@@ -285,11 +285,6 @@ const ViewerDiscoveryRail = ({
                   </span>
                 )}
                 <span className={styles.body}>
-                  {isPrimary && (
-                    <span className={styles.nudgeBadge}>
-                      {locale === "ja" ? "次に観るおすすめ" : "Recommended Next"}
-                    </span>
-                  )}
                   <span className={styles.itemTitle}>
                     {emakiDisplayTitle(item, locale)}
                     {locale === "ja" && item.edition ? ` ${item.edition}` : ""}
@@ -338,10 +333,10 @@ const ViewerDiscoveryRail = ({
                 }}
               >
                 {showAllDiscovery
-                  ? (locale === "ja" ? "表示を減らす" : "Show fewer")
+                  ? (locale === "ja" ? "表示を減らす ←" : "Show fewer ←")
                   : (locale === "ja"
-                      ? `他の関連作品をすべて見る（+${hiddenSecondary.length}件）`
-                      : `Show all related works (+${hiddenSecondary.length})`)}
+                      ? `他の関連作品をすべて見る（+${hiddenSecondary.length}件） →`
+                      : `Show all related works (+${hiddenSecondary.length}) →`)}
               </button>
             )}
           </>

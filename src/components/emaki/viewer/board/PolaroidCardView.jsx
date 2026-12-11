@@ -33,7 +33,6 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
 }) {
   const titleColor = theme.titleColor || "#1c1917";
   const subColor = theme.subColor || "#57534e";
-  const linkColor = theme.linkColor || "#78350f";
 
   const { t } = useTranslation("common");
   return (
@@ -226,9 +225,11 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
             <a
               onPointerDown={(e) => e.stopPropagation()}
               style={{
-                fontWeight: 700,
-                color: linkColor,
+                fontSize: 10.5,
+                fontWeight: 500,
+                color: subColor,
                 textDecoration: "none",
+                opacity: 0.85,
               }}
             >
               {t("polaroidBoard.jumpToScene")}

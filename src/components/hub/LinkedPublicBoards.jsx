@@ -77,14 +77,14 @@ function buildBoardLabel(board, locale, untitledLabel, itemCountLabel) {
 const linkStyle = {
   display: "inline-flex",
   alignItems: "center",
-  gap: 6,
-  padding: "7px 14px",
-  borderRadius: 2,
-  background: "#fffbeb",
-  border: "1px solid #d97706",
-  color: "#b45309",
+  gap: 4,
+  padding: "2px 0",
+  borderRadius: 0,
+  background: "transparent",
+  border: "none",
+  color: "var(--clr-link, #065fd4)",
   fontSize: 13,
-  fontWeight: 700,
+  fontWeight: 500,
   textDecoration: "none",
 };
 

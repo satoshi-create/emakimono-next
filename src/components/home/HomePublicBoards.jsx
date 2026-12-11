@@ -590,14 +590,12 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                     display: "inline-flex",
                     alignItems: "center",
                     fontSize: 12,
-                    fontWeight: 700,
-                    padding: "6px 14px",
-                    borderRadius: 2,
-                    background: defaultTone.accent,
-                    color: "#ffffff",
+                    fontWeight: 600,
+                    padding: 0,
+                    background: "transparent",
+                    color: defaultTone.accent,
                     textDecoration: "none",
                     whiteSpace: "nowrap",
-                    boxShadow: "0 2px 8px rgba(138, 109, 59, 0.25)",
                   }}
                 >
                   {t("polaroidBoard.openFullBoard")}
@@ -611,14 +609,13 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
                   alignItems: "center",
                   gap: 5,
                   fontSize: 12,
-                  fontWeight: 700,
-                  padding: "7px 14px",
-                  borderRadius: 2,
-                  border: `1px solid ${defaultTone.border}`,
-                  background: "#ffffff",
+                  fontWeight: 600,
+                  padding: 0,
+                  border: "none",
+                  borderRadius: 0,
+                  background: "transparent",
                   color: defaultTone.text,
                   cursor: "pointer",
-                  boxShadow: "0 2px 6px rgba(15, 23, 42, 0.08)",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -732,7 +729,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
           style={{
             width: 26,
             height: 26,
-            borderRadius: "50%",
+            borderRadius: 0,
             border: "none",
             background: "transparent",
             fontWeight: 700,
@@ -760,7 +757,7 @@ export default function HomePublicBoards({ surface: useSurface = true }) {
           style={{
             width: 26,
             height: 26,
-            borderRadius: "50%",
+            borderRadius: 0,
             border: "none",
             background: "transparent",
             fontWeight: 700,

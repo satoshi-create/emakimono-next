@@ -16,24 +16,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
-  border: 1px solid rgb(20 20 20 / 0.12);
+  border: none;
   border-radius: 0;
-  background: var(--clr-surface, #f9fbff);
+  background: transparent;
   color: var(--clr-text-muted);
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
   font-family: var(--font-ui);
 }
 
 .navBtn:hover,
 .navBtn:focus-visible {
-  border-color: var(--clr-accent);
-  color: var(--clr-text);
+  color: var(--clr-link);
 }
 
 .scroller {
