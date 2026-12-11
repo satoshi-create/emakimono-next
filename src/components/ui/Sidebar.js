@@ -117,7 +117,9 @@ const Sidebar = ({ value, handleToId }) => {
         </button>
 
         <div className={styles.navheader}>
-          <h4 className={styles.title}>{title}</h4>
+          <h4 className={styles.title}>
+            {emakiDisplayTitle(value, locale) || title}
+          </h4>
           <h4 className={styles.author}>{author}</h4>
         </div>
         <div className={styles.tabConteiner}>

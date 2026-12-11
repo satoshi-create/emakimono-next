@@ -186,9 +186,10 @@ const ViewerDiscoveryRail = ({
   }, [hubSlugs]);
 
   const resolvedTitle =
-    !plan.ctaHref && primaryHub
+    (data && emakiDisplayTitle(data, locale)) ||
+    (!plan.ctaHref && primaryHub
       ? getLocalizedHubTitle(primaryHub, locale)
-      : t(plan.titleKey);
+      : t(plan.titleKey));
 
   const resolvedCtaHref = plan.ctaHref || primaryHub?.path || null;
   const resolvedCtaLabel = plan.ctaHref

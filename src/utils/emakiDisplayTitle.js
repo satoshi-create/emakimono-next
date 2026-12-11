@@ -157,12 +157,11 @@ export function emakiDisplayTitle(data, locale) {
       data.title_zh ||
       data.titlezh ||
       data.title_en ||
-      data.titleen ||
       data.title ||
       ""
     );
   }
-  return data.title_en || data.titleen || data.title || "";
+  return data.title_en || data.title || "";
 }
 
 
