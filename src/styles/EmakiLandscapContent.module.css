@@ -427,7 +427,7 @@
   font-family: var(--font-ui);
   padding: 0.5rem 1rem;
   color: var(--clr-white);
-  font-size: medium;
+  font-size: 1rem;
   white-space: nowrap;
   text-align: center;
   flex-shrink: 0;
@@ -461,7 +461,7 @@
 
 .name {
   transition: var(--transition);
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   text-align: center;
 }
 
@@ -469,7 +469,7 @@
   display: flex;
   justify-content: left;
   column-gap: 0.5rem;
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   font-family: var(--font-ui);
   font-weight: 500;
 }
@@ -491,7 +491,7 @@
 .title {
   align-self: center;
   font-weight: 600;
-  font-size: x-large;
+  font-size: var(--title-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -531,7 +531,7 @@
 
 .author {
   font-weight: 600;
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -580,7 +580,7 @@ background-color: var(--border-color, black);
 }
 
 .desc {
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
 }
 
@@ -641,10 +641,23 @@ background-color: var(--border-color, black);
 }
 
 .keywodtTitle {
-  font-size: medium;
+  font-size: var(--text-size-prt);
   color: var(--clr-link);
   font-weight: 600;
   transition: var(--transition);
+}
+
+/* タブレット縦帯: メタ見出し・ラベルを読みやすいサイズへ */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  .name,
+  .cat {
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  }
+  .authority,
+  .refLabel,
+  .authoritySummary {
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  }
 }
 
 .keywodtTitle:hover {

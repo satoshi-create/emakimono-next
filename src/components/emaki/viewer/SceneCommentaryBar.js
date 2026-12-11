@@ -6,17 +6,12 @@ import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/SceneCommentaryBar.module.css";
 import FolkloreDetailSheet from "@/components/emaki/folklore/FolkloreDetailSheet";
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
-import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
-import ShareButtons from "@/components/emaki/viewer/ShareButtons";
 import PortraitCommentaryBar from "@/components/emaki/viewer/PortraitCommentaryBar";
 import { resolveActivePanel } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
-import GenjiHubLink from "@/components/genji/GenjiHubLink";
-import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import {
   buildViewerThemeStyle,
   resolveViewerLayoutMode,
 } from "@/theme/colorMode";
-import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { emakiDisplayTitle, getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
 import {
   useCommentaryBarShell,
@@ -27,7 +22,7 @@ import { useByobuSpotCommentary } from "@/components/emaki/commentary/useByobuSp
 import { useEmakiSceneCommentary } from "@/components/emaki/commentary/useEmakiSceneCommentary";
 import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
 import { SceneCommentaryBarBodyView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarBodyView";
-import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
+import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import {
   faBookOpen,
   faList,
@@ -66,7 +61,7 @@ const SceneCommentaryBar = ({
   onOpenMetadataModal = null,
   onOpenSectionIndexModal = null,
 }) => {
-  const { handleToId, orientation } = useContext(AppContext);
+  const { handleToId, orientation, toggleFullscreen } = useContext(AppContext);
   const router = useRouter();
   const { locale } = router;
   const { t } = useTranslation("common");
@@ -87,8 +82,10 @@ const SceneCommentaryBar = ({
   });
 
   const closeBarIfCompact = useCallback(() => {
+    // 縦画面インライン通常表示ではスポット選択で閉じない（ズーム中・全画面は従来どおり）
+    if (orientation === "portrait" && !isFullscreen && !isZoomed) return;
     if (isCompactViewport()) shell.setClosed(true);
-  }, [shell.setClosed]);
+  }, [shell.setClosed, orientation, isFullscreen, isZoomed]);
 
   const onSelectSpotFromCommentary = useCallback(
     (spot) => {
@@ -160,20 +157,23 @@ const SceneCommentaryBar = ({
       wasOpenBeforeZoomRef.current = !shell.closed;
       shell.setClosed(true);
     }
-    // ズーム解除時の自動復元は、ズーム前に開いていた非タッチ大画面（デスクトップ）のみ。
-    // スマホ・タブレット（縦横問わず）や元々閉じていた場合は閉じ状態（右下ピル）を維持する。
+    // ズーム解除時: props の isFullscreen は toggleFullscreen||isZoomed 合成のため使わない。
+    // 解除直後 isZoomed は false 済み。縦画面は明示全画面(toggleFullscreen)以外で確実に展開復帰。
+    // デスクトップはズーム前に開いていた場合のみ復元。横画面・明示全画面はピル維持。
     if (wasZoomedRef.current && !isZoomed) {
       const isTouchOrTablet =
         typeof window !== "undefined" &&
         (window.matchMedia("(pointer: coarse)").matches ||
           window.innerWidth <= 1023);
-      if (wasOpenBeforeZoomRef.current && !isTouchOrTablet) {
+      if (orientation === "portrait" && !toggleFullscreen) {
+        shell.setClosed(false);
+      } else if (wasOpenBeforeZoomRef.current && !isTouchOrTablet) {
         shell.setClosed(false);
       }
       wasOpenBeforeZoomRef.current = false;
     }
     wasZoomedRef.current = isZoomed;
-  }, [isZoomed, shell.closed, shell.setClosed]);
+  }, [isZoomed, shell.closed, shell.setClosed, orientation, toggleFullscreen]);
 
   const byobu = useByobuSpotCommentary({
     data,
@@ -355,6 +355,16 @@ const SceneCommentaryBar = ({
       ? data.panels
       : null;
   const sectionPageLabel = (() => {
+    if (
+      byobu.isByobuSpotMode &&
+      byobu.activeByobuSpot &&
+      Array.isArray(allSpots) &&
+      allSpots.length > 0 &&
+      Number.isInteger(byobu.spotActiveIndex) &&
+      byobu.spotActiveIndex >= 0
+    ) {
+      return `${byobu.spotActiveIndex + 1} / ${allSpots.length}`;
+    }
     if (panelsForNav) {
       if (
         Number.isInteger(emaki.selectedPanelIndex) &&
@@ -400,16 +410,29 @@ const SceneCommentaryBar = ({
     let showLabel = t("viewer.showCommentaryCompact", {
       defaultValue: compactDefault,
     });
-    const spot = byobu.activeByobuSpot;
-    if (byobu.isByobuSpotMode && spot) {
-      const name = getLocalizedSpotName(spot, locale);
-      // 全画面・ズーム中は1行ピルを維持するため短いラベルを優先
-      showLabel =
-        shell.cardFloats
-          ? compactDefault
-          : locale === "ja"
-            ? `${name}の解説`
-            : `Show: ${name}`;
+    let nameForPill = null;
+    if (byobu.isByobuSpotMode && byobu.activeByobuSpot) {
+      nameForPill = getLocalizedSpotName(byobu.activeByobuSpot, locale);
+    } else if (selectedSpot) {
+      nameForPill =
+        getLocalizedSpotName(selectedSpot, locale) ||
+        selectedSpot.title ||
+        selectedSpot.name ||
+        null;
+    } else if (emaki.current) {
+      nameForPill =
+        typeof emaki.emakiChapterTitle === "function"
+          ? emaki.emakiChapterTitle()
+          : emaki.current?.chapter || null;
+    }
+    if (nameForPill) {
+      showLabel = t("viewer.showCommentaryNamed", {
+        name: nameForPill,
+        defaultValue:
+          locale === "en"
+            ? `Commentary: ${nameForPill}`
+            : `${nameForPill} の解説`,
+      });
     }
     return (
       <div
@@ -431,7 +454,7 @@ const SceneCommentaryBar = ({
           aria-label={showLabel}
         >
           <FontAwesomeIcon icon={faBookOpen} />
-          <span>{showLabel}</span>
+          <span className={styles.reopenBtnLabel}>{showLabel}</span>
         </button>
         {folkloreChrome}
       </div>
@@ -600,22 +623,6 @@ const SceneCommentaryBar = ({
         data-text-mode={emaki.activeMode}
         data-content-tab={emaki.contentTab}
       >
-        <button
-          type="button"
-          className={styles.floatCloseBtn}
-          onClick={() => {
-            shell.setViewMode("commentary");
-            shell.setClosed(true);
-          }}
-          aria-label={t("viewer.closeCommentaryBar", {
-            defaultValue:
-              locale === "en"
-                ? "Close commentary bar"
-                : "解説バーを閉じる",
-          })}
-        >
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
         <div
           className={styles.header}
           onPointerDown={shell.onCardPointerDown}
@@ -624,89 +631,25 @@ const SceneCommentaryBar = ({
           onPointerCancel={shell.onCardPointerCancel}
           onClickCapture={shell.onCardClickCapture}
         >
-          <div className={styles.titleLine}>
-            <button
-              type="button"
-              className={styles.titleBtn}
-              onClick={toggleExpanded}
-              aria-expanded={shell.expanded}
-              aria-label={
-                shell.expanded
-                  ? t("viewer.closeDetails")
-                  : t("viewer.seeDetailsOfSection")
-              }
-            >
-              <span className={styles.title} style={{ color: "var(--era-text)" }}>
-                {chapterTitle}
-              </span>
-            </button>
-
-            {orientation !== "portrait" && emaki.isGenji && emaki.current?.genji_chapter ? (
-              <GenjiHubLink
-                genjieslug={
-                  connectGenjiChapters(emaki.current.genji_chapter, "path") ||
-                  undefined
-                }
-                variant="icon"
-                linkClassName={styles.genjiGuidePill}
-              />
-            ) : null}
-            {orientation !== "portrait" && emaki.isKusouzu ? (
-              <KusouzuHubLink
-                variant="icon"
-                linkClassName={styles.genjiGuidePill}
-              />
-            ) : null}
-            <div
-              className={styles.titleActions}
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
-              {(byobu.isByobuSpotMode
-                ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
-                : emaki.current != null) ? (
-                <SceneLikeButton
-                  titleen={titleen}
-                  title={title}
-                  chapter={
-                    byobu.isByobuSpotMode
-                      ? byobu.activeByobuSpot?.name
-                      : emaki.current?.chapter
-                  }
-                  index={
-                    byobu.isByobuSpotMode
-                      ? byobu.spotLikeSceneIndex
-                      : emaki.current?.linkId
-                  }
-                  variant="bar"
-                />
-              ) : null}
-              {orientation !== "portrait" ? (
-                <ShareButtons
-                  variant="share"
-                  navIndex={
-                    byobu.isByobuSpotMode
-                      ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
-                      : navIndex
-                  }
-                  emakiId={titleen}
-                  openPolaroidModal={openPolaroidModal}
-                  shareTitle={resolveCommentaryShareTitle({
-                    baseShareTitle,
-                    byobu,
-                    spotDisplay,
-                    emaki,
-                    locale,
-                  })}
-                  spotId={
-                    byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
-                      ? String(byobu.activeByobuSpot.id)
-                      : undefined
-                  }
-                />
-              ) : null}
-            </div>
-          </div>
+          <SceneCommentaryBarHeaderView
+            shell={shell}
+            chapterTitle={chapterTitle}
+            toggleExpanded={toggleExpanded}
+            t={t}
+            emaki={emaki}
+            byobu={byobu}
+            titleen={titleen}
+            title={title}
+            baseShareTitle={baseShareTitle}
+            spotDisplay={spotDisplay}
+            locale={locale}
+            navIndex={navIndex}
+            openPolaroidModal={openPolaroidModal}
+            sectionPageLabel={sectionPageLabel}
+            showHubLinks={orientation !== "portrait"}
+            showShare
+            showCloseButton
+          />
           <SceneCommentaryBarBodyView
             shell={shell}
             byobu={byobu}

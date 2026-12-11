@@ -24,6 +24,26 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+/** スマホ縦画面のスポットジャンプ拡大上限（周囲の文脈を残す） */
+const PORTRAIT_NARROW_SPOT_ZOOM_CAP = 1.6;
+
+function isPortraitNarrowViewport() {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(orientation: portrait)").matches &&
+    window.innerWidth <= 767
+  );
+}
+
+/** スマホ縦のみスポットジャンプ倍率を上限クランプ。PC・横画面は従来通り。 */
+export function clampSpotJumpScale(scale) {
+  if (typeof scale !== "number" || !Number.isFinite(scale)) return scale;
+  if (isPortraitNarrowViewport()) {
+    return Math.min(scale, PORTRAIT_NARROW_SPOT_ZOOM_CAP);
+  }
+  return scale;
+}
+
 /** 鑑賞者向け通し番号（1始まり）の算出: 詞書ありは段数(activeIndex+1)、詞書なしはスライス通し番号 */
 export function getVisitorSceneNumber(emakis, navIndex) {
   if (!Array.isArray(emakis) || emakis.length === 0) return 1;
@@ -294,6 +314,7 @@ export default function useEmakiSpotNavigation({
   liveSceneIndex,
   articleRef,
   zoomToSlicePercentRef,
+  isZoomedRef,
 }) {
   const pendingInitialHashRef = useRef(0);
   const [hashFollowEnabled, setHashFollowEnabled] = useState(false);
@@ -386,6 +407,13 @@ export default function useEmakiSpotNavigation({
         offsetPercent: landing.offsetPercent,
         behavior: "smooth",
       });
+      // スマホ縦: カルーセル移動は横スクロールのみ。自動ズーム・全画面は手動ズーム中のみ追従。
+      const isPortrait =
+        isPortraitNarrowViewport() ||
+        (typeof window !== "undefined" &&
+          window.matchMedia("(orientation: portrait)").matches);
+      const currentlyZoomed = Boolean(isZoomedRef?.current);
+      if (isPortrait && !currentlyZoomed) return;
       setPendingSpotZoom({
         centerX: landing.centerX,
         centerY: landing.centerY,
@@ -396,7 +424,7 @@ export default function useEmakiSpotNavigation({
         offsetPercent: landing.offsetPercent,
       });
     },
-    [query, pathname, replace, data?.emakis, handleToId]
+    [query, pathname, replace, data?.emakis, handleToId, isZoomedRef]
   );
 
   useEffect(() => {
@@ -444,6 +472,7 @@ export default function useEmakiSpotNavigation({
         );
         targetScale = Math.min(5.5, Math.max(1.2, targetScale));
       }
+      targetScale = clampSpotJumpScale(targetScale);
       zoomToSlicePercentRef.current?.({
         sliceIndex: landing.sliceIndex,
         centerX: landing.centerX,
@@ -568,6 +597,7 @@ export default function useEmakiSpotNavigation({
         );
         targetScale = Math.min(5.5, Math.max(1.2, targetScale));
       }
+      targetScale = clampSpotJumpScale(targetScale);
       zoomToSlicePercentRef.current({
         sliceIndex,
         centerX,

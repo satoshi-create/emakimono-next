@@ -1,5 +1,6 @@
 /**
- * コメントバー ヘッダー（タイトル・Like・Share）。
+ * コメントバー共通ヘッダー（タイトル・件数・Like・Share・カメラ・×）。
+ * 通常表示・ズームイン展開で同一構造。× はズーム展開時のみ titleActions 末尾に並列。
  */
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
@@ -8,6 +9,9 @@ import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import styles from "@/styles/SceneCommentaryBar.module.css";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 export function SceneCommentaryBarHeaderView({
   shell,
   chapterTitle,
@@ -22,6 +26,16 @@ export function SceneCommentaryBarHeaderView({
   locale,
   navIndex,
   openPolaroidModal,
+  sectionPageLabel = null,
+  showHubLinks = true,
+  showShare = true,
+  showCloseButton = false,
+  onClose = null,
+  titleLineClassName = "",
+  titleBtnClassName = "",
+  titleClassName = "",
+  titleActionsClassName = "",
+  sectionPageClassName = "",
 }) {
   const currentShareTitle = resolveCommentaryShareTitle({
     baseShareTitle,
@@ -31,63 +45,87 @@ export function SceneCommentaryBarHeaderView({
     locale,
   });
 
+  const pageAria = byobu.isByobuSpotMode
+    ? locale === "ja"
+      ? `スポット ${sectionPageLabel}`
+      : `Spot ${sectionPageLabel}`
+    : emaki.contentTab === "panel"
+      ? locale === "ja"
+        ? `場面 ${sectionPageLabel}`
+        : `Panel ${sectionPageLabel}`
+      : locale === "ja"
+        ? `段 ${sectionPageLabel}`
+        : `Section ${sectionPageLabel}`;
+
   return (
-      <div className={styles.titleLine}>
-        <button
-          type="button"
-          className={styles.titleBtn}
-          onClick={toggleExpanded}
-          aria-expanded={shell.expanded}
-          aria-label={
-            shell.expanded
-              ? t("viewer.closeDetails")
-              : t("viewer.seeDetailsOfSection")
+    <div className={`${styles.titleLine} ${titleLineClassName}`.trim()}>
+      <button
+        type="button"
+        className={`${styles.titleBtn} ${titleBtnClassName}`.trim()}
+        onClick={toggleExpanded}
+        aria-expanded={shell.expanded}
+        aria-label={
+          shell.expanded
+            ? t("viewer.closeDetails")
+            : t("viewer.seeDetailsOfSection")
+        }
+      >
+        <span
+          className={`${styles.title} ${titleClassName}`.trim()}
+          style={{ color: "var(--era-text)" }}
+        >
+          {chapterTitle}
+        </span>
+      </button>
+      {showHubLinks && emaki.isGenji && emaki.current?.genji_chapter ? (
+        <GenjiHubLink
+          genjieslug={
+            connectGenjiChapters(emaki.current.genji_chapter, "path") ||
+            undefined
           }
-        >
-          <span className={styles.title} style={{ color: "var(--era-text)" }}>
-            {chapterTitle}
+          variant="icon"
+          linkClassName={styles.genjiGuidePill}
+        />
+      ) : null}
+      {showHubLinks && emaki.isKusouzu ? (
+        <KusouzuHubLink
+          variant="icon"
+          linkClassName={styles.genjiGuidePill}
+        />
+      ) : null}
+      <div
+        className={`${styles.titleActions} ${titleActionsClassName}`.trim()}
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+      >
+        {sectionPageLabel ? (
+          <span
+            className={`${styles.sectionPageIndicator} ${sectionPageClassName}`.trim()}
+            aria-label={pageAria}
+          >
+            {sectionPageLabel}
           </span>
-        </button>
-        {emaki.isGenji && emaki.current?.genji_chapter ? (
-          <GenjiHubLink
-            genjieslug={
-              connectGenjiChapters(emaki.current.genji_chapter, "path") ||
-              undefined
+        ) : null}
+        {(byobu.isByobuSpotMode
+          ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
+          : emaki.current != null) ? (
+          <SceneLikeButton
+            titleen={titleen}
+            title={title}
+            chapter={
+              byobu.isByobuSpotMode
+                ? byobu.activeByobuSpot?.name
+                : emaki.current?.chapter
             }
-            variant="icon"
-            linkClassName={styles.genjiGuidePill}
+            index={
+              byobu.isByobuSpotMode
+                ? byobu.spotLikeSceneIndex
+                : emaki.current?.linkId
+            }
+            variant="bar"
           />
         ) : null}
-        {emaki.isKusouzu ? (
-          <KusouzuHubLink
-            variant="icon"
-            linkClassName={styles.genjiGuidePill}
-          />
-        ) : null}
-        <div
-          className={styles.titleActions}
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => e.stopPropagation()}
-        >
-          {(byobu.isByobuSpotMode
-            ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
-            : emaki.current != null) ? (
-            <SceneLikeButton
-              titleen={titleen}
-              title={title}
-              chapter={
-                byobu.isByobuSpotMode
-                  ? byobu.activeByobuSpot?.name
-                  : emaki.current?.chapter
-              }
-              index={
-                byobu.isByobuSpotMode
-                  ? byobu.spotLikeSceneIndex
-                  : emaki.current?.linkId
-              }
-              variant="bar"
-            />
-          ) : null}
+        {showShare ? (
           <ShareButtons
             variant="share"
             navIndex={
@@ -104,7 +142,30 @@ export function SceneCommentaryBarHeaderView({
                 : undefined
             }
           />
-        </div>
+        ) : null}
+        {showCloseButton ? (
+          <button
+            type="button"
+            className={styles.floatCloseBtn}
+            onClick={() => {
+              if (onClose) {
+                onClose();
+                return;
+              }
+              shell.setViewMode("commentary");
+              shell.setClosed(true);
+            }}
+            aria-label={t("viewer.closeCommentaryBar", {
+              defaultValue:
+                locale === "en"
+                  ? "Close commentary bar"
+                  : "解説バーを閉じる",
+            })}
+          >
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+        ) : null}
       </div>
+    </div>
   );
 }

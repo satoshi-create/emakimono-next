@@ -134,12 +134,12 @@
 
 .name {
   transition: var(--transition);
-  font-size: small;
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   text-align: center;
 }
 
 .keywodtTitle {
-  font-size: small;
+  font-size: var(--text-size-prt);
   color: var(--clr-link);
   font-weight: 600;
 }
@@ -148,7 +148,7 @@
   display: flex;
   justify-content: left;
   column-gap: 0.5rem;
-  font-size: 0.6rem;
+  font-size: clamp(0.7rem, 0.65rem + 0.3vw, 0.8125rem);
   font-family: var(--font-ui);
   font-weight: 500;
 }
@@ -175,7 +175,7 @@
 .title {
   align-self: center;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--title-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: none;
@@ -195,7 +195,7 @@
 
 .author {
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: none;
@@ -334,8 +334,25 @@
 }
 
 .desc {
-  font-size: 0.9rem;
+  font-size: var(--text-size-prt);
   color: var(--clr-black);
+}
+
+/* タブレット縦帯: メタ見出し・ラベルが小さくなりすぎないよう統一 */
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  .name,
+  .cat {
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  }
+  .rankTag,
+  .compositionBadge {
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9rem);
+  }
+  .authority,
+  .refLabel,
+  .authoritySummary {
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  }
 }
 
 .authority {
