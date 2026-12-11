@@ -130,7 +130,10 @@ export type UseScrollPositionRestoreParams = {
 /**
  * useEmakiZoomPan — ズーム＆パン（兄弟オーバーレイ方式）。
  * ZoomLayer（src/components/emaki/viewer/ZoomLayer.jsx）が消費する。
- * scale は 1.0〜maxScale、初期値 2.0（等倍 1.0 まで縮小すると通常スクロールへ復帰）。
+ * scale は 1.0〜maxScale、初期値 2.0。
+ * PC・TB・横画面: 等倍 1.0 まで縮小すると通常スクロールへ自動復帰。
+ * スマホ縦（orientation=portrait かつ max-width:767px）: 自動復帰せず × 等の手動解除のみ
+ * （縮小下限は fit×0.5）。
  * maxScale は既定 6.0（600%）。屏風（typeen === "byobu"）は狭幅スライス向けに 8.0（800%）。
  */
 export type UseEmakiZoomPanParams = {
@@ -144,6 +147,8 @@ export type UseEmakiZoomPanParams = {
   >;
   /** ズーム上限倍率（未指定 = 6.0）。1.0〜10.0 にクランプされる */
   maxScale?: number;
+  /** AppContext の向き。スマホ縦の手動解除判定に使う */
+  orientation?: string;
 };
 
 /** 絵引座標ピッカー（開発専用・?dev=ebiki）の 1 クリック結果 */

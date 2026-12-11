@@ -350,6 +350,7 @@ export default function useEmakiViewerOrchestrator({
     onDoubleTap: handleViewerDoubleTap,
     containerRef: entryContainerRef,
     requestZoomRef: enterZoomRef,
+    orientation,
     maxScale:
       typeof data?.maxScale === "number"
         ? data.maxScale

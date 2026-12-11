@@ -97,7 +97,15 @@ export default function useEmakiViewportState({
       if (Date.now() < suppressClickUntilRef.current) return;
       setOepnSidebar(false);
     },
-
+    // デスクトップ: ダブルクリックで全画面切替（ヘルプ文言・従来操作と一致）。
+    // タッチ由来の合成 dblclick は touchDoubleTapAtRef で抑止し、
+    // モバイルのワンタップ／ダブルタップ全画面は発火させない。
+    onDoubleClick: (e) => {
+      if (e.target.closest("button, a, [role='button']")) return;
+      if (Date.now() < suppressClickUntilRef.current) return;
+      if (Date.now() - touchDoubleTapAtRef.current < 600) return;
+      handleFullScreen("landscape");
+    },
     onTouchStart: (e) => {
       handleRailTouchStart(e);
       if (isPlayMode) {
