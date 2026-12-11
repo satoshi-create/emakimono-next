@@ -102,15 +102,9 @@ export function getLocalizedSpotName(spot, locale) {
 export function getLocalizedQuizLabel(item, locale) {
   if (!item) return "";
   if (locale === "ja") {
-    return item.labelJa || item.labelEn || item.label_zh || "";
+    return item.labelJa || item.labelEn || "";
   }
-  return (
-    item.label_zh ||
-    item.label_zhHans ||
-    item.labelEn ||
-    item.labelJa ||
-    ""
-  );
+  return item.labelEn || item.labelJa || "";
 }
 
 /**

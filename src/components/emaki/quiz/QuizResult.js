@@ -50,7 +50,7 @@ const QuizResult = ({
 }) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
-  const isEn = locale === "en";
+  const isEn = locale !== "ja";
   const [copied, setCopied] = useState(false);
 
   const handleShareChallenge = async () => {

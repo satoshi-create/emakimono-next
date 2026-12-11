@@ -69,7 +69,7 @@ const QuizModal = ({
 }) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
-  const isEn = locale === "en";
+  const isEn = locale !== "ja";
   const startedRef = useRef(false);
   const [completedQuizIds, setCompletedQuizIds] = useState([]);
 
