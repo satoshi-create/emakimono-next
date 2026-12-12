@@ -153,6 +153,14 @@
   max-width: 100%;
 }
 
+/* 横書き見出し（特に全画面フローティングの狭いカード幅）では縦中横の text-combine-upright を無効化し、
+   -webkit-box + line-clamp との衝突による数字潰れ・文字化け表示を防ぐ */
+.title :global(.tate-chu-yoko) {
+  text-combine-upright: none;
+  -webkit-text-combine: none;
+  display: inline;
+}
+
 /* 場面の解説タブ: bodyText の line-clamp を避けるラッパー */
 .bodyTextPanelRoot {
   display: block;
