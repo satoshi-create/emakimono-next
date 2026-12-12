@@ -19,7 +19,13 @@ const stripLocalePrefix = (asPath, locales) => {
     }
   }
 
-  const queryPart = query ? `?${query}` : "";
+  const filteredQuery = query
+    ? query
+        .split("&")
+        .filter((param) => param && !param.startsWith("spot="))
+        .join("&")
+    : "";
+  const queryPart = filteredQuery ? `?${filteredQuery}` : "";
   const hashPart = hash ? `#${hash}` : "";
   return `${stripped}${queryPart}${hashPart}`;
 };
