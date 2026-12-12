@@ -8,7 +8,13 @@ import {
   extractTitleenFromRawYaml,
   readScrollConfigForLocal,
 } from "@/libs/dev/uploadScrollApi/yamlCodec";
+import { validateScrollConfig } from "@/libs/dev/uploadScrollApi/scrollValidator";
 import { executeLocalVerification } from "@/libs/dev/uploadScrollApi/localVerification";
+
+function formatValidationStdout(warnings) {
+  if (!Array.isArray(warnings) || warnings.length === 0) return "";
+  return `[validate] warnings:\n${warnings.map((w) => `  - ${w}`).join("\n")}`;
+}
 
 export const config = {
   api: { bodyParser: { sizeLimit: "100mb" } },
@@ -221,6 +227,24 @@ export default async function handler(req, res) {
           : parsedYaml;
       const yamlScenes = Array.isArray(parsedYaml.scenes) ? parsedYaml.scenes : [];
       const yamlPanels = Array.isArray(parsedYaml.panels) ? parsedYaml.panels : [];
+      const mergedMeta = { ...rawMeta, titleen };
+      const { errors, warnings } = validateScrollConfig(
+        mergedMeta,
+        yamlScenes,
+        yamlPanels
+      );
+      if (errors.length > 0) {
+        return res.status(422).json({
+          ok: false,
+          error: "Scroll config validation failed",
+          errors,
+          warnings,
+          scrollId,
+          titleen,
+          mode: uploadMode,
+          viewerUrl: `/${titleen}`,
+        });
+      }
 
       if (uploadMode === "local") {
         if (preflightOnly === true) {
@@ -239,15 +263,20 @@ export default async function handler(req, res) {
             titleen,
             mode: "local",
             viewerUrl: `/${titleen}`,
+            warnings,
           });
         }
-        const stdout = executeLocalVerification(
+        const verifyStdout = executeLocalVerification(
           scrollId,
           titleen,
-          { ...rawMeta, titleen },
+          mergedMeta,
           yamlScenes,
           yamlPanels
         );
+        const warnBlock = formatValidationStdout(warnings);
+        const stdout = warnBlock
+          ? `${warnBlock}\n${verifyStdout}`
+          : verifyStdout;
         return res.status(200).json({
           ok: true,
           mode: "local",
@@ -255,6 +284,7 @@ export default async function handler(req, res) {
           title: rawMeta.title || titleen,
           viewerUrl: `/${titleen}`,
           stdout,
+          warnings,
           scrollId,
         });
       }
@@ -309,6 +339,10 @@ export default async function handler(req, res) {
         }
       }
 
+      const warnBlock = formatValidationStdout(warnings);
+      if (warnBlock) {
+        stdout = stdout ? `${warnBlock}\n${stdout}` : warnBlock;
+      }
       return res.status(200).json({
         ok: pipeline.exitCode === 0,
         exitCode: pipeline.exitCode,
@@ -318,6 +352,7 @@ export default async function handler(req, res) {
         titleen,
         mode: uploadMode,
         viewerUrl: `/${titleen}`,
+        warnings,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
@@ -349,6 +384,24 @@ export default async function handler(req, res) {
         : scrollId;
     const sceneList = Array.isArray(scenes) ? scenes : [];
     const panelList = Array.isArray(bodyPanels) ? bodyPanels : [];
+    const mergedMeta = { ...metadata, titleen };
+    const { errors, warnings } = validateScrollConfig(
+      mergedMeta,
+      sceneList,
+      panelList
+    );
+    if (errors.length > 0) {
+      return res.status(422).json({
+        ok: false,
+        error: "Scroll config validation failed",
+        errors,
+        warnings,
+        scrollId,
+        titleen,
+        mode: uploadMode,
+        viewerUrl: `/${titleen}`,
+      });
+    }
 
     if (uploadMode === "local") {
       if (preflightOnly === true) {
@@ -362,15 +415,20 @@ export default async function handler(req, res) {
           titleen,
           mode: "local",
           viewerUrl: `/${titleen}`,
+          warnings,
         });
       }
-      const stdout = executeLocalVerification(
+      const verifyStdout = executeLocalVerification(
         scrollId,
         titleen,
-        { ...metadata, titleen },
+        mergedMeta,
         sceneList,
         panelList
       );
+      const warnBlock = formatValidationStdout(warnings);
+      const stdout = warnBlock
+        ? `${warnBlock}\n${verifyStdout}`
+        : verifyStdout;
       return res.status(200).json({
         ok: true,
         mode: "local",
@@ -378,6 +436,7 @@ export default async function handler(req, res) {
         title: metadata.title || titleen,
         viewerUrl: `/${titleen}`,
         stdout,
+        warnings,
         scrollId,
       });
     }
@@ -432,6 +491,10 @@ export default async function handler(req, res) {
       }
     }
 
+    const warnBlock = formatValidationStdout(warnings);
+    if (warnBlock) {
+      stdout = stdout ? `${warnBlock}\n${stdout}` : warnBlock;
+    }
     return res.status(200).json({
       ok: pipeline.exitCode === 0,
       exitCode: pipeline.exitCode,
@@ -441,6 +504,7 @@ export default async function handler(req, res) {
       titleen,
       mode: uploadMode,
       viewerUrl: `/${titleen}`,
+      warnings,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

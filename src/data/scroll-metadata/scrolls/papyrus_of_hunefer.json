@@ -17,7 +17,7 @@
   "descen": "A masterpiece of the ancient Egyptian Book of the Dead created around 1275 BCE. Following a right-to-left narrative, it depicts the royal scribe Hunefer's journey through the afterlife—from the Opening of the Mouth ceremony and the Weighing of the Heart before Anubis to his triumphant presentation to Osiris, Lord of the Underworld.",
   "desc_zh": "制作于约公元前1275年的古埃及《亡灵书》代表作。画卷自右向左展开，描绘了王室书记胡内费尔在来世经历“开口仪式”以及阿努比斯神主持的“心脏称量（最终审判）”后，被引见给冥界之王欧西里斯并获得永生的壮丽旅程。",
   "thumb": "/thumb/papyrus_of_hunefer_thumb.webp",
-  "sceneText": "true",
+  "sceneText": true,
   "sourceImage": "フネフェルのパピルス（大英博物館蔵 EA 9901）",
   "sourceImageen": "Papyrus of Hunefer (British Museum, EA 9901)",
   "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",

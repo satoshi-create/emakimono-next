@@ -1,0 +1,100 @@
+/**
+ * Schema & i18n validation gate for scroll_config (pure; no I/O).
+ * Fatal → errors[]; recommended multilingual gaps → warnings[].
+ */
+
+function isNonEmptyString(v) {
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+function sceneTextObject(scene) {
+  if (!scene || typeof scene !== "object") return null;
+  if (scene.text && typeof scene.text === "object" && !Array.isArray(scene.text)) {
+    return scene.text;
+  }
+  return null;
+}
+
+/**
+ * @param {object} metadata
+ * @param {unknown[]} scenes
+ * @param {unknown[]} [_panels]
+ * @returns {{ errors: string[], warnings: string[] }}
+ */
+export function validateScrollConfig(metadata, scenes, _panels) {
+  const errors = [];
+  const warnings = [];
+  const meta = metadata && typeof metadata === "object" ? metadata : {};
+
+  if (!isNonEmptyString(meta.title)) {
+    errors.push("metadata.title is required");
+  }
+  if (!isNonEmptyString(meta.titleen)) {
+    errors.push("metadata.titleen is required");
+  }
+
+  const sceneList = Array.isArray(scenes) ? scenes : [];
+  if (sceneList.length === 0) {
+    errors.push("scenes must be a non-empty array");
+  } else {
+    sceneList.forEach((scene, i) => {
+      const range = scene && typeof scene === "object" ? scene.range : null;
+      if (!Array.isArray(range) || range.length < 1) {
+        errors.push(`scenes[${i}].range must be a non-empty array`);
+        return;
+      }
+      const bad = range.some(
+        (n) => !Number.isFinite(Number(n)) || Number(n) < 1
+      );
+      if (bad) {
+        errors.push(`scenes[${i}].range must contain positive numbers`);
+      }
+    });
+  }
+
+  if (!isNonEmptyString(meta.title_en)) {
+    warnings.push("metadata.title_en is recommended");
+  }
+  if (!isNonEmptyString(meta.sourceImageen)) {
+    warnings.push("metadata.sourceImageen is recommended");
+  }
+  if (!isNonEmptyString(meta.sourceAuthoren)) {
+    warnings.push("metadata.sourceAuthoren is recommended");
+  }
+  if (!isNonEmptyString(meta.descen)) {
+    warnings.push("metadata.descen is recommended");
+  }
+
+  const kw = meta.keywords ?? meta.keyword;
+  if (Array.isArray(kw)) {
+    kw.forEach((item, i) => {
+      if (item && typeof item === "object" && !Array.isArray(item)) {
+        if (!isNonEmptyString(item.nameen)) {
+          warnings.push(`keywords[${i}].nameen is recommended`);
+        }
+      }
+    });
+  }
+
+  sceneList.forEach((scene, i) => {
+    if (!scene || typeof scene !== "object") return;
+    if (!isNonEmptyString(scene.titleen)) {
+      warnings.push(`scenes[${i}].titleen is recommended`);
+    }
+    const text = sceneTextObject(scene);
+    const desc =
+      (text && typeof text.desc === "string" ? text.desc : null) ??
+      (typeof scene.desc === "string" ? scene.desc : null);
+    if (!isNonEmptyString(desc)) {
+      warnings.push(`scenes[${i}].text.desc is recommended`);
+    }
+    const descen =
+      (text && typeof text.descen === "string" ? text.descen : null) ??
+      (typeof scene.descen === "string" ? scene.descen : null);
+    if (!isNonEmptyString(descen)) {
+      warnings.push(`scenes[${i}].text.descen is recommended`);
+    }
+  });
+
+  return { errors, warnings };
+}

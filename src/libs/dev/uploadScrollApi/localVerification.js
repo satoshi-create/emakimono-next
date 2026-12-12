@@ -1,12 +1,15 @@
 import fs from "fs";
 import path from "path";
 
+import { buildEmakisForPanelsLocal } from "@/libs/dev/uploadScrollApi/panelsPipeline";
 import {
-  getPanelsConfig,
-  buildViewerChapters,
-  buildPanelsForViewer,
-  buildEmakisForPanelsLocal,
-} from "@/libs/dev/uploadScrollApi/panelsPipeline";
+  sceneTextFields,
+  buildChapters,
+  buildMetaJson,
+  buildScrollTextEntries,
+  hasScrollTextContent,
+  resolvePanelsConfig,
+} from "@/libs/dev/uploadScrollApi/scrollTransformer";
 
 export function copyScrollImagesToPublicDev(scrollId, titleen) {
   const srcDir = path.join(process.cwd(), "scrolls", scrollId, "images");
@@ -98,71 +101,7 @@ export function applyLocalDeliveryToSyncedMetadata(titleen) {
   }
 }
 
-export function sceneTextFields(scene) {
-  if (!scene || typeof scene !== "object") {
-    return {
-      kobun: "",
-      kobunen: "",
-      gendaibun: "",
-      gendaibunen: "",
-      desc: "",
-      descen: "",
-      desc_zh: "",
-      tansaku: null,
-    };
-  }
-  const t =
-    scene.text && typeof scene.text === "object" && !Array.isArray(scene.text)
-      ? scene.text
-      : scene;
-  const kobun =
-    typeof t.kobun === "string"
-      ? t.kobun
-      : typeof t.kotobagaki === "string"
-        ? t.kotobagaki
-        : typeof scene.text === "string"
-          ? scene.text
-          : "";
-  const gendaibun =
-    typeof t.gendaibun === "string"
-      ? t.gendaibun
-      : typeof t.modern === "string"
-        ? t.modern
-        : "";
-  const desc =
-    typeof t.desc === "string"
-      ? t.desc
-      : typeof scene.desc === "string"
-        ? scene.desc
-        : "";
-  const descen =
-    typeof t.descen === "string"
-      ? t.descen
-      : typeof t.en === "string"
-        ? t.en
-        : typeof scene.descen === "string"
-          ? scene.descen
-          : "";
-  const desc_zh =
-    typeof t.desc_zh === "string"
-      ? t.desc_zh
-      : typeof scene.desc_zh === "string"
-        ? scene.desc_zh
-        : "";
-  const tansaku =
-    (t.tansaku && typeof t.tansaku === "object" ? t.tansaku : null) ||
-    (scene.tansaku && typeof scene.tansaku === "object" ? scene.tansaku : null);
-  return {
-    kobun,
-    kobunen: typeof t.kobunen === "string" ? t.kobunen : "",
-    gendaibun,
-    gendaibunen: typeof t.gendaibunen === "string" ? t.gendaibunen : "",
-    desc,
-    descen,
-    desc_zh,
-    tansaku,
-  };
-}
+export { sceneTextFields } from "@/libs/dev/uploadScrollApi/scrollTransformer";
 
 export function readImageDimensionsFromBuffer(buf) {
   if (!buf || buf.length < 24) return null;
@@ -245,7 +184,7 @@ export function listSortedScrollImages(scrollId) {
 export function executeLocalVerification(scrollId, titleen, metadata, scenes, panels) {
   const meta = metadata && typeof metadata === "object" ? { ...metadata } : {};
   const sceneList = Array.isArray(scenes) ? scenes : [];
-  const panelConfig = getPanelsConfig(Array.isArray(panels) ? panels : []);
+  const panelConfig = resolvePanelsConfig(panels);
   const usePanels = panelConfig.length > 0;
   const imageFiles = listSortedScrollImages(scrollId);
 
@@ -280,14 +219,7 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
     filename,
   }));
 
-  const chapters = usePanels
-    ? buildViewerChapters(sceneList)
-    : sceneList.map((scene, idx) => ({
-        chapter: String(scene.id ?? scene.chapter ?? idx + 1),
-        title: scene.title ?? "",
-        titleen: scene.titleen ?? "",
-        range: scene.range ?? null,
-      }));
+  const chapters = buildChapters(sceneList, usePanels);
 
   const sceneStartMap = new Map();
   if (sceneList.length > 0) {
@@ -359,54 +291,17 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
     });
   }
 
-  const kw = meta.keyword ?? meta.keywords;
-  const keyword = Array.isArray(kw)
-    ? kw
-    : typeof kw === "string" && kw.trim()
-      ? [kw]
-      : [];
-
-  const metaJson = {
-    id: meta.id ?? scrollId,
-    title: meta.title || titleen,
-    ...(meta.title_en ? { title_en: meta.title_en } : {}),
+  const metaJson = buildMetaJson({
+    scrollId,
     titleen,
-    ...(meta.title_zh ? { title_zh: meta.title_zh } : {}),
-    author: meta.author ?? "",
-    authoren: meta.authoren ?? "",
-    ...(meta.author_zh ? { author_zh: meta.author_zh } : {}),
-    era: meta.era ?? "",
-    eraen: meta.eraen ?? "",
-    ...(meta.era_zh ? { era_zh: meta.era_zh } : {}),
-    type: meta.type ?? "",
-    typeen: meta.typeen ?? "",
-    ...(meta.type_zh ? { type_zh: meta.type_zh } : {}),
-    desc: meta.desc ?? "",
-    descen: meta.descen ?? "",
-    ...(meta.desc_zh ? { desc_zh: meta.desc_zh } : {}),
-    thumb: meta.thumb ?? thumbPublic,
-    sceneText: meta.sceneText ?? "",
-    sourceImage: meta.sourceImage ?? "",
-    ...(meta.sourceImageen ? { sourceImageen: meta.sourceImageen } : {}),
-    sourceImageUrl: meta.sourceImageUrl ?? "",
-    sourceAuthor: meta.sourceAuthor ?? "",
-    ...(meta.sourceAuthoren ? { sourceAuthoren: meta.sourceAuthoren } : {}),
-    sourceCollection: meta.sourceCollection ?? "",
-    sourceLicense: meta.sourceLicense ?? "",
-    reference:
-      meta.reference != null && meta.reference !== ""
-        ? meta.reference
-        : [],
-    ...((meta.reading_direction || meta.readingDirection) === "ltr"
-      ? { readingDirection: "ltr" }
-      : {}),
-    keyword,
-    delivery: "local",
+    meta,
+    thumbPublic,
     images,
     chapters,
     emakis,
-    ...(usePanels ? { panels: buildPanelsForViewer(panelConfig) } : {}),
-  };
+    usePanels,
+    panelConfig,
+  });
 
   const scrollsMetaDir = path.join(
     process.cwd(),
@@ -422,37 +317,8 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
     "utf8"
   );
 
-  const hasText = sceneList.some((s) => {
-    const tf = sceneTextFields(s);
-    return (
-      tf.kobun.trim() ||
-      tf.kobunen.trim() ||
-      tf.gendaibun.trim() ||
-      tf.gendaibunen.trim() ||
-      tf.desc.trim() ||
-      tf.descen.trim() ||
-      Boolean(tf.tansaku)
-    );
-  });
-  if (hasText) {
-    const textEntries = sceneList.map((scene, idx) => {
-      const tf = sceneTextFields(scene);
-      const entry = {
-        chapter: String(scene.id ?? scene.chapter ?? idx + 1),
-        title: scene.title ?? "",
-        titleen: scene.titleen ?? "",
-        kobun: tf.kobun,
-        gendaibun: tf.gendaibun,
-        desc: tf.desc,
-      };
-      if (scene.title_zh) entry.title_zh = scene.title_zh;
-      if (tf.kobunen) entry.kobunen = tf.kobunen;
-      if (tf.gendaibunen) entry.gendaibunen = tf.gendaibunen;
-      if (tf.descen) entry.descen = tf.descen;
-      if (tf.desc_zh) entry.desc_zh = tf.desc_zh;
-      if (tf.tansaku) entry.tansaku = tf.tansaku;
-      return entry;
-    });
+  if (hasScrollTextContent(sceneList)) {
+    const textEntries = buildScrollTextEntries(sceneList);
     const textDir = path.join(process.cwd(), "src", "data", "scroll-texts");
     fs.mkdirSync(textDir, { recursive: true });
     fs.writeFileSync(

@@ -1,3 +1,4 @@
+import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
@@ -150,65 +151,49 @@ export function extractTitleenFromRawYaml(rawYaml) {
   return m ? m[1] : null;
 }
 
-export function unquoteYamlScalar(value) {
-  if (value == null) {
-    return "";
-  }
-  const t = String(value).trim();
-  if (
-    (t.startsWith('"') && t.endsWith('"')) ||
-    (t.startsWith("'") && t.endsWith("'"))
-  ) {
-    return t
-      .slice(1, -1)
-      .replace(/\\n/g, "\n")
-      .replace(/\\r/g, "\r")
-      .replace(/\\"/g, '"');
-  }
-  if (/^-?\d+$/.test(t)) {
-    return Number(t);
-  }
-  return t;
-}
+const PY_YAML_LOAD = `
+import json, sys, yaml
+doc = yaml.safe_load(sys.stdin.read())
+if doc is None:
+    doc = {}
+if not isinstance(doc, dict):
+    raise SystemExit("YAML root must be a mapping")
+print(json.dumps(doc, ensure_ascii=False))
+`;
 
-export function parseBracketArray(s) {
-  const inner = s.trim().replace(/^\[/, "").replace(/\]$/, "");
-  if (!inner.trim()) return [];
-  return inner.split(",").map((part) => {
-    const t = part.trim();
-    if (/^-?\d+$/.test(t)) return Number(t);
-    return unquoteYamlScalar(t);
+/** PyYAML (yaml.safe_load) → JSON 一本化。表記ゆれは Python 側で吸収。 */
+export function parseYamlViaPyYaml(raw) {
+  const out = execFileSync("/usr/bin/python3", ["-c", PY_YAML_LOAD], {
+    input: String(raw ?? ""),
+    encoding: "utf8",
+    maxBuffer: 32 * 1024 * 1024,
   });
+  return JSON.parse(out);
 }
 
-export function parseFlowObject(s) {
-  const t = String(s).trim();
-  if (!t.startsWith("{")) return null;
-  const obj = {};
-  const re = /([a-zA-Z0-9_]+)\s*:\s*("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|[^,}\s]+)/g;
-  let m;
-  while ((m = re.exec(t))) {
-    obj[m[1]] = unquoteYamlScalar(m[2]);
+function normalizeScenesFromDoc(rawScenes) {
+  const scenes = [];
+  if (!Array.isArray(rawScenes)) return scenes;
+  for (const scene of rawScenes) {
+    if (!scene || typeof scene !== "object") continue;
+    if (scene.id == null || scene.id === "") continue;
+    if (!Array.isArray(scene.range)) continue;
+    scenes.push(scene);
   }
-  return obj;
+  return scenes;
 }
 
-export function readYamlBlockScalar(lines, fromIndex, contentIndent) {
-  const parts = [];
-  let i = fromIndex;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (line.trim() === "") {
-      if (parts.length > 0) parts.push("");
-      i++;
-      continue;
-    }
-    const ind = (line.match(/^(\s*)/) || ["", ""])[1].length;
-    if (ind < contentIndent) break;
-    parts.push(line.slice(contentIndent));
-    i++;
+function normalizePanelsFromDoc(rawPanels) {
+  const panels = [];
+  if (!Array.isArray(rawPanels)) return panels;
+  for (const panel of rawPanels) {
+    if (!panel || typeof panel !== "object") continue;
+    if (panel.id == null || panel.id === "") continue;
+    const sliceRange = panel.slice_range || panel.range;
+    if (!Array.isArray(sliceRange)) continue;
+    panels.push(panel);
   }
-  return { value: parts.join("\n").replace(/\n$/, ""), nextIndex: i };
+  return panels;
 }
 
 export function readScrollConfigForLocal(scrollId) {
@@ -222,255 +207,14 @@ export function readScrollConfigForLocal(scrollId) {
     return { metadata: {}, scenes: [], panels: [] };
   }
   const raw = fs.readFileSync(configPath, "utf8");
-  const lines = raw.split("\n");
-  let metaStart = -1;
-  let scenesStart = -1;
-  let panelsStart = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (/^metadata:\s*$/.test(lines[i])) metaStart = i + 1;
-    if (/^scenes:\s*$/.test(lines[i])) scenesStart = i + 1;
-    if (/^panels:\s*$/.test(lines[i])) panelsStart = i + 1;
-  }
-
-  const metadata = {};
-  if (metaStart >= 0 && scenesStart > metaStart) {
-    let i = metaStart;
-    while (i < scenesStart - 1) {
-      const line = lines[i];
-      if (!line.trim()) {
-        i++;
-        continue;
-      }
-      const m = line.match(/^ {2}([a-zA-Z0-9_]+):\s*(.*)$/);
-      if (!m) {
-        i++;
-        continue;
-      }
-      const key = m[1];
-      const rest = m[2].trim();
-      if (key === "reference" && rest === "") {
-        // 2スペース (`  - `) / 4スペース (`    - `) のブロック配列を許容
-        const refs = [];
-        i++;
-        while (i < scenesStart - 1) {
-          const dash = lines[i].match(/^( {2}| {4})-\s*(.*)$/);
-          if (!dash) break;
-          const nestIndent = dash[1].length + 2;
-          const nestRe = new RegExp(
-            `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
-          );
-          const item = {};
-          const head = dash[2].trim();
-          const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-          if (hm) item[hm[1]] = unquoteYamlScalar(hm[2]);
-          i++;
-          while (i < scenesStart - 1 && nestRe.test(lines[i])) {
-            const nm = lines[i].match(nestRe);
-            if (nm) item[nm[1]] = unquoteYamlScalar(nm[2]);
-            i++;
-          }
-          refs.push(item);
-        }
-        metadata[key] = refs;
-        continue;
-      }
-      if (key === "keywords" && rest === "") {
-        // 複数行ブロック (`- name:` + ネスト key) と flow `{...}`、2/4スペース混在を許容
-        const kws = [];
-        i++;
-        while (i < scenesStart - 1) {
-          const dash = lines[i].match(/^( {2}| {4})-\s*(.*)$/);
-          if (!dash) break;
-          const nestIndent = dash[1].length + 2;
-          const nestRe = new RegExp(
-            `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
-          );
-          const head = dash[2].trim();
-          if (head.startsWith("{")) {
-            const fo = parseFlowObject(head);
-            kws.push(fo != null ? fo : unquoteYamlScalar(head));
-            i++;
-            continue;
-          }
-          const item = {};
-          const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-          if (hm) item[hm[1]] = unquoteYamlScalar(hm[2]);
-          else if (head) {
-            kws.push(unquoteYamlScalar(head));
-            i++;
-            continue;
-          }
-          i++;
-          while (i < scenesStart - 1 && nestRe.test(lines[i])) {
-            const nm = lines[i].match(nestRe);
-            if (nm) item[nm[1]] = unquoteYamlScalar(nm[2]);
-            i++;
-          }
-          kws.push(item);
-        }
-        metadata[key] = kws;
-        continue;
-      }
-      if (rest.startsWith("[")) {
-        metadata[key] = parseBracketArray(rest);
-      } else if (rest.startsWith("{")) {
-        const fo = parseFlowObject(rest);
-        metadata[key] = fo != null ? fo : unquoteYamlScalar(rest);
-      } else if (rest !== "") {
-        metadata[key] = unquoteYamlScalar(rest);
-      }
-      i++;
-    }
-  }
-
-  const scenes = [];
-  if (scenesStart >= 0) {
-    let i = scenesStart;
-    while (i < lines.length) {
-      if (panelsStart >= 0 && i >= panelsStart) break;
-      if (/^[a-zA-Z0-9_]+:\s*$/.test(lines[i])) break;
-      // 0スペース (`- id:`) と 2スペース (`  - id:`) の両方を許容
-      const dash = lines[i].match(/^( {0,2})-\s*(.*)$/);
-      if (!dash) {
-        i++;
-        continue;
-      }
-      const itemIndent = dash[1].length;
-      const keyIndent = itemIndent + 2;
-      const nestIndent = keyIndent + 2;
-      const nextItemRe = new RegExp(`^ {${itemIndent}}-\\s`);
-      const keyRe = new RegExp(`^ {${keyIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`);
-      const nestKeyRe = new RegExp(
-        `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
-      );
-      const listItemRe = new RegExp(`^ {${keyIndent}}-\\s*(.*)$`);
-      const scene = {};
-      const head = dash[2].trim();
-      if (head) {
-        const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-        if (hm) {
-          const hv = hm[2].trim();
-          if (hv.startsWith("[")) scene[hm[1]] = parseBracketArray(hv);
-          else scene[hm[1]] = unquoteYamlScalar(hv);
-        }
-      }
-      i++;
-      while (i < lines.length && !nextItemRe.test(lines[i])) {
-        if (panelsStart >= 0 && i >= panelsStart) break;
-        if (/^[a-zA-Z0-9_]+:\s*$/.test(lines[i])) break;
-        const sm = lines[i].match(keyRe);
-        if (!sm) break;
-        const skey = sm[1];
-        const srest = sm[2].trim();
-        if ((skey === "text" || skey === "summary") && srest === "") {
-          scene[skey] = {};
-          i++;
-          while (i < lines.length && nestKeyRe.test(lines[i])) {
-            const tm = lines[i].match(nestKeyRe);
-            if (!tm) break;
-            const tkey = tm[1];
-            const trest = tm[2].trim();
-            if (trest === "|" || trest === ">" || trest === "") {
-              const { value, nextIndex } = readYamlBlockScalar(
-                lines,
-                i + 1,
-                nestIndent + 2
-              );
-              scene[skey][tkey] = value;
-              i = nextIndex;
-            } else {
-              scene[skey][tkey] = unquoteYamlScalar(trest);
-              i++;
-            }
-          }
-          continue;
-        }
-        if (srest.startsWith("[")) {
-          scene[skey] = parseBracketArray(srest);
-          i++;
-        } else if (srest !== "") {
-          scene[skey] = unquoteYamlScalar(srest);
-          i++;
-        } else {
-          // 複数行リスト形式: range:\n  - 1\n  - 2
-          i++;
-          const listVals = [];
-          while (i < lines.length && listItemRe.test(lines[i])) {
-            const lv = lines[i].match(listItemRe)[1].trim();
-            listVals.push(unquoteYamlScalar(lv));
-            i++;
-          }
-          if (listVals.length > 0) scene[skey] = listVals;
-        }
-      }
-      if (scene.id != null && scene.id !== "" && Array.isArray(scene.range)) {
-        scenes.push(scene);
-      }
-    }
-  }
-
-  const panels = [];
-  if (panelsStart >= 0) {
-    let i = panelsStart;
-    while (i < lines.length) {
-      if (/^[a-zA-Z0-9_]+:\s*$/.test(lines[i])) break;
-      const dash = lines[i].match(/^ {2}-\s*(.*)$/);
-      if (!dash) {
-        i++;
-        continue;
-      }
-      const panel = {};
-      const head = dash[1].trim();
-      if (head) {
-        const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-        if (hm) {
-          const hv = hm[2].trim();
-          if (hv.startsWith("[")) panel[hm[1]] = parseBracketArray(hv);
-          else panel[hm[1]] = unquoteYamlScalar(hv);
-        }
-      }
-      i++;
-      while (i < lines.length && !/^ {2}-\s/.test(lines[i])) {
-        if (!/^ {4}[a-zA-Z0-9_]+:/.test(lines[i])) break;
-        const sm = lines[i].match(/^ {4}([a-zA-Z0-9_]+):\s*(.*)$/);
-        if (!sm) {
-          i++;
-          continue;
-        }
-        const skey = sm[1];
-        const srest = sm[2].trim();
-        if ((skey === "text" || skey === "summary") && srest === "") {
-          panel[skey] = {};
-          i++;
-          while (i < lines.length && /^ {6}[a-zA-Z0-9_]+:/.test(lines[i])) {
-            const tm = lines[i].match(/^ {6}([a-zA-Z0-9_]+):\s*(.*)$/);
-            if (!tm) break;
-            const tkey = tm[1];
-            const trest = tm[2].trim();
-            if (trest === "|" || trest === ">" || trest === "") {
-              const { value, nextIndex } = readYamlBlockScalar(
-                lines,
-                i + 1,
-                8
-              );
-              panel[skey][tkey] = value;
-              i = nextIndex;
-            } else {
-              panel[skey][tkey] = unquoteYamlScalar(trest);
-              i++;
-            }
-          }
-          continue;
-        }
-        if (srest.startsWith("[")) panel[skey] = parseBracketArray(srest);
-        else if (srest !== "") panel[skey] = unquoteYamlScalar(srest);
-        i++;
-      }
-      const sliceRange = panel.slice_range || panel.range;
-      if (panel.id != null && panel.id !== "" && Array.isArray(sliceRange)) {
-        panels.push(panel);
-      }
-    }
-  }
-  return { metadata, scenes, panels };
+  const doc = parseYamlViaPyYaml(raw);
+  const metadata =
+    doc.metadata && typeof doc.metadata === "object" && !Array.isArray(doc.metadata)
+      ? doc.metadata
+      : {};
+  return {
+    metadata,
+    scenes: normalizeScenesFromDoc(doc.scenes),
+    panels: normalizePanelsFromDoc(doc.panels),
+  };
 }

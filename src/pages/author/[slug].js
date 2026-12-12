@@ -68,10 +68,10 @@ export const getStaticProps = async (context) => {
   const sample =
     tEmakisData.find(({ authoren }) => authoren === authorslug) || {};
   const taxonomyMeta = {
-    author: sample.author,
-    authoren: sample.authoren,
-    author_zh: sample.author_zh,
-    author_fr: sample.author_fr,
+    author: sample.author ?? null,
+    authoren: sample.authoren ?? null,
+    author_zh: sample.author_zh ?? null,
+    author_fr: sample.author_fr ?? null,
   };
 
   const removeNestedArrayObj = tEmakisData.map((item) => {

@@ -65,10 +65,10 @@ export const getStaticProps = async (context) => {
 
   const sample = tEmakisData.find(({ typeen }) => typeen === catslug) || {};
   const taxonomyMeta = {
-    type: sample.type,
-    typeen: sample.typeen,
-    type_zh: sample.type_zh,
-    type_fr: sample.type_fr,
+    type: sample.type ?? null,
+    typeen: sample.typeen ?? null,
+    type_zh: sample.type_zh ?? null,
+    type_fr: sample.type_fr ?? null,
   };
   const removeNestedArrayObj = tEmakisData.map((item) => {
     return removeNestedEmakisObj(item);
