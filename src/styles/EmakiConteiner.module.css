@@ -24,7 +24,8 @@
   display: flex;
   flex-direction: column;
   box-shadow: none;
-  background-color: white;
+  /* ズーム／スライス継ぎ目の白線防止: 和紙ベース色に統一 */
+  background-color: #f5f0e6;
   min-width: 0;
 }
 

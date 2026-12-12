@@ -73,7 +73,8 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
         : Array.isArray(activeWork.emakis)
           ? activeWork.emakis.filter((item) => item && item.src).map((s) => s.src)
           : [];
-    const capped = isMobile ? rawList.slice(0, 6) : rawList;
+    // モバイルはファーストビュー用に先頭のみ。複製帯は後続で追従させる
+    const capped = isMobile ? rawList.slice(0, 4) : rawList;
     const baseUrls = capped.map((src) => resolveSceneImageUrl(src, isMobile)).filter(Boolean);
     const ordered = baseUrls.length > 0
       ? (isLtr ? baseUrls : [...baseUrls].reverse())
@@ -135,19 +136,26 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
       rafId = requestAnimationFrame(tick);
     };
 
-    const imgs = Array.from(el.querySelectorAll("img"));
-    Promise.all(
-      imgs.map((img) =>
-        typeof img.decode === "function"
-          ? img.decode().catch(() => {})
-          : img.complete
-            ? Promise.resolve()
-            : new Promise((resolve) => {
-                img.addEventListener("load", resolve, { once: true });
-                img.addEventListener("error", resolve, { once: true });
-              })
-      )
-    ).then(() => {
+    const waitForImg = (img) =>
+      typeof img.decode === "function"
+        ? img.decode().catch(() => {})
+        : img.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener("load", resolve, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+            });
+
+    // モバイルは先頭優先画像のみ待ってアニメ開始（全シーン×複製の完了待ちをしない）
+    const priorityImgs = Array.from(
+      el.querySelectorAll('img[data-hero-priority="high"]')
+    );
+    const waitImgs =
+      priorityImgs.length > 0
+        ? priorityImgs
+        : Array.from(el.querySelectorAll("img")).slice(0, 2);
+
+    Promise.all(waitImgs.map(waitForImg)).then(() => {
       if (cancelled) return;
       measure();
       // RTL 初期位置を1セット分左へ（LTR は 0）— Map / distanceRef から復元
@@ -194,17 +202,19 @@ export default function HomeHero({ emakis = [], heroScenesBySlug = {}, heroStats
             {[0, 1].map((dupIdx) => (
               <div key={dupIdx} className={styles.sceneStrip}>
                 {stripUrls.map((url, imgIdx) => {
-                  const isPriority = dupIdx === 0 && imgIdx < 3;
+                  const priorityCount = isMobile ? 2 : 3;
+                  const isPriority = dupIdx === 0 && imgIdx < priorityCount;
                   return (
                   <img
                     key={`${dupIdx}-${imgIdx}`}
                     src={url}
                     alt=""
                     className={styles.sceneImg}
-                    loading="eager"
+                    loading={isPriority ? "eager" : "lazy"}
+                    decoding="async"
                     {...(isPriority
-                      ? { fetchpriority: "high" }
-                      : { decoding: "async" })}
+                      ? { fetchpriority: "high", "data-hero-priority": "high" }
+                      : { fetchpriority: "low" })}
                   />
                   );
                 })}

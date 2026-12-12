@@ -7,13 +7,15 @@
  *
  * options:
  *   - purpose: "display" | "zoom" | "full"（zoom/full は原寸）
- *   - requestWidth: 表示要求幅（display 時に 800 / 1600 へ丸める）
+ *   - requestWidth: 表示要求幅（display 時に 800 / 1200 / 1600 へ丸める）
  *   - enableTransform: false で変換OFF（未指定時は env）
  *   - r2Key / delivery / workTitleEn: 既存どおり
  */
 export const R2_UPLOAD_BASE = "https://assets.emakimono.com";
 
 export const DISPLAY_WIDTH_MOBILE = 800;
+/** スマホ縦画面・Retina 向け中間バケツ（横長絵巻のアップスケールボケ防止） */
+export const DISPLAY_WIDTH_MOBILE_RETINA = 1200;
 export const DISPLAY_WIDTH_DESKTOP = 1600;
 
 const LEGACY_CLOUDINARY_HOST = "res.cloudinary.com";
@@ -113,12 +115,15 @@ export function isCloudflareImageTransformEnabled(options = {}) {
 }
 
 export function bucketDisplayWidth(requestWidth, options = {}) {
-  if (options?.forceMobileBucket) return DISPLAY_WIDTH_MOBILE;
   const w = Number(requestWidth);
-  if (!Number.isFinite(w) || w <= 0) return DISPLAY_WIDTH_DESKTOP;
-  return w <= DISPLAY_WIDTH_MOBILE
-    ? DISPLAY_WIDTH_MOBILE
+  // forceMobileBucket でも 800 固定せず、要求幅に応じて 800/1200/1600 を選択
+  const fallback = options?.forceMobileBucket
+    ? DISPLAY_WIDTH_MOBILE_RETINA
     : DISPLAY_WIDTH_DESKTOP;
+  if (!Number.isFinite(w) || w <= 0) return fallback;
+  if (w <= DISPLAY_WIDTH_MOBILE) return DISPLAY_WIDTH_MOBILE;
+  if (w <= DISPLAY_WIDTH_MOBILE_RETINA) return DISPLAY_WIDTH_MOBILE_RETINA;
+  return DISPLAY_WIDTH_DESKTOP;
 }
 
 function stripCdnCgiPrefix(url) {
