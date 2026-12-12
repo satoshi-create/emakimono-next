@@ -117,23 +117,41 @@ export function getLocalizedQuizLabel(item, locale) {
  */
 export function getLocalizedField(item, baseKey, locale) {
   if (!item) return "";
+  const cap = baseKey.charAt(0).toUpperCase() + baseKey.slice(1);
   if (locale === "ja") {
-    return item[baseKey] || item[`${baseKey}_en`] || item[`${baseKey}en`] || "";
+    return (
+      item[baseKey] ||
+      item[`${baseKey}Ja`] ||
+      item[`${baseKey}_en`] ||
+      item[`${baseKey}en`] ||
+      item[`${baseKey}En`] ||
+      ""
+    );
   }
   const localized = pickLocalizedBaseKey(item, baseKey, locale);
   if (localized) return localized;
-  if (locale === "zh-Hans") {
+  if (isZhLocale(locale)) {
     return (
       item[`${baseKey}_zhHans`] ||
       item[`${baseKey}_zh`] ||
       item[`${baseKey}zh`] ||
+      item[`${baseKey}Zh`] ||
       item[`${baseKey}_en`] ||
       item[`${baseKey}en`] ||
+      item[`${baseKey}En`] ||
       item[baseKey] ||
+      item[`${baseKey}Ja`] ||
       ""
     );
   }
-  return item[`${baseKey}_en`] || item[`${baseKey}en`] || item[baseKey] || "";
+  return (
+    item[`${baseKey}_en`] ||
+    item[`${baseKey}en`] ||
+    item[`${baseKey}En`] ||
+    item[baseKey] ||
+    item[`${baseKey}Ja`] ||
+    ""
+  );
 }
 
 /**

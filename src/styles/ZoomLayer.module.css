@@ -5,7 +5,8 @@
   inset: 0;
   z-index: 40;
   overflow: hidden;
-  background: var(--clr-bg, #fff);
+  /* サブピクセル隙間が白線に見えないよう和紙ベース色に統一（emakiContentWindow と同系） */
+  background: #f5f0e6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,6 +66,8 @@
   transition: none;
   /* will-change: transform は常時付与しない: モバイル GPU が拡大前の解像度の
      テクスチャを保持したまま引き伸ばし、ズームしても画像が甘いまま固定される。 */
+  /* 隣接スライスのサブピクセル隙間を抑える（3D 昇格は使わない） */
+  -webkit-font-smoothing: antialiased;
 }
 
 .stripLtr {
@@ -97,6 +100,9 @@
      なお translateZ(0) / backface-visibility 等の 3D 昇格は新たな合成レイヤー
      固着を招くため付与しない。 */
   image-rendering: auto;
+  /* 隣接スライス間のサブピクセル補間エッジを微細オーバーラップで完全に塞ぐ（3D昇格なし） */
+  margin-inline-end: -1.5px;
+  transform: scaleX(1.002);
 }
 
 .controls {

@@ -26,7 +26,7 @@ import {
 import {
   buildCloudflareImageUrl,
   DISPLAY_WIDTH_DESKTOP,
-  DISPLAY_WIDTH_MOBILE,
+  DISPLAY_WIDTH_MOBILE_RETINA,
   isCdnImageConfig,
   R2_UPLOAD_BASE,
 } from "@/utils/cloudflareImageUrl";
@@ -83,6 +83,7 @@ const LazyImage = ({
   const [isImageLoaded, setImageLoaded] = useState(alreadyHydrated);
   const [retryCount, setRetryCount] = useState(0);
   const [isPortrait, setIsPortrait] = useState(null);
+  const [devicePixelRatio, setDevicePixelRatio] = useState(1);
 
   // ---------------------------------------------------------------------------
   // 2. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
@@ -140,14 +141,25 @@ const LazyImage = ({
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mq = window.matchMedia("(orientation: portrait)");
-    const sync = () => setIsPortrait(Boolean(mq.matches));
-    sync();
+    const syncOrientation = () => setIsPortrait(Boolean(mq.matches));
+    const syncDpr = () =>
+      setDevicePixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+    syncOrientation();
+    syncDpr();
     if (mq.addEventListener) {
-      mq.addEventListener("change", sync);
-      return () => mq.removeEventListener("change", sync);
+      mq.addEventListener("change", syncOrientation);
+    } else {
+      mq.addListener(syncOrientation);
     }
-    mq.addListener(sync);
-    return () => mq.removeListener(sync);
+    window.addEventListener("resize", syncDpr);
+    return () => {
+      if (mq.removeEventListener) {
+        mq.removeEventListener("change", syncOrientation);
+      } else {
+        mq.removeListener(syncOrientation);
+      }
+      window.removeEventListener("resize", syncDpr);
+    };
   }, []);
 
   // ---------------------------------------------------------------------------
@@ -291,15 +303,21 @@ const LazyImage = ({
   }, [isSkeletonVisible, uniqueIndex, toggleFullscreen, emakiId]);
 
   // ---------------------------------------------------------------------------
-  // [計算関数] Cloudflare 表示幅（縦画面・非フルスクリーンは常に 800）と sizes
+  // [計算関数] Cloudflare 表示幅と sizes
+  // 縦画面・非フルスクリーンでも 800 固定せず、CSS 表示幅 × DPR で 1200/1600 を許可
   // ---------------------------------------------------------------------------
   const useCdnLoader = isCdnImageConfig(config);
   const forceMobileBucket = !toggleFullscreen && isPortrait;
-  const cdnRequestWidth = forceMobileBucket
-    ? DISPLAY_WIDTH_MOBILE
-    : isByobu
-      ? DISPLAY_WIDTH_DESKTOP
-      : DISPLAY_WIDTH_DESKTOP;
+  const cdnRequestWidth = (() => {
+    if (!forceMobileBucket) return DISPLAY_WIDTH_DESKTOP;
+    if (typeof window === "undefined" || !width || !height) {
+      return DISPLAY_WIDTH_MOBILE_RETINA;
+    }
+    // 縦画面の画像高 ≈ 45vh（buildSceneShellStyle / --vh-45 と整合）
+    const cssHeight = window.innerHeight * 0.45;
+    const cssWidth = (width / height) * cssHeight;
+    return Math.ceil(cssWidth * devicePixelRatio);
+  })();
 
   // 1回目は CF Transform（display）、リトライ時はオリジナル R2 URL（full）へフォールバック
   const cdnImageSrc = useMemo(() => {
@@ -346,12 +364,12 @@ const LazyImage = ({
   const landscapeSizes = isByobu
     ? `max(calc(${ratioStr} * 75vh), 480px)`
     : `calc(${ratioStr} * 75vh)`;
-  // 非フルスクリーンの縦画面は CSS 上も 800px にキャップ（DPR 由来の過大要求を抑止）
+  // 縦画面でも実表示幅（ratio × vh）を sizes に渡し、800px 頭打ちでボケないようにする
   const imageSizes = toggleFullscreen
     ? isByobu
       ? `calc(${ratioStr} * 100vh)`
       : `(orientation: portrait) ${portraitSizes}, ${landscapeSizes}`
-    : `(orientation: portrait) min(800px, ${portraitSizes}), ${landscapeSizes}`;
+    : `(orientation: portrait) ${portraitSizes}, ${landscapeSizes}`;
 
   const isEager = evaluateIsEager();
 

@@ -16,6 +16,7 @@ import { RAKUCHU_RAKUGAI_HUB_PATH } from "@/libs/constants/links";
 import {
   getLocalizedField,
   getLocalizedSpotName,
+  isZhLocale,
 } from "@/utils/emakiDisplayTitle";
 import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
@@ -188,26 +189,30 @@ function resolveByobuSpotCategoryLabel(spot, master, locale = "ja") {
 }
 
 /**
+ * ① 作品 JSON → ② rakuchuMotifMaster（ja 以外は自言語 → en → ja）
  * @param {Record<string, unknown> | null | undefined} spot
  * @param {(typeof import("@/data/rakuchu-rakugai/rakuchuMotifMaster").RAKUCHU_SPOT_MASTERS)[number] | null | undefined} master
- * @param {boolean} isEn
+ * @param {string} [locale]
  */
-function resolveByobuSpotSummary(spot, master, isEn) {
+function resolveByobuSpotSummary(spot, master, locale = "ja") {
   if (!spot) return "";
-  const fromSpot = isEn
-    ? spot.summaryen ||
-      spot.descriptionen ||
-      spot.summary ||
-      spot.description
-    : spot.summary ||
-      spot.description ||
-      spot.summaryen ||
-      spot.descriptionen;
+  const fromSpot =
+    getLocalizedField(spot, "summary", locale) ||
+    getLocalizedField(spot, "description", locale);
   if (fromSpot) return String(fromSpot);
   if (master) {
-    return isEn
-      ? master.summaryEn || master.summaryJa || ""
-      : master.summaryJa || master.summaryEn || "";
+    if (locale === "ja") {
+      return master.summaryJa || master.summaryEn || "";
+    }
+    if (isZhLocale(locale)) {
+      const zh =
+        master.summaryZh ||
+        master.summary_zh ||
+        master.summaryZhHans ||
+        master.summary_zhHans;
+      if (zh) return String(zh);
+    }
+    return master.summaryEn || master.summaryJa || "";
   }
   return "";
 }
@@ -263,7 +268,6 @@ export function useByobuSpotCommentary({
   // 3. スポット目次行（viewMode=index 時のみ生成）
   const spotIndexRows = useMemo(() => {
     if (!isByobuSpotMode || viewMode !== "index") return [];
-    const isEn = locale === "en";
     return allSpots.map((row) => {
       const spot = row.spot;
       const rowTitle = getLocalizedSpotName(spot, locale);
@@ -271,7 +275,7 @@ export function useByobuSpotCommentary({
         typeof titleen === "string" && titleen.startsWith("rakuchu_rakugai")
           ? getMasterByRawSpotId(spot.id)
           : null;
-      const desc = resolveByobuSpotSummary(spot, master, isEn);
+      const desc = resolveByobuSpotSummary(spot, master, locale);
       return {
         linkId: row.linkId,
         title: rowTitle,
@@ -318,9 +322,8 @@ export function useByobuSpotCommentary({
   const spotDisplay = useMemo(() => {
     const spot = effectiveSpot;
     if (!spot) return null;
-    const isEn = locale === "en";
     const spotTitle = getLocalizedSpotName(spot, locale);
-    const spotBody = resolveByobuSpotSummary(spot, rakuchuSpotMaster, isEn);
+    const spotBody = resolveByobuSpotSummary(spot, rakuchuSpotMaster, locale);
     const categoryLabel = resolveByobuSpotCategoryLabel(
       spot,
       rakuchuSpotMaster,

@@ -425,13 +425,23 @@ const SceneCommentaryBar = ({
           ? emaki.emakiChapterTitle()
           : emaki.current?.chapter || null;
     }
-    if (nameForPill) {
+    const plainNameForPill = (function toPlainText(node) {
+      if (node == null || typeof node === "boolean") return "";
+      if (typeof node === "string" || typeof node === "number") return String(node);
+      if (Array.isArray(node)) return node.map(toPlainText).join("");
+      if (typeof node === "object" && node.props && node.props.children !== undefined) {
+        return toPlainText(node.props.children);
+      }
+      return "";
+    })(nameForPill).trim();
+
+    if (plainNameForPill) {
       showLabel = t("viewer.showCommentaryNamed", {
-        name: nameForPill,
+        name: plainNameForPill,
         defaultValue:
-          locale === "en"
-            ? `Commentary: ${nameForPill}`
-            : `${nameForPill} の解説`,
+          locale === "ja"
+            ? `${plainNameForPill} の解説`
+            : `Commentary: ${plainNameForPill}`,
       });
     }
     return (

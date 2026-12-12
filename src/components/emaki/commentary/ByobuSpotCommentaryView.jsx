@@ -182,9 +182,9 @@ export function ByobuSpotClampText({
   if (!activeByobuSpot) {
     return (
       <span style={{ color: "var(--bar-text)" }}>
-        {locale === "en"
-          ? "Click spot badges on the scroll to zoom in and read commentary. You can also tour them in order from the right section."
-          : "画面上のスポットバッジをクリックすると拡大と解説が見られます。右隻から順番に巡ることもできます。"}
+        {locale === "ja"
+          ? "画面上のスポットバッジをクリックすると拡大と解説が見られます。右隻から順番に巡ることもできます。"
+          : "Click spot badges on the scroll to zoom in and read commentary. You can also tour them in order from the right section."}
       </span>
     );
   }
