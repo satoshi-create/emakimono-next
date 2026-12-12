@@ -249,19 +249,23 @@ export function readScrollConfigForLocal(scrollId) {
       const key = m[1];
       const rest = m[2].trim();
       if (key === "reference" && rest === "") {
+        // 2スペース (`  - `) / 4スペース (`    - `) のブロック配列を許容
         const refs = [];
         i++;
-        while (i < scenesStart - 1 && /^ {4}-\s/.test(lines[i])) {
+        while (i < scenesStart - 1) {
+          const dash = lines[i].match(/^( {2}| {4})-\s*(.*)$/);
+          if (!dash) break;
+          const nestIndent = dash[1].length + 2;
+          const nestRe = new RegExp(
+            `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
+          );
           const item = {};
-          const head = lines[i].replace(/^ {4}-\s*/, "");
+          const head = dash[2].trim();
           const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
           if (hm) item[hm[1]] = unquoteYamlScalar(hm[2]);
           i++;
-          while (
-            i < scenesStart - 1 &&
-            /^ {6}[a-zA-Z0-9_]+:/.test(lines[i])
-          ) {
-            const nm = lines[i].match(/^ {6}([a-zA-Z0-9_]+):\s*(.*)$/);
+          while (i < scenesStart - 1 && nestRe.test(lines[i])) {
+            const nm = lines[i].match(nestRe);
             if (nm) item[nm[1]] = unquoteYamlScalar(nm[2]);
             i++;
           }
@@ -271,13 +275,38 @@ export function readScrollConfigForLocal(scrollId) {
         continue;
       }
       if (key === "keywords" && rest === "") {
+        // 複数行ブロック (`- name:` + ネスト key) と flow `{...}`、2/4スペース混在を許容
         const kws = [];
         i++;
-        while (i < scenesStart - 1 && /^ {4}-\s/.test(lines[i])) {
-          const kl = lines[i].replace(/^ {4}-\s*/, "").trim();
-          const fo = parseFlowObject(kl);
-          kws.push(fo != null ? fo : unquoteYamlScalar(kl));
+        while (i < scenesStart - 1) {
+          const dash = lines[i].match(/^( {2}| {4})-\s*(.*)$/);
+          if (!dash) break;
+          const nestIndent = dash[1].length + 2;
+          const nestRe = new RegExp(
+            `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
+          );
+          const head = dash[2].trim();
+          if (head.startsWith("{")) {
+            const fo = parseFlowObject(head);
+            kws.push(fo != null ? fo : unquoteYamlScalar(head));
+            i++;
+            continue;
+          }
+          const item = {};
+          const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
+          if (hm) item[hm[1]] = unquoteYamlScalar(hm[2]);
+          else if (head) {
+            kws.push(unquoteYamlScalar(head));
+            i++;
+            continue;
+          }
           i++;
+          while (i < scenesStart - 1 && nestRe.test(lines[i])) {
+            const nm = lines[i].match(nestRe);
+            if (nm) item[nm[1]] = unquoteYamlScalar(nm[2]);
+            i++;
+          }
+          kws.push(item);
         }
         metadata[key] = kws;
         continue;
@@ -300,13 +329,23 @@ export function readScrollConfigForLocal(scrollId) {
     while (i < lines.length) {
       if (panelsStart >= 0 && i >= panelsStart) break;
       if (/^[a-zA-Z0-9_]+:\s*$/.test(lines[i])) break;
-      const dash = lines[i].match(/^ {2}-\s*(.*)$/);
+      // 0スペース (`- id:`) と 2スペース (`  - id:`) の両方を許容
+      const dash = lines[i].match(/^( {0,2})-\s*(.*)$/);
       if (!dash) {
         i++;
         continue;
       }
+      const itemIndent = dash[1].length;
+      const keyIndent = itemIndent + 2;
+      const nestIndent = keyIndent + 2;
+      const nextItemRe = new RegExp(`^ {${itemIndent}}-\\s`);
+      const keyRe = new RegExp(`^ {${keyIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`);
+      const nestKeyRe = new RegExp(
+        `^ {${nestIndent}}([a-zA-Z0-9_]+):\\s*(.*)$`
+      );
+      const listItemRe = new RegExp(`^ {${keyIndent}}-\\s*(.*)$`);
       const scene = {};
-      const head = dash[1].trim();
+      const head = dash[2].trim();
       if (head) {
         const hm = head.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
         if (hm) {
@@ -316,20 +355,18 @@ export function readScrollConfigForLocal(scrollId) {
         }
       }
       i++;
-      while (i < lines.length && !/^ {2}-\s/.test(lines[i])) {
-        if (!/^ {4}[a-zA-Z0-9_]+:/.test(lines[i])) break;
-        const sm = lines[i].match(/^ {4}([a-zA-Z0-9_]+):\s*(.*)$/);
-        if (!sm) {
-          i++;
-          continue;
-        }
+      while (i < lines.length && !nextItemRe.test(lines[i])) {
+        if (panelsStart >= 0 && i >= panelsStart) break;
+        if (/^[a-zA-Z0-9_]+:\s*$/.test(lines[i])) break;
+        const sm = lines[i].match(keyRe);
+        if (!sm) break;
         const skey = sm[1];
         const srest = sm[2].trim();
         if ((skey === "text" || skey === "summary") && srest === "") {
           scene[skey] = {};
           i++;
-          while (i < lines.length && /^ {6}[a-zA-Z0-9_]+:/.test(lines[i])) {
-            const tm = lines[i].match(/^ {6}([a-zA-Z0-9_]+):\s*(.*)$/);
+          while (i < lines.length && nestKeyRe.test(lines[i])) {
+            const tm = lines[i].match(nestKeyRe);
             if (!tm) break;
             const tkey = tm[1];
             const trest = tm[2].trim();
@@ -337,7 +374,7 @@ export function readScrollConfigForLocal(scrollId) {
               const { value, nextIndex } = readYamlBlockScalar(
                 lines,
                 i + 1,
-                8
+                nestIndent + 2
               );
               scene[skey][tkey] = value;
               i = nextIndex;
@@ -348,9 +385,23 @@ export function readScrollConfigForLocal(scrollId) {
           }
           continue;
         }
-        if (srest.startsWith("[")) scene[skey] = parseBracketArray(srest);
-        else if (srest !== "") scene[skey] = unquoteYamlScalar(srest);
-        i++;
+        if (srest.startsWith("[")) {
+          scene[skey] = parseBracketArray(srest);
+          i++;
+        } else if (srest !== "") {
+          scene[skey] = unquoteYamlScalar(srest);
+          i++;
+        } else {
+          // 複数行リスト形式: range:\n  - 1\n  - 2
+          i++;
+          const listVals = [];
+          while (i < lines.length && listItemRe.test(lines[i])) {
+            const lv = lines[i].match(listItemRe)[1].trim();
+            listVals.push(unquoteYamlScalar(lv));
+            i++;
+          }
+          if (listVals.length > 0) scene[skey] = listVals;
+        }
       }
       if (scene.id != null && scene.id !== "" && Array.isArray(scene.range)) {
         scenes.push(scene);

@@ -1,0 +1,302 @@
+{
+  "id": 111,
+  "title": "フネフェルのパピルス（死者の書）",
+  "title_en": "Papyrus of Hunefer (Book of the Dead)",
+  "titleen": "papyrus_of_hunefer",
+  "title_zh": "胡内费尔纸草书（亡灵书）",
+  "author": "作者不詳（フネフェルのために制作）",
+  "authoren": "unknown-new-kingdom",
+  "author_zh": "佚名（为胡内费尔制作）",
+  "era": "古代エジプト新王国時代（第19王朝）",
+  "eraen": "medieval",
+  "era_zh": "古埃及新王国时期（第十九王朝）",
+  "type": "パピルス絵巻",
+  "typeen": "papyrus_scroll",
+  "type_zh": "纸草画卷",
+  "desc": "紀元前1275年頃に制作された古代エジプト『死者の書』の代表作。王室書記フネフェルが死後の世界で「ミイラの口開けの儀式」やアヌビス神による「心臓の計量（最後の審判）」を経て、冥界の王オシリス神へと導かれ永遠の命を授かるまでの壮大な旅路が、右から左へと展開します。",
+  "descen": "A masterpiece of the ancient Egyptian Book of the Dead created around 1275 BCE. Following a right-to-left narrative, it depicts the royal scribe Hunefer's journey through the afterlife—from the Opening of the Mouth ceremony and the Weighing of the Heart before Anubis to his triumphant presentation to Osiris, Lord of the Underworld.",
+  "desc_zh": "制作于约公元前1275年的古埃及《亡灵书》代表作。画卷自右向左展开，描绘了王室书记胡内费尔在来世经历“开口仪式”以及阿努比斯神主持的“心脏称量（最终审判）”后，被引见给冥界之王欧西里斯并获得永生的壮丽旅程。",
+  "thumb": "/thumb/papyrus_of_hunefer_thumb.webp",
+  "sceneText": "true",
+  "sourceImage": "フネフェルのパピルス（大英博物館蔵 EA 9901）",
+  "sourceImageen": "Papyrus of Hunefer (British Museum, EA 9901)",
+  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
+  "sourceAuthor": "古代エジプト・第19王朝（デジタル化：大英博物館）",
+  "sourceAuthoren": "Ancient Egypt, 19th Dynasty (Digitized by the British Museum)",
+  "sourceCollection": "British Museum (via Wikimedia Commons)",
+  "sourceLicense": "Public Domain",
+  "reference": [
+    {
+      "type": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
+      "title": "Category:Papyrus of Hunefer - Wikimedia Commons"
+    }
+  ],
+  "keyword": [
+    {
+      "name": "死者の書",
+      "id": "book-of-the-dead",
+      "slug": "book-of-the-dead",
+      "nameen": "Book of the Dead",
+      "name_zh": "亡灵书",
+      "name_fr": "Livre des Morts"
+    },
+    {
+      "name": "古代エジプト",
+      "id": "ancient-egypt",
+      "slug": "ancient-egypt",
+      "nameen": "Ancient Egypt",
+      "name_zh": "古埃及",
+      "name_fr": "Égypte antique"
+    },
+    {
+      "name": "パピルス",
+      "id": "papyrus",
+      "slug": "papyrus",
+      "nameen": "Papyrus",
+      "name_zh": "纸草",
+      "name_fr": "Papyrus"
+    }
+  ],
+  "delivery": "local",
+  "images": [
+    {
+      "chapter": "1",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_01-1080.jpg",
+      "filename": "papyrus-of-hunefer_01-1080.jpg"
+    },
+    {
+      "chapter": "2",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_02-1080.jpg",
+      "filename": "papyrus-of-hunefer_02-1080.jpg"
+    },
+    {
+      "chapter": "3",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_03-1080.jpg",
+      "filename": "papyrus-of-hunefer_03-1080.jpg"
+    },
+    {
+      "chapter": "4",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_04-1080.jpg",
+      "filename": "papyrus-of-hunefer_04-1080.jpg"
+    },
+    {
+      "chapter": "5",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_05-1080.jpg",
+      "filename": "papyrus-of-hunefer_05-1080.jpg"
+    },
+    {
+      "chapter": "6",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_06-1080.jpg",
+      "filename": "papyrus-of-hunefer_06-1080.jpg"
+    },
+    {
+      "chapter": "7",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_07-1080.jpg",
+      "filename": "papyrus-of-hunefer_07-1080.jpg"
+    },
+    {
+      "chapter": "8",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_08-1080.jpg",
+      "filename": "papyrus-of-hunefer_08-1080.jpg"
+    },
+    {
+      "chapter": "9",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_09-1080.jpg",
+      "filename": "papyrus-of-hunefer_09-1080.jpg"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": "1",
+      "title": "第1段：オシリス神への賛歌と礼拝",
+      "titleen": "Scene 1: Hymn and Adoration to Osiris",
+      "range": [
+        1,
+        2
+      ]
+    },
+    {
+      "chapter": "2",
+      "title": "第2段：来世への旅路と太陽の再生の呪文",
+      "titleen": "Scene 2: Journey Through the Afterlife and Spells of Rebirth",
+      "range": [
+        3,
+        4
+      ]
+    },
+    {
+      "chapter": "3",
+      "title": "第3段：ミイラの「口開けの儀式」",
+      "titleen": "Scene 3: The Opening of the Mouth Ceremony",
+      "range": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "4",
+      "title": "第4段：冥界の守護と試練を超える呪文",
+      "titleen": "Scene 4: Protective Spells and Trials of the Underworld",
+      "range": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "5",
+      "title": "第5段：心臓の計量とオシリス神への拝謁",
+      "titleen": "Scene 5: The Weighing of the Heart and Presentation to Osiris",
+      "range": [
+        7,
+        7
+      ]
+    },
+    {
+      "chapter": "6",
+      "title": "第6段：楽園への到達と結びの賛歌",
+      "titleen": "Scene 6: Arrival in the Blessed Realm and Closing Hymns",
+      "range": [
+        8,
+        9
+      ]
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_01-1080.jpg",
+      "name": "papyrus-of-hunefer_01-1080",
+      "srcHeight": 1080,
+      "srcWidth": 2193
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_02-1080.jpg",
+      "name": "papyrus-of-hunefer_02-1080",
+      "srcHeight": 1080,
+      "srcWidth": 2137
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_03-1080.jpg",
+      "name": "papyrus-of-hunefer_03-1080",
+      "srcHeight": 1080,
+      "srcWidth": 2002
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_04-1080.jpg",
+      "name": "papyrus-of-hunefer_04-1080",
+      "srcHeight": 1080,
+      "srcWidth": 1501
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_05-1080.jpg",
+      "name": "papyrus-of-hunefer_05-1080",
+      "srcHeight": 1080,
+      "srcWidth": 1134
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_06-1080.jpg",
+      "name": "papyrus-of-hunefer_06-1080",
+      "srcHeight": 1080,
+      "srcWidth": 2279
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_07-1080.jpg",
+      "name": "papyrus-of-hunefer_07-1080",
+      "srcHeight": 1080,
+      "srcWidth": 2854
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 1080,
+      "srcWidth": 1920
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_08-1080.jpg",
+      "name": "papyrus-of-hunefer_08-1080",
+      "srcHeight": 1080,
+      "srcWidth": 3005
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "local",
+      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_09-1080.jpg",
+      "name": "papyrus-of-hunefer_09-1080",
+      "srcHeight": 1080,
+      "srcWidth": 1780
+    }
+  ]
+}

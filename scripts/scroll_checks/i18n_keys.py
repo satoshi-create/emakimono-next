@@ -149,7 +149,6 @@ def set_yaml_field_by_path(config: dict, field: str, value: str) -> bool:
             return True
         return False
     return False
-}
 
 MERGE_PROTECTED_BASES: tuple[str, ...] = (
     "title",

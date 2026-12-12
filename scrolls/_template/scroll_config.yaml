@@ -3,24 +3,29 @@ volume_num: 1
 theme_id: my-theme
 folder: emakimono
 metadata:
-  id: 110
-  reading_direction: rtl
+  id: 111
+  reading_direction: rtl # 左から右の場合は ltr
   title: 絵巻タイトル
   titleen: my_scroll_slug
   title_zh: 绘卷标题
+  title_fr: Titre de l'emaki
   author: 作者名
   authoren: author-slug
   author_zh: 作者名
-  edition: ''
-  era: 平安
-  eraen: heiann
-  era_zh: 平安
+  author_fr: Nom de l'artiste
+  edition: 所蔵機関名
+  era: 時代名
+  eraen: medieval # 許可値: aduchimomoyama, edo, heiann, kamakura, medieval, meiji, muromachi, northern-song, showa
+  era_zh: 时代名
+  era_fr: Époque
   type: 絵巻
   typeen: emaki
   type_zh: 绘卷
+  type_fr: Emaki
   desc: 作品全体の解説（日本語）。
   descen: Overview description of the scroll (English).
   desc_zh: 作品整体简介（简体中文）。
+  desc_fr: Présentation générale du rouleau peint (français).
   thumb: /thumb/my_scroll_slug_thumb.webp
   thumb2: ''
   backgroundImage: ''
@@ -28,8 +33,10 @@ metadata:
   sourceImageUrl: https://commons.wikimedia.org/wiki/File:Example.jpg
   sourceImage: 作品名（所蔵機関名蔵）
   sourceImage_zh: 作品名（收藏机构藏）
+  sourceImage_fr: Titre de l'œuvre (Collection de l'institution détentrice)
   sourceAuthor: 作者名・時代（デジタル化：機関名）
   sourceAuthor_zh: 作者名·时代（数字化：机构名）
+  sourceAuthor_fr: 'Artiste et époque (Numérisation : institution)'
   sourceCollection: Collection Name (via Wikimedia Commons)
   sourceLicense: Public Domain
   encodeUrl: ''
@@ -45,24 +52,21 @@ metadata:
   - name: キーワード
     id: keyword
     slug: keyword
-  title_fr: Titre de l'emaki
-  desc_fr: Présentation générale du rouleau peint (français).
-  author_fr: Nom de l'artiste
-  era_fr: Heian
-  type_fr: Emaki
-  sourceImage_fr: Titre de l'œuvre (Collection de l'institution détentrice)
-  sourceAuthor_fr: 'Artiste et époque (Numérisation : institution)'
 scenes:
 - id: 1
-  title: 第1段：場面タイトル
-  titleen: 'Scene 1: Scene Title'
-  title_zh: 第一段：场景标题
+  chapter_number: 1
+  chapter_label: 第1章
+  chapter_label_en: Chapter 1
+  chapter_label_zh: 第一章
+  title: 第1章：場面タイトル
+  titleen: 'Chapter 1: Scene Title'
+  title_zh: 第一章：场景标题
+  title_fr: 'Chapitre 1 : Titre de la scène'
   range:
   - 1
-  - 1
+  - 2
   text:
     desc: シーン解説（日本語）。
     descen: Scene description (English).
     desc_zh: 场景解说（简体中文）。
     desc_fr: Commentaire de la scène (français).
-  title_fr: 'Scène 1 : Titre de la scène'

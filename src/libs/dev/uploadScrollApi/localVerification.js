@@ -369,6 +369,7 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
   const metaJson = {
     id: meta.id ?? scrollId,
     title: meta.title || titleen,
+    ...(meta.title_en ? { title_en: meta.title_en } : {}),
     titleen,
     ...(meta.title_zh ? { title_zh: meta.title_zh } : {}),
     author: meta.author ?? "",
@@ -386,8 +387,10 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
     thumb: meta.thumb ?? thumbPublic,
     sceneText: meta.sceneText ?? "",
     sourceImage: meta.sourceImage ?? "",
+    ...(meta.sourceImageen ? { sourceImageen: meta.sourceImageen } : {}),
     sourceImageUrl: meta.sourceImageUrl ?? "",
     sourceAuthor: meta.sourceAuthor ?? "",
+    ...(meta.sourceAuthoren ? { sourceAuthoren: meta.sourceAuthoren } : {}),
     sourceCollection: meta.sourceCollection ?? "",
     sourceLicense: meta.sourceLicense ?? "",
     reference:
