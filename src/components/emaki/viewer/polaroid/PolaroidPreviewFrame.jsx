@@ -70,11 +70,12 @@ function PolaroidPreviewFrameInner({ t,
     <div
       ref={frameRef}
       data-polaroid-frame
-      className={`relative shrink-0 ${
-        isSenmenLayout ? "aspect-[880/480] bg-transparent" : "aspect-[720/560] bg-neutral-900/5"
-      } w-full overflow-hidden select-none touch-none ${
-        dragging ? "cursor-grabbing" : "cursor-grab"
-      }`}
+      data-layout-mode={layoutMode}
+      className={`relative shrink-0 overflow-hidden select-none touch-none ${
+        isSenmenLayout
+          ? "aspect-[880/480] w-full bg-transparent"
+          : "aspect-[720/560] w-full bg-neutral-900/5"
+      } ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

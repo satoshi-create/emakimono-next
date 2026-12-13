@@ -69,6 +69,14 @@
     "captureShort": "Crop",
     "likeShort": "Like",
     "shareShort": "Share",
-    "resetScale": "1:1"
+    "resetScale": "1:1",
+    "shortVideo": "Short",
+    "shortVideoGenerating": "Generating video",
+    "shortVideoReady": "Ready!",
+    "shortVideoShare": "Share",
+    "shortVideoSave": "Save",
+    "shortVideoClose": "Close",
+    "shortVideoError": "Video generation failed",
+    "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)"
   }
 }

@@ -31,6 +31,7 @@ import {
   faPause,
   faPlay,
   faShareNodes,
+  faVideo,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import SceneLikeButton from "./SceneLikeButton";
@@ -38,6 +39,11 @@ import SpotPins from "./SpotPins";
 import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
 import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
+import {
+  recordEmakiLoopVideo,
+  resolveShortVideoZoom,
+} from "@/utils/emakiVideoRecorder";
+import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -117,6 +123,37 @@ const ZoomLayer = ({
   // SNSショート風クリーン表示（画面録画向け）: ON の間は他の操作 UI を隠す
   const [isCleanMode, setIsCleanMode] = useState(false);
   const prevTransformRef = useRef({ scale: null, panX: null, panY: null });
+
+  // [1.5] ワンタップ9:16ショート動画（ポラロイドを挟まないパターンA導線）
+  // idle → generating → ready / error を上部ピルトーストで表現し、
+  // 完了後にユーザー操作（シェア／保存）でネイティブ共有・DLを直接実行する。
+  const [shortState, setShortState] = useState("idle");
+  const [shortProgress, setShortProgress] = useState(0);
+  const [shortVideo, setShortVideo] = useState(null); // { blob, filename, mimeType }
+  const shortRunIdRef = useRef(0);
+  // ファイル直接共有に非対応だった場合の案内表示フラグ（無言ダウンロードの防止）
+  const [shortShareUnsupported, setShortShareUnsupported] = useState(false);
+
+  // 動画ファイル直接共有（Web Share API Level 2）の対応可否。
+  // 判定は生成結果に依存させず、動画 Blob 相当のダミーで一度だけ行う。
+  // PCブラウザ・ローカルHTTP（非HTTPS）開発環境では false になり、
+  // 「自動保存＋短文トースト」の導線へ切り替える。
+  const canShareShortFile = useMemo(() => {
+    if (typeof navigator === "undefined") return false;
+    if (typeof navigator.share !== "function") return false;
+    if (typeof navigator.canShare !== "function") return false;
+    if (typeof File !== "function") return false;
+    try {
+      const probe = new File(
+        [new Blob(["probe"], { type: "video/webm" })],
+        "probe.webm",
+        { type: "video/webm" }
+      );
+      return navigator.canShare({ files: [probe] });
+    } catch {
+      return false;
+    }
+  }, []);
 
   const stopIfSpotLikeControl = (e) => {
     if (e.target?.closest?.("button")) {
@@ -242,6 +279,9 @@ const ZoomLayer = ({
   const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
   const safePanX = Number.isFinite(panX) ? panX : 0;
   const safePanY = Number.isFinite(panY) ? panY : 0;
+  // 「保存しました」の短文へ切り替える条件:
+  // 非対応環境（PCブラウザ・非HTTPS）で自動保存した場合、または共有に失敗した場合。
+  const shortSavedHintVisible = !canShareShortFile || shortShareUnsupported;
 
   // 画面最下部の極細プログレスバー: panX の可動域に対する現在位置（0〜1）
   // 絵巻様式（RTL）は右端で 0% → 左端で 100%（右から左へ進行）。
@@ -276,7 +316,8 @@ const ZoomLayer = ({
         })),
       });
     }
-    if (onCapture) onCapture();
+    // 切り出しは常にポラロイドモーダル（"polaroid" モード）で開く
+    if (onCapture) onCapture("polaroid");
   };
 
   // 右端縦積みバー: 現在のシーンURL＋タイトルを共有（ネイティブ共有→不可時はコピー）
@@ -308,6 +349,175 @@ const ZoomLayer = ({
         console.error("[ZoomLayer] Share failed:", err);
       }
     }
+  };
+
+  // 右端縦積みバー「ショート」: ポラロイドモーダルを開かず、現在の表示位置から
+  // ヘッドレスで9:16ループ動画を生成し、上部ピルトーストで受け渡す（パターンA）
+  const handleGenerateShortVideo = async () => {
+    if (shortState === "generating") return;
+    const stripEl = stripRef?.current;
+    const stageEl = stageRef?.current;
+    if (!stripEl) return;
+
+    const stageRect = stageEl?.getBoundingClientRect?.() ?? null;
+    const centerX = stageRect
+      ? stageRect.left + stageRect.width / 2
+      : typeof window !== "undefined"
+        ? window.innerWidth / 2
+        : 0;
+    const centerY = stageRect
+      ? stageRect.top + stageRect.height / 2
+      : typeof window !== "undefined"
+        ? window.innerHeight / 2
+        : 0;
+
+    // 中央と交差するスライス画像を優先し、無ければ中心に最も近いものを採用
+    let targetImg = null;
+    let bestDistance = Infinity;
+    stripEl.querySelectorAll("img[data-scene-index]").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!(r.width > 0) || !(r.height > 0)) return;
+      const outsideX = Math.max(0, r.left - centerX, centerX - r.right);
+      const outsideY = Math.max(0, r.top - centerY, centerY - r.bottom);
+      const distance = Math.hypot(outsideX, outsideY);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        targetImg = el;
+      }
+    });
+    if (!targetImg) return;
+
+    const runId = shortRunIdRef.current + 1;
+    shortRunIdRef.current = runId;
+    setShortVideo(null);
+    setShortProgress(0);
+    setShortShareUnsupported(false);
+    setShortState("generating");
+
+    try {
+      const sceneIndex = Number(targetImg.dataset.sceneIndex);
+      const slice =
+        slices.find((s) => Number(s.key) === sceneIndex) || slices[0] || null;
+      const srcUrl = slice?.src || targetImg.currentSrc || targetImg.src;
+
+      // CORS 安全なフル解像度画像を取得（失敗時は DOM 上の img をそのまま使う）
+      const loaded = srcUrl ? await loadCrossOriginImage(srcUrl) : null;
+      const sourceImage = loaded?.naturalWidth ? loaded : targetImg;
+      const naturalW = sourceImage.naturalWidth || 0;
+      const naturalH = sourceImage.naturalHeight || 0;
+      if (!naturalW || !naturalH) throw new Error("Image not loaded");
+
+      // 表示中の矩形から、画面中央が元画像上のどこに当たるかを逆算
+      const rect = targetImg.getBoundingClientRect();
+      const stageW = stageRect?.width || rect.width;
+      const stageH = stageRect?.height || rect.height;
+      if (!(rect.width > 0) || !(rect.height > 0) || !stageW || !stageH) {
+        throw new Error("Invalid stage metrics");
+      }
+      const fractionX = Math.min(1, Math.max(0, (centerX - rect.left) / rect.width));
+      const fractionY = Math.min(1, Math.max(0, (centerY - rect.top) / rect.height));
+      const centerPoint = { x: fractionX * naturalW, y: fractionY * naturalH };
+
+      // 画面（stageW × stageH）に見えている範囲を、そのまま 9:16 に切り出す。
+      // recordEmakiLoopVideo の zoom は「9:16 キャンバスへの cover フィット = 1.0」の
+      // 相対倍率なので、出力枠基準の倍率を直接渡すと二重掛けでズームインしすぎる。
+      const visibleW = stageW * (naturalW / rect.width);
+      const visibleH = stageH * (naturalH / rect.height);
+      const recordZoom = resolveShortVideoZoom({
+        naturalW,
+        naturalH,
+        visibleW,
+        visibleH,
+      });
+
+      const pageUrl =
+        typeof window !== "undefined" ? window.location.href : "";
+      const result = await recordEmakiLoopVideo({
+        image: sourceImage,
+        centerPoint,
+        zoom: recordZoom,
+        title: workTitle || "",
+        chapterTitle: sceneHeading || "",
+        pageUrl,
+        onProgress: (p) => {
+          if (shortRunIdRef.current === runId) setShortProgress(p);
+        },
+        autoDownload: false,
+      });
+      // 生成中に閉じられた／別リクエストが走った場合は破棄
+      if (shortRunIdRef.current !== runId) return;
+
+      const blob = result?.blob ?? result;
+      if (!blob) throw new Error("Empty video blob");
+      const mimeType = result?.mimeType || blob.type || "video/webm";
+      const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+      const nextVideo = {
+        blob,
+        filename: result?.filename || `emakimono-short-${Date.now()}.${ext}`,
+        mimeType,
+      };
+      setShortVideo(nextVideo);
+      setShortState("ready");
+      // ファイル直接共有が使えない環境（PCブラウザ・ローカルHTTP開発環境）では
+      // 完了と同時に保存し、トーストは「保存しました」の短文のみを表示する。
+      if (!canShareShortFile) downloadVideoFile(nextVideo);
+    } catch (err) {
+      if (shortRunIdRef.current !== runId) return;
+      console.error("[ZoomLayer] Short video generation failed:", err);
+      setShortProgress(0);
+      setShortState("error");
+    }
+  };
+
+  // トーストの閉じる: 生成中の場合は走行中の結果を無効化する
+  const handleDismissShortVideo = () => {
+    shortRunIdRef.current += 1;
+    setShortState("idle");
+    setShortProgress(0);
+    setShortVideo(null);
+    setShortShareUnsupported(false);
+  };
+
+  // 端末へ直接ダウンロード保存（User Activation 内で同期実行）
+  // 生成直後にも呼べるよう、対象 Blob を引数で受け取る純粋なヘルパーに分離する。
+  const downloadVideoFile = (video) => {
+    if (!video?.blob) return false;
+    const blobUrl = URL.createObjectURL(video.blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = video.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    return true;
+  };
+
+  const downloadShortVideo = () => downloadVideoFile(shortVideo);
+
+  // ネイティブ共有（navigator.share）: 非対応環境は保存＋明示的な案内へフォールバック
+  const handleShareShortVideo = async () => {
+    if (!shortVideo?.blob) return;
+    const file = new File([shortVideo.blob], shortVideo.filename, {
+      type: shortVideo.mimeType,
+    });
+    if (canShareShortFile) {
+      try {
+        await navigator.share({ files: [file], title: workTitle || "" });
+        setShortShareUnsupported(false);
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+        console.warn("[ZoomLayer] Short video share failed:", err);
+      }
+    }
+    // 動画ファイルの直接共有が使えない／失敗した場合は保存し、その旨をトーストで明示する
+    downloadShortVideo();
+    setShortShareUnsupported(true);
+  };
+
+  const handleSaveShortVideo = () => {
+    downloadShortVideo();
   };
 
   return (
@@ -373,7 +583,7 @@ const ZoomLayer = ({
                   alt=""
                   draggable={false}
                   loading={s.key === centerKey ? "eager" : "lazy"}
-                  fetchPriority={s.key === centerKey ? "high" : "low"}
+                  fetchpriority={s.key === centerKey ? "high" : "low"}
                   onError={() => {
                     if (process.env.NODE_ENV !== "production") {
                       console.warn("[ZoomLayer] ImageLoadError", { key: s.key, src: s.src });
@@ -479,7 +689,95 @@ const ZoomLayer = ({
         </div>
       )}
 
-      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / 共有） */}
+      {/* 縦画面ズーム: 上部中央のコンパクトなピルトースト（生成中 → 準備完了） */}
+      {isPortrait && shortState !== "idle" && (
+        <div
+          className="pointer-events-auto absolute left-1/2 top-14 z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
+          role="status"
+          aria-live="polite"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          {shortState === "generating" && (
+            <>
+              <span aria-hidden="true">🎬</span>
+              <span className="whitespace-nowrap text-white/90">
+                {zoomMessages.shortVideoGenerating || "Generating video"} {shortProgress}%
+              </span>
+            </>
+          )}
+          {shortState === "ready" && (
+            <>
+              <span aria-hidden="true">✅</span>
+              {shortSavedHintVisible ? (
+                // 縦1文字ずつ折り返されないよう、幅の下限を与えて2行以内に収める短文のみ表示
+                <span className="min-w-[9rem] max-w-[15rem] text-left text-[11px] font-medium leading-snug text-white/90">
+                  {zoomMessages.shortVideoSaved ||
+                    "Video saved to your device"}
+                </span>
+              ) : (
+                <span className="whitespace-nowrap">
+                  {zoomMessages.shortVideoReady || "Ready!"}
+                </span>
+              )}
+              {!shortSavedHintVisible && canShareShortFile && (
+                <button
+                  type="button"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-bold leading-none text-white transition-transform duration-150 active:scale-95"
+                  onClick={handleShareShortVideo}
+                >
+                  <span aria-hidden="true">📤</span>
+                  <span className="whitespace-nowrap">
+                    {zoomMessages.shortVideoShare || "Share"}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-bold leading-none text-white transition-transform duration-150 active:scale-95"
+                onClick={handleSaveShortVideo}
+                aria-label={zoomMessages.shortVideoSave || "Save"}
+                title={zoomMessages.shortVideoSave || "Save"}
+              >
+                <span aria-hidden="true">⬇️</span>
+                {!shortSavedHintVisible && (
+                  <span className="whitespace-nowrap">
+                    {zoomMessages.shortVideoSave || "Save"}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border-none bg-transparent p-0 text-[13px] leading-none text-white/80"
+                onClick={handleDismissShortVideo}
+                aria-label={zoomMessages.shortVideoClose || "Close"}
+                title={zoomMessages.shortVideoClose || "Close"}
+              >
+                ×
+              </button>
+            </>
+          )}
+          {shortState === "error" && (
+            <>
+              <span className="whitespace-nowrap text-white/90">
+                {zoomMessages.shortVideoError || "Video generation failed"}
+              </span>
+              <button
+                type="button"
+                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border-none bg-transparent p-0 text-[13px] leading-none text-white/80"
+                onClick={handleDismissShortVideo}
+                aria-label={zoomMessages.shortVideoClose || "Close"}
+                title={zoomMessages.shortVideoClose || "Close"}
+              >
+                ×
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有） */}
       {isPortrait && !isCleanMode && (
         <div
           className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto"
@@ -518,6 +816,23 @@ const ZoomLayer = ({
               </span>
             </button>
           )}
+          {/* ワンタップ9:16ショート生成（ポラロイドを挟まないパターンA導線） */}
+          <button
+            type="button"
+            className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
+            onClick={handleGenerateShortVideo}
+            disabled={shortState === "generating"}
+            aria-label={zoomMessages.shortVideo || "Short"}
+            title={zoomMessages.shortVideo || "Short"}
+          >
+            <FontAwesomeIcon
+              icon={faVideo}
+              className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            />
+            <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+              {zoomMessages.shortVideo || "Short"}
+            </span>
+          </button>
           <button
             type="button"
             className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"

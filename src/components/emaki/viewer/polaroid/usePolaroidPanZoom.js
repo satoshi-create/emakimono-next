@@ -6,7 +6,6 @@ import {
   ZOOM_MIN,
   ZOOM_MAX,
   ZOOM_DEFAULT,
-  coverScaleFor,
 } from "./polaroidCanvasRenderer";
 
 // =============================================================================
@@ -35,15 +34,36 @@ function panoramaNudgeX(prevImg, nextImg, coverScale, zoom) {
   return (prevW - nextW) / 2;
 }
 
-function computeMaxPanLimits(img, z, prevImg, nextImg) {
+/**
+ * 写真枠の論理寸法（pan の座標空間）。
+ * 通常のポラロイド枠は PHOTO_DW × PHOTO_DH 固定だが、9:16 ショート枠は
+ * 実測した枠高さを PHOTO_DW 基準の論理高さへ換算し、上下に余白を残さない。
+ */
+function resolveFrameLogical(frameW, frameH, layoutMode) {
+  if (layoutMode === "short" && frameW > 0 && frameH > 0) {
+    return { w: PHOTO_DW, h: (frameH * PHOTO_DW) / frameW };
+  }
+  return { w: PHOTO_DW, h: PHOTO_DH };
+}
+
+/** 枠の幅・高さの両方を隙間なく覆う最小スケール（通常枠では従来の coverScaleFor と同値） */
+function resolveCoverScale(img, frameLogical) {
+  if (!img?.naturalWidth || !img?.naturalHeight) return 1;
+  return Math.max(
+    frameLogical.w / img.naturalWidth,
+    frameLogical.h / img.naturalHeight
+  );
+}
+
+function computeMaxPanLimits(img, z, prevImg, nextImg, frameLogical) {
   if (!img?.naturalWidth) return { x: 0, y: 0 };
-  const cs = coverScaleFor(img, PHOTO_DW, PHOTO_DH);
-  const baseX = maxPanForAxis(img.naturalWidth, PHOTO_DW, cs, z);
+  const cs = resolveCoverScale(img, frameLogical);
+  const baseX = maxPanForAxis(img.naturalWidth, frameLogical.w, cs, z);
   const prevW = prevImg?.naturalWidth ? prevImg.naturalWidth * cs * z : 0;
   const nextW = nextImg?.naturalWidth ? nextImg.naturalWidth * cs * z : 0;
   return {
     x: baseX + (prevW + nextW) / 2,
-    y: maxPanForAxis(img.naturalHeight, PHOTO_DH, cs, z),
+    y: maxPanForAxis(img.naturalHeight, frameLogical.h, cs, z),
   };
 }
 
@@ -58,16 +78,16 @@ function clientFocalToLogical(frameEl, clientX, clientY, frameW) {
   };
 }
 
-function resolvePanAfterZoom(prevZ, nextZ, pan, focal, loadedImages) {
+function resolvePanAfterZoom(prevZ, nextZ, pan, focal, loadedImages, frameLogical) {
   const { prev, current, next } = loadedImages;
   if (!current?.naturalWidth || prevZ <= 0 || Math.abs(nextZ - prevZ) < 1e-9) return pan;
-  const cs = coverScaleFor(current, PHOTO_DW, PHOTO_DH);
+  const cs = resolveCoverScale(current, frameLogical);
   const nudge0 = panoramaNudgeX(prev, next, cs, prevZ);
   const nudge1 = panoramaNudgeX(prev, next, cs, nextZ);
   const ratio = nextZ / prevZ;
   const effX = (pan.x + nudge0) * ratio + focal.x * (1 - ratio);
   const effY = pan.y * ratio + focal.y * (1 - ratio);
-  const limits = computeMaxPanLimits(current, nextZ, prev, next);
+  const limits = computeMaxPanLimits(current, nextZ, prev, next, frameLogical);
   return {
     x: clamp(effX - nudge1, -limits.x, limits.x),
     y: clamp(effY, -limits.y, limits.y),
@@ -95,6 +115,8 @@ export function usePolaroidPanZoom({
   initialZoom,
   initialPan,
   workTitleEn,
+  /** "polaroid" | "senmen" | "short" — short は 9:16 縦長枠の高さ基準でカバーさせる */
+  layoutMode = "polaroid",
   /** 写真枠が DOM に載った後（PolaroidModal の mounted 等） */
   frameDomReady = true,
 }) {
@@ -109,6 +131,7 @@ export function usePolaroidPanZoom({
   const [imgSize, setImgSize] = useState(null);
   const [panoramaSlots, setPanoramaSlots] = useState({ prev: null, current: null, next: null });
   const [frameW, setFrameW] = useState(PHOTO_DW);
+  const [frameH, setFrameH] = useState(0);
   const [dragging, setDragging] = useState(false);
 
   // ---------------------------------------------------------------------------
@@ -120,6 +143,7 @@ export function usePolaroidPanZoom({
   const loadedImagesRef = useRef({ prev: null, current: null, next: null });
   const loadIdRef = useRef(0);
   const frameRef = useRef(null);
+  const frameLogicalRef = useRef({ w: PHOTO_DW, h: PHOTO_DH });
   const zoomRef = useRef(zoom);
   const panRef = useRef(pan);
   const lastWheelStampRef = useRef(null);
@@ -159,20 +183,23 @@ export function usePolaroidPanZoom({
     if (!img?.naturalWidth) {
       setCoverScale(1);
       setMaxPan({ x: 0, y: 0 });
-      return;
+      return { x: 0, y: 0 };
     }
-    const cs = coverScaleFor(img, PHOTO_DW, PHOTO_DH);
+    // ショート(9:16)時は枠高さ基準の論理寸法でカバースケール・可動域を算出する
+    const frameLogical = frameLogicalRef.current;
+    const cs = resolveCoverScale(img, frameLogical);
     setCoverScale(cs);
-    const baseX = maxPanForAxis(img.naturalWidth, PHOTO_DW, cs, z);
+    const baseX = maxPanForAxis(img.naturalWidth, frameLogical.w, cs, z);
     const prevW = prevImg?.naturalWidth ? prevImg.naturalWidth * cs * z : 0;
     const nextW = nextImg?.naturalWidth ? nextImg.naturalWidth * cs * z : 0;
 
     const nextMax = {
       x: baseX + (prevW + nextW) / 2,
-      y: maxPanForAxis(img.naturalHeight, PHOTO_DH, cs, z),
+      y: maxPanForAxis(img.naturalHeight, frameLogical.h, cs, z),
     };
     logDebug("UpdatePanLimits", { zoom: z, nextMaxPan: nextMax });
     setMaxPan(nextMax);
+    return nextMax;
   }, []);
 
  
@@ -283,6 +310,10 @@ export function usePolaroidPanZoom({
     const el = frameRef.current;
     const measure = () => {
       const nextW = el.clientWidth || PHOTO_DW;
+      const nextH = el.clientHeight || 0;
+      // pan / coverScale の論理空間を実測寸法へ同期（short は高さ基準で隙間なくカバー）
+      frameLogicalRef.current = resolveFrameLogical(nextW, nextH, layoutMode);
+      setFrameH((prev) => (Math.abs(prev - nextH) < 1 ? prev : nextH));
       setFrameW((prev) => {
         if (Math.abs(prev - nextW) < 1) return prev; // 1px未満の変動は無視して再レンダリングを遮断
         logDebug("FrameMeasure", { clientWidth: el.clientWidth, prevW: prev, nextW });
@@ -293,7 +324,7 @@ export function usePolaroidPanZoom({
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     ro?.observe(el);
     return () => ro?.disconnect();
-  }, [isOpen, frameDomReady]);
+  }, [isOpen, frameDomReady, layoutMode]);
 
   // zoom / pan を同期適用（setZoom updater 内の副作用を避ける）
   const applyZoomWithPan = useCallback((nextZ, focal) => {
@@ -306,7 +337,8 @@ export function usePolaroidPanZoom({
       clampedZ,
       panRef.current,
       focal,
-      loadedImagesRef.current
+      loadedImagesRef.current,
+      frameLogicalRef.current
     );
     zoomRef.current = clampedZ;
     panRef.current = nextPan;
@@ -366,9 +398,20 @@ export function usePolaroidPanZoom({
     const { prev, current, next } = loadedImagesRef.current;
     if (current?.naturalWidth) {
       logDebug("Effect:ZoomChanged -> updatePanLimits", { zoom });
-      updatePanLimits(current, zoom, prev, next);
+      const nextMax = updatePanLimits(current, zoom, prev, next);
+      // レイアウト切替・枠リサイズで可動域が縮んだ際に画像端の余白が出ないよう pan を再クランプ
+      if (nextMax) {
+        setPan((prevPan) => {
+          const nx = clamp(prevPan.x, -nextMax.x, nextMax.x);
+          const ny = clamp(prevPan.y, -nextMax.y, nextMax.y);
+          if (Math.abs(nx - prevPan.x) < 0.5 && Math.abs(ny - prevPan.y) < 0.5) {
+            return prevPan;
+          }
+          return { x: nx, y: ny };
+        });
+      }
     }
-  }, [zoom, updatePanLimits]);
+  }, [zoom, frameW, frameH, layoutMode, updatePanLimits]);
 
 
   // ---------------------------------------------------------------------------

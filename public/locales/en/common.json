@@ -981,6 +981,7 @@
     "close": "Close",
     "modePolaroid": "📷 Polaroid",
     "modeSenmen": "🪭 Fan Art (Senmen)",
+    "modeShort": "🎬 Short (9:16)",
     "themeSelectorAria": "Theme selector",
     "themeLabel": "{{name}} theme",
     "themes": {
@@ -1029,6 +1030,9 @@
       "pinToBoard": "📌 Pin to Public Board",
       "saveMedia": "Save Image / Video",
       "shareSns": "Share to SNS",
+      "saveShortVideo": "🎬 Save Short Video (5s)",
+      "shareShortSns": "Share to SNS (9:16)",
+      "recordingShortVideo": "🎬 Rendering... ({{progress}}%)",
       "boardTypeAria": "Target board type",
       "publicBoard": "🌐 Public",
       "personalBoard": "🔒 Personal",

@@ -69,6 +69,14 @@
     "captureShort": "切り出し",
     "likeShort": "いいね",
     "shareShort": "共有",
-    "resetScale": "等倍"
+    "resetScale": "等倍",
+    "shortVideo": "ショート",
+    "shortVideoGenerating": "動画生成中",
+    "shortVideoReady": "準備完了！",
+    "shortVideoShare": "シェア",
+    "shortVideoSave": "保存",
+    "shortVideoClose": "閉じる",
+    "shortVideoError": "動画の生成に失敗しました",
+    "shortVideoSaved": "動画を保存しました（スマホHTTPS環境では直接SNS共有が可能）"
   }
 }

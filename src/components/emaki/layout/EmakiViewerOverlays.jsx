@@ -43,6 +43,7 @@ export function EmakiViewerOverlays({
   polaroidSceneIndex,
   polaroidInitialZoom,
   polaroidInitialPan,
+  polaroidInitialLayout = "polaroid",
   polaroidModalKey,
   handleClosePolaroidModal,
   canShowQuizChrome,
@@ -89,6 +90,7 @@ export function EmakiViewerOverlays({
           initialIndex={polaroidSceneIndex}
           initialZoom={polaroidInitialZoom}
           initialPan={polaroidInitialPan}
+          initialLayout={polaroidInitialLayout}
           isOpen={isPolaroidModalOpen}
           key={polaroidModalKey}
           onClose={handleClosePolaroidModal}

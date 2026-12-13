@@ -59,6 +59,7 @@ export function PolaroidModal({
   initialIndex = 0,
   initialZoom,
   initialPan,
+  initialLayout = "polaroid",
   emakiTitle,
   titleen,
   titleEn,
@@ -69,7 +70,11 @@ export function PolaroidModal({
   // 1. ローカルUIステート & ルーター情報
   // ---------------------------------------------------------------------------
   const [currentTheme, setCurrentTheme] = useState("white"); // ポラロイド台紙テーマ（白、和紙、墨、雅）
-  const [layoutMode, setLayoutMode] = useState("polaroid"); // レイアウト形状（polaroid | senmen）
+  // レイアウト形状（polaroid | senmen）
+  // ズームからの切り出しは常に "polaroid"。旧 "short" 指定が渡されてもポラロイドへ正規化する
+  const [layoutMode, setLayoutMode] = useState(
+    initialLayout === "senmen" ? "senmen" : "polaroid"
+  );
   const [message, setMessage] = useState("");                // 手書き風キャプションメッセージ
   const [isMobileDevice, setIsMobileDevice] = useState(false); // モバイル端末判定（ネイティブ共有用）
 
@@ -148,6 +153,7 @@ export function PolaroidModal({
     initialZoom,
     initialPan,
     workTitleEn: resolvedWorkTitleEn,
+    layoutMode,
     frameDomReady,
   });
 
@@ -271,6 +277,12 @@ export function PolaroidModal({
         }
       : undefined;
 
+  // 上部タブの表示順（ポラロイド → 扇面）
+  const layoutTabs = [
+    { id: "polaroid", label: t("polaroid.modePolaroid") },
+    { id: "senmen", label: t("polaroid.modeSenmen") },
+  ];
+
   // ---------------------------------------------------------------------------
   // 7. モーダル本体の JSX 構造
   // ---------------------------------------------------------------------------
@@ -378,84 +390,51 @@ export function PolaroidModal({
                 gap: "3px",
               }}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={layoutMode === "polaroid"}
-                onClick={() => {
-                  if (layoutMode !== "polaroid") {
-                    setLayoutMode("polaroid");
-                  }
-                }}
-                style={{
-                  padding: "4px 14px",
-                  borderRadius: 2,
-                  fontSize: "11px",
-                  fontWeight: "600",
-                  border: "none",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
-                  background:
-                    layoutMode === "polaroid"
-                      ? currentTheme === "sumi"
-                        ? "#cfa554"
-                        : "#ffffff"
-                      : "transparent",
-                  color:
-                    layoutMode === "polaroid"
-                      ? "#1f2937"
-                      : currentTheme === "sumi"
-                        ? "rgba(247, 241, 230, 0.75)"
-                        : "#4b5563",
-                  boxShadow:
-                    layoutMode === "polaroid"
-                      ? "0 1px 3px rgba(0, 0, 0, 0.16)"
-                      : "none",
-                }}
-              >
-                {t("polaroid.modePolaroid")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={layoutMode === "senmen"}
-                onClick={() => {
-                  if (layoutMode !== "senmen") {
-                    setLayoutMode("senmen");
-                  }
-                }}
-                style={{
-                  padding: "4px 14px",
-                  borderRadius: 2,
-                  fontSize: "11px",
-                  fontWeight: "600",
-                  border: "none",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
-                  background:
-                    layoutMode === "senmen"
-                      ? currentTheme === "sumi"
-                        ? "#cfa554"
-                        : "#ffffff"
-                      : "transparent",
-                  color:
-                    layoutMode === "senmen"
-                      ? "#1f2937"
-                      : currentTheme === "sumi"
-                        ? "rgba(247, 241, 230, 0.75)"
-                        : "#4b5563",
-                  boxShadow:
-                    layoutMode === "senmen"
-                      ? "0 1px 3px rgba(0, 0, 0, 0.16)"
-                      : "none",
-                }}
-              >
-                {t("polaroid.modeSenmen")}
-              </button>
+              {/* タブは「ショート(9:16) → ポラロイド → 扇面」の順に表示 */}
+              {layoutTabs.map((tab) => {
+                const isActive = layoutMode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      if (layoutMode !== tab.id) {
+                        setLayoutMode(tab.id);
+                      }
+                    }}
+                    style={{
+                      padding: "4px 14px",
+                      borderRadius: 2,
+                      fontSize: "11px",
+                      fontWeight: "600",
+                      border: "none",
+                      cursor: "pointer",
+                      transition: "all 0.15s ease",
+                      background: isActive
+                        ? currentTheme === "sumi"
+                          ? "#cfa554"
+                          : "#ffffff"
+                        : "transparent",
+                      color: isActive
+                        ? "#1f2937"
+                        : currentTheme === "sumi"
+                          ? "rgba(247, 241, 230, 0.75)"
+                          : "#4b5563",
+                      boxShadow: isActive
+                        ? "0 1px 3px rgba(0, 0, 0, 0.16)"
+                        : "none",
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* --- C. 和紙・墨・雅などのテーマセレクタ（ポラロイド・扇面共通で4色切替） --- */}
+          {/* --- C. 和紙・墨・雅などのテーマセレクタ --- */}
           <div className={styles.themeSelector} role="radiogroup" aria-label={t("polaroid.themeSelectorAria")}>
             {Object.values(THEMES).map((th) => (
               <button

@@ -489,6 +489,7 @@ export default function useEmakiViewerOrchestrator({
     polaroidSceneIndex,
     polaroidInitialZoom,
     polaroidInitialPan,
+    polaroidInitialLayout,
     polaroidModalKey,
   } = useEmakiZoomBridge({
     data,
@@ -710,6 +711,7 @@ export default function useEmakiViewerOrchestrator({
       polaroidSceneIndex,
       polaroidInitialZoom,
       polaroidInitialPan,
+      polaroidInitialLayout,
       polaroidModalKey,
       handleClosePolaroidModal,
       canShowQuizChrome,

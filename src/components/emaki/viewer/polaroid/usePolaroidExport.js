@@ -431,7 +431,7 @@ export function usePolaroidExport({
       const qrElement = document.querySelector("#polaroid-qr-code canvas") || null;
       const logoElement = document.querySelector("#polaroid-logo-img") || null;
 
-      const videoBlob = await recordEmakiLoopVideo({
+      const videoResult = await recordEmakiLoopVideo({
         image: img,
         centerPoint,
         zoom,
@@ -443,10 +443,13 @@ export function usePolaroidExport({
         logoImage: logoElement,
         onProgress: (p) => setRecordingProgress(p),
       });
+      const videoBlob = videoResult?.blob ?? videoResult;
       const ext = videoBlob.type.includes("mp4") ? "mp4" : "webm";
-      const videoFile = new File([videoBlob], `emakimono-short-${Date.now()}.${ext}`, {
-        type: videoBlob.type,
-      });
+      const videoFile = new File(
+        [videoBlob],
+        videoResult?.filename || `emakimono-short-${Date.now()}.${ext}`,
+        { type: videoBlob.type }
+      );
       let sharedViaApi = false;
 
       if (canShareFiles && navigator.canShare && navigator.canShare({ files: [videoFile] })) {

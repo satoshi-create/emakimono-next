@@ -981,6 +981,7 @@
     "close": "閉じる",
     "modePolaroid": "📷 ポラロイド",
     "modeSenmen": "🪭 扇面",
+    "modeShort": "🎬 ショート (9:16)",
     "themeSelectorAria": "テーマ選択",
     "themeLabel": "{{name}}テーマ",
     "themes": {
@@ -1029,6 +1030,9 @@
       "pinToBoard": "📌 みんなのボードに貼る",
       "saveMedia": "画像・動画保存",
       "shareSns": "SNS共有",
+      "saveShortVideo": "🎬 ショート動画を保存 (5秒)",
+      "shareShortSns": "SNS共有 (9:16)",
+      "recordingShortVideo": "🎬 生成中... ({{progress}}%)",
       "boardTypeAria": "保存先ボード切替",
       "publicBoard": "🌐 公開",
       "personalBoard": "🔒 個人",
