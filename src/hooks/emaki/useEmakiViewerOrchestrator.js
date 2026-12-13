@@ -15,6 +15,7 @@ import {
 import { AppContext } from "@/context/AppContext";
 import { assignUniqueIndex } from "@/utils/emakiItemIndexer";
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
+import { getChapterFieldRaw } from "@/utils/emakiChapterText";
 import useEmakiAutoPlay from "@/hooks/emaki/useEmakiAutoPlay";
 import useEmakiPalmDrag from "@/hooks/emaki/useEmakiPalmDrag";
 import useEmakiZoomPan from "@/hooks/emaki/useEmakiZoomPan";
@@ -35,8 +36,9 @@ import useEmakiViewerLifecycle, {
 import { useEmakiPrompts } from "@/hooks/emaki/useEmakiPrompts";
 import { isByobuScroll, isSpotGuideScroll } from "@/utils/isByobuScroll";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
+import { buildShareUrl } from "@/utils/buildShareUrl";
 import { resolveViewerLayoutMode } from "@/theme/colorMode";
-import { useCallback, useContext, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 
@@ -347,6 +349,8 @@ export default function useEmakiViewerOrchestrator({
     zoomOut,
     toggleZoom: originalToggleZoom,
     applyPan,
+    isZoomPlaying,
+    toggleZoomPlay,
     handlers: zoomHandlers,
   } = useEmakiZoomPan({
     onOpen: () => handleZoomOpenWithTrack("unknown"),
@@ -354,6 +358,7 @@ export default function useEmakiViewerOrchestrator({
     containerRef: entryContainerRef,
     requestZoomRef: enterZoomRef,
     orientation,
+    isLtr,
     maxScale:
       typeof data?.maxScale === "number"
         ? data.maxScale
@@ -511,6 +516,127 @@ export default function useEmakiViewerOrchestrator({
   const isByobu = isByobuScroll(data);
   const isSpotGuide = isSpotGuideScroll(data);
 
+  // 縦画面ズーム中: 右端の「解説」アイコンから解説シートを開くための通知
+  // （シートの開閉状態は SceneCommentaryBar 内の shell が保持するためイベント経由）
+  const handleOpenCommentaryFromZoom = useCallback(() => {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(new CustomEvent("emaki:commentary-open"));
+  }, []);
+
+  // コメンタリーバー（SceneCommentaryBar）の開閉状態を購読する。
+  // 縦画面ズームの下部キャプションで段タイトルを重複表示しないためのフラグ
+  // （シートの開閉 state は SceneCommentaryBar 内の shell が保持するためイベント経由）。
+  const [isCommentaryExpanded, setIsCommentaryExpanded] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const handleCommentaryState = (e) => {
+      setIsCommentaryExpanded(Boolean(e?.detail?.open));
+    };
+    window.addEventListener("emaki:commentary-state", handleCommentaryState);
+    return () =>
+      window.removeEventListener("emaki:commentary-state", handleCommentaryState);
+  }, []);
+
+  // 縦画面ズーム右端バー: コメンタリーバー（useEmakiSceneCommentary）と同一の
+  // シーン単位 index（navIndex 以下の最後の詞書 linkId）と章名を共有する。
+  const zoomSceneMeta = useMemo(() => {
+    const emakis = data?.emakis;
+    const fallbackChapter =
+      emakis?.[liveSceneIndex]?.chapter ?? emakis?.[liveSceneIndex]?.title ?? "";
+    if (!Array.isArray(emakis)) {
+      return { likeIndex: liveSceneIndex, chapter: fallbackChapter };
+    }
+    const ekotobas = emakis.filter((item) => item.cat === "ekotoba");
+    if (!ekotobas.length) {
+      return { likeIndex: liveSceneIndex, chapter: fallbackChapter };
+    }
+    let active = ekotobas[0];
+    ekotobas.forEach((item) => {
+      if (item.linkId <= liveSceneIndex) active = item;
+    });
+    return {
+      likeIndex: active.linkId,
+      chapter: active.chapter || fallbackChapter,
+    };
+  }, [data?.emakis, liveSceneIndex]);
+
+  // 縦画面ズーム下部キャプション用: ロケール別の段タイトル（章見出し）。
+  // emakis[n] の chapter は "1" 等の番号のみのことがあるため、
+  // chapters[] のローカライズ済み見出しを優先し、数値のみは空文字に落とす。
+  const zoomSceneHeading = useMemo(() => {
+    const item = data?.emakis?.[liveSceneIndex];
+    if (!item) return "";
+    const chapterVal = String(item.chapter ?? "").trim();
+    const chapterEntry =
+      Array.isArray(data?.chapters) && chapterVal
+        ? data.chapters.find(
+            (c) => String(c?.chapter ?? "").trim() === chapterVal
+          )
+        : null;
+    const candidates =
+      locale === "ja"
+        ? [
+            chapterEntry?.title,
+            getChapterFieldRaw(
+              data?.titleen,
+              data?.title,
+              chapterVal,
+              "title",
+              "",
+              item.genji_chapter
+            ),
+            item.chapterTitle,
+            item.title,
+            item.chapter,
+          ]
+        : [
+            chapterEntry?.[`title_${locale}`],
+            getChapterFieldRaw(
+              data?.titleen,
+              data?.title,
+              chapterVal,
+              locale === "zh-Hans" ? "title_zh" : `title_${locale}`,
+              "",
+              item.genji_chapter
+            ),
+            getChapterFieldRaw(
+              data?.titleen,
+              data?.title,
+              chapterVal,
+              "titleen",
+              "",
+              item.genji_chapter
+            ),
+            chapterEntry?.titleen,
+            chapterEntry?.title_en,
+            chapterEntry?.title,
+            item[`chapter_${locale}`],
+            item.chapteren,
+            item.chapterTitleen,
+            item.titleen,
+            item.title,
+            item.chapter,
+          ];
+    const raw = candidates.find(
+      (v) => typeof v === "string" && v.trim() !== ""
+    );
+    const text = String(raw ?? "").trim();
+    // 「1」「2」等の数値のみは段タイトルとして採用しない
+    return /^\d+$/.test(text) ? "" : text;
+  }, [data?.emakis, data?.chapters, liveSceneIndex, locale]);
+
+  const zoomSceneShareTitle = zoomSceneMeta.chapter
+    ? `${shareTitle} — ${zoomSceneMeta.chapter}`
+    : shareTitle;
+
+  const zoomSceneShareUrl = buildShareUrl({
+    locale,
+    asPath,
+    locales,
+    defaultLocale,
+    navIndex: liveSceneIndex,
+  });
+
   return {
     refs: {
       articleRef,
@@ -646,6 +772,17 @@ export default function useEmakiViewerOrchestrator({
       onSelectSpot,
       selectedSpotId,
       isLtr,
+      orientation,
+      isZoomPlaying,
+      onToggleZoomPlay: toggleZoomPlay,
+      onOpenCommentary: handleOpenCommentaryFromZoom,
+      workTitle: emakiDisplayTitle(data, locale),
+      sceneHeading: zoomSceneHeading,
+      isCommentaryExpanded,
+      sceneLikeIndex: zoomSceneMeta.likeIndex,
+      sceneLikeChapter: zoomSceneMeta.chapter,
+      sceneShareTitle: zoomSceneShareTitle,
+      sceneShareUrl: zoomSceneShareUrl,
     },
     commentaryBarProps: {
       data,

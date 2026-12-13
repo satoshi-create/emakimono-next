@@ -29,6 +29,9 @@ export function SceneCommentaryBarHeaderView({
   sectionPageLabel = null,
   showHubLinks = true,
   showShare = true,
+  // スマホ縦画面ズーム中は右端の縦積みバーへ Like / Share を移すため、
+  // コメンタリーバー側のヘッダーからは非表示にする（他条件では従来表示）。
+  hideSceneActions = false,
   showCloseButton = false,
   onClose = null,
   titleLineClassName = "",
@@ -106,7 +109,7 @@ export function SceneCommentaryBarHeaderView({
             {sectionPageLabel}
           </span>
         ) : null}
-        {(byobu.isByobuSpotMode
+        {!hideSceneActions && (byobu.isByobuSpotMode
           ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
           : emaki.current != null) ? (
           <SceneLikeButton
@@ -125,7 +128,7 @@ export function SceneCommentaryBarHeaderView({
             variant="bar"
           />
         ) : null}
-        {showShare ? (
+        {showShare && !hideSceneActions ? (
           <ShareButtons
             variant="share"
             navIndex={

@@ -35,6 +35,8 @@ const MIN_SCALE_EPSILON = 0.001;
 // （等倍で始まるピンチアウト開始直後に誤って即復帰しないためのガード）
 const PINCH_PEAK_EPSILON = 0.05;
 const PROGRAMMATIC_TRANSITION_MS = 550;
+// ズーム中 自動パン再生の基準速度（等倍時 px/秒）。倍率で除算して体感速度を一定に保つ
+const ZOOM_AUTOPLAY_BASE_SPEED = 42;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const isFiniteNumber = (value) =>
@@ -53,9 +55,13 @@ export default function useEmakiZoomPan({
   isPaused = false,
   /** AppContext の向き。"portrait" | "landscape" | "" */
   orientation = "",
+  /** 絵巻の読み方向。LTR は自動パンで panX を減少、RTL は増加させる */
+  isLtr = false,
 } = {}) {
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
+  const isLtrRef = useRef(isLtr);
+  isLtrRef.current = isLtr;
   // 作品特性に応じたズーム上限（未指定 = 600%、屏風 = 800%）。不正値は既定へ戻す。
   const maxScale = isFiniteNumber(maxScaleProp)
     ? clamp(maxScaleProp, FALLBACK_MIN_SCALE, HARD_MAX_SCALE)
@@ -202,6 +208,68 @@ export default function useEmakiZoomPan({
     []
   );
 
+  // --- ズーム中 自動パン再生 -----------------------------------------------
+  // SNSショート風の「流し見」用に、可動域の終端まで横方向へ滑らかにパンする。
+  // 速度は現在倍率で除算し、拡大しても体感速度が一定になるよう補正する。
+  const [isZoomPlaying, setIsZoomPlaying] = useState(false);
+  const isZoomPlayingRef = useRef(false);
+  const zoomPlayRafRef = useRef(0);
+  const zoomPlayLastTsRef = useRef(0);
+
+  const stopZoomPlay = useCallback(() => {
+    isZoomPlayingRef.current = false;
+    setIsZoomPlaying(false);
+    zoomPlayLastTsRef.current = 0;
+    if (zoomPlayRafRef.current) {
+      cancelAnimationFrame(zoomPlayRafRef.current);
+      zoomPlayRafRef.current = 0;
+    }
+  }, []);
+
+  const startZoomPlay = useCallback(() => {
+    if (isZoomPlayingRef.current || !isZoomedRef.current) return;
+    isZoomPlayingRef.current = true;
+    setIsZoomPlaying(true);
+    zoomPlayLastTsRef.current = 0;
+
+    const loop = (ts) => {
+      if (!isZoomPlayingRef.current) return;
+      const last = zoomPlayLastTsRef.current || ts;
+      zoomPlayLastTsRef.current = ts;
+      // タブ復帰などで dt が跳ねても 1 フレーム相当に丸める
+      const dt = Math.min(Math.max(ts - last, 0), 64) / 1000;
+      const currentScale =
+        isFiniteNumber(scaleRef.current) && scaleRef.current > 0
+          ? scaleRef.current
+          : 1;
+      // LTR: 左方向（panX 減少） / RTL: 右方向（panX 増加）
+      const dir = isLtrRef.current ? -1 : 1;
+      const targetX =
+        panRef.current.x +
+        dir * (ZOOM_AUTOPLAY_BASE_SPEED / currentScale) * dt;
+      const [x, y] = clampPan(targetX, panRef.current.y, scaleRef.current);
+      panRef.current = { x, y };
+      setPanX(x);
+      setPanY(y);
+      // 可動域の終端に到達（要求値と実値がズレた）ら自動停止
+      if (Math.abs(x - targetX) > 0.5) {
+        stopZoomPlay();
+        return;
+      }
+      zoomPlayRafRef.current = requestAnimationFrame(loop);
+    };
+
+    zoomPlayRafRef.current = requestAnimationFrame(loop);
+  }, [clampPan, stopZoomPlay]);
+
+  const toggleZoomPlay = useCallback(() => {
+    if (isZoomPlayingRef.current) {
+      stopZoomPlay();
+      return;
+    }
+    startZoomPlay();
+  }, [startZoomPlay, stopZoomPlay]);
+
   // --- Android Chrome ラスタ固着対策 -------------------------------------------
   // 拡大時にコンポジタが等倍テクスチャを保持したまま GPU で引き伸ばす現象
   // （ラスタ固着）への対策。操作セッション中だけ will-change: transform を strip へ
@@ -322,6 +390,7 @@ export default function useEmakiZoomPan({
     () => () => {
       cancelAnimationFrame(rasterStagingRafRef.current);
       cancelAnimationFrame(rasterRestoreRafRef.current);
+      cancelAnimationFrame(zoomPlayRafRef.current);
       if (wheelSettleTimerRef.current) clearTimeout(wheelSettleTimerRef.current);
       if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
     },
@@ -433,6 +502,7 @@ export default function useEmakiZoomPan({
   );
 
   const resetZoom = useCallback(() => {
+    stopZoomPlay();
     isZoomedRef.current = false;
     setIsZoomed(false);
     scaleRef.current = DEFAULT_SCALE;
@@ -457,7 +527,7 @@ export default function useEmakiZoomPan({
     flushRasterNudge();
     if (stripRef.current) stripRef.current.style.willChange = "";
     endProgrammaticTransition();
-  }, [endProgrammaticTransition, flushRasterNudge]);
+  }, [endProgrammaticTransition, flushRasterNudge, stopZoomPlay]);
 
   // focusX / focusY（clientX / clientY）を渡すと、その点を基準に拡大を開始する。
   // initialPanX: article の表示中心とオーバーレイ strip 中心が指す内容の差分（P1）。
@@ -593,7 +663,7 @@ export default function useEmakiZoomPan({
       if (isCommentaryBarTarget(event.target)) return;
       // ポラロイドモーダル等の外部ダイアログ内操作のみを除外（自前の ZoomLayer は除外しない）
       const dialogEl = event.target.closest?.('[role="dialog"], [aria-modal="true"]');
-      if (dialogEl && !zoomRef.current?.contains(dialogEl) && !event.target.closest?.(".ZoomLayer_layer__5nAV7")) {
+      if (dialogEl && !zoomRef.current?.contains(dialogEl) && !event.target.closest?.('[data-zoom-layer="true"]')) {
         return;
       }
 
@@ -609,6 +679,8 @@ export default function useEmakiZoomPan({
       }
 
       if (!event.deltaY) return;
+      // ユーザーの明示操作が入ったら自動パン再生は止める
+      stopZoomPlay();
       // Firefox 等の deltaMode（1: line, 2: page）を px 相当へ正規化
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
       const delta = event.deltaY * unit;
@@ -655,6 +727,8 @@ export default function useEmakiZoomPan({
       if (event.target.closest?.("button, a, [role='button']")) return;
       const touches = event.touches;
       const t = touchRef.current;
+      // 指の操作開始で自動パン再生は止める
+      stopZoomPlay();
       if (touches.length >= 2) {
         endProgrammaticTransition();
         const [a, b] = [touches[0], touches[1]];
@@ -869,7 +943,7 @@ export default function useEmakiZoomPan({
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getMinScale, resetZoom, maxScale, beginRasterSession, endRasterSession]);
+  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getMinScale, resetZoom, maxScale, beginRasterSession, endRasterSession, stopZoomPlay]);
 
   const onPointerDown = useCallback(
     (event) => {
@@ -877,6 +951,8 @@ export default function useEmakiZoomPan({
       if (isCommentaryBarTarget(event.target)) return;
       // コントロールUI（ボタン）上の押下時はドラッグを開始せず、通常のclickを通す
       if (event.target.closest?.("button, a, [role='button']")) return;
+      // ドラッグ開始で自動パン再生は止める
+      stopZoomPlay();
 
       // タッチはネイティブの onTouch*（パン/ピンチ）で処理するため pointer では扱わない
       if (event.pointerType === "touch") return;
@@ -912,7 +988,7 @@ export default function useEmakiZoomPan({
       beginRasterSession();
       event.currentTarget.setPointerCapture?.(event.pointerId);
     },
-    [beginRasterSession, endProgrammaticTransition, resetZoom]
+    [beginRasterSession, endProgrammaticTransition, resetZoom, stopZoomPlay]
   );
 
   const onPointerMove = useCallback(
@@ -954,6 +1030,7 @@ export default function useEmakiZoomPan({
   return {
     isZoomed,
     isAnimatingTransition,
+    isZoomPlaying,
     scale,
     panX,
     panY,
@@ -966,6 +1043,8 @@ export default function useEmakiZoomPan({
     zoomOut,
     toggleZoom,
     applyPan,
+    toggleZoomPlay,
+    stopZoomPlay,
     handlers: {
       onPointerDown,
       onPointerMove,

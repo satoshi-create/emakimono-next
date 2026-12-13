@@ -13,8 +13,9 @@
  * - stripRef: スライス帯（コンテンツ実寸・現在の transform 適用先）の測定用
  * - data-zoom-strip="true": useEmakiZoomBridge からの DOM 1点サンプリング用識別子
  */
-import styles from "@/styles/ZoomLayer.module.css";
 import { useTranslation } from "next-i18next";
+import jaMessages from "../../../../messages/ja.json";
+import enMessages from "../../../../messages/en.json";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { ALL_QUIZZES, findQuizForScrollKey } from "@/data/quiz/index";
 import {
@@ -22,7 +23,17 @@ import {
   mapPanoramaSpotsToStrip,
 } from "@/hooks/emaki/usePanoramaSpots";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCamera } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBookOpen,
+  faCamera,
+  faEye,
+  faEyeSlash,
+  faPause,
+  faPlay,
+  faShareNodes,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
+import SceneLikeButton from "./SceneLikeButton";
 import SpotPins from "./SpotPins";
 import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
@@ -72,15 +83,39 @@ const ZoomLayer = ({
   onSelectSpot,
   selectedSpotId,
   isLtr = false,
+  orientation = "",
+  isZoomPlaying = false,
+  onToggleZoomPlay,
+  onOpenCommentary,
+  workTitle = "",
+  sceneHeading = "",
+  // 解説パネル（コメンタリーバー）が開いているか。
+  // 開いている間は段タイトルがパネル側ヘッダーに表示されるため、下部キャプションでは重複表示しない。
+  isCommentaryExpanded = false,
+  // 縦画面ズーム右端バー: コメンタリーバーと同一のシーン単位いいね／共有データ
+  sceneLikeIndex = null,
+  sceneLikeChapter = "",
+  sceneShareTitle = "",
+  sceneShareUrl = "",
 }) => {
-  const { t } = useTranslation("common");
-  const stripClassName = isLtr
-    ? `${styles.strip} ${styles.stripLtr}`
-    : styles.strip;
+  const { t, i18n } = useTranslation("common");
+  const locale = (i18n?.language || "ja").slice(0, 2);
+  // 新規ボタン文言は messages/{ja,en}.json の zoomLayer 名前空間から取得する。
+  // /fr・/es 等の ja 以外のロケールは英語辞書（en.json）へフォールバックする。
+  const zoomMessages =
+    (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
+  const isPortrait = orientation === "portrait";
+  const stripClassName = [
+    "flex items-center h-full w-max flex-none origin-center antialiased",
+    isLtr ? "flex-row" : "flex-row-reverse",
+    "data-[animate-transition=true]:[transition:transform_0.55s_cubic-bezier(0.22,1,0.36,1)]",
+  ].join(" ");
   const { isEditSpotsMode } = useSpotEditQueryMode();
 
   // [1] 状態管理 (State)
   const [showHint, setShowHint] = useState(true);
+  // SNSショート風クリーン表示（画面録画向け）: ON の間は他の操作 UI を隠す
+  const [isCleanMode, setIsCleanMode] = useState(false);
   const prevTransformRef = useRef({ scale: null, panX: null, panY: null });
 
   const stopIfSpotLikeControl = (e) => {
@@ -208,6 +243,23 @@ const ZoomLayer = ({
   const safePanX = Number.isFinite(panX) ? panX : 0;
   const safePanY = Number.isFinite(panY) ? panY : 0;
 
+  // 画面最下部の極細プログレスバー: panX の可動域に対する現在位置（0〜1）
+  // 絵巻様式（RTL）は右端で 0% → 左端で 100%（右から左へ進行）。
+  // LTR のみ左端 0% → 右端 100% に反転する。
+  const zoomProgress = (() => {
+    const stageW = stageRef?.current?.clientWidth || 0;
+    const contentW = stripRef?.current?.offsetWidth || 0;
+    if (!stageW || !contentW) return null;
+    const maxPan = Math.max(0, (contentW * safeScale - stageW) / 2);
+    if (!maxPan) return 0;
+    // 右端（panX = -maxPan）= 0 / 左端（panX = +maxPan）= 1
+    const fromRight = Math.min(1, Math.max(0, (safePanX + maxPan) / (maxPan * 2)));
+    return isLtr ? 1 - fromRight : fromRight;
+  })();
+
+  // 縦積みアクションバー（SNSショート風）は背景なしの白抜きアイコン＋極小ラベルで統一
+
+
   // ---------------------------------------------------------------------------
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
   // ---------------------------------------------------------------------------
@@ -227,17 +279,52 @@ const ZoomLayer = ({
     if (onCapture) onCapture();
   };
 
+  // 右端縦積みバー: 現在のシーンURL＋タイトルを共有（ネイティブ共有→不可時はコピー）
+  const handleShareScene = async () => {
+    const url =
+      sceneShareUrl ||
+      (typeof window !== "undefined" ? window.location.href : "");
+    const shareTitleText = sceneShareTitle || workTitle || "";
+    if (!url) return;
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function"
+      ) {
+        await navigator.share({
+          title: shareTitleText,
+          text: shareTitleText,
+          url,
+        });
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(
+          shareTitleText ? `${shareTitleText}\n${url}` : url
+        );
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        console.error("[ZoomLayer] Share failed:", err);
+      }
+    }
+  };
+
   return (
     <div
       ref={zoomRef}
-      className={styles.layer}
+      data-zoom-layer="true"
+      className="absolute inset-0 z-40 flex items-center justify-center overflow-hidden overscroll-contain bg-[#f5f0e6] cursor-grab select-none touch-none active:cursor-grabbing [animation:zoomLayerFadeIn_180ms_ease-out] motion-reduce:animate-none"
       role="dialog"
       aria-modal="true"
-      aria-label="Zoom view"
+      aria-label={zoomMessages.dialogLabel || "Zoom view"}
       {...guardedHandlers}
     >
       {/* ビューポート測定用ステージ */}
-      <div ref={stageRef} className={styles.stage}>
+      <div
+        ref={stageRef}
+        className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none"
+      >
         {/*
           パノラマストリップコンテナ
           - data-zoom-strip="true": useEmakiZoomBridge の handleCaptureFromZoom が
@@ -281,7 +368,7 @@ const ZoomLayer = ({
               >
                 <img
                   data-scene-index={s.key}
-                  className={styles.image}
+                  className="block h-full w-auto max-w-none max-h-none object-contain flex-none pointer-events-none select-none [image-rendering:auto] [-webkit-user-drag:none]"
                   src={s.src}
                   alt=""
                   draggable={false}
@@ -296,6 +383,8 @@ const ZoomLayer = ({
                     display: "block",
                     height: "100%",
                     width: "auto",
+                    marginInlineEnd: "-1.5px",
+                    transform: "scaleX(1.002)",
                     ...aspectStyle,
                   }}
                 />
@@ -342,69 +431,229 @@ const ZoomLayer = ({
         </div>
       </div>
 
-      {/* ズーム操作用フローティングコントロールバー */}
-      <div
-        className={styles.controls}
-        onMouseDown={(e) => e.stopPropagation()}
-        onTouchStart={(e) => e.stopPropagation()}
-        onPointerDown={(e) => e.stopPropagation()}
-      >
-        {showHint && (
-          <div className={styles.hintBubble}>
-            {t("viewer.zoomWheelHint")}
-          </div>
-        )}
-        {/* ズームアウトボタン */}
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={zoomOut}
-          aria-label="Zoom out"
-          title={t("viewer.zoomOutTitle")}
+      {/* 縦画面ズーム: 上部プレイヤーバー（閉じる・自動再生・クリーン表示） */}
+      {isPortrait && (
+        <div
+          className="absolute top-3 left-3 z-[70] flex items-center gap-2 pointer-events-auto"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
         >
-          −
-        </button>
-        {/* 現在の倍率表示（%） */}
-        <span
-          className={styles.scaleLabel}
-          title={t("viewer.zoomWheelHint")}
-          style={{ cursor: "help" }}
-        >
-          {Math.round(safeScale * 100)}%
-        </span>
-        {/* ズームインボタン */}
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={zoomIn}
-          aria-label="Zoom in"
-          title={t("viewer.zoomInTitle")}
-        >
-          ＋
-        </button>
-        {/* ポラロイドキャプチャボタン（ズーム中撮影） */}
-        {onCapture && (
           <button
             type="button"
-            className={styles.controlButton}
-            onClick={handleCaptureClick}
-            aria-label="Capture polaroid from zoom"
-            title={t("viewer.zoomPolaroidCapture")}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
+            onClick={resetZoom}
+            aria-label="Reset zoom"
+            title={t("viewer.zoomResetTitle")}
           >
-            <FontAwesomeIcon icon={faCamera} />
+            <FontAwesomeIcon icon={faXmark} />
           </button>
-        )}
-        {/* ズーム解除（閉じる）ボタン */}
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={resetZoom}
-          aria-label="Reset zoom"
-          title={t("viewer.zoomResetTitle")}
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.9rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
+            onClick={onToggleZoomPlay}
+            aria-label={
+              isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
+            }
+            title={
+              isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
+            }
+            aria-pressed={Boolean(isZoomPlaying)}
+          >
+            <FontAwesomeIcon icon={isZoomPlaying ? faPause : faPlay} />
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
+            onClick={() => setIsCleanMode((v) => !v)}
+            aria-label={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            title={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            aria-pressed={isCleanMode}
+          >
+            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
+          </button>
+        </div>
+      )}
+
+      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / 共有） */}
+      {isPortrait && !isCleanMode && (
+        <div
+          className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
         >
-          ×
-        </button>
-      </div>
+          {typeof sceneLikeIndex === "number" ? (
+            <div className="flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]">
+              <SceneLikeButton
+                titleen={data?.titleen}
+                title={data?.title}
+                chapter={sceneLikeChapter}
+                index={sceneLikeIndex}
+                variant="overlay"
+              />
+              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+                {zoomMessages.likeShort || "Like"}
+              </span>
+            </div>
+          ) : null}
+          {onCapture && (
+            <button
+              type="button"
+              className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
+              onClick={handleCaptureClick}
+              aria-label={zoomMessages.captureShort || "Crop"}
+              title={zoomMessages.captureShort || "Crop"}
+            >
+              <FontAwesomeIcon
+                icon={faCamera}
+                className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+              />
+              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+                {zoomMessages.captureShort || "Crop"}
+              </span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
+            onClick={handleShareScene}
+            aria-label={zoomMessages.shareShort || "Share"}
+            title={zoomMessages.shareShort || "Share"}
+          >
+            <FontAwesomeIcon
+              icon={faShareNodes}
+              className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            />
+            <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+              {zoomMessages.shareShort || "Share"}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {!isPortrait && (
+        <div
+          className="absolute bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-[var(--radius-control,6px)] bg-[var(--clr-surface)] p-1 [font-family:var(--font-ui)] shadow-[0_1px_4px_rgb(0_0_0_/_12%)] pointer-events-auto"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          {showHint && (
+            <div className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-[2] -translate-x-1/2 whitespace-nowrap bg-[rgba(30,30,30,0.88)] px-3 py-1.5 text-[0.78rem] text-white shadow-[0_2px_10px_rgba(0,0,0,0.25)] [animation:zoomHintFadeInOut_3.2s_ease_forwards]">
+              {t("viewer.zoomWheelHint")}
+            </div>
+          )}
+          {/* ズームアウトボタン */}
+          <button
+            type="button"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+            onClick={zoomOut}
+            aria-label="Zoom out"
+            title={t("viewer.zoomOutTitle")}
+          >
+            −
+          </button>
+          {/* 現在の倍率表示（%） */}
+          <span
+            className="min-w-[2.5rem] text-center text-[0.75rem] text-[var(--clr-text-muted)]"
+            title={t("viewer.zoomWheelHint")}
+            style={{ cursor: "help" }}
+          >
+            {Math.round(safeScale * 100)}%
+          </span>
+          {/* ズームインボタン */}
+          <button
+            type="button"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+            onClick={zoomIn}
+            aria-label="Zoom in"
+            title={t("viewer.zoomInTitle")}
+          >
+            ＋
+          </button>
+          {/* ポラロイドキャプチャボタン（ズーム中撮影） */}
+          {onCapture && (
+            <button
+              type="button"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+              onClick={handleCaptureClick}
+              aria-label="Capture polaroid from zoom"
+              title={t("viewer.zoomPolaroidCapture")}
+            >
+              <FontAwesomeIcon icon={faCamera} />
+            </button>
+          )}
+          {/* ズーム解除（閉じる）ボタン */}
+          <button
+            type="button"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+            onClick={resetZoom}
+            aria-label="Reset zoom"
+            title={t("viewer.zoomResetTitle")}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
+      {isPortrait && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary) && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12">
+          <div className="max-w-[calc(100%-4.5rem)] text-white drop-shadow-sm">
+            <div className="flex items-center gap-2">
+              {workTitle ? (
+                <p className="m-0 min-w-0 truncate text-sm font-bold leading-tight">
+                  {workTitle}
+                </p>
+              ) : null}
+              {onOpenCommentary ? (
+                <button
+                  type="button"
+                  className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                  onClick={onOpenCommentary}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onTouchStart={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  aria-label={zoomMessages.commentaryShort || "Commentary"}
+                  title={zoomMessages.commentaryShort || "Commentary"}
+                >
+                  <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
+                  <span>{zoomMessages.commentaryShort || "Commentary"}</span>
+                </button>
+              ) : null}
+            </div>
+            {sceneHeading && !isCommentaryExpanded ? (
+              <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2">
+                {sceneHeading}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      )}
+
+      {/* 画面最下部: 絵巻全体のスクロール進捗（panX 可動域に対する現在位置） */}
+      {!isCleanMode && zoomProgress != null && (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[75] h-[2.5px] bg-black/10"
+          role="progressbar"
+          aria-label={zoomMessages.progressLabel || "Position"}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(zoomProgress * 100)}
+        >
+          <div
+            className={`absolute inset-y-0 bg-[var(--clr-accent)] ${
+              isLtr ? "left-0" : "right-0"
+            }`}
+            style={{ width: `${Math.max(2, zoomProgress * 100)}%` }}
+          />
+        </div>
+      )}
     </div>
   );
 };

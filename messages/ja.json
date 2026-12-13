@@ -57,5 +57,18 @@
     "rawSlicePreviewAlt": "長尺元画像プレビュー {n}",
     "sliceWideBatchHint": "一部コマの出力幅が大きすぎます。区切り線を追加して分割することを検討してください。",
     "sliceWideItem": "コマ{index}: 幅{outputWidth}px"
+  },
+  "zoomLayer": {
+    "dialogLabel": "ズーム表示",
+    "autoPlay": "自動再生（横に流して鑑賞）",
+    "pauseAutoPlay": "自動再生を一時停止",
+    "cleanMode": "クリーン表示（ボタンを隠して録画）",
+    "cleanModeExit": "クリーン表示を解除",
+    "progressLabel": "鑑賞位置",
+    "commentaryShort": "解説",
+    "captureShort": "切り出し",
+    "likeShort": "いいね",
+    "shareShort": "共有",
+    "resetScale": "等倍"
   }
 }
