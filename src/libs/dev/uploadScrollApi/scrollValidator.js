@@ -55,6 +55,15 @@ export function validateScrollConfig(metadata, scenes, _panels) {
   if (!isNonEmptyString(meta.title_en)) {
     warnings.push("metadata.title_en is recommended");
   }
+  if (!isNonEmptyString(meta.title_fr)) {
+    warnings.push("metadata.title_fr is recommended");
+  }
+  if (!isNonEmptyString(meta.title_es)) {
+    warnings.push("metadata.title_es is recommended");
+  }
+  if (!isNonEmptyString(meta.title_ko)) {
+    warnings.push("metadata.title_ko is recommended");
+  }
   if (!isNonEmptyString(meta.sourceImageen)) {
     warnings.push("metadata.sourceImageen is recommended");
   }
@@ -64,6 +73,15 @@ export function validateScrollConfig(metadata, scenes, _panels) {
   if (!isNonEmptyString(meta.descen)) {
     warnings.push("metadata.descen is recommended");
   }
+  if (!isNonEmptyString(meta.desc_fr)) {
+    warnings.push("metadata.desc_fr is recommended");
+  }
+  if (!isNonEmptyString(meta.desc_es)) {
+    warnings.push("metadata.desc_es is recommended");
+  }
+  if (!isNonEmptyString(meta.desc_ko)) {
+    warnings.push("metadata.desc_ko is recommended");
+  }
 
   const kw = meta.keywords ?? meta.keyword;
   if (Array.isArray(kw)) {
@@ -71,6 +89,15 @@ export function validateScrollConfig(metadata, scenes, _panels) {
       if (item && typeof item === "object" && !Array.isArray(item)) {
         if (!isNonEmptyString(item.nameen)) {
           warnings.push(`keywords[${i}].nameen is recommended`);
+        }
+        if (!isNonEmptyString(item.name_fr)) {
+          warnings.push(`keywords[${i}].name_fr is recommended`);
+        }
+        if (!isNonEmptyString(item.name_es)) {
+          warnings.push(`keywords[${i}].name_es is recommended`);
+        }
+        if (!isNonEmptyString(item.name_ko)) {
+          warnings.push(`keywords[${i}].name_ko is recommended`);
         }
       }
     });
@@ -80,6 +107,15 @@ export function validateScrollConfig(metadata, scenes, _panels) {
     if (!scene || typeof scene !== "object") return;
     if (!isNonEmptyString(scene.titleen)) {
       warnings.push(`scenes[${i}].titleen is recommended`);
+    }
+    if (!isNonEmptyString(scene.title_fr)) {
+      warnings.push(`scenes[${i}].title_fr is recommended`);
+    }
+    if (!isNonEmptyString(scene.title_es)) {
+      warnings.push(`scenes[${i}].title_es is recommended`);
+    }
+    if (!isNonEmptyString(scene.title_ko)) {
+      warnings.push(`scenes[${i}].title_ko is recommended`);
     }
     const text = sceneTextObject(scene);
     const desc =
@@ -93,6 +129,24 @@ export function validateScrollConfig(metadata, scenes, _panels) {
       (typeof scene.descen === "string" ? scene.descen : null);
     if (!isNonEmptyString(descen)) {
       warnings.push(`scenes[${i}].text.descen is recommended`);
+    }
+    const desc_fr =
+      (text && typeof text.desc_fr === "string" ? text.desc_fr : null) ??
+      (typeof scene.desc_fr === "string" ? scene.desc_fr : null);
+    if (!isNonEmptyString(desc_fr)) {
+      warnings.push(`scenes[${i}].text.desc_fr is recommended`);
+    }
+    const desc_es =
+      (text && typeof text.desc_es === "string" ? text.desc_es : null) ??
+      (typeof scene.desc_es === "string" ? scene.desc_es : null);
+    if (!isNonEmptyString(desc_es)) {
+      warnings.push(`scenes[${i}].text.desc_es is recommended`);
+    }
+    const desc_ko =
+      (text && typeof text.desc_ko === "string" ? text.desc_ko : null) ??
+      (typeof scene.desc_ko === "string" ? scene.desc_ko : null);
+    if (!isNonEmptyString(desc_ko)) {
+      warnings.push(`scenes[${i}].text.desc_ko is recommended`);
     }
   });
 

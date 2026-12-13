@@ -60,6 +60,24 @@ export function sceneTextFields(scene) {
       : typeof scene.desc_zh === "string"
         ? scene.desc_zh
         : "";
+  const desc_fr =
+    typeof t.desc_fr === "string"
+      ? t.desc_fr
+      : typeof scene.desc_fr === "string"
+        ? scene.desc_fr
+        : "";
+  const desc_es =
+    typeof t.desc_es === "string"
+      ? t.desc_es
+      : typeof scene.desc_es === "string"
+        ? scene.desc_es
+        : "";
+  const desc_ko =
+    typeof t.desc_ko === "string"
+      ? t.desc_ko
+      : typeof scene.desc_ko === "string"
+        ? scene.desc_ko
+        : "";
   const tansaku =
     (t.tansaku && typeof t.tansaku === "object" ? t.tansaku : null) ||
     (scene.tansaku && typeof scene.tansaku === "object" ? scene.tansaku : null);
@@ -71,6 +89,9 @@ export function sceneTextFields(scene) {
     desc,
     descen,
     desc_zh,
+    desc_fr,
+    desc_es,
+    desc_ko,
     tansaku,
   };
 }
@@ -131,25 +152,48 @@ export function buildMetaJson({
     ...(m.title_en ? { title_en: m.title_en } : {}),
     titleen,
     ...(m.title_zh ? { title_zh: m.title_zh } : {}),
+    ...(m.title_fr ? { title_fr: m.title_fr } : {}),
+    ...(m.title_es ? { title_es: m.title_es } : {}),
+    ...(m.title_ko ? { title_ko: m.title_ko } : {}),
     author: m.author ?? "",
     authoren: m.authoren ?? "",
     ...(m.author_zh ? { author_zh: m.author_zh } : {}),
+    ...(m.author_fr ? { author_fr: m.author_fr } : {}),
+    ...(m.author_es ? { author_es: m.author_es } : {}),
+    ...(m.author_ko ? { author_ko: m.author_ko } : {}),
     era: m.era ?? "",
     eraen: m.eraen ?? "",
     ...(m.era_zh ? { era_zh: m.era_zh } : {}),
+    ...(m.era_fr ? { era_fr: m.era_fr } : {}),
+    ...(m.era_es ? { era_es: m.era_es } : {}),
+    ...(m.era_ko ? { era_ko: m.era_ko } : {}),
     type: m.type ?? "",
     typeen: m.typeen ?? "",
     ...(m.type_zh ? { type_zh: m.type_zh } : {}),
+    ...(m.type_fr ? { type_fr: m.type_fr } : {}),
+    ...(m.type_es ? { type_es: m.type_es } : {}),
+    ...(m.type_ko ? { type_ko: m.type_ko } : {}),
     desc: m.desc ?? "",
     descen: m.descen ?? "",
     ...(m.desc_zh ? { desc_zh: m.desc_zh } : {}),
+    ...(m.desc_fr ? { desc_fr: m.desc_fr } : {}),
+    ...(m.desc_es ? { desc_es: m.desc_es } : {}),
+    ...(m.desc_ko ? { desc_ko: m.desc_ko } : {}),
     thumb: m.thumb ?? thumbPublic,
     sceneText: normalizeSceneText(m.sceneText ?? false),
     sourceImage: m.sourceImage ?? "",
     ...(m.sourceImageen ? { sourceImageen: m.sourceImageen } : {}),
+    ...(m.sourceImage_zh ? { sourceImage_zh: m.sourceImage_zh } : {}),
+    ...(m.sourceImage_fr ? { sourceImage_fr: m.sourceImage_fr } : {}),
+    ...(m.sourceImage_es ? { sourceImage_es: m.sourceImage_es } : {}),
+    ...(m.sourceImage_ko ? { sourceImage_ko: m.sourceImage_ko } : {}),
     sourceImageUrl: m.sourceImageUrl ?? "",
     sourceAuthor: m.sourceAuthor ?? "",
     ...(m.sourceAuthoren ? { sourceAuthoren: m.sourceAuthoren } : {}),
+    ...(m.sourceAuthor_zh ? { sourceAuthor_zh: m.sourceAuthor_zh } : {}),
+    ...(m.sourceAuthor_fr ? { sourceAuthor_fr: m.sourceAuthor_fr } : {}),
+    ...(m.sourceAuthor_es ? { sourceAuthor_es: m.sourceAuthor_es } : {}),
+    ...(m.sourceAuthor_ko ? { sourceAuthor_ko: m.sourceAuthor_ko } : {}),
     sourceCollection: m.sourceCollection ?? "",
     sourceLicense: m.sourceLicense ?? "",
     reference:
@@ -178,10 +222,16 @@ export function buildScrollTextEntries(sceneList) {
       desc: tf.desc,
     };
     if (scene.title_zh) entry.title_zh = scene.title_zh;
+    if (scene.title_fr) entry.title_fr = scene.title_fr;
+    if (scene.title_es) entry.title_es = scene.title_es;
+    if (scene.title_ko) entry.title_ko = scene.title_ko;
     if (tf.kobunen) entry.kobunen = tf.kobunen;
     if (tf.gendaibunen) entry.gendaibunen = tf.gendaibunen;
     if (tf.descen) entry.descen = tf.descen;
     if (tf.desc_zh) entry.desc_zh = tf.desc_zh;
+    if (tf.desc_fr) entry.desc_fr = tf.desc_fr;
+    if (tf.desc_es) entry.desc_es = tf.desc_es;
+    if (tf.desc_ko) entry.desc_ko = tf.desc_ko;
     if (tf.tansaku) entry.tansaku = tf.tansaku;
     return entry;
   });
