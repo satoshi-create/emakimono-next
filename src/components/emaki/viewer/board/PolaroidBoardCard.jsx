@@ -10,7 +10,7 @@ import {
   getThemeTextureUrl,
   getSenmenFanGeometry,
 } from "../polaroid/polaroidCanvasRenderer";
-import { getBoardCardPermissions, isClientBoardAdmin } from "./polaroidBoardPolicy";
+import { getBoardCardPermissions, isClientBoardAdmin, resolveLocalizedChapterLabel } from "./polaroidBoardPolicy";
 import { PolaroidCardView } from "./PolaroidCardView";
 
 const CARD_PHOTO_W = 216;
@@ -250,6 +250,8 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
   ) : null;
 
   const { t } = useTranslation("common");
+  // 保存済み displayChapter（撮影時ロケール固定）を表示ロケールへ解決する
+  const localizedChapter = resolveLocalizedChapterLabel(item, locale, t);
   const topRightSlot = cardPerms.canDelete ? (
     <button
       type="button"
@@ -347,6 +349,7 @@ export const PolaroidBoardCard = React.memo(function PolaroidBoardCard({
   return (
     <PolaroidCardView
       item={item}
+      displayChapter={localizedChapter}
       isEn={isEn}
       locale={locale}
       theme={{

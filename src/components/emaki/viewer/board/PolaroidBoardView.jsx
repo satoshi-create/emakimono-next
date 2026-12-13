@@ -272,7 +272,6 @@ export function PolaroidBoardView() {
           authorName={authorName}
           collabBoard={collabBoard}
           isCollabMode={isCollabMode}
-          isEn={isEn}
           isRefreshing={isRefreshing}
           isSharedMode={isSharedMode}
           items={items}
@@ -319,7 +318,7 @@ export function PolaroidBoardView() {
                 ...it,
                 likedIds: likedIds[it.id] ? [it.id] : [],
               }));
-              const ruleBadgeMap = computeCardRuleBadges(itemsWithLikes, odaiMeta, isEn, t);
+              const ruleBadgeMap = computeCardRuleBadges(itemsWithLikes, odaiMeta, router.locale, t);
 
               return items.map((item) => {
                 const ruleBadge = ruleBadgeMap.get(item.id) || null;

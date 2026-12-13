@@ -14,7 +14,6 @@ import {
 import { usePolaroidBoardMeta } from "./usePolaroidBoardMeta";
 
 export function PolaroidBoardInfoCard({
-  isEn,
   locale,
   isCollabMode,
   isSharedMode,
@@ -671,7 +670,7 @@ export function PolaroidBoardInfoCard({
                     textDecoration: "none",
                   }}
                 >
-                  📜 {isEn ? emaki.titleEn : emaki.titleJa}
+                  📜 {locale === "ja" ? emaki.titleJa : emaki.titleEn || emaki.titleJa}
                 </a>
               </Link>
             ))}
@@ -758,7 +757,7 @@ export function PolaroidBoardInfoCard({
             cursor: "pointer",
           }}
         >
-          {isEn ? "Save to Personal Board" : "個人ボードに保存する"}
+          {t("polaroidBoard.saveToPersonalTitle")}
         </button>
       ) : null}
     </aside>

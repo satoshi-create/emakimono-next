@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { parseOdaiMeta } from "@/components/emaki/viewer/board/polaroidBoardPolicy";
+import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 
 const FALLBACK_UNTITLED = {
   ja: "みんなのポラロイドボードを見る・貼る",
@@ -19,6 +20,10 @@ function pickTrimmed(...candidates) {
 
 function resolveBoardTitle(board, locale) {
   if (!board || typeof board !== "object") return "";
+  const resolved = resolvePublicBoardLocale(board, locale);
+  if (resolved && resolved.title && resolved.title !== String(board.title || "").trim()) {
+    return resolved.title;
+  }
   const odai =
     typeof board.description === "string"
       ? parseOdaiMeta(board.description)

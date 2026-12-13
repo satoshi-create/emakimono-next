@@ -61,17 +61,30 @@ export default function useEmakiZoomPan({
     ? clamp(maxScaleProp, FALLBACK_MIN_SCALE, HARD_MAX_SCALE)
     : MAX_SCALE;
 
-  // スマホ縦のみ手動解除（× / Escape / トグル）。PC・TB・横はピンチ/ホイールで自動復帰。
+  // スマホ縦・TB縦は手動解除（× / Escape / トグル）。PC・横はピンチ/ホイールで自動復帰。
+  // 縦画面（<=1023: スマホ＋TB）は fit×0.5 まで縮小可。
   const [isNarrowViewport, setIsNarrowViewport] = useState(false);
+  const [isTabletViewport, setIsTabletViewport] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
-    const mq = window.matchMedia("(max-width: 767px)");
-    const sync = () => setIsNarrowViewport(Boolean(mq.matches));
+    const mqPhone = window.matchMedia("(max-width: 767px)");
+    const mqTablet = window.matchMedia(
+      "(min-width: 768px) and (max-width: 1023px)"
+    );
+    const sync = () => {
+      setIsNarrowViewport(Boolean(mqPhone.matches));
+      setIsTabletViewport(Boolean(mqTablet.matches));
+    };
     sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
+    mqPhone.addEventListener?.("change", sync);
+    mqTablet.addEventListener?.("change", sync);
+    return () => {
+      mqPhone.removeEventListener?.("change", sync);
+      mqTablet.removeEventListener?.("change", sync);
+    };
   }, []);
-  const manualExitOnly = orientation === "portrait" && isNarrowViewport;
+  const manualExitOnly =
+    orientation === "portrait" && (isNarrowViewport || isTabletViewport);
   const manualExitOnlyRef = useRef(manualExitOnly);
   manualExitOnlyRef.current = manualExitOnly;
 
@@ -137,14 +150,11 @@ export default function useEmakiZoomPan({
     );
   }, [maxScale]);
 
-  // スマホ縦: fit の約 50% まで縮小可（自動解除なし）。それ以外: 等倍が下限（到達で自動復帰）。
-  const getMinScale = useCallback(
-    () =>
-      manualExitOnly
-        ? Math.max(0.1, getFitScale() * 0.5)
-        : FALLBACK_MIN_SCALE,
-    [getFitScale, manualExitOnly]
-  );
+  // スマホ縦・TB縦: fit の約 50% まで縮小可（自動解除なし）。それ以外: 等倍が下限。
+  const getMinScale = useCallback(() => {
+    if (manualExitOnly) return Math.max(0.1, getFitScale() * 0.5);
+    return FALLBACK_MIN_SCALE;
+  }, [getFitScale, manualExitOnly]);
 
   // scale 倍時の可動域（transform-origin: center center 前提）。
   // 未マウント / 未実測（幅 0）は「可動域 0」ではなく null（未知）を返し、
@@ -345,6 +355,19 @@ export default function useEmakiZoomPan({
     [commitScale]
   );
 
+  // スライス窓の入替後（DOM 幅更新後）に、可動域へクランプしつつ pan を直接確定する。
+  // useEmakiZoomBridge が窓スライド時の相殺補正をこの関数で適用する。
+  const applyPan = useCallback(
+    (nextX, nextY) => {
+      const [x, y] = clampPan(nextX, nextY, scaleRef.current);
+      panRef.current = { x, y };
+      setPanX(x);
+      setPanY(y);
+      return [x, y];
+    },
+    [clampPan]
+  );
+
   // カーソル位置（clientX / clientY）を固定したまま拡大縮小する。
   // transform-origin を動かす代わりに pan を逆算し、カーソル直下のコンテンツ座標を保つ。
   const applyScaleAtPoint = useCallback(
@@ -494,13 +517,13 @@ export default function useEmakiZoomPan({
     );
     if (
       !manualExitOnlyRef.current &&
-      applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON
+      applied <= getMinScale() + MIN_SCALE_EPSILON
     ) {
       resetZoom();
       return FALLBACK_MIN_SCALE;
     }
     return applied;
-  }, [applyScaleAtPoint, endProgrammaticTransition, resetZoom]);
+  }, [applyScaleAtPoint, endProgrammaticTransition, getMinScale, resetZoom]);
 
   // 右下ズームボタン: 等倍（FALLBACK_MIN_SCALE）⇔ 既定倍率（DEFAULT_SCALE）をトグルする。
   // focusX / focusY 未指定なら表示中央基準で拡大する。
@@ -616,11 +639,11 @@ export default function useEmakiZoomPan({
         scale: next,
       };
       const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
-      // 縮小で等倍付近に達したら通常スクロールへ復帰（スマホ縦は手動のみ）
+      // 縮小で下限付近に達したら通常スクロールへ復帰（スマホ縦は手動のみ）
       if (
         !manualExitOnlyRef.current &&
         delta > 0 &&
-        applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON
+        applied <= getMinScale() + MIN_SCALE_EPSILON
       ) {
         resetZoom();
       }
@@ -751,12 +774,13 @@ export default function useEmakiZoomPan({
           scale: target,
         };
         const applied = applyScaleAtPoint(target, t.prevCenterX, t.prevCenterY);
-        // 一度拡大したうえで等倍付近までピンチインしたら自動復帰（スマホ縦は手動のみ）
+        // 一度拡大したうえで下限付近までピンチインしたら自動復帰（スマホ縦は手動のみ）
+        const exitFloor = getMinScale();
         if (
           !manualExitOnlyRef.current &&
           t.peakScale > FALLBACK_MIN_SCALE + PINCH_PEAK_EPSILON &&
-          (rawTarget <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON ||
-            applied <= FALLBACK_MIN_SCALE + MIN_SCALE_EPSILON)
+          (rawTarget <= exitFloor + MIN_SCALE_EPSILON ||
+            applied <= exitFloor + MIN_SCALE_EPSILON)
         ) {
           resetZoom();
           event.preventDefault();
@@ -941,6 +965,7 @@ export default function useEmakiZoomPan({
     zoomIn,
     zoomOut,
     toggleZoom,
+    applyPan,
     handlers: {
       onPointerDown,
       onPointerMove,

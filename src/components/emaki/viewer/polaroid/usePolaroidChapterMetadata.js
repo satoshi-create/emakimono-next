@@ -21,9 +21,12 @@ export function usePolaroidChapterMetadata({
   titleEn = "",
   scrollTitleEn = "",
   isEn = false,
+  locale = "",
   data,
 }) {
   const currentLinkId = currentScene?.linkId ?? 0;
+  // 非日本語ロケールは英語へフォールバック（自言語 → en → ja の順で解決する）。
+  const isJa = locale ? locale === "ja" : !isEn;
 
   const safeString = (val) =>
     typeof val === "string" ? val.trim() : typeof val === "number" ? String(val) : "";
@@ -38,7 +41,7 @@ export function usePolaroidChapterMetadata({
 
     let chapterTitleStr = "";
 
-    const fromJson = connectEmakiTextData(scrollId, ekotoba.chapter, isEn ? "titleen" : "title");
+    const fromJson = connectEmakiTextData(scrollId, ekotoba.chapter, isJa ? "title" : "titleen");
     if (typeof fromJson === "string" && fromJson.trim()) {
       chapterTitleStr = fromJson.trim();
     }
@@ -49,15 +52,23 @@ export function usePolaroidChapterMetadata({
         ekotoba.chapter,
         ekotoba.genji_chapter
       );
-      const chNum = connectGenjiChapters(masterCh, "chapter_ch");
-      const genjiTitle = connectGenjiChapters(masterCh, isEn ? "titleen" : "title");
+      const genjiTitle = connectGenjiChapters(masterCh, isJa ? "title" : "titleen");
       if (genjiTitle) {
-        chapterTitleStr = chNum ? `第${chNum}帖 ${genjiTitle}` : genjiTitle;
+        if (isJa) {
+          const chNum = connectGenjiChapters(masterCh, "chapter_ch");
+          chapterTitleStr = chNum ? `第${chNum}帖 ${genjiTitle}` : genjiTitle;
+        } else {
+          // 非日本語は帖番号を漢数字でなく英語の章番号へ解決する
+          const chNumEn = connectGenjiChapters(masterCh, "chapter_en");
+          chapterTitleStr = chNumEn
+            ? `Chapter ${chNumEn}: ${genjiTitle}`
+            : genjiTitle;
+        }
       }
     }
 
     if (!chapterTitleStr) {
-      if (isEn) {
+      if (!isJa) {
         if (typeof ekotoba.titleen === "string" && ekotoba.titleen.trim()) {
           chapterTitleStr = ekotoba.titleen.trim();
         } else if (typeof ekotoba.chapterTitleEn === "string" && ekotoba.chapterTitleEn.trim()) {
@@ -73,7 +84,7 @@ export function usePolaroidChapterMetadata({
           scrollId,
           scrollTitle,
           ekotoba.chapter,
-          isEn ? "titleen" : "title",
+          isJa ? "title" : "titleen",
           ekotoba.genji_chapter,
           data?.panels
         );
@@ -86,7 +97,7 @@ export function usePolaroidChapterMetadata({
     return {
       resolvedChapterTitle: safeString(chapterTitleStr),
     };
-  }, [scenes, currentLinkId, scrollId, scrollTitle, isEn, data?.panels]);
+  }, [scenes, currentLinkId, scrollId, scrollTitle, isJa, data?.panels]);
 
   const rawTitleEn =
     safeString(titleen) ||
@@ -103,9 +114,9 @@ export function usePolaroidChapterMetadata({
     safeString(emakiTitle) ||
     safeString(scrollTitle);
 
-  const displayTitle = isEn && rawTitleEn ? rawTitleEn : rawTitleJa;
+  const displayTitle = !isJa && rawTitleEn ? rawTitleEn : rawTitleJa;
 
-  const displayChapter = isEn
+  const displayChapter = !isJa
     ? safeString(currentScene?.chapterTitleEn) ||
       safeString(currentScene?.chapteren) ||
       safeString(resolvedChapterTitle)

@@ -27,12 +27,12 @@ const RELATED_BOARDS_TITLE = {
   ko: "관련 공개 보드",
 };
 const RELATED_BOARDS_ARIA = {
-  ja: "関連する公開ボード一覧",
-  en: "Related public boards list",
-  es: "Lista de tableros públicos relacionados",
-  fr: "Liste des tableaux publics associés",
-  "zh-Hans": "相关公开画板列表",
-  ko: "관련 공개 보드 목록",
+  ja: "関連する公開ボードのカード",
+  en: "Related public board cards",
+  es: "Tarjetas de tableros públicos relacionados",
+  fr: "Cartes des tableaux publics associés",
+  "zh-Hans": "相关公开画板卡片",
+  ko: "관련 공개 보드 카드",
 };
 const HUB_CTA_LABEL = {
   ja: "特集ハブを見る",
@@ -209,13 +209,22 @@ const ViewerDiscoveryRail = ({
   };
 
   return (
-    <div className={`${styles.rail} ${isLtr ? styles.ltr : ""}`}>
-      <div className={styles.head}>
-        <h2 className={styles.title}>{resolvedTitle}</h2>
+    <div
+      className={`${styles.rail} ${isLtr ? styles.ltr : ""}`}
+    >
+      <div
+        className={styles.head}
+      >
+        <h2 className={styles.title}>
+          {resolvedTitle}
+        </h2>
         <div className={styles.headActions}>
           {resolvedCtaHref && (
             <Link href={resolvedCtaHref}>
-              <a className={styles.hubCta} onClick={stopRailAsideBubble}>
+              <a
+                className={styles.hubCta}
+                onClick={stopRailAsideBubble}
+              >
                 {resolvedCtaLabel} →
               </a>
             </Link>
@@ -232,7 +241,9 @@ const ViewerDiscoveryRail = ({
           )}
         </div>
       </div>
-      <p className={styles.lead}>{t("discovery.railLead")}</p>
+      <p className={styles.lead}>
+        {t("discovery.railLead")}
+      </p>
       {relatedBoards.length > 0 && (
         <div style={{ margin: "6px 0 12px" }}>
           <LinkedPublicBoards
@@ -246,7 +257,9 @@ const ViewerDiscoveryRail = ({
       {relatedItems.length === 0 &&
       byobuItems.length === 0 &&
       scrollItems.length === 0 ? (
-        <p className={styles.empty}>{t("discovery.railEmpty")}</p>
+        <p className={styles.empty}>
+          {t("discovery.railEmpty")}
+        </p>
       ) : (() => {
         // ナッジ設計: 1) 最優先ピック(最大2件) 2) 初期表示の関連・話題作(最大3件) 3) 残りは折りたたみ
         const primaryPicks =
@@ -277,6 +290,7 @@ const ViewerDiscoveryRail = ({
                     <Image
                       src={item.thumb}
                       alt=""
+                      className="h-full w-full object-cover"
                       width={112}
                       height={63}
                       sizes="112px"
@@ -315,7 +329,7 @@ const ViewerDiscoveryRail = ({
               {initialSecondary.length > 0 && (
                 <li className={styles.sectionHeader} aria-hidden="true">
                   <span className={styles.sectionTitle}>
-                    {locale === "ja" ? "あわせて鑑賞したい作品" : "More to Explore"}
+                    {t("discovery.railMoreCards")}
                   </span>
                 </li>
               )}
@@ -333,17 +347,20 @@ const ViewerDiscoveryRail = ({
                 }}
               >
                 {showAllDiscovery
-                  ? (locale === "ja" ? "表示を減らす ←" : "Show fewer ←")
-                  : (locale === "ja"
-                      ? `他の関連作品をすべて見る（+${hiddenSecondary.length}件） →`
-                      : `Show all related works (+${hiddenSecondary.length}) →`)}
+                  ? t("discovery.railShowFewerCards")
+                  : t("discovery.railShowAllCards", {
+                      count: hiddenSecondary.length,
+                    })}
               </button>
             )}
           </>
         );
       })()}
             <Link href="/type/emaki?sort=views" prefetch={false}>
-        <a className={styles.rankingLink} onClick={stopRailAsideBubble}>
+        <a
+          className={styles.rankingLink}
+          onClick={stopRailAsideBubble}
+        >
           {t("discovery.ctaRanking")}
         </a>
       </Link>

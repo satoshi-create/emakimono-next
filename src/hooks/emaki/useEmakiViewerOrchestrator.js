@@ -346,6 +346,7 @@ export default function useEmakiViewerOrchestrator({
     zoomIn,
     zoomOut,
     toggleZoom: originalToggleZoom,
+    applyPan,
     handlers: zoomHandlers,
   } = useEmakiZoomPan({
     onOpen: () => handleZoomOpenWithTrack("unknown"),
@@ -495,6 +496,8 @@ export default function useEmakiViewerOrchestrator({
     zoomScale,
     panX,
     panY,
+    stripRef: zoomStripRef,
+    applyPan,
     openZoom,
     resetZoom: originalResetZoom,
     toggleZoom: originalToggleZoom,

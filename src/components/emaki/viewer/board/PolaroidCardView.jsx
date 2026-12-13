@@ -11,6 +11,7 @@ import Link from "next/link";
 
 export const PolaroidCardView = React.memo(function PolaroidCardView({
   item,
+  displayChapter,
   isEn = false,
   locale = "ja",
   theme = {},
@@ -35,6 +36,9 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
   const subColor = theme.subColor || "#57534e";
 
   const { t } = useTranslation("common");
+  // 呼び出し元で表示ロケール解決済みの章ラベルを優先する（既存保存データ対応）
+  const resolvedChapter =
+    typeof displayChapter === "string" ? displayChapter : item.displayChapter;
   return (
     <div
       onPointerDown={onPointerDown}
@@ -84,7 +88,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
           textAlign: "center",
         }}
       >
-        {item.displayChapter ? (
+        {resolvedChapter ? (
           <div
             style={{
               fontSize: 12.5,
@@ -96,7 +100,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               textOverflow: "ellipsis",
             }}
           >
-            {item.displayChapter}
+            {resolvedChapter}
           </div>
         ) : null}
         {item.displayTitle ? (
@@ -105,7 +109,7 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
               fontSize: 11,
               fontWeight: 600,
               color: subColor,
-              marginTop: item.displayChapter ? 2 : 0,
+              marginTop: resolvedChapter ? 2 : 0,
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",

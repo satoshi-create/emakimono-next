@@ -144,17 +144,17 @@
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.35;
-  white-space: normal;
-  word-break: break-word;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
   overflow: hidden;
+  min-width: 0;
   max-width: 100%;
+  flex: 1 1 auto;
 }
 
-/* 横書き見出し（特に全画面フローティングの狭いカード幅）では縦中横の text-combine-upright を無効化し、
-   -webkit-box + line-clamp との衝突による数字潰れ・文字化け表示を防ぐ */
+/* 横書き見出しでは縦中横の text-combine-upright を無効化し、数字潰れ・文字化け表示を防ぐ */
 .title :global(.tate-chu-yoko) {
   text-combine-upright: none;
   -webkit-text-combine: none;

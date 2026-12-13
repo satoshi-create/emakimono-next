@@ -491,7 +491,7 @@
 .title {
   align-self: center;
   font-weight: 600;
-  font-size: var(--title-size-prt);
+  font-size: 1.15rem;
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -531,7 +531,7 @@
 
 .author {
   font-weight: 600;
-  font-size: var(--text-size-prt);
+  font-size: 0.95rem;
   color: var(--clr-black);
   font-family: var(--font-ui);
   text-transform: capitalize;
@@ -580,13 +580,14 @@ background-color: var(--border-color, black);
 }
 
 .desc {
-  font-size: var(--text-size-prt);
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--clr-black);
 }
 
 .desc p {
   margin: 0 0 0.5rem;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .desc p:last-child {

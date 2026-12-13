@@ -1,5 +1,6 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect, useLayoutEffect } from "react";
 import {
+  computeZoomPanSliceShift,
   computeZoomStripRange,
   sceneIndexAtContentX,
   sceneWidthPx,
@@ -15,6 +16,7 @@ import {
   buildPanoramaLayout,
   computeContentPanYFromV,
   computeFitScaleFromRectPercent,
+  computePanBoundsPx,
   findSliceByEmakiIndex,
   panoramaUToStripXContentPx,
   slicePercentToPanoramaUV,
@@ -43,6 +45,8 @@ export default function useEmakiZoomBridge({
   zoomScale,
   panX,
   panY,
+  stripRef,
+  applyPan,
   openZoom,
   resetZoom: originalResetZoom,
   toggleZoom: originalToggleZoom,
@@ -139,6 +143,116 @@ export default function useEmakiZoomBridge({
     () => collectZoomSlices(zoomCenterIndex, zoomStageMetrics),
     [collectZoomSlices, zoomCenterIndex, zoomStageMetrics]
   );
+
+  // ---------------------------------------------------------------------------
+  // [フロー 1.5] パン端でのスライス窓スライド追従
+  //   パンが現在の strip 可動域の端に達し、さらに外側へ動かそうとしたら
+  //   zoomCenterIndex を隣接方向へ1つ進める。窓の入替後に strip 実寸が変わるため、
+  //   既存コンテンツの画面上位置を保つ panX 補正を layoutEffect で相殺適用する。
+  // ---------------------------------------------------------------------------
+  const prevZoomPanRef = useRef({ x: panX, y: panY });
+  const panSlideRef = useRef(null);
+  const isLtrScrollRef = useRef(isLtrScroll);
+  isLtrScrollRef.current = isLtrScroll;
+
+  useLayoutEffect(() => {
+    if (!isZoomed) {
+      panSlideRef.current = null;
+      prevZoomPanRef.current = { x: panX, y: panY };
+      return;
+    }
+    const prev = prevZoomPanRef.current;
+    prevZoomPanRef.current = { x: panX, y: panY };
+    if (panSlideRef.current) return;
+    const direction = Math.sign((panX || 0) - (prev.x || 0));
+    if (!direction) return;
+    const strip = stripRef?.current;
+    const stage = entryContainerRef.current;
+    if (!strip || !stage) return;
+    const contentW = strip.offsetWidth || 0;
+    const contentH = strip.offsetHeight || 0;
+    const bounds = computePanBoundsPx(
+      contentW,
+      contentH,
+      stage.clientWidth || 0,
+      stage.clientHeight || 0,
+      zoomScale
+    );
+    if (!bounds || !(bounds.maxX > 0)) return;
+    // 端に到達し、かつ外側（pan の符号と同じ向き）へ動かそうとしている時だけスライド
+    if (Math.abs(panX) < bounds.maxX - 1.5) return;
+    if (Math.sign(panX) !== direction) return;
+    const rowHeightPx =
+      zoomStageMetrics.height ||
+      stage.clientHeight ||
+      articleRef.current?.clientHeight ||
+      0;
+    const stageWidthPx =
+      zoomStageMetrics.width || articleRef.current?.clientWidth || 0;
+    const count = processedEmakis?.length || 0;
+    if (!count || !(rowHeightPx > 0)) return;
+    // RTL(row-reverse) は右方向パンで to 側、LTR は from 側が窓の左端になる
+    const ltr = isLtrScrollRef.current;
+    const step =
+      direction > 0 ? (ltr ? -1 : 1) : ltr ? 1 : -1;
+    const nextCenter = Math.max(
+      0,
+      Math.min(count - 1, zoomCenterIndex + step)
+    );
+    if (nextCenter === zoomCenterIndex) return;
+    const prevRange = computeZoomStripRange(
+      processedEmakis,
+      zoomCenterIndex,
+      rowHeightPx,
+      stageWidthPx,
+      zoomMinSlices
+    );
+    const nextRange = computeZoomStripRange(
+      processedEmakis,
+      nextCenter,
+      rowHeightPx,
+      stageWidthPx,
+      zoomMinSlices
+    );
+    if (
+      prevRange.from === nextRange.from &&
+      prevRange.to === nextRange.to
+    ) {
+      return;
+    }
+    panSlideRef.current = {
+      prevFrom: prevRange.from,
+      prevTo: prevRange.to,
+      nextFrom: nextRange.from,
+      nextTo: nextRange.to,
+      rowHeightPx,
+      scale: zoomScale,
+      panX,
+      panY,
+    };
+    setZoomCenterIndex(nextCenter);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pan 変化時のみ判定
+  }, [isZoomed, panX, panY, zoomScale, zoomCenterIndex]);
+
+  // 窓入替の再描画後（DOM 幅更新後・ペイント前）に panX を相殺補正する。
+  useLayoutEffect(() => {
+    const pending = panSlideRef.current;
+    if (!pending) return;
+    panSlideRef.current = null;
+    const { panX: correctedX } = computeZoomPanSliceShift({
+      emakis: processedEmakis,
+      prevFrom: pending.prevFrom,
+      prevTo: pending.prevTo,
+      nextFrom: pending.nextFrom,
+      nextTo: pending.nextTo,
+      rowHeightPx: pending.rowHeightPx,
+      scale: pending.scale,
+      panX: pending.panX,
+      readingDirection: isLtrScrollRef.current ? "ltr" : "rtl",
+    });
+    prevZoomPanRef.current = { x: correctedX, y: pending.panY };
+    if (typeof applyPan === "function") applyPan(correctedX, pending.panY);
+  }, [zoomSlices, processedEmakis, applyPan]);
 
   // portrait ズーム時の vh-45→vh-100 等でステージ寸法が変わったらストリップを追従させる
   useEffect(() => {

@@ -401,6 +401,79 @@ export function computeZoomStripRange(
 }
 
 /**
+ * ズーム中パンでスライス窓を1枚以上スライドさせた際の panX（ScreenPx）補正量。
+ *
+ * strip は `transform-origin: center center` で中央基準に配置されるため、
+ * 窓の入替で DOM 幅が変わる既存コンテンツの画面上位置がズレる。
+ * strip DOM の左右端増減を RTL（row-reverse: 左端=to 側）/ LTR（row: 左端=from 側）
+ * で振り分け、既存コンテンツが動かないよう panX を相殺する。
+ *
+ * @param {object} params
+ * @param {Array<{ src?: string, cat?: string, srcWidth?: number, srcHeight?: number }>} params.emakis
+ * @param {number} params.prevFrom 入替前の先頭 index
+ * @param {number} params.prevTo 入替前の末尾 index
+ * @param {number} params.nextFrom 入替後の先頭 index
+ * @param {number} params.nextTo 入替後の末尾 index
+ * @param {number} params.rowHeightPx スライス高さ（strip 実寸）
+ * @param {number} params.scale 現在のズーム倍率
+ * @param {number} params.panX 補正前の panX（ScreenPx）
+ * @param {"rtl" | "ltr"} [params.readingDirection]
+ * @returns {{ panX: number, deltaWidthPx: number, correctionPx: number }}
+ */
+export function computeZoomPanSliceShift({
+  emakis,
+  prevFrom,
+  prevTo,
+  nextFrom,
+  nextTo,
+  rowHeightPx,
+  scale,
+  panX,
+  readingDirection = "rtl",
+}) {
+  const items = Array.isArray(emakis) ? emakis : [];
+  // 実際に描画されるスライス（src あり）だけが strip 幅へ寄与する
+  const widthOf = (index) =>
+    items[index]?.src ? sceneWidthPx(items[index], rowHeightPx) : 0;
+  const sumRange = (from, to) => {
+    let sum = 0;
+    for (let i = from; i <= to; i += 1) sum += widthOf(i);
+    return sum;
+  };
+  const isLtr = readingDirection === "ltr";
+
+  let addLeft = 0;
+  let addRight = 0;
+  let remLeft = 0;
+  let remRight = 0;
+
+  if (isLtr) {
+    // row: DOM 左端 = from / 右端 = to
+    if (nextFrom < prevFrom) addLeft = sumRange(nextFrom, prevFrom - 1);
+    else if (nextFrom > prevFrom) remLeft = sumRange(prevFrom, nextFrom - 1);
+    if (nextTo > prevTo) addRight = sumRange(prevTo + 1, nextTo);
+    else if (nextTo < prevTo) remRight = sumRange(nextTo + 1, prevTo);
+  } else {
+    // row-reverse: DOM 左端 = to / 右端 = from
+    if (nextTo > prevTo) addLeft = sumRange(prevTo + 1, nextTo);
+    else if (nextTo < prevTo) remLeft = sumRange(nextTo + 1, prevTo);
+    if (nextFrom < prevFrom) addRight = sumRange(nextFrom, prevFrom - 1);
+    else if (nextFrom > prevFrom) remRight = sumRange(prevFrom, nextFrom - 1);
+  }
+
+  const deltaWidthPx = addLeft + addRight - remLeft - remRight;
+  const deltaContentX = addLeft - remLeft;
+  const appliedScale = scale > 0 ? scale : 1;
+  const correctionPx = (deltaContentX - deltaWidthPx / 2) * appliedScale;
+
+  return {
+    panX: (Number.isFinite(panX) ? panX : 0) - correctionPx,
+    deltaWidthPx,
+    correctionPx,
+  };
+}
+
+/**
  * section に常置する幅スタイル（殻／中身差し替えで flex 幅を変えない）。
  * @param {{ cat?: string, src?: string, srcWidth?: number, srcHeight?: number }} item
  * @param {{ toggleFullscreen?: boolean, orientation?: string, floatLandscape?: boolean, isByobu?: boolean }} ctx

@@ -14,6 +14,8 @@ import {
   RAKUCHU_RAKUGAI_HUB_PATH,
 } from "@/libs/constants/links";
 import { getAllHubPages } from "@/libs/hubPages";
+import { GENJI_CHAPTERS } from "@/data/scroll-texts/genji-chapters";
+import { getLocalizedHubTitle } from "@/utils/emakiDisplayTitle";
 
 export const ACTIVE_COLLAB_ROOM_KEY = "emakimono_active_collab_room_v1";
 export const AUTHOR_NAME_KEY = "emakimono_polaroid_author_v1";
@@ -184,8 +186,13 @@ export function getBoardCardPermissions(
  * お題ルール（utaawase / unique / coop）に基づき、全カードのルールバッジマップ（id -> badge）を算出する
  * 新しい対戦・協力ルールを追加する場合はここにケースを1つ追加するだけでカード表示へ反映される。
  */
-export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false, t = null) {
+export function computeCardRuleBadges(items = [], odaiMeta = null, locale = "ja", t = null) {
   const badgeMap = new Map();
+  // 後方互換: 旧呼び出しの isEn(boolean) も受け付ける。判定は ja かどうかのみ
+  const isJa =
+    typeof locale === "boolean" ? !locale : !locale || locale === "ja";
+  const badgeLabel = (key, ja, en) =>
+    typeof t === "function" ? t(key) : isJa ? ja : en || ja;
   if (!Array.isArray(items) || items.length === 0 || !odaiMeta) {
     return badgeMap;
   }
@@ -206,21 +213,21 @@ export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false,
       const total = getTotalLikes(it);
       if (maxLikes > 0 && total === maxLikes) {
         badgeMap.set(it.id, {
-          label: typeof t === "function" ? t("polaroidBoard.badgeBestVerse") : isEn ? "👑 Best Verse" : "👑 ベスト一句",
+          label: badgeLabel("polaroidBoard.badgeBestVerse", "👑 ベスト一句", "👑 Best Verse"),
           bg: "#fef3c7",
           color: "#92400e",
           border: "#f59e0b",
         });
       } else if (idx % 2 === 0) {
         badgeMap.set(it.id, {
-          label: typeof t === "function" ? t("polaroidBoard.badgeLeftTeam") : isEn ? "🌸 Left Team" : "🌸 左方（紅組）",
+          label: badgeLabel("polaroidBoard.badgeLeftTeam", "🌸 左方（紅組）", "🌸 Left Team"),
           bg: "#ffe4e6",
           color: "#9f1239",
           border: "#fda4af",
         });
       } else {
         badgeMap.set(it.id, {
-          label: typeof t === "function" ? t("polaroidBoard.badgeRightTeam") : isEn ? "🌊 Right Team" : "🌊 右方（白組）",
+          label: badgeLabel("polaroidBoard.badgeRightTeam", "🌊 右方（白組）", "🌊 Right Team"),
           bg: "#e0f2fe",
           color: "#075985",
           border: "#7dd3fc",
@@ -241,7 +248,7 @@ export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false,
       const key = String(it.displayChapter || it.displayTitle || "").trim();
       if (key && (counts.get(key) || 0) >= 2) {
         badgeMap.set(it.id, {
-          label: typeof t === "function" ? t("polaroidBoard.badgeDuplicate") : isEn ? "⚠️ Duplicate Scene" : "⚠️ かぶり中！",
+          label: badgeLabel("polaroidBoard.badgeDuplicate", "⚠️ かぶり中！", "⚠️ Duplicate Scene"),
           bg: "#fee2e2",
           color: "#991b1b",
           border: "#fca5a5",
@@ -255,11 +262,14 @@ export function computeCardRuleBadges(items = [], odaiMeta = null, isEn = false,
 }
 
 /**
- * テーマ名・説明文から関連する絵巻ハブページ情報を解決する
+ * テーマ名・説明文から関連する絵巻ハブページ情報を解決する。
+ * label は locale 非依存の英語固定ではなく、locale（ja 以外は en）で解決した値を返す。
  */
-export function resolveRelatedThemeHub(text) {
+export function resolveRelatedThemeHub(text, locale = "ja") {
   const s = String(text || "").toLowerCase();
   if (!s) return null;
+  const pickLabel = (ja, en) =>
+    locale === "ja" ? ja : en || ja;
 
   const allHubs = getAllHubPages();
   for (const hub of allHubs) {
@@ -276,6 +286,7 @@ export function resolveRelatedThemeHub(text) {
     ) {
       return {
         path: hub.path,
+        label: getLocalizedHubTitle(hub, locale),
         labelJa: hub.titleJa,
         labelEn: hub.titleEn || hub.titleJa,
       };
@@ -283,21 +294,98 @@ export function resolveRelatedThemeHub(text) {
   }
 
   if (/鳥獣|choju|chouju/.test(s)) {
-    return { path: CHOUJU_GIGA_HUB_PATH, labelJa: "鳥獣人物戯画一覧", labelEn: "Chōjū-giga" };
+    return {
+      path: CHOUJU_GIGA_HUB_PATH,
+      label: pickLabel("鳥獣人物戯画一覧", "Chōjū-giga"),
+      labelJa: "鳥獣人物戯画一覧",
+      labelEn: "Chōjū-giga",
+    };
   }
   if (/百鬼|付喪神|hyakki|tsukumogami/.test(s)) {
-    return { path: HYAKKI_HUB_PATH, labelJa: "百鬼夜行・付喪神一覧", labelEn: "Hyakki Yagyō" };
+    return {
+      path: HYAKKI_HUB_PATH,
+      label: pickLabel("百鬼夜行・付喪神一覧", "Hyakki Yagyō"),
+      labelJa: "百鬼夜行・付喪神一覧",
+      labelEn: "Hyakki Yagyō",
+    };
   }
   if (/九相|kusozu|kusouzu/.test(s)) {
-    return { path: KUSOUZU_HUB_PATH, labelJa: "九相図一覧", labelEn: "Kusōzu" };
+    return {
+      path: KUSOUZU_HUB_PATH,
+      label: pickLabel("九相図一覧", "Kusōzu"),
+      labelJa: "九相図一覧",
+      labelEn: "Kusōzu",
+    };
   }
   if (/洛中|rakuchu/.test(s)) {
-    return { path: RAKUCHU_RAKUGAI_HUB_PATH, labelJa: "洛中洛外図一覧", labelEn: "Rakuchū-rakugai-zu" };
+    return {
+      path: RAKUCHU_RAKUGAI_HUB_PATH,
+      label: pickLabel("洛中洛外図一覧", "Rakuchū-rakugai-zu"),
+      labelJa: "洛中洛外図一覧",
+      labelEn: "Rakuchū-rakugai-zu",
+    };
   }
   if (/屏風|byobu/.test(s)) {
-    return { path: BYOBU_HUB_PATH, labelJa: "屏風一覧", labelEn: "Byōbu Screens" };
+    return {
+      path: BYOBU_HUB_PATH,
+      label: pickLabel("屏風一覧", "Byōbu Screens"),
+      labelJa: "屏風一覧",
+      labelEn: "Byōbu Screens",
+    };
   }
   return null;
+}
+
+/**
+ * 保存済みポラロイド item の displayChapter を表示ロケールへ解決する。
+ * 既存データは撮影時の言語（多くは日本語の `第N帖 タイトル`）で固定されるため、
+ * 非日本語では英語フィールド → 源氏帖マスター（chapter_ch → chapter_en/titleen）→ 原文へ
+ * フォールバックして表示時にローカライズする。翻訳キーが渡された場合はそれを使用する。
+ *
+ * @param {{ displayChapter?: string, chapterTitleEn?: string, displayChapterEn?: string }} item
+ * @param {string} [locale]
+ * @param {(key: string, opts?: object) => string} [t]
+ * @returns {string}
+ */
+export function resolveLocalizedChapterLabel(item, locale = "ja", t = null) {
+  const raw =
+    typeof item?.displayChapter === "string" ? item.displayChapter.trim() : "";
+  if (!raw) return raw;
+  if (!locale || locale === "ja") {
+    // 英語で保存された源氏帖ラベルも日本語表示へ逆解決する（既存データ混在対応）
+    const enMatch = raw.match(/^Chapter\s+([0-9]+)(?::\s*(.*))?$/i);
+    if (enMatch) {
+      const row = GENJI_CHAPTERS.find(
+        (c) => String(c.chapter_en) === enMatch[1]
+      );
+      if (row) {
+        const num = String(row.chapter_ch || enMatch[1]);
+        const title = String(row.title || enMatch[2] || "").trim();
+        return title ? `第${num}帖 ${title}` : `第${num}帖`;
+      }
+    }
+    return raw;
+  }
+  const localized =
+    (typeof item?.chapterTitleEn === "string" && item.chapterTitleEn.trim()) ||
+    (typeof item?.displayChapterEn === "string" && item.displayChapterEn.trim());
+  if (localized) return localized;
+
+  const match = raw.match(/^第\s*([^\s帖]+)\s*帖[\s　]*(.*)$/);
+  if (!match) return raw;
+  const chLabel = match[1];
+  const row =
+    GENJI_CHAPTERS.find((c) => String(c.chapter_ch) === chLabel) ||
+    GENJI_CHAPTERS.find((c) => String(c.chapter_en) === chLabel);
+  if (!row) return raw;
+  const num = String(row.chapter_en || chLabel);
+  const title = String(row.titleen || match[2] || "").trim();
+  if (typeof t === "function") {
+    return title
+      ? t("polaroidBoard.chapterNumberWithTitle", { num, title })
+      : t("polaroidBoard.chapterNumber", { num });
+  }
+  return title ? `Chapter ${num}: ${title}` : `Chapter ${num}`;
 }
 
 /**

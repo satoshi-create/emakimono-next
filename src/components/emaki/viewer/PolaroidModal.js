@@ -177,6 +177,7 @@ export function PolaroidModal({
     titleEn,
     scrollTitleEn,
     isEn,
+    locale,
   });
 
   // ---------------------------------------------------------------------------

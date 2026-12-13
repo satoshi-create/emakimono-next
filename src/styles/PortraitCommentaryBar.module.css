@@ -66,13 +66,67 @@
 }
 
 .titleBtn {
+  flex: 1 1 auto;
+  min-width: 0;
   cursor: default;
 }
 
 .title {
-  -webkit-line-clamp: 2;
   font-size: clamp(1.02rem, 2.6vw, 1.3rem);
   line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+}
+
+/* --- スマホ縦画面ヘッダー上部の2段レイアウト ---
+   1行目: タイトル（改行なし・全幅）
+   2行目: 段番号バッジ＋いいね/シェア/カメラ（横並びのまま右寄せ）
+   .portraitInlineBar 配下に限定することで SceneCommentaryBar の
+   .titleLine / .titleActions（landscape・PC）には影響させない。 */
+.portraitInlineBar .titleLine {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  /* 親 .header が左右パディングを持つため二重余白を避ける */
+  padding: 0;
+}
+
+.portraitInlineBar .titleBtn {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.portraitInlineBar .title {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: unset;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2行目: バッジ＋操作アイコン群を右寄せで整列 */
+.portraitInlineBar .titleActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  flex: 0 0 auto;
+  width: 100%;
+  margin-left: 0;
 }
 
 .bodyRow {
