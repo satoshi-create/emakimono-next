@@ -165,17 +165,17 @@ export async function recordEmakiLoopVideo({
   // Blob の type には ";codecs=..." を除いたベース MIME を設定する（Web Share API の
   // canShare 判定が codecs 付き MIME を拒否する端末があるため）。
   //
-  // なぜ WebM(VP8) を優先するか:
-  // Chromium 系（Android Chrome 等）で MP4/H.264 を選ぶとハードウェアエンコーダが
-  // 使われるが、同一ページで録画を3回以上連続起動するとエンコーダ初期化が失敗し、
-  // ヘッダ／インデックスが壊れて「再生できない Blob」が返るケースがある。
-  // ソフトウェア実装の VP8/WebM を優先し、WebM 非対応端末（iOS Safari 等）のみ
-  // MP4/H.264 へフォールバックすることで連続生成でもデコード可能な状態を保つ。
+  // なぜ MP4(H.264) を優先するか:
+  // AQUOS wish3 等の Android 標準プレイヤー・SNS 共有は MP4(H.264) を前提としており、
+  // WebM(VP8) を渡すと「再生できない」と判定される端末がある。
+  // 連続生成時の破損はタイムスライス分割（moov/mdat の断片化）が原因のため、
+  // recorder.start() の単一チャンク出力＋requestFrame 明示送出で整合を担保する。
+  // WebM は MP4 非対応環境向けのフォールバックに留める。
   const MIME_CANDIDATES = [
-    { recorder: "video/webm;codecs=vp8", base: "video/webm" },
-    { recorder: "video/webm", base: "video/webm" },
     { recorder: "video/mp4;codecs=avc1.42E01E", base: "video/mp4" },
     { recorder: "video/mp4", base: "video/mp4" },
+    { recorder: "video/webm;codecs=vp8", base: "video/webm" },
+    { recorder: "video/webm", base: "video/webm" },
   ];
   const supportsType = (type) => {
     try {
@@ -264,10 +264,12 @@ export async function recordEmakiLoopVideo({
   let videoBlob = null;
   let framesDrawn = 0;
   try {
-    // timeslice を渡して 250ms ごとにチャンクを確定させる。
-    // 1つの巨大チャンクにまとめて最後に書き出すと、連続生成時にコンテナ
-    // ヘッダ／インデックスが壊れた Blob になり再生できなくなるため。
-    recorder.start(250);
+    // timeslice を渡さず recorder.start() で録画する。
+    // 250ms 等の短いタイムスライスで MP4 を分割すると、一部の Android / Chromium で
+    // moov / mdat ボックスが断片化し「再生できない Blob」になるため、停止時に
+    // 完結した MP4 コンテナを 1 回で出力させる。フレーム数は描画直後の
+    // requestFrame() 1 回で保証する（同一時刻の連打は PTS 重複を招く）。
+    recorder.start();
 
     // 固定 setTimeout の積み上げではなく実時間（performance.now）で進行度を決める。
     // 低スペック端末で描画が重くても、実時間5秒で必ずループを抜ける。

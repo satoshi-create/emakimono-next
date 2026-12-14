@@ -527,8 +527,9 @@ const ZoomLayer = ({
         title: workTitle || "",
         chapterTitle: sceneHeading || "",
         pageUrl,
-        // RTL の絵巻は右→左、LTR 作品（バイユー等）は左→右へパンさせる
-        isLtr: data?.readingDirection === "ltr",
+        // RTL の絵巻は右→左、LTR 作品（バイユーのタペストリー等）は左→右へパンさせる。
+        // 親から渡される isLtr を優先し、未指定時のみ data.readingDirection を見る。
+        isLtr: Boolean(isLtr || data?.readingDirection === "ltr"),
         onProgress: (p) => {
           if (shortRunIdRef.current === runId) setShortProgress(p);
         },
