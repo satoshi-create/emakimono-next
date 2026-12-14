@@ -2,6 +2,17 @@
 // 低スペック端末（AQUOS wish3 等）でも 5 秒以内にエンコードし切れるよう 720x1280 に最適化。
 export const SHORT_VIDEO_FRAME = Object.freeze({ width: 720, height: 1280 });
 
+// =============================================================================
+// デバッグスイッチ（検証完了後は false にして一括停止）
+// =============================================================================
+const DEBUG_SHORT_VIDEO_WORK = true;
+
+function logDebug(tag, ...args) {
+  if (!DEBUG_SHORT_VIDEO_WORK) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 // 9:16 キャンバスへ引き伸ばす際の「1080x1920 基準」座標の比率変換元
 const CANVAS_BASE_WIDTH = 1080;
 
@@ -78,6 +89,7 @@ export function resolveShortVideoZoom({
  * @param {Function} [params.onProgress] - 進捗コールバック (0〜100)
  * @param {boolean} [params.autoDownload=true] - false を渡すと自動DLせず Blob を返却のみ行う
  * @param {AbortSignal} [params.signal] - 録画キャンセル用（abort で即停止しリソースを解放）
+ * @param {boolean} [params.isLtr=false] - true なら左→右（LTR作品: バイユー等）、false なら右→左（絵巻 RTL）
  * @returns {Promise<{ blob: Blob, filename: string, mimeType: string }>}
  */
 export async function recordEmakiLoopVideo({
@@ -93,6 +105,7 @@ export async function recordEmakiLoopVideo({
   onProgress = () => {},
   autoDownload = true,
   signal = null,
+  isLtr = false,
 }) {
   if (!image) throw new Error("Image is required for recording");
   if (signal?.aborted) throw createAbortError();
@@ -116,6 +129,22 @@ export async function recordEmakiLoopVideo({
   // 9:16 フルブリード: 余白を作らず、絵巻画像をキャンバス全面に cover フィットさせる基準倍率
   const coverScale = Math.max(CANVAS_W / imgW, CANVAS_H / imgH);
   const safeZoom = Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
+
+  logDebug("REC:init", {
+    imgW,
+    imgH,
+    CANVAS_W,
+    CANVAS_H,
+    FPS,
+    DURATION_MS,
+    coverScale,
+    zoom,
+    safeZoom,
+    centerPoint,
+    imageSrc: String(image.currentSrc || image.src || "").slice(0, 200),
+    imageComplete: image.complete,
+    imageNatural: { w: image.naturalWidth, h: image.naturalHeight },
+  });
   // 5秒間で流すパン移動幅（キャンバス幅の18%を緩やかに移動）
   const panSweep = CANVAS_W * 0.18;
   // 下部テキスト帯の黒グラデーション開始位置
@@ -132,14 +161,21 @@ export async function recordEmakiLoopVideo({
   overlayGradient.addColorStop(0, "rgba(0, 0, 0, 0)");
   overlayGradient.addColorStop(1, "rgba(0, 0, 0, 0.75)");
 
-  // サポートされているMIMEタイプを判定（MP4/H.264 優先、非対応端末のみ WebM へフォールバック）
+  // サポートされているMIMEタイプを判定する。
   // Blob の type には ";codecs=..." を除いたベース MIME を設定する（Web Share API の
   // canShare 判定が codecs 付き MIME を拒否する端末があるため）。
+  //
+  // なぜ WebM(VP8) を優先するか:
+  // Chromium 系（Android Chrome 等）で MP4/H.264 を選ぶとハードウェアエンコーダが
+  // 使われるが、同一ページで録画を3回以上連続起動するとエンコーダ初期化が失敗し、
+  // ヘッダ／インデックスが壊れて「再生できない Blob」が返るケースがある。
+  // ソフトウェア実装の VP8/WebM を優先し、WebM 非対応端末（iOS Safari 等）のみ
+  // MP4/H.264 へフォールバックすることで連続生成でもデコード可能な状態を保つ。
   const MIME_CANDIDATES = [
-    { recorder: "video/mp4;codecs=avc1.42E01E", base: "video/mp4" },
-    { recorder: "video/mp4", base: "video/mp4" },
     { recorder: "video/webm;codecs=vp8", base: "video/webm" },
     { recorder: "video/webm", base: "video/webm" },
+    { recorder: "video/mp4;codecs=avc1.42E01E", base: "video/mp4" },
+    { recorder: "video/mp4", base: "video/mp4" },
   ];
   const supportsType = (type) => {
     try {
@@ -151,10 +187,52 @@ export async function recordEmakiLoopVideo({
   const mimeCandidate = MIME_CANDIDATES.find((c) => supportsType(c.recorder)) || null;
   const baseMimeType = mimeCandidate?.base || "video/webm";
 
-  const stream = canvas.captureStream(FPS);
+  logDebug("REC:mime", {
+    mediaRecorderAvailable: typeof MediaRecorder !== "undefined",
+    probes: MIME_CANDIDATES.map((c) => ({ type: c.recorder, ok: supportsType(c.recorder) })),
+    chosenRecorder: mimeCandidate?.recorder ?? null,
+    baseMimeType,
+  });
+
+  // フレーム欠落対策: 自動キャプチャ（captureStream(FPS)）はタブが非アクティブだと
+  // 間引かれ、「尺はあるがコマが極端に少ない再生不能動画」になりやすい。
+  // CanvasCaptureMediaStreamTrack.requestFrame が使える環境では captureStream(0) にして
+  // 描画のたびに明示的に 1 フレームを送出し、生成物のフレーム数を保証する。
+  const canRequestFrame =
+    typeof CanvasCaptureMediaStreamTrack !== "undefined" &&
+    typeof CanvasCaptureMediaStreamTrack.prototype?.requestFrame === "function";
+  // Safari 等で frameRate=0 を受理しない実装に備え、失敗時は FPS 指定へ戻す
+  let stream;
+  try {
+    stream = canvas.captureStream(canRequestFrame ? 0 : FPS);
+  } catch (e) {
+    stream = canvas.captureStream(FPS);
+  }
+  const videoTrack = stream.getVideoTracks()[0] ?? null;
+  const requestFrame =
+    canRequestFrame && typeof videoTrack?.requestFrame === "function"
+      ? () => {
+          try {
+            videoTrack.requestFrame();
+          } catch (e) {}
+        }
+      : null;
   const recorderOptions = { videoBitsPerSecond: VIDEO_BITS_PER_SECOND };
   if (mimeCandidate) recorderOptions.mimeType = mimeCandidate.recorder;
   const recorder = new MediaRecorder(stream, recorderOptions);
+
+  logDebug("REC:stream", {
+    recorderOptions,
+    recorderState: recorder.state,
+    canRequestFrame,
+    tracks: stream.getVideoTracks().map((track) => ({
+      kind: track.kind,
+      label: track.label,
+      readyState: track.readyState,
+      enabled: track.enabled,
+      muted: track.muted,
+    })),
+  });
 
   const chunks = [];
   recorder.ondataavailable = (e) => {
@@ -164,7 +242,16 @@ export async function recordEmakiLoopVideo({
   const recordingPromise = new Promise((resolve, reject) => {
     recorder.onstop = () => {
       try {
-        resolve(new Blob(chunks, { type: baseMimeType }));
+        const recordedBlob = new Blob(chunks, { type: baseMimeType });
+        logDebug("REC:onstop", {
+          chunkCount: chunks.length,
+          chunkBytes: chunks.reduce((sum, c) => sum + (c.size || 0), 0),
+          videoBlobSize: recordedBlob.size,
+          videoBlobType: recordedBlob.type,
+          baseMimeType,
+          recorderState: recorder.state,
+        });
+        resolve(recordedBlob);
       } catch (err) {
         reject(err);
       }
@@ -175,8 +262,12 @@ export async function recordEmakiLoopVideo({
   recordingPromise.catch(() => {});
 
   let videoBlob = null;
+  let framesDrawn = 0;
   try {
-    recorder.start();
+    // timeslice を渡して 250ms ごとにチャンクを確定させる。
+    // 1つの巨大チャンクにまとめて最後に書き出すと、連続生成時にコンテナ
+    // ヘッダ／インデックスが壊れた Blob になり再生できなくなるため。
+    recorder.start(250);
 
     // 固定 setTimeout の積み上げではなく実時間（performance.now）で進行度を決める。
     // 低スペック端末で描画が重くても、実時間5秒で必ずループを抜ける。
@@ -186,8 +277,10 @@ export async function recordEmakiLoopVideo({
       const elapsedMs = performance.now() - startTime;
       // 進行度 t: 0 -> 1
       const progress = Math.min(1, elapsedMs / DURATION_MS);
-      // 絵巻の鑑賞順序（右から左へ読み進む視点）に合わせ、カメラが右→左へパンする方向へ移動
-      const panOffset = (progress - 0.5) * panSweep;
+      // 絵巻の鑑賞順序（右から左へ読み進む視点）に合わせ、カメラが右→左へパンする。
+      // LTR 作品（バイユーのタペストリー等）は鑑賞順序が左→右なので符号を反転させる。
+      const directionSign = isLtr ? -1 : 1;
+      const panOffset = (progress - 0.5) * panSweep * directionSign;
       // safeZoom は cover フィット基準の相対倍率。基準倍率の二重掛けをしないこと。
       const scale = coverScale * safeZoom;
       const drawW = imgW * scale;
@@ -209,6 +302,7 @@ export async function recordEmakiLoopVideo({
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       ctx.drawImage(image, dx, dy, drawW, drawH);
+      framesDrawn += 1;
 
       // 2. 下部の黒グラデーション（テキスト可読性の確保）
       ctx.fillStyle = overlayGradient;
@@ -295,6 +389,9 @@ export async function recordEmakiLoopVideo({
         } catch (e) {}
       }
 
+      // 明示キャプチャ: オーバーレイ描画まで終えた完成フレームを 1 枚送出する
+      if (requestFrame) requestFrame();
+
       onProgress(Math.round(progress * 100));
 
       // 実時間で5秒に到達したら終了（端末性能に依存せず尺を固定）
@@ -303,6 +400,15 @@ export async function recordEmakiLoopVideo({
       await new Promise((r) => setTimeout(r, 1000 / FPS));
     }
 
+    logDebug("REC:loopDone", {
+      framesDrawn,
+      elapsedMs: Math.round(performance.now() - startTime),
+      expectedFrames: Math.round(DURATION_SEC * FPS),
+      scale: coverScale * safeZoom,
+      drawW: imgW * coverScale * safeZoom,
+      drawH: imgH * coverScale * safeZoom,
+    });
+
     // 録画停止 → onstop（＝実ファイル確定）を待つ。onstop 不発火端末でも 15 秒で打ち切る
     if (recorder.state !== "inactive") recorder.stop();
     videoBlob = await withTimeout(
@@ -310,6 +416,16 @@ export async function recordEmakiLoopVideo({
       STOP_TIMEOUT_MS,
       "MediaRecorder did not emit stop"
     );
+
+    logDebug("REC:videoBlob", {
+      size: videoBlob?.size ?? 0,
+      type: videoBlob?.type ?? null,
+      baseMimeType,
+      chunkCount: chunks.length,
+      chunkBytes: chunks.reduce((sum, c) => sum + (c.size || 0), 0),
+      framesDrawn,
+      recorderState: recorder.state,
+    });
   } finally {
     // 正常終了・キャンセル・エラーのいずれでも stream と canvas を必ず解放する
     try {

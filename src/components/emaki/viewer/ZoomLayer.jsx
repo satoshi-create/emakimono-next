@@ -56,6 +56,18 @@ function logDebug(tag, ...args) {
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
 }
 
+// =============================================================================
+// ショート動画生成の実測デバッグ（検証完了後は false にして一括停止）
+// ※ 既存の logDebug はズーム/パン同期用に使用済みのため、別名で同等のロガーを持つ
+// =============================================================================
+const DEBUG_SHORT_VIDEO_WORK = true;
+
+function logShortVideoDebug(tag, ...args) {
+  if (!DEBUG_SHORT_VIDEO_WORK) return;
+  const time = performance.now().toFixed(1);
+  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
+}
+
 const DEBUG_QUIZ_JUMP_VERIFY = false;
 
 function logJumpVerify(tag, payload) {
@@ -133,6 +145,15 @@ const ZoomLayer = ({
   const shortRunIdRef = useRef(0);
   // 進行中の録画を即停止するための AbortController（トーストを閉じる／ズーム終了時に abort する）
   const shortAbortRef = useRef(null);
+  // 直前の生成 Blob の参照。state を null にしても Blob は GC まで残るため、
+  // 新規生成の開始時・破棄時に ref 側も明示的に手放して連続生成時のメモリ圧迫を防ぐ。
+  const shortVideoBlobRef = useRef(null);
+  // 直前の shortVideo（Blob 参照）を即座に破棄する。連続生成（3回目以降）で
+  // エンコーダが落ちる一因となる巨大 Blob の残留を防ぐための共通処理。
+  const releaseShortVideo = () => {
+    shortVideoBlobRef.current = null;
+    setShortVideo(null);
+  };
   // ファイル直接共有に非対応だった場合の案内表示フラグ（無言ダウンロードの防止）
   const [shortShareUnsupported, setShortShareUnsupported] = useState(false);
 
@@ -199,15 +220,16 @@ const ZoomLayer = ({
     shortRunIdRef.current += 1;
     setShortState((prev) => (prev === "generating" ? "idle" : prev));
     setShortProgress(0);
-    setShortVideo(null);
+    releaseShortVideo();
     return undefined;
   }, [isZoomed]);
 
-  // アンマウント時も録画を残さない
+  // アンマウント時も録画と直前 Blob 参照を残さない
   useEffect(
     () => () => {
       shortAbortRef.current?.abort();
       shortAbortRef.current = null;
+      shortVideoBlobRef.current = null;
     },
     []
   );
@@ -420,7 +442,8 @@ const ZoomLayer = ({
     // 直前の録画が残っていれば確実に停止してから開始する
     shortAbortRef.current?.abort();
     shortAbortRef.current = controller;
-    setShortVideo(null);
+    // 直前の生成物（Blob 参照）を先に解放してから新しい録画を始める
+    releaseShortVideo();
     setShortProgress(0);
     setShortShareUnsupported(false);
     setShortState("generating");
@@ -436,7 +459,27 @@ const ZoomLayer = ({
       const sourceImage = loaded?.naturalWidth ? loaded : targetImg;
       const naturalW = sourceImage.naturalWidth || 0;
       const naturalH = sourceImage.naturalHeight || 0;
-      if (!naturalW || !naturalH) throw new Error("Image not loaded");
+
+      logShortVideoDebug("SHORT:sourceImage", {
+        sceneIndex,
+        srcUrl: String(srcUrl || "").slice(0, 240),
+        usedCrossOrigin: sourceImage === loaded,
+        loadedNatural: loaded ? { w: loaded.naturalWidth, h: loaded.naturalHeight } : null,
+        naturalW,
+        naturalH,
+        domCurrentSrc: String(targetImg.currentSrc || targetImg.src || "").slice(0, 240),
+        domComplete: targetImg.complete,
+        domCrossOrigin: targetImg.crossOrigin ?? null,
+      });
+
+      if (!naturalW || !naturalH) {
+        logShortVideoDebug("SHORT:sourceImageError", {
+          sceneIndex,
+          srcUrl: String(srcUrl || "").slice(0, 240),
+          message: "Image not loaded",
+        });
+        throw new Error("Image not loaded");
+      }
 
       // 表示中の矩形から、画面中央が元画像上のどこに当たるかを逆算
       const rect = targetImg.getBoundingClientRect();
@@ -463,6 +506,20 @@ const ZoomLayer = ({
 
       const pageUrl =
         typeof window !== "undefined" ? window.location.href : "";
+      logShortVideoDebug("SHORT:recordStart", {
+        sceneIndex,
+        naturalW,
+        naturalH,
+        stageW,
+        stageH,
+        visibleW,
+        visibleH,
+        centerPoint,
+        recordZoom,
+        title: workTitle || "",
+        chapterTitle: sceneHeading || "",
+      });
+
       const result = await recordEmakiLoopVideo({
         image: sourceImage,
         centerPoint,
@@ -470,6 +527,8 @@ const ZoomLayer = ({
         title: workTitle || "",
         chapterTitle: sceneHeading || "",
         pageUrl,
+        // RTL の絵巻は右→左、LTR 作品（バイユー等）は左→右へパンさせる
+        isLtr: data?.readingDirection === "ltr",
         onProgress: (p) => {
           if (shortRunIdRef.current === runId) setShortProgress(p);
         },
@@ -482,12 +541,24 @@ const ZoomLayer = ({
       const blob = result?.blob ?? result;
       if (!blob) throw new Error("Empty video blob");
       const mimeType = result?.mimeType || blob.type || "video/webm";
+
+      logShortVideoDebug("SHORT:result", {
+        runId,
+        sceneIndex,
+        blobSize: blob.size,
+        blobType: blob.type,
+        resolvedMimeType: mimeType,
+        filename: result?.filename ?? null,
+        canShareShortFile,
+      });
       const ext = mimeType.includes("mp4") ? "mp4" : "webm";
       const nextVideo = {
         blob,
         filename: result?.filename || `emakimono-short-${Date.now()}.${ext}`,
         mimeType,
       };
+      // 破棄時に確実に解放できるよう Blob 参照を ref 側にも保持する
+      shortVideoBlobRef.current = blob;
       setShortVideo(nextVideo);
       setShortState("ready");
       // ファイル直接共有が使えない環境（PCブラウザ・ローカルHTTP開発環境）では
@@ -499,6 +570,12 @@ const ZoomLayer = ({
         // キャンセル時はエラートーストを出さない（状態は閉じる／ズーム終了側で idle に戻す）
         return;
       }
+      logShortVideoDebug("SHORT:failed", {
+        runId,
+        name: err?.name ?? null,
+        message: err?.message ?? String(err),
+        aborted: Boolean(controller.signal.aborted),
+      });
       console.error("[ZoomLayer] Short video generation failed:", err);
       setShortProgress(0);
       setShortState("error");
@@ -514,7 +591,7 @@ const ZoomLayer = ({
     shortRunIdRef.current += 1;
     setShortState("idle");
     setShortProgress(0);
-    setShortVideo(null);
+    releaseShortVideo();
     setShortShareUnsupported(false);
   };
 
