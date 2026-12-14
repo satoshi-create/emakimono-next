@@ -896,6 +896,13 @@
     overflow: hidden;
   }
 
+  /* 9:16 ショート: 横画面でも高さ基準で縦長比率を維持 */
+  .landscapePreviewCol [data-polaroid-frame][data-layout-mode="short"] {
+    width: auto;
+    height: 100% !important;
+    max-height: 100%;
+  }
+
   .landscapeControlsCol {
     display: flex;
     flex-direction: column;

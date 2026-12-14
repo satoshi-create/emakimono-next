@@ -57,5 +57,27 @@
     "rawSlicePreviewAlt": "Source panorama preview {n}",
     "sliceWideBatchHint": "Some panels are extremely wide in output pixels—consider adding more cut lines.",
     "sliceWideItem": "Panel {index}: {outputWidth}px wide"
+  },
+  "zoomLayer": {
+    "dialogLabel": "Zoom view",
+    "autoPlay": "Auto-pan play (glide sideways)",
+    "pauseAutoPlay": "Pause auto-pan",
+    "cleanMode": "Clean view (hide buttons for recording)",
+    "cleanModeExit": "Exit clean view",
+    "progressLabel": "Viewing position",
+    "commentaryShort": "Commentary",
+    "captureShort": "Crop",
+    "likeShort": "Like",
+    "shareShort": "Share",
+    "resetScale": "1:1",
+    "shortVideo": "Short",
+    "shortVideoGenerating": "Generating video",
+    "shortVideoReady": "Ready!",
+    "shortVideoShare": "Share",
+    "shortVideoSave": "Save",
+    "shortVideoClose": "Close",
+    "shortVideoError": "Video generation failed",
+    "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)",
+    "shortVideoShareFailed": "Saved to device because direct sharing is unsupported."
   }
 }

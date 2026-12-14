@@ -8,7 +8,6 @@ import {
   faMagnifyingGlassMinus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import zoomStyles from "@/styles/ZoomLayer.module.css";
 import { TbRectangle } from "react-icons/tb";
 
 export function EmakiViewerChrome({
@@ -113,7 +112,7 @@ export function EmakiViewerChrome({
         />
       )}
       {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && (
-        <div className={zoomStyles.theaterAnchor}>
+        <div className="hidden lg:block absolute inset-0 z-50 pointer-events-none -translate-x-24">
           <ActionButton
             icon={<TbRectangle style={{ fontSize: "1.5em" }} aria-hidden />}
             description={
@@ -132,7 +131,7 @@ export function EmakiViewerChrome({
       )}
       {scroll && !isZoomed && (
         <>
-          <div className={zoomStyles.toggleAnchor}>
+          <div className="absolute inset-0 z-[80] pointer-events-none -translate-x-10 md:-translate-x-12">
             <ActionButton
               icon={
                 <FontAwesomeIcon

@@ -57,5 +57,27 @@
     "rawSlicePreviewAlt": "長尺元画像プレビュー {n}",
     "sliceWideBatchHint": "一部コマの出力幅が大きすぎます。区切り線を追加して分割することを検討してください。",
     "sliceWideItem": "コマ{index}: 幅{outputWidth}px"
+  },
+  "zoomLayer": {
+    "dialogLabel": "ズーム表示",
+    "autoPlay": "自動再生（横に流して鑑賞）",
+    "pauseAutoPlay": "自動再生を一時停止",
+    "cleanMode": "クリーン表示（ボタンを隠して録画）",
+    "cleanModeExit": "クリーン表示を解除",
+    "progressLabel": "鑑賞位置",
+    "commentaryShort": "解説",
+    "captureShort": "切り出し",
+    "likeShort": "いいね",
+    "shareShort": "共有",
+    "resetScale": "等倍",
+    "shortVideo": "ショート",
+    "shortVideoGenerating": "動画生成中",
+    "shortVideoReady": "準備完了！",
+    "shortVideoShare": "シェア",
+    "shortVideoSave": "保存",
+    "shortVideoClose": "閉じる",
+    "shortVideoError": "動画の生成に失敗しました",
+    "shortVideoSaved": "動画を保存しました（スマホHTTPS環境では直接SNS共有が可能）",
+    "shortVideoShareFailed": "直接共有できないため端末に保存しました"
   }
 }

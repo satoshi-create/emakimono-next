@@ -1,12 +1,16 @@
 /* Tailwind utility classes are enabled without Preflight to prevent breaking existing CSS Modules / Chakra UI styles */
-@import "tailwindcss/utilities" layer(utilities);
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities";
+@source "../";
 
-*,
-::after,
-::before {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  *,
+  ::after,
+  ::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -613,5 +617,40 @@ button {
     animation: none;
     opacity: 0.8;
     transition: opacity 1.5s ease-out;
+  }
+}
+
+/* ZoomLayer: 表示フェードイン / 操作ヒントのフェード（旧 ZoomLayer.module.css から移設）
+   iOS WebKit のテクスチャ解像度固着（Bug 27684）を避けるため、
+   animation-fill-mode: both / will-change / 3D 昇格は付与しない。 */
+@keyframes zoomLayerFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomHintFadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
   }
 }

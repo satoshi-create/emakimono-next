@@ -115,6 +115,26 @@ const SceneCommentaryBar = ({
       window.removeEventListener("emaki:spot-badge-select", onBadgeSelect);
   }, [closeBarIfCompact]);
 
+  // 縦画面ズーム右端の「解説」アイコンからシートを展開する
+  useEffect(() => {
+    const onCommentaryOpen = () => shell.setClosed(false);
+    window.addEventListener("emaki:commentary-open", onCommentaryOpen);
+    return () =>
+      window.removeEventListener("emaki:commentary-open", onCommentaryOpen);
+  }, [shell.setClosed]);
+
+  // 解説シートの開閉状態をオーケストレーター（→縦画面ズームの下部キャプション）へ通知する。
+  // 開いている間は段タイトルがパネル側ヘッダーに出るため、キャプション側の重複表示を避ける。
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    window.dispatchEvent(
+      new CustomEvent("emaki:commentary-state", {
+        detail: { open: !shell.closed },
+      })
+    );
+    return undefined;
+  }, [shell.closed]);
+
   const barWrapRef = shell.wrapRef;
   const zoomOutsideTapRef = useRef(null);
 
@@ -405,6 +425,9 @@ const SceneCommentaryBar = ({
     />
   );
 
+  // 縦画面ズーム中は右端の「解説」アイコンから開くため、再オープンピルは描画しない
+  if (shell.closed && isZoomed && orientation === "portrait") return null;
+
   if (shell.closed) {
     const compactDefault = locale === "en" ? "Commentary" : "解説";
     let showLabel = t("viewer.showCommentaryCompact", {
@@ -451,6 +474,11 @@ const SceneCommentaryBar = ({
         data-commentary-bar="true"
         data-orientation={orientation}
         data-fullscreen={shell.cardFloats ? "true" : "false"}
+        style={
+          isZoomed && orientation === "portrait"
+            ? { maxWidth: "calc(100% - 4.5rem)" }
+            : undefined
+        }
       onWheel={(e) => e.stopPropagation()}
       onTouchStart={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
@@ -609,6 +637,10 @@ const SceneCommentaryBar = ({
       data-fullscreen={shell.cardFloats ? "true" : "false"}
       style={{
         ...viewerThemeStyle,
+        /* ズーム中は右端の縦積みアクションバーと重ならない幅に収める */
+        ...(isZoomed && orientation === "portrait"
+          ? { maxWidth: "calc(100% - 4.5rem)" }
+          : null),
         ...(shell.cardFloats && shell.cardPos
           ? {
               transform: `translate3d(${shell.cardPos.x}px, ${shell.cardPos.y}px, 0)`,
@@ -658,6 +690,7 @@ const SceneCommentaryBar = ({
             sectionPageLabel={sectionPageLabel}
             showHubLinks={orientation !== "portrait"}
             showShare
+            hideSceneActions={Boolean(isZoomed && orientation === "portrait")}
             showCloseButton
           />
           <SceneCommentaryBarBodyView

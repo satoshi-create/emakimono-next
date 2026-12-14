@@ -37,6 +37,8 @@ export default function useEmakiPolaroidBridge({
   const [polaroidSceneIndex, setPolaroidSceneIndex] = useState(0);
   const [polaroidInitialZoom, setPolaroidInitialZoom] = useState(undefined);
   const [polaroidInitialPan, setPolaroidInitialPan] = useState(undefined);
+  // 初期レイアウト（"polaroid" | "short"）。縦画面ズームの「切り出し」では "short" が入る
+  const [polaroidInitialLayout, setPolaroidInitialLayout] = useState("polaroid");
   const [captureRevision, setCaptureRevision] = useState(0);
 
   // ---------------------------------------------------------------------------
@@ -57,7 +59,7 @@ export default function useEmakiPolaroidBridge({
   // 3. アクションハンドラ
   // ---------------------------------------------------------------------------
   // [フロー 5] ズーム中からのポラロイド撮影（DOM 1点サンプリング方式）
-  const handleCaptureFromZoom = useCallback(() => {
+  const handleCaptureFromZoom = useCallback((initialLayout = "polaroid") => {
     const items = processedEmakis || [];
     const currentScale = Number.isFinite(zoomScale) && zoomScale > 0 ? zoomScale : 1;
     const clampedZoom = Math.min(Math.max(currentScale, ZOOM_MIN), ZOOM_MAX);
@@ -168,6 +170,7 @@ export default function useEmakiPolaroidBridge({
     setPolaroidSceneIndex(targetIndex);
     setPolaroidInitialZoom(clampedZoom);
     setPolaroidInitialPan(initialPan);
+    setPolaroidInitialLayout(initialLayout === "short" ? "short" : "polaroid");
     setCaptureRevision((rev) => rev + 1);
     setIsPolaroidModalOpen(true);
 
@@ -187,7 +190,7 @@ export default function useEmakiPolaroidBridge({
   ]);
 
   // [フロー 6] 通常表示時（非ズーム時）のポラロイド起動
-  const handleOpenPolaroidModal = useCallback(() => {
+  const handleOpenPolaroidModal = useCallback((initialLayout = "polaroid") => {
     const el = articleRef.current;
     const items = processedEmakis || [];
 
@@ -236,6 +239,7 @@ export default function useEmakiPolaroidBridge({
     setPolaroidSceneIndex(targetIndex);
     setPolaroidInitialZoom(undefined);
     setPolaroidInitialPan(initialPan);
+    setPolaroidInitialLayout(initialLayout === "short" ? "short" : "polaroid");
     setCaptureRevision((rev) => rev + 1);
     setIsPolaroidModalOpen(true);
 
@@ -252,6 +256,7 @@ export default function useEmakiPolaroidBridge({
     setIsPolaroidModalOpen(false);
     setPolaroidInitialZoom(undefined);
     setPolaroidInitialPan(undefined);
+    setPolaroidInitialLayout("polaroid");
   }, []);
 
   return {
@@ -262,6 +267,7 @@ export default function useEmakiPolaroidBridge({
     polaroidSceneIndex,
     polaroidInitialZoom,
     polaroidInitialPan,
+    polaroidInitialLayout,
     polaroidModalKey: `${polaroidSceneIndex}-${captureRevision}`,
   };
 }

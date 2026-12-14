@@ -69,6 +69,7 @@ export default function useEmakiZoomBridge({
     polaroidSceneIndex,
     polaroidInitialZoom,
     polaroidInitialPan,
+    polaroidInitialLayout,
     polaroidModalKey,
   } = useEmakiPolaroidBridge({
     data,
@@ -577,6 +578,7 @@ export default function useEmakiZoomBridge({
     polaroidSceneIndex,
     polaroidInitialZoom,
     polaroidInitialPan,
+    polaroidInitialLayout,
     polaroidModalKey,
   };
 }
