@@ -4,7 +4,7 @@ import { getAllHubPages, getHubSlugsForEmaki } from "@/libs/hubPages";
 import styles from "@/styles/CardA.module.css";
 import {
   emakiDisplayTitle,
-  formatEraLabel,
+  formatEraBadgeLabel,
   formatTypeLabel,
   getLocalizedField,
 } from "@/utils/emakiDisplayTitle";
@@ -143,7 +143,16 @@ const SingleCardA = ({
         </h4>
       )}
       <div className={styles.card} style={{ position: "relative" }}>
-        {/* TEMP_HIDE_DEV_DELETE: card delete button */}
+        {process.env.NODE_ENV === "development" && titleen ? (
+          <button
+            type="button"
+            aria-label="開発: 作品削除"
+            onClick={handleDevDeleteScroll}
+            className="absolute top-2 right-2 z-20 flex h-8 w-8 items-center justify-center rounded-md border border-red-700/50 bg-red-600/90 p-0 text-white cursor-pointer"
+          >
+            <FontAwesomeIcon icon={faTrash} className="text-[14px]" />
+          </button>
+        ) : null}
         <div className={styles.single} style={{ position: "relative" }}>
           <Link href={viewerHref}>
             <a className={styles.singleLink}>
@@ -176,7 +185,7 @@ const SingleCardA = ({
             isByobu={typeen === "byobu"}
             eraLabel={
               locale === "ja"
-                ? `${era}時代`
+                ? formatEraBadgeLabel(era, eraen)
                 : getLocalizedField(item, "era", locale) || `${eraen} period`
             }
             eraHref={eraen ? `/era/${eraen}` : undefined}

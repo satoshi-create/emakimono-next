@@ -1,4 +1,4 @@
-import { emakiDisplayTitle, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, formatEraBadgeLabel, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/CardForSearchResults.module.css";
 import { eraColor } from "@/utils/func";
@@ -68,7 +68,7 @@ const CardForSearchResults = ({ emakis, columns, needdesc }) => {
                       color: eraColor(era) ? "white" : "black",
                     }}
                   >
-                    {locale === "ja" ? `${era}時代` : getLocalizedField(item, "era", locale) || `${eraen} period`}
+                    {locale === "ja" ? formatEraBadgeLabel(era, eraen) : getLocalizedField(item, "era", locale) || `${eraen} period`}
                   </a>
                 </Link>
               </div>

@@ -1,4 +1,4 @@
-import { emakiDisplayTitle, getLocalizedField } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, formatEraBadgeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import styles from "@/styles/EmakiInfo.module.css";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -30,7 +30,7 @@ const EmakiInfo = ({ value, isUIVisible = true }) => {
       </h1>
       <Link href={`/era/${eraen}`}>
         <a className={styles.tag}>{`${
-          locale === "ja" ? `${era}時代` : getLocalizedField(value, "era", locale) || eraNameEn(eraen)
+          locale === "ja" ? formatEraBadgeLabel(era, eraen) : getLocalizedField(value, "era", locale) || eraNameEn(eraen)
         }`}</a>
       </Link>
       <Link href={`/type/${typeen}`}>

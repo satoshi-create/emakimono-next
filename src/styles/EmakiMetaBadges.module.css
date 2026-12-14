@@ -5,6 +5,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .stacked {
@@ -34,6 +36,20 @@
   height: 1.2rem;
   padding: 0 0.4rem;
   font-size: 0.625rem;
+}
+
+/* モバイル2列グリッド等の狭幅カードでバッジが右枠からはみ出さないよう省略する */
+.truncate {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.badgeText {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .typeEmaki {

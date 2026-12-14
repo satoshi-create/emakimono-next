@@ -19,7 +19,7 @@ import {
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { emakiDisplayTitle, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
+import { emakiDisplayTitle, formatEraBadgeLabel, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import { useContext, useMemo, useState } from "react";
 
 function rankingEraLabel(item, locale, { withPeriod = true } = {}) {
@@ -416,7 +416,7 @@ export default function RankingCard({ isCompact = false, rankingData: rankingDat
                 }}
               >
                 {locale === "ja"
-                  ? `${era}時代`
+                  ? formatEraBadgeLabel(era, eraen)
                   : locale === "zh-Hans"
                     ? `${era}时代`
                     : `${eraNameEn(eraen)} period`}

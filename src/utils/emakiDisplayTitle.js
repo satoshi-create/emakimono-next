@@ -278,6 +278,22 @@ const TYPE_LABELS = {
     es: "Vista aérea",
     ko: "조감도",
   },
+  papyrus_scroll: {
+    ja: "パピルス絵巻",
+    en: "Papyrus Scroll",
+    "zh-Hans": "纸草画卷",
+    fr: "Rouleau de papyrus",
+    es: "Rollo de papiro",
+    ko: "파피루스 두루마리",
+  },
+  "papyrus-scroll": {
+    ja: "パピルス絵巻",
+    en: "Papyrus Scroll",
+    "zh-Hans": "纸草画卷",
+    fr: "Rouleau de papyrus",
+    es: "Rollo de papiro",
+    ko: "파피루스 두루마리",
+  },
 };
 
 const ERA_LABELS = {
@@ -293,6 +309,7 @@ const ERA_LABELS = {
   showa: { ja: "昭和時代", en: "Shōwa", "zh-Hans": "昭和时代", fr: "Ère Shōwa", es: "Era Shōwa", ko: "쇼와 시대" },
   "northern-song": { ja: "北宋時代", en: "Northern Song", "zh-Hans": "北宋", fr: "Song du Nord", es: "Song del Norte", ko: "북송 시대" },
   medieval: { ja: "中世（11世紀）", en: "Medieval (11th c.)", "zh-Hans": "中世纪（11世纪）", fr: "Moyen Âge (XIe s.)", es: "Medieval (s. XI)", ko: "중세 (11세기)" },
+  "ancient-egypt": { ja: "古代エジプト新王国時代（第19王朝）", en: "Ancient Egypt (19th Dynasty)", "zh-Hans": "古埃及新王国时期（第十九王朝）", fr: "Nouvel Empire (XIXe dynastie)", es: "Imperio Nuevo (Dinastía XIX)", ko: "고대 이집트 신왕국 (제19왕조)" },
 };
 
 export function formatTypeLabel(rawType, locale = "en") {
@@ -307,4 +324,16 @@ export function formatEraLabel(rawEra, locale = "en") {
   const entry = ERA_LABELS[key];
   if (entry) return entry[locale] || entry.en;
   return rawEra || "";
+}
+
+/**
+ * 日本語の時代バッジ用ラベル。語尾の「時代」二重連結を防ぐ。
+ * 例: eraen=ancient-egypt → 「古代エジプト新王国時代（第19王朝）時代」にならない
+ */
+export function formatEraBadgeLabel(rawEra, rawEraen) {
+  const key = String(rawEraen || "").trim().toLowerCase();
+  const base = ERA_LABELS[key]?.ja || rawEra || rawEraen || "";
+  if (!base) return "";
+  if (/時代|[（(]$/.test(base)) return base;
+  return `${base}時代`;
 }

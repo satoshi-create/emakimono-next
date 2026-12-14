@@ -5,7 +5,7 @@ export const SHORT_VIDEO_FRAME = Object.freeze({ width: 720, height: 1280 });
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
 // =============================================================================
-const DEBUG_SHORT_VIDEO_WORK = true;
+const DEBUG_SHORT_VIDEO_WORK = false;
 
 function logDebug(tag, ...args) {
   if (!DEBUG_SHORT_VIDEO_WORK) return;

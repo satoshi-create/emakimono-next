@@ -23,6 +23,7 @@ export const eraNameEn = (eraen) => {
     meiji: "Meiji",
     medieval: "Medieval",
     "northern-song": "Northern Song",
+    "ancient-egypt": "Ancient Egypt (19th Dynasty)",
   };
   return map[eraen] || eraen;
 };

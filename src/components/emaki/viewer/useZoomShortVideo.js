@@ -23,7 +23,7 @@ import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
 // =============================================================================
 
 // ショート動画生成の実測デバッグ（検証完了後は false にして一括停止）
-const DEBUG_SHORT_VIDEO_WORK = true;
+const DEBUG_SHORT_VIDEO_WORK = false;
 
 function logShortVideoDebug(tag, ...args) {
   if (!DEBUG_SHORT_VIDEO_WORK) return;

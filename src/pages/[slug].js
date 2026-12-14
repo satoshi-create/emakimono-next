@@ -300,7 +300,16 @@ const Emaki = ({ data, locale, locales, slug }) => {
       <SceneLikeCountsProvider emakiId={data.titleen}>
         {matchMediaContainer(toggleFullscreen, orientation)}
       </SceneLikeCountsProvider>
-      {/* TEMP_HIDE_DEV_DELETE: floating delete button */}
+      {process.env.NODE_ENV === "development" && data?.titleen ? (
+        <button
+          type="button"
+          onClick={handleDevDeleteScroll}
+          aria-label="開発用: 作品削除"
+          className="fixed bottom-5 right-5 z-[9999] cursor-pointer rounded-md border border-[#c62828] bg-white px-3 py-2 text-xs text-[#c62828] shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+        >
+          開発用: 作品削除 🗑
+        </button>
+      ) : null}
     </>
   );
 };

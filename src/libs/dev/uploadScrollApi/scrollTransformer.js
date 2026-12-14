@@ -151,6 +151,8 @@ export function buildMetaJson({
     title: m.title || titleen,
     ...(m.title_en ? { title_en: m.title_en } : {}),
     titleen,
+    // 新着順（検索モーダル / 最新の作品）ソートのため未設定時は登録日を付与
+    publishedAt: m.publishedAt || new Date().toISOString().slice(0, 10),
     ...(m.title_zh ? { title_zh: m.title_zh } : {}),
     ...(m.title_fr ? { title_fr: m.title_fr } : {}),
     ...(m.title_es ? { title_es: m.title_es } : {}),

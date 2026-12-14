@@ -21,6 +21,9 @@ const compareNewest = (a, b) => {
   }
   if (pa && !pb) return -1;
   if (!pa && pb) return 1;
+  // publishedAt 不在時は id 降順を優先（「すべての作品を見る」一覧と同じ新着順に一致させる）
+  const byId = Number(b.id || 0) - Number(a.id || 0);
+  if (byId !== 0) return byId;
   return b._idx - a._idx;
 };
 
@@ -35,7 +38,8 @@ const reducer = (state, action) => {
     case "RESET_DATA":
       return {
         ...state,
-        showData: state.data,
+        // リセット後も新着順（compareNewest）を維持する
+        showData: [...state.data].sort(compareNewest),
         page: 1,
       };
     default:
@@ -48,7 +52,14 @@ const ModalSearch = () => {
   const { t } = useTranslation("common");
   const router = useRouter();
   const { locale = "ja" } = router;
-  const initialData = ExtractingListData();
+  const initialData = useMemo(() => {
+    const indexed = ExtractingListData().map((item, _idx) => ({
+      ...item,
+      _idx,
+    }));
+    indexed.sort(compareNewest);
+    return indexed.map(({ _idx, ...rest }) => rest);
+  }, []);
 
   const [state, dispatch] = useReducer(reducer, {
     data: initialData,

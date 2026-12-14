@@ -3,19 +3,25 @@ import { faTrophy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "@/styles/EmakiMetaBadges.module.css";
 
-function BadgeShell({ href, className, style, children }) {
+function BadgeShell({ href, className, style, children, truncate = false }) {
+  const shellClass = truncate ? `${className} ${styles.truncate}` : className;
+  const body = truncate ? (
+    <span className={styles.badgeText}>{children}</span>
+  ) : (
+    children
+  );
   if (href) {
     return (
       <Link href={href}>
-        <a className={className} style={style}>
-          {children}
+        <a className={shellClass} style={style}>
+          {body}
         </a>
       </Link>
     );
   }
   return (
-    <span className={className} style={style}>
-      {children}
+    <span className={shellClass} style={style}>
+      {body}
     </span>
   );
 }
@@ -36,6 +42,7 @@ function TypeEraRank({
       {typeLabel ? (
         <BadgeShell
           href={typeHref}
+          truncate
           className={`${styles.badge} ${
             isByobu ? styles.typeByobu : styles.typeEmaki
           }`}
@@ -46,6 +53,7 @@ function TypeEraRank({
       {eraLabel ? (
         <BadgeShell
           href={eraHref}
+          truncate
           className={`${styles.badge} ${
             eraColorValue ? styles.era : styles.eraMuted
           }`}
