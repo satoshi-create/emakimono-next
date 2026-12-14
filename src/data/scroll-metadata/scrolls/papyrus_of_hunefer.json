@@ -1,61 +1,22 @@
 {
   "id": 111,
   "title": "フネフェルのパピルス（死者の書）",
-  "title_en": "Papyrus of Hunefer (Book of the Dead)",
   "titleen": "papyrus_of_hunefer",
-  "publishedAt": "2026-12-14",
-  "title_zh": "胡内费尔纸草书（亡灵书）",
-  "title_fr": "Papyrus de Hounefer (Livre des Morts)",
-  "title_es": "Papiro de Hunefer (Libro de los Muertos)",
-  "title_ko": "후네페르의 파피루스（사자의 서）",
   "author": "作者不詳（フネフェルのために制作）",
   "authoren": "unknown-new-kingdom",
-  "author_zh": "佚名（为胡内费尔制作）",
-  "author_fr": "Artiste inconnu (XIXe dynastie)",
-  "author_es": "Artista desconocido (dinastía XIX)",
-  "author_ko": "작자 미상（후네페르를 위해 제작）",
+  "edition": "大英博物館蔵（EA 9901）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/papyrus_of_hunefer_thumb.webp",
+  "thumb2": "",
+  "video": "",
   "era": "古代エジプト新王国時代（第19王朝）",
   "eraen": "ancient-egypt",
-  "era_zh": "古埃及新王国时期（第十九王朝）",
-  "era_fr": "Nouvel Empire (XIXe dynastie)",
-  "era_es": "Imperio Nuevo (dinastía XIX)",
-  "era_ko": "고대 이집트 신왕국 시대（제19왕조）",
-  "type": "パピルス絵巻",
-  "typeen": "papyrus_scroll",
-  "type_zh": "纸草画卷",
-  "type_fr": "Rouleau de papyrus",
-  "type_es": "Rollo de papiro",
-  "type_ko": "파피루스 두루마리",
   "desc": "紀元前1275年頃に制作された古代エジプト『死者の書』の代表作。王室書記フネフェルが死後の世界で「ミイラの口開けの儀式」やアヌビス神による「心臓の計量（最後の審判）」を経て、冥界の王オシリス神へと導かれ永遠の命を授かるまでの壮大な旅路が、右から左へと展開します。",
   "descen": "A masterpiece of the ancient Egyptian Book of the Dead created around 1275 BCE. Following a right-to-left narrative, it depicts the royal scribe Hunefer's journey through the afterlife—from the Opening of the Mouth ceremony and the Weighing of the Heart before Anubis to his triumphant presentation to Osiris, Lord of the Underworld.",
-  "desc_zh": "制作于约公元前1275年的古埃及《亡灵书》代表作。画卷自右向左展开，描绘了王室书记胡内费尔在来世经历“开口仪式”以及阿努比斯神主持的“心脏称量（最终审判）”后，被引见给冥界之王欧西里斯并获得永生的壮丽旅程。",
-  "desc_fr": "Chef-d'œuvre du Livre des Morts de l'Égypte antique réalisé vers 1275 av. J.-C. Se déroulant de droite à gauche, il retrace le voyage du scribe royal Hounefer dans l'au-delà, de la cérémonie de l'Ouverture de la Bouche et la Pesée du Cœur jusqu'à sa présentation devant Osiris.",
-  "desc_es": "Obra maestra del Libro de los Muertos del antiguo Egipto, creada hacia 1275 a. C. Narrada de derecha a izquierda, representa el viaje del escriba real Hunefer por el más allá—desde la ceremonia de la Apertura de la Boca y el Pesaje del Corazón ante Anubis hasta su presentación triunfal ante Osiris, señor del inframundo.",
-  "desc_ko": "기원전 1275년경 제작된 고대 이집트 『사자의 서』 대표작. 왕실 서기 후네페르가 사후 세계에서 「미라의 입 열기 의식」과 아누비스 신의 「심장 저울질(최후의 심판)」을 거쳐 명계의 왕 오시리스에게 인도되어 영생을 받기까지의 장대한 여정이 오른쪽에서 왼쪽으로 펼쳐집니다.",
-  "thumb": "/thumb/papyrus_of_hunefer_thumb.webp",
-  "sceneText": true,
-  "sourceImage": "フネフェルのパピルス（大英博物館蔵 EA 9901）",
-  "sourceImageen": "Papyrus of Hunefer (British Museum, EA 9901)",
-  "sourceImage_zh": "胡内费尔纸草书（大英博物馆蔵 EA 9901）",
-  "sourceImage_fr": "Papyrus de Hounefer (British Museum, EA 9901)",
-  "sourceImage_es": "Papiro de Hunefer (British Museum, EA 9901)",
-  "sourceImage_ko": "후네페르의 파피루스（대영박물관 소장 EA 9901）",
-  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
-  "sourceAuthor": "古代エジプト・第19王朝（デジタル化：大英博物館）",
-  "sourceAuthoren": "Ancient Egypt, 19th Dynasty (Digitized by the British Museum)",
-  "sourceAuthor_zh": "古埃及·第十九王朝（数字化：大英博物馆）",
-  "sourceAuthor_fr": "Égypte antique, XIXe dynastie (Numérisation : British Museum)",
-  "sourceAuthor_es": "Antiguo Egipto, dinastía XIX (Digitalización: British Museum)",
-  "sourceAuthor_ko": "고대 이집트·제19왕조（디지털화: 대영박물관）",
-  "sourceCollection": "British Museum (via Wikimedia Commons)",
-  "sourceLicense": "Public Domain",
-  "reference": [
-    {
-      "type": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
-      "title": "Category:Papyrus of Hunefer - Wikimedia Commons"
-    }
-  ],
+  "readMore": false,
+  "type": "パピルス絵巻",
+  "typeen": "papyrus_scroll",
   "keyword": [
     {
       "name": "死者の書",
@@ -88,108 +49,19 @@
       "name_ko": "파피루스"
     }
   ],
-  "delivery": "local",
-  "images": [
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
+  "sourceImage": "フネフェルのパピルス（大英博物館蔵 EA 9901）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
     {
-      "chapter": "1",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_01-1080.jpg",
-      "filename": "papyrus-of-hunefer_01-1080.jpg"
-    },
-    {
-      "chapter": "2",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_02-1080.jpg",
-      "filename": "papyrus-of-hunefer_02-1080.jpg"
-    },
-    {
-      "chapter": "3",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_03-1080.jpg",
-      "filename": "papyrus-of-hunefer_03-1080.jpg"
-    },
-    {
-      "chapter": "4",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_04-1080.jpg",
-      "filename": "papyrus-of-hunefer_04-1080.jpg"
-    },
-    {
-      "chapter": "5",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_05-1080.jpg",
-      "filename": "papyrus-of-hunefer_05-1080.jpg"
-    },
-    {
-      "chapter": "6",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_06-1080.jpg",
-      "filename": "papyrus-of-hunefer_06-1080.jpg"
-    },
-    {
-      "chapter": "7",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_07-1080.jpg",
-      "filename": "papyrus-of-hunefer_07-1080.jpg"
-    },
-    {
-      "chapter": "8",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_08-1080.jpg",
-      "filename": "papyrus-of-hunefer_08-1080.jpg"
-    },
-    {
-      "chapter": "9",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_09-1080.jpg",
-      "filename": "papyrus-of-hunefer_09-1080.jpg"
-    }
-  ],
-  "chapters": [
-    {
-      "chapter": "1",
-      "title": "第1段：オシリス神への賛歌と礼拝",
-      "titleen": "Scene 1: Hymn and Adoration to Osiris",
-      "range": [
-        1,
-        2
-      ]
-    },
-    {
-      "chapter": "2",
-      "title": "第2段：来世への旅路と太陽の再生の呪文",
-      "titleen": "Scene 2: Journey Through the Afterlife and Spells of Rebirth",
-      "range": [
-        3,
-        4
-      ]
-    },
-    {
-      "chapter": "3",
-      "title": "第3段：ミイラの「口開けの儀式」",
-      "titleen": "Scene 3: The Opening of the Mouth Ceremony",
-      "range": [
-        5,
-        5
-      ]
-    },
-    {
-      "chapter": "4",
-      "title": "第4段：冥界の守護と試練を超える呪文",
-      "titleen": "Scene 4: Protective Spells and Trials of the Underworld",
-      "range": [
-        6,
-        6
-      ]
-    },
-    {
-      "chapter": "5",
-      "title": "第5段：心臓の計量とオシリス神への拝謁",
-      "titleen": "Scene 5: The Weighing of the Heart and Presentation to Osiris",
-      "range": [
-        7,
-        7
-      ]
-    },
-    {
-      "chapter": "6",
-      "title": "第6段：楽園への到達と結びの賛歌",
-      "titleen": "Scene 6: Arrival in the Blessed Realm and Closing Hymns",
-      "range": [
-        8,
-        9
-      ]
+      "type": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:Papyrus_of_Hunefer",
+      "title": "Category:Papyrus of Hunefer - Wikimedia Commons"
     }
   ],
   "emakis": [
@@ -199,24 +71,24 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_01-1080.jpg",
-      "name": "papyrus-of-hunefer_01-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 2193
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_02-1080.jpg",
-      "name": "papyrus-of-hunefer_02-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02",
       "srcHeight": 1080,
       "srcWidth": 2137
     },
@@ -226,24 +98,24 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_03-1080.jpg",
-      "name": "papyrus-of-hunefer_03-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01",
       "srcHeight": 1080,
       "srcWidth": 2002
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_04-1080.jpg",
-      "name": "papyrus-of-hunefer_04-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02",
       "srcHeight": 1080,
       "srcWidth": 1501
     },
@@ -253,15 +125,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_05-1080.jpg",
-      "name": "papyrus-of-hunefer_05-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 1134
     },
@@ -271,15 +143,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_06-1080.jpg",
-      "name": "papyrus-of-hunefer_06-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01",
       "srcHeight": 1080,
       "srcWidth": 2279
     },
@@ -289,15 +161,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_07-1080.jpg",
-      "name": "papyrus-of-hunefer_07-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01",
       "srcHeight": 1080,
       "srcWidth": 2854
     },
@@ -307,26 +179,59 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_08-1080.jpg",
-      "name": "papyrus-of-hunefer_08-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01",
       "srcHeight": 1080,
       "srcWidth": 3005
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/papyrus_of_hunefer/papyrus-of-hunefer_09-1080.jpg",
-      "name": "papyrus-of-hunefer_09-1080",
+      "config": "cloudinary",
+      "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02.webp",
+      "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02",
       "srcHeight": 1080,
       "srcWidth": 1780
     }
-  ]
+  ],
+  "title_en": "Papyrus of Hunefer (Book of the Dead)",
+  "title_zh": "胡内费尔纸草书（亡灵书）",
+  "desc_zh": "制作于约公元前1275年的古埃及《亡灵书》代表作。画卷自右向左展开，描绘了王室书记胡内费尔在来世经历“开口仪式”以及阿努比斯神主持的“心脏称量（最终审判）”后，被引见给冥界之王欧西里斯并获得永生的壮丽旅程。",
+  "author_zh": "佚名（为胡内费尔制作）",
+  "era_zh": "古埃及新王国时期（第十九王朝）",
+  "type_zh": "纸草画卷",
+  "sourceImage_zh": "胡内费尔纸草书（大英博物馆蔵 EA 9901）",
+  "sourceAuthor_zh": "古埃及·第十九王朝（数字化：大英博物馆）",
+  "title_fr": "Papyrus de Hounefer (Livre des Morts)",
+  "desc_fr": "Chef-d'œuvre du Livre des Morts de l'Égypte antique réalisé vers 1275 av. J.-C. Se déroulant de droite à gauche, il retrace le voyage du scribe royal Hounefer dans l'au-delà, de la cérémonie de l'Ouverture de la Bouche et la Pesée du Cœur jusqu'à sa présentation devant Osiris.",
+  "author_fr": "Artiste inconnu (XIXe dynastie)",
+  "era_fr": "Nouvel Empire (XIXe dynastie)",
+  "type_fr": "Rouleau de papyrus",
+  "sourceImage_fr": "Papyrus de Hounefer (British Museum, EA 9901)",
+  "sourceAuthor_fr": "Égypte antique, XIXe dynastie (Numérisation : British Museum)",
+  "title_ko": "후네페르의 파피루스（사자의 서）",
+  "desc_ko": "기원전 1275년경 제작된 고대 이집트 『사자의 서』 대표작. 왕실 서기 후네페르가 사후 세계에서 「미라의 입 열기 의식」과 아누비스 신의 「심장 저울질(최후의 심판)」을 거쳐 명계의 왕 오시리스에게 인도되어 영생을 받기까지의 장대한 여정이 오른쪽에서 왼쪽으로 펼쳐집니다.",
+  "author_ko": "작자 미상（후네페르를 위해 제작）",
+  "era_ko": "고대 이집트 신왕국 시대（제19왕조）",
+  "type_ko": "파피루스 두루마리",
+  "sourceImage_ko": "후네페르의 파피루스（대영박물관 소장 EA 9901）",
+  "sourceAuthor_ko": "고대 이집트·제19왕조（디지털화: 대영박물관）",
+  "sourceAuthor": "古代エジプト・第19王朝（デジタル化：大英博物館）",
+  "sourceCollection": "British Museum (via Wikimedia Commons)",
+  "sourceLicense": "Public Domain",
+  "title_es": "Papiro de Hunefer (Libro de los Muertos)",
+  "author_es": "Artista desconocido (dinastía XIX)",
+  "era_es": "Imperio Nuevo (dinastía XIX)",
+  "type_es": "Rollo de papiro",
+  "desc_es": "Obra maestra del Libro de los Muertos del antiguo Egipto, creada hacia 1275 a. C. Narrada de derecha a izquierda, representa el viaje del escriba real Hunefer por el más allá—desde la ceremonia de la Apertura de la Boca y el Pesaje del Corazón ante Anubis hasta su presentación triunfal ante Osiris, señor del inframundo.",
+  "sourceImage_es": "Papiro de Hunefer (British Museum, EA 9901)",
+  "sourceAuthor_es": "Antiguo Egipto, dinastía XIX (Digitalización: British Museum)",
+  "publishedAt": "2026-12-14"
 }

@@ -20,6 +20,7 @@ KNOWN_ERAEN = frozenset(
         "kamakura",
         "muromachi",
         "aduchimomoyama",
+        "ancient-egypt",
         "edo",
         "meiji",
         "medieval",
