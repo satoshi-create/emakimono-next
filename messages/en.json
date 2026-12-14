@@ -77,6 +77,7 @@
     "shortVideoSave": "Save",
     "shortVideoClose": "Close",
     "shortVideoError": "Video generation failed",
-    "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)"
+    "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)",
+    "shortVideoShareFailed": "Saved to device because direct sharing is unsupported."
   }
 }

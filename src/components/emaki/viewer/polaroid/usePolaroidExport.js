@@ -444,11 +444,15 @@ export function usePolaroidExport({
         onProgress: (p) => setRecordingProgress(p),
       });
       const videoBlob = videoResult?.blob ?? videoResult;
-      const ext = videoBlob.type.includes("mp4") ? "mp4" : "webm";
+      // Web Share API は ";codecs=..." 付き MIME を拒否する端末があるため、
+      // File には純粋なベース MIME（video/mp4 / video/webm）のみを付与する
+      const sourceMime = videoResult?.mimeType || videoBlob.type || "";
+      const baseMime = sourceMime.includes("video/mp4") ? "video/mp4" : "video/webm";
+      const ext = baseMime === "video/mp4" ? "mp4" : "webm";
       const videoFile = new File(
         [videoBlob],
         videoResult?.filename || `emakimono-short-${Date.now()}.${ext}`,
-        { type: videoBlob.type }
+        { type: baseMime }
       );
       let sharedViaApi = false;
 

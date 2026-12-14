@@ -1,5 +1,31 @@
 // 9:16 出力キャンバスの基準寸法（リール / Shorts / TikTok 共通）
-export const SHORT_VIDEO_FRAME = Object.freeze({ width: 1080, height: 1920 });
+// 低スペック端末（AQUOS wish3 等）でも 5 秒以内にエンコードし切れるよう 720x1280 に最適化。
+export const SHORT_VIDEO_FRAME = Object.freeze({ width: 720, height: 1280 });
+
+// 9:16 キャンバスへ引き伸ばす際の「1080x1920 基準」座標の比率変換元
+const CANVAS_BASE_WIDTH = 1080;
+
+const ABORT_ERROR_NAME = "AbortError";
+
+function createAbortError() {
+  if (typeof DOMException === "function") {
+    return new DOMException("Recording was aborted", ABORT_ERROR_NAME);
+  }
+  const err = new Error("Recording was aborted");
+  err.name = ABORT_ERROR_NAME;
+  return err;
+}
+
+// MediaRecorder の onstop が発火しない端末でも永久ハングしないよう上限を設ける
+function withTimeout(promise, ms, message) {
+  let timerId = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timerId) clearTimeout(timerId);
+  });
+}
 
 /**
  * ビューポートに見えている範囲（元画像ピクセル）と 9:16 の切り出し範囲を一致させる
@@ -51,6 +77,7 @@ export function resolveShortVideoZoom({
  * @param {string} params.chapterTitle - 段タイトル
  * @param {Function} [params.onProgress] - 進捗コールバック (0〜100)
  * @param {boolean} [params.autoDownload=true] - false を渡すと自動DLせず Blob を返却のみ行う
+ * @param {AbortSignal} [params.signal] - 録画キャンセル用（abort で即停止しリソースを解放）
  * @returns {Promise<{ blob: Blob, filename: string, mimeType: string }>}
  */
 export async function recordEmakiLoopVideo({
@@ -65,14 +92,22 @@ export async function recordEmakiLoopVideo({
   logoImage = null,
   onProgress = () => {},
   autoDownload = true,
+  signal = null,
 }) {
   if (!image) throw new Error("Image is required for recording");
+  if (signal?.aborted) throw createAbortError();
 
   const CANVAS_W = SHORT_VIDEO_FRAME.width;
   const CANVAS_H = SHORT_VIDEO_FRAME.height;
   const DURATION_SEC = 5;
-  const FPS = 60;
-  const TOTAL_FRAMES = DURATION_SEC * FPS;
+  const DURATION_MS = DURATION_SEC * 1000;
+  const FPS = 30;
+  const VIDEO_BITS_PER_SECOND = 2500000;
+  // onstop が発火しない端末向けの安全弁
+  const STOP_TIMEOUT_MS = 15000;
+  // 1080x1920 基準で書かれたテキスト・ロゴ・QR の座標／サイズを実キャンバスへ比例変換する
+  const uiScale = CANVAS_W / CANVAS_BASE_WIDTH;
+  const scaled = (value) => value * uiScale;
 
   const imgW = image.naturalWidth || image.width || 0;
   const imgH = image.naturalHeight || image.height || 0;
@@ -97,20 +132,29 @@ export async function recordEmakiLoopVideo({
   overlayGradient.addColorStop(0, "rgba(0, 0, 0, 0)");
   overlayGradient.addColorStop(1, "rgba(0, 0, 0, 0.75)");
 
-  // サポートされているMIMEタイプを判定
-  let mimeType = "video/webm;codecs=vp9";
-  if (!MediaRecorder.isTypeSupported(mimeType)) {
-    mimeType = "video/webm";
-    if (!MediaRecorder.isTypeSupported(mimeType)) {
-      mimeType = "video/mp4";
+  // サポートされているMIMEタイプを判定（MP4/H.264 優先、非対応端末のみ WebM へフォールバック）
+  // Blob の type には ";codecs=..." を除いたベース MIME を設定する（Web Share API の
+  // canShare 判定が codecs 付き MIME を拒否する端末があるため）。
+  const MIME_CANDIDATES = [
+    { recorder: "video/mp4;codecs=avc1.42E01E", base: "video/mp4" },
+    { recorder: "video/mp4", base: "video/mp4" },
+    { recorder: "video/webm;codecs=vp8", base: "video/webm" },
+    { recorder: "video/webm", base: "video/webm" },
+  ];
+  const supportsType = (type) => {
+    try {
+      return typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(type);
+    } catch {
+      return false;
     }
-  }
+  };
+  const mimeCandidate = MIME_CANDIDATES.find((c) => supportsType(c.recorder)) || null;
+  const baseMimeType = mimeCandidate?.base || "video/webm";
 
   const stream = canvas.captureStream(FPS);
-  const recorder = new MediaRecorder(stream, {
-    mimeType: MediaRecorder.isTypeSupported(mimeType) ? mimeType : undefined,
-    videoBitsPerSecond: 6000000, // 6Mbpsで高画質出力
-  });
+  const recorderOptions = { videoBitsPerSecond: VIDEO_BITS_PER_SECOND };
+  if (mimeCandidate) recorderOptions.mimeType = mimeCandidate.recorder;
+  const recorder = new MediaRecorder(stream, recorderOptions);
 
   const chunks = [];
   recorder.ondataavailable = (e) => {
@@ -119,126 +163,172 @@ export async function recordEmakiLoopVideo({
 
   const recordingPromise = new Promise((resolve, reject) => {
     recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mimeType });
-      resolve(blob);
+      try {
+        resolve(new Blob(chunks, { type: baseMimeType }));
+      } catch (err) {
+        reject(err);
+      }
     };
-    recorder.onerror = reject;
+    recorder.onerror = (event) => reject(event?.error || new Error("MediaRecorder error"));
   });
+  // キャンセル等で recordingPromise を await しない経路でも未処理拒否を残さない
+  recordingPromise.catch(() => {});
 
-  recorder.start();
+  let videoBlob = null;
+  try {
+    recorder.start();
 
-  for (let frame = 0; frame <= TOTAL_FRAMES; frame++) {
-    // 進行度 t: 0 -> 1
-    const progress = frame / TOTAL_FRAMES;
-    // 絵巻の鑑賞順序（右から左へ読み進む視点）に合わせ、カメラが右→左へパンする方向へ移動
-    const panOffset = (progress - 0.5) * panSweep;
-    // safeZoom は cover フィット基準の相対倍率。基準倍率の二重掛けをしないこと。
-    const scale = coverScale * safeZoom;
-    const drawW = imgW * scale;
-    const drawH = imgH * scale;
+    // 固定 setTimeout の積み上げではなく実時間（performance.now）で進行度を決める。
+    // 低スペック端末で描画が重くても、実時間5秒で必ずループを抜ける。
+    const startTime = performance.now();
+    for (;;) {
+      if (signal?.aborted) throw createAbortError();
+      const elapsedMs = performance.now() - startTime;
+      // 進行度 t: 0 -> 1
+      const progress = Math.min(1, elapsedMs / DURATION_MS);
+      // 絵巻の鑑賞順序（右から左へ読み進む視点）に合わせ、カメラが右→左へパンする方向へ移動
+      const panOffset = (progress - 0.5) * panSweep;
+      // safeZoom は cover フィット基準の相対倍率。基準倍率の二重掛けをしないこと。
+      const scale = coverScale * safeZoom;
+      const drawW = imgW * scale;
+      const drawH = imgH * scale;
 
-    // 1. 9:16 キャンバス全面に cover フィットで描画（上下白余白・カード枠は廃止）
-    let dx = CANVAS_W / 2 - centerPoint.x * scale + panOffset;
-    let dy = CANVAS_H / 2 - centerPoint.y * scale;
-    // 端に寄り過ぎて余白が出ないよう、はみ出し可能な方向のみクランプ
-    dx =
-      drawW >= CANVAS_W
-        ? Math.min(0, Math.max(CANVAS_W - drawW, dx))
-        : (CANVAS_W - drawW) / 2;
-    dy =
-      drawH >= CANVAS_H
-        ? Math.min(0, Math.max(CANVAS_H - drawH, dy))
-        : (CANVAS_H - drawH) / 2;
+      // 1. 9:16 キャンバス全面に cover フィットで描画（上下白余白・カード枠は廃止）
+      let dx = CANVAS_W / 2 - centerPoint.x * scale + panOffset;
+      let dy = CANVAS_H / 2 - centerPoint.y * scale;
+      // 端に寄り過ぎて余白が出ないよう、はみ出し可能な方向のみクランプ
+      dx =
+        drawW >= CANVAS_W
+          ? Math.min(0, Math.max(CANVAS_W - drawW, dx))
+          : (CANVAS_W - drawW) / 2;
+      dy =
+        drawH >= CANVAS_H
+          ? Math.min(0, Math.max(CANVAS_H - drawH, dy))
+          : (CANVAS_H - drawH) / 2;
 
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.drawImage(image, dx, dy, drawW, drawH);
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.drawImage(image, dx, dy, drawW, drawH);
 
-    // 2. 下部の黒グラデーション（テキスト可読性の確保）
-    ctx.fillStyle = overlayGradient;
-    ctx.fillRect(0, gradientTop, CANVAS_W, CANVAS_H - gradientTop);
+      // 2. 下部の黒グラデーション（テキスト可読性の確保）
+      ctx.fillStyle = overlayGradient;
+      ctx.fillRect(0, gradientTop, CANVAS_W, CANVAS_H - gradientTop);
 
-    // 3. 白文字＋ドロップシャドウのキャプションオーバーレイ
-    ctx.save();
-    ctx.textAlign = "center";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-    ctx.shadowBlur = 12;
-    ctx.shadowOffsetY = 3;
-
-    // 章（段）タイトル
-    if (chapterTitle) {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
-      ctx.font = "500 34px 'Noto Serif JP', serif";
-      ctx.fillText(`― ${chapterTitle} ―`, CANVAS_W / 2, 1560, CANVAS_W - 160);
-    }
-
-    // 作品タイトル
-    if (title) {
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 58px 'Noto Serif JP', serif";
-      ctx.fillText(title, CANVAS_W / 2, 1650, CANVAS_W - 120);
-    }
-
-    // ユーザーひとこと（引用符付き）
-    if (customComment) {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.font = "italic 32px 'Noto Serif JP', serif";
-      ctx.fillText(`“${customComment}”`, CANVAS_W / 2, 1720, CANVAS_W - 200);
-    }
-
-    // クレジット（ロゴ + サイト名）
-    const creditY = 1800;
-    const logoText = "絵巻物ビューアー | emakimono.com";
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
-
-    if (logoImage) {
-      const iconSize = 32;
-      const textWidth = ctx.measureText(logoText).width;
-      const totalWidth = iconSize + 10 + textWidth;
-      const startX = (CANVAS_W - totalWidth) / 2;
-      try {
-        ctx.drawImage(logoImage, startX, creditY - 26, iconSize, iconSize);
-      } catch (e) {}
-      ctx.textAlign = "left";
-      ctx.fillText(logoText, startX + iconSize + 10, creditY);
-    } else {
-      ctx.fillText(logoText, CANVAS_W / 2, creditY);
-    }
-
-    // ページURL
-    if (pageUrl) {
+      // 3. 白文字＋ドロップシャドウのキャプションオーバーレイ
+      ctx.save();
       ctx.textAlign = "center";
-      ctx.font = "22px sans-serif";
-      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-      ctx.fillText(pageUrl, CANVAS_W / 2, creditY + 46, CANVAS_W - 120);
-    }
-    ctx.restore();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
+      ctx.shadowBlur = scaled(12);
+      ctx.shadowOffsetY = scaled(3);
 
-    // 4. QRコード画像（右下・任意）
-    if (qrCodeImage) {
-      const qrSize = 96;
-      const qrX = CANVAS_W - 48 - qrSize;
-      const qrY = CANVAS_H - 200;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-      ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
+      // 章（段）タイトル
+      if (chapterTitle) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+        ctx.font = `500 ${Math.round(scaled(34))}px 'Noto Serif JP', serif`;
+        ctx.fillText(
+          `― ${chapterTitle} ―`,
+          CANVAS_W / 2,
+          scaled(1560),
+          CANVAS_W - scaled(160)
+        );
+      }
+
+      // 作品タイトル
+      if (title) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `bold ${Math.round(scaled(58))}px 'Noto Serif JP', serif`;
+        ctx.fillText(title, CANVAS_W / 2, scaled(1650), CANVAS_W - scaled(120));
+      }
+
+      // ユーザーひとこと（引用符付き）
+      if (customComment) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.font = `italic ${Math.round(scaled(32))}px 'Noto Serif JP', serif`;
+        ctx.fillText(
+          `“${customComment}”`,
+          CANVAS_W / 2,
+          scaled(1720),
+          CANVAS_W - scaled(200)
+        );
+      }
+
+      // クレジット（ロゴ + サイト名）
+      const creditY = scaled(1800);
+      const logoText = "絵巻物ビューアー | emakimono.com";
+      ctx.font = `bold ${Math.round(scaled(24))}px sans-serif`;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+
+      if (logoImage) {
+        const iconSize = scaled(32);
+        const iconGap = scaled(10);
+        const textWidth = ctx.measureText(logoText).width;
+        const totalWidth = iconSize + iconGap + textWidth;
+        const startX = (CANVAS_W - totalWidth) / 2;
+        try {
+          ctx.drawImage(logoImage, startX, creditY - scaled(26), iconSize, iconSize);
+        } catch (e) {}
+        ctx.textAlign = "left";
+        ctx.fillText(logoText, startX + iconSize + iconGap, creditY);
+      } else {
+        ctx.fillText(logoText, CANVAS_W / 2, creditY);
+      }
+
+      // ページURL
+      if (pageUrl) {
+        ctx.textAlign = "center";
+        ctx.font = `${Math.round(scaled(22))}px sans-serif`;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fillText(pageUrl, CANVAS_W / 2, creditY + scaled(46), CANVAS_W - scaled(120));
+      }
+      ctx.restore();
+
+      // 4. QRコード画像（右下・任意）
+      if (qrCodeImage) {
+        const qrSize = scaled(96);
+        const qrPad = scaled(8);
+        const qrX = CANVAS_W - scaled(48) - qrSize;
+        const qrY = CANVAS_H - scaled(200);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fillRect(qrX - qrPad, qrY - qrPad, qrSize + qrPad * 2, qrSize + qrPad * 2);
+        try {
+          ctx.drawImage(qrCodeImage, qrX, qrY, qrSize, qrSize);
+        } catch (e) {}
+      }
+
+      onProgress(Math.round(progress * 100));
+
+      // 実時間で5秒に到達したら終了（端末性能に依存せず尺を固定）
+      if (progress >= 1) break;
+      // 次フレームへ（描画タイミングを維持）
+      await new Promise((r) => setTimeout(r, 1000 / FPS));
+    }
+
+    // 録画停止 → onstop（＝実ファイル確定）を待つ。onstop 不発火端末でも 15 秒で打ち切る
+    if (recorder.state !== "inactive") recorder.stop();
+    videoBlob = await withTimeout(
+      recordingPromise,
+      STOP_TIMEOUT_MS,
+      "MediaRecorder did not emit stop"
+    );
+  } finally {
+    // 正常終了・キャンセル・エラーのいずれでも stream と canvas を必ず解放する
+    try {
+      if (recorder.state !== "inactive") recorder.stop();
+    } catch (e) {}
+    stream.getTracks().forEach((track) => {
       try {
-        ctx.drawImage(qrCodeImage, qrX, qrY, qrSize, qrSize);
+        track.stop();
       } catch (e) {}
-    }
-
-    onProgress(Math.round(progress * 100));
-
-    // 次フレームへ（描画タイミングを維持）
-    await new Promise((r) => setTimeout(r, 1000 / FPS));
+    });
+    canvas.width = 0;
+    canvas.height = 0;
   }
 
-  recorder.stop();
-  const videoBlob = await recordingPromise;
+  if (!videoBlob) throw new Error("Recording produced no blob");
 
-  const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+  const ext = baseMimeType.includes("mp4") ? "mp4" : "webm";
   const filename = `emakimono-short-${Date.now()}.${ext}`;
-  const resolvedMimeType = videoBlob.type || mimeType;
+  const resolvedMimeType = videoBlob.type || baseMimeType;
 
   // 自動ダウンロードの実行（呼び出し側が Blob だけ受け取りたい場合は autoDownload: false）
   if (autoDownload) {

@@ -131,6 +131,8 @@ const ZoomLayer = ({
   const [shortProgress, setShortProgress] = useState(0);
   const [shortVideo, setShortVideo] = useState(null); // { blob, filename, mimeType }
   const shortRunIdRef = useRef(0);
+  // 進行中の録画を即停止するための AbortController（トーストを閉じる／ズーム終了時に abort する）
+  const shortAbortRef = useRef(null);
   // ファイル直接共有に非対応だった場合の案内表示フラグ（無言ダウンロードの防止）
   const [shortShareUnsupported, setShortShareUnsupported] = useState(false);
 
@@ -138,18 +140,21 @@ const ZoomLayer = ({
   // 判定は生成結果に依存させず、動画 Blob 相当のダミーで一度だけ行う。
   // PCブラウザ・ローカルHTTP（非HTTPS）開発環境では false になり、
   // 「自動保存＋短文トースト」の導線へ切り替える。
+  // MP4 / WebM の双方を probe する（端末により受理する MIME が異なるため）。
   const canShareShortFile = useMemo(() => {
     if (typeof navigator === "undefined") return false;
     if (typeof navigator.share !== "function") return false;
     if (typeof navigator.canShare !== "function") return false;
     if (typeof File !== "function") return false;
     try {
-      const probe = new File(
-        [new Blob(["probe"], { type: "video/webm" })],
-        "probe.webm",
-        { type: "video/webm" }
-      );
-      return navigator.canShare({ files: [probe] });
+      const probes = [
+        { type: "video/mp4", name: "probe.mp4" },
+        { type: "video/webm", name: "probe.webm" },
+      ];
+      return probes.some(({ type, name }) => {
+        const probe = new File([new Blob(["probe"], { type })], name, { type });
+        return navigator.canShare({ files: [probe] });
+      });
     } catch {
       return false;
     }
@@ -184,6 +189,28 @@ const ZoomLayer = ({
     }, 3200);
     return () => clearTimeout(timer);
   }, []);
+
+  // ズーム終了（isZoomed === false）時: 進行中のショート動画生成を即 abort する。
+  // MediaStream トラックと Canvas は recordEmakiLoopVideo の finally で解放される。
+  useEffect(() => {
+    if (isZoomed) return undefined;
+    shortAbortRef.current?.abort();
+    shortAbortRef.current = null;
+    shortRunIdRef.current += 1;
+    setShortState((prev) => (prev === "generating" ? "idle" : prev));
+    setShortProgress(0);
+    setShortVideo(null);
+    return undefined;
+  }, [isZoomed]);
+
+  // アンマウント時も録画を残さない
+  useEffect(
+    () => () => {
+      shortAbortRef.current?.abort();
+      shortAbortRef.current = null;
+    },
+    []
+  );
 
   // [3] パノラマ座標写像 (Pure Logic)
   const quizQuestions = useMemo(() => {
@@ -389,6 +416,10 @@ const ZoomLayer = ({
 
     const runId = shortRunIdRef.current + 1;
     shortRunIdRef.current = runId;
+    const controller = new AbortController();
+    // 直前の録画が残っていれば確実に停止してから開始する
+    shortAbortRef.current?.abort();
+    shortAbortRef.current = controller;
     setShortVideo(null);
     setShortProgress(0);
     setShortShareUnsupported(false);
@@ -443,6 +474,7 @@ const ZoomLayer = ({
           if (shortRunIdRef.current === runId) setShortProgress(p);
         },
         autoDownload: false,
+        signal: controller.signal,
       });
       // 生成中に閉じられた／別リクエストが走った場合は破棄
       if (shortRunIdRef.current !== runId) return;
@@ -463,14 +495,22 @@ const ZoomLayer = ({
       if (!canShareShortFile) downloadVideoFile(nextVideo);
     } catch (err) {
       if (shortRunIdRef.current !== runId) return;
+      if (err?.name === "AbortError" || controller.signal.aborted) {
+        // キャンセル時はエラートーストを出さない（状態は閉じる／ズーム終了側で idle に戻す）
+        return;
+      }
       console.error("[ZoomLayer] Short video generation failed:", err);
       setShortProgress(0);
       setShortState("error");
+    } finally {
+      if (shortAbortRef.current === controller) shortAbortRef.current = null;
     }
   };
 
-  // トーストの閉じる: 生成中の場合は走行中の結果を無効化する
+  // トーストの閉じる: 進行中の録画を中断し、走行中の結果を無効化する
   const handleDismissShortVideo = () => {
+    shortAbortRef.current?.abort();
+    shortAbortRef.current = null;
     shortRunIdRef.current += 1;
     setShortState("idle");
     setShortProgress(0);
@@ -495,13 +535,25 @@ const ZoomLayer = ({
 
   const downloadShortVideo = () => downloadVideoFile(shortVideo);
 
+  // 生成結果の MIME が ";codecs=..." 付きでも、File には純粋なベース MIME を渡す
+  // （Web Share API は codecs 付き MIME を「共有不可」と判定する端末があるため）
+  const toBaseVideoMime = (mime) =>
+    typeof mime === "string" && mime.includes("video/mp4")
+      ? "video/mp4"
+      : "video/webm";
+
   // ネイティブ共有（navigator.share）: 非対応環境は保存＋明示的な案内へフォールバック
   const handleShareShortVideo = async () => {
     if (!shortVideo?.blob) return;
-    const file = new File([shortVideo.blob], shortVideo.filename, {
-      type: shortVideo.mimeType,
-    });
-    if (canShareShortFile) {
+    const baseMime = toBaseVideoMime(shortVideo.mimeType || shortVideo.blob.type);
+    // マウント時のダミー判定ではなく、実際に生成した File で canShare を評価する
+    const file = new File([shortVideo.blob], shortVideo.filename, { type: baseMime });
+    const canShareThisFile =
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function" &&
+      (!navigator.canShare || navigator.canShare({ files: [file] }));
+
+    if (canShareThisFile) {
       try {
         await navigator.share({ files: [file], title: workTitle || "" });
         setShortShareUnsupported(false);
@@ -713,8 +765,11 @@ const ZoomLayer = ({
               {shortSavedHintVisible ? (
                 // 縦1文字ずつ折り返されないよう、幅の下限を与えて2行以内に収める短文のみ表示
                 <span className="min-w-[9rem] max-w-[15rem] text-left text-[11px] font-medium leading-snug text-white/90">
-                  {zoomMessages.shortVideoSaved ||
-                    "Video saved to your device"}
+                  {shortShareUnsupported
+                    ? zoomMessages.shortVideoShareFailed ||
+                      "Saved to device because direct sharing is unsupported."
+                    : zoomMessages.shortVideoSaved ||
+                      "Video saved to your device"}
                 </span>
               ) : (
                 <span className="whitespace-nowrap">
