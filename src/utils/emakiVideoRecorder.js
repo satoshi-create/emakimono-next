@@ -305,6 +305,8 @@ export async function recordEmakiLoopVideo({
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       ctx.drawImage(image, dx, dy, drawW, drawH);
       framesDrawn += 1;
+      if (requestFrame) requestFrame();
+      if (requestFrame) requestFrame();
 
       // 2. 下部の黒グラデーション（テキスト可読性の確保）
       ctx.fillStyle = overlayGradient;
