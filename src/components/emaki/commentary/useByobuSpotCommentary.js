@@ -21,6 +21,109 @@ import {
 import { buildRakuchuRakugaiHubData } from "@/utils/buildRakuchuRakugaiHubData";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
+const GENERIC_SPOT_KIND_LABELS = {
+  highlight: {
+    ja: "見どころ",
+    en: "Highlight",
+    es: "Punto destacado",
+    fr: "Point fort",
+    "zh-Hans": "看点",
+    ko: "하이라이트",
+  },
+  character: {
+    ja: "人物・神々",
+    en: "Figures & Deities",
+    es: "Personajes y deidades",
+    fr: "Personnages et divinités",
+    "zh-Hans": "人物与神祇",
+    ko: "인물·신",
+  },
+  architecture: {
+    ja: "建築・舞台",
+    en: "Architecture & Settings",
+    es: "Arquitectura y escenario",
+    fr: "Architecture et décor",
+    "zh-Hans": "建筑与舞台",
+    ko: "건축·무대",
+  },
+  ritual: {
+    ja: "儀礼・場面",
+    en: "Ritual & Scene",
+    es: "Ritual y escena",
+    fr: "Rituel et scène",
+    "zh-Hans": "仪礼与场面",
+    ko: "의례·장면",
+  },
+  inscription: {
+    ja: "詞書・銘文",
+    en: "Inscription & Text",
+    es: "Inscripción y texto",
+    fr: "Inscription et texte",
+    "zh-Hans": "词书与铭文",
+    ko: "사서·명문",
+  },
+  detail: {
+    ja: "細部・小道具",
+    en: "Details & Objects",
+    es: "Detalles y objetos",
+    fr: "Détails et objets",
+    "zh-Hans": "细节与道具",
+    ko: "세부·소품",
+  },
+};
+
+function getGenericSpotKindLabel(spot, locale = "ja") {
+  const raw =
+    typeof spot?.kind === "string" ? spot.kind.trim().toLowerCase() : "";
+  if (!raw) return "";
+  const labels = GENERIC_SPOT_KIND_LABELS[raw];
+  if (!labels) return "";
+  const key = isZhLocale(locale) ? "zh-Hans" : locale;
+  return labels[key] || labels.en || labels.ja || "";
+}
+
+function pickSpotDescriptionText(spot, keys) {
+  for (const key of keys) {
+    const value = spot?.[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+function getSpotDescriptionFieldKeys(locale) {
+  const enKeys = ["descriptionen", "description_en", "descriptionEn"];
+  const jaKeys = ["description"];
+  let currentKeys = jaKeys;
+  if (locale === "en") {
+    currentKeys = enKeys;
+  } else if (isZhLocale(locale)) {
+    currentKeys = [
+      "description_zh",
+      "description_zhHans",
+      "descriptionzh",
+      "descriptionZh",
+    ];
+  } else if (locale === "fr") {
+    currentKeys = ["description_fr", "descriptionfr", "descriptionFr"];
+  } else if (locale === "es") {
+    currentKeys = ["description_es", "descriptiones", "descriptionEs"];
+  } else if (locale === "ko") {
+    currentKeys = ["description_ko", "descriptionko", "descriptionKo"];
+  }
+  return [...new Set([...currentKeys, ...enKeys, ...jaKeys])];
+}
+
+/**
+ * スポット自身の多言語解説文を解決する（現在ロケール → en → ja）。
+ * @param {Record<string, unknown> | null | undefined} spot
+ * @param {string} [locale]
+ * @returns {string}
+ */
+function resolveSpotLocalizedDescription(spot, locale = "ja") {
+  if (!spot) return "";
+  return pickSpotDescriptionText(spot, getSpotDescriptionFieldKeys(locale));
+}
+
 const KNOWN_CATEGORY_LABELS = {
   "場面の解説": {
     ja: "場面の解説",
@@ -172,6 +275,8 @@ const stripHtml = (html) =>
  */
 function resolveByobuSpotCategoryLabel(spot, master, locale = "ja") {
   if (!spot) return null;
+  const genericKindLabel = getGenericSpotKindLabel(spot, locale);
+  if (genericKindLabel) return genericKindLabel;
   const localizeKnown = (raw) => {
     const key = String(raw || "").trim();
     const mapped = KNOWN_CATEGORY_LABELS[key];
@@ -197,8 +302,8 @@ function resolveByobuSpotCategoryLabel(spot, master, locale = "ja") {
 function resolveByobuSpotSummary(spot, master, locale = "ja") {
   if (!spot) return "";
   const fromSpot =
-    getLocalizedField(spot, "summary", locale) ||
-    getLocalizedField(spot, "description", locale);
+    resolveSpotLocalizedDescription(spot, locale) ||
+    getLocalizedField(spot, "summary", locale);
   if (fromSpot) return String(fromSpot);
   if (master) {
     if (locale === "ja") {
@@ -220,6 +325,18 @@ function resolveByobuSpotSummary(spot, master, locale = "ja") {
 /**
  * @param {object} opts
  */
+function hasSceneCommentaryData(data) {
+  if (!data || typeof data !== "object") return false;
+  if (
+    Array.isArray(data.emakis) &&
+    data.emakis.some((slice) => slice?.cat === "ekotoba")
+  ) {
+    return true;
+  }
+  if (Array.isArray(data.panels) && data.panels.length > 0) return true;
+  return false;
+}
+
 export function useByobuSpotCommentary({
   data,
   allSpots,
@@ -232,11 +349,16 @@ export function useByobuSpotCommentary({
   setViewMode,
   setIsFolkloreOpen,
 }) {
-  // 1. 屏風スポットモード判定
-  const isByobuSpotMode =
+  // 1. スポットガイド有無・表示モード（未選択=段解説 / 選択中=スポット解説）
+  const hasSpots =
     isSpotGuideScroll(data) &&
     Array.isArray(allSpots) &&
     allSpots.length > 0;
+  const hasSceneCommentary = useMemo(
+    () => hasSceneCommentaryData(data),
+    [data]
+  );
+  const isByobuSpotMode = hasSpots && Boolean(selectedSpot);
 
   // 2. 選択中スポットエントリの解決
   const activeByobuSpotEntry = useMemo(() => {
@@ -333,6 +455,7 @@ export function useByobuSpotCommentary({
       spotTitle,
       spotBody: stripHtml(String(spotBody || "")),
       categoryLabel,
+      kindLabel: getGenericSpotKindLabel(spot, locale) || null,
     };
   }, [effectiveSpot, rakuchuSpotMaster, locale, titleen]);
 
@@ -369,16 +492,9 @@ export function useByobuSpotCommentary({
     setIsFolkloreOpen?.(false);
   };
 
-  const byobuChapterTitle = (allSpotsCount) => {
+  const byobuChapterTitle = () => {
     if (!isByobuSpotMode) return null;
-    if (activeByobuSpot && spotDisplay?.spotTitle) {
-      return spotDisplay.spotTitle;
-    }
-    if (locale === "ja") return `見どころガイド（全${allSpotsCount}箇所）`;
-    if (locale === "es") return `Guía de puntos destacados (${allSpotsCount} lugares)`;
-    if (locale === "fr") return `Guide des points d'intérêt (${allSpotsCount} lieux)`;
-    if (locale === "zh-Hans") return `看点导览（共${allSpotsCount}处）`;
-    return `Highlights Guide (${allSpotsCount} Spots)`;
+    return spotDisplay?.spotTitle || null;
   };
 
   const { crossEditionLinks, hubComparisonLink } = useMemo(
@@ -393,6 +509,9 @@ export function useByobuSpotCommentary({
 
   return {
     isByobuSpotMode,
+    hasSpots,
+    hasSceneCommentary,
+    spotCount: Array.isArray(allSpots) ? allSpots.length : 0,
     activeByobuSpotEntry,
     activeByobuSpot,
     effectiveSpot,

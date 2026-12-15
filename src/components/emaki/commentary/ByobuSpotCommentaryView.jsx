@@ -177,17 +177,7 @@ export function ByobuSpotClampText({
   spotDisplay,
 }) {
   const { t } = useTranslation("common");
-  if (!isByobuSpotMode) return null;
-
-  if (!activeByobuSpot) {
-    return (
-      <span style={{ color: "var(--bar-text)" }}>
-        {locale === "ja"
-          ? "画面上のスポットバッジをクリックすると拡大と解説が見られます。右隻から順番に巡ることもできます。"
-          : "Click spot badges on the scroll to zoom in and read commentary. You can also tour them in order from the right section."}
-      </span>
-    );
-  }
+  if (!isByobuSpotMode || !activeByobuSpot) return null;
 
   if (!spotDisplay?.spotBody) {
     const emptyLabel = spotDisplay?.spotTitle
@@ -216,12 +206,11 @@ export function ByobuSpotPersistentActions({
   isByobuSpotMode,
   activeByobuSpot,
   locale,
-  allSpots,
-  onSelectSpot,
   spotDisplay,
   crossEditionLinks: crossEditionLinksProp,
   hubComparisonLink: hubComparisonLinkProp,
   titleen: titleenProp,
+  onClearSelectedSpot = null,
 }) {
   const router = useRouter();
   const titleen =
@@ -251,46 +240,50 @@ export function ByobuSpotPersistentActions({
 
   if (!isByobuSpotMode) return null;
 
-  if (!activeByobuSpot) {
-    if (!allSpots[0]?.spot) return null;
-    return (
+  const backToSceneNode =
+    typeof onClearSelectedSpot === "function" ? (
       <span
         role="button"
         tabIndex={0}
         style={{
           ...BYOBU_TEXT_LINK,
-          marginTop: 0,
           display: "inline-block",
-          textAlign: "left",
+          marginTop: "4px",
+          fontSize: "12px",
         }}
         onClick={(e) => {
           e.stopPropagation();
-          onSelectSpot?.(allSpots[0].spot);
+          onClearSelectedSpot();
         }}
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return;
           e.preventDefault();
           e.stopPropagation();
-          onSelectSpot?.(allSpots[0].spot);
+          onClearSelectedSpot();
         }}
       >
-        {locale === "ja"
-          ? `最初の見どころ「${getLocalizedSpotName(allSpots[0].spot, locale)}」を見る →`
-          : `View the first highlight “${getLocalizedSpotName(allSpots[0].spot, locale)}” →`}
+        {locale === "ja" ? "← 段の解説に戻る" : "← Back to section commentary"}
       </span>
-    );
-  }
+    ) : null;
 
-  if (!spotDisplay) return null;
+  if (!activeByobuSpot) return backToSceneNode;
 
-  if (!crossEditionLinks?.length && !hubComparisonLink) return null;
+  if (!spotDisplay) return backToSceneNode;
+
+  const hasComparisonChips =
+    (Array.isArray(crossEditionLinks) && crossEditionLinks.length > 0) ||
+    Boolean(hubComparisonLink);
+  if (!hasComparisonChips) return backToSceneNode;
 
   return (
-    <ByobuSpotLinkChipRow
-      crossEditionLinks={crossEditionLinks}
-      hubComparisonLink={hubComparisonLink}
-      locale={locale}
-    />
+    <>
+      <ByobuSpotLinkChipRow
+        crossEditionLinks={crossEditionLinks}
+        hubComparisonLink={hubComparisonLink}
+        locale={locale}
+      />
+      {backToSceneNode}
+    </>
   );
 }
 

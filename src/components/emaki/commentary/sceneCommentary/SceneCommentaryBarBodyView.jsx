@@ -52,92 +52,90 @@ export function SceneCommentaryBarBodyView({
     );
   }
 
-  return (
-    <>
-      {byobu.isByobuSpotMode && byobu.activeByobuSpot ? (
+  if (byobu.isByobuSpotMode) {
+    return (
+      <>
         <ByobuSpotCategoryLine
           isByobuSpotMode={byobu.isByobuSpotMode}
           activeByobuSpot={byobu.activeByobuSpot}
           categoryLabel={spotDisplay?.categoryLabel}
         />
-      ) : (
-        <EmakiModeTabs
-          showModeTabs={showModeTabs}
-          isByobuSpotMode={byobu.isByobuSpotMode}
-          availableModes={emaki.availableModes}
-          contentTab={emaki.contentTab}
-          activeMode={emaki.activeMode}
-          locale={locale}
-          t={t}
-          handleTextMode={emaki.handleTextMode}
-          selectedSpot={selectedSpot}
-          spotDisplay={emaki.emakiSpotDisplay}
-          setIsFolkloreOpen={setIsFolkloreOpen}
-          setViewMode={shell.setViewMode}
-          setContentTab={emaki.setContentTab}
-          onClearSelectedSpot={onClearSelectedSpot}
-          panels={data?.panels}
-        />
-      )}
-      {byobu.isByobuSpotMode ? (
-        <>
-          <button
-            type="button"
-            className={styles.body}
-            onClick={toggleExpanded}
-            aria-expanded={shell.expanded}
-            aria-label={
-              shell.expanded
-                ? t("viewer.closeDetails")
-                : t("viewer.seeDetailsOfSection")
-            }
-          >
-            <span className={styles.bodyText}>
-              <ByobuSpotClampText
-                isByobuSpotMode={byobu.isByobuSpotMode}
-                activeByobuSpot={byobu.activeByobuSpot}
-                locale={locale}
-                spotDisplay={byobu.spotDisplay}
-              />
-            </span>
-          </button>
-          <div
-            style={{
-              padding: "0 14px 6px",
-              width: "100%",
-              flex: "0 0 auto",
-            }}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            <ByobuSpotPersistentActions
+        <button
+          type="button"
+          className={styles.body}
+          onClick={toggleExpanded}
+          aria-expanded={shell.expanded}
+          aria-label={
+            shell.expanded
+              ? t("viewer.closeDetails")
+              : t("viewer.seeDetailsOfSection")
+          }
+        >
+          <span className={styles.bodyText}>
+            <ByobuSpotClampText
               isByobuSpotMode={byobu.isByobuSpotMode}
               activeByobuSpot={byobu.activeByobuSpot}
               locale={locale}
-              allSpots={allSpots}
-              onSelectSpot={onSelectSpotFromCommentary}
               spotDisplay={byobu.spotDisplay}
-              crossEditionLinks={byobu.crossEditionLinks}
-              hubComparisonLink={byobu.hubComparisonLink}
-              titleen={titleen}
             />
-          </div>
-        </>
-      ) : (
-        <EmakiSceneBodyBlock
-          emaki={emaki}
-          shell={shell}
-          toggleExpanded={toggleExpanded}
-          t={t}
-          selectedSpot={selectedSpot}
-          spotDisplay={spotDisplay}
-          titleen={titleen}
-          locale={locale}
-          readMoreLabel={readMoreLabel}
-          panels={data?.panels}
-          activeSliceNumber={activeSliceNumber}
-        />
-      )}
+          </span>
+        </button>
+        <div
+          style={{
+            padding: "0 14px 6px",
+            width: "100%",
+            flex: "0 0 auto",
+          }}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          <ByobuSpotPersistentActions
+            isByobuSpotMode={byobu.isByobuSpotMode}
+            activeByobuSpot={byobu.activeByobuSpot}
+            locale={locale}
+            spotDisplay={byobu.spotDisplay}
+            crossEditionLinks={byobu.crossEditionLinks}
+            hubComparisonLink={byobu.hubComparisonLink}
+            titleen={titleen}
+            onClearSelectedSpot={onClearSelectedSpot}
+          />
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <EmakiModeTabs
+        showModeTabs={showModeTabs}
+        isByobuSpotMode={byobu.isByobuSpotMode}
+        availableModes={emaki.availableModes}
+        contentTab={emaki.contentTab}
+        activeMode={emaki.activeMode}
+        locale={locale}
+        t={t}
+        handleTextMode={emaki.handleTextMode}
+        selectedSpot={selectedSpot}
+        spotDisplay={emaki.emakiSpotDisplay}
+        setIsFolkloreOpen={setIsFolkloreOpen}
+        setViewMode={shell.setViewMode}
+        setContentTab={emaki.setContentTab}
+        onClearSelectedSpot={onClearSelectedSpot}
+        panels={data?.panels}
+      />
+      <EmakiSceneBodyBlock
+        emaki={emaki}
+        shell={shell}
+        toggleExpanded={toggleExpanded}
+        t={t}
+        selectedSpot={selectedSpot}
+        spotDisplay={spotDisplay}
+        titleen={titleen}
+        locale={locale}
+        readMoreLabel={readMoreLabel}
+        panels={data?.panels}
+        activeSliceNumber={activeSliceNumber}
+      />
     </>
   );
 }

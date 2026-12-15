@@ -23,11 +23,13 @@
 | `/dev` | `src/pages/dev/index.js` | 開発ツールハブ。共有スラッグ入力、各ツールへの導線、`noindex` |
 | `/dev/upload-scroll` | `src/pages/dev/upload-scroll.js` + `src/libs/dev/uploadScroll/*` + `src/hooks/dev/*` + `src/components/dev/uploadScroll/*` | YAML・スライス・ローカル検証・R2 同期 UI（責務分離後の構成は下記「`/dev/upload-scroll` アーキテクチャ」） |
 | `/dev/spot-picker` | `src/pages/dev/spot-picker.js` | CSV ベースのスポット座標ピッカー（旧スタンドアロン HTML の Next 移植） |
+| `/dev/spots` | `src/pages/dev/spots.js` + `src/hooks/dev/useDevSpots.js` + `src/components/dev/spots/*` | 全作品スポットの横断検索・新規追加・削除・6言語（名称・解説）一括編集 |
 | `/{slug}?editSpots=1` | ビューア + `spotPins/` + dev API | ビューア上でスポット・クイズ枠をドラッグ編集し、開発 API 経由で JSON 更新 |
 | `/{slug}?ebikiPicker=1` | ビューア + `src/components/dev/`（Ebiki ピッカー） | 絵引エリア座標の取得・調整 |
 | `POST /api/dev/upload-scroll` | `src/pages/api/dev/upload-scroll.js` | `mode: "local" \| "r2"` — ローカル `scrolls/` 書込または R2 本番同期（development 限定） |
 | `POST /api/dev/delete-scroll` | `src/pages/api/dev/delete-scroll.js` | 開発環境専用の絵巻アセット一括削除（ローカル／R2） |
-| `POST /api/dev/update-spot` | `src/pages/api/dev/update-spot.js` | スポット座標・メタのファイル更新 |
+| `GET /api/dev/spots` | `src/pages/api/dev/spots.js` + `src/libs/dev/spots/spotCatalogAggregator.js` | 全作品スポットカタログの集約取得（development 限定） |
+| `POST /api/dev/update-spot` | `src/pages/api/dev/update-spot.js` | スポット座標・メタのファイル更新（`/dev/spots` からも新規追加・一括保存・削除で利用） |
 | `POST /api/dev/update-quiz-target` | `src/pages/api/dev/update-quiz-target.js` | クイズ枠座標のファイル更新 |
 
 **ストレージ（参照先の例）:** `src/data/scroll-metadata/`, `src/data/scroll-texts/`, ローカル `scrolls/{titleen}/`, Cloudflare R2（画像）。パイプライン詳細は `src/libs/scroll-pipeline/SPEC.md`（FS 境界: `scrollMetadataFs.ts`）。
@@ -142,10 +144,12 @@ graph TD
   Hub["/dev ハブ<br/>pages/dev/index.js"]
   UploadUI["/dev/upload-scroll"]
   SpotUI["/dev/spot-picker"]
+  SpotsUI["/dev/spots<br/>hooks/dev/useDevSpots.js + components/dev/spots/"]
   Viewer["/{slug} ビューア"]
   EditOverlay["?editSpots=1<br/>spotPins/"]
   EbikiOverlay["?ebikiPicker=1<br/>components/dev/"]
   ApiUpload["POST /api/dev/upload-scroll"]
+  ApiSpots["GET /api/dev/spots"]
   ApiSpot["POST /api/dev/update-spot"]
   ApiQuiz["POST /api/dev/update-quiz-target"]
   LibDev["src/libs/dev/"]
@@ -155,6 +159,7 @@ graph TD
 
   Hub --> UploadUI
   Hub --> SpotUI
+  Hub --> SpotsUI
   Hub --> Viewer
   Viewer --> EditOverlay
   Viewer --> EbikiOverlay
@@ -165,6 +170,10 @@ graph TD
   LibPipe --> R2
   SpotUI --> LibDev
   SpotUI --> MetaFs
+  SpotsUI --> ApiSpots
+  SpotsUI --> ApiSpot
+  ApiSpots --> LibDev
+  ApiSpots --> MetaFs
   EditOverlay --> ApiSpot
   EditOverlay --> ApiQuiz
   ApiSpot --> MetaFs

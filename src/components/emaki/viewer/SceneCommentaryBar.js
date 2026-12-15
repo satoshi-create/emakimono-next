@@ -216,6 +216,7 @@ const SceneCommentaryBar = ({
     locale,
     titleen,
     onSelectSpot: onSelectSpotFromCommentary,
+    onClearSelectedSpot,
     setViewMode: shell.setViewMode,
     setIsFolkloreOpen,
   });

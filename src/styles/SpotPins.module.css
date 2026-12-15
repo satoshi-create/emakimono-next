@@ -128,6 +128,69 @@
   border-radius: 0;
 }
 
+/* 汎用 spot.kind の視覚差別化（屏風以外の作品でも使用） */
+.pinHighlight {
+  border-color: #9a4a1e;
+  border-left: 3px solid #c2632c;
+  background-color: rgb(255 250 245 / 95%);
+}
+.pinHighlight .dot {
+  background-color: #c2632c;
+}
+
+.pinCharacter {
+  border-color: #5b3d8a;
+  border-left: 3px solid #7a56b3;
+  background-color: rgb(251 248 255 / 95%);
+}
+.pinCharacter .dot {
+  background-color: #7a56b3;
+}
+
+.pinArchitecture {
+  border-color: #256b66;
+  border-left: 3px solid #3a8f88;
+  background-color: rgb(245 253 252 / 95%);
+}
+.pinArchitecture .dot {
+  background-color: #3a8f88;
+  border-radius: 0;
+}
+
+.pinRitual {
+  border-color: #8f2f4a;
+  border-left: 3px solid #b44a68;
+  background-color: rgb(255 247 250 / 95%);
+}
+.pinRitual .dot {
+  background-color: #b44a68;
+  transform: rotate(45deg);
+  border-radius: 0;
+}
+
+.pinInscription {
+  border-color: #475569;
+  border-left: 3px solid #64748b;
+  background-color: rgb(248 250 252 / 95%);
+}
+.pinInscription .dot {
+  background-color: #64748b;
+  width: 0.55em;
+  height: 0.32em;
+  border-radius: 2px;
+}
+
+.pinDetail {
+  border-color: #6b5b2a;
+  border-left: 3px solid #927d3a;
+  background-color: rgb(253 251 245 / 95%);
+}
+.pinDetail .dot {
+  background-color: #927d3a;
+  width: 0.38em;
+  height: 0.38em;
+}
+
 .label {
   display: block;
 }

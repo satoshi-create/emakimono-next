@@ -50,8 +50,8 @@ export function SceneCommentaryBarHeaderView({
 
   const pageAria = byobu.isByobuSpotMode
     ? locale === "ja"
-      ? `スポット ${sectionPageLabel}`
-      : `Spot ${sectionPageLabel}`
+      ? `見どころ ${sectionPageLabel}`
+      : `Highlight ${sectionPageLabel}`
     : emaki.contentTab === "panel"
       ? locale === "ja"
         ? `場面 ${sectionPageLabel}`

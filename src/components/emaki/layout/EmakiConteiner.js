@@ -271,8 +271,7 @@ const EmakiContainer = ({
           <EbikiCoordinatePickerHud {...ebikiHudProps} />
         )}
         {layoutState.hasCommentaryData &&
-          !layoutState.ebikiPickerEnabled &&
-          !layoutState.isEditSpotsMode && (
+          !layoutState.ebikiPickerEnabled && (
             <SceneCommentaryBar
               {...commentaryBarProps}
               portraitFooterMeta={portraitFooterMeta}

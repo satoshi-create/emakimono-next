@@ -495,7 +495,11 @@ export default function useEmakiSpotNavigation({
 
   const onClearSelectedSpot = useCallback(() => {
     pendingSpotRef.current = "";
+    appliedSpotRef.current = null;
+    pendingInitialHashRef.current = 0;
+    setPendingSpotZoom(null);
     setSelectedSpotId(null);
+    setHashFollowEnabled(true);
     const nextQuery = { ...query };
     delete nextQuery.spot;
     replace({ pathname, query: nextQuery }, undefined, { shallow: true });

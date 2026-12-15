@@ -142,6 +142,20 @@ export default function DevHubPage() {
                 </Link>
               </div>
             </section>
+
+            <section style={cardStyle}>
+              <div>
+                <h2 style={cardTitleStyle}>⑦ スポット作成・多言語管理</h2>
+                <p style={cardDescStyle}>
+                  全作品のスポットを横断検索・新規追加・削除し、6言語の名称と解説を一括編集します。
+                </p>
+              </div>
+              <div>
+                <Link href="/dev/spots">
+                  <a style={linkButtonStyle}>/dev/spots を開く</a>
+                </Link>
+              </div>
+            </section>
           </div>
         </div>
       </main>

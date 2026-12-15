@@ -59,7 +59,6 @@ export default function PortraitCommentaryBar({
   allSpots,
   selectedSpot,
   onClearSelectedSpot,
-  onSelectSpotFromCommentary,
   onIdleActivity,
   isPlayMode,
   setIsFolkloreOpen,
@@ -112,12 +111,11 @@ export default function PortraitCommentaryBar({
             isByobuSpotMode={byobu.isByobuSpotMode}
             activeByobuSpot={byobu.activeByobuSpot}
             locale={locale}
-            allSpots={allSpots}
-            onSelectSpot={onSelectSpotFromCommentary}
             spotDisplay={byobu.spotDisplay}
             crossEditionLinks={byobu.crossEditionLinks}
             hubComparisonLink={byobu.hubComparisonLink}
             titleen={titleen}
+            onClearSelectedSpot={onClearSelectedSpot}
           />
         </div>
       );
