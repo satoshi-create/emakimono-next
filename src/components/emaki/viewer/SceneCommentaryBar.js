@@ -172,22 +172,20 @@ const SceneCommentaryBar = ({
   const wasZoomedRef = useRef(isZoomed);
   const wasOpenBeforeZoomRef = useRef(false);
   useEffect(() => {
-    // ズーム開始直後は細部鑑賞を優先し、右下ピルへ収納する（開始前の開閉状態を記録）
+    // ズーム開始直後は縦画面またはタッチ／小画面のみ右下ピルへ収納する
+    // デスクトップ横画面はユーザーの開閉状態をそのまま維持する
     if (!wasZoomedRef.current && isZoomed) {
-      wasOpenBeforeZoomRef.current = !shell.closed;
-      shell.setClosed(true);
-    }
-    // ズーム解除時: props の isFullscreen は toggleFullscreen||isZoomed 合成のため使わない。
-    // 解除直後 isZoomed は false 済み。縦画面は明示全画面(toggleFullscreen)以外で確実に展開復帰。
-    // デスクトップはズーム前に開いていた場合のみ復元。横画面・明示全画面はピル維持。
-    if (wasZoomedRef.current && !isZoomed) {
       const isTouchOrTablet =
         typeof window !== "undefined" &&
         (window.matchMedia("(pointer: coarse)").matches ||
           window.innerWidth <= 1023);
-      if (orientation === "portrait" && !toggleFullscreen) {
-        shell.setClosed(false);
-      } else if (wasOpenBeforeZoomRef.current && !isTouchOrTablet) {
+      const shouldAutoClose = orientation === "portrait" || isTouchOrTablet;
+      wasOpenBeforeZoomRef.current = shouldAutoClose && !shell.closed;
+      if (shouldAutoClose) shell.setClosed(true);
+    }
+    // ズーム解除時: 自動クローズされた場合（wasOpenBeforeZoomRef）のみ展開復帰する
+    if (wasZoomedRef.current && !isZoomed) {
+      if (wasOpenBeforeZoomRef.current && !toggleFullscreen) {
         shell.setClosed(false);
       }
       wasOpenBeforeZoomRef.current = false;

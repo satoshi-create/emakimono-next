@@ -553,6 +553,14 @@
   }
 }
 
+/* スマホ縦画面ズーム時: 解説エリアを広く確保（下部ツールバーとは非干渉） */
+.bar[data-orientation="portrait"][data-fullscreen="true"] {
+  max-height: min(46vh, 360px);
+}
+.bar[data-orientation="portrait"][data-fullscreen="true"] .body {
+  max-height: min(44vh, 340px);
+}
+
 /* 「…詳細をみる」: プルダウンを意識させるボタン風ヒント。
    クリックするとバー全体（.body）がトグルされて展開する */
 .moreHint {
