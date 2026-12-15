@@ -151,6 +151,16 @@ const EmakiPortraitContent = ({
     setSectionIndexModal(null);
   }, [router.asPath, data?.titleen]);
 
+  // 目次モーダル表示中の Esc で閉じる
+  useEffect(() => {
+    if (!sectionIndexModal) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSectionIndexModal(null);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [sectionIndexModal]);
+
   return (
     <div className={styles.portraitViewportShell}>
       <EmakiConteiner
@@ -429,6 +439,9 @@ const EmakiPortraitContent = ({
                 onSectionStep={sectionIndexModal.onSectionStep}
                 isLtr={sectionIndexModal.isLtr}
                 t={t}
+                enableSceneLikes
+                titleen={titleen}
+                title={title}
               />
             </div>
           </div>

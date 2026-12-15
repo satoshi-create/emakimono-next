@@ -25,7 +25,8 @@ export type SceneChangeSource =
   | "modal"
   | "scroll_detect"
   | "initial"
-  | "quiz";
+  | "quiz"
+  | "zoom_short";
 
 /** 画像ロード種別（trackImageLoaded） */
 export type ImageLoadType = "normal" | "fallback_priority" | "fallback_fullscreen";

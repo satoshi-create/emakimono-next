@@ -225,8 +225,11 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
         </button>
 
         {sourceHref ? (
-          <Link href={sourceHref} locale={locale} passHref>
+          /^https?:\/\//i.test(sourceHref) ? (
             <a
+              href={sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
               onPointerDown={(e) => e.stopPropagation()}
               style={{
                 fontSize: 10.5,
@@ -238,7 +241,22 @@ export const PolaroidCardView = React.memo(function PolaroidCardView({
             >
               {t("polaroidBoard.jumpToScene")}
             </a>
-          </Link>
+          ) : (
+            <Link href={sourceHref} locale={locale} passHref>
+              <a
+                onPointerDown={(e) => e.stopPropagation()}
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 500,
+                  color: subColor,
+                  textDecoration: "none",
+                  opacity: 0.85,
+                }}
+              >
+                {t("polaroidBoard.jumpToScene")}
+              </a>
+            </Link>
+          )
         ) : null}
       </div>
 

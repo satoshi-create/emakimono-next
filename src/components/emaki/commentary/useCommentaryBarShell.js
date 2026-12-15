@@ -1,7 +1,7 @@
 /**
  * コメントバー共通枠: 開閉・展開・一覧モード、フローティングカード DnD、CSS 変数同期。
  */
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "@/styles/SceneCommentaryBar.module.css";
 
 const SAFE_SHEET_BOTTOM = "460px";
@@ -49,7 +49,29 @@ export function useCommentaryBarShell({
   const [expanded, setExpanded] = useState(true);
   const [closed, setClosed] = useState(false);
   const initializedCompactKeyRef = useRef(null);
-  const [viewMode, setViewMode] = useState("commentary");
+  // バー内表示は常に解説に固定する。目次は独立モーダル(indexModalOpen)のみで制御する。
+  const [viewMode] = useState("commentary");
+  const setViewMode = useCallback(() => {
+    // 旧 viewMode === "index" 切替は廃止（互換のため setter は no-op に留める）
+  }, []);
+  const [indexModalOpen, setIndexModalOpen] = useState(false);
+
+  // 解説バーを開くときは目次モーダルの状態を必ずリセットする
+  const openCommentary = useCallback(() => {
+    setViewMode("commentary");
+    setIndexModalOpen(false);
+    setClosed(false);
+  }, [setViewMode]);
+
+  // 独立目次トリガーはモーダルだけを開き、バー本体の開閉には触れない
+  const openIndexModal = useCallback(() => {
+    setViewMode("commentary");
+    setIndexModalOpen(true);
+  }, [setViewMode]);
+
+  const closeIndexModal = useCallback(() => {
+    setIndexModalOpen(false);
+  }, []);
 
   const wrapRef = useRef(null);
   const barRef = useRef(null);
@@ -61,6 +83,8 @@ export function useCommentaryBarShell({
     if (!key || typeof window === "undefined") return;
     if (initializedCompactKeyRef.current === key) return;
     initializedCompactKeyRef.current = key;
+    // タブレット・スマホ横画面（<=1023px）は鑑賞妨害を防ぐためデフォルトで閉じる。
+    // スマホ横画面の全画面・ズーム時はショートUIの「解説」ピルから開く。
     if (
       window.matchMedia("(max-width: 1023px)").matches &&
       orientation === "landscape"
@@ -69,7 +93,7 @@ export function useCommentaryBarShell({
     }
   }, [workKey, orientation]);
 
-  // 3. スマホ横向き時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
+  // 3. 横画面（<=1023px）時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
   useEffect(() => {
     if (prevOrientationRef.current === orientation) return;
     prevOrientationRef.current = orientation;
@@ -77,6 +101,7 @@ export function useCommentaryBarShell({
     if (!window.matchMedia("(max-width: 1023px)").matches) return;
     if (orientation === "landscape") {
       setViewMode("commentary");
+      setIndexModalOpen(false);
       setIsFolkloreOpen?.(false);
       setClosed(true);
     }
@@ -187,16 +212,17 @@ export function useCommentaryBarShell({
 
   // 5. 目次・絵引リスト表示中の Esc で解説へ戻す
   useEffect(() => {
-    if (viewMode !== "index" && !isFolkloreOpen) return;
+    if (viewMode !== "index" && !isFolkloreOpen && !indexModalOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setViewMode("commentary");
         setIsFolkloreOpen?.(false);
+        setIndexModalOpen(false);
       }
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [viewMode, isFolkloreOpen, setIsFolkloreOpen]);
+  }, [viewMode, isFolkloreOpen, indexModalOpen, setIsFolkloreOpen]);
 
   // 5b. バー内ジェスチャの背後伝播遮断（React 委譲では entry-container の
   //     ネイティブ touch/wheel を止められないため）。
@@ -224,6 +250,11 @@ export function useCommentaryBarShell({
     setClosed,
     viewMode,
     setViewMode,
+    indexModalOpen,
+    setIndexModalOpen,
+    openCommentary,
+    openIndexModal,
+    closeIndexModal,
     wrapRef,
     barRef,
     cardFloats,

@@ -22,6 +22,7 @@ import {
   slicePercentToPanoramaUV,
 } from "@/libs/viewer/emakiCameraEngine";
 import { clampSpotJumpScale } from "@/hooks/emaki/useEmakiSpotNavigation";
+import { trackZoomShortSwipe } from "@/libs/api/measurementUtils";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -39,6 +40,7 @@ export default function useEmakiZoomBridge({
   processedEmakis,
   articleRef,
   entryContainerRef,
+  stageRef,
   contentWindowCenterRef,
   liveSceneIndex,
   isZoomed,
@@ -54,6 +56,7 @@ export default function useEmakiZoomBridge({
   zoomToSlicePercentRef,
   onZoomOpenTrack,
   onZoomCloseTrack,
+  orientation = "",
 }) {
   // ---------------------------------------------------------------------------
   // 1. 状態管理（State）
@@ -93,6 +96,13 @@ export default function useEmakiZoomBridge({
     []
   );
 
+  // ステージ寸法の計測元を entry-container に統一する（ZoomLayer .stage と同寸法）。
+  // ズーム倍率・初期パン・クランプ・リサイズ補正がすべて同じ寸法基準を使う。
+  const getStageEl = useCallback(
+    () => entryContainerRef.current || stageRef?.current || null,
+    [entryContainerRef, stageRef]
+  );
+
   // ---------------------------------------------------------------------------
   // [フロー 1] ズームストリップ用のスライス抽出
   // centerIndex を中心に、前後の必要なスライス範囲（from 〜 to）を特定
@@ -101,15 +111,14 @@ export default function useEmakiZoomBridge({
     (centerIndex, metrics = {}) => {
       const items = processedEmakis;
       if (!items?.length) return [];
-      const el = articleRef.current;
-      const heightEl = entryContainerRef.current;
+      const heightEl = getStageEl();
       let rowHeightPx =
-        metrics.height || heightEl?.clientHeight || el?.clientHeight || 0;
+        metrics.height || heightEl?.clientHeight || 0;
       if (!(rowHeightPx > 0) && typeof window !== "undefined") {
         rowHeightPx = window.innerHeight || 0;
       }
       if (!(rowHeightPx > 0)) return [];
-      const stageWidthPx = metrics.width || el?.clientWidth || 0;
+      const stageWidthPx = metrics.width || heightEl?.clientWidth || 0;
       const { from, to } = computeZoomStripRange(
         items,
         centerIndex,
@@ -137,7 +146,7 @@ export default function useEmakiZoomBridge({
         }
         return list;
       },
-      [data?.titleen, processedEmakis, zoomMinSlices, articleRef, entryContainerRef]
+      [data?.titleen, processedEmakis, zoomMinSlices, getStageEl]
   );
 
   const zoomSlices = useMemo(
@@ -153,12 +162,14 @@ export default function useEmakiZoomBridge({
   // ---------------------------------------------------------------------------
   const prevZoomPanRef = useRef({ x: panX, y: panY });
   const panSlideRef = useRef(null);
+  const lastZoomShortSwipeRef = useRef("");
   const isLtrScrollRef = useRef(isLtrScroll);
   isLtrScrollRef.current = isLtrScroll;
 
   useLayoutEffect(() => {
     if (!isZoomed) {
       panSlideRef.current = null;
+      lastZoomShortSwipeRef.current = "";
       prevZoomPanRef.current = { x: panX, y: panY };
       return;
     }
@@ -168,7 +179,7 @@ export default function useEmakiZoomBridge({
     const direction = Math.sign((panX || 0) - (prev.x || 0));
     if (!direction) return;
     const strip = stripRef?.current;
-    const stage = entryContainerRef.current;
+    const stage = getStageEl() || articleRef.current;
     if (!strip || !stage) return;
     const contentW = strip.offsetWidth || 0;
     const contentH = strip.offsetHeight || 0;
@@ -184,12 +195,9 @@ export default function useEmakiZoomBridge({
     if (Math.abs(panX) < bounds.maxX - 1.5) return;
     if (Math.sign(panX) !== direction) return;
     const rowHeightPx =
-      zoomStageMetrics.height ||
-      stage.clientHeight ||
-      articleRef.current?.clientHeight ||
-      0;
+      zoomStageMetrics.height || stage.clientHeight || 0;
     const stageWidthPx =
-      zoomStageMetrics.width || articleRef.current?.clientWidth || 0;
+      zoomStageMetrics.width || stage.clientWidth || 0;
     const count = processedEmakis?.length || 0;
     if (!count || !(rowHeightPx > 0)) return;
     // RTL(row-reverse) は右方向パンで to 側、LTR は from 側が窓の左端になる
@@ -231,6 +239,22 @@ export default function useEmakiZoomBridge({
       panX,
       panY,
     };
+    if (orientation === "portrait" && data?.titleen) {
+      const swipeKey = `${zoomCenterIndex}->${nextCenter}`;
+      if (lastZoomShortSwipeRef.current !== swipeKey) {
+        lastZoomShortSwipeRef.current = swipeKey;
+        const fromScene =
+          processedEmakis?.[zoomCenterIndex]?.linkId ?? zoomCenterIndex;
+        const toScene =
+          processedEmakis?.[nextCenter]?.linkId ?? nextCenter;
+        trackZoomShortSwipe(
+          data.titleen,
+          fromScene,
+          toScene,
+          nextCenter > zoomCenterIndex ? "next" : "prev",
+        );
+      }
+    }
     setZoomCenterIndex(nextCenter);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pan 変化時のみ判定
   }, [isZoomed, panX, panY, zoomScale, zoomCenterIndex]);
@@ -255,12 +279,14 @@ export default function useEmakiZoomBridge({
     if (typeof applyPan === "function") applyPan(correctedX, pending.panY);
   }, [zoomSlices, processedEmakis, applyPan]);
 
-  // portrait ズーム時の vh-45→vh-100 等でステージ寸法が変わったらストリップを追従させる
+  // portrait ズーム時の vh-45→vh-100 やタブレット回転・コメンタリーバー高さ変化で
+  // ステージ寸法が変わったら追従させる（window.resize + ResizeObserver）
   useEffect(() => {
     if (!isZoomed) return undefined;
     const update = () => {
-      const h = entryContainerRef.current?.clientHeight || 0;
-      const w = articleRef.current?.clientWidth || 0;
+      const stageEl = getStageEl();
+      const h = stageEl?.clientHeight || 0;
+      const w = stageEl?.clientWidth || 0;
       if (!(h > 0 || w > 0)) return;
       setZoomStageMetrics((prev) =>
         prev.height === h && prev.width === w
@@ -270,8 +296,23 @@ export default function useEmakiZoomBridge({
     };
     update();
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [isZoomed, articleRef, entryContainerRef]);
+    window.addEventListener("orientationchange", update);
+    let ro;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(update);
+      const stageEl = getStageEl();
+      if (stageEl) ro.observe(stageEl);
+      if (stageRef?.current && stageRef.current !== stageEl) {
+        ro.observe(stageRef.current);
+      }
+      if (stripRef?.current) ro.observe(stripRef.current);
+    }
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("orientationchange", update);
+      ro?.disconnect();
+    };
+  }, [isZoomed, getStageEl, stageRef, stripRef]);
 
   // ---------------------------------------------------------------------------
   // [フロー 2] ズーム突入時の中央合わせ（PanX 計算）
@@ -281,11 +322,13 @@ export default function useEmakiZoomBridge({
       const el = articleRef.current;
       const items = processedEmakis;
       if (!el || !items?.length || !(rowHeightPx > 0)) return 0;
+      const stageEl = getStageEl();
+      const viewportWidth = stageEl?.clientWidth || el.clientWidth;
       const { from, to } = computeZoomStripRange(
         items,
         centerIndex,
         rowHeightPx,
-        el.clientWidth,
+        viewportWidth,
         zoomMinSlices
       );
       let offsetFrom = 0;
@@ -302,11 +345,11 @@ export default function useEmakiZoomBridge({
         isLtrScroll
           ? Math.max(0, el.scrollLeft)
           : Math.abs(el.scrollLeft);
-      const viewportCenterFromStart = (scrollAlong + el.clientWidth / 2) * k;
+      const viewportCenterFromStart = (scrollAlong + viewportWidth / 2) * k;
       const deltaFromStripCenter = viewportCenterFromStart - offsetFrom - stripWidth / 2;
       return isLtrScroll ? -deltaFromStripCenter : deltaFromStripCenter;
     },
-    [processedEmakis, zoomMinSlices, getArticleUnitHeight, articleRef, isLtrScroll]
+    [processedEmakis, zoomMinSlices, getArticleUnitHeight, getStageEl, articleRef, isLtrScroll]
   );
 
   // ---------------------------------------------------------------------------
@@ -315,8 +358,8 @@ export default function useEmakiZoomBridge({
   const enterZoomAtPoint = useCallback(
     (clientX, clientY, initialScale, preferredCenterIndex) => {
       const el = articleRef.current;
-      const containerHeight =
-        entryContainerRef.current?.clientHeight || el?.clientHeight || 0;
+      const stageEl = getStageEl() || el;
+      const containerHeight = stageEl?.clientHeight || 0;
       let centerIndex = Number.isFinite(preferredCenterIndex)
         ? preferredCenterIndex
         : Number.isFinite(contentWindowCenterRef?.current)
@@ -345,7 +388,7 @@ export default function useEmakiZoomBridge({
       }
 
       const measuredHeight = containerHeight;
-      const measuredWidth = el?.clientWidth || 0;
+      const measuredWidth = stageEl?.clientWidth || 0;
       if (measuredHeight > 0 || measuredWidth > 0) {
         setZoomStageMetrics({ height: measuredHeight, width: measuredWidth });
       }
@@ -377,6 +420,7 @@ export default function useEmakiZoomBridge({
       zoomCenterIndex,
       computeZoomAlignPanX,
       getArticleUnitHeight,
+      getStageEl,
       contentWindowCenterRef,
       openZoom,
       articleRef,
@@ -404,10 +448,10 @@ export default function useEmakiZoomBridge({
         (readingDirectionArg ?? data?.readingDirection) === "ltr";
       const el = articleRef.current;
       const items = processedEmakis;
-      const containerHeight =
-        entryContainerRef.current?.clientHeight || el?.clientHeight || 0;
+      const stageEl = getStageEl() || el;
+      const containerHeight = stageEl?.clientHeight || 0;
       const measuredHeight = containerHeight;
-      const measuredWidth = el?.clientWidth || 0;
+      const measuredWidth = stageEl?.clientWidth || 0;
       if (measuredHeight > 0 || measuredWidth > 0) {
         setZoomStageMetrics({ height: measuredHeight, width: measuredWidth });
       }
@@ -533,6 +577,7 @@ export default function useEmakiZoomBridge({
       openZoom,
       articleRef,
       entryContainerRef,
+      getStageEl,
       data?.readingDirection,
       data?.emakis,
     ]

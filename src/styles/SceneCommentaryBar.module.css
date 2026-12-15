@@ -617,6 +617,20 @@
   border-color: var(--era-accent, #ff8c77);
   background: var(--era-soft-bg, rgba(255, 140, 119, 0.12));
 }
+.indexMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 
 .indexThumb {
   flex: 0 0 auto;
@@ -781,6 +795,9 @@
   border-radius: 0;
   min-height: 22px;
 }
+.bar[data-orientation="portrait"] .indexMain {
+  gap: 6px;
+}
 .bar[data-orientation="portrait"] .indexThumb {
   width: 24px;
   height: 16px;
@@ -814,6 +831,10 @@
   border: 1px solid rgba(15, 23, 42, 0.1);
   background: #fff;
   align-items: flex-start;
+}
+.modalSectionIndex .indexMain {
+  align-items: flex-start;
+  gap: 12px;
 }
 .modalSectionIndex .indexThumb {
   width: 112px;

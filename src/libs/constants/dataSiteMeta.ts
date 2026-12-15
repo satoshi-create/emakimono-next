@@ -22,6 +22,9 @@ function buildLocaleUrl(
 ): string {
   const path = asPath.split("#")[0].split("?")[0];
   const prefix = locale === defaultLocale ? "" : `/${locale}`;
+  if (path === "/" && prefix !== "") {
+    return `${SITE_ORIGIN}${prefix}`;
+  }
   return `${SITE_ORIGIN}${prefix}${path}`;
 }
 

@@ -48,6 +48,11 @@ const CardA = ({
   const initialType =
     typeof router.query?.type === "string" ? router.query.type.toLowerCase() : "all";
   const [selectedType, setSelectedType] = useState(initialType);
+  const initialCountry =
+    typeof router.query?.country === "string"
+      ? router.query.country.toLowerCase()
+      : "all";
+  const [selectedCountry, setSelectedCountry] = useState(initialCountry);
   const [selectedEra, setSelectedEra] = useState("all");
   const showListChrome = listChrome !== "contentOnly";
   const showToggle =
@@ -72,6 +77,7 @@ const CardA = ({
 
   const {
     typeOptions,
+    countryOptions,
     eraOptions,
     processedEmakis,
     paginatedEmakis,
@@ -86,6 +92,7 @@ const CardA = ({
     locale,
     sortBy,
     selectedType,
+    selectedCountry,
     selectedEra,
     selectedHubSlug,
     hubFilterOptions,
@@ -148,6 +155,9 @@ const CardA = ({
                 selectedType={selectedType}
                 onTypeChange={setSelectedType}
                 typeOptions={typeOptions}
+                selectedCountry={selectedCountry}
+                onCountryChange={setSelectedCountry}
+                countryOptions={countryOptions}
                 selectedEra={selectedEra}
                 onEraChange={setSelectedEra}
                 eraOptions={eraOptions}

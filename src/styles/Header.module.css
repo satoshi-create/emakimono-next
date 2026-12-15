@@ -35,6 +35,7 @@
   font-size: var(--title-size-prt);
   font-weight: 500;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   word-break: keep-all;
   min-width: 0;
   overflow: hidden;
@@ -130,6 +131,23 @@
   }
 
   .sociallinks {
+    display: none;
+  }
+
+  .center {
+    grid-auto-columns: 26px minmax(0, 1fr) auto auto auto auto;
+  }
+
+  .title {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .sociallinks {
     display: block;
   }
 
@@ -138,6 +156,7 @@
   }
 
   .title {
+    font-size: var(--title-size-prt);
     white-space: normal;
     overflow: visible;
     text-overflow: clip;

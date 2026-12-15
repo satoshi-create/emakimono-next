@@ -165,6 +165,18 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.emakimono.com" }],
+        destination: "https://emakimono.com/:path*",
+        permanent: true,
+        locale: false,
+      },
+      {
+        source: "/cyoujyujinbutsugiga_kou",
+        destination: "/Chōjū-jinbutsu-giga_first",
+        permanent: true,
+      },
       ...buildKusouzuSlugRedirects(),
       ...buildWithdrawnScrollRedirects(),
       ...buildSeoRedirects(),

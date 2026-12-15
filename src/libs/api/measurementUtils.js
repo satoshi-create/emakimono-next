@@ -587,6 +587,57 @@ export const trackZoomClose = (emakiId, durationSec = 0, maxScale = 1) => {
 };
 
 /**
+ * スマホ縦画面ショート（縦画面ズーム）のスワイプ／シーン切替イベント
+ * 既存の scene_transition を source="zoom_short" として 1 回だけ送信する
+ * @param {string} emakiId - 絵巻ID
+ * @param {number} fromScene - 遷移元シーン
+ * @param {number} toScene - 遷移先シーン
+ * @param {"next" | "prev"} [direction] - スワイプ方向
+ */
+export const trackZoomShortSwipe = (
+  emakiId,
+  fromScene,
+  toScene,
+  direction = "next",
+) => {
+  if (fromScene === toScene) return;
+  sendEvent("scene_transition", {
+    emaki_id: emakiId,
+    from_scene: fromScene,
+    to_scene: toScene,
+    source: "zoom_short",
+    swipe_direction: direction,
+  });
+};
+
+/**
+ * スマホ縦画面ショートUI表示イベント（縦画面ズーム開始時）
+ * @param {string} emakiId - 絵巻ID
+ * @param {number | null} [sceneIndex] - 表示開始時のシーン
+ */
+export const trackZoomShortView = (emakiId, sceneIndex = null) => {
+  sendEvent("zoom_short_view", {
+    emaki_id: emakiId || "",
+    scene_index: typeof sceneIndex === "number" ? sceneIndex : null,
+  });
+};
+
+/**
+ * スマホ縦画面ショートの右端アクション操作イベント
+ * @param {string} emakiId - 絵巻ID
+ * @param {string} action - "capture" | "short_video" | "share" | "commentary" | "short_share" | "save"
+ * @param {number | null} [sceneIndex] - 現在のシーン
+ */
+export const trackZoomShortAction = (emakiId, action, sceneIndex = null) => {
+  if (!action) return;
+  sendEvent("zoom_short_action", {
+    emaki_id: emakiId || "",
+    action,
+    scene_index: typeof sceneIndex === "number" ? sceneIndex : null,
+  });
+};
+
+/**
  * ポラロイドモーダル起動計測
  * @param {Object} params
  * @param {"commentary" | "zoom_capture"} params.source - 起動元（コメンタリーバー or ズーム画面）
