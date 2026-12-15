@@ -483,6 +483,9 @@ export default function PortraitCommentaryBar({
                 onSectionStep={emaki.handleSectionStep}
                 isLtr={isLtr}
                 t={t}
+                titleen={titleen}
+                title={title}
+                enableSceneLikes
               />
             )
           ) : showFolkloreList ? (
@@ -558,33 +561,21 @@ export default function PortraitCommentaryBar({
                       <FontAwesomeIcon icon={faCircleInfo} />
                     </button>
                   )}
-                  {hasMultipleSections && (
+                  {hasMultipleSections && !byobu.isByobuSpotMode && (
                     <button
                       type="button"
                       className={`${shared.listBtn} ${styles.metaListBtn} ${
-                        shell.viewMode === "index" ? shared.listBtnActive : ""
+                        shell.indexModalOpen ? shared.listBtnActive : ""
                       }`}
                       onClick={() => {
                         setIsFolkloreOpen(false);
-                        if (byobu.isByobuSpotMode) {
-                          shell.setViewMode((v) =>
-                            v === "index" ? "commentary" : "index"
-                          );
-                          return;
-                        }
-                        if (onOpenSectionIndexModal) {
-                          onOpenSectionIndexModal({
-                            indexRows: emaki.indexRows,
-                            activeIndex: emaki.activeIndex,
-                            onNavigate: emaki.handleNavigate,
-                            onSectionStep: emaki.handleSectionStep,
-                            isLtr,
-                          });
-                          return;
-                        }
-                        shell.setViewMode((v) =>
-                          v === "index" ? "commentary" : "index"
-                        );
+                        onOpenSectionIndexModal?.({
+                          indexRows: emaki.indexRows,
+                          activeIndex: emaki.activeIndex,
+                          onNavigate: emaki.handleNavigate,
+                          onSectionStep: emaki.handleSectionStep,
+                          isLtr,
+                        });
                       }}
                       aria-label={t("viewer.sectionList")}
                       title={t("viewer.sectionList")}
@@ -621,29 +612,25 @@ export default function PortraitCommentaryBar({
                       });
                     }}
                   />
-                  {hasMultipleSections && (
+                  {hasMultipleSections && !byobu.isByobuSpotMode && (
                     <button
                       type="button"
                       className={`${shared.listBtn} ${
-                        shell.viewMode === "index" ? shared.listBtnActive : ""
+                        shell.indexModalOpen ? shared.listBtnActive : ""
                       }`}
                       onClick={() => {
                         setIsFolkloreOpen(false);
-                        shell.setViewMode((v) =>
-                          v === "index" ? "commentary" : "index"
-                        );
+                        onOpenSectionIndexModal?.({
+                          indexRows: emaki.indexRows,
+                          activeIndex: emaki.activeIndex,
+                          onNavigate: emaki.handleNavigate,
+                          onSectionStep: emaki.handleSectionStep,
+                          isLtr,
+                        });
                       }}
-                      aria-label={
-                        shell.viewMode === "index"
-                          ? t("viewer.backToCommentary")
-                          : t("viewer.sectionList")
-                      }
-                      aria-expanded={shell.viewMode === "index"}
-                      title={
-                        shell.viewMode === "index"
-                          ? t("viewer.backToCommentary")
-                          : t("viewer.sectionList")
-                      }
+                      aria-label={t("viewer.sectionList")}
+                      aria-expanded={shell.indexModalOpen}
+                      title={t("viewer.sectionList")}
                     >
                       <FontAwesomeIcon icon={faList} />
                     </button>

@@ -298,6 +298,7 @@ export default function useEmakiViewerOrchestrator({
   // =============================================================================
   const {
     commentaryFloating,
+    isMobileLandscape,
     isEditSpotsMode,
     isSpotEditMode,
     isQuizEditMode,
@@ -496,6 +497,7 @@ export default function useEmakiViewerOrchestrator({
     processedEmakis,
     articleRef,
     entryContainerRef,
+    stageRef: zoomStageRef,
     contentWindowCenterRef,
     liveSceneIndex,
     isZoomed,
@@ -511,7 +513,28 @@ export default function useEmakiViewerOrchestrator({
     zoomToSlicePercentRef,
     onZoomOpenTrack: handleZoomOpenWithTrack,
     onZoomCloseTrack: handleZoomCloseWithTrack,
+    orientation,
   });
+
+  // スマホ横画面: 全画面ボタン押下でも ZoomLayer（ショートUI）を開く。
+  // 全画面状態が false→true になった瞬間のみ連動し、ズーム解除時は全画面も解除する。
+  const prevToggleFullscreenRef = useRef(Boolean(toggleFullscreen));
+  useEffect(() => {
+    const wasFullscreen = prevToggleFullscreenRef.current;
+    prevToggleFullscreenRef.current = Boolean(toggleFullscreen);
+    if (!isMobileLandscape) return;
+    if (!wasFullscreen && toggleFullscreen && !isZoomed) {
+      toggleZoom();
+    }
+  }, [toggleFullscreen, isMobileLandscape, isZoomed, toggleZoom]);
+
+  const handleResetZoom = useCallback(() => {
+    const shouldExitFullscreen = isMobileLandscape && Boolean(toggleFullscreen);
+    resetZoom();
+    if (shouldExitFullscreen) {
+      handleFullScreen("landscape");
+    }
+  }, [isMobileLandscape, toggleFullscreen, resetZoom, handleFullScreen]);
 
   const hasCommentaryData = Boolean(scroll);
   const isByobu = isByobuScroll(data);
@@ -523,6 +546,18 @@ export default function useEmakiViewerOrchestrator({
     if (typeof window === "undefined") return;
     window.dispatchEvent(new CustomEvent("emaki:commentary-open"));
   }, []);
+
+  // 独立目次トリガー（ZoomLayer ショートUI等）: バーを開かず目次モーダルだけを開く
+  const handleOpenSectionIndexModal = useCallback(() => {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(new CustomEvent("emaki:section-index-open"));
+  }, []);
+
+  const showSectionIndexTrigger = useMemo(() => {
+    if (isByobuScroll(data)) return false;
+    if (Array.isArray(data?.panels) && data.panels.length > 1) return true;
+    return Array.isArray(data?.emakis) && data.emakis.length > 1;
+  }, [data]);
 
   // コメンタリーバー（SceneCommentaryBar）の開閉状態を購読する。
   // 縦画面ズームの下部キャプションで段タイトルを重複表示しないためのフラグ
@@ -765,7 +800,7 @@ export default function useEmakiViewerOrchestrator({
       stripRef: zoomStripRef,
       zoomIn,
       zoomOut,
-      resetZoom,
+      resetZoom: handleResetZoom,
       handlers: zoomHandlers,
       slices: zoomSlices,
       centerKey: zoomCenterIndex,
@@ -775,9 +810,12 @@ export default function useEmakiViewerOrchestrator({
       selectedSpotId,
       isLtr,
       orientation,
+      isMobileLandscape,
       isZoomPlaying,
       onToggleZoomPlay: toggleZoomPlay,
       onOpenCommentary: handleOpenCommentaryFromZoom,
+      onOpenSectionIndexModal: handleOpenSectionIndexModal,
+      showSectionIndex: showSectionIndexTrigger,
       workTitle: emakiDisplayTitle(data, locale),
       sceneHeading: zoomSceneHeading,
       isCommentaryExpanded,
@@ -791,6 +829,7 @@ export default function useEmakiViewerOrchestrator({
       navIndex: liveSceneIndex,
       isFullscreen: Boolean(toggleFullscreen || isZoomed),
       isZoomed,
+      isMobileLandscape,
       commentaryFloating: commentaryFloatingEffective,
       openPolaroidModal: handleOpenPolaroidModal,
       entryContainerRef,

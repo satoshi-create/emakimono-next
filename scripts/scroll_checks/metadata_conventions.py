@@ -21,6 +21,7 @@ KNOWN_ERAEN = frozenset(
         "muromachi",
         "aduchimomoyama",
         "ancient-egypt",
+        "mesoamerica",
         "edo",
         "meiji",
         "medieval",
@@ -35,6 +36,8 @@ KNOWN_TYPEEN = frozenset(
         "emaki",
         "byobu",
         "birdseye",
+        "screenfold_codex",
+        "screenfold-codex",
     }
 )
 

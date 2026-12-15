@@ -28,6 +28,7 @@ import {
   faCamera,
   faEye,
   faEyeSlash,
+  faList,
   faPause,
   faPlay,
   faShareNodes,
@@ -40,6 +41,10 @@ import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
 import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 import { useZoomShortVideo } from "./useZoomShortVideo";
+import {
+  trackZoomShortAction,
+  trackZoomShortView,
+} from "@/libs/api/measurementUtils";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -90,9 +95,12 @@ const ZoomLayer = ({
   selectedSpotId,
   isLtr = false,
   orientation = "",
+  isMobileLandscape = false,
   isZoomPlaying = false,
   onToggleZoomPlay,
   onOpenCommentary,
+  onOpenSectionIndexModal = null,
+  showSectionIndex = true,
   workTitle = "",
   sceneHeading = "",
   // 解説パネル（コメンタリーバー）が開いているか。
@@ -111,6 +119,17 @@ const ZoomLayer = ({
   const zoomMessages =
     (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
   const isPortrait = orientation === "portrait";
+  // 縦画面またはスマホ横画面（<=767px）でショート動画風 UI を表示する
+  const isShortUI = isPortrait || isMobileLandscape;
+  // 縦画面ショートUIの右端アクション等を計測（gtag 側の isGtagEnabled ガードは維持）
+  const trackShortAction = (action) => {
+    if (!isShortUI) return;
+    trackZoomShortAction(
+      data?.titleen,
+      action,
+      typeof sceneLikeIndex === "number" ? sceneLikeIndex : null,
+    );
+  };
   const stripClassName = [
     "flex items-center h-full w-max flex-none origin-center antialiased",
     isLtr ? "flex-row" : "flex-row-reverse",
@@ -123,6 +142,7 @@ const ZoomLayer = ({
   // SNSショート風クリーン表示（画面録画向け）: ON の間は他の操作 UI を隠す
   const [isCleanMode, setIsCleanMode] = useState(false);
   const prevTransformRef = useRef({ scale: null, panX: null, panY: null });
+  const shortViewTrackedRef = useRef(false);
 
   // [1.5] ワンタップ9:16ショート動画（ポラロイドを挟まないパターンA導線）
   // 状態・AbortController・Blobライフサイクル・生成／共有／保存は
@@ -171,6 +191,20 @@ const ZoomLayer = ({
     isZoomed,
     canShareShortFile,
   });
+
+  // 縦画面ショートUIの表示をズームセッションごとに1回だけ計測
+  useEffect(() => {
+    if (!isZoomed) {
+      shortViewTrackedRef.current = false;
+      return;
+    }
+    if (!isShortUI || shortViewTrackedRef.current) return;
+    shortViewTrackedRef.current = true;
+    trackZoomShortView(
+      data?.titleen,
+      typeof sceneLikeIndex === "number" ? sceneLikeIndex : null,
+    );
+  }, [isZoomed, isShortUI, data?.titleen, sceneLikeIndex]);
 
   const stopIfSpotLikeControl = (e) => {
     if (e.target?.closest?.("button")) {
@@ -318,6 +352,7 @@ const ZoomLayer = ({
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
   // ---------------------------------------------------------------------------
   const handleCaptureClick = () => {
+    trackShortAction("capture");
     if (stripRef?.current) {
       const rect = stripRef.current.getBoundingClientRect();
       const imgs = Array.from(stripRef.current.querySelectorAll("img[data-scene-index]"));
@@ -336,6 +371,7 @@ const ZoomLayer = ({
 
   // 右端縦積みバー: 現在のシーンURL＋タイトルを共有（ネイティブ共有→不可時はコピー）
   const handleShareScene = async () => {
+    trackShortAction("share");
     const url =
       sceneShareUrl ||
       (typeof window !== "undefined" ? window.location.href : "");
@@ -487,7 +523,7 @@ const ZoomLayer = ({
       </div>
 
       {/* 縦画面ズーム: 上部プレイヤーバー（閉じる・自動再生・クリーン表示） */}
-      {isPortrait && (
+      {isShortUI && (
         <div
           className="absolute top-3 left-3 z-[70] flex items-center gap-2 pointer-events-auto"
           onMouseDown={(e) => e.stopPropagation()}
@@ -535,7 +571,7 @@ const ZoomLayer = ({
       )}
 
       {/* 縦画面ズーム: 上部中央のコンパクトなピルトースト（生成中 → 準備完了） */}
-      {isPortrait && shortState !== "idle" && (
+      {isShortUI && shortState !== "idle" && (
         <div
           className="pointer-events-auto absolute left-1/2 top-14 z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
           role="status"
@@ -573,7 +609,10 @@ const ZoomLayer = ({
                 <button
                   type="button"
                   className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-bold leading-none text-white transition-transform duration-150 active:scale-95"
-                  onClick={handleShareShortVideo}
+                  onClick={() => {
+                    trackShortAction("short_share");
+                    handleShareShortVideo();
+                  }}
                 >
                   <span aria-hidden="true">📤</span>
                   <span className="whitespace-nowrap">
@@ -584,7 +623,10 @@ const ZoomLayer = ({
               <button
                 type="button"
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-bold leading-none text-white transition-transform duration-150 active:scale-95"
-                onClick={handleSaveShortVideo}
+                onClick={() => {
+                  trackShortAction("save");
+                  handleSaveShortVideo();
+                }}
                 aria-label={zoomMessages.shortVideoSave || "Save"}
                 title={zoomMessages.shortVideoSave || "Save"}
               >
@@ -626,9 +668,9 @@ const ZoomLayer = ({
       )}
 
       {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有） */}
-      {isPortrait && !isCleanMode && (
+      {isShortUI && !isCleanMode && (
         <div
-          className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto"
+          className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
@@ -668,7 +710,10 @@ const ZoomLayer = ({
           <button
             type="button"
             className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
-            onClick={handleGenerateShortVideo}
+            onClick={() => {
+              trackShortAction("short_video");
+              handleGenerateShortVideo();
+            }}
             disabled={shortState === "generating"}
             aria-label={zoomMessages.shortVideo || "Short"}
             title={zoomMessages.shortVideo || "Short"}
@@ -699,7 +744,7 @@ const ZoomLayer = ({
         </div>
       )}
 
-      {!isPortrait && (
+      {!isShortUI && (
         <div
           className="absolute bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-[var(--radius-control,6px)] bg-[var(--clr-surface)] p-1 [font-family:var(--font-ui)] shadow-[0_1px_4px_rgb(0_0_0_/_12%)] pointer-events-auto"
           onMouseDown={(e) => e.stopPropagation()}
@@ -765,8 +810,8 @@ const ZoomLayer = ({
       )}
 
       {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
-      {isPortrait && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12">
+      {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary) && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12 [@media(max-height:450px)]:pb-3 [@media(max-height:450px)]:pt-8">
           <div className="max-w-[calc(100%-4.5rem)] text-white drop-shadow-sm">
             <div className="flex items-center gap-2">
               {workTitle ? (
@@ -778,7 +823,10 @@ const ZoomLayer = ({
                 <button
                   type="button"
                   className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={onOpenCommentary}
+                  onClick={() => {
+                    trackShortAction("commentary");
+                    onOpenCommentary();
+                  }}
                   onMouseDown={(e) => e.stopPropagation()}
                   onTouchStart={(e) => e.stopPropagation()}
                   onPointerDown={(e) => e.stopPropagation()}
@@ -789,9 +837,26 @@ const ZoomLayer = ({
                   <span>{zoomMessages.commentaryShort || "Commentary"}</span>
                 </button>
               ) : null}
+              {onOpenSectionIndexModal && showSectionIndex ? (
+                <button
+                  type="button"
+                  className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                  onClick={() => {
+                    trackShortAction("section_index");
+                    onOpenSectionIndexModal();
+                  }}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onTouchStart={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  aria-label={zoomMessages.sectionIndexShort || "Index"}
+                  title={zoomMessages.sectionIndexShort || "Index"}
+                >
+                  <FontAwesomeIcon icon={faList} />
+                </button>
+              ) : null}
             </div>
             {sceneHeading && !isCommentaryExpanded ? (
-              <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2">
+              <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 [@media(max-height:450px)]:mt-1">
                 {sceneHeading}
               </p>
             ) : null}

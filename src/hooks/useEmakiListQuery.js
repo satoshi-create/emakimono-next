@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import {
+  formatCountryLabel,
   formatEraLabel,
   formatTypeLabel,
   getLocalizedField,
@@ -32,6 +33,7 @@ export function useEmakiListQuery({
   isEn,
   sortBy,
   selectedType = "all",
+  selectedCountry = "all",
   selectedEra,
   selectedHubSlug,
   hubFilterOptions,
@@ -65,6 +67,20 @@ export function useEmakiListQuery({
     return Array.from(map.values());
   }, [emakis, effectiveLocale]);
 
+  const countryOptions = useMemo(() => {
+    const map = new Map();
+    emakis.forEach((it) => {
+      const key = String(it.countryen || "").trim().toLowerCase();
+      if (!key) return;
+      const label =
+        formatCountryLabel(key, effectiveLocale) ||
+        getLocalizedField(it, "country", effectiveLocale) ||
+        key;
+      if (!map.has(key)) map.set(key, { value: key, label });
+    });
+    return Array.from(map.values());
+  }, [emakis, effectiveLocale]);
+
   const eraOptions = useMemo(() => {
     const map = new Map();
     emakis.forEach((it) => {
@@ -91,6 +107,12 @@ export function useEmakiListQuery({
         (it) => String(it.typeen || "").trim().toLowerCase() === selectedType
       );
     }
+    if (selectedCountry && selectedCountry !== "all") {
+      list = list.filter(
+        (it) =>
+          String(it.countryen || "").trim().toLowerCase() === selectedCountry
+      );
+    }
     if (selectedEra !== "all") {
       list = list.filter((it) => {
         const key = String(it.eraen || "").trim().toLowerCase();
@@ -114,6 +136,7 @@ export function useEmakiListQuery({
   }, [
     displayedEmakis,
     selectedType,
+    selectedCountry,
     selectedEra,
     effectiveSortBy,
     pageViewMap,
@@ -130,7 +153,7 @@ export function useEmakiListQuery({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedHubSlug, selectedType, selectedEra, effectiveSortBy]);
+  }, [selectedHubSlug, selectedType, selectedCountry, selectedEra, effectiveSortBy]);
 
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
@@ -141,6 +164,7 @@ export function useEmakiListQuery({
 
   return {
     typeOptions,
+    countryOptions,
     eraOptions,
     processedEmakis,
     paginatedEmakis,

@@ -2,13 +2,11 @@
  * コメントバー本文領域（目次・絵引・モードタブ・屏風/絵巻本文）。
  */
 import {
-  ByobuSpotIndexSection,
   ByobuSpotCategoryLine,
   ByobuSpotClampText,
   ByobuSpotPersistentActions,
 } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
 import {
-  EmakiSectionIndex,
   EmakiFolkloreListHeader,
   EmakiModeTabs,
   EmakiSceneBodyContent,
@@ -21,7 +19,6 @@ export function SceneCommentaryBarBodyView({
   emaki,
   allSpots,
   t,
-  isLtr,
   showFolkloreList,
   showModeTabs,
   folkloreToggleLabel,
@@ -38,30 +35,6 @@ export function SceneCommentaryBarBodyView({
   readMoreLabel,
   activeSliceNumber,
 }) {
-  if (shell.viewMode === "index") {
-    return byobu.isByobuSpotMode ? (
-      <ByobuSpotIndexSection
-        viewMode={shell.viewMode}
-        isByobuSpotMode={byobu.isByobuSpotMode}
-        spotActiveIndex={byobu.spotActiveIndex}
-        spotIndexRows={byobu.spotIndexRows}
-        handleNavigateSpot={byobu.handleNavigateSpot}
-        t={t}
-      />
-    ) : (
-      <EmakiSectionIndex
-        viewMode={shell.viewMode}
-        isByobuSpotMode={byobu.isByobuSpotMode}
-        activeIndex={emaki.activeIndex}
-        indexRows={emaki.indexRows}
-        handleNavigate={emaki.handleNavigate}
-        onSectionStep={emaki.handleSectionStep}
-        isLtr={isLtr}
-        t={t}
-      />
-    );
-  }
-
   if (showFolkloreList) {
     return (
       <EmakiFolkloreListHeader

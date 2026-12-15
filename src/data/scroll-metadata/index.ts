@@ -45,6 +45,16 @@ function buildMapFromContext(): Map<string, EmakiMetadata> {
     if (titleen === "bayeux_tapestry") {
       item = mergeBayeuxScrollMetadata(item, bayeuxPanels);
     }
+    // 国メタデータの後方互換フォールバック（未設定作品は日本扱い）
+    if (!item.countryen) {
+      item = {
+        ...item,
+        country: item.country ?? "日本",
+        countryen: "japan",
+        country_zh: item.country_zh ?? "日本",
+        country_fr: item.country_fr ?? "Japon",
+      };
+    }
     map.set(titleen, item);
   });
   return map;

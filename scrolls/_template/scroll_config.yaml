@@ -1,72 +1,111 @@
-scroll_id: my-scroll-id
+scroll_id: new-scroll-id
 volume_num: 1
-theme_id: my-theme
+theme_id: world-scrolls
 folder: emakimono
 metadata:
-  id: 111
-  reading_direction: rtl # 左から右の場合は ltr
-  title: 絵巻タイトル
-  titleen: my_scroll_slug
-  title_zh: 绘卷标题
-  title_fr: Titre de l'emaki
-  author: 作者名
-  authoren: author-slug
-  author_zh: 作者名
-  author_fr: Nom de l'artiste
-  edition: 所蔵機関名
-  era: 時代名
-  eraen: medieval # 許可値: aduchimomoyama, edo, heiann, kamakura, medieval, meiji, muromachi, northern-song, showa
-  era_zh: 时代名
-  era_fr: Époque
-  type: 絵巻
+  id: 113
+  reading_direction: rtl
+  publishedAt: "2026-12-14"
+  title: 作品タイトル（日本語）
+  titleen: new_scroll_id
+  title_zh: 作品标题（简体中文）
+  title_fr: "Titre de l'œuvre (Français)"
+  title_es: "Título de la obra (Español)"
+  title_ko: "작품 제목 (한국어)"
+  author: 作者名（不明の場合は「作者不詳」）
+  authoren: unknown-artist
+  author_zh: 佚名
+  author_fr: Artiste anonyme
+  author_es: Artista anónimo
+  author_ko: 작자 미상
+  edition: 所蔵機関・底本名
+  era: 時代表記（日本語）
+  eraen: edo
+  era_zh: 时代名称（简体中文）
+  era_fr: Époque (Français)
+  era_es: Período (Español)
+  era_ko: 시대 표기 (한국어)
+  type: 絵巻物
   typeen: emaki
   type_zh: 绘卷
-  type_fr: Emaki
-  desc: 作品全体の解説（日本語）。
-  descen: Overview description of the scroll (English).
-  desc_zh: 作品整体简介（简体中文）。
-  desc_fr: Présentation générale du rouleau peint (français).
-  thumb: /thumb/my_scroll_slug_thumb.webp
-  thumb2: ''
-  backgroundImage: ''
-  video: ''
-  sourceImageUrl: https://commons.wikimedia.org/wiki/File:Example.jpg
-  sourceImage: 作品名（所蔵機関名蔵）
-  sourceImage_zh: 作品名（收藏机构藏）
-  sourceImage_fr: Titre de l'œuvre (Collection de l'institution détentrice)
-  sourceAuthor: 作者名・時代（デジタル化：機関名）
-  sourceAuthor_zh: 作者名·时代（数字化：机构名）
-  sourceAuthor_fr: 'Artiste et époque (Numérisation : institution)'
-  sourceCollection: Collection Name (via Wikimedia Commons)
+  type_fr: Rouleau peint
+  type_es: Rollo ilustrado
+  type_ko: 두루마리 그림
+  desc: |
+    作品全体の解説文（日本語）。改行やコロン（：）を含んでもブロック記法（|）のためYAMLエラーになりません。
+  descen: |
+    Overall description of the scroll in English. Using block scalar (|) prevents YAML syntax errors from colons or quotes.
+  desc_zh: |
+    作品整体简介（简体中文）。
+  desc_fr: |
+    Description générale de l'œuvre en français.
+  desc_es: |
+    Descripción general de la obra en español.
+  desc_ko: |
+    작품 전체 해설 (한국어).
+  thumb: /thumb/new_scroll_id_thumb.webp
+  thumb2: ""
+  backgroundImage: ""
+  video: ""
+  sourceImageUrl: https://example.com/source
+  sourceImage: 出典画像名（日本語）
+  sourceImage_zh: 来源图像名称
+  sourceImage_fr: Source de l'image
+  sourceImage_es: Fuente de la imagen
+  sourceImage_ko: 출처 이미지명
+  sourceAuthor: 原作者・デジタル化提供元
+  sourceAuthor_zh: 原作者/数字化机构
+  sourceAuthor_fr: Auteur / Institution
+  sourceAuthor_es: Autor / Institución
+  sourceAuthor_ko: 원작자 / 제공 기관
+  sourceCollection: Collection Name
   sourceLicense: Public Domain
-  encodeUrl: ''
+  encodeUrl: ""
   favorite: false
   kotobagaki: false
   sceneText: true
   readMore: false
   reference:
-  - type: Wikimedia Commons
-    url: https://commons.wikimedia.org/wiki/File:Example.jpg
-    title: File:Example.jpg - Wikimedia Commons
+    - type: Reference
+      url: https://example.com/reference
+      title: "Reference Title"
   keywords:
-  - name: キーワード
-    id: keyword
-    slug: keyword
+    - name: キーワード1
+      id: keyword-1
+      slug: keyword-1
+      nameen: Keyword 1
+      name_zh: 关键词1
+      name_fr: Mot-clé 1
+      name_es: Palabra clave 1
+      name_ko: 키워드 1
 scenes:
-- id: 1
-  chapter_number: 1
-  chapter_label: 第1章
-  chapter_label_en: Chapter 1
-  chapter_label_zh: 第一章
-  title: 第1章：場面タイトル
-  titleen: 'Chapter 1: Scene Title'
-  title_zh: 第一章：场景标题
-  title_fr: 'Chapitre 1 : Titre de la scène'
-  range:
-  - 1
-  - 2
-  text:
-    desc: シーン解説（日本語）。
-    descen: Scene description (English).
-    desc_zh: 场景解说（简体中文）。
-    desc_fr: Commentaire de la scène (français).
+  - id: 1
+    chapter_number: 1
+    chapter_label: 第1段
+    chapter_label_en: Scene 1
+    chapter_label_zh: 第一段
+    chapter_label_fr: Scène 1
+    chapter_label_es: Escena 1
+    chapter_label_ko: 제1단
+    title: 第1段：場面タイトル
+    titleen: "Scene 1: Scene Title"
+    title_zh: 第一段：场景标题
+    title_fr: "Scène 1 : Titre de la scène"
+    title_es: "Escena 1: Título de la escena"
+    title_ko: "제1단: 장면 제목"
+    range:
+      - 1
+      - 1
+    text:
+      desc: |
+        第1段の解説文（日本語）。
+      descen: |
+        Description of Scene 1 in English.
+      desc_zh: |
+        第一段场景说明（简体中文）。
+      desc_fr: |
+        Description de la scène 1 en français.
+      desc_es: |
+        Descripción de la escena 1 en español.
+      desc_ko: |
+        제1단 장면 해설 (한국어).

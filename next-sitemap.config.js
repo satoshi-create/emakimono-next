@@ -12,13 +12,31 @@ const privatePathExcludes = localePrefixes.flatMap((prefix) => [
   `${prefix}/dev/*`,
   `${prefix}/board`,
   `${prefix}/board/*`,
+  `${prefix}/404`,
+  `${prefix}/500`,
+  `${prefix}/redirect-form`,
+  `${prefix}/author`,
 ]);
+
+const nonPrimaryLocalePrefixes = ["/zh-Hans", "/fr", "/es", "/ko"];
+const nonPrimaryTaxonomyExcludes = nonPrimaryLocalePrefixes.flatMap(
+  (prefix) => [
+    `${prefix}/keyword/*`,
+    `${prefix}/author/*`,
+    `${prefix}/era/*`,
+    `${prefix}/personname/*`,
+  ]
+);
 
 /** @type {import('next-sitemap').IConfig} */
 const config = {
   siteUrl: process.env.SITE_URL || "https://emakimono.com",
   generateRobotsTxt: true,
-  exclude: [...withdrawnExcludes, ...privatePathExcludes],
+  exclude: [
+    ...withdrawnExcludes,
+    ...privatePathExcludes,
+    ...nonPrimaryTaxonomyExcludes,
+  ],
   robotsTxtOptions: {
     policies: [
       {

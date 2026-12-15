@@ -1,10 +1,16 @@
 {
+  "commentary": {
+    "sortDefault": "登場順",
+    "sortLikes": "いいね順"
+  },
   "breadcrumbs": {
     "home": "トップ"
   },
   "taxonomy": {
     "typeGalleryTitle": "{{name}}一覧",
     "typePageDesc": "{{name}}一覧のページです。絵巻物を横スクロールで楽しめます。",
+    "countryGalleryTitle": "{{name}}の絵巻一覧",
+    "countryPageDesc": "{{name}}の絵巻物一覧ページです。横スクロールで鑑賞できます。",
     "eraGalleryTitle": "{{name}}時代の絵巻一覧",
     "eraPageDesc": "{{name}}時代の絵巻物一覧ページです。横スクロールで鑑賞できます。",
     "authorGalleryTitle": "{{name}}の絵巻作品一覧（全{{count}}点・解説付き）",
@@ -1132,6 +1138,9 @@
     "pageStatus": "{{page}} / {{totalPages}} ページ（全{{total}}件）",
     "format": "形式",
     "allFormats": "すべての形式",
+    "country": "国",
+    "countryFilterAria": "国で絞り込み",
+    "allCountries": "すべての国",
     "reset": "リセット"
   },
   "polaroidBoard": {

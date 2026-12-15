@@ -112,6 +112,11 @@ export interface EmakiMetadata {
   readMore?: boolean;
   type: string;
   typeen: string;
+  /** 制作国・文化圏（日本語表示名 / 英語スラッグ） */
+  country?: string;
+  countryen?: string;
+  country_zh?: string;
+  country_fr?: string;
   keyword?: EmakiTagItem[];
   personname?: EmakiTagItem[];
   kotobagaki?: boolean;

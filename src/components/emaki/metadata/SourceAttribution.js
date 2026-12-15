@@ -10,6 +10,19 @@ import { useTranslation } from "next-i18next";
 
 const AttributionLink = ({ href, children, linkClassName, linkStyle }) => {
   const linkClasses = [styles.link, linkClassName].filter(Boolean).join(" ");
+  if (typeof href === "string" && /^https?:\/\//i.test(href)) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClasses}
+        style={linkStyle}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
     <Link href={href}>
       <a

@@ -24,6 +24,7 @@ export default function useEmakiViewportState({
   handleRailTouchEnd,
 }) {
   const [isMdLandscape, setIsMdLandscape] = useState(false);
+  const [isMobileLandscape, setIsMobileLandscape] = useState(false);
   const commentaryFloating = Boolean(toggleFullscreen) || isMdLandscape;
 
   useLayoutEffect(() => {
@@ -38,6 +39,24 @@ export default function useEmakiViewportState({
     return () => {
       mq.removeEventListener?.("change", update);
       window.removeEventListener("orientationchange", update);
+    };
+  }, [orientation]);
+
+  // スマホ横画面（landscape かつ幅 <= 767px）: 縦画面ズームのショート UI/レイアウトを踏襲する
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mqPhone = window.matchMedia("(max-width: 767px)");
+    const update = () => {
+      setIsMobileLandscape(orientation === "landscape" && mqPhone.matches);
+    };
+    update();
+    mqPhone.addEventListener?.("change", update);
+    window.addEventListener("orientationchange", update);
+    window.addEventListener("resize", update);
+    return () => {
+      mqPhone.removeEventListener?.("change", update);
+      window.removeEventListener("orientationchange", update);
+      window.removeEventListener("resize", update);
     };
   }, [orientation]);
 
@@ -122,6 +141,7 @@ export default function useEmakiViewportState({
 
   return {
     commentaryFloating,
+    isMobileLandscape,
     viewerLayout,
     isEditSpotsMode,
     isSpotEditMode,

@@ -294,7 +294,38 @@ const TYPE_LABELS = {
     es: "Rollo de papiro",
     ko: "파피루스 두루마리",
   },
+  screenfold_codex: {
+    ja: "蛇腹絵文書（コデックス）",
+    en: "Screenfold Codex",
+    "zh-Hans": "折屏式抄本",
+    fr: "Codex en accordéon",
+    es: "Códice en biombo",
+    ko: "병풍식 그림문서 (코덱스)",
+  },
+  "screenfold-codex": {
+    ja: "蛇腹絵文書（コデックス）",
+    en: "Screenfold Codex",
+    "zh-Hans": "折屏式抄本",
+    fr: "Codex en accordéon",
+    es: "Códice en biombo",
+    ko: "병풍식 그림문서 (코덱스)",
+  },
 };
+
+const COUNTRY_LABELS = {
+  japan: { ja: "日本", en: "Japan", "zh-Hans": "日本", fr: "Japon", es: "Japón", ko: "일본" },
+  china: { ja: "中国", en: "China", "zh-Hans": "中国", fr: "Chine", es: "China", ko: "중국" },
+  france: { ja: "フランス", en: "France", "zh-Hans": "法国", fr: "France", es: "Francia", ko: "프랑스" },
+  egypt: { ja: "古代エジプト", en: "Ancient Egypt", "zh-Hans": "古埃及", fr: "Égypte antique", es: "Antiguo Egipto", ko: "고대 이집트" },
+  mesoamerica: { ja: "メソアメリカ", en: "Mesoamerica", "zh-Hans": "中美洲", fr: "Mésoamérique", es: "Mesoamérica", ko: "메소아메리카" },
+};
+
+export function formatCountryLabel(rawCountry, locale = "en") {
+  const key = String(rawCountry || "").trim().toLowerCase();
+  const entry = COUNTRY_LABELS[key];
+  if (entry) return entry[locale] || entry.en;
+  return rawCountry || "";
+}
 
 const ERA_LABELS = {
   heiann: { ja: "平安時代", en: "Heian", "zh-Hans": "平安时代", fr: "Époque de Heian", es: "Período Heian", ko: "헤이안 시대" },
@@ -310,6 +341,7 @@ const ERA_LABELS = {
   "northern-song": { ja: "北宋時代", en: "Northern Song", "zh-Hans": "北宋", fr: "Song du Nord", es: "Song del Norte", ko: "북송 시대" },
   medieval: { ja: "中世（11世紀）", en: "Medieval (11th c.)", "zh-Hans": "中世纪（11世纪）", fr: "Moyen Âge (XIe s.)", es: "Medieval (s. XI)", ko: "중세 (11세기)" },
   "ancient-egypt": { ja: "古代エジプト新王国時代（第19王朝）", en: "Ancient Egypt (19th Dynasty)", "zh-Hans": "古埃及新王国时期（第十九王朝）", fr: "Nouvel Empire (XIXe dynastie)", es: "Imperio Nuevo (Dinastía XIX)", ko: "고대 이집트 신왕국 (제19왕조)" },
+  mesoamerica: { ja: "先コロンブス期・後古典期メソアメリカ（16世紀）", en: "Postclassic Mesoamerica (16th c.)", "zh-Hans": "前哥伦布时期·后古典期中美洲（16世纪）", fr: "Mésoamérique postclassique (XVIe s.)", es: "Mesoamérica posclásica (s. XVI)", ko: "선콜럼버스기·후고전기 메소아메리카 (16세기)" },
 };
 
 export function formatTypeLabel(rawType, locale = "en") {

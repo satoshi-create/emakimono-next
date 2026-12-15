@@ -1,4 +1,12 @@
 {
+  "commentary": {
+    "sortDefault": "登場順",
+    "sortLikes": "いいね順"
+  },
+  "taxonomy": {
+    "countryGalleryTitle": "{{name}}の絵巻一覧",
+    "countryPageDesc": "{{name}}の絵巻物一覧ページです。横スクロールで鑑賞できます。"
+  },
   "viewerPanel": {
     "originalMark": "原本番号",
     "latinInscription": "ラテン語銘文",
@@ -66,6 +74,7 @@
     "cleanModeExit": "クリーン表示を解除",
     "progressLabel": "鑑賞位置",
     "commentaryShort": "解説",
+    "sectionIndexShort": "目次",
     "captureShort": "切り出し",
     "likeShort": "いいね",
     "shareShort": "共有",

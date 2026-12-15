@@ -7,6 +7,9 @@ const EmakiListToolbar = ({
   selectedType = "all",
   onTypeChange,
   typeOptions = [],
+  selectedCountry = "all",
+  onCountryChange,
+  countryOptions = [],
   selectedEra,
   onEraChange,
   eraOptions,
@@ -51,6 +54,27 @@ const EmakiListToolbar = ({
           </select>
         </label>
       )}
+
+      {Array.isArray(countryOptions) &&
+        countryOptions.length > 1 &&
+        onCountryChange && (
+          <label className={styles.field}>
+            <span className={styles.label}>{t("list.country")}</span>
+            <select
+              className={styles.select}
+              value={selectedCountry}
+              onChange={(e) => onCountryChange(e.target.value)}
+              aria-label={t("list.countryFilterAria")}
+            >
+              <option value="all">{t("list.allCountries")}</option>
+              {countryOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
 
       <label className={styles.field}>
         <span className={styles.label}>{t("list.era")}</span>

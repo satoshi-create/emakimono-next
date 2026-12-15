@@ -1,4 +1,12 @@
 {
+  "commentary": {
+    "sortDefault": "Order",
+    "sortLikes": "Most Liked"
+  },
+  "taxonomy": {
+    "countryGalleryTitle": "{{name}} Scrolls",
+    "countryPageDesc": "Browse picture scrolls from {{name}} with horizontal scrolling."
+  },
   "viewerPanel": {
     "originalMark": "Original panel mark",
     "latinInscription": "Latin inscription",
@@ -66,6 +74,7 @@
     "cleanModeExit": "Exit clean view",
     "progressLabel": "Viewing position",
     "commentaryShort": "Commentary",
+    "sectionIndexShort": "Index",
     "captureShort": "Crop",
     "likeShort": "Like",
     "shareShort": "Share",
