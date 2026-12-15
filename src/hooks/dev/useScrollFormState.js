@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   extractMetadataScalar,
   extractYamlScalar,
+  syncYamlScenesWithImageCount,
   validateScrollYaml,
 } from "@/libs/dev/uploadScroll/yamlValidator";
 
@@ -179,6 +180,29 @@ export function useScrollFormState(setResultLog) {
     setImageItems((prev) => [...prev, ...next]);
   }, []);
 
+  const applyImageCountToYamlScenes = useCallback(
+    (isRtlOverride) => {
+      if (effectiveImageCount <= 0) return;
+      const existingSceneCount = (
+        rawYaml.match(/^\s*-\s+(?:id|scene_id)\s*:\s*["']?\d+/gm) || []
+      ).length;
+      if (existingSceneCount >= 2) {
+        const ok = window.confirm(
+          `既存の scenes（${existingSceneCount} 件）を画像枚数 ${effectiveImageCount} 枚の scenes で上書きします。\n\nよろしいですか？`
+        );
+        if (!ok) return;
+      }
+      setRawYaml((prev) =>
+        syncYamlScenesWithImageCount(
+          prev,
+          effectiveImageCount,
+          isRtlOverride ?? rtlPreview
+        )
+      );
+    },
+    [effectiveImageCount, rawYaml, rtlPreview]
+  );
+
   const removeImage = (index) => {
     setImageItems((prev) => {
       const item = prev[index];
@@ -209,6 +233,7 @@ export function useScrollFormState(setResultLog) {
     setSelectedTemplateId,
     existingImageCount,
     setExistingImageCount,
+    effectiveImageCount,
     imageItems,
     setImageItems,
     rtlPreview,
@@ -219,6 +244,7 @@ export function useScrollFormState(setResultLog) {
     loadSelectedTemplate,
     updateTemplate,
     templateUpdating,
+    applyImageCountToYamlScenes,
     previewOrder,
     loadYamlFile,
     addYamlFiles,

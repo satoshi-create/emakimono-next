@@ -54,8 +54,11 @@ def list_image_files(images_dir: Path) -> list[Path]:
                 rel = path.relative_to(images_dir)
             except ValueError:
                 continue
-            # Figma ラフ / contact sheet 作業ディレクトリは sync 対象外
-            if "_raw" in rel.parts:
+            # Figma ラフ / contact sheet / 長尺元画像退避ディレクトリは sync 対象外
+            if "_raw" in rel.parts or "_source" in rel.parts:
+                continue
+            # Windows Zone.Identifier や隠しファイルを除外
+            if ":Zone.Identifier" in path.name or path.name.startswith("."):
                 continue
             files.append(path)
     return sorted(files, key=lambda item: item.name.lower())

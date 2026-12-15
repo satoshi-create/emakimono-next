@@ -1,7 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ui, dropZoneStyle, thumbGridStyle } from "@/components/dev/uploadScroll/uploadScrollStyles";
 import { useScrollFormState } from "@/hooks/dev/useScrollFormState";
 import { useScrollSlicer } from "@/hooks/dev/useScrollSlicer";
 import { useScrollUploadSubmit } from "@/hooks/dev/useScrollUploadSubmit";
@@ -9,6 +8,13 @@ import { YamlConfigSection } from "@/components/dev/uploadScroll/YamlConfigSecti
 import { AutoSlicePanel } from "@/components/dev/uploadScroll/AutoSlicePanel";
 import { ThumbCard } from "@/components/dev/uploadScroll/ThumbCard";
 import { UploadResultBanner } from "@/components/dev/uploadScroll/UploadResultBanner";
+
+const btnSecondaryBase =
+  "bg-white text-slate-700 border border-slate-300 rounded-none px-5 py-2.5 text-sm font-medium";
+const btnPrimaryBase =
+  "bg-[#1e3a5f] text-white border-0 rounded-none px-5 py-2.5 text-sm font-semibold";
+const btnStateClass = (disabled) =>
+  disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer";
 
 function DevUploadScrollPage() {
   const setResultLogRef = useRef(() => {});
@@ -28,6 +34,8 @@ function DevUploadScrollPage() {
     yamlScrollId,
     yamlTitleen,
     liveValidation,
+    effectiveImageCount,
+    applyImageCountToYamlScenes,
     imageItems,
     setImageItems,
     rtlPreview,
@@ -80,7 +88,6 @@ function DevUploadScrollPage() {
   const canR2Run =
     canFullRun ||
     (!rawYaml.trim() && Boolean(savedLocalScrollId) && !isSubmitting);
-  const btnDisabled = { opacity: 0.5, cursor: "not-allowed" };
 
   return (
     <>
@@ -89,15 +96,15 @@ function DevUploadScrollPage() {
         <meta name="robots" content="noindex" />
       </Head>
 
-      <div style={ui.page}>
-        <div style={ui.container}>
+      <div className="min-h-screen bg-slate-100 text-slate-900 [font-family:system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif] text-[15px] leading-[1.5]">
+        <div className="max-w-[1100px] mx-auto p-6">
           <Link href="/dev">
-            <a style={ui.backLink}>← Dev ハブへ戻る</a>
+            <a className="inline-block mb-3 text-sm text-blue-600 underline">← Dev ハブへ戻る</a>
           </Link>
 
-          <header style={ui.header}>
-            <h1 style={ui.h1}>絵巻一発登録（開発専用）</h1>
-            <p style={ui.subtitle}>
+          <header className="mb-6 pb-4 border-b border-slate-200">
+            <h1 className="m-0 text-2xl font-bold text-[#1e3a5f]">絵巻一発登録（開発専用）</h1>
+            <p className="mt-2 mb-0 text-sm text-slate-500">
               Step 1: scroll_config.yaml · Step 2: 連番画像 → R2 &amp; JSON 同期（development のみ）
             </p>
           </header>
@@ -124,13 +131,16 @@ function DevUploadScrollPage() {
             yamlScrollId={yamlScrollId}
             yamlTitleen={yamlTitleen}
             liveValidation={liveValidation}
+            effectiveImageCount={effectiveImageCount}
+            applyImageCountToYamlScenes={applyImageCountToYamlScenes}
+            isRtlSlice={slicer.isRtlSlice}
           />
 
-          <section style={ui.card}>
-            <div style={ui.rowBetween}>
-              <h2 style={ui.h2}>2. 連番画像（{String(imageItems.length).padStart(2, "0")} 枚）</h2>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}>
-                <span style={{ color: "#475569", marginRight: 4 }}>進行方向:</span>
+          <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 className="m-0 text-lg font-semibold text-slate-700">2. 連番画像（{String(imageItems.length).padStart(2, "0")} 枚）</h2>
+              <div className="flex items-center gap-1.5 text-[13px]">
+                <span className="text-slate-600 mr-1">進行方向:</span>
                 {[
                   { dir: "rtl", label: "RTL（右→左）", isRtl: true },
                   { dir: "ltr", label: "LTR（左→右）", isRtl: false },
@@ -157,15 +167,11 @@ function DevUploadScrollPage() {
                           );
                         });
                       }}
-                      style={{
-                        padding: "4px 10px",
-                        borderRadius: 6,
-                        border: active ? "1px solid #0f172a" : "1px solid #cbd5e1",
-                        background: active ? "#0f172a" : "#ffffff",
-                        color: active ? "#ffffff" : "#475569",
-                        fontWeight: active ? 600 : 400,
-                        cursor: "pointer",
-                      }}
+                      className={`px-2.5 py-1 rounded-md border cursor-pointer ${
+                        active
+                          ? "border-slate-900 bg-slate-900 text-white font-semibold"
+                          : "border-slate-300 bg-white text-slate-600 font-normal"
+                      }`}
                     >
                       {opt.label}
                     </button>
@@ -173,7 +179,7 @@ function DevUploadScrollPage() {
                 })}
               </div>
             </div>
-            <p style={ui.note}>
+            <p className="mt-0 mb-4 text-[13px] text-slate-500 leading-[1.6]">
               ※既に scrolls/&#123;scroll_id&#125;/images/ に画像がある場合は、画像選択なしで YAML のみ再同期できます。
             </p>
 
@@ -184,7 +190,13 @@ function DevUploadScrollPage() {
               clearAllNumberedImages={clearAllNumberedImages}
             />
 
-            <div style={thumbGridStyle(rtlPreview)}>
+            <div
+              className={`flex flex-wrap gap-3 ${
+                rtlPreview
+                  ? "flex-row-reverse justify-end"
+                  : "flex-row justify-start"
+              }`}
+            >
               {previewOrder.map((item) => {
                 const index = imageItems.indexOf(item);
                 const nn = String(index + 1).padStart(2, "0");
@@ -204,11 +216,11 @@ function DevUploadScrollPage() {
             </div>
           </section>
 
-          <section style={ui.actions}>
+          <section className="flex flex-wrap gap-3 mb-5">
             <button
               type="button"
               disabled={!canPreflight}
-              style={{ ...ui.btnSecondary, ...(!canPreflight ? btnDisabled : {}) }}
+              className={`${btnSecondaryBase} ${btnStateClass(!canPreflight)}`}
               onClick={() => submitUpload({ dryRun: true })}
             >
               {isSubmitting ? "実行中…" : "Preflight のみ実行（高速チェック）"}
@@ -216,7 +228,7 @@ function DevUploadScrollPage() {
             <button
               type="button"
               disabled={!canFullRun}
-              style={{ ...ui.btnSecondary, ...(!canFullRun ? btnDisabled : {}) }}
+              className={`${btnSecondaryBase} ${btnStateClass(!canFullRun)}`}
               onClick={() => submitUpload({ mode: "local" })}
               title={
                 liveValidation.errors.length
@@ -229,7 +241,7 @@ function DevUploadScrollPage() {
             <button
               type="button"
               disabled={!canR2Run}
-              style={{ ...ui.btnPrimary, ...(!canR2Run ? btnDisabled : {}) }}
+              className={`${btnPrimaryBase} ${btnStateClass(!canR2Run)}`}
               onClick={() =>
                 submitUpload({
                   mode: "r2",
@@ -249,43 +261,45 @@ function DevUploadScrollPage() {
           </section>
 
           {resultLog && (
-            <section style={ui.logPanel}>
+            <section className="border border-slate-200 rounded-none p-5 bg-white text-sm">
               {resultLog.error && (
-                <p style={{ margin: "0 0 12px", fontWeight: 600, color: "#dc2626" }}>
+                <p className="mt-0 mb-3 font-semibold text-red-600">
                   エラー: {resultLog.error}
                 </p>
               )}
               {resultLog.ok != null && (
                 <p
-                  style={{
-                    margin: "0 0 12px",
-                    fontWeight: 600,
-                    color: resultLog.ok ? "#059669" : "#d97706",
-                  }}
+                  className={`mt-0 mb-3 font-semibold ${
+                    resultLog.ok ? "text-emerald-600" : "text-amber-600"
+                  }`}
                 >
                   exitCode: {resultLog.exitCode} {resultLog.dryRun ? "(dry-run)" : ""}
                 </p>
               )}
               {resultLog.titleen && resultLog.ok && (
-                <p style={{ margin: "0 0 12px" }}>
+                <p className="mt-0 mb-3">
                   公開ページ:{" "}
                   <Link href={`/${resultLog.titleen}`}>
-                    <a style={{ color: "#2563eb", textDecoration: "underline" }}>
+                    <a className="text-blue-600 underline">
                       /{resultLog.titleen}
                     </a>
                   </Link>
                 </p>
               )}
               {resultLog.stdout && (
-                <div style={{ marginBottom: 12 }}>
-                  <p style={{ margin: "0 0 4px", fontSize: 12, color: "#64748b" }}>stdout</p>
-                  <pre style={ui.pre}>{resultLog.stdout}</pre>
+                <div className="mb-3">
+                  <p className="mt-0 mb-1 text-xs text-slate-500">stdout</p>
+                  <pre className="max-h-64 overflow-auto rounded-none bg-slate-900 text-slate-200 p-3 text-xs whitespace-pre-wrap m-0">
+                    {resultLog.stdout}
+                  </pre>
                 </div>
               )}
               {resultLog.stderr && (
                 <div>
-                  <p style={{ margin: "0 0 4px", fontSize: 12, color: "#64748b" }}>stderr</p>
-                  <pre style={ui.preErr}>{resultLog.stderr}</pre>
+                  <p className="mt-0 mb-1 text-xs text-slate-500">stderr</p>
+                  <pre className="max-h-64 overflow-auto rounded-none bg-[#422006] text-amber-200 p-3 text-xs whitespace-pre-wrap m-0">
+                    {resultLog.stderr}
+                  </pre>
                 </div>
               )}
             </section>

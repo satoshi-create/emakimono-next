@@ -161,10 +161,50 @@ if not isinstance(doc, dict):
 print(json.dumps(doc, ensure_ascii=False))
 `;
 
+/** unquoted スカラー値内の ": " による PyYAML ScannerError を自動クォート補正 */
+export function sanitizeYamlScalars(raw) {
+  const lines = String(raw ?? "").split(/\r?\n/);
+  let inBlock = false;
+  let blockIndent = 0;
+  return lines
+    .map((line) => {
+      const indentMatch = line.match(/^(\s*)/);
+      const indent = indentMatch ? indentMatch[1].length : 0;
+      if (inBlock) {
+        if (line.trim() === "" || indent > blockIndent) return line;
+        inBlock = false;
+      }
+      const kv = line.match(/^(\s*(?:-\s+)?[a-zA-Z0-9_-]+:\s*)(.+)$/);
+      if (!kv) return line;
+      const [, prefix, val] = kv;
+      const trimmed = val.trim();
+      if (/^[|>]/.test(trimmed)) {
+        inBlock = true;
+        blockIndent = indent;
+        return line;
+      }
+      if (
+        (trimmed.startsWith("\"") && trimmed.endsWith("\"")) ||
+        (trimmed.startsWith("'") && trimmed.endsWith("'")) ||
+        trimmed.startsWith("[") ||
+        trimmed.startsWith("{")
+      ) {
+        return line;
+      }
+      if (trimmed.includes(": ")) {
+        const escaped = trimmed.replace(/\\/g, "\\\\").replace(/\"/g, "\\\"");
+        return `${prefix}"${escaped}"`;
+      }
+      return line;
+    })
+    .join("\n");
+}
+
 /** PyYAML (yaml.safe_load) → JSON 一本化。表記ゆれは Python 側で吸収。 */
 export function parseYamlViaPyYaml(raw) {
+  const sanitized = sanitizeYamlScalars(raw);
   const out = execFileSync("/usr/bin/python3", ["-c", PY_YAML_LOAD], {
-    input: String(raw ?? ""),
+    input: sanitized,
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
   });

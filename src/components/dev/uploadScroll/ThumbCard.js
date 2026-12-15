@@ -1,26 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-const ui = {
-  btnSmall: {
-    background: "#e2e8f0",
-    color: "#334155",
-    border: "none",
-    borderRadius: "0",
-    padding: "4px 8px",
-    fontSize: 11,
-    cursor: "pointer",
-  },
-  btnDanger: {
-    background: "#fee2e2",
-    color: "#b91c1c",
-    border: "none",
-    borderRadius: "0",
-    padding: "4px 8px",
-    fontSize: 11,
-    cursor: "pointer",
-  },
-};
-
 function renderSharpenedPreview(img, canvas, percent, zoom) {
   if (!img || !canvas) return;
   const w = img.naturalWidth;
@@ -63,8 +42,14 @@ function renderSharpenedPreview(img, canvas, percent, zoom) {
   ctx.putImageData(imgData, 0, 0);
 }
 
+const btnSmallClass =
+  "bg-slate-200 text-slate-700 border-0 rounded-none px-2 py-1 text-[11px]";
+const btnSmallStateClass = (disabled) =>
+  disabled ? "opacity-[0.35] cursor-not-allowed" : "cursor-pointer";
+const btnDangerClass =
+  "bg-red-100 text-red-700 border-0 rounded-none px-2 py-1 text-[11px] cursor-pointer";
+
 export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
-  const disabledBtn = { opacity: 0.35, cursor: "not-allowed" };
   const [modalOpen, setModalOpen] = useState(false);
   const [testSharpen, setTestSharpen] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -88,19 +73,7 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
 
   return (
     <>
-      <div
-        style={{
-          width: 240,
-          flexShrink: 0,
-          border: "1px solid #e2e8f0",
-          borderRadius: 0,
-          padding: 8,
-          background: "#fff",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-        }}
-      >
+      <div className="w-[240px] shrink-0 border border-slate-200 rounded-none p-2 bg-white flex flex-col justify-between">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={item.preview}
@@ -111,26 +84,16 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
             setModalOpen(true);
           }}
           title="クリックして拡大・シャープネス確認"
-          style={{
-            display: "block",
-            marginBottom: 8,
-            width: "100%",
-            height: "auto",
-            maxHeight: 220,
-            borderRadius: 0,
-            objectFit: "contain",
-            background: "#f8fafc",
-            cursor: "zoom-in",
-          }}
+          className="block mb-2 w-full h-auto max-h-[220px] rounded-none object-contain bg-slate-50 cursor-zoom-in"
         />
-        <p style={{ margin: 0, textAlign: "center", fontSize: 12, fontFamily: "monospace", color: "#1e3a5f" }}>
+        <p className="m-0 text-center text-xs [font-family:monospace] text-[#1e3a5f]">
           {nn}
           {rtl ? " · RTL表示" : ""}
         </p>
-        <div style={{ marginTop: 8, display: "flex", justifyContent: "center", gap: 4 }}>
+        <div className="mt-2 flex justify-center gap-1">
           <button
             type="button"
-            style={{ ...ui.btnSmall, ...(index === 0 ? disabledBtn : {}) }}
+            className={`${btnSmallClass} ${btnSmallStateClass(index === 0)}`}
             disabled={index === 0}
             onClick={() => onMove(index, -1)}
             title={rtl ? "右へ（序盤へ）" : "前へ"}
@@ -139,14 +102,14 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
           </button>
           <button
             type="button"
-            style={{ ...ui.btnSmall, ...(index === total - 1 ? disabledBtn : {}) }}
+            className={`${btnSmallClass} ${btnSmallStateClass(index === total - 1)}`}
             disabled={index === total - 1}
             onClick={() => onMove(index, 1)}
             title={rtl ? "左へ（終盤へ）" : "後ろへ"}
           >
             ↓
           </button>
-          <button type="button" style={ui.btnDanger} onClick={() => onRemove(index)}>
+          <button type="button" className={btnDangerClass} onClick={() => onRemove(index)}>
             ×
           </button>
         </div>
@@ -155,53 +118,32 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
       {modalOpen ? (
         <div
           onClick={() => setModalOpen(false)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9999,
-            background: "rgba(15, 23, 42, 0.85)",
-            display: "flex",
-            flexDirection: "column",
-            padding: 16,
-          }}
+          className="fixed inset-0 z-[9999] bg-slate-900/[0.85] flex flex-col p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "#fff",
-              borderRadius: 0,
-              padding: "10px 16px",
-              marginBottom: 12,
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 16,
-            }}
+            className="bg-white rounded-none px-4 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-4"
           >
-            <strong style={{ fontSize: 14, color: "#0f172a" }}>
+            <strong className="text-sm text-slate-900">
               プレビュー確認: {nn}（クリック・スクロールで細部確認）
             </strong>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
-              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#334155" }}>
+            <div className="flex flex-wrap items-center gap-4">
+              <label className="flex items-center gap-2 text-[13px] text-slate-700">
                 表示倍率:
                 {[0.5, 1, 1.5, 2].map((z) => (
                   <button
                     key={z}
                     type="button"
                     onClick={() => setZoom(z)}
-                    style={{
-                      ...ui.btnSmall,
-                      background: zoom === z ? "#0284c7" : "#e2e8f0",
-                      color: zoom === z ? "#fff" : "#334155",
-                      fontWeight: 700,
-                    }}
+                    className={`border-0 rounded-none px-2 py-1 text-[11px] cursor-pointer font-bold ${
+                      zoom === z ? "bg-sky-600 text-white" : "bg-slate-200 text-slate-700"
+                    }`}
                   >
                     {Math.round(z * 100)}%
                   </button>
                 ))}
               </label>
-              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#334155" }}>
+              <label className="flex items-center gap-2 text-[13px] text-slate-700">
                 追加シャープネス確認:
                 <input
                   type="range"
@@ -211,12 +153,12 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
                   value={testSharpen}
                   onChange={(e) => setTestSharpen(Number(e.target.value))}
                 />
-                <span style={{ fontFamily: "monospace", minWidth: 42 }}>+{testSharpen}%</span>
+                <span className="[font-family:monospace] min-w-[42px]">+{testSharpen}%</span>
               </label>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                style={{ ...ui.btnDanger, padding: "6px 12px", fontSize: 13, fontWeight: 700 }}
+                className="bg-red-100 text-red-700 border-0 rounded-none px-3 py-1.5 text-[13px] font-bold cursor-pointer"
               >
                 閉じる
               </button>
@@ -224,18 +166,12 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
           </div>
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
-              flex: 1,
-              overflow: "auto",
-              background: "#1e293b",
-              borderRadius: 0,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "flex-start",
-              padding: 24,
-            }}
+            className="flex-1 overflow-auto bg-slate-800 rounded-none flex justify-center items-start p-6"
           >
-            <canvas ref={canvasRef} style={{ display: "block", boxShadow: "0 4px 24px rgba(0,0,0,0.5)" }} />
+            <canvas
+              ref={canvasRef}
+              className="block shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+            />
           </div>
         </div>
       ) : null}

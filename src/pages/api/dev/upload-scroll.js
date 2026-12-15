@@ -74,10 +74,29 @@ function validateImagesIfPresent(images) {
 
 // === 2. ファイル書き出し・パイプライン実行 ===
 
+/** images/ 内の非連番元画像（Slice *.png 等）を _source/ へ自動隔離し Zone.Identifier を掃除 */
+function isolateStraySourceImages(scrollDir, imagesDir) {
+  if (!fs.existsSync(imagesDir)) return;
+  const sourceDir = path.join(scrollDir, "_source");
+  for (const name of fs.readdirSync(imagesDir)) {
+    const full = path.join(imagesDir, name);
+    if (!fs.statSync(full).isFile()) continue;
+    if (name.includes(":Zone.Identifier") || name.startsWith(".")) {
+      fs.unlinkSync(full);
+      continue;
+    }
+    if (!/_\d+[-.]/.test(name)) {
+      fs.mkdirSync(sourceDir, { recursive: true });
+      fs.renameSync(full, path.join(sourceDir, name));
+    }
+  }
+}
+
 function writeAuthoringFiles(scrollId, metadata, scenes, images) {
   const scrollDir = path.join(process.cwd(), "scrolls", scrollId);
   const imagesDir = path.join(scrollDir, "images");
   fs.mkdirSync(imagesDir, { recursive: true });
+  isolateStraySourceImages(scrollDir, imagesDir);
 
   images.forEach((item, index) => {
     const nn = String(index + 1).padStart(2, "0");
@@ -96,6 +115,7 @@ function writeRawYamlAuthoringFiles(scrollId, rawYaml, images) {
   const scrollDir = path.join(process.cwd(), "scrolls", scrollId);
   const imagesDir = path.join(scrollDir, "images");
   fs.mkdirSync(imagesDir, { recursive: true });
+  isolateStraySourceImages(scrollDir, imagesDir);
 
   if (Array.isArray(images) && images.length >= 1) {
     images.forEach((item, index) => {

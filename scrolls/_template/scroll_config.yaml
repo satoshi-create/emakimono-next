@@ -5,9 +5,10 @@ folder: emakimono
 metadata:
   id: 113
   reading_direction: rtl
-  publishedAt: "2026-12-14"
+  publishedAt: "2026-12-15"
   title: 作品タイトル（日本語）
   titleen: new_scroll_id
+  title_en: "" # 英語表示タイトル（titleen は URL スラッグ用）
   title_zh: 作品标题（简体中文）
   title_fr: "Titre de l'œuvre (Français)"
   title_es: "Título de la obra (Español)"

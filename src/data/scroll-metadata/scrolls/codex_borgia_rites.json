@@ -2,61 +2,21 @@
   "id": 112,
   "title": "ボルジア絵文書：神殿と王権の儀礼（第29〜46葉）",
   "titleen": "codex_borgia_rites",
-  "country": "メソアメリカ",
-  "countryen": "mesoamerica",
-  "country_zh": "中美洲",
-  "country_fr": "Mésoamérique",
-  "publishedAt": "2026-12-14",
-  "title_zh": "博尔吉亚抄本：神殿与王权礼仪（第29—46页）",
-  "title_fr": "Codex Borgia : Les rituels sacrés et royaux (Pages 29–46)",
-  "title_es": "Códice Borgia: La Sección de los Ritos (Págs. 29–46)",
-  "title_ko": "보르지아 코덱스: 신전과 왕권의 의례 (제29~46면)",
   "author": "作者不詳（中央メキシコ・先コロンブス期の絵師）",
   "authoren": "unknown-pre-columbian-tlacuilo",
-  "author_zh": "佚名（中墨西哥前哥伦布时期画师）",
-  "author_fr": "Tlacuilo anonyme (Mexique central précolombien)",
-  "author_es": "Tlacuilo anónimo (México central prehispánico)",
-  "author_ko": "작자 미상 (중앙 멕시코 선콜럼버스 시대 화사)",
+  "edition": "バチカン図書館蔵（Borg.mess.1）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/codex_borgia_rites_thumb.webp",
+  "thumb2": "",
+  "video": "",
   "era": "先コロンブス期・後古典期メソアメリカ（16世紀）",
   "eraen": "mesoamerica",
-  "era_zh": "前哥伦布时期·后古典期中美洲（16世纪）",
-  "era_fr": "Mésoamérique postclassique (XVIe siècle)",
-  "era_es": "Mesoamérica posclásica (Siglo XVI)",
-  "era_ko": "선콜럼버스기·후고전기 메소아메리카 (16세기)",
-  "type": "蛇腹絵文書（コデックス）",
-  "typeen": "screenfold_codex",
-  "type_zh": "折屏式抄本（古抄本）",
-  "type_fr": "Codex en accordéon",
-  "type_es": "Códice en biombo",
-  "type_ko": "병풍식 그림문서 (코덱스)",
   "desc": "16世紀中央メキシコで鹿革に描かれた蛇腹折り絵文書『ボルジア絵文書』の白眉である第13セクション（第29〜46葉）。他の写本に類例のない独自の聖典パートであり、原本では絵文書を90度回転させて読み進めます。新しい火を起こす儀式から王子の即位式、太陽への供犠、黒と赤の神殿での秘儀、「聖なる包み（トラキミロリ）」の開封を経て、雨神と風神が大地に恵みをもたらすまでが右から左へと壮大に展開します。",
   "descen": "The dramatic centerpiece of the 16th-century Central Mexican Codex Borgia (Section 13, Pages 29–46), painted on gesso-coated deerskin in screenfold format. Unique among surviving Mesoamerican manuscripts and originally read by rotating the codex 90 degrees, this continuous ritual narrative unfolds from right to left—from the New Fire drilling and royal enthronement through sacrifices to the Sun, the Black and Red Temples, and the opening of the sacred bundle (Tlaquimilolli), culminating in the blessings of the rain and wind gods.",
-  "desc_zh": "16世纪中墨西哥绘制于鹿皮上的折屏式古抄本《博尔吉亚抄本》最精彩的第13部分（第29—46页）。这一部分在现存中美洲抄本中独一无二，原书需旋转90度阅读。画卷自右向左宏大展开，从钻取新火仪式、王子登基大典、向太阳神献祭、黑神殿与红神殿秘仪、开启“神圣包裹（特拉基米洛利）”，直至雨神与风神向大地赐予恩泽。",
-  "desc_fr": "Pièce maîtresse du Codex Borgia du XVIe siècle (Section 13, pages 29–46), peint sur peau de cerf pliée en accordéon au Mexique central. Unique parmi les manuscrits mésoaméricains et lu à l'origine en pivotant le codex à 90 degrés, ce récit rituel continu se déploie de droite à gauche, du forage du Feu Nouveau et de l'intronisation princière aux temples noir et rouge et à l'ouverture du paquet sacré, jusqu'aux divinités de la pluie et du vent.",
-  "desc_es": "La sección culminante del Códice Borgia del siglo XVI (Sección 13, páginas 29–46), pintado sobre piel de venado en formato de biombo en el México central. Única entre los códices mesoamericanos conservados y leída originalmente girando el manuscrito 90 grados, esta narrativa ritual se despliega de derecha à izquierda desde el encendido del Fuego Nuevo y la entronización de un príncipe, pasando por los templos negro y rojo y la apertura del bulto sagrado (Tlaquimilolli), hasta los dioses de la lluvia y el viento.",
-  "desc_ko": "16세기 중앙 멕시코에서 사슴가죽에 그린 병풍식 그림문서 《보르지아 코덱스》의 백미인 제13장(제29~46면). 현존하는 메소아메리카 사본 중 유례가 없는 독자적 성전 파트로, 원본에서는 문서를 90도 회전시켜 읽었습니다. 새 불을 지피는 의식과 왕자의 즉위식, 태양에 대한 공희, 검은 신전과 붉은 신전의 비의, '신성한 꾸러미(틀라키밀롤리)' 개봉을 거쳐 비와 바람의 신이 대지에 은혜를 내리기까지 오른쪽에서 왼쪽으로 장대하게 펼쳐집니다.",
-  "thumb": "/thumb/codex_borgia_rites_thumb.webp",
-  "sceneText": true,
-  "sourceImage": "ボルジア絵文書 第29〜46葉（バチカン図書館蔵 Borg.mess.1）",
-  "sourceImage_zh": "博尔吉亚抄本 第29—46页（梵蒂冈图书馆藏 Borg.mess.1）",
-  "sourceImage_fr": "Codex Borgia, pages 29–46 (Bibliothèque apostolique vaticane, Borg.mess.1)",
-  "sourceImage_es": "Códice Borgia, páginas 29–46 (Biblioteca Apostólica Vaticana, Borg.mess.1)",
-  "sourceImage_ko": "보르지아 코덱스 제29~46면 (바티칸 도서관 소장 Borg.mess.1)",
-  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Codex_Borgia",
-  "sourceAuthor": "中央メキシコ・先コロンブス期（デジタル化：バチカン図書館）",
-  "sourceAuthor_zh": "中墨西哥·前哥伦布时期（数字化：梵蒂冈图书馆）",
-  "sourceAuthor_fr": "Mexique central précolombien (Numérisation : Bibliothèque apostolique vaticane)",
-  "sourceAuthor_es": "México central prehispánico (Digitalización: Biblioteca Apostólica Vaticana)",
-  "sourceAuthor_ko": "중앙 멕시코·선콜럼버스기 (디지털화: 바티칸 도서관)",
-  "sourceCollection": "Vatican Apostolic Library (via Wikimedia Commons)",
-  "sourceLicense": "Public Domain",
-  "reference": [
-    {
-      "type": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/Category:Codex_Borgia",
-      "title": "Category:Codex Borgia - Wikimedia Commons"
-    }
-  ],
+  "readMore": false,
+  "type": "蛇腹絵文書（コデックス）",
+  "typeen": "screenfold_codex",
   "keyword": [
     {
       "name": "ボルジア絵文書",
@@ -89,216 +49,19 @@
       "name_ko": "병풍식 코덱스"
     }
   ],
-  "delivery": "local",
-  "images": [
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Category:Codex_Borgia",
+  "sourceImage": "ボルジア絵文書 第29〜46葉（バチカン図書館蔵 Borg.mess.1）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
     {
-      "chapter": "1",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_01-1080.jpg",
-      "filename": "codex-borgia-rites_01-1080.jpg"
-    },
-    {
-      "chapter": "2",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_02-1080.jpg",
-      "filename": "codex-borgia-rites_02-1080.jpg"
-    },
-    {
-      "chapter": "3",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_03-1080.jpg",
-      "filename": "codex-borgia-rites_03-1080.jpg"
-    },
-    {
-      "chapter": "4",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_04-1080.jpg",
-      "filename": "codex-borgia-rites_04-1080.jpg"
-    },
-    {
-      "chapter": "5",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_05-1080.jpg",
-      "filename": "codex-borgia-rites_05-1080.jpg"
-    },
-    {
-      "chapter": "6",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_06-1080.jpg",
-      "filename": "codex-borgia-rites_06-1080.jpg"
-    },
-    {
-      "chapter": "7",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_07-1080.jpg",
-      "filename": "codex-borgia-rites_07-1080.jpg"
-    },
-    {
-      "chapter": "8",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_08-1080.jpg",
-      "filename": "codex-borgia-rites_08-1080.jpg"
-    },
-    {
-      "chapter": "9",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_09-1080.jpg",
-      "filename": "codex-borgia-rites_09-1080.jpg"
-    },
-    {
-      "chapter": "10",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_10-1080.jpg",
-      "filename": "codex-borgia-rites_10-1080.jpg"
-    },
-    {
-      "chapter": "11",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_11-1080.jpg",
-      "filename": "codex-borgia-rites_11-1080.jpg"
-    },
-    {
-      "chapter": "12",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_12-1080.jpg",
-      "filename": "codex-borgia-rites_12-1080.jpg"
-    },
-    {
-      "chapter": "13",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_13-1080.jpg",
-      "filename": "codex-borgia-rites_13-1080.jpg"
-    },
-    {
-      "chapter": "14",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_14-1080.jpg",
-      "filename": "codex-borgia-rites_14-1080.jpg"
-    },
-    {
-      "chapter": "15",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_15-1080.jpg",
-      "filename": "codex-borgia-rites_15-1080.jpg"
-    },
-    {
-      "chapter": "16",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_16-1080.jpg",
-      "filename": "codex-borgia-rites_16-1080.jpg"
-    },
-    {
-      "chapter": "17",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_17-1080.jpg",
-      "filename": "codex-borgia-rites_17-1080.jpg"
-    },
-    {
-      "chapter": "18",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_18-1080.jpg",
-      "filename": "codex-borgia-rites_18-1080.jpg"
-    }
-  ],
-  "chapters": [
-    {
-      "chapter": "1",
-      "title": "第1段：火起こしの儀式（第46葉）",
-      "titleen": "Scene 1: The New Fire-Drilling Ritual (Page 46)",
-      "range": [
-        1,
-        1
-      ]
-    },
-    {
-      "chapter": "2",
-      "title": "第2段：明けの明星の祭祀（第45葉）",
-      "titleen": "Scene 2: Cult of the Morning Star (Page 45)",
-      "range": [
-        2,
-        2
-      ]
-    },
-    {
-      "chapter": "3",
-      "title": "第3段：王子の即位式と鼻飾りの儀礼（第44葉）",
-      "titleen": "Scene 3: Enthronement of a Prince (Page 44)",
-      "range": [
-        3,
-        3
-      ]
-    },
-    {
-      "chapter": "4",
-      "title": "第4段：トウモロコシの収穫祭（第43葉）",
-      "titleen": "Scene 4: The Sacred Corn Festival (Page 43)",
-      "range": [
-        4,
-        4
-      ]
-    },
-    {
-      "chapter": "5",
-      "title": "第5段：シワピピルティンへの供犠（第41〜42葉）",
-      "titleen": "Scene 5: Sacrifice to the Cihuapipiltin (Pages 41–42)",
-      "range": [
-        5,
-        6
-      ]
-    },
-    {
-      "chapter": "6",
-      "title": "第6段：太陽神への大供犠（第39〜40葉）",
-      "titleen": "Scene 6: Great Sacrifice to the Sun (Pages 39–40)",
-      "range": [
-        7,
-        8
-      ]
-    },
-    {
-      "chapter": "7",
-      "title": "第7段：聖なる包み（トラキミロリ）の開封（第35〜38葉）",
-      "titleen": "Scene 7: Opening of the Sacred Ritual Bundle (Pages 35–38)",
-      "range": [
-        9,
-        12
-      ]
-    },
-    {
-      "chapter": "8",
-      "title": "第8段：赤の神殿の秘儀（第34葉）",
-      "titleen": "Scene 8: Mysteries of the Red Temple (Page 34)",
-      "range": [
-        13,
-        13
-      ]
-    },
-    {
-      "chapter": "9",
-      "title": "第9段：黒の神殿の秘儀（第33葉）",
-      "titleen": "Scene 9: Mysteries of the Black Temple (Page 33)",
-      "range": [
-        14,
-        14
-      ]
-    },
-    {
-      "chapter": "10",
-      "title": "第10段：運命の神テスカトリポカの祭祀（第32葉）",
-      "titleen": "Scene 10: Cult of Tezcatlipoca, Lord of Fate (Page 32)",
-      "range": [
-        15,
-        15
-      ]
-    },
-    {
-      "chapter": "11",
-      "title": "第11段：リュウゼツランとトウモロコシの祭祀（第31葉）",
-      "titleen": "Scene 11: Cult of the Maguey and Corn (Page 31)",
-      "range": [
-        16,
-        16
-      ]
-    },
-    {
-      "chapter": "12",
-      "title": "第12段：雨神たちの祭祀（第30葉）",
-      "titleen": "Scene 12: Cult of the Rain Gods (Page 30)",
-      "range": [
-        17,
-        17
-      ]
-    },
-    {
-      "chapter": "13",
-      "title": "第13段：風神たちの祭祀（第29葉）",
-      "titleen": "Scene 13: Cult of the Wind Gods (Page 29)",
-      "range": [
-        18,
-        18
-      ]
+      "type": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:Codex_Borgia",
+      "title": "Category:Codex Borgia - Wikimedia Commons"
     }
   ],
   "emakis": [
@@ -308,15 +71,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_01-1080.jpg",
-      "name": "codex-borgia-rites_01-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_01__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 1071
     },
@@ -326,15 +89,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_02-1080.jpg",
-      "name": "codex-borgia-rites_02-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_02__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_02__01",
       "srcHeight": 1080,
       "srcWidth": 1022
     },
@@ -344,15 +107,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_03-1080.jpg",
-      "name": "codex-borgia-rites_03-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_03__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 1072
     },
@@ -362,15 +125,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_04-1080.jpg",
-      "name": "codex-borgia-rites_04-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_04__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_04__01",
       "srcHeight": 1080,
       "srcWidth": 1080
     },
@@ -380,24 +143,24 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_05-1080.jpg",
-      "name": "codex-borgia-rites_05-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_05__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_05__01",
       "srcHeight": 1080,
       "srcWidth": 1033
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_06-1080.jpg",
-      "name": "codex-borgia-rites_06-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_05__02.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_05__02",
       "srcHeight": 1080,
       "srcWidth": 1080
     },
@@ -407,24 +170,24 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_07-1080.jpg",
-      "name": "codex-borgia-rites_07-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_06__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_06__01",
       "srcHeight": 1080,
       "srcWidth": 1045
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_08-1080.jpg",
-      "name": "codex-borgia-rites_08-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_06__02.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_06__02",
       "srcHeight": 1080,
       "srcWidth": 1084
     },
@@ -434,42 +197,42 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_09-1080.jpg",
-      "name": "codex-borgia-rites_09-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_07__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_07__01",
       "srcHeight": 1080,
       "srcWidth": 1103
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_10-1080.jpg",
-      "name": "codex-borgia-rites_10-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_07__02.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_07__02",
       "srcHeight": 1080,
       "srcWidth": 1045
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_11-1080.jpg",
-      "name": "codex-borgia-rites_11-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_07__03.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_07__03",
       "srcHeight": 1080,
       "srcWidth": 1080
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_12-1080.jpg",
-      "name": "codex-borgia-rites_12-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_07__04.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_07__04",
       "srcHeight": 1080,
       "srcWidth": 1026
     },
@@ -479,15 +242,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_13-1080.jpg",
-      "name": "codex-borgia-rites_13-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_08__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_08__01",
       "srcHeight": 1080,
       "srcWidth": 1092
     },
@@ -497,15 +260,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_14-1080.jpg",
-      "name": "codex-borgia-rites_14-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_09__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_09__01",
       "srcHeight": 1080,
       "srcWidth": 1057
     },
@@ -515,15 +278,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_15-1080.jpg",
-      "name": "codex-borgia-rites_15-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_10__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_10__01",
       "srcHeight": 1080,
       "srcWidth": 1033
     },
@@ -533,15 +296,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_16-1080.jpg",
-      "name": "codex-borgia-rites_16-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_11__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_11__01",
       "srcHeight": 1080,
       "srcWidth": 1030
     },
@@ -551,15 +314,15 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_17-1080.jpg",
-      "name": "codex-borgia-rites_17-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_12__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_12__01",
       "srcHeight": 1080,
       "srcWidth": 1049
     },
@@ -569,17 +332,50 @@
       "config": "",
       "src": "",
       "name": "",
-      "srcHeight": 1080,
-      "srcWidth": 1920
+      "srcHeight": 0,
+      "srcWidth": 0
     },
     {
       "cat": "image",
       "chapter": "",
-      "config": "local",
-      "src": "/dev-scroll-images/codex_borgia_rites/codex-borgia-rites_18-1080.jpg",
-      "name": "codex-borgia-rites_18-1080",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_13__01.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_13__01",
       "srcHeight": 1080,
       "srcWidth": 1043
     }
-  ]
+  ],
+  "title_en": "Codex Borgia: The Section of the Rites (Pages 29–46)",
+  "title_zh": "博尔吉亚抄本：神殿与王权礼仪（第29—46页）",
+  "desc_zh": "16世纪中墨西哥绘制于鹿皮上的折屏式古抄本《博尔吉亚抄本》最精彩的第13部分（第29—46页）。这一部分在现存中美洲抄本中独一无二，原书需旋转90度阅读。画卷自右向左宏大展开，从钻取新火仪式、王子登基大典、向太阳神献祭、黑神殿与红神殿秘仪、开启“神圣包裹（特拉基米洛利）”，直至雨神与风神向大地赐予恩泽。",
+  "author_zh": "佚名（中墨西哥前哥伦布时期画师）",
+  "era_zh": "前哥伦布时期·后古典期中美洲（16世纪）",
+  "type_zh": "折屏式抄本（古抄本）",
+  "sourceImage_zh": "博尔吉亚抄本 第29—46页（梵蒂冈图书馆藏 Borg.mess.1）",
+  "sourceAuthor_zh": "中墨西哥·前哥伦布时期（数字化：梵蒂冈图书馆）",
+  "title_fr": "Codex Borgia : Les rituels sacrés et royaux (Pages 29–46)",
+  "desc_fr": "Pièce maîtresse du Codex Borgia du XVIe siècle (Section 13, pages 29–46), peint sur peau de cerf pliée en accordéon au Mexique central. Unique parmi les manuscrits mésoaméricains et lu à l'origine en pivotant le codex à 90 degrés, ce récit rituel continu se déploie de droite à gauche, du forage du Feu Nouveau et de l'intronisation princière aux temples noir et rouge et à l'ouverture du paquet sacré, jusqu'aux divinités de la pluie et du vent.",
+  "author_fr": "Tlacuilo anonyme (Mexique central précolombien)",
+  "era_fr": "Mésoamérique postclassique (XVIe siècle)",
+  "type_fr": "Codex en accordéon",
+  "sourceImage_fr": "Codex Borgia, pages 29–46 (Bibliothèque apostolique vaticane, Borg.mess.1)",
+  "sourceAuthor_fr": "Mexique central précolombien (Numérisation : Bibliothèque apostolique vaticane)",
+  "title_ko": "보르지아 코덱스: 신전과 왕권의 의례 (제29~46면)",
+  "desc_ko": "16세기 중앙 멕시코에서 사슴가죽에 그린 병풍식 그림문서 《보르지아 코덱스》의 백미인 제13장(제29~46면). 현존하는 메소아메리카 사본 중 유례가 없는 독자적 성전 파트로, 원본에서는 문서를 90도 회전시켜 읽었습니다. 새 불을 지피는 의식과 왕자의 즉위식, 태양에 대한 공희, 검은 신전과 붉은 신전의 비의, '신성한 꾸러미(틀라키밀롤리)' 개봉을 거쳐 비와 바람의 신이 대지에 은혜를 내리기까지 오른쪽에서 왼쪽으로 장대하게 펼쳐집니다.",
+  "author_ko": "작자 미상 (중앙 멕시코 선콜럼버스 시대 화사)",
+  "era_ko": "선콜럼버스기·후고전기 메소아메리카 (16세기)",
+  "type_ko": "병풍식 그림문서 (코덱스)",
+  "sourceImage_ko": "보르지아 코덱스 제29~46면 (바티칸 도서관 소장 Borg.mess.1)",
+  "sourceAuthor_ko": "중앙 멕시코·선콜럼버스기 (디지털화: 바티칸 도서관)",
+  "sourceAuthor": "中央メキシコ・先コロンブス期（デジタル化：バチカン図書館）",
+  "sourceCollection": "Vatican Apostolic Library (via Wikimedia Commons)",
+  "sourceLicense": "Public Domain",
+  "title_es": "Códice Borgia: La Sección de los Ritos (Págs. 29–46)",
+  "author_es": "Tlacuilo anónimo (México central prehispánico)",
+  "era_es": "Mesoamérica posclásica (Siglo XVI)",
+  "type_es": "Códice en biombo",
+  "desc_es": "La sección culminante del Códice Borgia del siglo XVI (Sección 13, páginas 29–46), pintado sobre piel de venado en formato de biombo en el México central. Única entre los códices mesoamericanos conservados y leída originalmente girando el manuscrito 90 grados, esta narrativa ritual se despliega de derecha à izquierda desde el encendido del Fuego Nuevo y la entronización de un príncipe, pasando por los templos negro y rojo y la apertura del bulto sagrado (Tlaquimilolli), hasta los dioses de la lluvia y el viento.",
+  "sourceImage_es": "Códice Borgia, páginas 29–46 (Biblioteca Apostólica Vaticana, Borg.mess.1)",
+  "sourceAuthor_es": "México central prehispánico (Digitalización: Biblioteca Apostólica Vaticana)",
+  "publishedAt": "2026-12-14"
 }

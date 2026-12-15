@@ -1,5 +1,15 @@
-import { useMemo, useRef, useState } from "react";
-import { ui, dropZoneStyle } from "@/components/dev/uploadScroll/uploadScrollStyles";
+import { useRef, useState } from "react";
+
+const btnSecondaryClass =
+  "bg-white text-slate-700 border border-slate-300 rounded-none px-5 py-2.5 text-sm font-medium cursor-pointer";
+const badgeClass =
+  "text-xs font-semibold px-2.5 py-1 rounded-none bg-sky-100 text-sky-700 [font-family:monospace]";
+const badgeMutedClass =
+  "text-xs font-medium px-2.5 py-1 rounded-none bg-slate-100 text-slate-500 [font-family:monospace]";
+const dropZoneClass = (dragging) =>
+  `rounded-none min-h-[120px] flex flex-col items-center justify-center text-center px-4 py-8 mb-4 cursor-pointer border-2 border-dashed ${
+    dragging ? "border-blue-500 bg-blue-50" : "border-slate-400 bg-slate-50"
+  }`;
 
 export function YamlConfigSection({
   rawYaml,
@@ -16,49 +26,27 @@ export function YamlConfigSection({
   yamlScrollId,
   yamlTitleen,
   liveValidation,
+  effectiveImageCount,
+  applyImageCountToYamlScenes,
+  isRtlSlice,
 }) {
   const [isYamlDragging, setIsYamlDragging] = useState(false);
   const yamlDragCounterRef = useRef(0);
   const yamlFileInputRef = useRef(null);
-
-  const validationPanelStyle = useMemo(() => {
-    const hasErr = liveValidation.errors.length > 0;
-    return {
-      marginTop: 12,
-      padding: "12px 14px",
-      borderRadius: 0,
-      border: `1px solid ${hasErr ? "#fca5a5" : "#86efac"}`,
-      background: hasErr ? "#fef2f2" : "#f0fdf4",
-    };
-  }, [liveValidation.errors.length, liveValidation.warnings.length]);
+  const hasErr = liveValidation.errors.length > 0;
 
   return (
-    <section style={ui.card}>
-      <h2 style={{ ...ui.h2, marginBottom: 16 }}>1. scroll_config.yaml</h2>
+    <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
+      <h2 className="mt-0 mb-4 text-lg font-semibold text-slate-700">1. scroll_config.yaml</h2>
 
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: 10,
-          marginBottom: 16,
-        }}
-      >
-        <label style={{ fontSize: 13, color: "#475569", fontWeight: 600 }}>
+      <div className="flex flex-wrap items-center gap-2.5 mb-4">
+        <label className="text-[13px] font-semibold text-slate-600">
           テンプレートから読み込み
         </label>
         <select
           value={selectedTemplateId}
           onChange={(e) => setSelectedTemplateId(e.target.value)}
-          style={{
-            minWidth: 220,
-            fontSize: 13,
-            padding: "8px 10px",
-            borderRadius: 0,
-            border: "1px solid #cbd5e1",
-            background: "#fff",
-          }}
+          className="min-w-[220px] text-[13px] py-2 px-2.5 rounded-none border border-slate-300 bg-white"
         >
           <option value="">— 選択 —</option>
           {scrollTemplates.map((t) => (
@@ -70,7 +58,7 @@ export function YamlConfigSection({
         </select>
         <button
           type="button"
-          style={ui.btnSecondary}
+          className={btnSecondaryClass}
           disabled={!selectedTemplateId}
           onClick={loadSelectedTemplate}
         >
@@ -78,7 +66,7 @@ export function YamlConfigSection({
         </button>
         <button
           type="button"
-          style={ui.btnSecondary}
+          className={btnSecondaryClass}
           disabled={!selectedTemplateId || !rawYaml.trim() || templateUpdating}
           onClick={updateTemplate}
           title={
@@ -91,17 +79,26 @@ export function YamlConfigSection({
         >
           {templateUpdating ? "更新中…" : "テンプレートを更新"}
         </button>
+        <button
+          type="button"
+          className={btnSecondaryClass}
+          disabled={!rawYaml.trim() || effectiveImageCount <= 0}
+          onClick={() => applyImageCountToYamlScenes(isRtlSlice)}
+          title={
+            !rawYaml.trim()
+              ? "scenes を生成する YAML を入力してください"
+              : effectiveImageCount <= 0
+                ? "連番画像を追加するか、既存画像のある scroll_id を指定してください"
+                : undefined
+          }
+        >
+          画像枚数（{effectiveImageCount}枚）で scenes を自動生成
+        </button>
         {nextAvailableId != null ? (
-          <span style={ui.badge}>次の推奨空き ID: #{nextAvailableId}</span>
+          <span className={badgeClass}>次の推奨空き ID: #{nextAvailableId}</span>
         ) : null}
         {liveValidation.overwriteMode ? (
-          <span
-            style={{
-              ...ui.badge,
-              background: "#dbeafe",
-              color: "#1d4ed8",
-            }}
-          >
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-blue-100 text-blue-700 [font-family:monospace]">
             既存作品の上書き更新モード
           </span>
         ) : null}
@@ -110,7 +107,7 @@ export function YamlConfigSection({
       <div
         role="button"
         tabIndex={0}
-        style={dropZoneStyle(isYamlDragging)}
+        className={dropZoneClass(isYamlDragging)}
         onDragEnter={(e) => {
           e.preventDefault();
           yamlDragCounterRef.current += 1;
@@ -136,10 +133,10 @@ export function YamlConfigSection({
           if (e.key === "Enter" || e.key === " ") yamlFileInputRef.current?.click();
         }}
       >
-        <p style={{ margin: 0, fontSize: 14, color: "#334155" }}>
+        <p className="m-0 text-sm text-slate-700">
           scroll_config.yaml をドラッグ＆ドロップ、またはクリックで選択
         </p>
-        <p style={{ margin: "8px 0 0", fontSize: 12, color: "#64748b" }}>
+        <p className="mt-2 mb-0 text-xs text-slate-500">
           対応: .yaml / .yml
         </p>
       </div>
@@ -147,7 +144,7 @@ export function YamlConfigSection({
         ref={yamlFileInputRef}
         type="file"
         accept=".yaml,.yml,text/yaml"
-        style={{ display: "none" }}
+        className="hidden"
         onChange={(e) => {
           addYamlFiles(e.target.files);
           e.target.value = "";
@@ -155,37 +152,39 @@ export function YamlConfigSection({
       />
 
       {(yamlFileName || yamlScrollId || yamlTitleen) && (
-        <div style={ui.badgeRow}>
-          {yamlFileName ? <span style={ui.badgeMuted}>{yamlFileName}</span> : null}
+        <div className="flex flex-wrap gap-2 mb-3">
+          {yamlFileName ? <span className={badgeMutedClass}>{yamlFileName}</span> : null}
           {yamlScrollId ? (
-            <span style={ui.badge}>scroll_id: {yamlScrollId}</span>
+            <span className={badgeClass}>scroll_id: {yamlScrollId}</span>
           ) : (
-            <span style={ui.badgeMuted}>scroll_id: —</span>
+            <span className={badgeMutedClass}>scroll_id: —</span>
           )}
           {yamlTitleen ? (
-            <span style={ui.badge}>titleen: {yamlTitleen}</span>
+            <span className={badgeClass}>titleen: {yamlTitleen}</span>
           ) : (
-            <span style={ui.badgeMuted}>titleen: —</span>
+            <span className={badgeMutedClass}>titleen: —</span>
           )}
         </div>
       )}
 
       <textarea
-        style={ui.yamlEditor}
+        className="border border-slate-300 rounded-none p-3 w-full box-border text-[13px] min-h-[280px] resize-y bg-white text-slate-900 [font-family:monospace] leading-[1.45]"
         value={rawYaml}
         onChange={(e) => setRawYaml(e.target.value)}
         placeholder="# scroll_config.yaml の内容がここに表示されます（直接編集可）"
         spellCheck={false}
       />
 
-      <div style={validationPanelStyle} aria-live="polite">
+      <div
+        className={`mt-3 py-3 px-3.5 rounded-none border ${
+          hasErr ? "border-red-300 bg-red-50" : "border-green-300 bg-green-50"
+        }`}
+        aria-live="polite"
+      >
         <p
-          style={{
-            margin: "0 0 8px",
-            fontSize: 13,
-            fontWeight: 700,
-            color: liveValidation.errors.length ? "#b91c1c" : "#047857",
-          }}
+          className={`mt-0 mb-2 text-[13px] font-bold ${
+            liveValidation.errors.length ? "text-red-700" : "text-emerald-700"
+          }`}
         >
           リアルタイム事前チェック結果 —{" "}
           {liveValidation.errors.length === 0 ? "事前チェックOK" : "要修正"}
@@ -193,19 +192,19 @@ export function YamlConfigSection({
         {liveValidation.errors.length === 0 &&
         liveValidation.warnings.length === 0 &&
         !rawYaml.trim() ? (
-          <p style={{ margin: 0, fontSize: 12, color: "#64748b" }}>
+          <p className="m-0 text-xs text-slate-500">
             YAML を入力または読み込むと自動検査します
           </p>
         ) : null}
         {liveValidation.errors.length > 0 ? (
-          <ul style={{ margin: "0 0 8px", paddingLeft: 20, color: "#dc2626", fontSize: 13 }}>
+          <ul className="mt-0 mb-2 pl-5 text-red-600 text-[13px]">
             {liveValidation.errors.map((msg) => (
               <li key={msg}>{msg}</li>
             ))}
           </ul>
         ) : null}
         {liveValidation.warnings.length > 0 ? (
-          <ul style={{ margin: 0, paddingLeft: 20, color: "#ca8a04", fontSize: 13 }}>
+          <ul className="m-0 pl-5 text-yellow-600 text-[13px]">
             {liveValidation.warnings.map((msg) => (
               <li key={msg}>{msg}</li>
             ))}

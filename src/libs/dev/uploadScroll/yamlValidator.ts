@@ -173,3 +173,163 @@ export function validateScrollYaml(
 
   return { errors, warnings, overwriteMode };
 }
+
+// === 4. 画像枚数と scenes 雛形の自動同期 ===
+
+function buildDefaultSceneBlock(i: number): string {
+  return [
+    `  - id: ${i}`,
+    `    chapter_number: ${i}`,
+    `    chapter_label: 第${i}段`,
+    `    chapter_label_en: Scene ${i}`,
+    `    chapter_label_zh: 第${i}段`,
+    `    chapter_label_fr: Scène ${i}`,
+    `    chapter_label_es: Escena ${i}`,
+    `    chapter_label_ko: 제${i}단`,
+    `    title: 第${i}段：場面タイトル`,
+    `    titleen: "Scene ${i}: Scene Title"`,
+    `    title_zh: 第${i}段：场景标题`,
+    `    title_fr: "Scène ${i} : Titre de la scène"`,
+    `    title_es: "Escena ${i}: Título de la escena"`,
+    `    title_ko: "제${i}단: 장면 제목"`,
+    `    range: [${i}, ${i}]`,
+    `    text:`,
+    `      desc: |`,
+    `        第${i}段の解説文（日本語）。`,
+    `      descen: |`,
+    `        Description of Scene ${i} in English.`,
+    `      desc_zh: |`,
+    `        第${i}段场景说明（简体中文）。`,
+    `      desc_fr: |`,
+    `        Description de la scène ${i} en français.`,
+    `      desc_es: |`,
+    `        Descripción de la escena ${i} en español.`,
+    `      desc_ko: |`,
+    `        제${i}단 장면 해설 (한국어).`,
+  ].join("\n");
+}
+
+function updateMetadataReadingDirection(rawYaml: string, isRtl: boolean): string {
+  const dir = isRtl ? "rtl" : "ltr";
+  const lines = rawYaml.split(/\r?\n/);
+  let inMetadata = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^metadata:\s*(?:#.*)?$/.test(line)) {
+      inMetadata = true;
+      continue;
+    }
+    if (!inMetadata) continue;
+    if (/^[A-Za-z_][\w-]*\s*:/.test(line)) {
+      inMetadata = false;
+      continue;
+    }
+    const m = line.match(/^([ \t]+reading_direction[ \t]*:).*$/);
+    if (m) {
+      lines[i] = `${m[1]} ${dir}`;
+    }
+  }
+  return lines.join("\n");
+}
+
+function extractSceneEntries(lines: string[]): Map<number, string> {
+  const result = new Map<number, string>();
+  let itemIndent: number | null = null;
+  let current: string[] = [];
+
+  const flush = () => {
+    if (!current.length) return;
+    const block = current.join("\n").replace(/\s+$/, "");
+    const idMatch = block.match(
+      /^[ \t]*(?:-[ \t]+)?(?:id|scene_id)[ \t]*:[ \t]*["']?(\d+)["']?/m
+    );
+    if (idMatch) result.set(parseInt(idMatch[1], 10), block);
+    current = [];
+  };
+
+  for (const line of lines) {
+    const itemMatch = line.match(/^([ \t]*)-\s+/);
+    if (itemMatch) {
+      const indent = itemMatch[1].length;
+      if (itemIndent == null) itemIndent = indent;
+      if (indent === itemIndent) {
+        flush();
+        current.push(line);
+        continue;
+      }
+    }
+    if (current.length > 0) current.push(line);
+  }
+  flush();
+  return result;
+}
+
+function rewriteSceneRange(block: string, id: number): string {
+  const blockRangeRe =
+    /^([ \t]*)range[ \t]*:[ \t]*\r?\n(?:[ \t]*-[ \t]*\d+[ \t]*(?:\r?\n|$))+/m;
+  if (blockRangeRe.test(block)) {
+    return block
+      .replace(blockRangeRe, `$1range: [${id}, ${id}]\n`)
+      .replace(/\s+$/, "");
+  }
+  const inlineRangeRe = /^([ \t]*)range[ \t]*:.*$/m;
+  if (inlineRangeRe.test(block)) {
+    return block.replace(inlineRangeRe, `$1range: [${id}, ${id}]`);
+  }
+  const idLineRe = /^([ \t]*(?:-[ \t]+)?id[ \t]*:[^\n]*)$/m;
+  if (idLineRe.test(block)) {
+    return block.replace(idLineRe, `$1\n    range: [${id}, ${id}]`);
+  }
+  return block;
+}
+
+export function syncYamlScenesWithImageCount(
+  rawYaml: string,
+  imageCount: number,
+  isRtl: boolean
+): string {
+  if (!rawYaml || imageCount <= 0) return rawYaml;
+
+  const updated = updateMetadataReadingDirection(rawYaml, isRtl);
+  const hadTrailingNewline = /\r?\n$/.test(updated);
+  const lines = updated.split(/\r?\n/);
+  if (hadTrailingNewline && lines[lines.length - 1] === "") lines.pop();
+
+  let scenesStart = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (/^scenes:\s*(?:#.*)?$/.test(lines[i])) {
+      scenesStart = i;
+      break;
+    }
+  }
+
+  let scenesEnd = lines.length;
+  if (scenesStart >= 0) {
+    for (let i = scenesStart + 1; i < lines.length; i++) {
+      if (/^[A-Za-z_][\w-]*\s*:/.test(lines[i])) {
+        scenesEnd = i;
+        break;
+      }
+    }
+  }
+
+  const existing =
+    scenesStart >= 0
+      ? extractSceneEntries(lines.slice(scenesStart + 1, scenesEnd))
+      : new Map<number, string>();
+
+  const sceneLines: string[] = ["scenes:"];
+  for (let i = 1; i <= imageCount; i++) {
+    const kept = existing.get(i);
+    const block = kept ? rewriteSceneRange(kept, i) : buildDefaultSceneBlock(i);
+    sceneLines.push(...block.split("\n"));
+  }
+
+  const nextLines =
+    scenesStart >= 0
+      ? [...lines.slice(0, scenesStart), ...sceneLines, ...lines.slice(scenesEnd)]
+      : [...lines, ...sceneLines];
+
+  const out = nextLines.join("\n");
+  return hadTrailingNewline ? `${out}\n` : out;
+}

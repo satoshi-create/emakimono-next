@@ -228,7 +228,8 @@ def run_preflight(
     if not skip_height_warn:
         check_image_heights(images_dir, report)
 
-    kotobagaki = bool(meta.get("kotobagaki"))
+    kotobagaki_raw = meta.get("kotobagaki")
+    kotobagaki = bool(kotobagaki_raw)
     check_scene_text_layers(
         scenes,
         kotobagaki=kotobagaki,
@@ -236,6 +237,11 @@ def run_preflight(
         strict=strict_text,
         titleen=titleen,
     )
+    if kotobagaki_raw is False:
+        # 詞書なし作品（海外写本・絵文書等）では overlay 用 gendaibun を要求しない
+        report.warnings[:] = [
+            w for w in report.warnings if "desc without gendaibun" not in w
+        ]
 
     sources_dir = config_path.parent / "sources"
     if not skip_similarity:
