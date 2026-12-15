@@ -20,18 +20,16 @@ const CommentarySectionIndex = ({
   const { getCount } = useSceneLikeCounts();
 
   const sortedRows = useMemo(() => {
-    if (!enableSceneLikes || sortOrder !== "likes") return indexRows;
-    return indexRows
-      .map((row, order) => ({ row, order }))
-      .sort((a, b) => {
-        const diff = getCount(b.row.linkId) - getCount(a.row.linkId);
-        if (diff !== 0) return diff;
-        if (a.order !== b.order) return a.order - b.order;
-        return String(a.row.linkId).localeCompare(String(b.row.linkId), undefined, {
-          numeric: true,
-        });
-      })
-      .map(({ row }) => row);
+    const indexed = indexRows.map((row, order) => ({ row, order }));
+    if (!enableSceneLikes || sortOrder !== "likes") return indexed;
+    return [...indexed].sort((a, b) => {
+      const diff = getCount(b.row.linkId) - getCount(a.row.linkId);
+      if (diff !== 0) return diff;
+      if (a.order !== b.order) return a.order - b.order;
+      return String(a.row.linkId).localeCompare(String(b.row.linkId), undefined, {
+        numeric: true,
+      });
+    });
   }, [enableSceneLikes, getCount, indexRows, sortOrder]);
 
   const activeLinkId = indexRows[activeIndex]?.linkId;
@@ -94,11 +92,11 @@ const CommentarySectionIndex = ({
         aria-label={t("viewer.sectionList")}
         onKeyDown={onKeyDown}
       >
-        {sortedRows.map((row, i) => {
+        {sortedRows.map(({ row, order }) => {
           const isActive = activeLinkId != null && row.linkId === activeLinkId;
           return (
             <div
-              key={row.linkId}
+              key={row.linkId ?? order}
               ref={isActive ? activeItemRef : undefined}
               className={`${styles.indexItem} ${
                 isActive ? styles.indexItemActive : ""
@@ -107,7 +105,7 @@ const CommentarySectionIndex = ({
               <button
                 type="button"
                 className={styles.indexMain}
-                onClick={() => onNavigate(row.linkId)}
+                onClick={() => onNavigate(order)}
               >
                 {row.thumb ? (
                   <img
