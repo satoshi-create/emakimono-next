@@ -86,7 +86,21 @@
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 2193,
-      "spots": []
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-r2umst",
+          "name": "ラー・ホルアクティ／オシリス神（賛歌）",
+          "nameen": "Ra-Horakhty & Osiris (Hymn)",
+          "description": "第1段のヒエログリフ賛歌が捧げられる太陽神ラー・ホルアクティと冥界の王オシリス神。",
+          "kind": "character",
+          "x": 83.6,
+          "y": 61.8,
+          "rect": {
+            "w": 24.1,
+            "h": 67.4
+          }
+        }
+      ]
     },
     {
       "cat": "image",
@@ -98,31 +112,16 @@
       "srcWidth": 2137,
       "spots": [
         {
-          "id": "test1",
-          "name": "test1",
-          "nameen": "test1",
-          "description": "test1",
-          "x": 12.6,
-          "y": 50.7,
+          "id": "spot-mxpvfzyo-q4lelg",
+          "name": "フネフェル（礼拝）",
+          "nameen": "Hunefer in Adoration",
+          "description": "白い亜麻布の衣装をまとい、両手を掲げてオシリス神とラー・ホルアクティへ賛歌を捧げる王室書記フネフェル。",
+          "kind": "character",
+          "x": 17.9,
+          "y": 60.6,
           "rect": {
-            "w": 24.7,
-            "h": 96.9
-          },
-          "badgePos": {
-            "x": 6.4,
-            "y": 41.5
-          }
-        },
-        {
-          "id": "test2",
-          "name": "test2",
-          "nameen": "test2",
-          "description": "test2",
-          "x": 79.8,
-          "y": 17,
-          "rect": {
-            "w": 46.8,
-            "h": 23.5
+            "w": 23,
+            "h": 76.4
           }
         }
       ]
@@ -143,7 +142,26 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01",
       "srcHeight": 1080,
-      "srcWidth": 2002
+      "srcWidth": 2002,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-57783y",
+          "name": "冥界の諸神（第17章ヴィネット）",
+          "nameen": "Underworld Deities (Chapter 17 Vignette)",
+          "description": "死者の書第17章の呪文の上部帯に並ぶ聖なる神々と再生の象徴図像。",
+          "kind": "character",
+          "x": 72.9,
+          "y": 15.8,
+          "rect": {
+            "w": 48.1,
+            "h": 25.2
+          },
+          "badgePos": {
+            "x": 39.9,
+            "y": 10.2
+          }
+        }
+      ]
     },
     {
       "cat": "image",
@@ -172,7 +190,47 @@
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 1134,
-      "spots": []
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-2z2v90",
+          "name": "豹皮の祭司（口開けの儀式）",
+          "nameen": "Leopard-Skin Priests (Opening of the Mouth)",
+          "description": "豹の毛皮をまとい、儀式用具を用いてフネフェルのミイラの感覚を蘇らせる祭司たち。",
+          "kind": "ritual",
+          "x": 11.3,
+          "y": 47,
+          "rect": {
+            "w": 18.3,
+            "h": 52.4
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-kx77gm",
+          "name": "フネフェルの妻ナシャと娘たち",
+          "nameen": "Hunefer's Wife Nasha and Daughters",
+          "description": "ミイラの傍らで涙を流して別れを惜しむフネフェルの妻と娘たち。",
+          "kind": "character",
+          "x": 61.3,
+          "y": 45.1,
+          "rect": {
+            "w": 35,
+            "h": 54
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-ruz2qd",
+          "name": "フネフェルのミイラ",
+          "nameen": "Mummy of Hunefer",
+          "description": "墓の入り口に立てられ、来世で再び話し飲食できるよう「口開けの儀式」を受けるフネフェルのミイラ。",
+          "kind": "character",
+          "x": 86.3,
+          "y": 43.8,
+          "rect": {
+            "w": 36.6,
+            "h": 59.2
+          }
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -190,7 +248,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01",
       "srcHeight": 1080,
-      "srcWidth": 2279
+      "srcWidth": 2279,
+      "spots": []
     },
     {
       "cat": "ekotoba",
@@ -208,7 +267,90 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01",
       "srcHeight": 1080,
-      "srcWidth": 2854
+      "srcWidth": 2854,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-147rq4",
+          "name": "怪獣アメミット",
+          "nameen": "Ammit the Devourer",
+          "description": "天秤の傍らに座り、罪が重い死者の心臓を喰らうために待ち構える合成獣アメミット。",
+          "kind": "character",
+          "x": 34.1,
+          "y": 79.5,
+          "rect": {
+            "w": 12.6,
+            "h": 40.1
+          },
+          "badgePos": {
+            "x": 36.8,
+            "y": 61.2
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-hl1uyg",
+          "name": "オシリス神・イシス・ネフティス",
+          "nameen": "Osiris, Isis, and Nephthys",
+          "description": "祠堂の玉座に座し永生を授ける冥界の王オシリス神と、その背後に控える女神イシスおよびネフティス。",
+          "kind": "character",
+          "x": 87.1,
+          "y": 54.9,
+          "rect": {
+            "w": 18.5,
+            "h": 60.2
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-gjqdbu",
+          "name": "アヌビス神（心臓の計量）",
+          "nameen": "Anubis (Weighing of the Heart)",
+          "description": "天秤の下に跪き、フネフェルの心臓とマアトの真実の羽根の釣り合いを確かめるジャッカル頭のアヌビス神。",
+          "kind": "ritual",
+          "x": 29.5,
+          "y": 68.7,
+          "rect": {
+            "w": 25.1,
+            "h": 55.2
+          },
+          "badgePos": {
+            "x": 20.9,
+            "y": 47.2
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-lhbrrz",
+          "name": "トト神（審判の記録）",
+          "nameen": "Thoth (Scribe of Judgment)",
+          "description": "計量の結果をパピルスに記録し、フネフェルの無罪を宣言するトキ頭の知恵の神トト。",
+          "kind": "character",
+          "x": 48,
+          "y": 67.8,
+          "rect": {
+            "w": 11.9,
+            "h": 56.6
+          },
+          "badgePos": {
+            "x": 48.7,
+            "y": 41.1
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-x7gl4m",
+          "name": "ホルス神とフネフェル（拝謁）",
+          "nameen": "Horus Leading Hunefer",
+          "description": "審判を通過したフネフェルの手を取り、玉座のオシリス神のもとへ導くハヤブサ頭のホルス神。",
+          "kind": "character",
+          "x": 59.3,
+          "y": 68.5,
+          "rect": {
+            "w": 15.9,
+            "h": 56.8
+          },
+          "badgePos": {
+            "x": 54,
+            "y": 48.9
+          }
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -226,7 +368,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01",
       "srcHeight": 1080,
-      "srcWidth": 3005
+      "srcWidth": 3005,
+      "spots": []
     },
     {
       "cat": "image",
@@ -235,7 +378,22 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02",
       "srcHeight": 1080,
-      "srcWidth": 1780
+      "srcWidth": 1780,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-rkgfkg",
+          "name": "声正しき者フネフェル（楽園到達）",
+          "nameen": "Hunefer 'True of Voice' in the Blessed Realm",
+          "description": "最後の審判を経て「声正しき者（マー・ケルウ）」となり、永遠の楽園（アアルの野）へ迎え入れられるフネフェル。",
+          "kind": "character",
+          "x": 23.3,
+          "y": 64.2,
+          "rect": {
+            "w": 18,
+            "h": 68
+          }
+        }
+      ]
     }
   ],
   "title_en": "Papyrus of Hunefer (Book of the Dead)",
