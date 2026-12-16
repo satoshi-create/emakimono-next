@@ -84,22 +84,30 @@
       "srcWidth": 1071,
       "spots": [
         {
-          "id": "spot-mxoe7lp2-c1l2y9",
-          "name": "新火の儀式（火起こしの錐）",
-          "nameen": "New Fire-Drilling Ritual",
-          "name_zh": "钻取新火仪式",
-          "name_fr": "Rituel du forage du Feu Nouveau",
-          "name_es": "Ritual del encendido del Fuego Nuevo",
-          "name_ko": "새 불 지피기 의식",
-          "description": "第46葉中央。神官と神々が木の火起こし棒（錐）を両手で回転させ、新しい祭祀周期の始まりを告げる聖なる炎を生み出しています。",
-          "descriptionen": "Center of Page 46. Priests and deities rotate a wooden fire-drill to kindle the sacred flame that inaugurates a new ritual cycle.",
-          "description_zh": "第46页中央。祭司与神明转动木钻生出圣火，宣告新祭祀周期的开启。",
-          "description_fr": "Centre de la page 46. Prêtres et divinités font tourner un foret en bois pour allumer la flamme sacrée d'un nouveau cycle rituel.",
-          "description_es": "Centro de la página 46. Sacerdotes y deidades giran un taladro de madera para encender la llama sagrada de un nuevo ciclo ritual.",
-          "description_ko": "제46면 중앙. 사제와 신들이 나무 불씨 막대를 돌려 새로운 제사 주기의 시작을 알리는 성스러운 불꽃을 피웁니다.",
-          "kind": "ritual",
-          "x": 48,
-          "y": 42
+          "id": "spot-mxoe7lp2-7gpa6l",
+          "name": "金星神トラウィスカルパンテクートリ",
+          "nameen": "Tlahuizcalpantecuhtli, Lord of the Dawn",
+          "name_zh": "启明星之神特拉维斯卡尔潘特库特利",
+          "name_fr": "Tlahuizcalpantecuhtli, Seigneur de l'Aube",
+          "name_es": "Tlahuizcalpantecuhtli, Señor del Alba",
+          "name_ko": "새벽의 군주 틀라위스칼판테쿠틀리",
+          "description": "第45葉。明けの明星（金星）を神格化した戦士の守護神。夜明けとともに東の空に現れ、王権の誕生を告げます。",
+          "descriptionen": "Page 45. Personification of Venus as the Morning Star and patron of warriors, heralding sunrise and royal power.",
+          "description_zh": "第45页。金星（启明星）的人格化神明与战士守护神，伴随黎明升起宣告王权。",
+          "description_fr": "Page 45. Personnification de Vénus en Étoile du Matin et patron des guerriers, annonçant l'aube et le pouvoir royal.",
+          "description_es": "Página 45. Personificación de Venus como Estrella de la Mañana y patrono de los guerreros, heraldo del amanecer.",
+          "description_ko": "제45면. 샛별(금성)을 신격화한 전사의 수호신으로, 새벽녘 동쪽 하늘에 떠올라 왕권의 탄생을 알립니다.",
+          "kind": "character",
+          "x": 52,
+          "y": 39.9,
+          "rect": {
+            "w": 21.3,
+            "h": 28
+          },
+          "badgePos": {
+            "x": 30.6,
+            "y": 24.9
+          }
         }
       ]
     },
@@ -122,22 +130,30 @@
       "srcWidth": 1022,
       "spots": [
         {
-          "id": "spot-mxoe7lp2-7gpa6l",
-          "name": "金星神トラウィスカルパンテクートリ",
-          "nameen": "Tlahuizcalpantecuhtli, Lord of the Dawn",
-          "name_zh": "启明星之神特拉维斯卡尔潘特库特利",
-          "name_fr": "Tlahuizcalpantecuhtli, Seigneur de l'Aube",
-          "name_es": "Tlahuizcalpantecuhtli, Señor del Alba",
-          "name_ko": "새벽의 군주 틀라위스칼판테쿠틀리",
-          "description": "第45葉。明けの明星（金星）を神格化した戦士の守護神。夜明けとともに東の空に現れ、王権の誕生を告げます。",
-          "descriptionen": "Page 45. Personification of Venus as the Morning Star and patron of warriors, heralding sunrise and royal power.",
-          "description_zh": "第45页。金星（启明星）的人格化神明与战士守护神，伴随黎明升起宣告王权。",
-          "description_fr": "Page 45. Personnification de Vénus en Étoile du Matin et patron des guerriers, annonçant l'aube et le pouvoir royal.",
-          "description_es": "Página 45. Personificación de Venus como Estrella de la Mañana y patrono de los guerreros, heraldo del amanecer.",
-          "description_ko": "제45면. 샛별(금성)을 신격화한 전사의 수호신으로, 새벽녘 동쪽 하늘에 떠올라 왕권의 탄생을 알립니다.",
-          "kind": "character",
-          "x": 52,
-          "y": 36
+          "id": "spot-mxoe7lp2-c1l2y9",
+          "name": "新火の儀式（火起こしの錐）",
+          "nameen": "New Fire-Drilling Ritual",
+          "name_zh": "钻取新火仪式",
+          "name_fr": "Rituel du forage du Feu Nouveau",
+          "name_es": "Ritual del encendido del Fuego Nuevo",
+          "name_ko": "새 불 지피기 의식",
+          "description": "第46葉中央。神官と神々が木の火起こし棒（錐）を両手で回転させ、新しい祭祀周期の始まりを告げる聖なる炎を生み出しています。",
+          "descriptionen": "Center of Page 46. Priests and deities rotate a wooden fire-drill to kindle the sacred flame that inaugurates a new ritual cycle.",
+          "description_zh": "第46页中央。祭司与神明转动木钻生出圣火，宣告新祭祀周期的开启。",
+          "description_fr": "Centre de la page 46. Prêtres et divinités font tourner un foret en bois pour allumer la flamme sacrée d'un nouveau cycle rituel.",
+          "description_es": "Centro de la página 46. Sacerdotes y deidades giran un taladro de madera para encender la llama sagrada de un nuevo ciclo ritual.",
+          "description_ko": "제46면 중앙. 사제와 신들이 나무 불씨 막대를 돌려 새로운 제사 주기의 시작을 알리는 성스러운 불꽃을 피웁니다.",
+          "kind": "ritual",
+          "x": 46.4,
+          "y": 69.9,
+          "rect": {
+            "w": 22.4,
+            "h": 28
+          },
+          "badgePos": {
+            "x": 85.5,
+            "y": 53.8
+          }
         }
       ]
     },

@@ -113,6 +113,7 @@ export default function SpotPlaceNamePopup({
   // 4. 描画 — モード別 UI（キーボード: Escape キャンセル / Enter 確定）
   return (
     <div
+      data-spot-place-popup="1"
       role="dialog"
       aria-label={mode === "master" ? "マスターからスポット選択" : "新規スポット名"}
       onPointerDown={(e) => e.stopPropagation()}

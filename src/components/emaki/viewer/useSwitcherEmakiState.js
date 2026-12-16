@@ -77,8 +77,13 @@ export function useSwitcherEmakiState({
   const hasQuizPanoramaTarget = Boolean(
     quizDef?.questions?.some((q) => q?.target)
   );
-  const usePanoramaSpots =
-    Array.isArray(data?.spots) || hasQuizPanoramaTarget;
+  const hasPanoramaDataSpots = Boolean(
+    (Array.isArray(data?.spots) && data.spots.length > 0) ||
+      (Array.isArray(data?.emakis) &&
+        data.emakis.some((s) => Array.isArray(s?.spots) && s.spots.length > 0)) ||
+      hasQuizPanoramaTarget
+  );
+  const usePanoramaSpots = hasPanoramaDataSpots;
 
   const {
     chapter,

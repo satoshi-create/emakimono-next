@@ -18,6 +18,7 @@ import {
   clampRectWithinSlice,
   editLayerUsesStripLocalPercent,
   mapPanoramaCoordToStrip,
+  quizPlacementStripToPanorama,
   resolveImageSliceStripBounds,
 } from "./spotEditGeometry";
 import { useTranslation } from "next-i18next";
@@ -85,8 +86,11 @@ export default function SpotEditOverlay({
   const resolveQuizFrameLayout = (spot) => {
     let currentX = dragOverrides[spot.id]?.x ?? spot.x;
     let currentY = dragOverrides[spot.id]?.y ?? spot.y;
+    const rawRect = dragOverrides[spot.id]?.rect ?? spot.rect;
     let currentRect =
-      dragOverrides[spot.id]?.rect ?? spot.rect ?? DEFAULT_SLICE_EDIT_RECT;
+      rawRect && Number.isFinite(Number(rawRect.w)) && Number.isFinite(Number(rawRect.h))
+        ? rawRect
+        : fallbackRect;
     if (editModeType === "quiz" && !isPanorama) {
       const clamped = clampRectWithinSlice(currentX, currentY, currentRect);
       currentX = clamped.x;
@@ -108,6 +112,11 @@ export default function SpotEditOverlay({
       ? resolveImageSliceStripBounds(emakis, sliceIndex, readingDirection)
       : null;
   const placementStripBounds = sliceStripBounds ?? stripBoundsForPointer ?? undefined;
+  const fallbackRect = isPanorama
+    ? (placementStripBounds?.spanPct
+        ? { w: Math.max(0.5, Math.round((22 / 100) * placementStripBounds.spanPct * 100) / 100), h: 28 }
+        : { w: 3, h: 28 })
+    : DEFAULT_SLICE_EDIT_RECT;
 
   const placedQuestionIds = new Set(
     (mergedSpots || []).filter((s) => s.quizQuestionId).map((s) => s.quizQuestionId),
@@ -128,7 +137,7 @@ export default function SpotEditOverlay({
   const handleQuizConfirm = ({ questionId, name }) => {
     if (!editSlug || !questionId) return;
     const pickerRect = isPanorama
-      ? { w: 6, h: 12 }
+      ? fallbackRect
       : (Number(imageSliceCount) || 0) > 1 ? DEFAULT_SLICE_EDIT_RECT : { w: 20, h: 10 };
     const inputIsStripLocalPercent = editLayerUsesStripLocalPercent(layerRef?.current, {
       isPanorama, stripBounds: placementStripBounds,
@@ -163,10 +172,19 @@ export default function SpotEditOverlay({
   const handleSpotConfirm = (item) => {
     const { id, name, nameen, description } = item;
     if (!editSlug || !name) return;
+    const inputIsStripLocalPercent = editLayerUsesStripLocalPercent(layerRef?.current, {
+      isPanorama, stripBounds: placementStripBounds,
+    });
+    const panoramaPlace = quizPlacementStripToPanorama(placeDraft.x, placeDraft.y, undefined, {
+      stripBounds: placementStripBounds,
+      isPanorama,
+      readingDirection,
+      inputIsStripLocalPercent,
+    });
     let resolvedSliceIndex = sliceIndex;
     let resolvedSliceImageName = sliceImageName;
     if (isPanorama && Array.isArray(emakis)) {
-      const resolved = resolvePanoramaCoordToSlice(emakis, placeDraft.x, placeDraft.y, readingDirection);
+      const resolved = resolvePanoramaCoordToSlice(emakis, panoramaPlace.x, panoramaPlace.y, readingDirection);
       if (resolved?.sliceIndex != null) {
         resolvedSliceIndex = resolved.sliceIndex;
         const slice = emakis[resolved.sliceIndex];
@@ -176,13 +194,33 @@ export default function SpotEditOverlay({
       }
     }
     if (!resolvedSliceImageName) return;
+    const newSpotId = id || `spot-${Date.now()}`;
     registerNewSpot(editSlug, {
-      spotId: id || `spot-${Date.now()}`,
+      spotId: newSpotId,
       ...(Number.isInteger(resolvedSliceIndex) ? { sliceIndex: resolvedSliceIndex } : {}),
       sliceImageName: resolvedSliceImageName, name, nameen,
       ...(description ? { description } : {}),
-      x: placeDraft.x, y: placeDraft.y, isPanorama, imageSliceCount,
+      x: panoramaPlace.x,
+      y: panoramaPlace.y,
+      panoramaX: panoramaPlace.x,
+      panoramaY: panoramaPlace.y,
+      isPanorama,
+      imageSliceCount,
     });
+    const savedRect = getPendingUpdatesForSlug(editSlug)?.get(newSpotId)?.rect;
+    if (isPanorama && placementStripBounds?.spanPct && savedRect) {
+      const displayed = mapPanoramaCoordToStrip(
+        { x: panoramaPlace.x, y: panoramaPlace.y, rect: savedRect },
+        placementStripBounds,
+        { includeRightEdge: true, skipPanoramaBoundsCheck: true },
+      );
+      if (displayed) {
+        setDragOverrides((prev) => ({
+          ...prev,
+          [newSpotId]: { x: displayed.x, y: displayed.y, rect: displayed.rect ?? savedRect },
+        }));
+      }
+    }
     setPlaceDraft(null);
     setPlaceModeEnabled(true);
   };
@@ -262,26 +300,36 @@ export default function SpotEditOverlay({
     const isActive = activeSpotId === spot.id || isResizing;
     const frameHandlers = makeRectFrameHandlers(spot);
     const resizeHandlers = makeResizeHandlers(spot, { currentX, currentY, currentRect });
+    const startFrameEdge = (e) => {
+      e.stopPropagation();
+      setActiveSpotId(spot.id);
+      frameHandlers.onPointerDown?.(e);
+    };
+    const edgeBase = {
+      position: "absolute", pointerEvents: "auto", cursor: "move", touchAction: "none", zIndex: 2,
+    };
+    const edgeHandlers = {
+      onPointerDown: startFrameEdge,
+      onPointerMove: frameHandlers.onPointerMove,
+      onPointerUp: frameHandlers.onPointerUp,
+      onPointerCancel: frameHandlers.onPointerCancel,
+      ...S_STOP,
+    };
     const qMeta = spot.quizQuestionId ? quizQuestionMetaById.get(String(spot.quizQuestionId)) : null;
     const shortTitle = qMeta?.title?.trim() || spot.name?.trim() || "";
     const badgeLabel = qMeta ? t("viewer.spotEditDev.quizFrameBadge", { n: qMeta.index }) : null;
     return (
       <div
         key={`spot-edit-rect-${spot.id}`}
-        data-spot-edit-rect="1" aria-hidden="true" role="button" tabIndex={-1}
+        data-spot-edit-rect="1" aria-hidden="true"
         style={{
           position: "absolute", left: `${currentX}%`, top: `${currentY}%`,
           width: `${currentRect.w}%`, height: `${currentRect.h}%`,
           transform: "translate(-50%, -50%)", boxSizing: "border-box",
-          pointerEvents: "auto", cursor: "move", touchAction: "none",
+          pointerEvents: "none",
           zIndex: isResizing ? 62 : isActive ? 52 : 40,
           opacity: isActive ? 1 : 0.45,
         }}
-        onPointerDown={(e) => { e.stopPropagation(); setActiveSpotId(spot.id); frameHandlers.onPointerDown?.(e); }}
-        onPointerMove={frameHandlers.onPointerMove}
-        onPointerUp={frameHandlers.onPointerUp}
-        onPointerCancel={frameHandlers.onPointerCancel}
-        {...S_STOP}
       >
         <svg width="100%" height="100%" style={S_FRAME_SVG}>
           {isActive ? <rect x="0" y="0" width="100%" height="100%" fill="rgba(225, 17, 17, 0.14)" stroke="none" /> : null}
@@ -291,6 +339,10 @@ export default function SpotEditOverlay({
             strokeDasharray={isActive ? undefined : "4 3"} vectorEffect="non-scaling-stroke"
           />
         </svg>
+        <div data-spot-edit-edge="top" style={{ ...edgeBase, left: 0, right: 0, top: -3, height: 6 }} {...edgeHandlers} />
+        <div data-spot-edit-edge="bottom" style={{ ...edgeBase, left: 0, right: 0, bottom: -3, height: 6 }} {...edgeHandlers} />
+        <div data-spot-edit-edge="left" style={{ ...edgeBase, top: 0, bottom: 0, left: -3, width: 6 }} {...edgeHandlers} />
+        <div data-spot-edit-edge="right" style={{ ...edgeBase, top: 0, bottom: 0, right: -3, width: 6 }} {...edgeHandlers} />
         {spot.quizQuestionId && (badgeLabel || shortTitle) && (
           <div
             style={{

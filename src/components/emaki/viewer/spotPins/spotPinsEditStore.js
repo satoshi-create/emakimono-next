@@ -174,21 +174,27 @@ export function clearPendingForSlug(slug) {
 
 export function registerNewSpot(
   slug,
-  { spotId, sliceIndex, sliceImageName, name, nameen, description = "", x = 50, y = 50, isPanorama = false, imageSliceCount },
+  { spotId, sliceIndex, sliceImageName, name, nameen, description = "", x = 50, y = 50, isPanorama = false, imageSliceCount, panoramaX, panoramaY },
 ) {
   const key = normalizeStoreSlug(slug);
   if (!key || !spotId || !sliceImageName) return;
   const sliceCount = Math.max(Number(imageSliceCount) || 1, 1);
+  const resolvedX = Number.isFinite(Number(panoramaX)) ? Number(panoramaX) : Number(x);
+  const resolvedY = Number.isFinite(Number(panoramaY)) ? Number(panoramaY) : Number(y);
   const initialRect =
     isPanorama === true || sliceCount > 1
-      ? { w: Math.max(1.5, Number(((100 / sliceCount) * 0.6).toFixed(2))), h: 10 }
-      : { w: 20, h: 10 };
+      ? { w: Math.min(8, Math.max(1.5, Number(((100 / sliceCount) * 0.25).toFixed(2)))), h: 18 }
+      : { w: 12, h: 18 };
   const entry = {
     spotId,
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
     sliceImageName, name, nameen,
     ...(description ? { description } : {}),
-    x, y, rect: initialRect, badgePos: null, isNew: true,
+    x: resolvedX,
+    y: resolvedY,
+    rect: initialRect,
+    badgePos: null,
+    isNew: true,
     ...(isPanorama ? { isPanorama: true } : {}),
   };
   let list = addedSpotsBySlug.get(key);
@@ -197,7 +203,12 @@ export function registerNewSpot(
     addedSpotsBySlug.set(key, list);
   }
   list.push(entry);
-  const { badgePos: _badgePos, ...pending } = entry;
+  const { badgePos: _badgePos, ...pendingEntry } = entry;
+  const pending = {
+    ...pendingEntry,
+    ...(Number.isFinite(panoramaX) ? { x: panoramaX } : null),
+    ...(Number.isFinite(panoramaY) ? { y: panoramaY } : null),
+  };
   mergePendingUpdate(key, spotId, pending);
 }
 
@@ -229,15 +240,15 @@ export function registerQuizTargetPlacement(
   }
   const hasStripBounds = hasValid(effectiveStripBounds);
   const round2 = (v) => Math.round((v ?? 0) * 100) / 100;
-  const panoramaCoords =
-    isPanorama === true || inputIsStripLocalPercent !== true
-      ? { x: round2(x), y: round2(y), rect: { w: round2(initialRect.w), h: round2(initialRect.h) } }
-      : quizPlacementStripToPanorama(x, y, initialRect, {
-          stripBounds: hasStripBounds ? effectiveStripBounds : undefined,
-          isPanorama: false,
-          readingDirection,
-          inputIsStripLocalPercent: Boolean(inputIsStripLocalPercent),
-        });
+  const shouldConvertFromStrip = inputIsStripLocalPercent === true && hasStripBounds;
+  const panoramaCoords = shouldConvertFromStrip
+    ? quizPlacementStripToPanorama(x, y, initialRect, {
+        stripBounds: effectiveStripBounds,
+        isPanorama: false,
+        readingDirection,
+        inputIsStripLocalPercent: true,
+      })
+    : { x: round2(x), y: round2(y), rect: { w: round2(initialRect.w), h: round2(initialRect.h) } };
   mergePendingUpdate(key, `quiz_target_${qid}`, {
     quizQuestionId: qid,
     clearTarget: false,
@@ -327,9 +338,7 @@ export function markSpotDeleted(slug, { spotId, sliceImageName, sliceIndex }) {
   if (!key || !spotId) return;
   const added = addedSpotsBySlug.get(key);
   if (added) {
-    const idx = added.findIndex(
-      (a) => a.spotId === spotId && a.sliceImageName === sliceImageName,
-    );
+    const idx = added.findIndex((a) => a.spotId === spotId);
     if (idx !== -1) {
       added.splice(idx, 1);
       const bySpot = pendingUpdatesBySlug.get(key);
@@ -346,6 +355,7 @@ export function markSpotDeleted(slug, { spotId, sliceImageName, sliceIndex }) {
     bySpot = new Map();
     pendingUpdatesBySlug.set(key, bySpot);
   }
+  bySpot.delete(spotId);
   const deleteKey = `${spotId}::delete::${sliceImageName || sliceIndex || ""}`;
   bySpot.set(deleteKey, {
     spotId,

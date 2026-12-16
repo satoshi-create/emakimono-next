@@ -362,11 +362,9 @@ export default function handler(req, res) {
     }
 
     if (p.deleted === true) {
-      const slice = resolveSliceForDelete(emakis, p);
-      if (slice && Array.isArray(slice.spots)) {
-        slice.spots = slice.spots.filter((s) => s && s.id !== p.spotId);
-        continue;
-      }
+      const existed = Boolean(findSpotInEmakis(emakis, p.spotId));
+      removeSpotFromEmakis(emakis, p.spotId);
+      if (existed) continue;
       return res.status(404).json({ error: "Spot not found", spotId: p.spotId });
     }
 

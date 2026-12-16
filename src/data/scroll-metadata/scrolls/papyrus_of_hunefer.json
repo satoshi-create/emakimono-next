@@ -85,7 +85,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01",
       "srcHeight": 1080,
-      "srcWidth": 2193
+      "srcWidth": 2193,
+      "spots": []
     },
     {
       "cat": "image",
@@ -94,7 +95,37 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02",
       "srcHeight": 1080,
-      "srcWidth": 2137
+      "srcWidth": 2137,
+      "spots": [
+        {
+          "id": "test1",
+          "name": "test1",
+          "nameen": "test1",
+          "description": "test1",
+          "x": 12.6,
+          "y": 50.7,
+          "rect": {
+            "w": 24.7,
+            "h": 96.9
+          },
+          "badgePos": {
+            "x": 6.4,
+            "y": 41.5
+          }
+        },
+        {
+          "id": "test2",
+          "name": "test2",
+          "nameen": "test2",
+          "description": "test2",
+          "x": 79.8,
+          "y": 17,
+          "rect": {
+            "w": 46.8,
+            "h": 23.5
+          }
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -121,7 +152,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02",
       "srcHeight": 1080,
-      "srcWidth": 1501
+      "srcWidth": 1501,
+      "spots": []
     },
     {
       "cat": "ekotoba",
@@ -139,7 +171,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01",
       "srcHeight": 1080,
-      "srcWidth": 1134
+      "srcWidth": 1134,
+      "spots": []
     },
     {
       "cat": "ekotoba",

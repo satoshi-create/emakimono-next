@@ -6,7 +6,13 @@ import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { isSpotGuideScroll } from "@/utils/isByobuScroll";
 import { buildPanoramaSpots } from "@/hooks/emaki/usePanoramaSpots";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
-import { resolvePanoramaCoordToSlice, scrollOffsetPercentFromCenterX } from "@/libs/viewer/emakiCameraEngine";
+import {
+  buildPanoramaLayout,
+  findSliceByEmakiIndex,
+  resolvePanoramaCoordToSlice,
+  round2,
+  scrollOffsetPercentFromCenterX,
+} from "@/libs/viewer/emakiCameraEngine";
 
 export { resolvePanoramaCoordToSlice };
 
@@ -106,12 +112,23 @@ export function resolveSpotDeepLink(emakisOrData, querySpot) {
   const topLevelSpots = isData ? emakisOrData.spots : null;
   if (!spotId || !Array.isArray(emakis)) return null;
   const rd = isData && emakisOrData.readingDirection === "ltr" ? "ltr" : "rtl";
+  const layout = buildPanoramaLayout(emakis, rd);
 
   for (let sliceIndex = 0; sliceIndex < emakis.length; sliceIndex += 1) {
     const slice = emakis[sliceIndex];
     if (slice?.cat !== "image" || !Array.isArray(slice.spots)) continue;
     const spot = slice.spots.find((s) => s?.id === spotId);
-    if (spot) return buildSpotLanding(emakis, sliceIndex, resolveSpotCenter(spot), rd);
+    if (spot) {
+      const center = resolveSpotCenter(spot);
+      // rectW は全巻パノラマ幅 % 契約へ統一（スライスローカル % から換算）
+      const sliceLayout = findSliceByEmakiIndex(layout, sliceIndex);
+      const sliceSpanPct = sliceLayout?.spanPct;
+      const rectW =
+        center.rectW != null && Number.isFinite(sliceSpanPct) && sliceSpanPct > 0
+          ? round2((center.rectW / 100) * sliceSpanPct)
+          : center.rectW;
+      return buildSpotLanding(emakis, sliceIndex, center, rd, { rectW });
+    }
   }
   if (!Array.isArray(topLevelSpots)) return null;
   const topSpot = topLevelSpots.find((s) => s?.id === spotId);
@@ -127,7 +144,9 @@ export function resolveSpotDeepLink(emakisOrData, querySpot) {
     }
   }
   if (Number.isInteger(topSpot.sliceIndex) && topSpot.isPanorama !== true && emakis[topSpot.sliceIndex]?.cat === "image") {
-    return buildSpotLanding(emakis, topSpot.sliceIndex, resolveSpotCenter(topSpot), rd);
+    const layoutSlice = findSliceByEmakiIndex(layout, topSpot.sliceIndex);
+    const targetSliceIndex = layoutSlice ? layoutSlice.emakiIndex : topSpot.sliceIndex;
+    return buildSpotLanding(emakis, targetSliceIndex, resolveSpotCenter(topSpot), rd);
   }
   const resolved = resolvePanoramaCoordToSlice(emakis, Number(topSpot.x), Number(topSpot.y), rd);
   if (!resolved) return null;

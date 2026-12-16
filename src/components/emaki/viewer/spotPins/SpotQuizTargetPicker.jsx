@@ -101,6 +101,7 @@ export default function SpotQuizTargetPicker({
   return (
     <div
       ref={shellRef}
+      data-spot-place-popup="1"
       role="dialog"
       aria-label={t("viewer.spotEditDev.quizPickerAria")}
       onPointerDown={(e) => e.stopPropagation()}

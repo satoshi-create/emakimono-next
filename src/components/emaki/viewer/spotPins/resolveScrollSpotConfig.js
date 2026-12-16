@@ -40,14 +40,18 @@ export function getGenericSpotKindClass(spot, styles) {
  *   getSpotKindClass: ((spot: any, styles?: Record<string, string>) => string) | undefined,
  * }}
  */
-export function resolveScrollSpotConfig(data) {
+export function resolveScrollSpotConfig(data, options = {}) {
   const titleen = String(data?.titleen || "");
   const isRakuchu = titleen.startsWith("rakuchu_rakugai");
   const hasPanelsPipeline =
     Array.isArray(data?.panels) && data.panels.length > 0;
-  const usePanoramaStrip = Boolean(
-    Array.isArray(data?.spots) || hasPanelsPipeline
-  );
+  const hasSliceSpots =
+    Array.isArray(data?.emakis) &&
+    data.emakis.some((s) => Array.isArray(s?.spots) && s.spots.length > 0);
+  const usePanoramaStrip =
+    typeof options.hasPanoramaSpots === "boolean"
+      ? options.hasPanoramaSpots
+      : Boolean(Array.isArray(data?.spots) || hasPanelsPipeline || hasSliceSpots);
 
   let masterSpots = [];
   if (isRakuchu) {

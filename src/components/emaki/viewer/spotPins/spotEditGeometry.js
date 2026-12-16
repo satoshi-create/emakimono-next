@@ -2,12 +2,10 @@ import {
   buildPanoramaLayout,
   getSliceStripBounds,
   panoramaPercentToStripLocalWithBounds,
-  panoramaPercentXToU,
-  panoramaUToPercentX,
   panoramaXInStripBounds,
   stripLayerPercentToPanoramaPercent,
   stripLocalPercentToPanoramaPercent,
-  viewportClientToPanoramaUV,
+  viewportClientToStripContentPx,
   round1,
   round2,
 } from "@/libs/viewer/emakiCameraEngine";
@@ -48,35 +46,32 @@ function parseStripTransform(transformStr) {
   };
 }
 
-/** 編集レイヤ上の client 座標 → 表示用 strip / スライス %（emakiCameraEngine 統一パイプライン） */
+/** 編集レイヤ上の client 座標 → 表示用 %（ズームストリップ上はストリップローカル %） */
 export function percentFromPointerInEditLayer({
-  clientX, clientY, layerEl, isPanorama = false, readingDirection = "rtl",
-  stripBounds, zoomScale = 1,
+  clientX, clientY, layerEl, zoomScale = 1,
 }) {
   if (!layerEl) return null;
   const stripEl = layerEl.closest('[data-zoom-strip="true"]');
-  const stageEl = stripEl?.parentElement;
-  if (isPanorama && stripEl && stageEl) {
-    const stageRect = stageEl.getBoundingClientRect();
-    const tf = parseStripTransform(stripEl.style?.transform || stripEl.style?.webkitTransform);
-    const scale = Number.isFinite(tf.scale) && tf.scale > 0 ? tf.scale : zoomScale || 1;
-    const stripWidthPx = stripEl.offsetWidth;
-    const stripHeightPx = stripEl.offsetHeight;
-    if (!(stripWidthPx > 0) || !(stripHeightPx > 0)) return null;
-    let uStripStart = 0;
-    let uStripEnd = 1;
-    if (stripBounds && Number.isFinite(stripBounds.leftPct) && Number.isFinite(stripBounds.spanPct)) {
-      uStripStart = panoramaPercentXToU(stripBounds.leftPct, readingDirection);
-      uStripEnd = panoramaPercentXToU(stripBounds.leftPct + stripBounds.spanPct, readingDirection);
+  if (stripEl) {
+    const stageEl = stripEl.parentElement;
+    if (stageEl) {
+      const stageRect = stageEl.getBoundingClientRect();
+      const tf = parseStripTransform(stripEl.style?.transform || stripEl.style?.webkitTransform);
+      const scale = Number.isFinite(tf.scale) && tf.scale > 0 ? tf.scale : zoomScale || 1;
+      const stripWidthPx = stripEl.offsetWidth;
+      const stripHeightPx = stripEl.offsetHeight;
+      if (stripWidthPx > 0 && stripHeightPx > 0) {
+        const content = viewportClientToStripContentPx({
+          clientX, clientY, stageLeft: stageRect.left, stageTop: stageRect.top,
+          stageWidth: stageRect.width, stageHeight: stageRect.height,
+          stripWidthPx, stripHeightPx, panX: tf.panX, panY: tf.panY, scale,
+        });
+        return {
+          x: clampPointerPercent((content.x / stripWidthPx) * 100),
+          y: clampPointerPercent((content.y / stripHeightPx) * 100),
+        };
+      }
     }
-    const uv = viewportClientToPanoramaUV({
-      clientX, clientY, stageLeft: stageRect.left, stageTop: stageRect.top,
-      stageWidth: stageRect.width, stageHeight: stageRect.height,
-      stripWidthPx, stripHeightPx, panX: tf.panX, panY: tf.panY, scale,
-      uStripStart, uStripEnd,
-    });
-    const panoX = panoramaUToPercentX(uv.u, readingDirection);
-    return { x: round1(panoX), y: clampPointerPercent(uv.v * 100), isFullPanoramaPercent: true };
   }
   const rect = layerEl.getBoundingClientRect();
   if (!rect.width || !rect.height) return null;
@@ -119,9 +114,14 @@ export function computeBottomRightResize({ currentX, currentY, currentW, current
   return { x: nextX, y: nextY, rect: { w: nextW, h: nextH } };
 }
 
-/** 編集レイヤのポインタ % がスライス内ローカルか（ズーム strip のみ true） */
-export function editLayerUsesStripLocalPercent(_layerEl, { isPanorama } = {}) {
-  return isPanorama !== true;
+/** 編集レイヤのポインタ % がズームストリップローカルか */
+export function editLayerUsesStripLocalPercent(layerEl, options = {}) {
+  if (layerEl && typeof layerEl.closest === "function") {
+    return Boolean(layerEl.closest('[data-zoom-strip="true"]'));
+  }
+  if (options.layerSpace === "strip") return true;
+  if (options.layerSpace === "panorama") return false;
+  return options.isPanorama !== true;
 }
 
 function panoramaCoordsPassthrough(px, py, rectObj) {
@@ -240,11 +240,26 @@ export function buildSpotCommitPayload({
   const isPanoramaTarget = isPanoramaSpot(spot, isPanoramaView);
   const meta = commonSpotMeta(spot, isPanoramaTarget);
   const saveBadgePos = badgePosSnapshot;
+  const boundsForStore = commitStripBounds ?? spot?.stripBounds ?? undefined;
+  const unmapStripLocal =
+    isPanoramaTarget &&
+    inputIsStripLocalPercent === true &&
+    boundsForStore &&
+    Number.isFinite(boundsForStore.spanPct) &&
+    Number.isFinite(boundsForStore.leftPct);
+  const includeBadge =
+    Boolean(saveBadgePos) && !(badgeCommit === "manual" && !manualBadgePos);
+  const displayBadgePos = includeBadge
+    ? { x: saveBadgePos.x, y: saveBadgePos.y }
+    : undefined;
 
   const attachBadge = (patch, resolvedShiftX = 0) => {
-    if (!saveBadgePos) return patch;
-    if (badgeCommit === "manual" && !manualBadgePos) return patch;
+    if (!includeBadge) return patch;
     if (isPanoramaTarget) {
+      if (unmapStripLocal) {
+        const badge = stripLocalPercentToPanoramaPercent(saveBadgePos.x, boundsForStore);
+        return { ...patch, badgePos: { x: badge.x, y: saveBadgePos.y } };
+      }
       return { ...patch, badgePos: { x: saveBadgePos.x, y: saveBadgePos.y } };
     }
     return {
@@ -267,14 +282,20 @@ export function buildSpotCommitPayload({
   let patch;
   let shiftX = 0;
   if (isPanoramaTarget) {
-    const boundsForStore = commitStripBounds ?? spot?.stripBounds ?? undefined;
-    patch = {
-      ...panoramaStorePatch(px, py, saveRect, {
-        ...spot,
-        ...(boundsForStore ? { stripBounds: boundsForStore } : {}),
-      }, { isPanoramaView, inputIsStripLocalPercent }),
-      ...meta,
-    };
+    if (unmapStripLocal) {
+      patch = {
+        ...quizPlacementStripToPanorama(px, py, saveRect, {
+          stripBounds: boundsForStore,
+          inputIsStripLocalPercent: true,
+        }),
+        ...meta,
+      };
+    } else {
+      patch = {
+        ...panoramaCoordsPassthrough(px, py, saveRect),
+        ...meta,
+      };
+    }
   } else {
     const resolved = resolveCrossSliceTarget(px, Number.isInteger(spot.sliceIndex) ? spot.sliceIndex : sliceIndex);
     shiftX = resolved.shiftX;
@@ -284,9 +305,13 @@ export function buildSpotCommitPayload({
     };
   }
   patch = attachBadge(patch, shiftX);
-  const dragOverride =
-    isPanoramaTarget && !inputIsStripLocalPercent
-      ? { x: round2(px), y: round2(py), rect: { w: round2(saveRect.w), h: round2(saveRect.h) }, ...(patch.badgePos ? { badgePos: patch.badgePos } : {}) }
-      : dragOverrideFromPatch(isPanoramaTarget, px, py, saveRect, patch);
+  const dragOverride = isPanoramaTarget
+    ? {
+        x: round2(px),
+        y: round2(py),
+        ...(saveRect ? { rect: { w: round2(saveRect.w), h: round2(saveRect.h) } } : {}),
+        ...(displayBadgePos ? { badgePos: displayBadgePos } : {}),
+      }
+    : dragOverrideFromPatch(isPanoramaTarget, px, py, saveRect, patch);
   return { patch, dragOverride };
 }

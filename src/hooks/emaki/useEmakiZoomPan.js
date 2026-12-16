@@ -21,30 +21,24 @@ import {
   computePanForScaleAtClientPoint,
   panDeltaToCenterClientFocus,
 } from "@/libs/viewer/emakiCameraEngine";
+import useZoomAutoplay from "@/hooks/emaki/useZoomAutoplay";
+import useZoomTouchGestures from "@/hooks/emaki/useZoomTouchGestures";
+import useZoomRasterRefresh from "@/hooks/emaki/useZoomRasterRefresh";
+import useZoomWheelZoom from "@/hooks/emaki/useZoomWheelZoom";
+import useZoomPointerHandlers from "@/hooks/emaki/useZoomPointerHandlers";
 
 const DEFAULT_SCALE = 2;
 // ズーム上限。屏風は 800%、細密画（洛中洛外図等）は 1200〜1600% まで拡張可能。
 const MAX_SCALE = 6;
 const HARD_MAX_SCALE = 16; // maxScale prop の安全上限（細密画向けに 1600% まで許容）
 const ZOOM_STEP = 0.2;
-const WHEEL_ZOOM_RATE = 0.002;
 const FALLBACK_MIN_SCALE = 1; // 等倍（これ以下は通常スクロールへ復帰）
 // ピンチイン / ホイール縮小が等倍まで戻ったときの復帰判定閾値
 const MIN_SCALE_EPSILON = 0.001;
-// ジェスチャ中に一度でもこの値以上まで拡大した場合のみ「ピンチイン復帰」を有効にする
-// （等倍で始まるピンチアウト開始直後に誤って即復帰しないためのガード）
-const PINCH_PEAK_EPSILON = 0.05;
-const PROGRAMMATIC_TRANSITION_MS = 550;
-// ズーム中 自動パン再生の基準速度（等倍時 px/秒）。倍率で除算して体感速度を一定に保つ
-const ZOOM_AUTOPLAY_BASE_SPEED = 42;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const isFiniteNumber = (value) =>
   typeof value === "number" && Number.isFinite(value);
-// コメンタリーバー内ジェスチャはパン／ズームの対象外（React stopPropagation は
-// ルート委譲のため entry-container のネイティブリスナーを止められない）
-const isCommentaryBarTarget = (target) =>
-  Boolean(target?.closest?.("[data-commentary-bar]"));
 
 export default function useEmakiZoomPan({
   onOpen,
@@ -100,7 +94,6 @@ export default function useEmakiZoomPan({
   const [scale, setScale] = useState(DEFAULT_SCALE);
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
-  const [isAnimatingTransition, setIsAnimatingTransition] = useState(false);
 
   const zoomRef = useRef(null); // .layer（wheel ネイティブ登録・イベント委譲先）
   const stageRef = useRef(null); // .stage（可視ビューポート実寸）
@@ -218,197 +211,31 @@ export default function useEmakiZoomPan({
   );
 
   // --- ズーム中 自動パン再生 -----------------------------------------------
-  // SNSショート風の「流し見」用に、可動域の終端まで横方向へ滑らかにパンする。
-  // 速度は現在倍率で除算し、拡大しても体感速度が一定になるよう補正する。
-  const [isZoomPlaying, setIsZoomPlaying] = useState(false);
-  const isZoomPlayingRef = useRef(false);
-  const zoomPlayRafRef = useRef(0);
-  const zoomPlayLastTsRef = useRef(0);
+  // SNSショート風の「流し見」用の自動パン再生は useZoomAutoplay へ分離。
+  const {
+    isAutoPlaying: isZoomPlaying,
+    toggleAutoPlay: toggleZoomPlay,
+    stopAutoPlay: stopZoomPlay,
+  } = useZoomAutoplay({
+    isZoomedRef,
+    isLtrRef,
+    scaleRef,
+    panRef,
+    clampPan,
+    setPanX,
+    setPanY,
+  });
 
-  const stopZoomPlay = useCallback(() => {
-    isZoomPlayingRef.current = false;
-    setIsZoomPlaying(false);
-    zoomPlayLastTsRef.current = 0;
-    if (zoomPlayRafRef.current) {
-      cancelAnimationFrame(zoomPlayRafRef.current);
-      zoomPlayRafRef.current = 0;
-    }
-  }, []);
-
-  const startZoomPlay = useCallback(() => {
-    if (isZoomPlayingRef.current || !isZoomedRef.current) return;
-    isZoomPlayingRef.current = true;
-    setIsZoomPlaying(true);
-    zoomPlayLastTsRef.current = 0;
-
-    const loop = (ts) => {
-      if (!isZoomPlayingRef.current) return;
-      const last = zoomPlayLastTsRef.current || ts;
-      zoomPlayLastTsRef.current = ts;
-      // タブ復帰などで dt が跳ねても 1 フレーム相当に丸める
-      const dt = Math.min(Math.max(ts - last, 0), 64) / 1000;
-      const currentScale =
-        isFiniteNumber(scaleRef.current) && scaleRef.current > 0
-          ? scaleRef.current
-          : 1;
-      // LTR: 左方向（panX 減少） / RTL: 右方向（panX 増加）
-      const dir = isLtrRef.current ? -1 : 1;
-      const targetX =
-        panRef.current.x +
-        dir * (ZOOM_AUTOPLAY_BASE_SPEED / currentScale) * dt;
-      const [x, y] = clampPan(targetX, panRef.current.y, scaleRef.current);
-      panRef.current = { x, y };
-      setPanX(x);
-      setPanY(y);
-      // 可動域の終端に到達（要求値と実値がズレた）ら自動停止
-      if (Math.abs(x - targetX) > 0.5) {
-        stopZoomPlay();
-        return;
-      }
-      zoomPlayRafRef.current = requestAnimationFrame(loop);
-    };
-
-    zoomPlayRafRef.current = requestAnimationFrame(loop);
-  }, [clampPan, stopZoomPlay]);
-
-  const toggleZoomPlay = useCallback(() => {
-    if (isZoomPlayingRef.current) {
-      stopZoomPlay();
-      return;
-    }
-    startZoomPlay();
-  }, [startZoomPlay, stopZoomPlay]);
-
-  // --- Android Chrome ラスタ固着対策 -------------------------------------------
-  // 拡大時にコンポジタが等倍テクスチャを保持したまま GPU で引き伸ばす現象
-  // （ラスタ固着）への対策。操作セッション中だけ will-change: transform を strip へ
-  // 付与して合成レイヤーを作り直させ、確定時にサブピクセルの transform 変化を与えて
-  // 現在倍率での再ラスタライズを強制する。
-  // 常時付与は iOS WebKit の固着・GPU メモリ圧迫を招くため行わない。
-  const rasterActiveRef = useRef(false); // ピンチ / ドラッグ / ホイール継続中
-  const rasterStagingRafRef = useRef(0);
-  const rasterRestoreRafRef = useRef(0);
-  const rasterPendingRef = useRef(null); // { base, nudged } 一時的なサブピクセル変化
-  const wheelSettleTimerRef = useRef(0);
-  const transitionTimerRef = useRef(0);
-
-  const syncStripTransitionDom = useCallback((enabled) => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    if (enabled) {
-      strip.setAttribute("data-animate-transition", "true");
-    } else {
-      strip.removeAttribute("data-animate-transition");
-    }
-  }, []);
-
-  const endProgrammaticTransition = useCallback(() => {
-    if (transitionTimerRef.current) {
-      clearTimeout(transitionTimerRef.current);
-      transitionTimerRef.current = 0;
-    }
-    setIsAnimatingTransition(false);
-    syncStripTransitionDom(false);
-  }, [syncStripTransitionDom]);
-
-  const beginProgrammaticTransition = useCallback(() => {
-    setIsAnimatingTransition(true);
-    syncStripTransitionDom(true);
-    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-    transitionTimerRef.current = setTimeout(() => {
-      transitionTimerRef.current = 0;
-      setIsAnimatingTransition(false);
-      syncStripTransitionDom(false);
-    }, PROGRAMMATIC_TRANSITION_MS);
-  }, [syncStripTransitionDom]);
-
-  // 未実行のサブピクセル変化を即座に戻す（復元予約も破棄）
-  const flushRasterNudge = useCallback(() => {
-    const pending = rasterPendingRef.current;
-    const el = stripRef.current;
-    if (pending && el && el.style.transform === pending.nudged) {
-      el.style.transform = pending.base;
-    }
-    rasterPendingRef.current = null;
-    cancelAnimationFrame(rasterStagingRafRef.current);
-    rasterStagingRafRef.current = 0;
-    cancelAnimationFrame(rasterRestoreRafRef.current);
-  }, []);
-
-  // transform へ微小なスケール変化（+0.01%）を与える（肉眼では不可視・レイアウト影響なし）。
-  // 平行移動だけではコンポジタのテクスチャ解像度が再計算されないため、
-  // ラスタスケールの再計算を誘発する scale の変化を用いる。
-  // React の再レンダーで transform が更新済みの場合は触らない。
-  const applyRasterNudge = useCallback(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    const base = strip.style.transform;
-    if (!base) return;
-    const nudged = `${base} scale(1.0001)`;
-    strip.style.transform = nudged;
-    rasterPendingRef.current = { base, nudged };
-    rasterRestoreRafRef.current = requestAnimationFrame(() => {
-      const target = stripRef.current;
-      const pending = rasterPendingRef.current;
-      rasterPendingRef.current = null;
-      if (!target || !pending) return;
-      if (target.style.transform === pending.nudged) {
-        target.style.transform = pending.base;
-      }
-      // ジェスチャ継続中でなければ合成レイヤーを解放する
-      if (!rasterActiveRef.current) target.style.willChange = "";
-    });
-  }, []);
-
-  // 二重 rAF: React の再レンダー（transform 反映）後にサブピクセル変化を与え、
-  // コンポジタにキャッシュ破棄 → 現在倍率での再ラスタライズを行わせる。
-  const scheduleRasterRefresh = useCallback(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    el.style.willChange = "transform";
-    flushRasterNudge();
-    rasterStagingRafRef.current = requestAnimationFrame(() => {
-      rasterStagingRafRef.current = requestAnimationFrame(() => {
-        rasterStagingRafRef.current = 0;
-        applyRasterNudge();
-      });
-    });
-  }, [applyRasterNudge, flushRasterNudge]);
-
-  // ジェスチャ中の連続 commit では nudge 実行中をスキップして間引く
-  const requestRasterRefresh = useCallback(() => {
-    if (rasterStagingRafRef.current || rasterPendingRef.current) return;
-    scheduleRasterRefresh();
-  }, [scheduleRasterRefresh]);
-
-  // ジェスチャ開始: セッション中は will-change を維持して再ラスタライズを促す
-  const beginRasterSession = useCallback(() => {
-    rasterActiveRef.current = true;
-    const el = stripRef.current;
-    if (el) el.style.willChange = "transform";
-  }, []);
-
-  // ジェスチャ終了: 最終倍率で再ラスタライズしてから will-change を外す
-  const endRasterSession = useCallback(() => {
-    rasterActiveRef.current = false;
-    scheduleRasterRefresh();
-  }, [scheduleRasterRefresh]);
-
-  // アンマウント時: 予約中の再ラスタライズとホイール停止タイマーを破棄
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(rasterStagingRafRef.current);
-      cancelAnimationFrame(rasterRestoreRafRef.current);
-      cancelAnimationFrame(zoomPlayRafRef.current);
-      if (wheelSettleTimerRef.current) clearTimeout(wheelSettleTimerRef.current);
-      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-    },
-    []
-  );
-
-  useLayoutEffect(() => {
-    syncStripTransitionDom(isAnimatingTransition);
-  }, [isAnimatingTransition, isZoomed, syncStripTransitionDom]);
+  // --- Android Chrome ラスタ固着対策 / 遷移 DOM 同期 ---
+  const {
+    isAnimatingTransition,
+    endProgrammaticTransition,
+    beginProgrammaticTransition,
+    clearRasterSession,
+    requestRasterRefresh,
+    beginRasterSession,
+    endRasterSession,
+  } = useZoomRasterRefresh({ stripRef, isZoomed });
 
   // scale と pan を同時に確定へ反映する（NaN / 極端値・可動域を常に補正）
   const commitScale = useCallback(
@@ -531,11 +358,9 @@ export default function useEmakiZoomPan({
     // 等倍復帰: 指を離すまでピンチで再進入しない
     touchRef.current.exited = true;
     // ラスタセッションを終了し、未実行の再ラスタライズ予約を破棄する
-    rasterActiveRef.current = false;
-    flushRasterNudge();
-    if (stripRef.current) stripRef.current.style.willChange = "";
+    clearRasterSession();
     endProgrammaticTransition();
-  }, [endProgrammaticTransition, flushRasterNudge, stopZoomPlay]);
+  }, [clearRasterSession, endProgrammaticTransition, stopZoomPlay]);
 
   // focusX / focusY（clientX / clientY）を渡すと、その点を基準に拡大を開始する。
   // initialPanX: article の表示中心とオーバーレイ strip 中心が指す内容の差分（P1）。
@@ -664,387 +489,67 @@ export default function useEmakiZoomPan({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isZoomed, resetZoom]);
 
-  // ホイール / タッチ（SP・TB）: entry-container へ常時ネイティブ登録する。
-  // ZoomLayer は isZoomed のときだけ描画されるため、レイヤー単体では
-  // 「通常スクロール → ピンチ/ホイールでシームレスにズームへ」を拾えない。
-  //  - 2本指ピンチアウト（タッチ）: 触れた瞬間に等倍でズーム状態へ入る（モードレス移行）
-  //  - 2本指ピンチイン: 等倍まで縮小した時点で通常スクロール状態へ自動復帰
-  //  - Ctrl/⌘ + ホイール（トラックパッドのピンチ）: カーソル位置基準で拡大
-  //  - ズーム中のホイール: カーソル位置基準で拡大縮小
-  //  通常のホイール回転は横スクロール（article のハンドラ）へ委ねる。
-  useEffect(() => {
-    const el = containerRef?.current;
-    if (!el) return undefined;
+  // ホイール（Ctrl/⌘+ホイール / ズーム中のホイール）は useZoomWheelZoom へ分離。
+  useZoomWheelZoom({
+    containerRef,
+    isPausedRef,
+    zoomRef,
+    isZoomedRef,
+    scaleRef,
+    requestZoomRef,
+    cursorRef,
+    focusPointRef,
+    manualExitOnlyRef,
+    stopZoomPlay,
+    endProgrammaticTransition,
+    beginRasterSession,
+    endRasterSession,
+    getMinScale,
+    applyScaleAtPoint,
+    resetZoom,
+  });
 
-    const onWheel = (event) => {
-      if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
-      if (isPausedRef.current) return;
-      if (isCommentaryBarTarget(event.target)) return;
-      // ポラロイドモーダル等の外部ダイアログ内操作のみを除外（自前の ZoomLayer は除外しない）
-      const dialogEl = event.target.closest?.('[role="dialog"], [aria-modal="true"]');
-      if (dialogEl && !zoomRef.current?.contains(dialogEl) && !event.target.closest?.('[data-zoom-layer="true"]')) {
-        return;
-      }
+  // 1本指パン / 2本指ピンチのタッチジェスチャは useZoomTouchGestures へ分離。
+  useZoomTouchGestures({
+    containerRef,
+    touchRef,
+    isZoomedRef,
+    scaleRef,
+    panRef,
+    requestZoomRef,
+    cursorRef,
+    lastTapRef,
+    focusPointRef,
+    onDoubleTapRef,
+    manualExitOnlyRef,
+    stopZoomPlay,
+    endProgrammaticTransition,
+    beginRasterSession,
+    endRasterSession,
+    getMinScale,
+    maxScale,
+    clampPan,
+    applyScaleAtPoint,
+    resetZoom,
+    setPanX,
+    setPanY,
+  });
 
-      const zooming = isZoomedRef.current;
-      const isModifierZoom = Boolean(event.ctrlKey || event.metaKey);
-
-      // ピンチ相当（Ctrl/⌘+wheel）またはズーム中の操作は、deltaY の有無に関わらず先頭でブラウザズームを即時抑止
-      if (zooming || isModifierZoom) {
-        event.stopPropagation();
-        event.preventDefault();
-      } else {
-        return;
-      }
-
-      if (!event.deltaY) return;
-      // ユーザーの明示操作が入ったら自動パン再生は止める
-      stopZoomPlay();
-      // Firefox 等の deltaMode（1: line, 2: page）を px 相当へ正規化
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
-      const delta = event.deltaY * unit;
-      cursorRef.current = { x: event.clientX, y: event.clientY };
-      if (!zooming) {
-        // 等倍以下へ縮小する向きではズーム状態へ入らない
-        if (delta >= 0) return;
-        if (typeof requestZoomRef?.current === "function") {
-          requestZoomRef.current(
-            event.clientX,
-            event.clientY,
-            FALLBACK_MIN_SCALE
-          );
-        }
-      }
-      endProgrammaticTransition();
-      // ズーム操作セッション: ホイールが止まるまで will-change を維持する
-      beginRasterSession();
-      if (wheelSettleTimerRef.current) clearTimeout(wheelSettleTimerRef.current);
-      wheelSettleTimerRef.current = setTimeout(() => {
-        wheelSettleTimerRef.current = 0;
-        endRasterSession();
-      }, 160);
-      const next = scaleRef.current - delta * WHEEL_ZOOM_RATE;
-      focusPointRef.current = {
-        x: event.clientX,
-        y: event.clientY,
-        scale: next,
-      };
-      const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
-      // 縮小で下限付近に達したら通常スクロールへ復帰（スマホ縦は手動のみ）
-      if (
-        !manualExitOnlyRef.current &&
-        delta > 0 &&
-        applied <= getMinScale() + MIN_SCALE_EPSILON
-      ) {
-        resetZoom();
-      }
-    };
-
-    const onTouchStart = (event) => {
-      if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
-      if (isCommentaryBarTarget(event.target)) return;
-      if (event.target.closest?.("button, a, [role='button']")) return;
-      const touches = event.touches;
-      const t = touchRef.current;
-      // 指の操作開始で自動パン再生は止める
-      stopZoomPlay();
-      if (touches.length >= 2) {
-        endProgrammaticTransition();
-        const [a, b] = [touches[0], touches[1]];
-        const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
-        const cx = (a.clientX + b.clientX) / 2;
-        const cy = (a.clientY + b.clientY) / 2;
-        t.exited = false;
-        lastTapRef.current = { time: 0, x: 0, y: 0 };
-        // モードレス移行: 触れた瞬間に等倍でズーム状態へ入る
-        if (
-          !isZoomedRef.current &&
-          typeof requestZoomRef?.current === "function"
-        ) {
-          requestZoomRef.current(cx, cy, FALLBACK_MIN_SCALE);
-        }
-        t.mode = "pinch";
-        t.startDist = dist > 0 ? dist : 1;
-        t.startScale = scaleRef.current;
-        t.peakScale = scaleRef.current;
-        t.prevCenterX = cx;
-        t.prevCenterY = cy;
-        cursorRef.current = { x: cx, y: cy };
-        // ピンチ中は will-change を維持して再ラスタライズを促す
-        beginRasterSession();
-        event.preventDefault();
-        return;
-      }
-      if (touches.length === 1) {
-        const p = touches[0];
-        cursorRef.current = { x: p.clientX, y: p.clientY };
-        const now = Date.now();
-        const prev = lastTapRef.current;
-        const isDoubleTap =
-          now - prev.time < 320 &&
-          Math.abs(p.clientX - prev.x) < 24 &&
-          Math.abs(p.clientY - prev.y) < 24;
-        if (!isZoomedRef.current) {
-          // 通常スクロール中: ダブルタップは全画面切替（ズームは発火させない）
-          if (isDoubleTap) {
-            lastTapRef.current = { time: 0, x: 0, y: 0 };
-            // ブラウザ標準のダブルタップズーム（ページ拡大）を明示的に抑止
-            event.preventDefault();
-            if (typeof onDoubleTapRef.current === "function") {
-              onDoubleTapRef.current();
-            }
-            return;
-          }
-          lastTapRef.current = { time: now, x: p.clientX, y: p.clientY };
-          t.mode = null;
-          return; // 1本指スワイプはネイティブの横スクロールへ委ねる
-        }
-        // 拡大表示中のダブルタップ: 等倍時と同様に全画面表示をトグル（等倍復帰はピンチインのみ）
-        if (isDoubleTap) {
-          lastTapRef.current = { time: 0, x: 0, y: 0 };
-          t.mode = null;
-          event.preventDefault();
-          if (typeof onDoubleTapRef.current === "function") {
-            onDoubleTapRef.current();
-          }
-          return;
-        }
-        lastTapRef.current = { time: now, x: p.clientX, y: p.clientY };
-        t.mode = "pan";
-        t.lastX = p.clientX;
-        t.lastY = p.clientY;
-        endProgrammaticTransition();
-        // パンドラッグ中も will-change を維持して再ラスタライズを促す
-        beginRasterSession();
-        event.preventDefault();
-      }
-    };
-
-    const onTouchMove = (event) => {
-      if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
-      if (isCommentaryBarTarget(event.target)) {
-        // バー内起点の残留モードを破棄（パン継続を防ぐ）
-        if (touchRef.current.mode) touchRef.current.mode = null;
-        return;
-      }
-      const touches = event.touches;
-      const t = touchRef.current;
-      if (touches.length >= 2) {
-        const [a, b] = [touches[0], touches[1]];
-        const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
-        const cx = (a.clientX + b.clientX) / 2;
-        const cy = (a.clientY + b.clientY) / 2;
-        // 等倍まで縮小して通常スクロールへ復帰済み: 指を離すまで再進入しない
-        if (t.exited) {
-          event.preventDefault();
-          return;
-        }
-        if (!isZoomedRef.current) {
-          // 等倍へ戻した直後に再び広げた場合は再度ズーム状態へ入る（モードレス）
-          if (typeof requestZoomRef?.current !== "function") return;
-          requestZoomRef.current(cx, cy, FALLBACK_MIN_SCALE);
-        }
-        if (t.mode !== "pinch") {
-          // 2本目が後から触れた場合はこのフレームを基準にする
-          t.mode = "pinch";
-          t.startDist = dist > 0 ? dist : 1;
-          t.startScale = scaleRef.current;
-          t.peakScale = scaleRef.current;
-          t.prevCenterX = cx;
-          t.prevCenterY = cy;
-          event.preventDefault();
-          return;
-        }
-        const ratio = dist > 0 && t.startDist > 0 ? dist / t.startDist : 1;
-        const minScale = getMinScale();
-        const rawTarget = t.startScale * ratio;
-        if (rawTarget > t.peakScale) t.peakScale = rawTarget;
-        const target = clamp(rawTarget, minScale, maxScale);
-        // ピンチ中心を基準に拡大縮小し、指の移動分は平行移動として加算する
-        focusPointRef.current = {
-          x: t.prevCenterX,
-          y: t.prevCenterY,
-          scale: target,
-        };
-        const applied = applyScaleAtPoint(target, t.prevCenterX, t.prevCenterY);
-        // 一度拡大したうえで下限付近までピンチインしたら自動復帰（スマホ縦は手動のみ）
-        const exitFloor = getMinScale();
-        if (
-          !manualExitOnlyRef.current &&
-          t.peakScale > FALLBACK_MIN_SCALE + PINCH_PEAK_EPSILON &&
-          (rawTarget <= exitFloor + MIN_SCALE_EPSILON ||
-            applied <= exitFloor + MIN_SCALE_EPSILON)
-        ) {
-          resetZoom();
-          event.preventDefault();
-          return;
-        }
-        const [nextX, nextY] = clampPan(
-          panRef.current.x + (cx - t.prevCenterX),
-          panRef.current.y + (cy - t.prevCenterY),
-          scaleRef.current
-        );
-        panRef.current = { x: nextX, y: nextY };
-        setPanX(nextX);
-        setPanY(nextY);
-        t.prevCenterX = cx;
-        t.prevCenterY = cy;
-        cursorRef.current = { x: cx, y: cy };
-        event.preventDefault();
-        return;
-      }
-      if (touches.length === 1) {
-        const p = touches[0];
-        if (!isZoomedRef.current) return; // 通常スクロールはネイティブに委ねる
-        if (t.mode !== "pan") {
-          // ピンチ → 1本指へ移行: パン基準をリセット
-          t.mode = "pan";
-          t.lastX = p.clientX;
-          t.lastY = p.clientY;
-          return;
-        }
-        const dx = p.clientX - t.lastX;
-        const dy = p.clientY - t.lastY;
-        t.lastX = p.clientX;
-        t.lastY = p.clientY;
-        const [nextX, nextY] = clampPan(
-          panRef.current.x + dx,
-          panRef.current.y + dy,
-          scaleRef.current
-        );
-        panRef.current = { x: nextX, y: nextY };
-        setPanX(nextX);
-        setPanY(nextY);
-        cursorRef.current = { x: p.clientX, y: p.clientY };
-        event.preventDefault();
-      }
-    };
-
-    const onTouchEnd = (event) => {
-      const touches = event.touches;
-      const t = touchRef.current;
-      if (touches.length === 1) {
-        // ピンチ → 1本指パンへ移行
-        t.mode = "pan";
-        t.lastX = touches[0].clientX;
-        t.lastY = touches[0].clientY;
-        return;
-      }
-      if (touches.length === 0) {
-        t.mode = null;
-        t.startDist = 0;
-        t.exited = false;
-        // 操作確定: 最終倍率で再ラスタライズしてから will-change を外す
-        endRasterSession();
-      }
-    };
-
-    // iOS Safari はピンチを独自の gesture* イベントでも処理する。
-    // touch-action: pan-x pan-y が効く iOS13+ では原則不要だが、旧 iOS の保険として
-    // コンテナ内のネイティブピンチを明示的に抑止する（touch 側の処理は維持される）。
-    const onGesture = (event) => {
-      event.preventDefault();
-    };
-
-    el.addEventListener("wheel", onWheel, { passive: false });
-    el.addEventListener("gesturestart", onGesture, { passive: false });
-    el.addEventListener("gesturechange", onGesture, { passive: false });
-    el.addEventListener("touchstart", onTouchStart, { passive: false });
-    el.addEventListener("touchmove", onTouchMove, { passive: false });
-    el.addEventListener("touchend", onTouchEnd, { passive: false });
-    el.addEventListener("touchcancel", onTouchEnd, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("gesturestart", onGesture);
-      el.removeEventListener("gesturechange", onGesture);
-      el.removeEventListener("touchstart", onTouchStart);
-      el.removeEventListener("touchmove", onTouchMove);
-      el.removeEventListener("touchend", onTouchEnd);
-      el.removeEventListener("touchcancel", onTouchEnd);
-    };
-  }, [containerRef, applyScaleAtPoint, clampPan, endProgrammaticTransition, getMinScale, resetZoom, maxScale, beginRasterSession, endRasterSession, stopZoomPlay]);
-
-  const onPointerDown = useCallback(
-    (event) => {
-      if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
-      if (isCommentaryBarTarget(event.target)) return;
-      // コントロールUI（ボタン）上の押下時はドラッグを開始せず、通常のclickを通す
-      if (event.target.closest?.("button, a, [role='button']")) return;
-      // ドラッグ開始で自動パン再生は止める
-      stopZoomPlay();
-
-      // タッチはネイティブの onTouch*（パン/ピンチ）で処理するため pointer では扱わない
-      if (event.pointerType === "touch") return;
-
-      cursorRef.current = { x: event.clientX, y: event.clientY };
-      endProgrammaticTransition();
-
-      // 拡大表示中のダブルクリック: 横スクロール画像の表示へ戻す
-      const now = Date.now();
-      const prev = lastTapRef.current;
-      if (
-        now - prev.time < 320 &&
-        Math.abs(event.clientX - prev.x) < 8 &&
-        Math.abs(event.clientY - prev.y) < 8
-      ) {
-        lastTapRef.current = { time: 0, x: 0, y: 0 };
-        event.preventDefault();
-        event.stopPropagation();
-        resetZoom();
-        return;
-      }
-      lastTapRef.current = { time: now, x: event.clientX, y: event.clientY };
-
-      // ブラウザ標準の画像ドラッグ／テキスト選択によるパン中断を防止
-      event.preventDefault();
-      event.stopPropagation();
-      dragRef.current = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-      };
-      // ドラッグ中は will-change を維持して再ラスタライズを促す
-      beginRasterSession();
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-    },
-    [beginRasterSession, endProgrammaticTransition, resetZoom, stopZoomPlay]
-  );
-
-  const onPointerMove = useCallback(
-    (event) => {
-      if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
-      cursorRef.current = { x: event.clientX, y: event.clientY };
-      const drag = dragRef.current;
-      if (!drag || drag.pointerId !== event.pointerId) return;
-      event.stopPropagation();
-      const dx = event.clientX - drag.x;
-      const dy = event.clientY - drag.y;
-      drag.x = event.clientX;
-      drag.y = event.clientY;
-      const [nextX, nextY] = clampPan(
-        panRef.current.x + (isFiniteNumber(dx) ? dx : 0),
-        panRef.current.y + (isFiniteNumber(dy) ? dy : 0),
-        scaleRef.current
-      );
-      panRef.current = { x: nextX, y: nextY };
-      setPanX(nextX);
-      setPanY(nextY);
-    },
-    [clampPan]
-  );
-
-  const onPointerEnd = useCallback(
-    (event) => {
-      const drag = dragRef.current;
-      if (!drag || drag.pointerId !== event.pointerId) return;
-      event.stopPropagation();
-      dragRef.current = null;
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
-      // 操作確定: 最終倍率で再ラスタライズしてから will-change を外す
-      endRasterSession();
-    },
-    [endRasterSession]
-  );
+  const pointerHandlers = useZoomPointerHandlers({
+    dragRef,
+    cursorRef,
+    lastTapRef,
+    stopZoomPlay,
+    endProgrammaticTransition,
+    resetZoom,
+    beginRasterSession,
+    endRasterSession,
+    clampPan,
+    scaleRef,
+    panRef,
+    setPanX,
+    setPanY,
+  });
 
   return {
     isZoomed,
@@ -1064,11 +569,6 @@ export default function useEmakiZoomPan({
     applyPan,
     toggleZoomPlay,
     stopZoomPlay,
-    handlers: {
-      onPointerDown,
-      onPointerMove,
-      onPointerUp: onPointerEnd,
-      onPointerCancel: onPointerEnd,
-    },
+    handlers: pointerHandlers,
   };
 }
