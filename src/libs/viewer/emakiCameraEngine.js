@@ -339,6 +339,59 @@ export function panoramaUVToSlicePercent(layout, uv) {
   };
 }
 
+/** スライス中心 X%（0=左端, 100=右端）→ handleToId 用 offsetPercent（0=右端, 100=左端） */
+export function scrollOffsetPercentFromCenterX(centerX, readingDirection = "rtl") {
+  const cx = round1(clamp(Number(centerX) || 0, 0, 100));
+  return normalizeReadingDirection(readingDirection) === "ltr" ? cx : round1(100 - cx);
+}
+
+/**
+ * パノラマ % 座標 → 対象スライス（emakis index）内ローカル % + offsetPercent。
+ * クイズ・スポット双方の深リンク／保存変換が参照する単一 SSOT。
+ * @param {Array<object>} emakis
+ * @param {number} panoramaX パノラマ横位置 0..100
+ * @param {number} panoramaY パノラマ縦位置 0..100
+ * @param {ReadingDirection} [readingDirection]
+ * @param {{ w?: number, h?: number }} [rect] パノラマ幅比 % の矩形（任意）
+ */
+export function resolvePanoramaCoordToSlice(
+  emakis,
+  panoramaX,
+  panoramaY,
+  readingDirection = "rtl",
+  rect = null,
+) {
+  const list = Array.isArray(emakis) ? emakis : [];
+  if (!isFiniteNumber(panoramaX) || !isFiniteNumber(panoramaY)) return null;
+  const rd = normalizeReadingDirection(readingDirection);
+  const layout = buildPanoramaLayout(list, rd);
+  if (!layout.slices.length) return null;
+  const input = { x: clamp(panoramaX, 0, 100), y: panoramaY };
+  if (rect && (isFiniteNumber(rect.w) || isFiniteNumber(rect.h))) input.rect = rect;
+  const uv = panoramaPercentToUV(input, rd);
+  const split = panoramaUVToSlicePercent(layout, uv);
+  if (!split) return null;
+  const slice =
+    layout.slices.find((s) => s.emakiIndex === split.emakiIndex) ?? null;
+  const emaki = list[split.emakiIndex];
+  const navLinkId =
+    typeof emaki?.linkId === "number" ? emaki.linkId : split.emakiIndex;
+  return {
+    sliceIndex: split.emakiIndex,
+    emakisIndex: split.emakiIndex,
+    imageSliceIndex: split.imageSliceIndex,
+    linkId: `scene-${split.emakiIndex}`,
+    navLinkId,
+    centerX: split.localX,
+    centerY: split.localY,
+    localX: split.localX,
+    localY: split.localY,
+    offsetPercent: scrollOffsetPercentFromCenterX(split.localX, rd),
+    ...(split.rect ? { rect: split.rect } : {}),
+    ...(slice ? { leftPct: slice.leftPct, spanPct: slice.spanPct } : {}),
+  };
+}
+
 /** emaki index の stripBounds（leftPct / spanPct）をレイアウトから取得 */
 export function getSliceStripBounds(layout, emakiIndex) {
   const slice = findSliceByEmakiIndex(layout, emakiIndex);

@@ -3,73 +3,13 @@ import {
   resolveImageSliceStripBounds,
 } from "./spotEditGeometry";
 
-// =============================================================================
-// デバッグスイッチ（検証完了後は false にして一括停止）
-// =============================================================================
-const DEBUG_SPOT_EDIT_SAVE= false;
-const DEBUG_COORD_SYNC = false;
-
-function logDebug(tag, ...args) {
-  if (!DEBUG_SPOT_EDIT_SAVE) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
-function logCoordSync(tag, ...args) {
-  if (!DEBUG_COORD_SYNC) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
-const DEBUG_QUIZ_COORD = false;
-function logQuizCoordDebug(tag, ...args) {
-  if (!DEBUG_QUIZ_COORD) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
-function sampleScrollContainerMetrics() {
-  if (typeof document === "undefined") return null;
-  const el = document.querySelector(".scrollbar");
-  if (!el) return null;
-  const zoomLayer = el
-    .closest("[data-viewer-mode]")
-    ?.querySelector("[data-zoom-scale]");
-  return {
-    clientWidth: el.clientWidth,
-    scrollWidth: el.scrollWidth,
-    scrollLeft: el.scrollLeft,
-    zoom: zoomLayer ? Number(zoomLayer.getAttribute("data-zoom-scale")) : null,
-  };
-}
-
 /** 編集ストアキー用 — ハイフン/アンダースコア表記ゆれを吸収 */
-export function normalizeEditSlug(slug) {
-  return String(slug || "")
-    .trim()
-    .replace(/-/g, "_");
-}
+export const normalizeEditSlug = (slug) => String(slug || "").trim().replace(/-/g, "_");
+const normalizeStoreSlug = normalizeEditSlug;
 
-function normalizeStoreSlug(slug) {
-  return normalizeEditSlug(slug);
-}
-
-// =============================================================================
-// 1. モジュールスコープ共有ストア（slug 単位の編集差分・新規スポット・スライス配置）
-//    SpotPins 複数インスタンス間で pending / 配置モードを同期するため Map / Set で保持
-// =============================================================================
-
-/** @type {Map<string, Map<string, object>>} */
 const pendingUpdatesBySlug = new Map();
-
-/** 保存 API 成功後の最新 target（リロード前の Props 上書き用）。値 null は target 削除済み */
-/** @type {Map<string, Map<string, object|null>>} */
 const savedQuizTargetsBySlug = new Map();
-
-/** @type {Map<string, Array<{ spotId: string, sliceIndex?: number, sliceImageName: string, name: string, nameen: string, description?: string, x: number, y: number, rect: { w: number, h: number }, badgePos: object|null, isNew: true }>>} */
 const addedSpotsBySlug = new Map();
-
-/** @type {Map<string, Map<number, string[]>>} */
 const sliceSpotIdsBySlug = new Map();
 
 const pendingListeners = new Set();
@@ -77,88 +17,34 @@ const discardListeners = new Set();
 const saveSuccessListeners = new Set();
 const placeModeListeners = new Set();
 const editModeTypeListeners = new Set();
-
-let placeModeEnabled = false;
-/** @type {"spot" | "quiz"} */
-let editModeType = "spot";
-
-/** @type {{ x: number, y: number, layer: string, at: number } | null} */
-let lastPlaceClick = null;
 const placeClickListeners = new Set();
 
-/** 一括保存バーの単一ホスト（開発 editSpots / editQuiz 時に1コンポーネントのみ表示） */
+let placeModeEnabled = false;
+let editModeType = "spot";
+let lastPlaceClick = null;
 const editBarHostRef = { taken: false };
 
-// =============================================================================
-// 2. 内部通知（購読者へ再描画を促す）
-// =============================================================================
-
-const notifyPending = () => {
-  pendingListeners.forEach((fn) => {
-    fn();
-  });
+const notify = (listeners, ...args) => listeners.forEach((fn) => fn(...args));
+const notifyPending = () => notify(pendingListeners);
+const notifyPlaceMode = () => notify(placeModeListeners);
+const notifyEditModeType = () => notify(editModeTypeListeners);
+const subscribe = (listeners, listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 };
 
-const notifyPlaceMode = () => {
-  placeModeListeners.forEach((fn) => {
-    fn();
-  });
-};
-
-const notifyEditModeType = () => {
-  editModeTypeListeners.forEach((fn) => {
-    fn();
-  });
-};
-
-// =============================================================================
-// 3. 購読 API — React 側は useEffect で登録・解除する
-// =============================================================================
-
-/** pending 件数・内容の変更を購読 */
-export function subscribePendingUpdates(listener) {
-  pendingListeners.add(listener);
-  return () => pendingListeners.delete(listener);
-}
-
-/** 配置モード on/off を購読 */
-export function subscribePlaceMode(listener) {
-  placeModeListeners.add(listener);
-  return () => placeModeListeners.delete(listener);
-}
-
-/** 編集種別（spot | quiz）を購読 */
-export function subscribeEditModeType(listener) {
-  editModeTypeListeners.add(listener);
-  return () => editModeTypeListeners.delete(listener);
-}
-
-/** 破棄（discard）実行を購読 — 引数は slug */
-export function subscribeDiscard(listener) {
-  discardListeners.add(listener);
-  return () => discardListeners.delete(listener);
-}
-
-/** API 保存成功を購読 — (slug, spotIds[]) */
-export function subscribeSaveSuccess(listener) {
-  saveSuccessListeners.add(listener);
-  return () => saveSuccessListeners.delete(listener);
-}
-
-function notifySaveSuccess(slug, spotIds) {
-  saveSuccessListeners.forEach((fn) => {
-    fn(slug, spotIds);
-  });
-}
+export const subscribePendingUpdates = (listener) => subscribe(pendingListeners, listener);
+export const subscribePlaceMode = (listener) => subscribe(placeModeListeners, listener);
+export const subscribeEditModeType = (listener) => subscribe(editModeTypeListeners, listener);
+export const subscribeDiscard = (listener) => subscribe(discardListeners, listener);
+export const subscribeSaveSuccess = (listener) => subscribe(saveSuccessListeners, listener);
+export const subscribePlaceClick = (listener) => subscribe(placeClickListeners, listener);
 
 /** 保存成功時: dragOverrides 通知のあと pending をクリア */
 export function commitSaveSuccessForSlug(slug, spotIds) {
   const key = normalizeStoreSlug(slug);
   if (!key) return;
-  notifySaveSuccess(
-    key,
-    Array.isArray(spotIds) ? spotIds : [...(spotIds || [])],
-  );
+  notify(saveSuccessListeners, key, Array.isArray(spotIds) ? spotIds : [...(spotIds || [])]);
   clearPendingForSlug(key);
 }
 
@@ -210,51 +96,20 @@ export function registerSliceSpotIds(slug, sliceIndex, spotIds) {
   bySlice.set(sliceIndex, Array.isArray(spotIds) ? spotIds : []);
 }
 
-// =============================================================================
-// 5. 配置モード・編集バーホスト
-// =============================================================================
-
 export function setPlaceModeEnabled(next) {
   placeModeEnabled = Boolean(next);
   notifyPlaceMode();
 }
-
-export function getPlaceModeEnabled() {
-  return placeModeEnabled;
-}
-
-/** 編集セッション開始時 — 配置クリックを既定 ON（ピッカー中のみ一時停止） */
+export const getPlaceModeEnabled = () => placeModeEnabled;
 export function ensurePlaceModeOnEditEnter() {
-  if (!placeModeEnabled) {
-    setPlaceModeEnabled(true);
-  }
+  // ズーム中のパン移動・既存ピンドラッグを妨げないよう、初期状態は配置OFFを維持
 }
-
 export function reportPlaceClick({ x, y, layer }) {
-  lastPlaceClick = {
-    x,
-    y,
-    layer: String(layer || "unknown"),
-    at: Date.now(),
-  };
-  placeClickListeners.forEach((fn) => {
-    fn();
-  });
+  lastPlaceClick = { x, y, layer: String(layer || "unknown"), at: Date.now() };
+  notify(placeClickListeners);
 }
-
-export function getLastPlaceClick() {
-  return lastPlaceClick;
-}
-
-export function subscribePlaceClick(listener) {
-  placeClickListeners.add(listener);
-  return () => placeClickListeners.delete(listener);
-}
-
-export function getEditModeType() {
-  return editModeType;
-}
-
+export const getLastPlaceClick = () => lastPlaceClick;
+export const getEditModeType = () => editModeType;
 export function setEditModeType(next) {
   const v = next === "quiz" ? "quiz" : "spot";
   if (v === editModeType) return;
@@ -304,56 +159,10 @@ export function mergePendingUpdate(slug, spotId, patch) {
   }
   const prev = bySpot.get(spotId) || {};
   const merged = { spotId, ...prev, ...cleanPatch };
-  const preserveKeys = [
-    "isNew",
-    "sliceImageName",
-    "sliceIndex",
-    "name",
-    "nameen",
-    "description",
-  ];
-  preserveKeys.forEach((key) => {
-    if (!(key in cleanPatch) && key in prev) merged[key] = prev[key];
-  });
-  bySpot.set(spotId, merged);
-  logDebug("STORE:mergePending", {
-    slug,
-    spotId,
-    patch: cleanPatch,
-    after: merged,
-  });
-  const isQuizPending =
-    String(spotId).startsWith("quiz_target_") ||
-    typeof cleanPatch.quizQuestionId === "string";
-  if (isQuizPending) {
-    const qid =
-      cleanPatch.quizQuestionId ||
-      String(spotId).replace(/^quiz_target_/, "");
-    logQuizCoordDebug("QUIZ_COORD_SAVE", {
-      questionId: qid,
-      slug: key,
-      rawRect: cleanPatch.rect ?? prev.rect ?? null,
-      rawPointer:
-        Number.isFinite(cleanPatch.x) && Number.isFinite(cleanPatch.y)
-          ? { x: cleanPatch.x, y: cleanPatch.y }
-          : null,
-      normalizedOrSavedTarget: merged.clearTarget
-        ? { clearTarget: true }
-        : {
-            x: merged.x,
-            y: merged.y,
-            ...(merged.rect
-              ? { w: merged.rect.w, h: merged.rect.h }
-              : {}),
-            ...(Number.isFinite(merged.scale) ? { scale: merged.scale } : {}),
-            ...(Number.isInteger(merged.sliceIndex)
-              ? { sliceIndex: merged.sliceIndex }
-              : {}),
-          },
-      naturalOrScrollSize: sampleScrollContainerMetrics(),
-      source: "spotPinsEditStore.mergePendingUpdate",
-    });
+  for (const field of ["isNew", "sliceImageName", "sliceIndex", "name", "nameen", "description"]) {
+    if (!(field in cleanPatch) && field in prev) merged[field] = prev[field];
   }
+  bySpot.set(spotId, merged);
   notifyPending();
 }
 
@@ -365,44 +174,21 @@ export function clearPendingForSlug(slug) {
 
 export function registerNewSpot(
   slug,
-  {
-    spotId,
-    sliceIndex,
-    sliceImageName,
-    name,
-    nameen,
-    description = "",
-    x = 50,
-    y = 50,
-    isPanorama = false,
-    imageSliceCount,
-  },
+  { spotId, sliceIndex, sliceImageName, name, nameen, description = "", x = 50, y = 50, isPanorama = false, imageSliceCount },
 ) {
   const key = normalizeStoreSlug(slug);
   if (!key || !spotId || !sliceImageName) return;
   const sliceCount = Math.max(Number(imageSliceCount) || 1, 1);
   const initialRect =
     isPanorama === true || sliceCount > 1
-      ? {
-          w: Math.max(
-            1.5,
-            Number(((100 / sliceCount) * 0.6).toFixed(2)),
-          ),
-          h: 10,
-        }
+      ? { w: Math.max(1.5, Number(((100 / sliceCount) * 0.6).toFixed(2))), h: 10 }
       : { w: 20, h: 10 };
   const entry = {
     spotId,
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
-    sliceImageName,
-    name,
-    nameen,
+    sliceImageName, name, nameen,
     ...(description ? { description } : {}),
-    x,
-    y,
-    rect: initialRect,
-    badgePos: null,
-    isNew: true,
+    x, y, rect: initialRect, badgePos: null, isNew: true,
     ...(isPanorama ? { isPanorama: true } : {}),
   };
   let list = addedSpotsBySlug.get(key);
@@ -411,18 +197,8 @@ export function registerNewSpot(
     addedSpotsBySlug.set(key, list);
   }
   list.push(entry);
-  mergePendingUpdate(key, spotId, {
-    ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
-    sliceImageName,
-    name,
-    nameen,
-    ...(description ? { description } : {}),
-    x,
-    y,
-    rect: initialRect,
-    isNew: true,
-    ...(isPanorama ? { isPanorama: true } : {}),
-  });
+  const { badgePos: _badgePos, ...pending } = entry;
+  mergePendingUpdate(key, spotId, pending);
 }
 
 /** クイズ設問の target を未配置に戻す（保存時に JSON から target 削除） */
@@ -430,95 +206,39 @@ export function markQuizTargetCleared(slug, questionId) {
   const key = normalizeStoreSlug(slug);
   const qid = String(questionId || "").trim();
   if (!key || !qid) return;
-  const spotId = `quiz_target_${qid}`;
-  mergePendingUpdate(key, spotId, {
-    quizQuestionId: qid,
-    clearTarget: true,
-  });
+  mergePendingUpdate(key, `quiz_target_${qid}`, { quizQuestionId: qid, clearTarget: true });
 }
 
 export function registerQuizTargetPlacement(
   slug,
   {
-    questionId,
-    name,
-    x,
-    y,
-    sliceIndex,
-    sliceImageName,
-    isPanorama = false,
-    imageSliceCount,
-    rect,
-    scale = 4.6,
-    stripBounds,
-    readingDirection = "rtl",
-    emakis,
-    inputIsStripLocalPercent = false,
+    questionId, name, x, y, sliceIndex, sliceImageName, isPanorama = false,
+    imageSliceCount, rect, scale = 4.6, stripBounds, readingDirection = "rtl",
+    emakis, inputIsStripLocalPercent = false,
   },
 ) {
   const key = normalizeStoreSlug(slug);
   const qid = String(questionId || "").trim();
   if (!key || !qid || !Number.isFinite(x) || !Number.isFinite(y)) return;
   const sliceCount = Math.max(Number(imageSliceCount) || 1, 1);
-  const initialRect =
-    rect ??
-    (isPanorama === true || sliceCount > 1
-      ? { w: 6, h: 12 }
-      : { w: 20, h: 10 });
+  const initialRect = rect ?? (isPanorama === true || sliceCount > 1 ? { w: 6, h: 12 } : { w: 20, h: 10 });
   let effectiveStripBounds = stripBounds;
-  if (
-    isPanorama !== true &&
-    sliceCount > 1 &&
-    Number.isInteger(sliceIndex) &&
-    (!effectiveStripBounds?.spanPct ||
-      !Number.isFinite(effectiveStripBounds.leftPct))
-  ) {
-    const computed = resolveImageSliceStripBounds(
-      emakis,
-      sliceIndex,
-      readingDirection,
-    );
-    if (computed) effectiveStripBounds = computed;
+  const hasValid = (b) => Boolean(b?.spanPct && Number.isFinite(b.leftPct));
+  if (isPanorama !== true && sliceCount > 1 && Number.isInteger(sliceIndex) && !hasValid(effectiveStripBounds)) {
+    effectiveStripBounds = resolveImageSliceStripBounds(emakis, sliceIndex, readingDirection) || effectiveStripBounds;
   }
-  const hasStripBounds =
-    effectiveStripBounds?.spanPct &&
-    Number.isFinite(effectiveStripBounds.leftPct);
-  const coordsAreFullPanorama =
-    isPanorama === true || inputIsStripLocalPercent !== true;
-  const panoramaCoords = coordsAreFullPanorama
-    ? {
-        x: Math.round(x * 100) / 100,
-        y: Math.round(y * 100) / 100,
-        rect: {
-          w: Math.round((initialRect.w ?? 0) * 100) / 100,
-          h: Math.round((initialRect.h ?? 0) * 100) / 100,
-        },
-      }
-    : quizPlacementStripToPanorama(x, y, initialRect, {
-        stripBounds: hasStripBounds ? effectiveStripBounds : undefined,
-        isPanorama: isPanorama === true,
-        readingDirection,
-        inputIsStripLocalPercent: Boolean(inputIsStripLocalPercent),
-      });
-  logCoordSync("COORD_SAVE_CONVERT", {
-    questionId: qid,
-    sliceIndex,
-    readingDirection,
-    stripBounds: effectiveStripBounds
-      ? {
-          leftPct: effectiveStripBounds.leftPct,
-          spanPct: effectiveStripBounds.spanPct,
-        }
-      : null,
-    sliceLocal: { x, y, rect: initialRect },
-    panoramaTarget: {
-      x: panoramaCoords.x,
-      y: panoramaCoords.y,
-      rect: panoramaCoords.rect ?? initialRect,
-    },
-  });
-  const spotId = `quiz_target_${qid}`;
-  mergePendingUpdate(key, spotId, {
+  const hasStripBounds = hasValid(effectiveStripBounds);
+  const round2 = (v) => Math.round((v ?? 0) * 100) / 100;
+  const panoramaCoords =
+    isPanorama === true || inputIsStripLocalPercent !== true
+      ? { x: round2(x), y: round2(y), rect: { w: round2(initialRect.w), h: round2(initialRect.h) } }
+      : quizPlacementStripToPanorama(x, y, initialRect, {
+          stripBounds: hasStripBounds ? effectiveStripBounds : undefined,
+          isPanorama: false,
+          readingDirection,
+          inputIsStripLocalPercent: Boolean(inputIsStripLocalPercent),
+        });
+  mergePendingUpdate(key, `quiz_target_${qid}`, {
     quizQuestionId: qid,
     clearTarget: false,
     ...(name ? { name } : {}),
@@ -530,34 +250,7 @@ export function registerQuizTargetPlacement(
     ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
     ...(sliceImageName ? { sliceImageName } : {}),
     ...(isPanorama === true ? { isPanorama: true } : {}),
-    ...(hasStripBounds && inputIsStripLocalPercent === true
-      ? { stripBounds: effectiveStripBounds }
-      : {}),
-  });
-  logQuizCoordDebug("QUIZ_COORD_SAVE", {
-    questionId: qid,
-    slug: key,
-    rawRect: {
-      sliceLocal: { x, y, rect: initialRect },
-      stripBounds: hasStripBounds
-        ? {
-            leftPct: effectiveStripBounds.leftPct,
-            spanPct: effectiveStripBounds.spanPct,
-          }
-        : null,
-      inputIsStripLocalPercent,
-    },
-    normalizedOrSavedTarget: {
-      x: panoramaCoords.x,
-      y: panoramaCoords.y,
-      ...(panoramaCoords.rect
-        ? { w: panoramaCoords.rect.w, h: panoramaCoords.rect.h }
-        : {}),
-      scale,
-      ...(Number.isInteger(sliceIndex) ? { sliceIndex } : {}),
-    },
-    naturalOrScrollSize: sampleScrollContainerMetrics(),
-    source: "spotPinsEditStore.registerQuizTargetPlacement",
+    ...(hasStripBounds && inputIsStripLocalPercent === true ? { stripBounds: effectiveStripBounds } : {}),
   });
 }
 

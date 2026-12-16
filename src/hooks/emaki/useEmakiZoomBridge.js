@@ -510,8 +510,14 @@ export default function useEmakiZoomBridge({
         for (let i = from; i <= to; i += 1) {
           stripWidth += renderedSliceWidth(items[i]);
         }
-        const fromSlice = findSliceByEmakiIndex(layout, from);
-        const toSlice = findSliceByEmakiIndex(layout, to);
+        const mapToEmakiIdx = (itemIdx) => {
+          const it = items[itemIdx];
+          if (!it || !Array.isArray(data?.emakis)) return itemIdx;
+          const idx = data.emakis.findIndex((e) => e === it || (it.src && e?.src === it.src));
+          return idx >= 0 ? idx : itemIdx;
+        };
+        const fromSlice = findSliceByEmakiIndex(layout, mapToEmakiIdx(from));
+        const toSlice = findSliceByEmakiIndex(layout, mapToEmakiIdx(to));
         if (fromSlice && toSlice && stripWidth > 0) {
           const stripRange = {
             stripWidthPx: stripWidth,

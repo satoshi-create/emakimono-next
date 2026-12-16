@@ -195,9 +195,7 @@ export default function SpotEditLayer({
           inset: 0,
           overflow: "visible",
           zIndex: placeModeOn ? 58 : layerNeedsFront ? 57 : 55,
-          ...(placeModeOn
-            ? { pointerEvents: "auto", cursor: "crosshair" }
-            : { pointerEvents: "auto" }),
+          ...(placeModeOn ? { pointerEvents: "auto", cursor: "crosshair" } : { pointerEvents: "none" }),
         }}
         onPointerDown={
           placeModeOn && placeDraft == null
