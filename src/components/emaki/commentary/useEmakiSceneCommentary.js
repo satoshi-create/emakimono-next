@@ -188,25 +188,62 @@ export function useEmakiSceneCommentary({
               item.genji_chapter,
               panelsArg
             ),
-      desc: stripHtml(
-        getChapterFieldRaw(
-          titleen,
-          title,
-          item.chapter,
-          locale === "ja"
-            ? "desc"
-            : locale === "zh-Hans"
-              ? "desc_zh"
-              : isEn
-                ? "descen"
-                : `desc_${locale}`,
-          getLocalizedField(item, "desc", locale),
-          item.genji_chapter
-        ) ||
-        (locale !== "ja" && !isEn
-          ? getChapterFieldRaw(titleen, title, item.chapter, "descen", item.descen || item.desc, item.genji_chapter)
-          : "")
-      ),
+      desc: (() => {
+        const rawDesc =
+          getChapterFieldRaw(
+            titleen,
+            title,
+            item.chapter,
+            locale === "ja"
+              ? "desc"
+              : locale === "zh-Hans"
+                ? "desc_zh"
+                : isEn
+                  ? "descen"
+                  : `desc_${locale}`,
+            getLocalizedField(item, "desc", locale),
+            item.genji_chapter
+          ) ||
+          (locale !== "ja" && !isEn
+            ? getChapterFieldRaw(
+                titleen,
+                title,
+                item.chapter,
+                "descen",
+                item.descen || item.desc,
+                item.genji_chapter
+              )
+            : "") ||
+          getChapterFieldRaw(
+            titleen,
+            title,
+            item.chapter,
+            "descen",
+            item.descen || "",
+            item.genji_chapter
+          ) ||
+          item.desc ||
+          getChapterFieldRaw(
+            titleen,
+            title,
+            item.chapter,
+            locale === "ja"
+              ? "gendaibun"
+              : locale === "zh-Hans"
+                ? "gendaibun_zh"
+                : isEn
+                  ? "gendaibunen"
+                  : `gendaibun_${locale}`,
+            item.gendaibun || item.gendaibunen || item.modern || "",
+            item.genji_chapter
+          ) ||
+          item.gendaibun ||
+          item.modern ||
+          "";
+        return stripHtml(String(rawDesc || ""))
+          .replace(/\s+/g, " ")
+          .trim();
+      })(),
       thumb: chapterThumbMap.has(item.chapter)
         ? buildCloudflareImageUrl(chapterThumbMap.get(item.chapter), [], {
             purpose: "display",

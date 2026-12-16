@@ -590,12 +590,13 @@
 .sectionIndex {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 4px 6px 4px;
+  gap: 4px;
+  padding: 6px 8px 4px;
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
   max-height: min(300px, 44vh);
+  background: #fff;
 }
 
 .indexItem {
@@ -603,24 +604,27 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 6px 8px;
+  padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
   text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 .indexItem:hover {
-  border-color: var(--bar-border, rgba(0, 0, 0, 0.12));
+  background: rgba(15, 23, 42, 0.04);
+  border-color: transparent;
 }
 .indexItemActive {
-  border-color: var(--era-accent, #ff8c77);
+  border-left: 3px solid var(--era-accent, #ff8c77);
   background: var(--era-soft-bg, rgba(255, 140, 119, 0.12));
 }
 .indexMain {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 1 1 auto;
   min-width: 0;
   padding: 0;
@@ -632,25 +636,51 @@
   cursor: pointer;
 }
 
-.indexThumb {
+.indexThumbWrap {
+  position: relative;
   flex: 0 0 auto;
-  width: 40px;
-  height: 28px;
+  width: 88px;
+  height: 50px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bar-subtle-bg, #f0ece6);
+}
+
+.indexThumb {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: left center;
   border-radius: 0;
   background: var(--bar-subtle-bg, #f0ece6);
 }
 
+.indexChapterBadge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 .indexText {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
   flex: 1 1 auto;
 }
 .indexTitle {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--clr-text);
   white-space: nowrap;
   overflow: hidden;
@@ -658,10 +688,13 @@
 }
 .indexDesc {
   font-size: 0.72rem;
+  line-height: 1.4;
   color: var(--clr-text-muted);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
 }
 .indexCurrent {
   flex: 0 0 auto;
@@ -786,25 +819,42 @@
   flex: 1 1 auto;
   min-height: 0;
   max-height: none;
-  gap: 1px;
+  gap: 2px;
   padding: 4px 8px;
 }
 .bar[data-orientation="portrait"] .indexItem {
-  padding: 2px 8px;
+  padding: 4px 8px;
   gap: 6px;
-  border-radius: 0;
+  border-radius: 8px;
   min-height: 22px;
 }
 .bar[data-orientation="portrait"] .indexMain {
-  gap: 6px;
+  gap: 8px;
+}
+.bar[data-orientation="portrait"] .indexThumbWrap {
+  width: 64px;
+  height: 36px;
+  border-radius: 6px;
 }
 .bar[data-orientation="portrait"] .indexThumb {
-  width: 24px;
-  height: 16px;
+  width: 100%;
+  height: 100%;
   border-radius: 0;
 }
+.bar[data-orientation="portrait"] .indexChapterBadge {
+  bottom: 2px;
+  left: 2px;
+  font-size: 0.6rem;
+  padding: 0 4px;
+}
 .bar[data-orientation="portrait"] .indexDesc {
-  display: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  font-size: 0.68rem;
+  line-height: 1.35;
 }
 .bar[data-orientation="portrait"] .indexTitle {
   font-size: 0.76rem;
@@ -827,18 +877,27 @@
 .modalSectionIndex .indexItem {
   padding: 10px;
   gap: 12px;
-  border-radius: 0;
+  border-radius: 8px;
   border: 1px solid rgba(15, 23, 42, 0.1);
+  border-left: 3px solid transparent;
   background: #fff;
   align-items: flex-start;
+}
+.modalSectionIndex .indexItemActive {
+  border-left: 3px solid var(--era-accent, #ff8c77);
 }
 .modalSectionIndex .indexMain {
   align-items: flex-start;
   gap: 12px;
 }
+.modalSectionIndex .indexThumbWrap {
+  width: 120px;
+  height: 68px;
+  border-radius: 6px;
+}
 .modalSectionIndex .indexThumb {
-  width: 112px;
-  height: 64px;
+  width: 100%;
+  height: 100%;
   border-radius: 0;
   object-fit: cover;
   flex-shrink: 0;

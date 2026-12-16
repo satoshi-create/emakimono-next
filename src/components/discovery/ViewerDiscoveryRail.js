@@ -148,6 +148,24 @@ const ViewerDiscoveryRail = ({
 
   const [relatedBoards, setRelatedBoards] = useState([]);
   const [showAllDiscovery, setShowAllDiscovery] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return undefined;
+    }
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", sync);
+      return () => mq.removeEventListener("change", sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
+  }, []);
+
+  const isExpanded = isDesktop || showAllDiscovery;
 
   useEffect(() => {
     setShowAllDiscovery(false);
@@ -334,10 +352,10 @@ const ViewerDiscoveryRail = ({
                 </li>
               )}
               {initialSecondary.map((item) => renderCard(item, false))}
-              {showAllDiscovery &&
+              {isExpanded &&
                 hiddenSecondary.map((item) => renderCard(item, false))}
             </ul>
-            {hiddenSecondary.length > 0 && (
+            {!isDesktop && hiddenSecondary.length > 0 && (
               <button
                 type="button"
                 className={styles.expandMoreBtn}
@@ -346,7 +364,7 @@ const ViewerDiscoveryRail = ({
                   setShowAllDiscovery((prev) => !prev);
                 }}
               >
-                {showAllDiscovery
+                {isExpanded
                   ? t("discovery.railShowFewerCards")
                   : t("discovery.railShowAllCards", {
                       count: hiddenSecondary.length,

@@ -107,16 +107,21 @@ const CommentarySectionIndex = ({
                 className={styles.indexMain}
                 onClick={() => onNavigate(order)}
               >
-                {row.thumb ? (
-                  <img
-                    className={styles.indexThumb}
-                    src={row.thumb}
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className={styles.indexThumb} aria-hidden="true" />
-                )}
+                <span className={styles.indexThumbWrap}>
+                  {row.thumb ? (
+                    <img
+                      className={styles.indexThumb}
+                      src={row.thumb}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className={styles.indexThumb} aria-hidden="true" />
+                  )}
+                  <span className={styles.indexChapterBadge} aria-hidden="true">
+                    {String(order + 1).padStart(2, "0")}
+                  </span>
+                </span>
                 <span className={styles.indexText}>
                   <span className={styles.indexTitle}>{row.title}</span>
                   {row.desc ? (
