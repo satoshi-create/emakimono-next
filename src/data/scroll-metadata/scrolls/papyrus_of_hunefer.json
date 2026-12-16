@@ -85,7 +85,31 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__01",
       "srcHeight": 1080,
-      "srcWidth": 2193
+      "srcWidth": 2193,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-r2umst",
+          "name": "ラー・ホルアクティ／オシリス神（賛歌）",
+          "nameen": "Ra-Horakhty & Osiris (Hymn)",
+          "description": "第1段のヒエログリフ賛歌が捧げられる太陽神ラー・ホルアクティと冥界の王オシリス神。",
+          "kind": "character",
+          "x": 83.6,
+          "y": 61.8,
+          "rect": {
+            "w": 24.1,
+            "h": 67.4
+          },
+          "name_zh": "拉-哈拉胡提与欧西里斯神（赞歌）",
+          "name_fr": "Rê-Horakhty et Osiris (Hymne)",
+          "name_es": "Ra-Horajti y Osiris (Himno)",
+          "name_ko": "라-호라크티와 오시리스 신 (찬가)",
+          "descriptionen": "The solar deity Ra-Horakhty and Osiris, Lord of the Underworld, honored in the vertical columns of hieroglyphic hymns in Scene 1.",
+          "description_zh": "第一段竖排象形文字赞美诗所颂扬的太阳神拉-哈拉胡提与冥界之王欧西里斯神。",
+          "description_fr": "Le dieu solaire Rê-Horakhty et Osiris, seigneur de l'au-delà, honorés dans les colonnes d'hymnes hiéroglyphiques de la scène 1.",
+          "description_es": "El dios solar Ra-Horajti y Osiris, señor del inframundo, honrados en las columnas de himnos jeroglíficos de la escena 1.",
+          "description_ko": "제1단의 세로쓰기 상형문자 찬가가 바쳐지는 태양신 라-호라크티와 명계의 왕 오시리스 신."
+        }
+      ]
     },
     {
       "cat": "image",
@@ -94,7 +118,31 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_01__02",
       "srcHeight": 1080,
-      "srcWidth": 2137
+      "srcWidth": 2137,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-q4lelg",
+          "name": "フネフェル（礼拝）",
+          "nameen": "Hunefer in Adoration",
+          "description": "白い亜麻布の衣装をまとい、両手を掲げてオシリス神とラー・ホルアクティへ賛歌を捧げる王室書記フネフェル。",
+          "kind": "character",
+          "x": 17.9,
+          "y": 60.6,
+          "rect": {
+            "w": 23,
+            "h": 76.4
+          },
+          "name_zh": "胡内费尔（礼拜）",
+          "name_fr": "Hounefer en adoration",
+          "name_es": "Hunefer en adoración",
+          "name_ko": "후네페르 (예배)",
+          "descriptionen": "The royal scribe Hunefer, clad in fine white linen, raising both hands in adoration to offer hymns to Osiris and Ra-Horakhty.",
+          "description_zh": "身着白色亚麻长袍、举起双手虔诚礼拜并向欧西里斯神与拉-哈拉胡提献上赞歌的王室书记胡内费尔。",
+          "description_fr": "Le scribe royal Hounefer, vêtu de fin lin blanc, levant les deux mains en adoration pour adresser des hymnes à Osiris et Rê-Horakhty.",
+          "description_es": "El escriba real Hunefer, vestido de fino lino blanco, alzando ambas manos en adoración para ofrecer himnos a Osiris y Ra-Horajti.",
+          "description_ko": "흰 아마포 옷을 입고 두 손을 들어 오시리스 신과 라-호라크티에게 찬가를 바치는 왕실 서기 후네페르."
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -112,7 +160,35 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__01",
       "srcHeight": 1080,
-      "srcWidth": 2002
+      "srcWidth": 2002,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-57783y",
+          "name": "冥界の諸神（第17章ヴィネット）",
+          "nameen": "Underworld Deities (Chapter 17 Vignette)",
+          "description": "死者の書第17章の呪文の上部帯に並ぶ聖なる神々と再生の象徴図像。",
+          "kind": "character",
+          "x": 72.9,
+          "y": 15.8,
+          "rect": {
+            "w": 48.1,
+            "h": 25.2
+          },
+          "badgePos": {
+            "x": 39.9,
+            "y": 10.2
+          },
+          "name_zh": "冥界诸神（第17章插图）",
+          "name_fr": "Divinités de l'au-delà (Vignette du chapitre 17)",
+          "name_es": "Deidades del inframundo (Viñeta del capítulo 17)",
+          "name_ko": "명계의 신들 (제17장 비네트)",
+          "descriptionen": "Sacred deities and symbolic vignettes of rebirth aligned along the upper frieze above the spells of Chapter 17 of the Book of the Dead.",
+          "description_zh": "排列在《亡灵书》第17章咒语上方横带中的神圣诸神与再生象征图腾。",
+          "description_fr": "Divinités sacrées et vignettes symboliques de renaissance alignées dans la frise supérieure au-dessus des formules du chapitre 17 du Livre des Morts.",
+          "description_es": "Deidades sagradas y viñetas simbólicas de renacimiento alineadas en el friso superior sobre los conjuros del capítulo 17 del Libro de los Muertos.",
+          "description_ko": "사자의 서 제17장 주문의 상단 띠에 늘어선 성스러운 신들과 재생의 상징 도상."
+        }
+      ]
     },
     {
       "cat": "image",
@@ -121,7 +197,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_02__02",
       "srcHeight": 1080,
-      "srcWidth": 1501
+      "srcWidth": 1501,
+      "spots": []
     },
     {
       "cat": "ekotoba",
@@ -139,7 +216,75 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_03__01",
       "srcHeight": 1080,
-      "srcWidth": 1134
+      "srcWidth": 1134,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-2z2v90",
+          "name": "豹皮の祭司（口開けの儀式）",
+          "nameen": "Leopard-Skin Priests (Opening of the Mouth)",
+          "description": "豹の毛皮をまとい、儀式用具を用いてフネフェルのミイラの感覚を蘇らせる祭司たち。",
+          "kind": "ritual",
+          "x": 11.3,
+          "y": 47,
+          "rect": {
+            "w": 18.3,
+            "h": 52.4
+          },
+          "name_zh": "豹皮祭司（开口仪式）",
+          "name_fr": "Prêtres à peau de léopard (Ouverture de la Bouche)",
+          "name_es": "Sacerdotes con piel de leopardo (Apertura de la Boca)",
+          "name_ko": "표범 가죽 사제들 (입 열기 의식)",
+          "descriptionen": "Priests draped in leopard skins using sacred ritual implements to restore the senses of Hunefer's mummy for the afterlife.",
+          "description_zh": "身披豹皮、手持神圣仪式器具为胡内费尔木乃伊恢复来世感官的祭司们。",
+          "description_fr": "Prêtres vêtus de peaux de léopard utilisant des instruments rituels sacrés pour rendre ses sens à la momie de Hounefer dans l'au-delà.",
+          "description_es": "Sacerdotes cubiertos con pieles de leopardo que emplean instrumentos rituales sagrados para restaurar los sentidos de la momia de Hunefer en el más allá.",
+          "description_ko": "표범 가죽을 두르고 의식 도구를 사용하여 내세를 위해 후네페르 미라의 감각을 되살리는 사제들."
+        },
+        {
+          "id": "spot-mxpvfzyo-kx77gm",
+          "name": "フネフェルの妻ナシャと娘たち",
+          "nameen": "Hunefer's Wife Nasha and Daughters",
+          "description": "ミイラの傍らで涙を流して別れを惜しむフネフェルの妻と娘たち。",
+          "kind": "character",
+          "x": 53,
+          "y": 48.9,
+          "rect": {
+            "w": 33.3,
+            "h": 50.8
+          },
+          "name_zh": "胡内费尔的妻子纳莎与女儿们",
+          "name_fr": "Nasha, épouse de Hounefer, et ses filles",
+          "name_es": "Nasha, esposa de Hunefer, y sus hijas",
+          "name_ko": "후네페르의 아내 나샤와 딸들",
+          "descriptionen": "Hunefer's grieving wife Nasha and his daughters weeping beside his upright mummy in farewell.",
+          "description_zh": "在竖立的木乃伊旁痛哭流涕、依依惜别的胡内费尔妻子纳莎与女儿们。",
+          "description_fr": "Nasha, l'épouse éplorée de Hounefer, et ses filles pleurant en signe d'adieu auprès de sa momie dressée.",
+          "description_es": "Nasha, la afligida esposa de Hunefer, y sus hijas llorando en despedida junto a su momia erguida.",
+          "description_ko": "세워진 미라 곁에서 눈물을 흘리며 이별을 아쉬워하는 후네페르의 아내 나샤와 딸들."
+        },
+        {
+          "id": "spot-mxpvfzyo-ruz2qd",
+          "name": "フネフェルのミイラ",
+          "nameen": "Mummy of Hunefer",
+          "description": "墓の入り口に立てられ、来世で再び話し飲食できるよう「口開けの儀式」を受けるフネフェルのミイラ。",
+          "kind": "character",
+          "x": 68,
+          "y": 43.9,
+          "rect": {
+            "w": 31.6,
+            "h": 58.8
+          },
+          "name_zh": "胡内费尔的木乃伊",
+          "name_fr": "Momie de Hounefer",
+          "name_es": "Momia de Hunefer",
+          "name_ko": "후네페르의 미라",
+          "descriptionen": "Hunefer's upright mummy supported before the tomb entrance as it receives the Opening of the Mouth ritual to speak and partake of offerings in the afterlife.",
+          "description_zh": "竖立在陵墓入口前接受“开口仪式”的胡内费尔木乃伊，借此重获在来世说话与饮食的能力。",
+          "description_fr": "La momie dressée de Hounefer devant l'entrée de la tombe, recevant le rituel de l'Ouverture de la Bouche afin de parler et se nourrir dans l'au-delà.",
+          "description_es": "La momia erguida de Hunefer ante la entrada de la tumba, recibiendo el ritual de la Apertura de la Boca para poder hablar y alimentarse en el más allá.",
+          "description_ko": "무덤 입구 앞에 세워져 내세에서 다시 말하고 음식물을 섭취할 수 있도록 「입 열기 의식」을 받는 후네페르의 미라."
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -157,7 +302,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_04__01",
       "srcHeight": 1080,
-      "srcWidth": 2279
+      "srcWidth": 2279,
+      "spots": []
     },
     {
       "cat": "ekotoba",
@@ -175,7 +321,108 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_05__01",
       "srcHeight": 1080,
-      "srcWidth": 2854
+      "srcWidth": 2854,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-147rq4",
+          "name": "怪獣アメミット",
+          "nameen": "Ammit the Devourer",
+          "description": "天秤の傍らに座り、罪が重い死者の心臓を喰らうために待ち構える合成獣アメミット。",
+          "kind": "character",
+          "x": 34.1,
+          "y": 79.5,
+          "rect": {
+            "w": 12.6,
+            "h": 40.1
+          },
+          "badgePos": {
+            "x": 36.8,
+            "y": 61.2
+          },
+          "name_zh": "吞噬怪兽阿米特",
+          "name_fr": "Ammout la Dévoreuse",
+          "name_es": "Ammit la Devoradora",
+          "name_ko": "괴수 아밋",
+          "descriptionen": "The hybrid monster Ammit crouching beside the scales, waiting to devour the heart of the deceased if it weighs heavier than the feather of truth.",
+          "description_zh": "蹲伏在天平旁虎视眈眈的合成怪兽阿米特，准备吞噬罪孽深重、心脏重于真理之羽的亡灵之心。",
+          "description_fr": "Le monstre hybride Ammout tapi près de la balance, prêt à dévorer le cœur du défunt s'il pèse plus lourd que la plume de vérité.",
+          "description_es": "El monstruo híbrido Ammit agazapado junto a la balanza, esperando devorar el corazón del difunto si pesa más que la pluma de la verdad.",
+          "description_ko": "저울 곁에 웅크리고 앉아 진실의 깃털보다 무거운 죄인의 심장을 삼키려고 기다리는 합성 괴수 아밋."
+        },
+        {
+          "id": "spot-mxpvfzyo-hl1uyg",
+          "name": "オシリス神・イシス・ネフティス",
+          "nameen": "Osiris, Isis, and Nephthys",
+          "description": "祠堂の玉座に座し永生を授ける冥界の王オシリス神と、その背後に控える女神イシスおよびネフティス。",
+          "kind": "character",
+          "x": 87.1,
+          "y": 54.9,
+          "rect": {
+            "w": 18.5,
+            "h": 60.2
+          },
+          "name_zh": "欧西里斯神、伊西斯与奈芙蒂斯",
+          "name_fr": "Osiris, Isis et Nephtys",
+          "name_es": "Osiris, Isis y Neftis",
+          "name_ko": "오시리스 신·이시스·네프티스",
+          "descriptionen": "Osiris, Lord of the Underworld, enthroned within his shrine to grant eternal life, flanked behind by the protective goddesses Isis and Nephthys.",
+          "description_zh": "端坐在神龛王座上赐予永生的冥界之王欧西里斯神，以及伫立在其身后的守护女神伊西斯与奈芙蒂斯。",
+          "description_fr": "Osiris, seigneur de l'au-delà, trônant dans son sanctuaire pour accorder la vie éternelle, accompagné derrière lui des déesses Isis et Nephtys.",
+          "description_es": "Horus con cabeza de halcón tomando de la mano a Hunefer tras su justificación para conducirlo ante Osiris entronizado.",
+          "description_ko": "심판을 통과한 후네페르의 손을 잡고 왕좌의 오시리스 신 앞으로 인도하는 매 머리의 호루스 신."
+        },
+        {
+          "id": "spot-mxpvfzyo-gjqdbu",
+          "name": "アヌビス神（心臓の計量）",
+          "nameen": "Anubis (Weighing of the Heart)",
+          "description": "天秤の下に跪き、フネフェルの心臓とマアトの真実の羽根の釣り合いを確かめるジャッカル頭のアヌビス神。",
+          "kind": "ritual",
+          "x": 29.5,
+          "y": 68.7,
+          "rect": {
+            "w": 25.1,
+            "h": 55.2
+          },
+          "badgePos": {
+            "x": 20.9,
+            "y": 47.2
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-lhbrrz",
+          "name": "トト神（審判の記録）",
+          "nameen": "Thoth (Scribe of Judgment)",
+          "description": "計量の結果をパピルスに記録し、フネフェルの無罪を宣言するトキ頭の知恵の神トト。",
+          "kind": "character",
+          "x": 48,
+          "y": 67.8,
+          "rect": {
+            "w": 11.9,
+            "h": 56.6
+          },
+          "badgePos": {
+            "x": 48.7,
+            "y": 41.1
+          }
+        },
+        {
+          "id": "spot-mxpvfzyo-x7gl4m",
+          "name": "ホルス神とフネフェル（拝謁）",
+          "nameen": "Horus Leading Hunefer",
+          "description": "審判を通過したフネフェルの手を取り、玉座のオシリス神のもとへ導くハヤブサ頭のホルス神。",
+          "kind": "character",
+          "x": 59.3,
+          "y": 68.5,
+          "rect": {
+            "w": 15.9,
+            "h": 56.8
+          },
+          "badgePos": {
+            "x": 54,
+            "y": 48.9
+          }
+        }
+      ]
     },
     {
       "cat": "ekotoba",
@@ -193,7 +440,8 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__01",
       "srcHeight": 1080,
-      "srcWidth": 3005
+      "srcWidth": 3005,
+      "spots": []
     },
     {
       "cat": "image",
@@ -202,7 +450,31 @@
       "src": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02.webp",
       "name": "papyrus-of-hunefer__papyrus-of-hunefer_1_06__02",
       "srcHeight": 1080,
-      "srcWidth": 1780
+      "srcWidth": 1780,
+      "spots": [
+        {
+          "id": "spot-mxpvfzyo-rkgfkg",
+          "name": "声正しき者フネフェル（楽園到達）",
+          "nameen": "Hunefer 'True of Voice' in the Blessed Realm",
+          "description": "最後の審判を経て「声正しき者（マー・ケルウ）」となり、永遠の楽園（アアルの野）へ迎え入れられるフネフェル。",
+          "kind": "character",
+          "x": 23.3,
+          "y": 64.2,
+          "rect": {
+            "w": 18,
+            "h": 68
+          },
+          "name_zh": "“声音正义者”胡内费尔（抵达乐园）",
+          "name_fr": "Hounefer « Juste de Voix » au royaume des bienheureux",
+          "name_es": "Hunefer «Verdadero de Voz» en el reino de los bienaventurados",
+          "name_ko": "목소리가 올바른 자 후네페르 (낙원 도달)",
+          "descriptionen": "Vindicated as 'True of Voice' (Maa-Kheru) after passing the final judgment, Hunefer enters the eternal paradise of the Field of Reeds.",
+          "description_zh": "通过最终审判成为“声音正义者（玛阿·赫鲁）”后，步入永恒乐园（芦苇原）的胡内费尔。",
+          "description_fr": "Justifié comme « Juste de Voix » (Maâ-Khérou) après le jugement dernier, Hounefer est accueilli au paradis éternel des Champs d'Ialou.",
+          "description_es": "Justificado como «Verdadero de Voz» (Maa-Jeru) tras superar el juicio final, Hunefer entra en el paraíso eterno del Campo de Juncos.",
+          "description_ko": "최후의 심판을 거쳐 「목소리가 올바른 자(마아 케루)」가 되어 영원한 낙원(아아루의 들)으로 맞이되는 후네페르."
+        }
+      ]
     }
   ],
   "title_en": "Papyrus of Hunefer (Book of the Dead)",

@@ -99,14 +99,11 @@ const EmakiContainer = ({
   const stageTouchAction = "pan-x pan-y";
 
   const spotConfig = useMemo(
-    () => resolveScrollSpotConfig(data),
-    [data]
+    () => resolveScrollSpotConfig(data, {
+      hasPanoramaSpots: layoutState.hasPanoramaSpots,
+    }),
+    [data, layoutState.hasPanoramaSpots]
   );
-  const usePanoramaSpotLayer =
-    spotConfig.usePanoramaStrip ||
-    Boolean(
-      layoutState.panoramaSpots?.some((s) => s?.quizQuestionId != null)
-    );
 
   // 2. ビューアレイアウト描画
   return (
@@ -211,8 +208,7 @@ const EmakiContainer = ({
             })}
             {!layoutState.isZoomed &&
               layoutState.hasPanoramaSpots &&
-              !layoutState.isEditSpotsMode &&
-              (spotConfig.usePanoramaStrip || usePanoramaSpotLayer) && (
+              !layoutState.isEditSpotsMode && (
               <SpotPins
                 spots={layoutState.panoramaSpots}
                 linkId={layoutState.panoramaLinkId}
@@ -228,6 +224,7 @@ const EmakiContainer = ({
               <SpotEditLayer
                 spots={layoutState.panoramaSpots}
                 isPanorama
+                layerSpace="panorama"
                 linkId={layoutState.panoramaLinkId}
                 zoomScale={1}
                 data={data}

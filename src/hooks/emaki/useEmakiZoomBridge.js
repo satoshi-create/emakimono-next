@@ -162,6 +162,7 @@ export default function useEmakiZoomBridge({
   // ---------------------------------------------------------------------------
   const prevZoomPanRef = useRef({ x: panX, y: panY });
   const panSlideRef = useRef(null);
+  const programmaticJumpUntilRef = useRef(0);
   const lastZoomShortSwipeRef = useRef("");
   const isLtrScrollRef = useRef(isLtrScroll);
   isLtrScrollRef.current = isLtrScroll;
@@ -169,6 +170,7 @@ export default function useEmakiZoomBridge({
   useLayoutEffect(() => {
     if (!isZoomed) {
       panSlideRef.current = null;
+      programmaticJumpUntilRef.current = 0;
       lastZoomShortSwipeRef.current = "";
       prevZoomPanRef.current = { x: panX, y: panY };
       return;
@@ -176,6 +178,11 @@ export default function useEmakiZoomBridge({
     const prev = prevZoomPanRef.current;
     prevZoomPanRef.current = { x: panX, y: panY };
     if (panSlideRef.current) return;
+    if (programmaticJumpUntilRef.current && Date.now() < programmaticJumpUntilRef.current) {
+      // プログラム的ジャンプ直後はパン端到達と誤認して窓をスライドさせない
+      return;
+    }
+    programmaticJumpUntilRef.current = 0;
     const direction = Math.sign((panX || 0) - (prev.x || 0));
     if (!direction) return;
     const strip = stripRef?.current;
@@ -510,8 +517,34 @@ export default function useEmakiZoomBridge({
         for (let i = from; i <= to; i += 1) {
           stripWidth += renderedSliceWidth(items[i]);
         }
-        const fromSlice = findSliceByEmakiIndex(layout, from);
-        const toSlice = findSliceByEmakiIndex(layout, to);
+        const mapToEmakiIdx = (itemIdx) => {
+          const it = items[itemIdx];
+          if (!it || !Array.isArray(data?.emakis)) return itemIdx;
+          const idx = data.emakis.findIndex((e) => e === it || (it.src && e?.src === it.src));
+          return idx >= 0 ? idx : itemIdx;
+        };
+        let fromSlice = findSliceByEmakiIndex(layout, mapToEmakiIdx(from));
+        if (!fromSlice) {
+          // from が詞書（非画像スライス）の場合、範囲内の最初の画像スライスへフォールバック
+          for (let i = from; i <= to; i += 1) {
+            const candidate = findSliceByEmakiIndex(layout, mapToEmakiIdx(i));
+            if (candidate) {
+              fromSlice = candidate;
+              break;
+            }
+          }
+        }
+        let toSlice = findSliceByEmakiIndex(layout, mapToEmakiIdx(to));
+        if (!toSlice) {
+          // to が詞書（非画像スライス）の場合、範囲内の最後の画像スライスへフォールバック
+          for (let i = to; i >= from; i -= 1) {
+            const candidate = findSliceByEmakiIndex(layout, mapToEmakiIdx(i));
+            if (candidate) {
+              toSlice = candidate;
+              break;
+            }
+          }
+        }
         if (fromSlice && toSlice && stripWidth > 0) {
           const stripRange = {
             stripWidthPx: stripWidth,
@@ -569,6 +602,8 @@ export default function useEmakiZoomBridge({
         rectW: rw,
         rectH: rh,
       });
+      // ジャンプ直後のパン変化をユーザーのパン操作と誤認しないようガードする
+      programmaticJumpUntilRef.current = Date.now() + 600;
       openZoom(undefined, undefined, initialPanX, startScale, initialPanY);
     },
     [
@@ -592,6 +627,7 @@ export default function useEmakiZoomBridge({
   // ---------------------------------------------------------------------------
   const resetZoom = useCallback(() => {
     if (onZoomCloseTrack) onZoomCloseTrack();
+    programmaticJumpUntilRef.current = 0;
     setZoomCenterIndex(0);
     setZoomStageMetrics({ height: 0, width: 0 });
     originalResetZoom();

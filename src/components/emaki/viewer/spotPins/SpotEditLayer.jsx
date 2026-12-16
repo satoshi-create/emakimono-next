@@ -68,6 +68,8 @@ export default function SpotEditLayer({
   onSelectSpot: _onSelectSpot,
   selectedSpotId: _selectedSpotId,
   isPanorama = false,
+  layerSpace: layerSpaceProp,
+  stripBounds = null,
 }) {
   const { chapterToggle } = useContext(AppContext);
   const router = useRouter();
@@ -116,6 +118,7 @@ export default function SpotEditLayer({
 
   const effectiveSliceIndex = Number.isInteger(sliceIndex) ? sliceIndex : null;
   const editSlug = isEditMode ? resolveSlug() : "";
+  const resolvedLayerSpace = layerSpaceProp ?? (isPanorama ? "panorama" : "slice");
 
   const {
     mergedSpots,
@@ -131,7 +134,6 @@ export default function SpotEditLayer({
     layerNeedsFront: layerNeedsFrontFromEditor,
     percentFromPointer,
     handleLayerPointerDown,
-    handlePlaceSurfacePointerDown,
     getPinEditHandlers,
     activeSpotId,
     setActiveSpotId,
@@ -139,6 +141,8 @@ export default function SpotEditLayer({
   } = useSpotPinsEditor({
     isEditMode,
     isPanorama,
+    layerSpace: resolvedLayerSpace,
+    stripBounds,
     spots,
     sliceIndex,
     effectiveSliceIndex,
@@ -189,15 +193,14 @@ export default function SpotEditLayer({
         ref={layerRef}
         data-spot-edit-layer="1"
         data-spotpins-layer="1"
+        data-spot-place-surface={placeModeOn && placeDraft == null ? "1" : undefined}
         className={`${styles.layer}${chapterToggle ? "" : ` ${styles.hidden}`}`}
         style={{
           position: "absolute",
           inset: 0,
           overflow: "visible",
           zIndex: placeModeOn ? 58 : layerNeedsFront ? 57 : 55,
-          ...(placeModeOn
-            ? { pointerEvents: "auto", cursor: "crosshair" }
-            : { pointerEvents: "auto" }),
+          ...(placeModeOn ? { pointerEvents: "auto", cursor: "crosshair" } : { pointerEvents: "none" }),
         }}
         onPointerDown={
           placeModeOn && placeDraft == null
@@ -205,20 +208,6 @@ export default function SpotEditLayer({
             : undefined
         }
       >
-        {placeModeOn && placeDraft == null ? (
-          <div
-            aria-hidden
-            data-spot-place-surface="1"
-            style={{
-              position: "absolute",
-              inset: 0,
-              zIndex: 0,
-              cursor: "crosshair",
-              pointerEvents: "auto",
-            }}
-            onPointerDown={handlePlaceSurfacePointerDown}
-          />
-        ) : null}
         {mergedSpots.map((spot) => {
           if (spot.quizQuestionId) {
             return <div key={spot.id} style={{ display: "contents" }} />;
@@ -327,29 +316,29 @@ export default function SpotEditLayer({
                 }
               />
               <span className={styles.label}>{label}</span>
-              <span
-                role="button"
-                aria-label="削除"
+              <button
+                type="button"
+                data-spot-delete-btn="1"
+                aria-label="スポットを削除"
+                title="スポットを削除"
                 style={{
-                  marginLeft: 4,
-                  padding: "0 4px",
+                  marginLeft: 5,
+                  padding: "1px 5px",
                   fontSize: 12,
-                  lineHeight: 1,
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  color: "#fff",
+                  background: "#dc2626",
+                  border: "none",
+                  borderRadius: 3,
                   cursor: "pointer",
                   userSelect: "none",
                 }}
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                }}
-                onMouseDown={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                }}
+                onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => pinEditHandlers?.handleDeleteSpot(e, spot)}
               >
                 ×
-              </span>
+              </button>
             </div>
           );
           return (
@@ -379,6 +368,8 @@ export default function SpotEditLayer({
           setDragOverrides={setDragOverrides}
           layerRef={layerRef}
           stripBoundsForPointer={stripBoundsForPointer}
+          stripBounds={stripBounds}
+          layerSpace={resolvedLayerSpace}
           masterSpots={masterSpots}
           placedSpotIds={getPlacedSpotIdsForSlug(editSlug)}
           percentFromPointer={percentFromPointer}

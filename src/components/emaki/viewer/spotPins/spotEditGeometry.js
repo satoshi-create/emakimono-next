@@ -2,59 +2,33 @@ import {
   buildPanoramaLayout,
   getSliceStripBounds,
   panoramaPercentToStripLocalWithBounds,
-  panoramaPercentXToU,
-  panoramaUToPercentX,
   panoramaXInStripBounds,
   stripLayerPercentToPanoramaPercent,
   stripLocalPercentToPanoramaPercent,
-  viewportClientToPanoramaUV,
+  viewportClientToStripContentPx,
+  round1,
+  round2,
 } from "@/libs/viewer/emakiCameraEngine";
 
-const DEBUG_COORD_SYNC = false;
-function logCoordSync(tag, ...args) {
-  if (!DEBUG_COORD_SYNC) return;
-  const time = performance.now().toFixed(1);
-  console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
+export { round1, round2 };
 export const RECT_BADGE_GAP = 6;
-
-/** 非パノラマ・スライス内クイズ枠の既定サイズ（%） */
 export const DEFAULT_SLICE_EDIT_RECT = { w: 22, h: 28 };
 
-/**
- * 枠の中心 (x,y) と rect がスライス 0〜100% からはみ出さないようクランプ。
- */
+/** 枠の中心 (x,y) と rect がスライス 0〜100% からはみ出さないようクランプ。 */
 export function clampRectWithinSlice(x, y, rect) {
   const w = Number.isFinite(rect?.w) ? rect.w : DEFAULT_SLICE_EDIT_RECT.w;
   const h = Number.isFinite(rect?.h) ? rect.h : DEFAULT_SLICE_EDIT_RECT.h;
-  const halfW = w / 2;
-  const halfH = h / 2;
   let nw = Math.max(2, Math.min(w, 100));
   let nh = Math.max(1.5, Math.min(h, 100));
   let nx = Number.isFinite(x) ? x : 50;
   let ny = Number.isFinite(y) ? y : 50;
   const maxHalfW = Math.min(nx, 100 - nx);
   const maxHalfH = Math.min(ny, 100 - ny);
-  if (halfW > maxHalfW && maxHalfW > 0) {
-    nw = round1(maxHalfW * 2);
-  }
-  if (halfH > maxHalfH && maxHalfH > 0) {
-    nh = round1(maxHalfH * 2);
-  }
-  const hW = nw / 2;
-  const hH = nh / 2;
-  nx = round1(Math.max(hW, Math.min(100 - hW, nx)));
-  ny = round1(Math.max(hH, Math.min(100 - hH, ny)));
+  if (w / 2 > maxHalfW && maxHalfW > 0) nw = round1(maxHalfW * 2);
+  if (h / 2 > maxHalfH && maxHalfH > 0) nh = round1(maxHalfH * 2);
+  nx = round1(Math.max(nw / 2, Math.min(100 - nw / 2, nx)));
+  ny = round1(Math.max(nh / 2, Math.min(100 - nh / 2, ny)));
   return { x: nx, y: ny, rect: { w: round1(nw), h: round1(nh) } };
-}
-
-export function round1(v) {
-  return Math.round(v * 10) / 10;
-}
-
-export function round2(v) {
-  return Math.round(v * 100) / 100;
 }
 
 function clampPointerPercent(v) {
@@ -63,113 +37,48 @@ function clampPointerPercent(v) {
 
 function parseStripTransform(transformStr) {
   const raw = String(transformStr || "");
-  let panX = 0;
-  let panY = 0;
-  let scale = 1;
-  const tr = raw.match(
-    /translate\(\s*([-\d.]+)px(?:\s*,\s*([-\d.]+)px)?\s*\)/,
-  );
-  if (tr) {
-    panX = parseFloat(tr[1]) || 0;
-    panY = parseFloat(tr[2]) || 0;
-  }
+  const tr = raw.match(/translate\(\s*([-\d.]+)px(?:\s*,\s*([-\d.]+)px)?\s*\)/);
   const sc = raw.match(/scale\(\s*([-\d.]+)\s*\)/);
-  if (sc) scale = parseFloat(sc[1]) || 1;
-  return { panX, panY, scale };
-}
-
-/**
- * 編集レイヤ上の client 座標 → 表示用 strip / スライス %（emakiCameraEngine 統一パイプライン）。
- */
-export function percentFromPointerInEditLayer({
-  clientX,
-  clientY,
-  layerEl,
-  isPanorama = false,
-  readingDirection = "rtl",
-  stripBounds,
-  zoomScale = 1,
-}) {
-  if (!layerEl) return null;
-
-  const stripEl = layerEl.closest('[data-zoom-strip="true"]');
-  const stageEl = stripEl?.parentElement;
-
-  if (isPanorama && stripEl && stageEl) {
-    const stageRect = stageEl.getBoundingClientRect();
-    const tf = parseStripTransform(
-      stripEl.style?.transform || stripEl.style?.webkitTransform,
-    );
-    const scale =
-      Number.isFinite(tf.scale) && tf.scale > 0 ? tf.scale : zoomScale || 1;
-    const stripWidthPx = stripEl.offsetWidth;
-    const stripHeightPx = stripEl.offsetHeight;
-    if (!(stripWidthPx > 0) || !(stripHeightPx > 0)) return null;
-
-    let uStripStart = 0;
-    let uStripEnd = 1;
-    if (
-      stripBounds &&
-      Number.isFinite(stripBounds.leftPct) &&
-      Number.isFinite(stripBounds.spanPct)
-    ) {
-      uStripStart = panoramaPercentXToU(stripBounds.leftPct, readingDirection);
-      uStripEnd = panoramaPercentXToU(
-        stripBounds.leftPct + stripBounds.spanPct,
-        readingDirection,
-      );
-    }
-
-    const uv = viewportClientToPanoramaUV({
-      clientX,
-      clientY,
-      stageLeft: stageRect.left,
-      stageTop: stageRect.top,
-      stageWidth: stageRect.width,
-      stageHeight: stageRect.height,
-      stripWidthPx,
-      stripHeightPx,
-      panX: tf.panX,
-      panY: tf.panY,
-      scale,
-      uStripStart,
-      uStripEnd,
-    });
-
-    const panoX = panoramaUToPercentX(uv.u, readingDirection);
-    const panoY = clampPointerPercent(uv.v * 100);
-    logCoordSync("COORD_GEOM:percentFromPointer:panorama", {
-      panoX,
-      panoY,
-    });
-    return { x: round1(panoX), y: panoY, isFullPanoramaPercent: true };
-  }
-
-  const rect = layerEl.getBoundingClientRect();
-  if (!rect.width || !rect.height) return null;
-  const lx = ((clientX - rect.left) / rect.width) * 100;
-  const ly = ((clientY - rect.top) / rect.height) * 100;
   return {
-    x: clampPointerPercent(lx),
-    y: clampPointerPercent(ly),
+    panX: tr ? parseFloat(tr[1]) || 0 : 0,
+    panY: tr ? parseFloat(tr[2]) || 0 : 0,
+    scale: sc ? parseFloat(sc[1]) || 1 : 1,
   };
 }
 
-/** pending / 保存済みのパノラマ % を現在の stripBounds 表示空間へ写像 */
-export function spotPatchToDisplaySpace(patch, stripBounds) {
-  if (
-    !patch ||
-    !stripBounds?.spanPct ||
-    !Number.isFinite(patch.x) ||
-    !Number.isFinite(patch.y)
-  ) {
-    return null;
+/** 編集レイヤ上の client 座標 → 表示用 %（ズームストリップ上はストリップローカル %） */
+export function percentFromPointerInEditLayer({
+  clientX, clientY, layerEl, zoomScale = 1,
+}) {
+  if (!layerEl) return null;
+  const stripEl = layerEl.closest('[data-zoom-strip="true"]');
+  if (stripEl) {
+    const stageEl = stripEl.parentElement;
+    if (stageEl) {
+      const stageRect = stageEl.getBoundingClientRect();
+      const tf = parseStripTransform(stripEl.style?.transform || stripEl.style?.webkitTransform);
+      const scale = Number.isFinite(tf.scale) && tf.scale > 0 ? tf.scale : zoomScale || 1;
+      const stripWidthPx = stripEl.offsetWidth;
+      const stripHeightPx = stripEl.offsetHeight;
+      if (stripWidthPx > 0 && stripHeightPx > 0) {
+        const content = viewportClientToStripContentPx({
+          clientX, clientY, stageLeft: stageRect.left, stageTop: stageRect.top,
+          stageWidth: stageRect.width, stageHeight: stageRect.height,
+          stripWidthPx, stripHeightPx, panX: tf.panX, panY: tf.panY, scale,
+        });
+        return {
+          x: clampPointerPercent((content.x / stripWidthPx) * 100),
+          y: clampPointerPercent((content.y / stripHeightPx) * 100),
+        };
+      }
+    }
   }
-  return mapPanoramaCoordToStrip(
-    { x: patch.x, y: patch.y, rect: patch.rect },
-    stripBounds,
-    { includeRightEdge: true, skipPanoramaBoundsCheck: true },
-  );
+  const rect = layerEl.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  return {
+    x: clampPointerPercent(((clientX - rect.left) / rect.width) * 100),
+    y: clampPointerPercent(((clientY - rect.top) / rect.height) * 100),
+  };
 }
 
 export function resolveCrossSliceTarget(rawX, currentSliceIndex) {
@@ -177,140 +86,76 @@ export function resolveCrossSliceTarget(rawX, currentSliceIndex) {
     return { x: rawX, targetSliceIndex: undefined, shiftX: 0 };
   }
   const sliceDelta = Math.floor(rawX / 100);
-  if (sliceDelta === 0) {
-    return { x: rawX, targetSliceIndex: undefined, shiftX: 0 };
-  }
+  if (sliceDelta === 0) return { x: rawX, targetSliceIndex: undefined, shiftX: 0 };
   const nextSliceIndex = Math.max(0, currentSliceIndex - sliceDelta);
-  const actualDelta = currentSliceIndex - nextSliceIndex;
-  const shiftX = -actualDelta * 100;
-  const convertedX = round1(rawX + shiftX);
+  const shiftX = -(currentSliceIndex - nextSliceIndex) * 100;
   return {
-    x: convertedX,
-    targetSliceIndex:
-      nextSliceIndex !== currentSliceIndex ? nextSliceIndex : undefined,
+    x: round1(rawX + shiftX),
+    targetSliceIndex: nextSliceIndex !== currentSliceIndex ? nextSliceIndex : undefined,
     shiftX,
   };
 }
 
-/**
- * 左上角固定・右下ハンドルがポインタに 1:1 追従するリサイズ。
- */
-export function computeBottomRightResize({
-  currentX,
-  currentY,
-  currentW,
-  currentH,
-  mx,
-  my,
-  isPanorama,
-}) {
+/** 左上角固定・右下ハンドルがポインタに 1:1 追従するリサイズ。 */
+export function computeBottomRightResize({ currentX, currentY, currentW, currentH, mx, my, isPanorama }) {
   const minW = isPanorama ? 0.3 : 2;
-  const minH = 1.5;
   const left = currentX - currentW / 2;
   const top = currentY - currentH / 2;
-  const right = Math.max(left + minW, mx);
-  const bottom = Math.max(top + minH, my);
-  let nextW = round1(right - left);
-  let nextH = round1(bottom - top);
+  let nextW = round1(Math.max(left + minW, mx) - left);
+  let nextH = round1(Math.max(top + 1.5, my) - top);
   let nextX = round1(left + nextW / 2);
   let nextY = round1(top + nextH / 2);
   if (!isPanorama) {
     const clamped = clampRectWithinSlice(nextX, nextY, { w: nextW, h: nextH });
-    nextX = clamped.x;
-    nextY = clamped.y;
+    ({ x: nextX, y: nextY } = clamped);
     nextW = clamped.rect.w;
     nextH = clamped.rect.h;
   }
   return { x: nextX, y: nextY, rect: { w: nextW, h: nextH } };
 }
 
-/**
- * 非パノラマ編集：emaki 配列上の sliceIndex（image スライス）の stripBounds（全巻 % 基準）。
- * resolvePanoramaCoordToSlice / usePanoramaSpots の leftPct 算出と同等。
- */
-/** 編集レイヤのポインタ % がスライス内ローカルか（ズーム strip のみ true） */
-export function editLayerUsesStripLocalPercent(_layerEl, { isPanorama } = {}) {
-  return isPanorama !== true;
+/** 編集レイヤのポインタ % がズームストリップローカルか */
+export function editLayerUsesStripLocalPercent(layerEl, options = {}) {
+  if (layerEl && typeof layerEl.closest === "function") {
+    return Boolean(layerEl.closest('[data-zoom-strip="true"]'));
+  }
+  if (options.layerSpace === "strip") return true;
+  if (options.layerSpace === "panorama") return false;
+  return options.isPanorama !== true;
 }
 
 function panoramaCoordsPassthrough(px, py, rectObj) {
-  const rect =
-    rectObj != null
-      ? { w: round2(rectObj.w), h: round2(rectObj.h) }
-      : undefined;
-  return {
-    x: round2(px),
-    y: round2(py),
-    ...(rect ? { rect } : {}),
-  };
+  const rect = rectObj != null ? { w: round2(rectObj.w), h: round2(rectObj.h) } : undefined;
+  return { x: round2(px), y: round2(py), ...(rect ? { rect } : {}) };
 }
 
-export function resolveImageSliceStripBounds(
-  emakis,
-  emakiSliceIndex,
-  readingDirection = "rtl",
-) {
+export function resolveImageSliceStripBounds(emakis, emakiSliceIndex, readingDirection = "rtl") {
   if (!Number.isInteger(emakiSliceIndex)) return null;
-  const layout = buildPanoramaLayout(emakis, readingDirection);
-  return getSliceStripBounds(layout, emakiSliceIndex);
+  return getSliceStripBounds(buildPanoramaLayout(emakis, readingDirection), emakiSliceIndex);
 }
 
-/**
- * クイズ枠クリック配置：レイヤ上の strip % → 保存用パノラマ target %（ドラッグ確定と同じ基準）。
- * RTL 全幅ストリップでは右端（巻頭）が小さい x になるよう 100 - stripX を適用する。
- */
+/** クイズ枠クリック配置：strip % → 保存用パノラマ target %（ドラッグ確定と同じ単一パイプライン） */
 export function quizPlacementStripToPanorama(
-  stripX,
-  stripY,
-  rectObj,
-  {
-    stripBounds,
-    isPanorama = false,
-    readingDirection = "rtl",
-    inputIsStripLocalPercent = false,
-  } = {},
+  stripX, stripY, rectObj,
+  { stripBounds, isPanorama = false, readingDirection = "rtl", inputIsStripLocalPercent = false } = {},
 ) {
-  logCoordSync("COORD_GEOM:quizPlacementStripToPanorama:in", {
-    stripX,
-    stripY,
-    rectObj,
-    stripBounds,
-    isPanorama,
-    readingDirection,
-    inputIsStripLocalPercent,
-  });
-  let out;
-  if (isPanorama && !inputIsStripLocalPercent) {
-    out = panoramaCoordsPassthrough(stripX, stripY, rectObj);
-  } else if (
-    stripBounds &&
-    Number.isFinite(stripBounds.spanPct) &&
-    Number.isFinite(stripBounds.leftPct)
-  ) {
-    out = panoramaStorePatch(stripX, stripY, rectObj, { stripBounds }, {
-      inputIsStripLocalPercent: true,
-    });
-  } else {
-    const base = stripLayerPercentToPanoramaPercent(
-      stripX,
-      stripY,
-      readingDirection,
-      { isFullWidthPanorama: isPanorama },
-    );
-    const rect =
-      rectObj != null
-        ? { w: round2(rectObj.w), h: round2(rectObj.h) }
-        : undefined;
-    out = { ...base, ...(rect ? { rect } : {}) };
+  if (isPanorama && !inputIsStripLocalPercent) return panoramaCoordsPassthrough(stripX, stripY, rectObj);
+  if (stripBounds && Number.isFinite(stripBounds.spanPct) && Number.isFinite(stripBounds.leftPct)) {
+    const unmapped = stripLocalPercentToPanoramaPercent(stripX, stripBounds, rectObj?.w);
+    const fullX = Math.max(0, Math.min(100, round1(unmapped.x)));
+    const fullY = Math.max(0, Math.min(100, round1(stripY)));
+    const fullRect = rectObj
+      ? { ...rectObj, ...(Number.isFinite(unmapped.w) ? { w: unmapped.w } : {}) }
+      : undefined;
+    return { x: fullX, y: fullY, ...(fullRect ? { rect: fullRect } : {}) };
   }
-  logCoordSync("COORD_GEOM:quizPlacementStripToPanorama:out", out);
-  return out;
+  const base = stripLayerPercentToPanoramaPercent(stripX, stripY, readingDirection, {
+    isFullWidthPanorama: isPanorama,
+  });
+  const rect = rectObj != null ? { w: round2(rectObj.w), h: round2(rectObj.h) } : undefined;
+  return { ...base, ...(rect ? { rect } : {}) };
 }
 
-/**
- * パノラマ x% が stripBounds の水平レンジに属するか（クランプ前判定）。
- * includeRightEdge: 最終スライス右端（x === rightPct）を含める。
- */
 export function panoramaXBelongsToStrip(panoramaX, stripBounds, options = {}) {
   return panoramaXInStripBounds(panoramaX, stripBounds, options);
 }
@@ -319,105 +164,34 @@ export function panoramaXBelongsToStrip(panoramaX, stripBounds, options = {}) {
 export function mapPanoramaCoordToStrip({ x, y, rect }, stripBounds, options = {}) {
   const allowOutOfStripClamp = options.allowOutOfStripClamp === true;
   const skipPanoramaBoundsCheck = options.skipPanoramaBoundsCheck === true;
-  logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:in", {
-    panorama: { x, y, rect },
-    stripBounds,
-    options,
-  });
-  if (
-    !stripBounds ||
-    !Number.isFinite(stripBounds.spanPct) ||
-    !Number.isFinite(stripBounds.leftPct) ||
-    !Number.isFinite(x)
-  ) {
-    const passthrough = {
-      x: round2(x),
-      y: round2(y),
-      rect: rect ?? undefined,
-    };
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", {
-      ...passthrough,
-      passthrough: true,
-    });
-    return passthrough;
+  if (!stripBounds || !Number.isFinite(stripBounds.spanPct) || !Number.isFinite(stripBounds.leftPct) || !Number.isFinite(x)) {
+    return { x: round2(x), y: round2(y), rect: rect ?? undefined };
   }
   if (
     !skipPanoramaBoundsCheck &&
     !allowOutOfStripClamp &&
-    !panoramaXBelongsToStrip(x, stripBounds, {
-      includeRightEdge: options.includeRightEdge === true,
-    })
+    !panoramaXBelongsToStrip(x, stripBounds, { includeRightEdge: options.includeRightEdge === true })
   ) {
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true, panoramaX: x });
     return null;
   }
   const core = panoramaPercentToStripLocalWithBounds(x, y, stripBounds, rect);
-  if (!core) {
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", { rejected: true });
-    return null;
-  }
-  let localX = core.localX;
-  let localY = core.localY;
-  const stripRect = core.rect;
-  if (!allowOutOfStripClamp && (localX < 0 || localX > 100)) {
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", {
-      rejected: true,
-      localX,
-    });
-    return null;
-  }
-  localX = round2(Math.max(0, Math.min(100, localX)));
-  if (!stripRect) {
-    const noRect = { x: localX, y: localY, rect: undefined };
-    logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", noRect);
-    return noRect;
-  }
-  const clamped = clampRectWithinSlice(localX, localY, stripRect);
-  const mapped = {
-    x: clamped.x,
-    y: clamped.y,
-    rect: clamped.rect,
-  };
-  logCoordSync("COORD_GEOM:mapPanoramaCoordToStrip:out", mapped);
-  return mapped;
+  if (!core) return null;
+  if (!allowOutOfStripClamp && (core.localX < 0 || core.localX > 100)) return null;
+  const localX = round2(Math.max(0, Math.min(100, core.localX)));
+  if (!core.rect) return { x: localX, y: core.localY, rect: undefined };
+  const clamped = clampRectWithinSlice(localX, core.localY, core.rect);
+  return { x: clamped.x, y: clamped.y, rect: clamped.rect };
 }
 
 /** スライスローカル % → 全巻パノラマ %（inputIsStripLocalPercent が true のときのみ変換） */
 export function panoramaStorePatch(px, py, rectObj, spot, options = {}) {
-  const inputIsStripLocal = options.inputIsStripLocalPercent === true;
-  if (
-    inputIsStripLocal &&
-    spot?.stripBounds &&
-    Number.isFinite(spot.stripBounds.spanPct)
-  ) {
-    const unmapped = stripLocalPercentToPanoramaPercent(
-      px,
-      spot.stripBounds,
-      rectObj?.w,
-    );
-    const fullX = Math.max(0, Math.min(100, round1(unmapped.x)));
-    const fullY = Math.max(0, Math.min(100, round1(py)));
-    const fullRect = rectObj
-      ? {
-          ...rectObj,
-          ...(Number.isFinite(unmapped.w) ? { w: unmapped.w } : {}),
-        }
-      : undefined;
-    return {
-      x: fullX,
-      y: fullY,
-      ...(fullRect ? { rect: fullRect } : {}),
-    };
+  if (options.inputIsStripLocalPercent === true && spot?.stripBounds && Number.isFinite(spot.stripBounds.spanPct)) {
+    return quizPlacementStripToPanorama(px, py, rectObj, {
+      stripBounds: spot.stripBounds,
+      inputIsStripLocalPercent: true,
+    });
   }
-  const rect =
-    rectObj != null
-      ? { w: round2(rectObj.w), h: round2(rectObj.h) }
-      : undefined;
-  return {
-    x: round2(px),
-    y: round2(py),
-    ...(rect ? { rect } : {}),
-  };
+  return panoramaCoordsPassthrough(px, py, rectObj);
 }
 
 /** ストア用 patch（パノラマ%）と表示用 dragOverrides（スライス strip %）を分離 */
@@ -466,11 +240,26 @@ export function buildSpotCommitPayload({
   const isPanoramaTarget = isPanoramaSpot(spot, isPanoramaView);
   const meta = commonSpotMeta(spot, isPanoramaTarget);
   const saveBadgePos = badgePosSnapshot;
+  const boundsForStore = commitStripBounds ?? spot?.stripBounds ?? undefined;
+  const unmapStripLocal =
+    isPanoramaTarget &&
+    inputIsStripLocalPercent === true &&
+    boundsForStore &&
+    Number.isFinite(boundsForStore.spanPct) &&
+    Number.isFinite(boundsForStore.leftPct);
+  const includeBadge =
+    Boolean(saveBadgePos) && !(badgeCommit === "manual" && !manualBadgePos);
+  const displayBadgePos = includeBadge
+    ? { x: saveBadgePos.x, y: saveBadgePos.y }
+    : undefined;
 
   const attachBadge = (patch, resolvedShiftX = 0) => {
-    if (!saveBadgePos) return patch;
-    if (badgeCommit === "manual" && !manualBadgePos) return patch;
+    if (!includeBadge) return patch;
     if (isPanoramaTarget) {
+      if (unmapStripLocal) {
+        const badge = stripLocalPercentToPanoramaPercent(saveBadgePos.x, boundsForStore);
+        return { ...patch, badgePos: { x: badge.x, y: saveBadgePos.y } };
+      }
       return { ...patch, badgePos: { x: saveBadgePos.x, y: saveBadgePos.y } };
     }
     return {
@@ -486,57 +275,43 @@ export function buildSpotCommitPayload({
     const patch = attachBadge({ rect: saveRect });
     return {
       patch,
-      dragOverride: {
-        x: px,
-        y: py,
-        rect: saveRect,
-        ...(patch.badgePos ? { badgePos: patch.badgePos } : {}),
-      },
+      dragOverride: { x: px, y: py, rect: saveRect, ...(patch.badgePos ? { badgePos: patch.badgePos } : {}) },
     };
   }
 
   let patch;
   let shiftX = 0;
   if (isPanoramaTarget) {
-    const boundsForStore =
-      commitStripBounds ?? spot?.stripBounds ?? undefined;
-    patch = {
-      ...panoramaStorePatch(px, py, saveRect, {
-        ...spot,
-        ...(boundsForStore ? { stripBounds: boundsForStore } : {}),
-      }, {
-        isPanoramaView,
-        inputIsStripLocalPercent,
-      }),
-      ...meta,
-    };
+    if (unmapStripLocal) {
+      patch = {
+        ...quizPlacementStripToPanorama(px, py, saveRect, {
+          stripBounds: boundsForStore,
+          inputIsStripLocalPercent: true,
+        }),
+        ...meta,
+      };
+    } else {
+      patch = {
+        ...panoramaCoordsPassthrough(px, py, saveRect),
+        ...meta,
+      };
+    }
   } else {
-    const spotSliceIndex = Number.isInteger(spot.sliceIndex)
-      ? spot.sliceIndex
-      : sliceIndex;
-    const resolved = resolveCrossSliceTarget(px, spotSliceIndex);
+    const resolved = resolveCrossSliceTarget(px, Number.isInteger(spot.sliceIndex) ? spot.sliceIndex : sliceIndex);
     shiftX = resolved.shiftX;
     patch = {
-      x: resolved.x,
-      y: py,
-      rect: saveRect,
-      ...(resolved.targetSliceIndex != null
-        ? { targetSliceIndex: resolved.targetSliceIndex }
-        : {}),
+      x: resolved.x, y: py, rect: saveRect,
+      ...(resolved.targetSliceIndex != null ? { targetSliceIndex: resolved.targetSliceIndex } : {}),
     };
   }
-
   patch = attachBadge(patch, shiftX);
-
-  const dragOverride =
-    isPanoramaTarget && !inputIsStripLocalPercent
-      ? {
-          x: round2(px),
-          y: round2(py),
-          rect: { w: round2(saveRect.w), h: round2(saveRect.h) },
-          ...(patch.badgePos ? { badgePos: patch.badgePos } : {}),
-        }
-      : dragOverrideFromPatch(isPanoramaTarget, px, py, saveRect, patch);
-
+  const dragOverride = isPanoramaTarget
+    ? {
+        x: round2(px),
+        y: round2(py),
+        ...(saveRect ? { rect: { w: round2(saveRect.w), h: round2(saveRect.h) } } : {}),
+        ...(displayBadgePos ? { badgePos: displayBadgePos } : {}),
+      }
+    : dragOverrideFromPatch(isPanoramaTarget, px, py, saveRect, patch);
   return { patch, dragOverride };
 }
