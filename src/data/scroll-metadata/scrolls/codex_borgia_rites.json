@@ -84,29 +84,29 @@
       "srcWidth": 1071,
       "spots": [
         {
-          "id": "spot-mxoe7lp2-7gpa6l",
-          "name": "金星神トラウィスカルパンテクートリ",
-          "nameen": "Tlahuizcalpantecuhtli, Lord of the Dawn",
-          "name_zh": "启明星之神特拉维斯卡尔潘特库特利",
-          "name_fr": "Tlahuizcalpantecuhtli, Seigneur de l'Aube",
-          "name_es": "Tlahuizcalpantecuhtli, Señor del Alba",
-          "name_ko": "새벽의 군주 틀라위스칼판테쿠틀리",
-          "description": "第45葉。明けの明星（金星）を神格化した戦士の守護神。夜明けとともに東の空に現れ、王権の誕生を告げます。",
-          "descriptionen": "Page 45. Personification of Venus as the Morning Star and patron of warriors, heralding sunrise and royal power.",
-          "description_zh": "第45页。金星（启明星）的人格化神明与战士守护神，伴随黎明升起宣告王权。",
-          "description_fr": "Page 45. Personnification de Vénus en Étoile du Matin et patron des guerriers, annonçant l'aube et le pouvoir royal.",
-          "description_es": "Página 45. Personificación de Venus como Estrella de la Mañana y patrono de los guerreros, heraldo del amanecer.",
-          "description_ko": "제45면. 샛별(금성)을 신격화한 전사의 수호신으로, 새벽녘 동쪽 하늘에 떠올라 왕권의 탄생을 알립니다.",
-          "kind": "character",
-          "x": 52,
-          "y": 39.9,
+          "id": "spot-mxoe7lp2-c1l2y9",
+          "name": "新火の儀式（火起こしの錐）",
+          "nameen": "New Fire-Drilling Ritual",
+          "name_zh": "钻取新火仪式",
+          "name_fr": "Rituel du forage du Feu Nouveau",
+          "name_es": "Ritual del encendido del Fuego Nuevo",
+          "name_ko": "새 불 지피기 의식",
+          "description": "第46葉中央。神官と神々が木の火起こし棒（錐）を両手で回転させ、新しい祭祀周期の始まりを告げる聖なる炎を生み出しています。",
+          "descriptionen": "Center of Page 46. Priests and deities rotate a wooden fire-drill to kindle the sacred flame that inaugurates a new ritual cycle.",
+          "description_zh": "第46页中央。祭司与神明转动木钻生出圣火，宣告新祭祀周期的开启。",
+          "description_fr": "Centre de la page 46. Prêtres et divinités font tourner un foret en bois pour allumer la flamme sacrée d'un nouveau cycle rituel.",
+          "description_es": "Centro de la página 46. Sacerdotes y deidades giran un taladro de madera para encender la llama sagrada de un nuevo ciclo ritual.",
+          "description_ko": "제46면 중앙. 사제와 신들이 나무 불씨 막대를 돌려 새로운 제사 주기의 시작을 알리는 성스러운 불꽃을 피웁니다.",
+          "kind": "ritual",
+          "x": 50.2,
+          "y": 67.2,
           "rect": {
-            "w": 21.3,
-            "h": 28
+            "w": 37.3,
+            "h": 24.5
           },
           "badgePos": {
-            "x": 30.6,
-            "y": 24.9
+            "x": 32.4,
+            "y": 50.1
           }
         }
       ]
@@ -130,29 +130,29 @@
       "srcWidth": 1022,
       "spots": [
         {
-          "id": "spot-mxoe7lp2-c1l2y9",
-          "name": "新火の儀式（火起こしの錐）",
-          "nameen": "New Fire-Drilling Ritual",
-          "name_zh": "钻取新火仪式",
-          "name_fr": "Rituel du forage du Feu Nouveau",
-          "name_es": "Ritual del encendido del Fuego Nuevo",
-          "name_ko": "새 불 지피기 의식",
-          "description": "第46葉中央。神官と神々が木の火起こし棒（錐）を両手で回転させ、新しい祭祀周期の始まりを告げる聖なる炎を生み出しています。",
-          "descriptionen": "Center of Page 46. Priests and deities rotate a wooden fire-drill to kindle the sacred flame that inaugurates a new ritual cycle.",
-          "description_zh": "第46页中央。祭司与神明转动木钻生出圣火，宣告新祭祀周期的开启。",
-          "description_fr": "Centre de la page 46. Prêtres et divinités font tourner un foret en bois pour allumer la flamme sacrée d'un nouveau cycle rituel.",
-          "description_es": "Centro de la página 46. Sacerdotes y deidades giran un taladro de madera para encender la llama sagrada de un nuevo ciclo ritual.",
-          "description_ko": "제46면 중앙. 사제와 신들이 나무 불씨 막대를 돌려 새로운 제사 주기의 시작을 알리는 성스러운 불꽃을 피웁니다.",
-          "kind": "ritual",
-          "x": 46.4,
-          "y": 69.9,
+          "id": "spot-mxoe7lp2-7gpa6l",
+          "name": "金星神トラウィスカルパンテクートリ",
+          "nameen": "Tlahuizcalpantecuhtli, Lord of the Dawn",
+          "name_zh": "启明星之神特拉维斯卡尔潘特库特利",
+          "name_fr": "Tlahuizcalpantecuhtli, Seigneur de l'Aube",
+          "name_es": "Tlahuizcalpantecuhtli, Señor del Alba",
+          "name_ko": "새벽의 군주 틀라위스칼판테쿠틀리",
+          "description": "第45葉。明けの明星（金星）を神格化した戦士の守護神。夜明けとともに東の空に現れ、王権の誕生を告げます。",
+          "descriptionen": "Page 45. Personification of Venus as the Morning Star and patron of warriors, heralding sunrise and royal power.",
+          "description_zh": "第45页。金星（启明星）的人格化神明与战士守护神，伴随黎明升起宣告王权。",
+          "description_fr": "Page 45. Personnification de Vénus en Étoile du Matin et patron des guerriers, annonçant l'aube et le pouvoir royal.",
+          "description_es": "Página 45. Personificación de Venus como Estrella de la Mañana y patrono de los guerreros, heraldo del amanecer.",
+          "description_ko": "제45면. 샛별(금성)을 신격화한 전사의 수호신으로, 새벽녘 동쪽 하늘에 떠올라 왕권의 탄생을 알립니다.",
+          "kind": "character",
+          "x": 50.1,
+          "y": 37.4,
           "rect": {
-            "w": 22.4,
-            "h": 28
+            "w": 42.9,
+            "h": 39.9
           },
           "badgePos": {
-            "x": 85.5,
-            "y": 53.8
+            "x": 29.6,
+            "y": 18.9
           }
         }
       ]
@@ -190,8 +190,16 @@
           "description_es": "Página 44. En un recinto solar florido, se perfora el tabique nasal del príncipe con jade para consagrar su gobierno.",
           "description_ko": "제44면. 태양과 꽃으로 장식된 궁전 왕좌에서 왕자의 코에 비취 코 장식을 꿰어 통치의 정통성을 부여하는 즉위 의례입니다.",
           "kind": "ritual",
-          "x": 46,
-          "y": 48
+          "x": 50.1,
+          "y": 52.8,
+          "rect": {
+            "w": 35.5,
+            "h": 44.4
+          },
+          "badgePos": {
+            "x": 37.7,
+            "y": 34.9
+          }
         }
       ]
     },
@@ -228,8 +236,12 @@
           "description_es": "Página 43. Deidades de la fertilidad y espíritus del maíz sostienen mazorcas multicolores celebrando el sustento sagrado.",
           "description_ko": "제43면. 메소아메리카 문명의 양식인 형형색색의 옥수수 이삭을 들고 풍요의 여신과 정령들이 대지의 은혜를 축하합니다.",
           "kind": "ritual",
-          "x": 50,
-          "y": 44
+          "x": 49.2,
+          "y": 52.7,
+          "rect": {
+            "w": 42.3,
+            "h": 42.4
+          }
         }
       ]
     },
@@ -266,8 +278,16 @@
           "description_es": "Páginas 41–42. Sacerdotes ofrecen sacrificios a las Cihuapipiltin, mujeres nobles muertas en el parto y divinizadas.",
           "description_ko": "제41~42면. 출산 중 목숨을 잃어 전사한 용사와 동등한 영예로운 신령이 된 고귀한 여성들에게 공희를 바치는 장면입니다.",
           "kind": "character",
-          "x": 45,
-          "y": 42
+          "x": 68.5,
+          "y": 43.6,
+          "rect": {
+            "w": 64.5,
+            "h": 34
+          },
+          "badgePos": {
+            "x": 22.3,
+            "y": 42.1
+          }
         }
       ]
     },
@@ -298,6 +318,16 @@
       "name": "codex-borgia-rites__codex-borgia-rites_1_06__01",
       "srcHeight": 1080,
       "srcWidth": 1045,
+      "spots": []
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudinary",
+      "src": "codex-borgia-rites__codex-borgia-rites_1_06__02.webp",
+      "name": "codex-borgia-rites__codex-borgia-rites_1_06__02",
+      "srcHeight": 1080,
+      "srcWidth": 1084,
       "spots": [
         {
           "id": "spot-mxoe7lp2-p2k9dh",
@@ -314,20 +344,18 @@
           "description_es": "Páginas 39–40. Alrededor de un disco solar radiante, sacerdotes y deidades ofrecen energía vital para alimentar al Sol.",
           "description_ko": "제39~40면. 태양이 운행을 멈추지 않고 세상에 빛과 생명을 비추도록 사제와 신들이 생명의 에너지를 바치는 대공희 장면입니다.",
           "kind": "ritual",
-          "x": 52,
-          "y": 38
+          "x": 45,
+          "y": 44.6,
+          "rect": {
+            "w": 38.7,
+            "h": 47.5
+          },
+          "badgePos": {
+            "x": 71.4,
+            "y": 33.1
+          }
         }
       ]
-    },
-    {
-      "cat": "image",
-      "chapter": "",
-      "config": "cloudinary",
-      "src": "codex-borgia-rites__codex-borgia-rites_1_06__02.webp",
-      "name": "codex-borgia-rites__codex-borgia-rites_1_06__02",
-      "srcHeight": 1080,
-      "srcWidth": 1084,
-      "spots": []
     },
     {
       "cat": "ekotoba",
@@ -362,8 +390,16 @@
           "description_es": "Clímax en las páginas 35–38. Al desatar el bulto sagrado brotan torbellinos de oscuridad y viento que liberan a los dioses.",
           "description_ko": "제35~38면의 클라이맥스. 신체(神体)인 신성한 꾸러미의 봉인을 풀자 칠흑 같은 어둠과 바람의 소용돌이가 뿜어져 나옵니다.",
           "kind": "highlight",
-          "x": 54,
-          "y": 52
+          "x": 50.9,
+          "y": 53,
+          "rect": {
+            "w": 57,
+            "h": 56.5
+          },
+          "badgePos": {
+            "x": 33.7,
+            "y": 45.1
+          }
         }
       ]
     },
@@ -430,8 +466,16 @@
           "description_es": "Página 34. Corte del Templo Rojo decorado con serpientes sagradas, santuario del oriente donde se celebran ritos solares.",
           "description_ko": "제34면. 선명한 주홍빛 벽과 성스러운 뱀 장식으로 둘러싸인 붉은 신전의 단면도로, 태양과 재생의 힘을 일깨우는 비의가 행해집니다.",
           "kind": "architecture",
-          "x": 50,
-          "y": 34
+          "x": 42.4,
+          "y": 44.5,
+          "rect": {
+            "w": 45.3,
+            "h": 74
+          },
+          "badgePos": {
+            "x": 18,
+            "y": 5.1
+          }
         }
       ]
     },
@@ -468,8 +512,16 @@
           "description_es": "Página 33. En pareja con el Templo Rojo, este santuario nocturno estrellado alberga los ritos de iniciación sacerdotal.",
           "description_ko": "제33면. 붉은 신전과 짝을 이루는 칠흑 같은 신전으로, 밤하늘과 별 문양에 둘러싸인 성역에서 사제의 입문 의례가 거행됩니다.",
           "kind": "architecture",
-          "x": 50,
-          "y": 34
+          "x": 57.3,
+          "y": 51.3,
+          "rect": {
+            "w": 55.9,
+            "h": 80.1
+          },
+          "badgePos": {
+            "x": 19.5,
+            "y": 11.6
+          }
         }
       ]
     },
@@ -506,8 +558,16 @@
           "description_es": "Página 32. Ofrendas presentadas a Tezcatlipoca, deidad omnipotente de la noche y el destino con su espejo de obsidiana.",
           "description_ko": "제32면. 흑요석 거울을 지니고 인간의 운명과 왕권의 흥망을 관장하는 전능한 밤의 신 테스카틀리포카에게 공물을 바칩니다.",
           "kind": "character",
-          "x": 48,
-          "y": 45
+          "x": 50,
+          "y": 38.7,
+          "rect": {
+            "w": 57.2,
+            "h": 38.9
+          },
+          "badgePos": {
+            "x": 27.9,
+            "y": 21.4
+          }
         }
       ]
     },
@@ -544,8 +604,12 @@
           "description_es": "Página 31. Dividida en dos registros que honran a Mayahuel, diosa del maguey del pulque sagrado, y a los dioses del maíz.",
           "description_ko": "제31면. 상하 2단 구성으로 신성한 술 풀케의 원료인 용설란 여신과 주식 옥수수의 신들을 기리고 있습니다.",
           "kind": "detail",
-          "x": 50,
-          "y": 30
+          "x": 52.1,
+          "y": 51.2,
+          "rect": {
+            "w": 38.8,
+            "h": 79.3
+          }
         }
       ]
     },
@@ -582,8 +646,12 @@
           "description_es": "Página 30. Tláloc de ojos anillados y los dioses de la lluvia de los cuatro rumbos vierten agua vivificante sobre la tierra.",
           "description_ko": "제30면. 눈 주위에 푸른 고리를 두른 비의 신 틀랄록과 사방의 비의 신들이 물병에서 대지를 적시는 단비와 번개를 쏟습니다.",
           "kind": "character",
-          "x": 48,
-          "y": 46
+          "x": 51.2,
+          "y": 49.8,
+          "rect": {
+            "w": 30.9,
+            "h": 29.8
+          }
         }
       ]
     },
@@ -620,8 +688,16 @@
           "description_es": "Cierre en página 29. El dios del viento Ehécatl-Quetzalcóatl con pico de ave levanta torbellinos que traen la lluvia y el aliento vital.",
           "description_ko": "제29면(결말). 새 부리 가면을 쓴 바람의 신 에에카틀이 소용돌이치는 바람을 일으켜 비구름을 몰고 생명의 숨결을 불어넣습니다.",
           "kind": "character",
-          "x": 50,
-          "y": 44
+          "x": 51.1,
+          "y": 48.5,
+          "rect": {
+            "w": 31,
+            "h": 35
+          },
+          "badgePos": {
+            "x": 32.8,
+            "y": 29.9
+          }
         }
       ]
     }
