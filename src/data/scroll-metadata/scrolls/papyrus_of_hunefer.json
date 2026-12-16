@@ -246,11 +246,11 @@
           "nameen": "Hunefer's Wife Nasha and Daughters",
           "description": "ミイラの傍らで涙を流して別れを惜しむフネフェルの妻と娘たち。",
           "kind": "character",
-          "x": 61.3,
-          "y": 45.1,
+          "x": 53,
+          "y": 48.9,
           "rect": {
-            "w": 35,
-            "h": 54
+            "w": 33.3,
+            "h": 50.8
           },
           "name_zh": "胡内费尔的妻子纳莎与女儿们",
           "name_fr": "Nasha, épouse de Hounefer, et ses filles",
@@ -268,11 +268,11 @@
           "nameen": "Mummy of Hunefer",
           "description": "墓の入り口に立てられ、来世で再び話し飲食できるよう「口開けの儀式」を受けるフネフェルのミイラ。",
           "kind": "character",
-          "x": 86.3,
-          "y": 43.8,
+          "x": 68,
+          "y": 43.9,
           "rect": {
-            "w": 36.6,
-            "h": 59.2
+            "w": 31.6,
+            "h": 58.8
           },
           "name_zh": "胡内费尔的木乃伊",
           "name_fr": "Momie de Hounefer",
