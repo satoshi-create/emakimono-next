@@ -1,7 +1,9 @@
 {
   "commentary": {
     "sortDefault": "Order",
-    "sortLikes": "Most Liked"
+    "sortLikes": "Most Liked",
+    "indexTabSections": "Sections",
+    "indexTabSpots": "Spot Pins ({{count}})"
   },
   "taxonomy": {
     "countryGalleryTitle": "{{name}} Scrolls",

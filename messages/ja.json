@@ -1,7 +1,9 @@
 {
   "commentary": {
     "sortDefault": "登場順",
-    "sortLikes": "いいね順"
+    "sortLikes": "いいね順",
+    "indexTabSections": "段構成",
+    "indexTabSpots": "スポットピン ({{count}})"
   },
   "taxonomy": {
     "countryGalleryTitle": "{{name}}の絵巻一覧",

@@ -442,6 +442,12 @@ const EmakiPortraitContent = ({
                 enableSceneLikes
                 titleen={titleen}
                 title={title}
+                spotIndexRows={sectionIndexModal.spotIndexRows}
+                spotActiveIndex={sectionIndexModal.spotActiveIndex}
+                onNavigateSpot={(spotIdx) => {
+                  sectionIndexModal.onNavigateSpot?.(spotIdx);
+                  setSectionIndexModal(null);
+                }}
               />
             </div>
           </div>

@@ -342,7 +342,6 @@ export function useByobuSpotCommentary({
   allSpots,
   selectedSpot,
   navIndex,
-  viewMode,
   locale,
   titleen,
   onSelectSpot,
@@ -389,9 +388,9 @@ export function useByobuSpotCommentary({
     ? activeByobuSpot ?? selectedSpot
     : selectedSpot;
 
-  // 3. スポット目次行（viewMode=index 時のみ生成）
+  // 3. スポット目次行（スポットガイド作品なら通常段モードから目次を開いた場合も生成）
   const spotIndexRows = useMemo(() => {
-    if (!isByobuSpotMode || viewMode !== "index") return [];
+    if (!hasSpots) return [];
     return allSpots.map((row) => {
       const spot = row.spot;
       const rowTitle = getLocalizedSpotName(spot, locale);
@@ -426,10 +425,10 @@ export function useByobuSpotCommentary({
           : null,
       };
     });
-  }, [viewMode, isByobuSpotMode, allSpots, locale, titleen]);
+  }, [hasSpots, allSpots, locale, titleen]);
 
   const spotActiveIndex = useMemo(() => {
-    if (!isByobuSpotMode || !effectiveSpot?.id) return 0;
+    if (!isByobuSpotMode || !effectiveSpot?.id) return -1;
     if (activeByobuSpotEntry?.index != null) {
       return activeByobuSpotEntry.index;
     }

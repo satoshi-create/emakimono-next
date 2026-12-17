@@ -587,6 +587,38 @@
 /* バー内スワップ: 段構成一覧（サムネイル付き縦リスト）。
    ポップオーバーではなく、解説バー内部の本文とスワップして表示する。
    下部ナビの持ち上がりを抑えるため高さ上限は 32vh */
+/* 目次上部: 段構成 / スポットピン 切替タブ */
+.indexTabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 4px 6px;
+}
+.indexTab {
+  padding: 4px 9px;
+  border: 1px solid var(--bar-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-control, 6px);
+  background: transparent;
+  color: var(--clr-text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.indexTab:hover,
+.indexTab:focus-visible {
+  color: var(--clr-text);
+}
+.indexTabActive {
+  color: var(--clr-text);
+  background: var(--era-soft-bg, rgba(255, 140, 119, 0.12));
+  border-color: var(--era-accent, #ff8c77);
+}
+
 .sectionIndex {
   display: flex;
   flex-direction: column;

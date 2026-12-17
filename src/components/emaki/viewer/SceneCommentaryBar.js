@@ -510,6 +510,12 @@ const SceneCommentaryBar = ({
               enableSceneLikes
               titleen={titleen}
               title={title}
+              spotIndexRows={byobu.spotIndexRows}
+              spotActiveIndex={byobu.spotActiveIndex}
+              onNavigateSpot={(spotIdx) => {
+                byobu.handleNavigateSpot(spotIdx);
+                closeIndexModal();
+              }}
             />
           </div>
         </div>

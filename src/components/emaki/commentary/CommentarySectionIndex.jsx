@@ -14,9 +14,13 @@ const CommentarySectionIndex = ({
   enableSceneLikes = false,
   titleen = "",
   title = "",
+  spotIndexRows = [],
+  spotActiveIndex = -1,
+  onNavigateSpot,
 }) => {
   const activeItemRef = useRef(null);
   const [sortOrder, setSortOrder] = useState("default");
+  const [indexTab, setIndexTab] = useState("sections");
   const { getCount } = useSceneLikeCounts();
 
   const sortedRows = useMemo(() => {
@@ -33,6 +37,13 @@ const CommentarySectionIndex = ({
   }, [enableSceneLikes, getCount, indexRows, sortOrder]);
 
   const activeLinkId = indexRows[activeIndex]?.linkId;
+  const hasSpotTab = spotIndexRows.length > 0;
+  const isSpotTab = hasSpotTab && indexTab === "spots";
+  const spotRows = useMemo(
+    () => spotIndexRows.map((row, order) => ({ row, order })),
+    [spotIndexRows]
+  );
+  const displayRows = isSpotTab ? spotRows : sortedRows;
 
   useEffect(() => {
     activeItemRef.current?.scrollIntoView({
@@ -40,7 +51,7 @@ const CommentarySectionIndex = ({
       inline: isLtr ? "start" : "nearest",
       behavior: "smooth",
     });
-  }, [activeIndex, isLtr, sortOrder]);
+  }, [activeIndex, spotActiveIndex, indexTab, isLtr, sortOrder]);
 
   const onKeyDown = (e) => {
     if (!isLtr || typeof onSectionStep !== "function") return;
@@ -55,7 +66,40 @@ const CommentarySectionIndex = ({
 
   return (
     <>
-      {enableSceneLikes ? (
+      {hasSpotTab ? (
+        <div
+          className={styles.indexTabs}
+          role="tablist"
+          aria-label={t("viewer.sectionList")}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isSpotTab}
+            className={`${styles.indexTab} ${
+              !isSpotTab ? styles.indexTabActive : ""
+            }`}
+            onClick={() => setIndexTab("sections")}
+          >
+            {t("commentary.indexTabSections", { defaultValue: "段構成" })}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isSpotTab}
+            className={`${styles.indexTab} ${
+              isSpotTab ? styles.indexTabActive : ""
+            }`}
+            onClick={() => setIndexTab("spots")}
+          >
+            {t("commentary.indexTabSpots", {
+              count: spotIndexRows.length,
+              defaultValue: "スポットピン ({{count}})",
+            })}
+          </button>
+        </div>
+      ) : null}
+      {enableSceneLikes && !isSpotTab ? (
         <div
           className="mb-1 flex items-center gap-1 px-1"
           role="group"
@@ -92,11 +136,13 @@ const CommentarySectionIndex = ({
         aria-label={t("viewer.sectionList")}
         onKeyDown={onKeyDown}
       >
-        {sortedRows.map(({ row, order }) => {
-          const isActive = activeLinkId != null && row.linkId === activeLinkId;
+        {displayRows.map(({ row, order }) => {
+          const isActive = isSpotTab
+            ? spotActiveIndex === order
+            : activeLinkId != null && row.linkId === activeLinkId;
           return (
             <div
-              key={row.linkId ?? order}
+              key={isSpotTab ? `spot-${order}` : row.linkId ?? order}
               ref={isActive ? activeItemRef : undefined}
               className={`${styles.indexItem} ${
                 isActive ? styles.indexItemActive : ""
@@ -105,7 +151,9 @@ const CommentarySectionIndex = ({
               <button
                 type="button"
                 className={styles.indexMain}
-                onClick={() => onNavigate(order)}
+                onClick={() =>
+                  isSpotTab ? onNavigateSpot?.(order) : onNavigate(order)
+                }
               >
                 <span className={styles.indexThumbWrap}>
                   {row.thumb ? (
@@ -154,7 +202,7 @@ const CommentarySectionIndex = ({
                   </span>
                 )}
               </button>
-              {enableSceneLikes ? (
+              {enableSceneLikes && !isSpotTab ? (
                 <SceneLikeButton
                   titleen={titleen}
                   title={title}

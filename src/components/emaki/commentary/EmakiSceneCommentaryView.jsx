@@ -127,6 +127,9 @@ export function EmakiSectionIndex({
   titleen = "",
   title = "",
   enableSceneLikes = false,
+  spotIndexRows = [],
+  spotActiveIndex = -1,
+  onNavigateSpot,
 }) {
   if (viewMode !== "index" || isByobuSpotMode) return null;
   return (
@@ -140,6 +143,9 @@ export function EmakiSectionIndex({
       enableSceneLikes={enableSceneLikes}
       titleen={titleen}
       title={title}
+      spotIndexRows={spotIndexRows}
+      spotActiveIndex={spotActiveIndex}
+      onNavigateSpot={onNavigateSpot}
     />
   );
 }

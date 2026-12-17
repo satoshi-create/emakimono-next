@@ -484,6 +484,9 @@ export default function PortraitCommentaryBar({
                 titleen={titleen}
                 title={title}
                 enableSceneLikes
+                spotIndexRows={byobu.spotIndexRows}
+                spotActiveIndex={byobu.spotActiveIndex}
+                onNavigateSpot={byobu.handleNavigateSpot}
               />
             )
           ) : showFolkloreList ? (
@@ -573,6 +576,9 @@ export default function PortraitCommentaryBar({
                           onNavigate: emaki.handleNavigate,
                           onSectionStep: emaki.handleSectionStep,
                           isLtr,
+                          spotIndexRows: byobu.spotIndexRows,
+                          spotActiveIndex: byobu.spotActiveIndex,
+                          onNavigateSpot: byobu.handleNavigateSpot,
                         });
                       }}
                       aria-label={t("viewer.sectionList")}
@@ -624,6 +630,9 @@ export default function PortraitCommentaryBar({
                           onNavigate: emaki.handleNavigate,
                           onSectionStep: emaki.handleSectionStep,
                           isLtr,
+                          spotIndexRows: byobu.spotIndexRows,
+                          spotActiveIndex: byobu.spotActiveIndex,
+                          onNavigateSpot: byobu.handleNavigateSpot,
                         });
                       }}
                       aria-label={t("viewer.sectionList")}

@@ -80,11 +80,9 @@ const useEmakiFullscreen = (navIndex) => {
         trackFullscreenEnter(emakiSlug, navIndex);
 
         // 画面の向きをロック。
-        // スマホ縦画面のショート UI を維持するため、縦向き端末では横向きへ回転させない。
+        // スマホ縦画面から全画面へ入る場合も、従来通り横向き（landscape）へ回転させる。
         try {
-          await screen.orientation.lock(
-            isNarrowPortraitPhone ? "portrait" : orientation
-          );
+          await screen.orientation.lock(orientation || "landscape");
         } catch (orientationError) {
           console.warn(`Failed to lock orientation: ${orientationError}`);
         }
