@@ -275,7 +275,7 @@ const ZoomPlayerControls = ({
       )}
 
       {/* 縦画面ズーム: 「AIに聞く」の軽量トースト */}
-      {isShortUI && askAiToast && (
+      {askAiToast && (
         <div
           className="pointer-events-none absolute left-1/2 top-[6.25rem] z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
           role="status"
@@ -285,10 +285,15 @@ const ZoomPlayerControls = ({
         </div>
       )}
 
-      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有 / AIに聞く） */}
-      {isShortUI && !isCleanMode && (
+      {/* ズーム中: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有 / AIに聞く）
+          画面サイズに関わらず表示。SM横画面以下は下端キャプション上、デスクトップは中央右に配置して下部中央ズームバーと重ねない */}
+      {!isCleanMode && (
         <div
-          className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
+          className={`absolute z-[70] flex flex-col items-center gap-4 pointer-events-auto ${
+            isShortUI
+              ? "right-3 bottom-24 [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
+              : "right-4 top-1/2 -translate-y-1/2"
+          }`}
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
@@ -425,18 +430,7 @@ const ZoomPlayerControls = ({
           >
             ＋
           </button>
-          {/* ポラロイドキャプチャボタン（ズーム中撮影） */}
-          {onCapture && (
-            <button
-              type="button"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
-              onClick={handleCaptureClick}
-              aria-label="Capture polaroid from zoom"
-              title={t("viewer.zoomPolaroidCapture")}
-            >
-              <FontAwesomeIcon icon={faCamera} />
-            </button>
-          )}
+          {/* ポラロイドキャプチャは右端アクションバーに集約済み */}
           {/* ズーム解除（閉じる）ボタン */}
           <button
             type="button"
