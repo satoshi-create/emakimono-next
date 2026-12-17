@@ -7,7 +7,8 @@
     "typePageDesc": "가로 스크롤로 {{name}} 작품을 감상해 보세요.",
     "eraGalleryTitle": "{{name}} 시대의 그림 두루마리",
     "eraPageDesc": "가로 스크롤로 {{name}} 시대의 그림 두루마리를 감상해 보세요.",
-    "authorGalleryTitle": "{{name}}의 작품"
+    "authorGalleryTitle": "{{name}}의 에마키 작품 목록 (총 {{count}}점・해설 포함)",
+    "authorPageDesc": "화가 {{name}}의 {{featured}} 등 총 {{count}}점을 수록. 가로 스크롤 뷰어와 고화질 줌, 장면별 해설과 함께 감상할 수 있습니다."
   },
   "search": "검색",
   "source": "출처",

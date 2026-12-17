@@ -7,7 +7,8 @@
     "typePageDesc": "Explora obras de {{name}} con desplazamiento horizontal.",
     "eraGalleryTitle": "Rollos del período {{name}}",
     "eraPageDesc": "Explora rollos ilustrados del período {{name}} con desplazamiento horizontal.",
-    "authorGalleryTitle": "Obras de {{name}}"
+    "authorGalleryTitle": "{{name}} — Pinturas y rollos ilustrados ({{count}} obras)",
+    "authorPageDesc": "Explora {{count}} obras digitalizadas de {{name}}, incluyendo {{featured}}. Contempla los rollos completos con desplazamiento horizontal, zoom de alta resolución y comentarios."
   },
   "search": "Buscar",
   "source": "Fuente",
@@ -892,8 +893,8 @@
     "galleryLinkLabelEn": "Browse the emaki gallery"
   },
   "emakiHub": {
-    "pagetitle": "Emaki — Rollos narrativos",
-    "metaDesc": "Los emaki son rollos narrativos horizontales japoneses que combinan caligrafía y pintura continua de derecha a izquierda.",
+    "pagetitle": "Emaki — Rollos ilustrados japoneses con desplazamiento horizontal",
+    "metaDesc": "Explora rollos narrativos tradicionales de Japón (emaki) que combinan caligrafía y pintura continua de derecha a izquierda, con zoom de alta resolución y comentarios escena por escena.",
     "breadcrumb": "Emaki — Rollos narrativos",
     "introTitle": "Emaki — Rollos narrativos",
     "intro": "Los emaki son rollos horizontales tradicionales de Japón en los que la caligrafía y la pintura se alternan de derecha a izquierda para desplegar relatos escena por escena.",

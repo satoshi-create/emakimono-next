@@ -30,7 +30,16 @@ const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
   const sampleTitles = sampleItems
     .map((item) => emakiDisplayTitle(item, locale))
     .filter(Boolean)
-    .join(locale === "en" ? ", " : locale === "zh-Hans" ? "、" : "・");
+    .join(
+      locale === "en" ||
+        locale === "es" ||
+        locale === "fr" ||
+        locale === "ko"
+        ? ", "
+        : locale === "zh-Hans"
+          ? "、"
+          : "・"
+    );
 
   const pagetitle =
     count > 0
@@ -40,9 +49,15 @@ const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
   const samplesFragment = sampleTitles
     ? locale === "en"
       ? `, including ${sampleTitles}`
-      : locale === "zh-Hans"
-        ? `『${sampleTitles}』等`
-        : `『${sampleTitles}』などの`
+      : locale === "es"
+        ? `, incluyendo ${sampleTitles}`
+        : locale === "fr"
+          ? `, dont ${sampleTitles}`
+          : locale === "ko"
+            ? ` (${sampleTitles} 등)`
+            : locale === "zh-Hans"
+              ? `『${sampleTitles}』等`
+              : `『${sampleTitles}』などの`
     : "";
 
   const pageDesc =

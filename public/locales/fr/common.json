@@ -7,7 +7,8 @@
     "typePageDesc": "Parcourez les œuvres de type {{name}} en défilement horizontal.",
     "eraGalleryTitle": "Rouleaux de l'époque {{name}}",
     "eraPageDesc": "Découvrez les rouleaux peints de l'époque {{name}} en défilement horizontal.",
-    "authorGalleryTitle": "Œuvres de {{name}}"
+    "authorGalleryTitle": "{{name}} — Peintures et rouleaux illustrés ({{count}} œuvres)",
+    "authorPageDesc": "Découvrez {{count}} œuvres numérisées de {{name}}, dont {{featured}}. Parcourez les rouleaux complets avec défilement horizontal, zoom haute résolution et commentaires."
   },
   "search": "Rechercher",
   "source": "Source",
