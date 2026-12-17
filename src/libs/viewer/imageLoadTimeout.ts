@@ -19,7 +19,7 @@ function logDebug(tag, ...args) {
 export const loadTimeSamples: number[] = [];
 export const MAX_SAMPLES = 8;
 export const TIMEOUT_MULTIPLIER = 2.5;
-export const MIN_MEASURABLE_LOAD_MS = 150;
+export const MIN_MEASURABLE_LOAD_MS = 300;
 
 export const PER_EMAKI_TIMEOUT = {
   "Chōjū-jinbutsu-giga_first": 1.3,
@@ -32,7 +32,7 @@ export const PER_EMAKI_TIMEOUT = {
 export const TIMEOUT_BOUNDS = {
   priority: { min: 3000, max: 12000, fallback: 5000 },
   fullscreen: { min: 4000, max: 15000, fallback: 6000 },
-  universal: { min: 5000, max: 18000, fallback: 8000 },
+  universal: { min: 7000, max: 20000, fallback: 10000 },
 };
 
 // ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ export const getConnectionMultiplier = () => {
   if (!conn) return 1;
   if (conn === "slow-2g") return 2.5;
   if (conn === "2g") return 1.8;
-  if (conn === "3g") return 1.3;
+  if (conn === "3g") return 1.8;
   return 1;
 };
 
