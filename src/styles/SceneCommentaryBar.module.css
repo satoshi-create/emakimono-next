@@ -587,15 +587,23 @@
 /* バー内スワップ: 段構成一覧（サムネイル付き縦リスト）。
    ポップオーバーではなく、解説バー内部の本文とスワップして表示する。
    下部ナビの持ち上がりを抑えるため高さ上限は 32vh */
-/* 目次上部: 段構成 / スポットピン 切替タブ */
+/* 目次上部: 1段構成のピルタブ行（目次 / いいね / スポットピン） */
 .indexTabs {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   padding: 2px 4px 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.indexTabs::-webkit-scrollbar {
+  display: none;
 }
 .indexTab {
+  flex: 0 0 auto;
   padding: 4px 9px;
   border: 1px solid var(--bar-border, rgba(0, 0, 0, 0.08));
   border-radius: var(--radius-control, 6px);

@@ -1,7 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/router";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
 import styles from "@/styles/SceneCommentaryBar.module.css";
+
+// 目次タブの多言語ラベル（未定義ロケールは en にフォールバック）
+const INDEX_TAB_LABELS = {
+  ja: { sections: "目次", likes: "いいね", spots: "スポットピン" },
+  en: { sections: "Chapters", likes: "Most Liked", spots: "Spots" },
+  es: { sections: "Índice", likes: "Más gustados", spots: "Puntos" },
+  fr: { sections: "Index", likes: "Plus aimés", spots: "Points" },
+  ko: { sections: "목차", likes: "좋아요순", spots: "스팟" },
+  "zh-Hans": { sections: "目录", likes: "点赞最多", spots: "看点" },
+};
 
 const CommentarySectionIndex = ({
   indexRows = [],
@@ -18,6 +29,9 @@ const CommentarySectionIndex = ({
   spotActiveIndex = -1,
   onNavigateSpot,
 }) => {
+  const router = useRouter();
+  const locale = router?.locale || "ja";
+  const tabLabels = INDEX_TAB_LABELS[locale] || INDEX_TAB_LABELS.en;
   const activeItemRef = useRef(null);
   const [sortOrder, setSortOrder] = useState("default");
   const [indexTab, setIndexTab] = useState("sections");
@@ -66,23 +80,42 @@ const CommentarySectionIndex = ({
 
   return (
     <>
-      {hasSpotTab ? (
-        <div
-          className={styles.indexTabs}
-          role="tablist"
-          aria-label={t("viewer.sectionList")}
+      <div
+        className={styles.indexTabs}
+        role="tablist"
+        aria-label={t("viewer.sectionList")}
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={!isSpotTab && sortOrder === "default"}
+          className={`${styles.indexTab} ${
+            !isSpotTab && sortOrder === "default" ? styles.indexTabActive : ""
+          }`}
+          onClick={() => {
+            setIndexTab("sections");
+            setSortOrder("default");
+          }}
         >
+          {tabLabels.sections}
+        </button>
+        {enableSceneLikes ? (
           <button
             type="button"
             role="tab"
-            aria-selected={!isSpotTab}
+            aria-selected={!isSpotTab && sortOrder === "likes"}
             className={`${styles.indexTab} ${
-              !isSpotTab ? styles.indexTabActive : ""
+              !isSpotTab && sortOrder === "likes" ? styles.indexTabActive : ""
             }`}
-            onClick={() => setIndexTab("sections")}
+            onClick={() => {
+              setIndexTab("sections");
+              setSortOrder("likes");
+            }}
           >
-            {t("commentary.indexTabSections", { defaultValue: "段構成" })}
+            {tabLabels.likes}
           </button>
+        ) : null}
+        {hasSpotTab ? (
           <button
             type="button"
             role="tab"
@@ -92,45 +125,10 @@ const CommentarySectionIndex = ({
             }`}
             onClick={() => setIndexTab("spots")}
           >
-            {t("commentary.indexTabSpots", {
-              count: spotIndexRows.length,
-              defaultValue: "スポットピン ({{count}})",
-            })}
+            {`${tabLabels.spots} (${spotIndexRows.length})`}
           </button>
-        </div>
-      ) : null}
-      {enableSceneLikes && !isSpotTab ? (
-        <div
-          className="mb-1 flex items-center gap-1 px-1"
-          role="group"
-          aria-label={t("viewer.sectionList")}
-        >
-          <button
-            type="button"
-            aria-pressed={sortOrder === "default"}
-            onClick={() => setSortOrder("default")}
-            className={`rounded px-2 py-1 text-xs font-semibold transition-colors ${
-              sortOrder === "default"
-                ? "bg-slate-900 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
-          >
-            {t("commentary.sortDefault")}
-          </button>
-          <button
-            type="button"
-            aria-pressed={sortOrder === "likes"}
-            onClick={() => setSortOrder("likes")}
-            className={`rounded px-2 py-1 text-xs font-semibold transition-colors ${
-              sortOrder === "likes"
-                ? "bg-slate-900 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
-          >
-            {t("commentary.sortLikes")}
-          </button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
       <nav
         className={`${styles.sectionIndex} ${isLtr ? styles.ltr : ""} ${variant === "modal" ? styles.modalSectionIndex : ""}`}
         aria-label={t("viewer.sectionList")}
