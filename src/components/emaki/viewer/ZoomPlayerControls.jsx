@@ -8,18 +8,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBookOpen,
-  faCamera,
-  faCommentDots,
   faEye,
   faEyeSlash,
   faList,
   faPause,
   faPlay,
-  faShareNodes,
-  faVideo,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import SceneLikeButton from "./SceneLikeButton";
+import ViewerActionRail from "./ViewerActionRail";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -288,106 +284,37 @@ const ZoomPlayerControls = ({
       {/* ズーム中: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有 / AIに聞く）
           画面サイズに関わらず表示。SM横画面以下は下端キャプション上、デスクトップは中央右に配置して下部中央ズームバーと重ねない */}
       {!isCleanMode && (
-        <div
-          className={`absolute z-[70] flex flex-col items-center gap-4 pointer-events-auto ${
-            isShortUI
-              ? "right-3 bottom-24 [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
-              : "right-4 top-1/2 -translate-y-1/2"
-          }`}
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
-        >
-          {typeof sceneLikeIndex === "number" ? (
-            <div className="flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]">
-              <SceneLikeButton
-                titleen={data?.titleen}
-                title={data?.title}
-                chapter={sceneLikeChapter}
-                index={sceneLikeIndex}
-                variant="overlay"
-              />
-              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-                {zoomMessages.likeShort || "Like"}
-              </span>
-            </div>
-          ) : null}
-          {onCapture && (
-            <button
-              type="button"
-              className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
-              onClick={handleCaptureClick}
-              aria-label={zoomMessages.captureShort || "Crop"}
-              title={zoomMessages.captureShort || "Crop"}
-            >
-              <FontAwesomeIcon
-                icon={faCamera}
-                className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
-              />
-              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-                {zoomMessages.captureShort || "Crop"}
-              </span>
-            </button>
-          )}
-          {/* ワンタップ9:16ショート生成（ポラロイドを挟まないパターンA導線） */}
-          <button
-            type="button"
-            className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
-            onClick={() => {
-              trackShortAction("short_video");
-              handleGenerateShortVideo();
-            }}
-            disabled={shortState === "generating"}
-            aria-label={zoomMessages.shortVideo || "Short"}
-            title={zoomMessages.shortVideo || "Short"}
-          >
-            <FontAwesomeIcon
-              icon={faVideo}
-              className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
-            />
-            <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-              {zoomMessages.shortVideo || "Short"}
-            </span>
-          </button>
-          <button
-            type="button"
-            className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
-            onClick={handleShareScene}
-            aria-label={zoomMessages.shareShort || "Share"}
-            title={zoomMessages.shareShort || "Share"}
-          >
-            <FontAwesomeIcon
-              icon={faShareNodes}
-              className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
-            />
-            <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-              {zoomMessages.shareShort || "Share"}
-            </span>
-          </button>
-          {onAskAi && (
-            <button
-              type="button"
-              className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
-              onClick={() => {
-                trackShortAction("ask_ai");
-                onAskAi();
-              }}
-              disabled={Boolean(isAskingAi)}
-              aria-label={zoomMessages.askAi || "Ask AI"}
-              title={zoomMessages.askAi || "Ask AI"}
-            >
-              <FontAwesomeIcon
-                icon={faCommentDots}
-                className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
-              />
-              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-                {isAskingAi
-                  ? zoomMessages.askAiGenerating || "Preparing"
-                  : zoomMessages.askAi || "Ask AI"}
-              </span>
-            </button>
-          )}
-        </div>
+        <ViewerActionRail
+          variant={isShortUI ? "short" : "default"}
+          sceneLikeIndex={sceneLikeIndex}
+          titleen={data?.titleen}
+          title={data?.title}
+          likeChapter={sceneLikeChapter}
+          onCapture={onCapture ? handleCaptureClick : undefined}
+          onGenerateShort={() => {
+            trackShortAction("short_video");
+            handleGenerateShortVideo();
+          }}
+          onShare={handleShareScene}
+          onAskAi={
+            onAskAi
+              ? () => {
+                  trackShortAction("ask_ai");
+                  onAskAi();
+                }
+              : undefined
+          }
+          isAskingAi={isAskingAi}
+          isGeneratingShort={shortState === "generating"}
+          labels={{
+            like: zoomMessages.likeShort || "Like",
+            capture: zoomMessages.captureShort || "Crop",
+            short: zoomMessages.shortVideo || "Short",
+            share: zoomMessages.shareShort || "Share",
+            askAi: zoomMessages.askAi || "Ask AI",
+            askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
+          }}
+        />
       )}
 
       {!isShortUI && (

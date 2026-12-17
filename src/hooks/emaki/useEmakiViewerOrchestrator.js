@@ -748,6 +748,13 @@ export default function useEmakiViewerOrchestrator({
       startPlayMode,
       stopPlayMode,
       isLtr,
+      sceneLikeIndex: zoomSceneMeta.likeIndex,
+      sceneLikeChapter: zoomSceneMeta.chapter,
+      sceneShareUrl: zoomSceneShareUrl,
+      sceneShareTitle: zoomSceneShareTitle,
+      workTitle: emakiDisplayTitle(data, locale),
+      sceneHeading: zoomSceneHeading,
+      openPolaroidModal: handleOpenPolaroidModal,
     },
     overlaysProps: {
       scroll,

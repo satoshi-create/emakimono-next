@@ -38,14 +38,16 @@ function buildAskAiPrompt({ locale, workTitle, sceneHeading }) {
 }
 
 // 表示中のスライス画像をステージ矩形でクリップし、Canvas 上に可視範囲を描画する
-async function renderVisibleRegionToFile({ stageEl, stripEl }) {
+async function renderVisibleRegionToFile({
+  stageEl,
+  stripEl,
+  imgSelector = "img[data-scene-index]",
+}) {
   const stageRect = stageEl?.getBoundingClientRect?.();
   if (!stageRect || !stripEl) return null;
   if (!(stageRect.width > 0) || !(stageRect.height > 0)) return null;
 
-  const imgs = Array.from(
-    stripEl.querySelectorAll('img[data-scene-index]')
-  );
+  const imgs = Array.from(stripEl.querySelectorAll(imgSelector));
   const visible = [];
   imgs.forEach((img) => {
     const rect = img.getBoundingClientRect();
@@ -130,6 +132,8 @@ function downloadFile(file) {
 export function useZoomAskAi({
   stageRef,
   stripRef,
+  containerRef,
+  sceneIndex = null,
   workTitle = "",
   sceneHeading = "",
   isZoomed = false,
@@ -158,22 +162,15 @@ export function useZoomAskAi({
     []
   );
 
-  useEffect(() => {
-    if (isZoomed) return;
-    busyRef.current = false;
-    setIsAskingAi(false);
-    setAskAiToast("");
-  }, [isZoomed]);
-
   const askAi = useCallback(async () => {
     if (busyRef.current) return;
-    const stageEl = stageRef?.current;
+    const stageEl = stageRef?.current || containerRef?.current;
     const stripEl =
       stripRef?.current ||
-      (typeof document !== "undefined"
+      (isZoomed && typeof document !== "undefined"
         ? document.querySelector('[data-zoom-strip="true"]')
         : null);
-    if (!stageEl || !stripEl) return;
+    if (!stageEl) return;
 
     busyRef.current = true;
     setIsAskingAi(true);
@@ -193,7 +190,31 @@ export function useZoomAskAi({
         }
       }
 
-      const file = await renderVisibleRegionToFile({ stageEl, stripEl });
+      let file = null;
+      if (isZoomed) {
+        if (!stripEl) return;
+        file = await renderVisibleRegionToFile({ stageEl, stripEl });
+      } else {
+        // 非ズーム時: 通常表示の section#scene-{index} 配下の画像から可視範囲を切り出す
+        const root = containerRef?.current || stageEl;
+        const validIndex =
+          typeof sceneIndex === "number" && Number.isFinite(sceneIndex);
+        const sceneEl = validIndex
+          ? root?.querySelector?.(`section#scene-${sceneIndex}`) ||
+            (typeof document !== "undefined"
+              ? document.querySelector(`section#scene-${sceneIndex}`)
+              : null)
+          : null;
+        if (!sceneEl) {
+          showToast(askMessages.askAiError || "");
+          return;
+        }
+        file = await renderVisibleRegionToFile({
+          stageEl,
+          stripEl: sceneEl,
+          imgSelector: "img",
+        });
+      }
       if (!file) {
         showToast(askMessages.askAiError || "");
         return;
@@ -240,6 +261,9 @@ export function useZoomAskAi({
   }, [
     stageRef,
     stripRef,
+    containerRef,
+    sceneIndex,
+    isZoomed,
     workTitle,
     sceneHeading,
     locale,
