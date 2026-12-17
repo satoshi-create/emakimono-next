@@ -514,27 +514,39 @@ export default function useEmakiViewerOrchestrator({
     onZoomOpenTrack: handleZoomOpenWithTrack,
     onZoomCloseTrack: handleZoomCloseWithTrack,
     orientation,
+    navIndex,
+    setnavIndex,
   });
 
-  // スマホ横画面: 全画面ボタン押下でも ZoomLayer（ショートUI）を開く。
+  // スマホ（横画面・縦画面の狭幅）: 全画面ボタン押下でも ZoomLayer（ショートUI）を開く。
   // 全画面状態が false→true になった瞬間のみ連動し、ズーム解除時は全画面も解除する。
   const prevToggleFullscreenRef = useRef(Boolean(toggleFullscreen));
   useEffect(() => {
     const wasFullscreen = prevToggleFullscreenRef.current;
     prevToggleFullscreenRef.current = Boolean(toggleFullscreen);
-    if (!isMobileLandscape) return;
+    const isPhoneNarrow =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches;
+    const opensShortZoom =
+      isMobileLandscape || (orientation === "portrait" && isPhoneNarrow);
+    if (!opensShortZoom) return;
     if (!wasFullscreen && toggleFullscreen && !isZoomed) {
       toggleZoom();
     }
-  }, [toggleFullscreen, isMobileLandscape, isZoomed, toggleZoom]);
+  }, [toggleFullscreen, isMobileLandscape, orientation, isZoomed, toggleZoom]);
 
   const handleResetZoom = useCallback(() => {
-    const shouldExitFullscreen = isMobileLandscape && Boolean(toggleFullscreen);
+    const isPhoneNarrow =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches;
+    const openedShortZoom =
+      isMobileLandscape || (orientation === "portrait" && isPhoneNarrow);
+    const shouldExitFullscreen = openedShortZoom && Boolean(toggleFullscreen);
     resetZoom();
     if (shouldExitFullscreen) {
       handleFullScreen("landscape");
     }
-  }, [isMobileLandscape, toggleFullscreen, resetZoom, handleFullScreen]);
+  }, [isMobileLandscape, orientation, toggleFullscreen, resetZoom, handleFullScreen]);
 
   const hasCommentaryData = Boolean(scroll);
   const isByobu = isByobuScroll(data);

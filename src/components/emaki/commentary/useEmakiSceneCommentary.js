@@ -45,6 +45,8 @@ export function useEmakiSceneCommentary({
   handleToId,
   viewMode,
   setViewMode,
+  setExpanded,
+  setClosed,
   selectedSpot,
   isByobuSpotMode,
   onIdlePauseChange,
@@ -262,12 +264,16 @@ export function useEmakiSceneCommentary({
     const id = selectedSpot?.id ? String(selectedSpot.id) : null;
     if (id && id !== prevSelectedSpotIdRef.current) {
       setContentTab("spot");
+      // スポットピン選択時はコメンタリーバーを閉じ状態からでも展開し、解説タブを表示する
+      setViewMode?.("commentary");
+      setExpanded?.(true);
+      setClosed?.(false);
     }
     if (!id) {
       setContentTab("scene");
     }
     prevSelectedSpotIdRef.current = id;
-  }, [selectedSpot?.id]);
+  }, [selectedSpot?.id, setViewMode, setExpanded, setClosed]);
 
   useEffect(() => {
     const paused = isFolkloreOpen || Boolean(folkloreItem);

@@ -56,11 +56,12 @@ export function useCommentaryBarShell({
   }, []);
   const [indexModalOpen, setIndexModalOpen] = useState(false);
 
-  // 解説バーを開くときは目次モーダルの状態を必ずリセットする
+  // 解説バーを開くときは目次モーダルの状態を必ずリセットし、本文も展開状態にする
   const openCommentary = useCallback(() => {
     setViewMode("commentary");
     setIndexModalOpen(false);
     setClosed(false);
+    setExpanded(true);
   }, [setViewMode]);
 
   // 独立目次トリガーはモーダルだけを開き、バー本体の開閉には触れない

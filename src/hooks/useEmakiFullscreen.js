@@ -28,6 +28,8 @@ const useEmakiFullscreen = (navIndex) => {
   const fullscreenTransitionTimerRef = useRef(null);
   // 計測用: ボタン操作での終了計測済みフラグ
   const fullscreenExitTrackedRef = useRef(false);
+  // Fullscreen API 非対応端末（iOS Safari 等）のスマホ縦向け疑似全画面フラグ
+  const pseudoFullscreenRef = useRef(false);
 
   // キーボードショートカット（F: 全画面入/切）用に最新の handleFullScreen を保持
   // handleFullScreen は毎レンダーで再生成されるため、ref 経由で最新版を参照する
@@ -41,9 +43,24 @@ const useEmakiFullscreen = (navIndex) => {
     const de = document.documentElement; // ドキュメントのルート要素
     const isFullscreen =
       !!document.fullscreenElement || !!document.webkitFullscreenElement;
+    const isNarrowPortraitPhone =
+      typeof window !== "undefined" &&
+      window.matchMedia("(orientation: portrait)").matches &&
+      window.innerWidth <= 767;
 
     // 計測用: 絵巻IDをURLから取得
     const emakiSlug = router.asPath.split("#")[0].replace("/", "");
+
+    // 疑似全画面中の再押下は解除へ
+    if (pseudoFullscreenRef.current) {
+      pseudoFullscreenRef.current = false;
+      document.documentElement.classList.remove("fullscreen-enabled");
+      setToggleFullscreen(false);
+      trackFullscreenExit(emakiSlug, "button");
+      fullscreenExitTrackedRef.current = true;
+      isFullscreenTransitioningRef.current = false;
+      return;
+    }
 
     try {
       if (!isFullscreen) {
@@ -62,9 +79,12 @@ const useEmakiFullscreen = (navIndex) => {
         // 計測: フルスクリーン開始
         trackFullscreenEnter(emakiSlug, navIndex);
 
-        // 画面の向きをロック
+        // 画面の向きをロック。
+        // スマホ縦画面のショート UI を維持するため、縦向き端末では横向きへ回転させない。
         try {
-          await screen.orientation.lock(orientation);
+          await screen.orientation.lock(
+            isNarrowPortraitPhone ? "portrait" : orientation
+          );
         } catch (orientationError) {
           console.warn(`Failed to lock orientation: ${orientationError}`);
         }
@@ -88,6 +108,14 @@ const useEmakiFullscreen = (navIndex) => {
       // Step B修正: エラー時はfullscreenchangeイベントが発火しない可能性があるため
       // フラグを即座に解除（スクロール操作がブロックされ続けることを防ぐ）
       isFullscreenTransitioningRef.current = false;
+      // iOS Safari 等 Fullscreen API 非対応のスマホ縦画面では、
+      // 疑似全画面クラス + state を立ててショート UI ズームを開けるようにする
+      if (isNarrowPortraitPhone) {
+        pseudoFullscreenRef.current = true;
+        document.documentElement.classList.add("fullscreen-enabled");
+        setToggleFullscreen(true);
+        trackFullscreenEnter(emakiSlug, navIndex);
+      }
     }
   };
 
@@ -182,6 +210,14 @@ const useEmakiFullscreen = (navIndex) => {
       if (isSamePageShallow) {
         return;
       }
+    }
+
+    // 疑似全画面（Fullscreen API 非対応端末）も別ページ遷移時に解除する
+    if (pseudoFullscreenRef.current) {
+      pseudoFullscreenRef.current = false;
+      document.documentElement.classList.remove("fullscreen-enabled");
+      setToggleFullscreen(false);
+      return;
     }
 
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;

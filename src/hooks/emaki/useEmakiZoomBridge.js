@@ -57,6 +57,8 @@ export default function useEmakiZoomBridge({
   onZoomOpenTrack,
   onZoomCloseTrack,
   orientation = "",
+  navIndex,
+  setnavIndex,
 }) {
   // ---------------------------------------------------------------------------
   // 1. 状態管理（State）
@@ -450,6 +452,7 @@ export default function useEmakiZoomBridge({
       rectH,
       targetRect,
       readingDirection: readingDirectionArg,
+      skipSpotClamp = false,
     }) => {
       const scrollLtr =
         (readingDirectionArg ?? data?.readingDirection) === "ltr";
@@ -580,9 +583,9 @@ export default function useEmakiZoomBridge({
           : typeof targetScale === "number" && Number.isFinite(targetScale)
             ? targetScale
             : undefined;
-      // スマホ縦のスポットジャンプは fitScale 含め上限クランプ（PC・横は据え置き）
+      // スポットジャンプは倍率上限クランプ。目次ジャンプ時は現在倍率を維持する
       const startScale =
-        typeof rawStartScale === "number"
+        typeof rawStartScale === "number" && !skipSpotClamp
           ? clampSpotJumpScale(rawStartScale)
           : rawStartScale;
       logDebug("JUMP_3_PAN", {
@@ -621,6 +624,145 @@ export default function useEmakiZoomBridge({
   if (zoomToSlicePercentRef) {
     zoomToSlicePercentRef.current = zoomToSlicePercent;
   }
+
+  // ---------------------------------------------------------------------------
+  // [フロー 7.5] ズーム中の現在シーン → navIndex 同期 / navIndex ジャンプ → カメラ移動
+  //   - ユーザーのパン/スワイプで中央シーンが変わったら navIndex を更新し、
+  //     コメンタリーバー/下部キャプションを連動させる
+  //   - 目次等の handleNavigate / handleToId（navIndex 変更）ではズームカメラも対象段へ移動する
+  // ---------------------------------------------------------------------------
+  const prevNavIndexRef = useRef(navIndex);
+  const selfNavLinkIdRef = useRef(null);
+
+  const resolveEmakiIndexForNav = useCallback(
+    (navValue) => {
+      const emakis = Array.isArray(data?.emakis) ? data.emakis : [];
+      const asNum = Number(navValue);
+      if (!emakis.length) {
+        return Number.isFinite(asNum) ? Math.max(0, Math.trunc(asNum)) : 0;
+      }
+      let idx = emakis.findIndex((it) => Number(it?.linkId) === asNum);
+      if (idx < 0 && Number.isInteger(asNum) && asNum >= 0 && asNum < emakis.length) {
+        idx = asNum;
+      }
+      if (idx < 0) idx = 0;
+      // 詞書など画像を持たない段は近傍の画像スライスへ寄せる（カメラ計算の前提）
+      if (emakis[idx]?.src) return idx;
+      for (let i = idx + 1; i < emakis.length; i += 1) {
+        if (emakis[i]?.src) return i;
+      }
+      for (let i = idx - 1; i >= 0; i -= 1) {
+        if (emakis[i]?.src) return i;
+      }
+      return idx;
+    },
+    [data?.emakis]
+  );
+
+  const computeZoomCenterEmakiIndex = useCallback(() => {
+    const slices = zoomSlices;
+    if (!Array.isArray(slices) || !slices.length) return null;
+    const stageEl = getStageEl();
+    const rowH = zoomStageMetrics.height || stageEl?.clientHeight || 0;
+    if (!(rowH > 0)) return null;
+    const safeScale =
+      Number.isFinite(zoomScale) && zoomScale > 0 ? zoomScale : 1;
+    const safePanX = Number.isFinite(panX) ? panX : 0;
+    let stripWidthPx = 0;
+    for (let i = 0; i < slices.length; i += 1) {
+      stripWidthPx += sceneWidthPx(slices[i], rowH);
+    }
+    if (!(stripWidthPx > 0)) return null;
+    // ZoomLayer の transform は translate(panX) scale(scale)（origin: center center）
+    const centerContentX = stripWidthPx / 2 - safePanX / safeScale;
+    // RTL(row-reverse) は左→右が配列の逆順
+    const ordered = isLtrScroll ? slices : [...slices].reverse();
+    let acc = 0;
+    let fallback = ordered[ordered.length - 1]?.key ?? null;
+    for (let i = 0; i < ordered.length; i += 1) {
+      const slice = ordered[i];
+      const w = sceneWidthPx(slice, rowH);
+      if (!(w > 0)) continue;
+      if (centerContentX < acc + w + 0.5) return slice.key;
+      acc += w;
+      fallback = slice.key;
+    }
+    return fallback;
+  }, [zoomSlices, zoomStageMetrics.height, zoomScale, panX, getStageEl, isLtrScroll]);
+
+  // navIndex（目次ジャンプ / handleToId 由来）の変更に追従してズームカメラを対象段へ移す。
+  // パン同期で自分が setnavIndex した値は selfNavLinkIdRef で読み飛ばす。
+  useEffect(() => {
+    const prev = prevNavIndexRef.current;
+    prevNavIndexRef.current = navIndex;
+    if (!isZoomed) return;
+    if (prev === navIndex) return;
+    if (
+      selfNavLinkIdRef.current != null &&
+      Number(selfNavLinkIdRef.current) === Number(navIndex)
+    ) {
+      selfNavLinkIdRef.current = null;
+      return;
+    }
+    if (!Number.isFinite(Number(navIndex))) return;
+    const targetIndex = resolveEmakiIndexForNav(navIndex);
+    zoomToSlicePercent({
+      sliceIndex: targetIndex,
+      centerX: 50,
+      centerY: 50,
+      targetScale: zoomScale,
+      skipSpotClamp: true,
+      readingDirection: data?.readingDirection,
+    });
+  }, [
+    navIndex,
+    isZoomed,
+    resolveEmakiIndexForNav,
+    zoomToSlicePercent,
+    zoomScale,
+    data?.readingDirection,
+  ]);
+
+  // ズーム中のパン/スワイプで中央シーンが変わったら navIndex を更新する。
+  useEffect(() => {
+    if (!isZoomed || typeof setnavIndex !== "function") return;
+    if (
+      programmaticJumpUntilRef.current &&
+      Date.now() < programmaticJumpUntilRef.current
+    ) {
+      return;
+    }
+    const centerKey = computeZoomCenterEmakiIndex();
+    if (!Number.isInteger(centerKey)) return;
+    const emakis = Array.isArray(data?.emakis) ? data.emakis : [];
+    const linkId =
+      typeof emakis[centerKey]?.linkId === "number"
+        ? emakis[centerKey].linkId
+        : centerKey;
+    if (!Number.isFinite(Number(linkId))) return;
+    const nextNav = Number(linkId);
+    if (nextNav === Number(navIndex)) return;
+    if (
+      selfNavLinkIdRef.current != null &&
+      Number(selfNavLinkIdRef.current) === nextNav
+    ) {
+      return;
+    }
+    selfNavLinkIdRef.current = nextNav;
+    setnavIndex(nextNav);
+  }, [
+    isZoomed,
+    setnavIndex,
+    computeZoomCenterEmakiIndex,
+    data?.emakis,
+    navIndex,
+    panX,
+    panY,
+    zoomScale,
+    zoomCenterIndex,
+    zoomStageMetrics,
+    zoomSlices,
+  ]);
 
   // ---------------------------------------------------------------------------
   // [フロー 8] ズームリセット時の状態初期化

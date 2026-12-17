@@ -347,6 +347,8 @@ export function useByobuSpotCommentary({
   titleen,
   onSelectSpot,
   setViewMode,
+  setExpanded,
+  setClosed,
   setIsFolkloreOpen,
 }) {
   // 1. スポットガイド有無・表示モード（未選択=段解説 / 選択中=スポット解説）
@@ -398,10 +400,24 @@ export function useByobuSpotCommentary({
           ? getMasterByRawSpotId(spot.id)
           : null;
       const desc = resolveByobuSpotSummary(spot, master, locale);
+      const rawX = spot?.x;
+      const rawY = spot?.y;
+      const hasCoords =
+        rawX !== null &&
+        rawX !== undefined &&
+        rawX !== "" &&
+        rawY !== null &&
+        rawY !== undefined &&
+        rawY !== "" &&
+        Number.isFinite(Number(rawX)) &&
+        Number.isFinite(Number(rawY));
       return {
         linkId: row.linkId,
         title: rowTitle,
         desc: stripHtml(String(desc || "")),
+        coords: hasCoords
+          ? `x: ${Number(rawX).toFixed(1)}%, y: ${Number(rawY).toFixed(1)}%`
+          : null,
         thumb: row.sliceSrc
           ? buildCloudflareImageUrl(row.sliceSrc, [], {
               purpose: "display",
@@ -489,6 +505,8 @@ export function useByobuSpotCommentary({
     if (!entry?.spot) return;
     onSelectSpot?.(entry.spot);
     setViewMode("commentary");
+    setExpanded?.(true);
+    setClosed?.(false);
     setIsFolkloreOpen?.(false);
   };
 

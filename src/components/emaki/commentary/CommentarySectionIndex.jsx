@@ -123,7 +123,27 @@ const CommentarySectionIndex = ({
                   </span>
                 </span>
                 <span className={styles.indexText}>
-                  <span className={styles.indexTitle}>{row.title}</span>
+                  <span style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }}>
+                    <span className={styles.indexTitle} style={{ minWidth: 0 }}>
+                      {row.title}
+                    </span>
+                    {row.coords ? (
+                      <span
+                        style={{
+                          flexShrink: 0,
+                          fontFamily:
+                            "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+                          fontVariantNumeric: "tabular-nums",
+                          fontSize: "0.62rem",
+                          lineHeight: 1.4,
+                          color: "var(--clr-text-muted)",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {row.coords}
+                      </span>
+                    ) : null}
+                  </span>
                   {row.desc ? (
                     <span className={styles.indexDesc}>{row.desc}</span>
                   ) : null}

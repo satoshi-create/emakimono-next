@@ -218,6 +218,8 @@ const SceneCommentaryBar = ({
     onSelectSpot: onSelectSpotFromCommentary,
     onClearSelectedSpot,
     setViewMode: shell.setViewMode,
+    setExpanded: shell.setExpanded,
+    setClosed: shell.setClosed,
     setIsFolkloreOpen,
   });
 
@@ -231,6 +233,8 @@ const SceneCommentaryBar = ({
     handleToId,
     viewMode: shell.viewMode,
     setViewMode: shell.setViewMode,
+    setExpanded: shell.setExpanded,
+    setClosed: shell.setClosed,
     selectedSpot,
     isByobuSpotMode: byobu.isByobuSpotMode,
     onIdlePauseChange,
@@ -267,15 +271,26 @@ const SceneCommentaryBar = ({
     Array.isArray(data?.panels) &&
     data.panels.length > 1;
 
+  const canSpotSwipe =
+    isPortraitLike &&
+    !isZoomed &&
+    byobu.isByobuSpotMode &&
+    Array.isArray(allSpots) &&
+    allSpots.length > 1;
+
   const canSectionSwipe =
     isPortraitLike &&
     !isZoomed &&
     !byobu.isByobuSpotMode &&
     (canPanelSwipe || hasMultipleSections);
 
+  // スポット選択モードと通常段モードは遷移関数・添字空間が異なるため、
+  // スワイプ可否を明示的に分離して混線を防ぐ。
+  const canBarSwipe = canSpotSwipe || canSectionSwipe;
+
   const onSectionSwipeStart = useCallback(
     (e) => {
-      if (!canSectionSwipe || !e.touches?.[0]) return;
+      if (!canBarSwipe || !e.touches?.[0]) return;
       const t = e.touches[0];
       sectionSwipeRef.current = {
         x: t.clientX,
@@ -283,22 +298,30 @@ const SceneCommentaryBar = ({
         fired: false,
       };
     },
-    [canSectionSwipe]
+    [canBarSwipe]
   );
 
   const onSectionSwipeEnd = useCallback(
     (e) => {
       const start = sectionSwipeRef.current;
       sectionSwipeRef.current = null;
-      if (!canSectionSwipe || !start || start.fired) return;
+      if (!canBarSwipe || !start || start.fired) return;
       const t = e.changedTouches?.[0];
       if (!t) return;
       const dx = t.clientX - start.x;
       const dy = t.clientY - start.y;
       if (!(Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4)) return;
       start.fired = true;
-      // RTL: 左→右で次の段 / LTR: 右→左（カルーセル）で次の段
+      // RTL: 左→右で次の段/スポット / LTR: 右→左で次の段/スポット
       const goNext = isLtr ? dx < 0 : dx > 0;
+      if (canSpotSwipe) {
+        // handleNavigateSpot は allSpots の配列添字（linkId ではない）を受け取る
+        const nextSpotIdx = byobu.spotActiveIndex + (goNext ? 1 : -1);
+        if (nextSpotIdx >= 0 && nextSpotIdx < allSpots.length) {
+          byobu.handleNavigateSpot(nextSpotIdx);
+        }
+        return;
+      }
       if (canPanelSwipe) {
         const panels = data.panels;
         const hasExplicit =
@@ -320,10 +343,14 @@ const SceneCommentaryBar = ({
       emaki.handleSectionStep(goNext ? 1 : -1);
     },
     [
-      canSectionSwipe,
+      canBarSwipe,
+      canSpotSwipe,
       canPanelSwipe,
       isLtr,
       data?.panels,
+      allSpots.length,
+      byobu.spotActiveIndex,
+      byobu.handleNavigateSpot,
       emaki.selectedPanelIndex,
       emaki.handleNavigatePanel,
       emaki.handleSectionStep,

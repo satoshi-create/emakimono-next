@@ -18,16 +18,20 @@ export { resolvePanoramaCoordToSlice };
 
 /** スマホ縦画面のスポットジャンプ拡大上限（周囲の文脈を残す） */
 const PORTRAIT_NARROW_SPOT_ZOOM_CAP = 1.6;
+/** デスクトップ等のスポットジャンプ拡大上限（対象が見切れないよう引きで収める） */
+const DESKTOP_SPOT_ZOOM_CAP = 2.6;
 
 function isPortraitNarrowViewport() {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(orientation: portrait)").matches && window.innerWidth <= 767;
 }
 
-/** スマホ縦のみスポットジャンプ倍率を上限クランプ。PC・横画面は従来通り。 */
+/** スポットジャンプ倍率を上限クランプ。スマホ縦は 1.6、それ以外も 2.6 で頭打ち。 */
 export function clampSpotJumpScale(scale) {
   if (typeof scale !== "number" || !Number.isFinite(scale)) return scale;
-  return isPortraitNarrowViewport() ? Math.min(scale, PORTRAIT_NARROW_SPOT_ZOOM_CAP) : scale;
+  return isPortraitNarrowViewport()
+    ? Math.min(scale, PORTRAIT_NARROW_SPOT_ZOOM_CAP)
+    : Math.min(scale, DESKTOP_SPOT_ZOOM_CAP);
 }
 
 /** 鑑賞者向け通し番号（1始まり）の算出: 詞書ありは段数(activeIndex+1)、詞書なしはスライス通し番号 */
@@ -87,7 +91,7 @@ function buildSpotLanding(emakis, sliceIndex, c, readingDirection, rectWH = {}) 
   const slice = emakis[sliceIndex];
   const targetScale =
     rectW != null && rectH != null
-      ? Math.min(4.6, Math.max(2.2, Math.min(80 / Math.max(rectW, 12), 80 / Math.max(rectH, 12))))
+      ? Math.min(DESKTOP_SPOT_ZOOM_CAP, Math.max(2.2, Math.min(60 / Math.max(rectW, 12), 60 / Math.max(rectH, 12))))
       : 2.6;
   return {
     linkId: typeof slice?.linkId === "number" ? slice.linkId : sliceIndex, sliceIndex,
@@ -100,7 +104,7 @@ function resolveZoomTargetScale(rectW, rectH, explicitScale) {
   let scale = typeof explicitScale === "number" && Number.isFinite(explicitScale)
     ? Math.min(5.5, Math.max(1.2, explicitScale)) : 2.6;
   if (explicitScale === undefined && rectW != null && rectH != null) {
-    scale = Math.min(5.5, Math.max(1.2, Math.min(80 / Math.max(rectW, 4), 80 / Math.max(rectH, 4))));
+    scale = Math.min(DESKTOP_SPOT_ZOOM_CAP, Math.max(1.2, Math.min(60 / Math.max(rectW, 4), 60 / Math.max(rectH, 4))));
   }
   return clampSpotJumpScale(scale);
 }
