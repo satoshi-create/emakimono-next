@@ -11,53 +11,53 @@ export const REFERENCES_MASTER: ReferencesMasterMap = {
   kusouzumaki: [
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/0fOb4AVd](https://amzn.asia/d/0fOb4AVd)",
+      url: "https://amzn.asia/d/0fOb4AVd",
       title: "『九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川選書）",
     },
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/00PCylhJ](https://amzn.asia/d/00PCylhJ)",
+      url: "https://amzn.asia/d/00PCylhJ",
       title: "『増補 九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川ソフィア文庫）",
     },
   ],
   kusouzu_kobayasieieitaku: [
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/0fOb4AVd](https://amzn.asia/d/0fOb4AVd)",
+      url: "https://amzn.asia/d/0fOb4AVd",
       title: "『九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川選書）",
     },
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/00PCylhJ](https://amzn.asia/d/00PCylhJ)",
+      url: "https://amzn.asia/d/00PCylhJ",
       title: "『増補 九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川ソフィア文庫）",
     },
   ],
   kusoushiemaki: [
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/0fOb4AVd](https://amzn.asia/d/0fOb4AVd)",
+      url: "https://amzn.asia/d/0fOb4AVd",
       title: "『九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川選書）",
     },
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/00PCylhJ](https://amzn.asia/d/00PCylhJ)",
+      url: "https://amzn.asia/d/00PCylhJ",
       title: "『増補 九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川ソフィア文庫）",
     },
   ],
   "nine-stages-of-decay-empress-danrin": [
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/0fOb4AVd](https://amzn.asia/d/0fOb4AVd)",
+      url: "https://amzn.asia/d/0fOb4AVd",
       title: "『九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川選書）",
     },
     {
       type: "amazon",
-      url: "[https://amzn.asia/d/00PCylhJ](https://amzn.asia/d/00PCylhJ)",
+      url: "https://amzn.asia/d/00PCylhJ",
       title: "『増補 九相図をよむ 朽ちてゆく死体の美術』（山本聡美 著 角川ソフィア文庫）",
     },
     {
       type: "ウェブサイト",
-      url: "[https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%81%E3%83%A3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%B3](https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%81%E3%83%A3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%B3)",
+      url: "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%81%E3%83%A3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%B3",
       title: "リチャード・レイン（ウィキペディア）",
     },
   ],
@@ -105,67 +105,67 @@ export const REFERENCES_MASTER: ReferencesMasterMap = {
   kusouzu_wellcome_noble_lady: [
     {
       type: "ウェブサイト",
-      url: "[https://wellcomecollection.org/works/m4pnfgjd](https://wellcomecollection.org/works/m4pnfgjd)",
+      url: "https://wellcomecollection.org/works/m4pnfgjd",
       title: "Kusōzu: the death of a noble lady and the decay of her body. Watercolours | Wellcome Collection",
     },
   ],
   tsukumogami: [
     {
       type: "所蔵機関（上巻）",
-      url: "[https://dl.ndl.go.jp/pid/2574271](https://dl.ndl.go.jp/pid/2574271)",
+      url: "https://dl.ndl.go.jp/pid/2574271",
       title: "付喪神絵巻（上）| 国立国会図書館デジタルコレクション",
     },
     {
       type: "転載条件",
-      url: "[https://www.ndl.go.jp/use/reproduction](https://www.ndl.go.jp/use/reproduction)",
+      url: "https://www.ndl.go.jp/use/reproduction",
       title: "国立国会図書館ウェブサイトからのコンテンツの転載",
     },
     {
       type: "あらすじ参考",
-      url: "[https://rmda.kulib.kyoto-u.ac.jp/item/rb00013599/explanation/otogi_05](https://rmda.kulib.kyoto-u.ac.jp/item/rb00013599/explanation/otogi_05)",
+      url: "https://rmda.kulib.kyoto-u.ac.jp/item/rb00013599/explanation/otogi_05",
       title: "挿絵とあらすじで楽しむお伽草子 第5話 付喪神 | 京都大学",
     },
     {
       type: "所蔵機関（下巻）",
-      url: "[https://dl.ndl.go.jp/pid/2574272](https://dl.ndl.go.jp/pid/2574272)",
+      url: "https://dl.ndl.go.jp/pid/2574272",
       title: "付喪神絵巻（下）| 国立国会図書館デジタルコレクション",
     },
   ],
   hyakki_no_zu_nichibun: [
     {
       type: "所蔵機関",
-      url: "[https://da.nichibun.ac.jp/item/004218673](https://da.nichibun.ac.jp/item/004218673)",
+      url: "https://da.nichibun.ac.jp/item/004218673",
       title: "百鬼ノ圖 | 日文研デジタルアーカイブ",
     },
     {
       type: "利用規約",
-      url: "[https://da.nichibun.ac.jp/about](https://da.nichibun.ac.jp/about)",
+      url: "https://da.nichibun.ac.jp/about",
       title: "このサイトについて | 日文研デジタルアーカイブ",
     },
   ],
   hyakki_kokkai_a: [
     {
       type: "所蔵機関",
-      url: "[https://dl.ndl.go.jp/pid/2541003](https://dl.ndl.go.jp/pid/2541003)",
+      url: "https://dl.ndl.go.jp/pid/2541003",
       title: "百鬼夜行絵巻 | 国立国会図書館デジタルコレクション",
     },
   ],
   hyakki_utokyo: [
     {
       type: "所蔵機関",
-      url: "[https://da.dl.itc.u-tokyo.ac.jp/portal/assets/fbd0479b-dbb4-4eaa-95b8-f27e1c423e4b](https://da.dl.itc.u-tokyo.ac.jp/portal/assets/fbd0479b-dbb4-4eaa-95b8-f27e1c423e4b)",
+      url: "https://da.dl.itc.u-tokyo.ac.jp/portal/assets/fbd0479b-dbb4-4eaa-95b8-f27e1c423e4b",
       title: "百鬼夜行図 | 東京大学デジタルアーカイブポータル",
     },
   ],
   "genjimonogatari-emaki-tokugawa": [
     {
       type: "所蔵機関",
-      url: "[https://dl.ndl.go.jp/pid/1685003](https://dl.ndl.go.jp/pid/1685003)",
+      url: "https://dl.ndl.go.jp/pid/1685003",
       title: "源氏物語絵巻（国立国会図書館デジタルコレクション）",
     },
     {
       type: "ウェブサイト",
-      url: "[http://www.meijigakuin.ac.jp/~pmjs/resources/genji/genjichapters.pdf](http://www.meijigakuin.ac.jp/~pmjs/resources/genji/genjichapters.pdf)",
+      url: "http://www.meijigakuin.ac.jp/~pmjs/resources/genji/genjichapters.pdf",
       title: "Chapters of Genji monogatari (The Tale of Genji)",
     },
     {
@@ -177,17 +177,17 @@ export const REFERENCES_MASTER: ReferencesMasterMap = {
   rakuchu_rakugai_funaki: [
     {
       type: "所蔵機関",
-      url: "[https://colbase.nich.go.jp/collection_items/tnm/A-11168?locale=ja](https://colbase.nich.go.jp/collection_items/tnm/A-11168?locale=ja)",
+      url: "https://colbase.nich.go.jp/collection_items/tnm/A-11168?locale=ja",
       title: "洛中洛外図屏風（舟木本）| ColBase（国立文化財機構所蔵品統合検索システム）",
     },
     {
       type: "解説",
-      url: "[https://emuseum.nich.go.jp/detail?content_base_id=100318](https://emuseum.nich.go.jp/detail?content_base_id=100318)",
+      url: "https://emuseum.nich.go.jp/detail?content_base_id=100318",
       title: "洛中洛外図屏風（舟木本）| e国宝（国立文化財機構）",
     },
     {
       type: "指定文化財",
-      url: "[https://kunishitei.bunka.go.jp/heritage/detail/201/00011697](https://kunishitei.bunka.go.jp/heritage/detail/201/00011697)",
+      url: "https://kunishitei.bunka.go.jp/heritage/detail/201/00011697",
       title: "紙本金地著色洛中洛外図（岩佐勝以筆／六曲屏風）| 国指定文化財等データベース",
     },
   ],
