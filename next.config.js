@@ -216,6 +216,11 @@ const nextConfig = {
         destination: "/type/emaki?sort=views",
         permanent: true,
       },
+      {
+        source: "/emaki",
+        destination: "/type/emaki",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
