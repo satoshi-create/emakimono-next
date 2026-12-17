@@ -1,0 +1,253 @@
+/**
+ * useZoomAskAi.js — ズーム中「AIに聞く」フック。
+ *
+ * 現在表示中の範囲をオフスクリーン Canvas に画像化し、作品名・段の見出し入りの
+ * 質問プロンプトを生成してクリップボードへ自動コピーしたうえで、
+ * Web Share API（files + text）で OS 標準共有シートへ渡す。
+ * ファイル共有非対応環境では画像ダウンロード保存＋完了トーストへフォールバックする。
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
+
+// =============================================================================
+// 1. 定数・ヘルパー
+// =============================================================================
+
+// 共有画像の長辺上限（モバイルメモリ圧迫と共有サイズ過大を防ぐ）
+const MAX_CANVAS_EDGE = 1600;
+const CANVAS_BG = "#f5f0e6";
+
+function buildAskAiPrompt({ locale, workTitle, sceneHeading }) {
+  const lang = String(locale || "ja").slice(0, 2);
+  const title = String(workTitle || "").trim();
+  const heading = String(sceneHeading || "").trim();
+
+  if (lang === "ja") {
+    const headingPart = heading ? `（${heading}）` : "";
+    if (title) {
+      return `これは『${title}』${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
+    }
+    return `これは絵巻物${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
+  }
+
+  const headingPart = heading ? ` (${heading})` : "";
+  if (title) {
+    return `This is part of "${title}"${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
+  }
+  return `This is part of an emaki scroll${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
+}
+
+// 表示中のスライス画像をステージ矩形でクリップし、Canvas 上に可視範囲を描画する
+async function renderVisibleRegionToFile({ stageEl, stripEl }) {
+  const stageRect = stageEl?.getBoundingClientRect?.();
+  if (!stageRect || !stripEl) return null;
+  if (!(stageRect.width > 0) || !(stageRect.height > 0)) return null;
+
+  const imgs = Array.from(
+    stripEl.querySelectorAll('img[data-scene-index]')
+  );
+  const visible = [];
+  imgs.forEach((img) => {
+    const rect = img.getBoundingClientRect();
+    if (!(rect.width > 0) || !(rect.height > 0)) return;
+    const x1 = Math.max(rect.left, stageRect.left);
+    const y1 = Math.max(rect.top, stageRect.top);
+    const x2 = Math.min(rect.right, stageRect.right);
+    const y2 = Math.min(rect.bottom, stageRect.bottom);
+    if (x2 - x1 <= 1 || y2 - y1 <= 1) return;
+    visible.push({ img, rect, x1, y1, x2, y2 });
+  });
+  if (!visible.length) return null;
+
+  const ratio = Math.min(
+    1,
+    MAX_CANVAS_EDGE / Math.max(stageRect.width, stageRect.height)
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(stageRect.width * ratio));
+  canvas.height = Math.max(1, Math.round(stageRect.height * ratio));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = CANVAS_BG;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (const item of visible) {
+    const srcUrl = item.img.currentSrc || item.img.src || "";
+    const loaded = srcUrl ? await loadCrossOriginImage(srcUrl) : null;
+    const source = loaded?.naturalWidth ? loaded : item.img;
+    const naturalW = source.naturalWidth || 0;
+    const naturalH = source.naturalHeight || 0;
+    if (!naturalW || !naturalH) continue;
+
+    // DOM 上の表示矩形から元画像座標へ逆算（useZoomShortVideo と同じサンプリング思想）
+    const sx = ((item.x1 - item.rect.left) / item.rect.width) * naturalW;
+    const sy = ((item.y1 - item.rect.top) / item.rect.height) * naturalH;
+    const sw = ((item.x2 - item.x1) / item.rect.width) * naturalW;
+    const sh = ((item.y2 - item.y1) / item.rect.height) * naturalH;
+    if (!(sw > 0) || !(sh > 0)) continue;
+
+    const dx = (item.x1 - stageRect.left) * ratio;
+    const dy = (item.y1 - stageRect.top) * ratio;
+    const dw = (item.x2 - item.x1) * ratio;
+    const dh = (item.y2 - item.y1) * ratio;
+    try {
+      ctx.drawImage(source, sx, sy, sw, sh, dx, dy, dw, dh);
+    } catch {
+      // 描画不可な画像はスキップ
+    }
+  }
+
+  const blob = await new Promise((resolve) => {
+    try {
+      canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9);
+    } catch {
+      resolve(null);
+    }
+  });
+  if (!blob) return null;
+
+  return new File([blob], `emakimono-ask-ai-${Date.now()}.jpg`, {
+    type: "image/jpeg",
+  });
+}
+
+function downloadFile(file) {
+  if (!file) return;
+  const blobUrl = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = blobUrl;
+  link.download = file.name;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+}
+
+// =============================================================================
+// 2. フック本体
+// =============================================================================
+export function useZoomAskAi({
+  stageRef,
+  stripRef,
+  workTitle = "",
+  sceneHeading = "",
+  isZoomed = false,
+  locale = "ja",
+  askMessages = {},
+}) {
+  const [isAskingAi, setIsAskingAi] = useState(false);
+  const [askAiToast, setAskAiToast] = useState("");
+  const busyRef = useRef(false);
+  const toastTimerRef = useRef(null);
+
+  const showToast = useCallback((message) => {
+    if (!message) return;
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setAskAiToast(message);
+    toastTimerRef.current = setTimeout(() => {
+      setAskAiToast("");
+      toastTimerRef.current = null;
+    }, 2800);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (isZoomed) return;
+    busyRef.current = false;
+    setIsAskingAi(false);
+    setAskAiToast("");
+  }, [isZoomed]);
+
+  const askAi = useCallback(async () => {
+    if (busyRef.current) return;
+    const stageEl = stageRef?.current;
+    const stripEl =
+      stripRef?.current ||
+      (typeof document !== "undefined"
+        ? document.querySelector('[data-zoom-strip="true"]')
+        : null);
+    if (!stageEl || !stripEl) return;
+
+    busyRef.current = true;
+    setIsAskingAi(true);
+
+    try {
+      const prompt = buildAskAiPrompt({ locale, workTitle, sceneHeading });
+
+      // 1. iOS Safari 等の files + text 同時共有でテキスト欠落する対策として先にコピー
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard?.writeText
+      ) {
+        try {
+          await navigator.clipboard.writeText(prompt);
+        } catch {
+          // クリップボード拒否時も共有処理は継続する
+        }
+      }
+
+      const file = await renderVisibleRegionToFile({ stageEl, stripEl });
+      if (!file) {
+        showToast(askMessages.askAiError || "");
+        return;
+      }
+
+      // 2. ファイル共有対応環境（スマホ等）は OS 標準共有シートへ
+      let canShareFile = false;
+      if (
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function"
+      ) {
+        try {
+          canShareFile = Boolean(navigator.canShare({ files: [file] }));
+        } catch {
+          canShareFile = false;
+        }
+      }
+
+      if (canShareFile) {
+        try {
+          await navigator.share({
+            files: [file],
+            text: prompt,
+            title: workTitle || "",
+          });
+          return;
+        } catch (err) {
+          if (err?.name === "AbortError") return;
+          console.warn("[ZoomLayer] Ask AI share failed:", err);
+        }
+      }
+
+      // 3. ファイル共有非対応環境: 画像保存＋プロンプトはコピー済み
+      downloadFile(file);
+      showToast(askMessages.askAiSaved || "");
+    } catch (err) {
+      console.error("[ZoomLayer] Ask AI failed:", err);
+      showToast(askMessages.askAiError || "");
+    } finally {
+      busyRef.current = false;
+      setIsAskingAi(false);
+    }
+  }, [
+    stageRef,
+    stripRef,
+    workTitle,
+    sceneHeading,
+    locale,
+    askMessages,
+    showToast,
+  ]);
+
+  return { askAi, isAskingAi, askAiToast };
+}
+
+export default useZoomAskAi;

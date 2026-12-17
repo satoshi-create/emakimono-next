@@ -89,6 +89,10 @@
     "shortVideoClose": "閉じる",
     "shortVideoError": "動画の生成に失敗しました",
     "shortVideoSaved": "動画を保存しました（スマホHTTPS環境では直接SNS共有が可能）",
-    "shortVideoShareFailed": "直接共有できないため端末に保存しました"
+    "shortVideoShareFailed": "直接共有できないため端末に保存しました",
+    "askAi": "AIに聞く",
+    "askAiGenerating": "準備中…",
+    "askAiSaved": "画像を保存し、質問文をコピーしました",
+    "askAiError": "画像を作成できませんでした"
   }
 }

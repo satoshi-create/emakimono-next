@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBookOpen,
   faCamera,
+  faCommentDots,
   faEye,
   faEyeSlash,
   faList,
@@ -69,6 +70,9 @@ const ZoomPlayerControls = ({
   isCommentaryExpanded,
   zoomProgress,
   isLtr,
+  onAskAi,
+  isAskingAi,
+  askAiToast,
 }) => {
   // ---------------------------------------------------------------------------
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
@@ -270,7 +274,18 @@ const ZoomPlayerControls = ({
         </div>
       )}
 
-      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有） */}
+      {/* 縦画面ズーム: 「AIに聞く」の軽量トースト */}
+      {isShortUI && askAiToast && (
+        <div
+          className="pointer-events-none absolute left-1/2 top-[6.25rem] z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="text-white/90">{askAiToast}</span>
+        </div>
+      )}
+
+      {/* 縦画面ズーム: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有 / AIに聞く） */}
       {isShortUI && !isCleanMode && (
         <div
           className="absolute right-3 bottom-24 z-[70] flex flex-col items-center gap-4 pointer-events-auto [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
@@ -344,6 +359,29 @@ const ZoomPlayerControls = ({
               {zoomMessages.shareShort || "Share"}
             </span>
           </button>
+          {onAskAi && (
+            <button
+              type="button"
+              className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
+              onClick={() => {
+                trackShortAction("ask_ai");
+                onAskAi();
+              }}
+              disabled={Boolean(isAskingAi)}
+              aria-label={zoomMessages.askAi || "Ask AI"}
+              title={zoomMessages.askAi || "Ask AI"}
+            >
+              <FontAwesomeIcon
+                icon={faCommentDots}
+                className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+              />
+              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+                {isAskingAi
+                  ? zoomMessages.askAiGenerating || "Preparing"
+                  : zoomMessages.askAi || "Ask AI"}
+              </span>
+            </button>
+          )}
         </div>
       )}
 

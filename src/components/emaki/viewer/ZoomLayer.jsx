@@ -29,6 +29,7 @@ import SpotEditLayer from "./spotPins/SpotEditLayer";
 import { resolveScrollSpotConfig } from "./spotPins/resolveScrollSpotConfig";
 import { useSpotEditQueryMode } from "@/hooks/emaki/useSpotEditQueryMode";
 import { useZoomShortVideo } from "./useZoomShortVideo";
+import { useZoomAskAi } from "./useZoomAskAi";
 import {
   trackZoomShortAction,
   trackZoomShortView,
@@ -178,6 +179,17 @@ const ZoomLayer = ({
     isLtr,
     isZoomed,
     canShareShortFile,
+  });
+
+  // 表示中の範囲を画像化＋質問プロンプト生成して OS 共有シートへ渡す「AIに聞く」
+  const { askAi, isAskingAi, askAiToast } = useZoomAskAi({
+    stageRef,
+    stripRef,
+    workTitle,
+    sceneHeading,
+    isZoomed,
+    locale,
+    askMessages: zoomMessages,
   });
 
   // 縦画面ショートUIの表示をズームセッションごとに1回だけ計測
@@ -501,6 +513,9 @@ const ZoomLayer = ({
         isCommentaryExpanded={isCommentaryExpanded}
         zoomProgress={zoomProgress}
         isLtr={isLtr}
+        onAskAi={askAi}
+        isAskingAi={isAskingAi}
+        askAiToast={askAiToast}
       />
     </div>
   );

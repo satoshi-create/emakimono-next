@@ -89,6 +89,10 @@
     "shortVideoClose": "Close",
     "shortVideoError": "Video generation failed",
     "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)",
-    "shortVideoShareFailed": "Saved to device because direct sharing is unsupported."
+    "shortVideoShareFailed": "Saved to device because direct sharing is unsupported.",
+    "askAi": "Ask AI",
+    "askAiGenerating": "Preparing…",
+    "askAiSaved": "Image saved and prompt copied",
+    "askAiError": "Could not create image"
   }
 }
