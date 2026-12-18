@@ -116,9 +116,11 @@ const EmakiNavigation = ({
           )}
         </>
       )}
+      {/* 縦画面通常表示のみ: 絵巻コンテナ内のナビ行に目次アイコンを置く
+          （デスクトップはバー内ヘッダー／閉時はピル横へ一本化） */}
       {showSectionIndex &&
         onOpenSectionIndexModal &&
-        orientation !== "portrait" && (
+        orientation === "portrait" && (
           <ActionButton
             icon={
               <FontAwesomeIcon

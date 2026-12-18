@@ -71,7 +71,8 @@ const SceneCommentaryBar = ({
     isFolkloreOpen,
     workKey: titleen,
     isLtr,
-    forceOpen: isPortraitLike,
+    // 縦画面でもズーム中はバーを閉じられるようにする（通常表示のみ強制オープン）
+    forceOpen: isPortraitLike && !isZoomed,
   });
 
   // スポット選択は常に解説バーを開く（開閉とタブは useEmakiSceneCommentary が一元管理）。
@@ -247,6 +248,8 @@ const SceneCommentaryBar = ({
     viewMode: shell.viewMode,
     cardPos: shell.cardPos,
     selectedSpot,
+    barFloats: shell.cardFloats,
+    orientation,
   });
 
   const hasMultipleSections = byobu.isByobuSpotMode
@@ -714,7 +717,6 @@ const SceneCommentaryBar = ({
           isPlayMode={isPlayMode}
           setIsFolkloreOpen={setIsFolkloreOpen}
           isFolkloreOpen={isFolkloreOpen}
-          onOpenSectionIndexModal={shell.openIndexModal}
           portraitFooterMeta={portraitFooterMeta}
           onOpenMetadataModal={onOpenMetadataModal}
           onSectionSwipeStart={onSectionSwipeStart}
@@ -797,8 +799,10 @@ const SceneCommentaryBar = ({
             sectionPageLabel={sectionPageLabel}
             showHubLinks={!isShortUI}
             showShare
-            hideSceneActions={Boolean(isZoomed && isShortUI)}
-            showCloseButton={!isPortraitLike}
+            // スマホズーム中も Like / Share / × をコメンタリーバー内に表示する
+            showSectionIndex={!isShortUI && hasMultipleSections}
+            onOpenSectionIndexModal={shell.openIndexModal}
+            showCloseButton={!isPortraitLike || isZoomed}
           />
           <SceneCommentaryBarBodyView
             shell={shell}

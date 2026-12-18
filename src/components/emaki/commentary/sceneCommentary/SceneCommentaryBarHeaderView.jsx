@@ -9,7 +9,7 @@ import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import styles from "@/styles/SceneCommentaryBar.module.css";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faList, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function SceneCommentaryBarHeaderView({
@@ -33,6 +33,8 @@ export function SceneCommentaryBarHeaderView({
   // コメンタリーバー側のヘッダーからは非表示にする（他条件では従来表示）。
   hideSceneActions = false,
   showCloseButton = false,
+  showSectionIndex = false,
+  onOpenSectionIndexModal = null,
   extraActions = null,
   onClose = null,
   titleLineClassName = "",
@@ -159,6 +161,17 @@ export function SceneCommentaryBarHeaderView({
                 : undefined
             }
           />
+        ) : null}
+        {showSectionIndex && onOpenSectionIndexModal ? (
+          <button
+            type="button"
+            className={styles.floatCloseBtn}
+            onClick={onOpenSectionIndexModal}
+            aria-label={t("viewer.sectionList")}
+            title={t("viewer.sectionList")}
+          >
+            <FontAwesomeIcon icon={faList} />
+          </button>
         ) : null}
         {showCloseButton ? (
           <button

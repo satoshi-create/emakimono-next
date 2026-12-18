@@ -18,8 +18,6 @@ import {
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import shared from "@/styles/SceneCommentaryBar.module.css";
 import styles from "@/styles/PortraitCommentaryBar.module.css";
-import { faList } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function PortraitCommentaryBar({
   data,
@@ -49,7 +47,6 @@ export default function PortraitCommentaryBar({
   onIdleActivity,
   isPlayMode,
   setIsFolkloreOpen,
-  onOpenSectionIndexModal,
   onSectionSwipeStart,
   onSectionSwipeEnd,
   onSectionSwipeCancel,
@@ -562,19 +559,6 @@ export default function PortraitCommentaryBar({
           ) : (
             <span className={styles.portraitMetaFooter} />
           )}
-          <div className={styles.utilityActionsEnd}>
-            {hasMultipleSections ? (
-              <button
-                type="button"
-                className={`${shared.listBtn} ${styles.metaListBtn}`}
-                onClick={() => onOpenSectionIndexModal?.()}
-                aria-label={t("viewer.sectionList")}
-                title={t("viewer.sectionList")}
-              >
-                <FontAwesomeIcon icon={faList} />
-              </button>
-            ) : null}
-          </div>
         </div>
       </div>
       {folkloreChrome}

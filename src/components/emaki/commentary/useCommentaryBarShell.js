@@ -301,6 +301,8 @@ export function useCommentaryBarMetrics({
   viewMode,
   cardPos,
   selectedSpot,
+  barFloats = false,
+  orientation = "",
 }) {
   useLayoutEffect(() => {
     const el = barRef.current;
@@ -352,5 +354,8 @@ export function useCommentaryBarMetrics({
     viewMode,
     cardPos,
     selectedSpot,
+    // フローティング／縦画面インライン等でバーDOMが差し替わったら再計測する
+    barFloats,
+    orientation,
   ]);
 }
