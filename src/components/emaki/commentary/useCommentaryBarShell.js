@@ -138,7 +138,7 @@ export function useCommentaryBarShell({
     if (!e.target.closest(`.${styles.titleLine}`)) return;
     if (
       e.target.closest(
-        `a, [role='button'], .${styles.titleActions}, button:not(.${styles.titleBtn})`
+        `a, [role='button']:not(.${styles.titleBtn}), .${styles.titleActions}, button:not(.${styles.titleBtn})`
       )
     ) {
       return;

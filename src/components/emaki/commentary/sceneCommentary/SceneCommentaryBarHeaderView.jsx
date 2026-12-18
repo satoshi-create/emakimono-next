@@ -63,10 +63,22 @@ export function SceneCommentaryBarHeaderView({
 
   return (
     <div className={`${styles.titleLine} ${titleLineClassName}`.trim()}>
-      <button
-        type="button"
+      {/* テキスト選択・コピーを許可するため button ではなく role="button" の div で描画 */}
+      <div
+        role="button"
+        tabIndex={0}
         className={`${styles.titleBtn} ${titleBtnClassName}`.trim()}
-        onClick={toggleExpanded}
+        onClick={() => {
+          // ドラッグ選択直後のクリックで折りたたみが誤発火しないよう選択中は無視
+          if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
+          toggleExpanded();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleExpanded();
+          }
+        }}
         aria-expanded={shell.expanded}
         aria-label={
           shell.expanded
@@ -80,7 +92,7 @@ export function SceneCommentaryBarHeaderView({
         >
           {chapterTitle}
         </span>
-      </button>
+      </div>
       {showHubLinks && emaki.isGenji && emaki.current?.genji_chapter ? (
         <GenjiHubLink
           genjieslug={

@@ -29,7 +29,11 @@ const useEmakiPalmDrag = (articleRef) => {
     // 画像のネイティブドラッグを常時抑止（パン操作と競合するため）
     // 押下ごとに draggable を切替えると、押下→再描画の間に
     // ネイティブドラッグが発動する競合が起きる
-    const preventNativeDrag = (e) => e.preventDefault();
+    // コメンタリーバー内のテキスト選択・ドラッグはブラウザ標準に任せる
+    const preventNativeDrag = (e) => {
+      if (e.target?.closest?.("[data-commentary-bar]")) return;
+      e.preventDefault();
+    };
     el.addEventListener("dragstart", preventNativeDrag);
 
     const handlePointerDown = (e) => {

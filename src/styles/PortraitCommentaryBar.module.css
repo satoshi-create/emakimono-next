@@ -385,7 +385,7 @@
   color: #334155;
   padding: 0 3px;
   font-variant-numeric: tabular-nums;
-  user-select: none;
+  user-select: text;
 }
 
 /* 本文左右の段ナビ矢印 */
