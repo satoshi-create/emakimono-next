@@ -10,7 +10,7 @@ from scroll_checks.post_sync import expected_thumb_path
 if TYPE_CHECKING:
     from scroll_checks.report import ValidationReport
 
-# kebab-case scroll_id / folder / Cloudinary B-form prefix
+# kebab-case scroll_id / folder / B-form public_id prefix
 SCROLL_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # eraen codes used by eraNameEn() / timeline modal (lowercase URL slugs)
@@ -51,7 +51,7 @@ def check_scroll_id_kebab(scroll_id: str, *, report: ValidationReport) -> None:
     if not SCROLL_ID_RE.fullmatch(scroll_id):
         report.error(
             f"scroll_id '{scroll_id}' must be kebab-case "
-            f"(e.g. hyakki-kokkai-a; underscores break Cloudinary B-form public_id)"
+            f"(e.g. hyakki-kokkai-a; underscores break B-form public_id)"
         )
 
 

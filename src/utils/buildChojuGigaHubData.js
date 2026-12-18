@@ -72,6 +72,6 @@ export function buildChojuGigaHubData() {
   return {
     scrolls,
     heroThumb,
-    heroCloudinary: "v1775033735/emakimono/choju-giga-yamazaki-kou__choju-giga-yamazaki-kou_1_06__01.jpg",
+    heroCloudflare: "v1775033735/emakimono/choju-giga-yamazaki-kou__choju-giga-yamazaki-kou_1_06__01.jpg",
   };
 }

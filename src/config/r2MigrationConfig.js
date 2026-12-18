@@ -1,18 +1,18 @@
 // =============================================================================
-// Cloudflare R2 配信設定（デフォルト R2・未移行作品のみ Cloudinary）
+// Cloudflare R2 配信設定（全作品 R2 配信）
 // =============================================================================
 
 /**
- * 緊急キルスイッチ:
- * R2 側で障害や大量 404 が発生した際、false にするだけで全作品を即座に Cloudinary へ戻す
+ * 配信キルスイッチ:
+ * R2 配信を無効化する場合に false へ切り替える
  */
 export const ENABLE_R2_DELIVERY = true;
 
 /**
- * 旧 Cloudinary のみ配信（R2 未移行）の titleen ブラックリスト（完全一致）
+ * R2 未移行（旧CDN配信）の titleen ブラックリスト（完全一致）
  * ※ 部分一致（includes）は jigokusoushi が kusoushi に誤爆する原因になるため厳禁
  */
-export const LEGACY_CLOUDINARY_WORK_TITLES = new Set([]);
+export const LEGACY_NON_R2_WORK_TITLES = new Set([]);
 
 /**
  * @param {string | undefined | null} titleen
@@ -23,19 +23,19 @@ export function shouldUseR2Delivery(titleen) {
   if (titleen == null || titleen === "") return true;
 
   const normalized = String(titleen);
-  if (LEGACY_CLOUDINARY_WORK_TITLES.has(normalized)) return false;
+  if (LEGACY_NON_R2_WORK_TITLES.has(normalized)) return false;
 
   const slugUnderscore = normalized.replace(/-/g, "_");
   const slugHyphen = normalized.replace(/_/g, "-");
   if (
     slugUnderscore !== normalized &&
-    LEGACY_CLOUDINARY_WORK_TITLES.has(slugUnderscore)
+    LEGACY_NON_R2_WORK_TITLES.has(slugUnderscore)
   ) {
     return false;
   }
   if (
     slugHyphen !== normalized &&
-    LEGACY_CLOUDINARY_WORK_TITLES.has(slugHyphen)
+    LEGACY_NON_R2_WORK_TITLES.has(slugHyphen)
   ) {
     return false;
   }
@@ -44,7 +44,7 @@ export function shouldUseR2Delivery(titleen) {
 }
 
 /**
- * @deprecated 名前はカナリア時代のまま。`has(titleen)` は shouldUseR2Delivery と同義（cloudinaryUrl 互換）
+ * @deprecated 名前はカナリア時代のまま。`has(titleen)` は shouldUseR2Delivery と同義（cloudflareImageUrl 互換）
  */
 export const R2_CANARY_WORK_TITLES = {
   has(key) {

@@ -69,7 +69,7 @@ graph TD
 |---|---|---|---|---|
 | YAML / ローカル | `scrolls/**/scroll_config.yaml` | 絵巻定義・scene・画像計画 | 画像ファイル・作者メタ | CI / 手動 sync の入力 |
 | スクリプト | `scripts/sync_all.py` | 統合同期オーケストレーション | YAML, アップロード結果 | `dataEmakis.json`, `scrolls/*.json`, `scroll-texts` |
-| スクリプト | `scripts/sync_scroll.py` | 画像アップロード（R2/Cloudinary） | YAML, 画像 | `image_rows`, URL/public_id |
+| スクリプト | `scripts/sync_scroll.py` | 画像アップロード（Cloudflare R2） | YAML, 画像 | `image_rows`, URL/public_id |
 | スクリプト | `src/script/generateImageMetadata.js` | レガシー：pipeline から全件再構築（分割正本移行後は非推奨） | `local-data/pipeline/*.json` | 旧 monolith 向け（廃止済み） |
 | スクリプト | `scripts/scroll_checks/post_sync.py` | 同期後 JSON 検証 | CACHE, text-data | 検証レポート / exit code |
 | データ正本 | `scroll-metadata/scrolls/` | 巻単位 JSON + `_order.json` | sync upsert | `index.js` 経由で Webpack バンドル・SSG |
@@ -181,7 +181,7 @@ sequenceDiagram
 | 契約項目 | PC / タブレット | モバイル | データ源 |
 |---|---|---|---|
 | 絵巻メタ正本 | `scrolls/` 分割 JSON（`index.js` 結合） | 同一 | デバイス分岐なし（ビルド時固定） |
-| 画像 URL / `src` | `emakis[].src`, `config`, R2/Cloudinary | 同一 | sync が YAML から書き込み |
+| 画像 URL / `src` | `emakis[].src`, `config`, Cloudflare R2 | 同一 | sync が YAML から書き込み |
 | 表示寸法 | `srcWidth` / `srcHeight`（LazyImage・アスペクト） | 同一フィールド | sync または `generateImageMetadata`（ローカル public のみ sharp） |
 | 章テキストキー | `ekotoba.chapter` = scene id | 同一 | `scroll-texts` 生成ルール固定 |
 | 公開 slug | `titleen` | 同一 | withdrawn リストで一覧のみ除外 |

@@ -82,7 +82,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__01.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__01",
       "srcHeight": 1600,
@@ -91,7 +91,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__02.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__02",
       "srcHeight": 1600,
@@ -100,7 +100,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__03.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__03",
       "srcHeight": 1600,
@@ -109,7 +109,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__04.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__04",
       "srcHeight": 1600,
@@ -118,7 +118,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__05.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__05",
       "srcHeight": 1600,
@@ -127,7 +127,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__06.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_01__06",
       "srcHeight": 1600,
@@ -145,7 +145,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__01.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__01",
       "srcHeight": 1600,
@@ -154,7 +154,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__02.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__02",
       "srcHeight": 1600,
@@ -163,7 +163,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__03.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__03",
       "srcHeight": 1600,
@@ -172,7 +172,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__04.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__04",
       "srcHeight": 1600,
@@ -181,7 +181,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__05.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__05",
       "srcHeight": 1600,
@@ -190,7 +190,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__06.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_02__06",
       "srcHeight": 1600,
@@ -208,7 +208,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__01.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__01",
       "srcHeight": 1600,
@@ -217,7 +217,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__02.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__02",
       "srcHeight": 1600,
@@ -226,7 +226,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__03.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__03",
       "srcHeight": 1600,
@@ -235,7 +235,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__04.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__04",
       "srcHeight": 1600,
@@ -244,7 +244,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__05.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__05",
       "srcHeight": 1600,
@@ -253,7 +253,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__06.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_03__06",
       "srcHeight": 1600,
@@ -271,7 +271,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__01.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__01",
       "srcHeight": 1600,
@@ -280,7 +280,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__02.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__02",
       "srcHeight": 1600,
@@ -289,7 +289,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__03.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__03",
       "srcHeight": 1600,
@@ -298,7 +298,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__04.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__04",
       "srcHeight": 1600,
@@ -307,7 +307,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__05.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__05",
       "srcHeight": 1600,
@@ -316,7 +316,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__06.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_04__06",
       "srcHeight": 1600,
@@ -334,7 +334,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__01.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__01",
       "srcHeight": 1600,
@@ -343,7 +343,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__02.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__02",
       "srcHeight": 1600,
@@ -352,7 +352,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__03.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__03",
       "srcHeight": 1600,
@@ -361,7 +361,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__04.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__04",
       "srcHeight": 1600,
@@ -370,7 +370,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__05.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__05",
       "srcHeight": 1600,
@@ -379,7 +379,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__06.webp",
       "name": "qingming-shanghe-tu__qingming-shanghe-tu_1_05__06",
       "srcHeight": 1600,

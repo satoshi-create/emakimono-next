@@ -22,7 +22,6 @@ function resolveSceneImage(scene) {
   if (!src) return null;
   if (/^https?:\/\//.test(src)) return src;
   if (
-    scene.config === "cloudinary" ||
     scene.config === "cloudflare" ||
     scene.config === "r2" ||
     /^v\d+\//.test(src)
@@ -196,6 +195,6 @@ export function buildGenjiHubData() {
     scrolls,
     scrollEmakis,
     heroThumb: thumbMap["genjimonogatari-emaki-tokugawa"] ?? null,
-    heroCloudinary: null,
+    heroCloudflare: null,
   };
 }

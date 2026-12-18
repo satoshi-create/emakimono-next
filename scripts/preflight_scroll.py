@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_scroll.py — Validate scroll_config.yaml before sync (no Cloudinary API calls).
+preflight_scroll.py — Validate scroll_config.yaml before sync (no upload / API calls).
 
 Usage:
   python scripts/preflight_scroll.py scrolls/my-scroll/scroll_config.yaml
@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_EMAKIS_PATH = REPO_ROOT / "local-data/pipeline/dataEmakis.json"
 PERSON_PROFILES_PATH = REPO_ROOT / "src/data/persons/profiles.json"
 
-# Cloudinary Free plan (see media_limits in usage API)
+# Max image upload size guard (10 MB)
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
 
@@ -216,7 +216,7 @@ def run_preflight(
             f"(in {images_dir})"
         )
     if oversized:
-        report.error("Image file size exceeds Cloudinary Free limit (10 MB):\n  " + "\n  ".join(oversized))
+        report.error("Image file size exceeds 10 MB limit:\n  " + "\n  ".join(oversized))
 
     extra_indices = sorted(set(index_to_paths) - planned)
     if extra_indices:

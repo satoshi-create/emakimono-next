@@ -247,12 +247,12 @@ export default function DynamicHubPage({
           boardProps: { ariaLabel: t("choujuGigaHub.linkedPublicBoardsAria") },
           styles: choujuStyles,
           media:
-            builtinHubData.heroCloudinary || builtinHubData.heroThumb ? (
+            builtinHubData.heroCloudflare || builtinHubData.heroThumb ? (
               <div className={choujuStyles.heroImageWrap}>
-                {builtinHubData.heroCloudinary ? (
+                {builtinHubData.heroCloudflare ? (
                   <Image
                     src={buildCloudflareImageUrl(
-                      builtinHubData.heroCloudinary,
+                      builtinHubData.heroCloudflare,
                       [],
                       { purpose: "display", requestWidth: 1600 }
                     )}
@@ -322,7 +322,7 @@ export default function DynamicHubPage({
           media: (
             <KusouzuHubIntro
               heroThumb={builtinHubData.heroThumb}
-              heroCloudinary={builtinHubData.heroCloudinary}
+              heroCloudflare={builtinHubData.heroCloudflare}
             />
           ),
         }}

@@ -73,7 +73,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__01.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__01",
       "srcHeight": 1080,
@@ -82,7 +82,7 @@
     {
       "cat": "ekotoba",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__02.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__02",
       "srcHeight": "1080",
@@ -91,7 +91,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__03.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__03",
       "srcHeight": 1080,
@@ -100,7 +100,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__04.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__04",
       "srcHeight": 1080,
@@ -109,7 +109,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__05.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__05",
       "srcHeight": 1080,
@@ -118,7 +118,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_01__06.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_01__06",
       "srcHeight": 1080,
@@ -127,7 +127,7 @@
     {
       "cat": "ekotoba",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_02__01.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_02__01",
       "srcHeight": "1080",
@@ -136,7 +136,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_02__02.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_02__02",
       "srcHeight": 1080,
@@ -145,7 +145,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_02__03.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_02__03",
       "srcHeight": 1080,
@@ -154,7 +154,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_02__04.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_02__04",
       "srcHeight": 1080,
@@ -163,7 +163,7 @@
     {
       "cat": "ekotoba",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_03__01.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_03__01",
       "srcHeight": "1080",
@@ -172,7 +172,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_04__01.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_04__01",
       "srcHeight": "1080",
@@ -181,7 +181,7 @@
     {
       "cat": "ekotoba",
       "chapter": "5",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_05__01.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_05__01",
       "srcHeight": "1080",
@@ -190,7 +190,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_05__02.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_05__02",
       "srcHeight": 1080,
@@ -199,7 +199,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_05__03.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_05__03",
       "srcHeight": 1080,
@@ -208,7 +208,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_05__04.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_05__04",
       "srcHeight": 1080,
@@ -217,7 +217,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/eshi-no-soshi__eshi-no-soshi_1_05__05.jpg",
       "name": "eshi-no-soshi__eshi-no-soshi_1_05__05",
       "srcHeight": 1080,

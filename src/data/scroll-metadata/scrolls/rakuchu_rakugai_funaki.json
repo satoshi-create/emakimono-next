@@ -122,7 +122,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564437/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_01__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_01__01",
       "srcHeight": 3642,
@@ -166,7 +166,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564437/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_01__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_01__02",
       "srcHeight": 3642,
@@ -208,7 +208,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564437/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_02__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_02__01",
       "srcHeight": 3642,
@@ -263,7 +263,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564441/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_02__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_02__02",
       "srcHeight": 3642,
@@ -305,7 +305,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564442/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_03__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_03__01",
       "srcHeight": 3642,
@@ -338,7 +338,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564441/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_03__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_03__02",
       "srcHeight": 3642,
@@ -402,7 +402,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564446/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_04__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_04__01",
       "srcHeight": 3642,
@@ -468,7 +468,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564446/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_04__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_04__02",
       "srcHeight": 3642,
@@ -532,7 +532,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564446/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_05__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_05__01",
       "srcHeight": 3642,
@@ -576,7 +576,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564450/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_05__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_05__02",
       "srcHeight": 3642,
@@ -629,7 +629,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564450/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_06__01.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_06__01",
       "srcHeight": 3642,
@@ -673,7 +673,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1789564450/emakimono/rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_06__02.jpg",
       "name": "rakuchu-rakugai-funaki__rakuchu-rakugai-funaki_1_06__02",
       "srcHeight": 3642,

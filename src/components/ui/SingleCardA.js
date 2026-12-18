@@ -85,9 +85,6 @@ const SingleCardA = ({
     author && `（${author}）`
   }の全シーンを、縦書き、横スクロールで楽しむことができます。`;
 
-  const baseUrl =
-    "https://res.cloudinary.com/dw2gjxrrf/image/upload/fl_progressive";
-
   const handleDevDeleteScroll = async (e) => {
     e.preventDefault();
     e.stopPropagation();

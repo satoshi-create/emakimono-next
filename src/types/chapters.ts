@@ -15,7 +15,7 @@ export interface KusouzuChapterItem {
   gendaibun: string;
   desc: string;
   descen: string;
-  thumbCloudinary: string;
+  thumbCloudflare: string;
   [key: string]: unknown;
 }
 

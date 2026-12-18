@@ -34,7 +34,7 @@ const data = dataEmakis.concat(
 (async () => {
   // ---------------------------------------------------------------------------
   // 2. データ読み込み・寸法補完・キャッシュ書き込み
-  // Cloudinary/R2 画像は srcWidth/srcHeight をパイプライン側で保持。ローカル public 画像のみ sharp 計測。
+  // Cloudflare R2 画像は srcWidth/srcHeight をパイプライン側で保持。ローカル public 画像のみ sharp 計測。
   // ---------------------------------------------------------------------------
 
   const cacheDir = path.join(process.cwd(), "src/data/scroll-metadata");
@@ -51,7 +51,7 @@ const data = dataEmakis.concat(
       const updatedEmakis = await Promise.all(
         item.emakis.map(async (emaki) => {
           if (
-            (emaki.cat === "image" && emaki.config !== "cloudinary") ||
+            (emaki.cat === "image" && emaki.config !== "cloudflare") ||
             (emaki.cat === "ekotoba" && emaki.src)
           ) {
             const filePath = path.join(process.cwd(), "public", emaki.src);

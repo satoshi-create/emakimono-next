@@ -72,7 +72,7 @@ export interface EmakiSceneItem {
   cat: string;
   /** シーンID（章番号文字列） */
   chapter: string;
-  /** 画像配信元設定（"cloudinary" | "cloudflare" | "r2" — 後方互換） */
+  /** 画像配信元設定（"cloudflare" | "r2"） */
   config: string;
   /** 画像パスまたはURL */
   src: string;

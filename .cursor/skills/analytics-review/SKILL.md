@@ -79,15 +79,7 @@ After writing `actions.md`:
 
 GSC Top 3 とは独立。詳細手順: `docs/operations/cursor-analytics-prompt.md` §6。
 
-1. **Cloudinary**（自動可）: 最新レポート日付が分かったあと
-
-   ```powershell
-   py -3.14 scripts/check_cloudinary_usage.py --warn-at 18 --fail-at 20 --output analytics/reports/{date}/cloudinary-usage.json
-   ```
-
-   記録: `credits.usage` / limit / used_percent、bandwidth、storage、transformations。  
-   `CLOUDINARY_URL` が無ければスキップし「未実施」と書く。  
-   `analyze_cloudinary_assets.py` は **transformations または storage が前週比で急増したときだけ**（毎週実行しない。Admin API 枠）。
+1. **Cloudflare R2**（手動）: Cloudinary は廃止済み（専用スクリプトは削除）。使用量・課金は Cloudflare Dashboard で手動確認し、取得できなければ「未実施」と書く。
 
 2. **Vercel / ISR**（手動数字が必要）: Observability の CSV・スクショ・数値がチャットにあれば要約する。無ければ checklist へ回し「未実施」。
    - HTML ルートのみ見る（`/_next/data/*` は pageProps。今回の ISR 肥大化対象外）

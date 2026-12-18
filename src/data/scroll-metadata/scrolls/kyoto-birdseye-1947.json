@@ -92,7 +92,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_01__01.webp",
       "name": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_01__01",
       "srcHeight": 1080,
@@ -110,7 +110,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_02__01.webp",
       "name": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_02__01",
       "srcHeight": 1080,
@@ -128,7 +128,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_03__01.webp",
       "name": "kyoto-birdseye-1947__kyoto-birdseye-1947_1_03__01",
       "srcHeight": 1080,

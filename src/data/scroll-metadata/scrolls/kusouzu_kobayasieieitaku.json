@@ -107,7 +107,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936334/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_01_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_01_01",
       "srcWidth": 2143,
@@ -126,7 +126,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936335/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_02_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_02_01",
       "srcWidth": 2359,
@@ -145,7 +145,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936336/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_03_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_03_01",
       "srcWidth": 2422,
@@ -164,7 +164,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936337/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_04_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_04_01",
       "srcWidth": 2376,
@@ -183,7 +183,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936338/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_05_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_05_01",
       "srcWidth": 2396,
@@ -202,7 +202,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936339/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_06_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_06_01",
       "srcWidth": 2442,
@@ -221,7 +221,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936340/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_07_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_07_01",
       "srcWidth": 2350,
@@ -240,7 +240,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936341/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_08_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_08_01",
       "srcWidth": 2203,
@@ -259,7 +259,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936343/emakimono/kusouzu-eitaku__kusouzu-eitaku_1_09_01.jpg",
       "name": "kusouzu-eitaku__kusouzu-eitaku_1_09_01",
       "srcWidth": 2483,

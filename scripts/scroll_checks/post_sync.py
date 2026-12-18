@@ -133,7 +133,7 @@ def check_post_sync(
     if missing_ids:
         sample = ", ".join(missing_ids[:5])
         suffix = f" (+{len(missing_ids) - 5} more)" if len(missing_ids) > 5 else ""
-        report.error(f"Missing Cloudinary public_id(s) in cache emakis[]: {sample}{suffix}")
+        report.error(f"Missing R2 public_id(s) in cache emakis[]: {sample}{suffix}")
 
     first = next((item for item in plan if item["index"] == 1), None)
     if first is None:

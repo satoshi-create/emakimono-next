@@ -73,7 +73,7 @@
     {
       "cat": "ekotoba",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__01.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__01",
       "srcHeight": "1080",
@@ -82,7 +82,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__02.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_01__02",
       "srcHeight": 1080,
@@ -91,7 +91,7 @@
     {
       "cat": "ekotoba",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__01.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__01",
       "srcHeight": "1080",
@@ -100,7 +100,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__02.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_02__02",
       "srcHeight": 1080,
@@ -109,7 +109,7 @@
     {
       "cat": "ekotoba",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__01.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__01",
       "srcHeight": "1080",
@@ -118,7 +118,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__02.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_03__02",
       "srcHeight": 1080,
@@ -127,7 +127,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__01.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__01",
       "srcHeight": "1080",
@@ -136,7 +136,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__02.jpg",
       "name": "jigokusoushi-anzyuin__jigokusoushi-anzyuin_1_04__02",
       "srcHeight": 1080,

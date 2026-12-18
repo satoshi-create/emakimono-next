@@ -84,7 +84,7 @@
     {
       "cat": "image",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__01",
       "srcHeight": 1080,
@@ -124,7 +124,7 @@
     {
       "cat": "image",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__02",
       "srcHeight": 1080,
@@ -164,7 +164,7 @@
     {
       "cat": "image",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__03",
       "srcHeight": 1080,
@@ -205,7 +205,7 @@
     {
       "cat": "image",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__04",
       "srcHeight": 1080,
@@ -243,7 +243,7 @@
     {
       "cat": "image",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__05",
       "srcHeight": 1080,
@@ -284,7 +284,7 @@
     {
       "cat": "image",
       "chapter": "5",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_01__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_01__06",
       "srcHeight": 1080,
@@ -336,7 +336,7 @@
     {
       "cat": "image",
       "chapter": "6",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__01",
       "srcHeight": 1080,
@@ -375,7 +375,7 @@
     {
       "cat": "image",
       "chapter": "7",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__02",
       "srcHeight": 1080,
@@ -414,7 +414,7 @@
     {
       "cat": "image",
       "chapter": "8",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__03",
       "srcHeight": 1080,
@@ -453,7 +453,7 @@
     {
       "cat": "image",
       "chapter": "9",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__04",
       "srcHeight": 1080,
@@ -492,7 +492,7 @@
     {
       "cat": "image",
       "chapter": "10",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__05",
       "srcHeight": 1080,
@@ -531,7 +531,7 @@
     {
       "cat": "image",
       "chapter": "11",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__06",
       "srcHeight": 1080,
@@ -569,7 +569,7 @@
     {
       "cat": "image",
       "chapter": "12",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__07.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__07",
       "srcHeight": 1080,
@@ -606,7 +606,7 @@
     {
       "cat": "image",
       "chapter": "13",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_02__08.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_02__08",
       "srcHeight": 1080,
@@ -656,7 +656,7 @@
     {
       "cat": "image",
       "chapter": "14",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_03__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_03__01",
       "srcHeight": 1080,
@@ -696,7 +696,7 @@
     {
       "cat": "image",
       "chapter": "15",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_03__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_03__02",
       "srcHeight": 1080,
@@ -735,7 +735,7 @@
     {
       "cat": "image",
       "chapter": "16",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_03__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_03__03",
       "srcHeight": 1080,
@@ -786,7 +786,7 @@
     {
       "cat": "image",
       "chapter": "17",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__01",
       "srcHeight": 1080,
@@ -826,7 +826,7 @@
     {
       "cat": "image",
       "chapter": "18",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__02",
       "srcHeight": 1080,
@@ -866,7 +866,7 @@
     {
       "cat": "image",
       "chapter": "19",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__03",
       "srcHeight": 1080,
@@ -905,7 +905,7 @@
     {
       "cat": "image",
       "chapter": "20",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__04",
       "srcHeight": 1080,
@@ -943,7 +943,7 @@
     {
       "cat": "image",
       "chapter": "21",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__05",
       "srcHeight": 1080,
@@ -982,7 +982,7 @@
     {
       "cat": "image",
       "chapter": "22",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_04__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_04__06",
       "srcHeight": 1080,
@@ -1032,7 +1032,7 @@
     {
       "cat": "image",
       "chapter": "23",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_05__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_05__01",
       "srcHeight": 1080,
@@ -1071,7 +1071,7 @@
     {
       "cat": "image",
       "chapter": "24",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_05__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_05__02",
       "srcHeight": 1080,
@@ -1110,7 +1110,7 @@
     {
       "cat": "image",
       "chapter": "25",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_05__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_05__03",
       "srcHeight": 1080,
@@ -1160,7 +1160,7 @@
     {
       "cat": "image",
       "chapter": "26",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__01",
       "srcHeight": 1080,
@@ -1199,7 +1199,7 @@
     {
       "cat": "image",
       "chapter": "27",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__02",
       "srcHeight": 1080,
@@ -1239,7 +1239,7 @@
     {
       "cat": "image",
       "chapter": "28",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__03",
       "srcHeight": 1080,
@@ -1277,7 +1277,7 @@
     {
       "cat": "image",
       "chapter": "29",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__04",
       "srcHeight": 1080,
@@ -1316,7 +1316,7 @@
     {
       "cat": "image",
       "chapter": "30",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__05",
       "srcHeight": 1080,
@@ -1355,7 +1355,7 @@
     {
       "cat": "image",
       "chapter": "31",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__06",
       "srcHeight": 1080,
@@ -1393,7 +1393,7 @@
     {
       "cat": "image",
       "chapter": "32",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__07.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__07",
       "srcHeight": 1080,
@@ -1432,7 +1432,7 @@
     {
       "cat": "image",
       "chapter": "33",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_06__08.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_06__08",
       "srcHeight": 1080,
@@ -1482,7 +1482,7 @@
     {
       "cat": "image",
       "chapter": "34",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__01",
       "srcHeight": 1080,
@@ -1521,7 +1521,7 @@
     {
       "cat": "image",
       "chapter": "35",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__02",
       "srcHeight": 1080,
@@ -1561,7 +1561,7 @@
     {
       "cat": "image",
       "chapter": "36",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__03",
       "srcHeight": 1080,
@@ -1601,7 +1601,7 @@
     {
       "cat": "image",
       "chapter": "37",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__04",
       "srcHeight": 1080,
@@ -1640,7 +1640,7 @@
     {
       "cat": "image",
       "chapter": "38",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__05",
       "srcHeight": 1080,
@@ -1679,7 +1679,7 @@
     {
       "cat": "image",
       "chapter": "39",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_07__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_07__06",
       "srcHeight": 1080,
@@ -1727,7 +1727,7 @@
     {
       "cat": "image",
       "chapter": "40",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__01",
       "srcHeight": 1080,
@@ -1766,7 +1766,7 @@
     {
       "cat": "image",
       "chapter": "41",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__02",
       "srcHeight": 1080,
@@ -1805,7 +1805,7 @@
     {
       "cat": "image",
       "chapter": "42",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__03",
       "srcHeight": 1080,
@@ -1845,7 +1845,7 @@
     {
       "cat": "image",
       "chapter": "43",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__04",
       "srcHeight": 1080,
@@ -1885,7 +1885,7 @@
     {
       "cat": "image",
       "chapter": "44",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__05",
       "srcHeight": 1080,
@@ -1924,7 +1924,7 @@
     {
       "cat": "image",
       "chapter": "45",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__06",
       "srcHeight": 1080,
@@ -1962,7 +1962,7 @@
     {
       "cat": "image",
       "chapter": "46",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__07.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__07",
       "srcHeight": 1080,
@@ -2001,7 +2001,7 @@
     {
       "cat": "image",
       "chapter": "47",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__08.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__08",
       "srcHeight": 1080,
@@ -2040,7 +2040,7 @@
     {
       "cat": "image",
       "chapter": "48",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__09.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__09",
       "srcHeight": 1080,
@@ -2078,7 +2078,7 @@
     {
       "cat": "image",
       "chapter": "49",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__10.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__10",
       "srcHeight": 1080,
@@ -2116,7 +2116,7 @@
     {
       "cat": "image",
       "chapter": "50",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_08__11.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_08__11",
       "srcHeight": 1080,
@@ -2165,7 +2165,7 @@
     {
       "cat": "image",
       "chapter": "51",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__01.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__01",
       "srcHeight": 1080,
@@ -2207,7 +2207,7 @@
     {
       "cat": "image",
       "chapter": "52",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__02.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__02",
       "srcHeight": 1080,
@@ -2247,7 +2247,7 @@
     {
       "cat": "image",
       "chapter": "53",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__03.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__03",
       "srcHeight": 1080,
@@ -2286,7 +2286,7 @@
     {
       "cat": "image",
       "chapter": "54",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__04.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__04",
       "srcHeight": 1080,
@@ -2325,7 +2325,7 @@
     {
       "cat": "image",
       "chapter": "55",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__05.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__05",
       "srcHeight": 1080,
@@ -2365,7 +2365,7 @@
     {
       "cat": "image",
       "chapter": "56",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__06.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__06",
       "srcHeight": 1080,
@@ -2404,7 +2404,7 @@
     {
       "cat": "image",
       "chapter": "57",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__07.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__07",
       "srcHeight": 1080,
@@ -2443,7 +2443,7 @@
     {
       "cat": "image",
       "chapter": "58",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "bayeux-tapestry__bayeux-tapestry_1_09__08.webp",
       "name": "bayeux-tapestry__bayeux-tapestry_1_09__08",
       "srcHeight": 1080,

@@ -87,7 +87,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1787558883/emakimono/hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_01__01.jpg",
       "name": "hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_01__01",
       "srcHeight": 1077,
@@ -105,7 +105,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1787552828/emakimono/hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_02__01.jpg",
       "name": "hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_02__01",
       "srcHeight": 1077,
@@ -123,7 +123,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1787552828/emakimono/hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_03__01.jpg",
       "name": "hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_03__01",
       "srcHeight": 1077,
@@ -141,7 +141,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1787558886/emakimono/hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_04__01.jpg",
       "name": "hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_04__01",
       "srcHeight": 1077,
@@ -159,7 +159,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1787558887/emakimono/hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_05__01.jpg",
       "name": "hyakki-no-zu-nichibun__hyakki-no-zu-nichibun_1_05__01",
       "srcHeight": 1074,

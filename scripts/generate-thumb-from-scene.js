@@ -1,5 +1,5 @@
 /**
- * Generate thumb webp from a Cloudinary scene (non-Figma path).
+ * Generate thumb webp from a Cloudflare R2 scene (non-Figma path).
  *
  * Usage:
  *   node scripts/generate-thumb-from-scene.js tsukumogami --public-id tsukumogami__tsukumogami_1_02__02 --crop west
@@ -13,7 +13,7 @@ const sharp = require("sharp");
 
 const THUMB_WIDTH = 1066;
 const THUMB_HEIGHT = 600;
-const DEFAULT_CLOUD = process.env.CLOUDINARY_CLOUD_NAME || "dw2gjxrrf";
+const R2_PUBLIC_BASE = process.env.R2_PUBLIC_BASE || "https://assets.emakimono.com";
 const REPO_ROOT = process.cwd();
 const OUT_DIR = path.join(REPO_ROOT, "public", "thumb");
 
@@ -86,8 +86,9 @@ function resolvePublicId(config, cliPublicId) {
   return `${scrollId}__${scrollId}_${volume}_${String(chapter).padStart(2, "0")}__${String(ordinal).padStart(2, "0")}`;
 }
 
-function cloudinaryUrl(publicId) {
-  return `https://res.cloudinary.com/${DEFAULT_CLOUD}/image/upload/emakimono/${publicId}.jpg`;
+function r2Url(publicId) {
+  const key = String(publicId || "").replace(/^emakimono\//, "");
+  return `${R2_PUBLIC_BASE}/emakimono/${key}.webp`;
 }
 
 function download(url) {
@@ -110,7 +111,7 @@ function download(url) {
 async function generate({ titleen, publicId, crop }) {
   const position = CROP_MAP[String(crop).toLowerCase()] || "centre";
   const outPath = path.join(OUT_DIR, `${titleen}_thumb.webp`);
-  const url = cloudinaryUrl(publicId);
+  const url = r2Url(publicId);
   console.log(`Fetching: ${url}`);
   const buffer = await download(url);
   fs.mkdirSync(OUT_DIR, { recursive: true });

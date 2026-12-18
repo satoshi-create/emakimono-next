@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """
-Sync scroll: read scroll_config.yaml, upload images to Cloudinary.
+Sync scroll: read scroll_config.yaml, upload images to Cloudflare R2.
 
 This script is both a standalone CLI tool and a module for sync_all.py.
 
 ID format (B — canonical):
   - public_id: {scroll_id}__{scroll_id}_{volume}_{chapter:02d}__{ordinal:02d}
-  - Cloudinary path: emakimono/{public_id}.jpg
+  - R2 path: emakimono/{public_id}.webp
   - Local images: scrolls/{scroll_id}/images/ (or SCROLL_IMAGES_DIR)
 
 Usage:
   python scripts/sync_scroll.py [path/to/scroll_config.yaml]
 
 Env:
-  SCROLL_IMAGES_DIR, CLOUDINARY_URL (or CLOUDINARY_CLOUD_NAME + API_KEY + API_SECRET)
+  SCROLL_IMAGES_DIR
+  R2_TARGET_HEIGHT / R2_WEBP_QUALITY  — R2 WebP conversion
   SYNC_UPLOAD_WORKERS  — parallel upload threads (default: 3)
   SYNC_UPLOAD_TIMEOUT  — per-request timeout seconds (default: 120)
   SYNC_UPLOAD_RETRIES  — max attempts per file (default: 5)
@@ -24,26 +25,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
 import threading
-import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote, urlparse
 
-import requests
 import yaml
-
-try:
-    import cloudinary
-    import cloudinary.utils
-except ImportError:
-    cloudinary = None  # type: ignore[assignment]
-    cloudinary.utils = None  # type: ignore[assignment]
 
 try:
     from PIL import Image
@@ -113,7 +102,7 @@ def scene_key(scroll_id: str, volume_num: int, chapter: int) -> str:
 
 
 def image_public_id(scroll_id: str, volume_num: int, chapter: int, ordinal: int) -> str:
-    """Cloudinary public_id (B format, no folder prefix).
+    """R2 public_id (B format, no folder prefix).
 
     Example: choju-giga-yamazaki-kou__choju-giga-yamazaki-kou_1_01__01
     """
@@ -121,7 +110,7 @@ def image_public_id(scroll_id: str, volume_num: int, chapter: int, ordinal: int)
     return f"{scroll_id}__{key}__{ordinal:02d}"
 
 
-def strip_cloudinary_folder(public_id: str) -> str:
+def strip_folder_prefix(public_id: str) -> str:
     """Remove emakimono/ prefix from a stored public_id."""
     return public_id.replace("emakimono/", "", 1) if public_id else ""
 
@@ -195,7 +184,7 @@ def get_scenes_config(config: dict) -> list[dict]:
         # 名所スポットピン（屏風等）。本文は持たず x/y% とリンク先だけをビューアへ渡す
         if s.get("spots"):
             scene["spots"] = s["spots"]
-        # 源氏帖番号など、Cloudinary scene id と別のビューア用 chapter キー
+        # 源氏帖番号など、scene id と別のビューア用 chapter キー
         if s.get("genji_chapter") is not None:
             scene["genji_chapter"] = s["genji_chapter"]
         scenes.append(scene)
@@ -385,7 +374,7 @@ def build_emakis_for_panels(config: dict, image_rows: list[dict]) -> list[dict]:
             slot: dict = {
                 "cat": "image",
                 "chapter": str(panel["id"]),
-                "config": "cloudinary" if ir.get("src") else "",
+                "config": "cloudflare" if ir.get("src") else "",
                 "src": src,
                 "name": ir.get("public_id", ""),
                 "srcHeight": str(ir["height"]) if ir.get("height") else "",
@@ -431,43 +420,6 @@ def expand_chapters(config: dict) -> list[tuple[int, str, int, int]]:
 
 
 
-# ---------------------------------------------------------------------------
-#  Cloudinary (requests-based — avoids SDK TCP keep-alive hangs on some networks)
-# ---------------------------------------------------------------------------
-
-@dataclass(frozen=True)
-class CloudinaryCredentials:
-    api_key: str
-    api_secret: str
-    cloud_name: str
-
-
-def get_cloudinary_credentials() -> CloudinaryCredentials:
-    if cloudinary is None:
-        raise SystemExit("cloudinary package required: pip install -r scripts/requirements-sync.txt")
-    url = os.environ.get("CLOUDINARY_URL")
-    if url:
-        parsed = urlparse(url)
-        if parsed.scheme != "cloudinary":
-            raise SystemExit("Invalid CLOUDINARY_URL scheme. Expecting 'cloudinary://'")
-        return CloudinaryCredentials(
-            api_key=parsed.username or "",
-            api_secret=parsed.password or "",
-            cloud_name=parsed.hostname or "",
-        )
-    return CloudinaryCredentials(
-        api_key=ensure_env("CLOUDINARY_API_KEY"),
-        api_secret=ensure_env("CLOUDINARY_API_SECRET"),
-        cloud_name=ensure_env("CLOUDINARY_CLOUD_NAME"),
-    )
-
-
-def _cloudinary_signature(params: dict[str, str], api_secret: str) -> str:
-    if cloudinary is None or cloudinary.utils is None:
-        raise SystemExit("cloudinary package required for API signing")
-    return cloudinary.utils.api_sign_request(params, api_secret)
-
-
 def upload_cache_path(config_path: Path) -> Path:
     return config_path.parent / ".upload-cache.json"
 
@@ -508,127 +460,6 @@ def _match_local_cache(
     return entry
 
 
-def _full_public_id(folder: str | None, public_id: str) -> str:
-    return f"{folder}/{public_id}" if folder else public_id
-
-
-def _src_has_version(src: str | None) -> bool:
-    """True when cache src already embeds Cloudinary version (v123/... )."""
-    return bool(re.match(r"^v\d+/", str(src or "").lstrip("/")))
-
-
-def _upload_result_from_api(data: dict, file_path: Path | None = None) -> dict:
-    """Normalize Cloudinary upload/resource JSON into cache row fields.
-
-    ``src`` prefers versioned form required by naming-convention.md:
-    ``v{version}/{public_id}.{ext}`` so CDN derived URLs bust after overwrite.
-    """
-    stored_public_id = data.get("public_id", "")
-    ext = data.get("format") or (file_path.suffix.lstrip(".") if file_path else "jpg") or "jpg"
-    version = data.get("version")
-    if version and stored_public_id:
-        src_relative = f"v{version}/{stored_public_id}.{ext}"
-    elif stored_public_id:
-        src_relative = f"{stored_public_id}.{ext}" if ext else stored_public_id
-    else:
-        src_relative = ""
-    return {
-        "src": src_relative,
-        "width": int(data.get("width") or 0),
-        "height": int(data.get("height") or 0),
-        "public_id": stored_public_id,
-        "version": int(version) if version is not None else None,
-    }
-
-
-def fetch_existing_resource(
-    creds: CloudinaryCredentials,
-    folder: str | None,
-    public_id: str,
-) -> dict | None:
-    """Return Cloudinary resource metadata if it exists, else None.
-
-    Admin API uses HTTP Basic auth (api_key / api_secret), not signed upload params.
-    """
-    full_id = _full_public_id(folder, public_id)
-    encoded_id = quote(full_id, safe="")
-    url = f"https://api.cloudinary.com/v1_1/{creds.cloud_name}/resources/image/upload/{encoded_id}"
-    try:
-        response = requests.get(
-            url,
-            auth=(creds.api_key, creds.api_secret),
-            timeout=int(os.environ.get("SYNC_UPLOAD_TIMEOUT", "30")),
-        )
-    except requests.RequestException as exc:
-        print(f"  Warning: could not check {full_id}: {exc}", file=sys.stderr, flush=True)
-        return None
-    if response.status_code == 404:
-        return None
-    if response.status_code != 200:
-        print(
-            f"  Warning: resource check failed ({response.status_code}) for {full_id}",
-            file=sys.stderr,
-            flush=True,
-        )
-        return None
-    return response.json()
-
-
-def upload_to_cloudinary(
-    file_path: Path,
-    public_id: str,
-    creds: CloudinaryCredentials,
-    folder: str | None = None,
-    timeout: int | None = None,
-    retries: int | None = None,
-) -> dict:
-    """Upload to Cloudinary via REST API; return metadata dict."""
-    timeout = timeout if timeout is not None else int(os.environ.get("SYNC_UPLOAD_TIMEOUT", "120"))
-    retries = retries if retries is not None else int(os.environ.get("SYNC_UPLOAD_RETRIES", "5"))
-
-    ts = str(int(time.time()))
-    params: dict[str, str] = {
-        "timestamp": ts,
-        "public_id": public_id,
-        "overwrite": "true",
-        # Purge CDN derived transforms for the same public_id (must be signed).
-        "invalidate": "true",
-    }
-    if folder:
-        params["folder"] = folder
-    sig = _cloudinary_signature(params, creds.api_secret)
-    api = f"https://api.cloudinary.com/v1_1/{creds.cloud_name}/image/upload"
-    form = {**params, "api_key": creds.api_key, "signature": sig}
-
-    last_error: Exception | None = None
-    for attempt in range(1, retries + 1):
-        try:
-            with open(file_path, "rb") as handle:
-                response = requests.post(
-                    api,
-                    data=form,
-                    files={"file": handle},
-                    timeout=timeout,
-                )
-            response.raise_for_status()
-            return _upload_result_from_api(response.json(), file_path)
-        except requests.RequestException as exc:
-            last_error = exc
-            if attempt >= retries:
-                break
-            wait = 3 * attempt
-            print(
-                f"    retry {attempt}/{retries} in {wait}s ({file_path.name}): {exc}",
-                file=sys.stderr,
-                flush=True,
-            )
-            time.sleep(wait)
-
-    raise SystemExit(
-        f"Upload failed for {file_path.name} after {retries} attempts: {last_error}"
-    ) from last_error
-
-
 def _r2_target_height() -> int:
     """Max output height for R2 WebP (width scales proportionally; no width cap)."""
     raw = os.environ.get("R2_TARGET_HEIGHT", "1080").strip()
@@ -651,7 +482,7 @@ def upload_to_r2(file_path: Path, public_id: str) -> dict:
     if Image is None:
         raise SystemExit("Pillow (PIL) required for R2 uploads: pip install Pillow")
 
-    base_id = strip_cloudinary_folder(public_id)
+    base_id = strip_folder_prefix(public_id)
     target_height = _r2_target_height()
     webp_quality = _r2_webp_quality()
     with Image.open(file_path) as img:
@@ -701,7 +532,7 @@ def enrich_upload_cache_from_data_emakis(
     images_dir: Path,
     index_to_paths: dict[int, list[Path]],
 ) -> int:
-    """Seed local upload cache from an existing dataEmakis.json Cloudinary entry."""
+    """Seed local upload cache from an existing dataEmakis.json entry."""
     titleen = config.get("metadata", {}).get("titleen", "")
     if not titleen:
         return 0
@@ -719,7 +550,7 @@ def enrich_upload_cache_from_data_emakis(
     by_name = {
         slot["name"]: slot
         for slot in entry.get("emakis", [])
-        if slot.get("cat") == "image" and slot.get("name") and slot.get("config") == "cloudinary"
+        if slot.get("cat") == "image" and slot.get("name")
     }
 
     scroll_id = config["scroll_id"]
@@ -785,7 +616,7 @@ def _row_from_cache_entry(
 ) -> dict:
     stored_id = entry.get("public_id") or task["public_id"]
     return {
-        "public_id": strip_cloudinary_folder(stored_id),
+        "public_id": strip_folder_prefix(stored_id),
         "ordinal": task["ordinal"],
         "chapter": task["chapter"],
         "index": task["index"],
@@ -800,16 +631,12 @@ def _row_from_cache_entry(
 
 def _process_upload_task(
     task: dict,
-    creds: CloudinaryCredentials | None,
-    folder: str | None,
     cache: dict[str, dict],
     cache_lock: threading.Lock,
     *,
     force_upload: bool,
-    remote_check: bool,
-    storage: str = "r2",
 ) -> dict:
-    """Upload one planned image (or skip if unchanged on Cloudinary)."""
+    """Upload one planned image to Cloudflare R2 (or skip if unchanged)."""
     index = task["index"]
     public_id = task["public_id"]
     file_path = task["file_path"]
@@ -836,40 +663,15 @@ def _process_upload_task(
     if not force_upload:
         cached = _match_local_cache(cache, public_id, file_path)
         if cached is not None:
-            if not _src_has_version(cached.get("src")) and storage != "r2":
-                existing = fetch_existing_resource(creds, folder, public_id)
-                if existing is not None:
-                    print(
-                        f"  [{index:3d}] refresh version {public_id}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
-                    upload_result = _upload_result_from_api(existing, file_path)
-                    with cache_lock:
-                        cache[public_id] = _cache_entry_from_upload(file_path, upload_result)
-                    return _row_from_cache_entry(task, cache[public_id], skipped=True)
             print(f"  [{index:3d}] skip (local cache) {public_id}", file=sys.stderr, flush=True)
             return _row_from_cache_entry(task, cached, skipped=True)
 
-        if remote_check and storage != "r2":
-            local_bytes = file_path.stat().st_size
-            existing = fetch_existing_resource(creds, folder, public_id)
-            if existing is not None and existing.get("bytes") == local_bytes:
-                print(f"  [{index:3d}] skip (cloudinary) {public_id}", file=sys.stderr, flush=True)
-                upload_result = _upload_result_from_api(existing, file_path)
-                with cache_lock:
-                    cache[public_id] = _cache_entry_from_upload(file_path, upload_result)
-                return _row_from_cache_entry(task, cache[public_id], skipped=True)
-
     print(f"  [{index:3d}] uploading {file_path.name} -> {public_id}", file=sys.stderr, flush=True)
-    if storage == "r2":
-        upload_result = upload_to_r2(file_path, public_id)
-    else:
-        upload_result = upload_to_cloudinary(file_path, public_id, creds, folder=folder)
+    upload_result = upload_to_r2(file_path, public_id)
     with cache_lock:
         cache[public_id] = _cache_entry_from_upload(file_path, upload_result)
     return {
-        "public_id": strip_cloudinary_folder(upload_result["public_id"]),
+        "public_id": strip_folder_prefix(upload_result["public_id"]),
         "ordinal": task["ordinal"],
         "chapter": task["chapter"],
         "index": index,
@@ -910,23 +712,18 @@ def build_upload_plan(config: dict) -> list[dict]:
 def main(args: argparse.Namespace | None = None) -> list[dict]:
     """
     Run the sync pipeline for one config file.
-    Returns list of image_rows (dicts with Cloudinary metadata).
+    Returns list of image_rows (dicts with R2 metadata).
     """
-    parser = argparse.ArgumentParser(description="Sync scroll to Cloudinary")
+    parser = argparse.ArgumentParser(description="Sync scroll to Cloudflare R2")
     parser.add_argument("config_path", nargs="?", help="Path to scroll_config.yaml")
     parser.add_argument("--dry-run", action="store_true", help="Only print plan")
-    parser.add_argument("--skip-upload", action="store_true", help="Skip Cloudinary upload")
+    parser.add_argument("--skip-upload", action="store_true", help="Skip R2 upload")
     parser.add_argument("--force-upload", action="store_true", help="Re-upload even if unchanged")
     parser.add_argument(
-        "--remote-check",
-        action="store_true",
-        help="Query Cloudinary Admin API when local cache misses (slower; optional)",
-    )
-    parser.add_argument(
         "--storage",
-        choices=["cloudinary", "r2"],
-        default="r2",
-        help="Upload storage backend (default: r2)",
+        choices=["cloudflare", "r2"],
+        default="cloudflare",
+        help="Upload storage backend (default: cloudflare)",
     )
     parser.add_argument(
         "--workers",
@@ -945,12 +742,9 @@ def main(args: argparse.Namespace | None = None) -> list[dict]:
     config = load_yaml(str(config_path))
     scroll_id = config["scroll_id"]
     volume_num = int(config.get("volume_num", 1))
-    folder = config.get("folder", "emakimono")
-
     images_dir = resolve_images_dir(repo_root, scroll_id, config_path)
 
     plan = build_upload_plan(config)
-    cloudinary_folder = os.environ.get("CLOUDINARY_FOLDER", folder)
 
     index_to_paths = collect_images_by_index(images_dir) if images_dir.exists() else {}
     num_indices = len(index_to_paths)
@@ -974,7 +768,6 @@ def main(args: argparse.Namespace | None = None) -> list[dict]:
                 "sort_key": (item["chapter"] * 100) + ordinal,
             })
     else:
-        creds = None if parsed.storage == "r2" else get_cloudinary_credentials()
         upload_cache = load_upload_cache(config_path)
         seeded = enrich_upload_cache_from_data_emakis(
             config, upload_cache, images_dir, index_to_paths
@@ -1014,13 +807,9 @@ def main(args: argparse.Namespace | None = None) -> list[dict]:
                 executor.submit(
                     _process_upload_task,
                     task,
-                    creds,
-                    cloudinary_folder,
                     upload_cache,
                     cache_lock,
                     force_upload=parsed.force_upload,
-                    remote_check=parsed.remote_check,
-                    storage=parsed.storage,
                 ): task
                 for task in tasks
             }

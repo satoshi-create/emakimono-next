@@ -97,7 +97,7 @@ const nextConfig = {
   //   // localeDetection: true,
   // },
   images: {
-    domains: ["res.cloudinary.com", "assets.emakimono.com"], // Cloudinaryのドメイン
+    domains: ["assets.emakimono.com"], // Cloudflare R2 の公開ドメイン
     path: "/_next/image", // デフォルトパス
     // デスクトップ横画面（75vh × DPR2）の上限は 2560。3840 は教室一斉時の過大配信になるため除外
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560],
@@ -229,14 +229,12 @@ const nextConfig = {
     const emakiAssetRewrites = [
       {
         source: "/emaki-assets/:path*",
-        destination:
-          "https://res.cloudinary.com/dw2gjxrrf/image/upload/:path*",
+        destination: "https://assets.emakimono.com/:path*",
         locale: false,
       },
       {
         source: "/:locale(en|ja)/emaki-assets/:path*",
-        destination:
-          "https://res.cloudinary.com/dw2gjxrrf/image/upload/:path*",
+        destination: "https://assets.emakimono.com/:path*",
         locale: false,
       },
     ];

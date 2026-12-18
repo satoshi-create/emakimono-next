@@ -83,7 +83,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594922/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_01__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_01__01",
       "srcHeight": 1080,
@@ -102,7 +102,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594922/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_02__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_02__01",
       "srcHeight": 1080,
@@ -121,7 +121,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594922/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_03__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_03__01",
       "srcHeight": 1080,
@@ -130,7 +130,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594926/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_04__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_04__01",
       "srcHeight": "1080",
@@ -140,7 +140,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594927/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_04__02.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_04__02",
       "srcHeight": 1080,
@@ -149,7 +149,7 @@
     {
       "cat": "ekotoba",
       "chapter": "5",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594927/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_05__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_05__01",
       "srcHeight": "1080",
@@ -159,7 +159,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594930/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_05__02.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_05__02",
       "srcHeight": 1080,
@@ -168,7 +168,7 @@
     {
       "cat": "ekotoba",
       "chapter": "6",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594930/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_06__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_06__01",
       "srcHeight": "1080",
@@ -178,7 +178,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594930/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_06__02.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_06__02",
       "srcHeight": 1080,
@@ -197,7 +197,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594934/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_07__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_07__01",
       "srcHeight": 1080,
@@ -216,7 +216,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594934/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_08__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_08__01",
       "srcHeight": 1080,
@@ -225,7 +225,7 @@
     {
       "cat": "ekotoba",
       "chapter": "9",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594936/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_09__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_09__01",
       "srcHeight": "1080",
@@ -235,7 +235,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594938/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_09__02.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_09__02",
       "srcHeight": 1080,
@@ -254,7 +254,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594938/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_10__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_10__01",
       "srcHeight": 1080,
@@ -263,7 +263,7 @@
     {
       "cat": "ekotoba",
       "chapter": "11",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594942/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_11__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_11__01",
       "srcHeight": "1080",
@@ -273,7 +273,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594943/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_11__02.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_11__02",
       "srcHeight": 1080,
@@ -292,7 +292,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594942/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_12__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_12__01",
       "srcHeight": 1080,
@@ -311,7 +311,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594946/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_13__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_13__01",
       "srcHeight": 1080,
@@ -330,7 +330,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594947/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_14__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_14__01",
       "srcHeight": 1080,
@@ -349,7 +349,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788594953/emakimono/genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_15__01.jpg",
       "name": "genji-monogatari-emaki-tokugawa__genji-monogatari-emaki-tokugawa_1_15__01",
       "srcHeight": 1080,

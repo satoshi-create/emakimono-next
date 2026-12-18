@@ -9,8 +9,8 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 
 // フォールバックヒーロー画像: 九相図ハブと同じ画像（kuso-zu-emaki）
-// personprofiles.json の person.heroCloudinary で個別指定できる
-const HERO_CLOUDINARY =
+// personprofiles.json の person.heroCloudflare で個別指定できる
+const HERO_CLOUDFLARE =
   "v1774936234/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_01_01.jpg";
 
 /**
@@ -26,7 +26,7 @@ const PersonProfile = ({ person }) => {
   const displayName = getLocalizedEntityName(person, locale);
   const displayBio = locale === "ja" ? bio : getLocalizedField(person, "bio", locale) || bioen || bio;
   const heroSrc = buildCloudflareImageUrl(
-    person.heroCloudinary || HERO_CLOUDINARY,
+    person.heroCloudflare || HERO_CLOUDFLARE,
     [],
     { purpose: "display", requestWidth: 1600 }
   );

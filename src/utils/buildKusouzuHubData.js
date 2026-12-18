@@ -137,7 +137,7 @@ export function buildKusouzuHubData() {
       scrollTitleens,
       editions,
       thumb,
-      thumbCloudinary: chapter.thumbCloudinary ?? null,
+      thumbCloudflare: chapter.thumbCloudflare ?? null,
     };
   });
 
@@ -146,6 +146,6 @@ export function buildKusouzuHubData() {
     scrolls,
     scrollEmakis,
     heroThumb: thumbMap["kusouzumaki"] ?? null,
-    heroCloudinary: "v1774936234/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_01_01.jpg",
+    heroCloudflare: "v1774936234/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_01_01.jpg",
   };
 }

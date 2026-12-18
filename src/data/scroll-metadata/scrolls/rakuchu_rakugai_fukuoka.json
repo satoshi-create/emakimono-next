@@ -97,7 +97,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_01__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_01__01",
       "srcHeight": 1920,
@@ -119,7 +119,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_01__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_01__02",
       "srcHeight": 1920,
@@ -137,7 +137,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_02__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_02__01",
       "srcHeight": 1920,
@@ -181,7 +181,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_02__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_02__02",
       "srcHeight": 1920,
@@ -199,7 +199,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_03__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_03__01",
       "srcHeight": 1920,
@@ -221,7 +221,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_03__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_03__02",
       "srcHeight": 1920,
@@ -239,7 +239,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_04__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_04__01",
       "srcHeight": 1920,
@@ -272,7 +272,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_04__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_04__02",
       "srcHeight": 1920,
@@ -290,7 +290,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_05__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_05__01",
       "srcHeight": 1920,
@@ -312,7 +312,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_05__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_05__02",
       "srcHeight": 1920,
@@ -330,7 +330,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_06__01.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_06__01",
       "srcHeight": 1920,
@@ -352,7 +352,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_06__02.webp",
       "name": "rakuchu-rakugai-fukuoka__rakuchu-rakugai-fukuoka_1_06__02",
       "srcHeight": 1920,

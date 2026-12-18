@@ -121,7 +121,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936234/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_01_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_01_01",
       "srcWidth": 1757,
@@ -140,7 +140,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936236/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_02_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_02_01",
       "srcWidth": 1693,
@@ -159,7 +159,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936237/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_03_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_03_01",
       "srcWidth": 1708,
@@ -178,7 +178,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936237/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_04_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_04_01",
       "srcWidth": 1685,
@@ -197,7 +197,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936238/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_05_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_05_01",
       "srcWidth": 1682,
@@ -216,7 +216,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936239/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_06_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_06_01",
       "srcWidth": 1705,
@@ -235,7 +235,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936240/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_07_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_07_01",
       "srcWidth": 1711,
@@ -254,7 +254,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936241/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_08_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_08_01",
       "srcWidth": 2180,
@@ -273,7 +273,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774936242/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_09_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_09_01",
       "srcWidth": 1221,
@@ -292,7 +292,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935516/emakimono/kuso-zu-emaki__kuso-zu-emaki_1_10_01.jpg",
       "name": "kuso-zu-emaki__kuso-zu-emaki_1_10_01",
       "srcWidth": 1771,

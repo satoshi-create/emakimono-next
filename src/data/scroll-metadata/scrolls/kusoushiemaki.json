@@ -90,7 +90,7 @@
     {
       "cat": "ekotoba",
       "chapter": "九相詩序 ",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935721/emakimono/kusoushi-emaki__kusoushi-emaki_1_01_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_01_01",
       "srcWidth": 2883,
@@ -99,7 +99,7 @@
     {
       "cat": "ekotoba",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935723/emakimono/kusoushi-emaki__kusoushi-emaki_1_02_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_02_01",
       "srcWidth": 1685,
@@ -108,7 +108,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935724/emakimono/kusoushi-emaki__kusoushi-emaki_1_02_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_02_02",
       "test": "hoge",
@@ -118,7 +118,7 @@
     {
       "cat": "ekotoba",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935726/emakimono/kusoushi-emaki__kusoushi-emaki_1_03_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_03_01",
       "srcWidth": 1659,
@@ -127,7 +127,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935727/emakimono/kusoushi-emaki__kusoushi-emaki_1_03_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_03_02",
       "srcWidth": 1725,
@@ -137,7 +137,7 @@
     {
       "cat": "ekotoba",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935728/emakimono/kusoushi-emaki__kusoushi-emaki_1_04_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_04_01",
       "srcWidth": 1696,
@@ -146,7 +146,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935730/emakimono/kusoushi-emaki__kusoushi-emaki_1_04_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_04_02",
       "srcWidth": 1728,
@@ -156,7 +156,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935731/emakimono/kusoushi-emaki__kusoushi-emaki_1_05_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_05_01",
       "srcWidth": 1783,
@@ -165,7 +165,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935732/emakimono/kusoushi-emaki__kusoushi-emaki_1_05_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_05_02",
       "srcWidth": 1714,
@@ -175,7 +175,7 @@
     {
       "cat": "ekotoba",
       "chapter": "5",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935734/emakimono/kusoushi-emaki__kusoushi-emaki_1_06_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_06_01",
       "srcWidth": 1745,
@@ -184,7 +184,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935735/emakimono/kusoushi-emaki__kusoushi-emaki_1_06_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_06_02",
       "srcWidth": 1716,
@@ -194,7 +194,7 @@
     {
       "cat": "ekotoba",
       "chapter": "6",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935736/emakimono/kusoushi-emaki__kusoushi-emaki_1_07_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_07_01",
       "srcWidth": 1751,
@@ -203,7 +203,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935738/emakimono/kusoushi-emaki__kusoushi-emaki_1_07_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_07_02",
       "srcWidth": 1751,
@@ -213,7 +213,7 @@
     {
       "cat": "ekotoba",
       "chapter": "7",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935739/emakimono/kusoushi-emaki__kusoushi-emaki_1_08_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_08_01",
       "srcWidth": 1714,
@@ -222,7 +222,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935740/emakimono/kusoushi-emaki__kusoushi-emaki_1_08_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_08_02",
       "srcWidth": 1745,
@@ -232,7 +232,7 @@
     {
       "cat": "ekotoba",
       "chapter": "8",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935742/emakimono/kusoushi-emaki__kusoushi-emaki_1_09_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_09_01",
       "srcWidth": 1668,
@@ -241,7 +241,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935743/emakimono/kusoushi-emaki__kusoushi-emaki_1_09_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_09_02",
       "srcWidth": 1731,
@@ -251,7 +251,7 @@
     {
       "cat": "ekotoba",
       "chapter": "9",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935744/emakimono/kusoushi-emaki__kusoushi-emaki_1_10_01.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_10_01",
       "srcWidth": 1630,
@@ -260,7 +260,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935745/emakimono/kusoushi-emaki__kusoushi-emaki_1_10_02.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_10_02",
       "srcWidth": 1731,
@@ -270,7 +270,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1774935747/emakimono/kusoushi-emaki__kusoushi-emaki_1_10_03.jpg",
       "name": "kusoushi-emaki__kusoushi-emaki_1_10_03",
       "srcWidth": 1863,

@@ -46,8 +46,7 @@
 
 | Source | How to get | Notes |
 |--------|------------|--------|
-| Cloudinary credits | `scripts/check_cloudinary_usage.py` | warn ≥ 18, danger ≥ 20（Free 25） |
-| Cloudinary assets | `scripts/analyze_cloudinary_assets.py` | 急増時のみ。毎週は走らせない |
+| Cloudflare R2 | Cloudflare Dashboard（手動） | Cloudinary は廃止済み（専用スクリプト削除） |
 | Vercel ISR Size Range | Dashboard Observability（HTML ルート） | `/_next/data` は見ない。非圧縮サイズで課金 |
 | Vercel Usage | Dashboard → Usage | ISR Reads / Fast Data Transfer / Edge Requests |
 

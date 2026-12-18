@@ -69,14 +69,14 @@ def ensure_thumb_webp(
         if code == 0 and out.is_file():
             return True
 
-    # 3) Cloudinary scene (requires prior sync)
+    # 3) R2 scene (requires prior sync)
     if config_path and config_path.is_file():
         cmd = ["node", "scripts/generate-thumb-from-scene.js", str(config_path)]
         if public_id:
             cmd.extend(["--public-id", public_id])
         if crop:
             cmd.extend(["--crop", crop])
-        code = run_cmd(cmd, label="Thumb from Cloudinary scene")
+        code = run_cmd(cmd, label="Thumb from R2 scene")
         if code == 0 and out.is_file():
             return True
 

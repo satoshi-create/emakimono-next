@@ -35,7 +35,7 @@ export interface PersonProfile {
   era: string;
   eraen: string;
   portrait: string;
-  heroCloudinary?: string;
+  heroCloudflare?: string;
   bio: string;
   bioen: string;
   hub: PersonHubLink | null;

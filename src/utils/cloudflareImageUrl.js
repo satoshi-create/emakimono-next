@@ -18,7 +18,8 @@ export const DISPLAY_WIDTH_MOBILE = 800;
 export const DISPLAY_WIDTH_MOBILE_RETINA = 1200;
 export const DISPLAY_WIDTH_DESKTOP = 1600;
 
-const LEGACY_CLOUDINARY_HOST = "res.cloudinary.com";
+/** 旧 Cloudinary 絶対URLを R2 URL へ正規化するための後方互換ホスト */
+const LEGACY_CDN_HOST = "res.cloudinary.com";
 
 /** Cloudflare R2 / Image Transformations 済み URL（Vercel `/_next/image` を通さない） */
 export function isCloudflareDeliveredUrl(src) {
@@ -87,7 +88,7 @@ function normalizeR2Key(key) {
 }
 
 function r2UrlFromLegacyAbsoluteSrc(src) {
-  if (!src.includes(LEGACY_CLOUDINARY_HOST) || !src.includes("/emakimono/")) {
+  if (!src.includes(LEGACY_CDN_HOST) || !src.includes("/emakimono/")) {
     return null;
   }
   const afterEmakimono = src.slice(src.indexOf("/emakimono/") + 1);
@@ -183,7 +184,7 @@ function resolveRawR2Url(src, options = {}) {
 
 /**
  * @param {string} src
- * @param {string[]} [_transforms] 旧 Cloudinary 互換（無視）
+ * @param {string[]} [_transforms] 旧CDN変換パラメータ互換（無視）
  * @param {object} [options]
  */
 export function buildCloudflareImageUrl(src, _transforms = [], options = {}) {
@@ -251,11 +252,7 @@ export function toCloudflareUploadRedirect(pathname) {
   return null;
 }
 
-/** シーン config が CDN loader 対象か（JSON の cloudinary を後方互換） */
+/** シーン config が CDN loader 対象か（cloudflare / r2） */
 export function isCdnImageConfig(config) {
-  return (
-    config === "cloudinary" ||
-    config === "cloudflare" ||
-    config === "r2"
-  );
+  return config === "cloudflare" || config === "r2";
 }

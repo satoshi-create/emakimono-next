@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-postflight_sync.py — Validate JSON outputs after sync_all.py (no Cloudinary upload).
+postflight_sync.py — Validate JSON outputs after sync_all.py (no R2 upload).
 
 Usage:
   py -3.14 scripts/postflight_sync.py scrolls/tsukumogami/

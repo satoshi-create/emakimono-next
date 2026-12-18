@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-preflight_upstream.py — Run upstream gates before sync (no Cloudinary).
+preflight_upstream.py — Run upstream gates before sync (no upload).
 
 Usage:
   py -3.14 scripts/preflight_upstream.py scrolls/my-scroll/

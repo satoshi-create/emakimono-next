@@ -93,7 +93,6 @@ py -3.14 scripts/scroll_upload.py scrolls/{scroll_id}/ --ack-no-color-correction
 
 ```powershell
 py -3.14 scripts/preflight_scroll.py scrolls/{scroll_id}/scroll_config.yaml
-py -3.14 scripts/check_cloudinary_usage.py --warn-at 18 --fail-at 20 --no-save
 py -3.14 scripts/sync_all.py scrolls/{scroll_id}/scroll_config.yaml --dry-run
 py -3.14 scripts/sync_all.py scrolls/{scroll_id}/scroll_config.yaml
 ```
@@ -115,7 +114,7 @@ py -3.14 scripts/sync_all.py scrolls/{scroll_id}/scroll_config.yaml
 
 ## Rules
 
-- `--force-upload` / `--remote-check` を使わない
+- `--force-upload` を使わない
 - 同じ絵巻で sync をループしない
 - GitHub Actions から upload しない（ローカル sync のみ）
 - `sync_scroll.py` 単体ではなく `sync_all.py` / `scroll_upload.py` を主経路とする

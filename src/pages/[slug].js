@@ -164,7 +164,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
   }
 
   // OGP画像: 生成済みの /ogp/{titleen}.jpg を優先し、
-  // ローカルサムネが存在しない絵巻は Cloudinary 変換URLを使用
+  // ローカルサムネが存在しない絵巻は Cloudflare R2 変換URLを使用
   const ogImage =
     OGP_IMAGE_FALLBACKS[data.titleen] || `/ogp/${encodeURI(data.titleen)}.jpg`;
 

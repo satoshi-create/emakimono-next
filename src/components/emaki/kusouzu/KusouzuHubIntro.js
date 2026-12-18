@@ -6,10 +6,10 @@ import {
 } from "@/utils/cloudflareImageUrl";
 import { useTranslation } from "next-i18next";
 
-const KusouzuHubIntro = ({ heroThumb, heroCloudinary }) => {
+const KusouzuHubIntro = ({ heroThumb, heroCloudflare }) => {
   const { t } = useTranslation("common");
-  const heroSrc = heroCloudinary
-    ? buildCloudflareImageUrl(heroCloudinary, [], {
+  const heroSrc = heroCloudflare
+    ? buildCloudflareImageUrl(heroCloudflare, [], {
         purpose: "display",
         requestWidth: 1600,
       })
@@ -22,8 +22,8 @@ const KusouzuHubIntro = ({ heroThumb, heroCloudinary }) => {
           <Image
             src={heroSrc}
             alt={t("kusouzuHub.introTitle")}
-            width={heroCloudinary ? 1600 : 800}
-            height={heroCloudinary ? 900 : 450}
+            width={heroCloudflare ? 1600 : 800}
+            height={heroCloudflare ? 900 : 450}
             sizes="100vw"
             priority
             className={styles.heroImage}

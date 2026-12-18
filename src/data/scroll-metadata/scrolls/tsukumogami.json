@@ -117,7 +117,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_01__01.jpg",
       "name": "tsukumogami__tsukumogami_1_01__01",
       "srcHeight": 975,
@@ -126,7 +126,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_01__02.jpg",
       "name": "tsukumogami__tsukumogami_1_01__02",
       "srcHeight": 975,
@@ -135,7 +135,7 @@
     {
       "cat": "ekotoba",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_02__01.jpg",
       "name": "tsukumogami__tsukumogami_1_02__01",
       "srcHeight": "975",
@@ -144,7 +144,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_02__02.jpg",
       "name": "tsukumogami__tsukumogami_1_02__02",
       "srcHeight": 975,
@@ -153,7 +153,7 @@
     {
       "cat": "ekotoba",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_03__01.jpg",
       "name": "tsukumogami__tsukumogami_1_03__01",
       "srcHeight": "975",
@@ -162,7 +162,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_03__02.jpg",
       "name": "tsukumogami__tsukumogami_1_03__02",
       "srcHeight": 975,
@@ -171,7 +171,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_04__01.jpg",
       "name": "tsukumogami__tsukumogami_1_04__01",
       "srcHeight": "975",
@@ -180,7 +180,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_04__02.jpg",
       "name": "tsukumogami__tsukumogami_1_04__02",
       "srcHeight": 975,
@@ -189,7 +189,7 @@
     {
       "cat": "ekotoba",
       "chapter": "5",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_05__01.jpg",
       "name": "tsukumogami__tsukumogami_1_05__01",
       "srcHeight": "975",
@@ -198,7 +198,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_05__02.jpg",
       "name": "tsukumogami__tsukumogami_1_05__02",
       "srcHeight": 975,
@@ -207,7 +207,7 @@
     {
       "cat": "ekotoba",
       "chapter": "6",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_06__01.jpg",
       "name": "tsukumogami__tsukumogami_1_06__01",
       "srcHeight": "975",
@@ -216,7 +216,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_06__02.jpg",
       "name": "tsukumogami__tsukumogami_1_06__02",
       "srcHeight": 975,
@@ -225,7 +225,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_06__03.jpg",
       "name": "tsukumogami__tsukumogami_1_06__03",
       "srcHeight": 975,
@@ -234,7 +234,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_06__04.jpg",
       "name": "tsukumogami__tsukumogami_1_06__04",
       "srcHeight": 975,
@@ -252,7 +252,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_07__01.jpg",
       "name": "tsukumogami__tsukumogami_1_07__01",
       "srcHeight": 990,
@@ -261,7 +261,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_07__02.jpg",
       "name": "tsukumogami__tsukumogami_1_07__02",
       "srcHeight": 990,
@@ -279,7 +279,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_08__01.jpg",
       "name": "tsukumogami__tsukumogami_1_08__01",
       "srcHeight": 990,
@@ -288,7 +288,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_08__02.jpg",
       "name": "tsukumogami__tsukumogami_1_08__02",
       "srcHeight": 990,
@@ -306,7 +306,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_09__01.jpg",
       "name": "tsukumogami__tsukumogami_1_09__01",
       "srcHeight": 990,
@@ -315,7 +315,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_09__02.jpg",
       "name": "tsukumogami__tsukumogami_1_09__02",
       "srcHeight": 990,
@@ -333,7 +333,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_10__01.jpg",
       "name": "tsukumogami__tsukumogami_1_10__01",
       "srcHeight": 990,
@@ -342,7 +342,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_10__02.jpg",
       "name": "tsukumogami__tsukumogami_1_10__02",
       "srcHeight": 990,
@@ -360,7 +360,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_11__01.jpg",
       "name": "tsukumogami__tsukumogami_1_11__01",
       "srcHeight": 990,
@@ -369,7 +369,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_11__02.jpg",
       "name": "tsukumogami__tsukumogami_1_11__02",
       "srcHeight": 990,
@@ -387,7 +387,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_12__01.jpg",
       "name": "tsukumogami__tsukumogami_1_12__01",
       "srcHeight": 990,
@@ -396,7 +396,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_12__02.jpg",
       "name": "tsukumogami__tsukumogami_1_12__02",
       "srcHeight": 990,
@@ -405,7 +405,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_12__03.jpg",
       "name": "tsukumogami__tsukumogami_1_12__03",
       "srcHeight": 990,
@@ -423,7 +423,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_13__01.jpg",
       "name": "tsukumogami__tsukumogami_1_13__01",
       "srcHeight": 990,
@@ -432,7 +432,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_13__02.jpg",
       "name": "tsukumogami__tsukumogami_1_13__02",
       "srcHeight": 990,
@@ -441,7 +441,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_13__03.jpg",
       "name": "tsukumogami__tsukumogami_1_13__03",
       "srcHeight": 990,
@@ -450,7 +450,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "emakimono/tsukumogami__tsukumogami_1_13__04.jpg",
       "name": "tsukumogami__tsukumogami_1_13__04",
       "srcHeight": 990,

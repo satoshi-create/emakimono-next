@@ -112,7 +112,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560207/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_01__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_01__01",
       "srcHeight": 2562,
@@ -145,7 +145,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560207/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_01__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_01__02",
       "srcHeight": 2562,
@@ -209,7 +209,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560207/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_02__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_02__01",
       "srcHeight": 2562,
@@ -231,7 +231,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560209/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_02__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_02__02",
       "srcHeight": 2562,
@@ -284,7 +284,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560209/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_03__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_03__01",
       "srcHeight": 2562,
@@ -317,7 +317,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560209/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_03__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_03__02",
       "srcHeight": 2562,
@@ -348,7 +348,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560212/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_04__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_04__01",
       "srcHeight": 2562,
@@ -370,7 +370,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560212/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_04__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_04__02",
       "srcHeight": 2562,
@@ -401,7 +401,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560212/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_05__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_05__01",
       "srcHeight": 2562,
@@ -445,7 +445,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560215/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_05__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_05__02",
       "srcHeight": 2562,
@@ -487,7 +487,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560215/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_06__01.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_06__01",
       "srcHeight": 2562,
@@ -509,7 +509,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1794560215/emakimono/rakuchu-rakugai-met__rakuchu-rakugai-met_1_06__02.jpg",
       "name": "rakuchu-rakugai-met__rakuchu-rakugai-met_1_06__02",
       "srcHeight": 2562,

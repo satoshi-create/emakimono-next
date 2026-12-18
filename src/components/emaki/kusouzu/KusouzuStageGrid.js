@@ -22,8 +22,8 @@ const EDITION_LABEL_KEYS = {
 const StageThumb = ({ stage }) => {
   const alt = stage.title;
 
-  if (stage.thumbCloudinary) {
-    const src = buildCloudflareImageUrl(stage.thumbCloudinary, [], {
+  if (stage.thumbCloudflare) {
+    const src = buildCloudflareImageUrl(stage.thumbCloudflare, [], {
       purpose: "display",
       requestWidth: 800,
     });
@@ -84,7 +84,7 @@ const KusouzuStageGrid = ({ stages }) => {
             stage.descen ||
             stage.desc;
           const editions = stage.editions ?? [];
-          const hasImage = stage.thumbCloudinary || stage.thumb;
+          const hasImage = stage.thumbCloudflare || stage.thumb;
 
           return (
             <li key={stage.slug}>

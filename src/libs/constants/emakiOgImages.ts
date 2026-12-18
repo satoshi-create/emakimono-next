@@ -2,7 +2,7 @@ import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 
 /**
  * OGP画像フォールバック（ローカルサムネが存在しない絵巻）。
- * Cloudinary の変換パラメータで 1200×630 jpg をその場生成する。
+ * Cloudflare R2 の画像 URL から 1200×630 の OGP 画像を解決する。
  * key: titleen（URLスラッグ）
  */
 const OGP_IMAGE_FALLBACKS = {

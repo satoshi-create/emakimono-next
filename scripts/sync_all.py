@@ -3,8 +3,8 @@
 sync_all.py — Unified pipeline for emakimono-next.
 
 Reads an extended scroll_config.yaml and:
-  1. Uploads images to Cloudinary  (via sync_scroll.py)
-  2. Updates dataEmakis.json with new metadata + Cloudinary URLs
+  1. Uploads images to Cloudflare R2  (via sync_scroll.py)
+  2. Updates dataEmakis.json with new metadata + R2 URLs
   3. Upserts scroll-metadata.json for this scroll (or full rebuild with --regenerate-cache)
   4. Generates scroll-texts/{titleen}.json from scenes[].text (when present)
 
@@ -12,15 +12,13 @@ Usage:
   python scripts/sync_all.py [path/to/scroll_config.yaml]
 
 Env:
-  CLOUDINARY_URL  (required for upload)
   SCROLL_IMAGES_DIR  (optional; auto-detects scrolls/{scroll_id}/images/)
   SYNC_UPLOAD_WORKERS / SYNC_UPLOAD_TIMEOUT / SYNC_UPLOAD_RETRIES  (see sync_scroll.py)
 
 Flags:
   --dry-run           Print plan without uploading or writing files
-  --skip-upload       Skip Cloudinary upload (update JSON only)
-  --force-upload      Re-upload all images even if unchanged on Cloudinary
-  --remote-check      Query Cloudinary when local .upload-cache.json misses
+  --skip-upload       Skip R2 upload (update JSON only)
+  --force-upload      Re-upload all images even if unchanged on R2
   --workers N         Parallel upload threads (default: 3)
   --skip-cache        Skip scroll-metadata update
   --skip-text         Skip scroll-texts JSON generation
@@ -93,7 +91,7 @@ def data_entry_to_cache_entry(entry: dict) -> dict:
         storage = cached.get("storage") or entry.get("storage")
         is_r2_webp = isinstance(src, str) and src.endswith(".webp")
         if isinstance(src, str) and src.startswith("/") and (
-            cached.get("config") == "cloudinary"
+            cached.get("config") in ("cloudflare", "r2")
             or storage == "r2"
             or is_r2_webp
         ):
@@ -102,7 +100,7 @@ def data_entry_to_cache_entry(entry: dict) -> dict:
             cached["srcWidth"] = 0
         if cached.get("srcHeight") == "":
             cached["srcHeight"] = 0
-        if cached.get("cat") == "image" and cached.get("config") == "cloudinary":
+        if cached.get("cat") == "image" and cached.get("config") in ("cloudflare", "r2"):
             cached["srcWidth"] = int(cached.get("srcWidth") or 0)
             cached["srcHeight"] = int(cached.get("srcHeight") or 0)
         emakis.append(cached)
@@ -372,7 +370,7 @@ def _build_image_emaki_slot(ir: dict, spots: list[dict] | None = None) -> dict:
     slot = {
         "cat": "image",
         "chapter": "",
-        "config": "cloudinary" if ir.get("src") else "",
+        "config": "cloudflare" if ir.get("src") else "",
         "src": _image_row_to_src(ir),
         "name": ir["public_id"],
         "srcHeight": str(ir["height"]) if ir.get("height") else "",
@@ -398,7 +396,7 @@ def _build_ekotoba_emaki_slot(scene: dict, ir: dict | None = None) -> dict:
     if scene.get("genji_chapter") is not None:
         ekotoba["genji_chapter"] = str(scene["genji_chapter"])
     if ir is not None:
-        ekotoba["config"] = "cloudinary" if ir.get("src") else ""
+        ekotoba["config"] = "cloudflare" if ir.get("src") else ""
         ekotoba["src"] = _image_row_to_src(ir)
         ekotoba["name"] = ir["public_id"]
         ekotoba["srcHeight"] = str(ir["height"]) if ir.get("height") else ""
@@ -556,7 +554,7 @@ def _build_emakis_alternating(config: dict, image_rows: list[dict]) -> list[dict
 
 
 def _merge_existing_image_src(emakis: list[dict], existing_entry: dict | None) -> list[dict]:
-    """When skipping upload, preserve Cloudinary src/dimensions from an existing entry by name."""
+    """When skipping upload, preserve R2 src/dimensions from an existing entry by name."""
     if not existing_entry:
         return emakis
     by_name: dict[str, dict] = {}
@@ -644,7 +642,7 @@ def _build_genjieslug(spec) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-#  Build a dataEmakis.json entry from YAML + Cloudinary results
+#  Build a dataEmakis.json entry from YAML + R2 results
 # ---------------------------------------------------------------------------
 
 def build_emaki_entry(config: dict, image_rows: list[dict], existing_entry: dict | None = None, skip_images: bool = False) -> dict:
@@ -865,16 +863,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Unified sync pipeline for emakimono-next")
     parser.add_argument("config_path", nargs="?", help="Path to scroll_config.yaml")
     parser.add_argument("--dry-run", action="store_true", help="Print plan only")
-    parser.add_argument("--skip-upload", action="store_true", help="Skip Cloudinary upload")
+    parser.add_argument("--skip-upload", action="store_true", help="Skip R2 upload")
     parser.add_argument(
         "--force-upload",
         action="store_true",
-        help="Re-upload all images even if unchanged on Cloudinary",
-    )
-    parser.add_argument(
-        "--remote-check",
-        action="store_true",
-        help="Query Cloudinary Admin API when local upload cache misses",
+        help="Re-upload all images even if unchanged on R2",
     )
     parser.add_argument(
         "--workers",
@@ -884,9 +877,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--storage",
-        choices=["cloudinary", "r2"],
-        default="r2",
-        help="Image upload storage backend (default: r2)",
+        choices=["cloudflare", "r2"],
+        default="cloudflare",
+        help="Image upload storage backend (default: cloudflare)",
     )
     parser.add_argument("--skip-cache", action="store_true", help="Skip cache update")
     parser.add_argument(
@@ -954,7 +947,7 @@ def main() -> None:
     if not meta:
         raise SystemExit("Error: YAML must have a 'metadata' section (use the extended format)")
 
-    # 3. Upload to Cloudinary
+    # 3. Upload to Cloudflare R2
     if args.dry_run:
         print("\n[Upload] SKIPPED (dry-run)")
         image_rows = build_image_rows_from_plan(config)
@@ -969,8 +962,6 @@ def main() -> None:
             upload_args.append(args.config_path)
         if args.force_upload:
             upload_args.append("--force-upload")
-        if args.remote_check:
-            upload_args.append("--remote-check")
         upload_args.extend(["--workers", str(max(1, args.workers))])
         upload_args.extend(["--storage", args.storage])
         image_rows = ss.main(upload_args)

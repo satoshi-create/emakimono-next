@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--preflight-only",
         action="store_true",
-        help="Upstream preflight + usage check only (no sync)",
+        help="Upstream preflight only (no sync)",
     )
     parser.add_argument(
         "--skip-upload",
@@ -68,9 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--storage",
-        choices=["cloudinary", "r2"],
-        default="r2",
-        help="Image storage backend (default: r2)",
+        choices=["cloudflare", "r2"],
+        default="cloudflare",
+        help="Image storage backend (default: cloudflare)",
     )
     parser.add_argument(
         "--force-upload",
@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Acknowledge skipping contact-sheet color correction",
     )
-    parser.add_argument("--thumb-public-id", help="Cloudinary public_id for thumb crop")
+    parser.add_argument("--thumb-public-id", help="R2 public_id for thumb crop")
     parser.add_argument(
         "--thumb-crop",
         choices=["west", "centre", "center", "east"],
@@ -162,22 +162,6 @@ def main(argv: list[str] | None = None) -> int:
         upstream_cmd.append("--ack-no-color-correction")
     if run_step("Upstream preflight", upstream_cmd) != 0:
         return 1
-
-    # --- Phase 2: Cloudinary usage ---
-    if args.storage == "cloudinary":
-        usage_cmd = [
-            PYTHON,
-            "scripts/check_cloudinary_usage.py",
-            "--warn-at",
-            "18",
-            "--fail-at",
-            "20",
-            "--no-save",
-        ]
-        usage_code = run_step("Cloudinary usage", usage_cmd)
-        if usage_code != 0 and production and not args.skip_upload:
-            print("\nScroll upload FAILED at: Cloudinary usage")
-            return usage_code
 
     if args.preflight_only:
         print("\nScroll upload OK (preflight-only)")
@@ -238,12 +222,6 @@ def main(argv: list[str] | None = None) -> int:
         downstream_cmd.append("--skip-ogp")
     if run_step("Postflight downstream", downstream_cmd) != 0:
         return 1
-
-    if args.storage == "cloudinary":
-        run_step(
-            "Cloudinary usage (post)",
-            usage_cmd,
-        )
 
     print("\nScroll upload OK")
     return 0

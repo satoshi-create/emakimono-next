@@ -83,7 +83,7 @@
     {
       "cat": "ekotoba",
       "chapter": "1",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416517/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__01.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__01",
       "srcHeight": "1080",
@@ -92,7 +92,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416517/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__02.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__02",
       "srcHeight": 1080,
@@ -101,7 +101,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416517/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__03.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__03",
       "srcHeight": 1080,
@@ -110,7 +110,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416520/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__04.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__04",
       "srcHeight": 1080,
@@ -119,7 +119,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416520/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__05.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_01__05",
       "srcHeight": 1080,
@@ -128,7 +128,7 @@
     {
       "cat": "ekotoba",
       "chapter": "2",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416520/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__01.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__01",
       "srcHeight": "1080",
@@ -137,7 +137,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416523/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__02.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__02",
       "srcHeight": 1080,
@@ -146,7 +146,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416523/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__03.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_02__03",
       "srcHeight": 1080,
@@ -155,7 +155,7 @@
     {
       "cat": "ekotoba",
       "chapter": "3",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416523/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__01.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__01",
       "srcHeight": "1080",
@@ -164,7 +164,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416526/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__02.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__02",
       "srcHeight": 1080,
@@ -173,7 +173,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416526/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__03.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__03",
       "srcHeight": 1080,
@@ -182,7 +182,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416526/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__04.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__04",
       "srcHeight": 1080,
@@ -191,7 +191,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416529/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__05.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_03__05",
       "srcHeight": 1080,
@@ -200,7 +200,7 @@
     {
       "cat": "ekotoba",
       "chapter": "4",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416530/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__01.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__01",
       "srcHeight": "1080",
@@ -209,7 +209,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416529/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__02.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__02",
       "srcHeight": 1080,
@@ -218,7 +218,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416533/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__03.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__03",
       "srcHeight": 1080,
@@ -227,7 +227,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416532/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__04.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__04",
       "srcHeight": 1080,
@@ -236,7 +236,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416532/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__05.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__05",
       "srcHeight": 1080,
@@ -245,7 +245,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416537/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__06.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__06",
       "srcHeight": 1080,
@@ -254,7 +254,7 @@
     {
       "cat": "image",
       "chapter": "",
-      "config": "cloudinary",
+      "config": "cloudflare",
       "src": "v1788416536/emakimono/naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__07.jpg",
       "name": "naomoto-moushibumi-ekotoba__naomoto-moushibumi-ekotoba_1_04__07",
       "srcHeight": 1080,
