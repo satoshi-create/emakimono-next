@@ -18,6 +18,8 @@ import {
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import shared from "@/styles/SceneCommentaryBar.module.css";
 import styles from "@/styles/PortraitCommentaryBar.module.css";
+import { faCircleInfo, faList } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function PortraitCommentaryBar({
   data,
@@ -56,6 +58,8 @@ export default function PortraitCommentaryBar({
   baseShareTitle = "",
   portraitFooterMeta = null,
   onOpenMetadataModal = null,
+  showSectionIndex = false,
+  onOpenSectionIndexModal = null,
 }) {
   const spotDisplay = byobu.isByobuSpotMode
     ? byobu.spotDisplay
@@ -559,6 +563,36 @@ export default function PortraitCommentaryBar({
           ) : (
             <span className={styles.portraitMetaFooter} />
           )}
+          <div className={styles.utilityActionsEnd}>
+            <button
+              type="button"
+              className={`${shared.listBtn} ${styles.metaListBtn}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenMetadataModal?.();
+              }}
+              aria-label={
+                locale === "ja" ? "作品情報を開く" : "Open work details"
+              }
+              title={locale === "ja" ? "作品情報を開く" : "Open work details"}
+            >
+              <FontAwesomeIcon icon={faCircleInfo} />
+            </button>
+            {showSectionIndex && onOpenSectionIndexModal ? (
+              <button
+                type="button"
+                className={`${shared.listBtn} ${styles.metaListBtn}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenSectionIndexModal?.();
+                }}
+                aria-label={t("viewer.sectionList")}
+                title={t("viewer.sectionList")}
+              >
+                <FontAwesomeIcon icon={faList} />
+              </button>
+            ) : null}
+          </div>
         </div>
       </div>
       {folkloreChrome}

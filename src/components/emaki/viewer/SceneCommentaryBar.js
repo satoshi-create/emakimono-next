@@ -719,6 +719,8 @@ const SceneCommentaryBar = ({
           isFolkloreOpen={isFolkloreOpen}
           portraitFooterMeta={portraitFooterMeta}
           onOpenMetadataModal={onOpenMetadataModal}
+          showSectionIndex={hasMultipleSections}
+          onOpenSectionIndexModal={shell.openIndexModal}
           onSectionSwipeStart={onSectionSwipeStart}
           onSectionSwipeEnd={onSectionSwipeEnd}
           onSectionSwipeCancel={() => {

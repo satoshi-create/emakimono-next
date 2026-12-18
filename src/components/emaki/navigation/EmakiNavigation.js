@@ -5,7 +5,6 @@ import {
   faChevronLeft,
   faChevronRight,
   faCircleQuestion,
-  faList,
   faPlay,
   faStop,
 } from "@fortawesome/free-solid-svg-icons";
@@ -28,8 +27,6 @@ const EmakiNavigation = ({
   isAutoScrolling = false,
   onStartPlayMode,
   onStopPlayMode,
-  onOpenSectionIndexModal = null,
-  showSectionIndex = false,
 }) => {
   const endIndex = data.emakis.length - 1;
   const { t } = useTranslation("common");
@@ -116,24 +113,6 @@ const EmakiNavigation = ({
           )}
         </>
       )}
-      {/* 縦画面通常表示のみ: 絵巻コンテナ内のナビ行に目次アイコンを置く
-          （デスクトップはバー内ヘッダー／閉時はピル横へ一本化） */}
-      {showSectionIndex &&
-        onOpenSectionIndexModal &&
-        orientation === "portrait" && (
-          <ActionButton
-            icon={
-              <FontAwesomeIcon
-                icon={faList}
-                style={{ fontSize: "1.5em" }}
-              />
-            }
-            label={t("viewer.sectionList")}
-            description={t("viewer.sectionList")}
-            onClick={onOpenSectionIndexModal}
-            isUIVisible={isUIVisible}
-          />
-        )}
       <ActionButton
         icon={
           <FontAwesomeIcon
