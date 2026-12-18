@@ -105,8 +105,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_01__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_01__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -114,8 +114,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_02__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_02__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -123,8 +123,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_03__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_03__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -132,8 +132,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_04__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_04__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -141,8 +141,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_05__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_05__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -150,8 +150,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_06__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_06__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "ekotoba",
@@ -168,8 +168,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_07__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_07__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -177,8 +177,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_08__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_08__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -186,8 +186,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_09__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_09__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -195,8 +195,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_10__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_10__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -204,8 +204,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_11__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_11__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     },
     {
       "cat": "image",
@@ -213,8 +213,8 @@
       "config": "cloudflare",
       "src": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_12__01.webp",
       "name": "senmen-chirashi-byobu__senmen-chirashi-byobu_1_12__01",
-      "srcHeight": 1080,
-      "srcWidth": 1080
+      "srcHeight": 1920,
+      "srcWidth": 720
     }
   ],
   "title_zh": "扇面散屏风",
