@@ -82,46 +82,16 @@ function getGenericSpotKindLabel(spot, locale = "ja") {
   return labels[key] || labels.en || labels.ja || "";
 }
 
-function pickSpotDescriptionText(spot, keys) {
-  for (const key of keys) {
-    const value = spot?.[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
-  }
-  return "";
-}
-
-function getSpotDescriptionFieldKeys(locale) {
-  const enKeys = ["descriptionen", "description_en", "descriptionEn"];
-  const jaKeys = ["description"];
-  let currentKeys = jaKeys;
-  if (locale === "en") {
-    currentKeys = enKeys;
-  } else if (isZhLocale(locale)) {
-    currentKeys = [
-      "description_zh",
-      "description_zhHans",
-      "descriptionzh",
-      "descriptionZh",
-    ];
-  } else if (locale === "fr") {
-    currentKeys = ["description_fr", "descriptionfr", "descriptionFr"];
-  } else if (locale === "es") {
-    currentKeys = ["description_es", "descriptiones", "descriptionEs"];
-  } else if (locale === "ko") {
-    currentKeys = ["description_ko", "descriptionko", "descriptionKo"];
-  }
-  return [...new Set([...currentKeys, ...enKeys, ...jaKeys])];
-}
-
 /**
  * スポット自身の多言語解説文を解決する（現在ロケール → en → ja）。
+ * 日本語フィールドを優先しないよう、既存の getLocalizedField に委譲する。
  * @param {Record<string, unknown> | null | undefined} spot
  * @param {string} [locale]
  * @returns {string}
  */
 function resolveSpotLocalizedDescription(spot, locale = "ja") {
   if (!spot) return "";
-  return pickSpotDescriptionText(spot, getSpotDescriptionFieldKeys(locale));
+  return getLocalizedField(spot, "description", locale);
 }
 
 const KNOWN_CATEGORY_LABELS = {
@@ -306,18 +276,12 @@ function resolveByobuSpotSummary(spot, master, locale = "ja") {
     getLocalizedField(spot, "summary", locale);
   if (fromSpot) return String(fromSpot);
   if (master) {
-    if (locale === "ja") {
-      return master.summaryJa || master.summaryEn || "";
-    }
-    if (isZhLocale(locale)) {
-      const zh =
-        master.summaryZh ||
-        master.summary_zh ||
-        master.summaryZhHans ||
-        master.summary_zhHans;
-      if (zh) return String(zh);
-    }
-    return master.summaryEn || master.summaryJa || "";
+    return (
+      getLocalizedField(master, "summary", locale) ||
+      master.summaryEn ||
+      master.summaryJa ||
+      ""
+    );
   }
   return "";
 }

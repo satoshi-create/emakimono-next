@@ -33,6 +33,7 @@ export function SceneCommentaryBarHeaderView({
   // コメンタリーバー側のヘッダーからは非表示にする（他条件では従来表示）。
   hideSceneActions = false,
   showCloseButton = false,
+  extraActions = null,
   onClose = null,
   titleLineClassName = "",
   titleBtnClassName = "",
@@ -109,6 +110,7 @@ export function SceneCommentaryBarHeaderView({
             {sectionPageLabel}
           </span>
         ) : null}
+        {extraActions}
         {!hideSceneActions && (byobu.isByobuSpotMode
           ? byobu.activeByobuSpot && byobu.spotLikeSceneIndex != null
           : emaki.current != null) ? (

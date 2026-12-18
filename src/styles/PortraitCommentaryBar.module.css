@@ -201,6 +201,15 @@
   padding-right: 6px;
   overflow: hidden;
 }
+.portraitMetaFooterBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
 .portraitMetaTitleRow {
   display: flex;
   flex-direction: column;

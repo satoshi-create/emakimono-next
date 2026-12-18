@@ -399,6 +399,18 @@ const ZoomPlayerControls = ({
               <FontAwesomeIcon icon={faCamera} />
             </button>
           )}
+          {/* 目次（段一覧）ボタン: デスクトップのズーム中もバー外から開ける */}
+          {showSectionIndex && onOpenSectionIndexModal && (
+            <button
+              type="button"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+              onClick={() => onOpenSectionIndexModal()}
+              aria-label={t("viewer.sectionList")}
+              title={t("viewer.sectionList")}
+            >
+              <FontAwesomeIcon icon={faList} />
+            </button>
+          )}
           {/* ズーム解除（閉じる）ボタン */}
           <button
             type="button"

@@ -21,26 +21,13 @@ import {
 } from "@/components/emaki/commentary/useCommentaryBarShell";
 import { useByobuSpotCommentary } from "@/components/emaki/commentary/useByobuSpotCommentary";
 import { useEmakiSceneCommentary } from "@/components/emaki/commentary/useEmakiSceneCommentary";
-import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
 import { SceneCommentaryBarBodyView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarBodyView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
-import {
-  faBookOpen,
-  faList,
-  faTimeline,
-  faXmark,
-} from "@fortawesome/free-solid-svg-icons";
+import { faBookOpen, faList, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import Link from "next/link";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
-
-const EmakiEraTimeline = dynamic(
-  () => import("@/components/chronology/EmakiEraTimeline"),
-  { ssr: false }
-);
 
 const SceneCommentaryBar = ({
   data,
@@ -62,7 +49,7 @@ const SceneCommentaryBar = ({
   portraitFooterMeta = null,
   onOpenMetadataModal = null,
 }) => {
-  const { handleToId, orientation, toggleFullscreen } = useContext(AppContext);
+  const { handleToId, orientation } = useContext(AppContext);
   const router = useRouter();
   const { locale } = router;
   const { t } = useTranslation("common");
@@ -84,41 +71,34 @@ const SceneCommentaryBar = ({
     isFolkloreOpen,
     workKey: titleen,
     isLtr,
+    forceOpen: isPortraitLike,
   });
 
-  const closeBarIfCompact = useCallback(() => {
-    // 縦画面インライン通常表示ではスポット選択で閉じない（ズーム中・全画面は従来どおり）
-    if (isPortraitLike && !isFullscreen && !isZoomed) return;
-    if (isCompactViewport()) shell.setClosed(true);
-  }, [shell.setClosed, isPortraitLike, isFullscreen, isZoomed]);
-
+  // スポット選択は常に解説バーを開く（開閉とタブは useEmakiSceneCommentary が一元管理）。
+  // 小画面での自動収納はスポット選択直後のズーム開始時のみ抑止する。
   const onSelectSpotFromCommentary = useCallback(
     (spot) => {
       onSelectSpot?.(spot);
-      closeBarIfCompact();
     },
-    [onSelectSpot, closeBarIfCompact]
+    [onSelectSpot]
   );
 
   const selectedSpotId =
     selectedSpot?.id != null ? String(selectedSpot.id) : null;
-  const prevSelectedSpotIdRef = useRef(undefined);
+  const spotOpenAtRef = useRef(0);
   useEffect(() => {
-    if (prevSelectedSpotIdRef.current === undefined) {
-      prevSelectedSpotIdRef.current = selectedSpotId;
-      return;
-    }
-    if (prevSelectedSpotIdRef.current === selectedSpotId) return;
-    prevSelectedSpotIdRef.current = selectedSpotId;
-    if (selectedSpotId) closeBarIfCompact();
-  }, [selectedSpotId, closeBarIfCompact]);
+    if (!selectedSpotId) return;
+    spotOpenAtRef.current = Date.now();
+  }, [selectedSpotId]);
 
   useEffect(() => {
-    const onBadgeSelect = () => closeBarIfCompact();
+    const onBadgeSelect = () => {
+      spotOpenAtRef.current = Date.now();
+    };
     window.addEventListener("emaki:spot-badge-select", onBadgeSelect);
     return () =>
       window.removeEventListener("emaki:spot-badge-select", onBadgeSelect);
-  }, [closeBarIfCompact]);
+  }, []);
 
   // 縦画面ズーム右端の「解説」アイコンからシートを展開する
   // （目次モーダルが開いていた状態を必ずリセットして解説本体を表示する）
@@ -153,7 +133,7 @@ const SceneCommentaryBar = ({
   const zoomOutsideTapRef = useRef(null);
 
   useEffect(() => {
-    if (shell.closed || !isZoomed) return undefined;
+    if (shell.closed || !isZoomed || isPortraitLike) return undefined;
 
     const onPointerDown = (e) => {
       if (e.button !== 0) return;
@@ -181,7 +161,7 @@ const SceneCommentaryBar = ({
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("pointerup", onPointerUp, true);
     };
-  }, [shell.closed, isZoomed, shell.setClosed, barWrapRef]);
+  }, [shell.closed, isZoomed, isPortraitLike, shell.setClosed, barWrapRef]);
 
   const wasZoomedRef = useRef(isZoomed);
   const wasOpenBeforeZoomRef = useRef(false);
@@ -193,19 +173,30 @@ const SceneCommentaryBar = ({
         typeof window !== "undefined" &&
         (window.matchMedia("(pointer: coarse)").matches ||
           window.innerWidth <= 1023);
-      const shouldAutoClose = isShortUI || isTouchOrTablet;
+      // スポットピン選択直後のズームでは解説バーを自動収納しない
+      const isRecentSpotOpen = Date.now() - spotOpenAtRef.current < 2000;
+      const shouldAutoClose = !isRecentSpotOpen && (isShortUI || isTouchOrTablet);
       wasOpenBeforeZoomRef.current = shouldAutoClose && !shell.closed;
       if (shouldAutoClose) shell.setClosed(true);
     }
-    // ズーム解除時: 自動クローズされた場合（wasOpenBeforeZoomRef）のみ展開復帰する
+    // ズーム解除時: 自動クローズされていた場合に加え、縦画面インライン表示へ戻る際も
+    // バーがピル（closed）状態のまま取り残されて下部が空白にならないよう必ず復帰する
     if (wasZoomedRef.current && !isZoomed) {
-      if (wasOpenBeforeZoomRef.current && !toggleFullscreen) {
+      if (wasOpenBeforeZoomRef.current || isPortraitLike) {
         shell.setClosed(false);
+        shell.setExpanded(true);
       }
       wasOpenBeforeZoomRef.current = false;
     }
     wasZoomedRef.current = isZoomed;
-  }, [isZoomed, shell.closed, shell.setClosed, isShortUI, toggleFullscreen]);
+  }, [
+    isZoomed,
+    shell.closed,
+    shell.setClosed,
+    shell.setExpanded,
+    isShortUI,
+    isPortraitLike,
+  ]);
 
   const byobu = useByobuSpotCommentary({
     data,
@@ -469,7 +460,7 @@ const SceneCommentaryBar = ({
 
   // デスクトップ／横画面用: コメンタリーバー外の独立モーダル目次
   const sectionIndexModal =
-    shell.indexModalOpen && !byobu.isByobuSpotMode ? (
+    shell.indexModalOpen ? (
       <div
         role="dialog"
         aria-modal="true"
@@ -593,7 +584,7 @@ const SceneCommentaryBar = ({
             <FontAwesomeIcon icon={faBookOpen} />
             <span className={styles.reopenBtnLabel}>{showLabel}</span>
           </button>
-          {hasMultipleSections && !byobu.isByobuSpotMode ? (
+          {hasMultipleSections ? (
             <button
               type="button"
               className={styles.reopenBtn}
@@ -723,9 +714,9 @@ const SceneCommentaryBar = ({
           isPlayMode={isPlayMode}
           setIsFolkloreOpen={setIsFolkloreOpen}
           isFolkloreOpen={isFolkloreOpen}
+          onOpenSectionIndexModal={shell.openIndexModal}
           portraitFooterMeta={portraitFooterMeta}
           onOpenMetadataModal={onOpenMetadataModal}
-          onOpenSectionIndexModal={shell.openIndexModal}
           onSectionSwipeStart={onSectionSwipeStart}
           onSectionSwipeEnd={onSectionSwipeEnd}
           onSectionSwipeCancel={() => {
@@ -807,7 +798,7 @@ const SceneCommentaryBar = ({
             showHubLinks={!isShortUI}
             showShare
             hideSceneActions={Boolean(isZoomed && isShortUI)}
-            showCloseButton
+            showCloseButton={!isPortraitLike}
           />
           <SceneCommentaryBarBodyView
             shell={shell}
@@ -835,16 +826,6 @@ const SceneCommentaryBar = ({
           />
           <div className={styles.utilityActions}>
             {quizFab}
-            <ByobuSpotFooterNav
-              isByobuSpotMode={byobu.isByobuSpotMode}
-              activeByobuSpot={byobu.activeByobuSpot}
-              allSpots={allSpots}
-              spotActiveIndex={byobu.spotActiveIndex}
-              locale={locale}
-              handleNavigateSpot={byobu.handleNavigateSpot}
-              prevSpot={byobu.prevSpot}
-              nextSpot={byobu.nextSpot}
-            />
             <div className={styles.utilityActionsEnd}>
               <FolkloreToggleButton
                 count={emaki.folkloreCount}
@@ -860,61 +841,12 @@ const SceneCommentaryBar = ({
                   });
                 }}
               />
-              {emaki.eraen && (
-                <EmakiEraTimeline
-                  eraen={emaki.eraen}
-                  t={t}
-                  trigger={(open) =>
-                    open ? (
-                      <button
-                        type="button"
-                        className={styles.timelineBtn}
-                        onClick={open}
-                        aria-haspopup="dialog"
-                        aria-label={t("timeline.embedTitle")}
-                        title={t("timeline.embedTitle")}
-                      >
-                        <FontAwesomeIcon icon={faTimeline} />
-                      </button>
-                    ) : (
-                      <Link href="/timeline">
-                        <a
-                          className={styles.timelineBtn}
-                          aria-label={t("timeline.embedTitle")}
-                          title={t("timeline.embedTitle")}
-                        >
-                          <FontAwesomeIcon icon={faTimeline} />
-                        </a>
-                      </Link>
-                    )
-                  }
-                />
-              )}
             </div>
           </div>
         </div>
       </div>
       {folkloreChrome}
       </div>
-      {/* デスクトップ・タブレット・横画面通常表示: バー枠外の独立目次トリガー */}
-      {hasMultipleSections && !byobu.isByobuSpotMode && !isShortUI ? (
-        <button
-          type="button"
-          className={`pointer-events-auto absolute right-3 z-[61] inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border border-black/10 bg-white/90 text-[var(--clr-text-muted)] shadow-[0_1px_4px_rgba(0,0,0,0.12)] backdrop-blur-xs transition-colors hover:text-[var(--clr-accent)] ${
-            shell.cardFloats
-              ? "bottom-[calc(5rem+env(safe-area-inset-bottom,0px)+var(--commentary-bar-full-h,var(--commentary-bar-h,0px)))]"
-              : "bottom-[calc(var(--commentary-bar-full-h,var(--commentary-bar-h,0px))+0.5rem)]"
-          }`}
-          onClick={shell.openIndexModal}
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
-          aria-label={t("viewer.sectionList")}
-          title={t("viewer.sectionList")}
-        >
-          <FontAwesomeIcon icon={faList} />
-        </button>
-      ) : null}
       {sectionIndexModal}
     </>
   );

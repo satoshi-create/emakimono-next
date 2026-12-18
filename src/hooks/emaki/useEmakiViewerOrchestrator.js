@@ -566,10 +566,12 @@ export default function useEmakiViewerOrchestrator({
   }, []);
 
   const showSectionIndexTrigger = useMemo(() => {
-    if (isByobuScroll(data)) return false;
+    if (isByobuScroll(data)) {
+      return Array.isArray(allSpots) && allSpots.length > 1;
+    }
     if (Array.isArray(data?.panels) && data.panels.length > 1) return true;
     return Array.isArray(data?.emakis) && data.emakis.length > 1;
-  }, [data]);
+  }, [data, allSpots]);
 
   // コメンタリーバー（SceneCommentaryBar）の開閉状態を購読する。
   // 縦画面ズームの下部キャプションで段タイトルを重複表示しないためのフラグ
@@ -748,6 +750,8 @@ export default function useEmakiViewerOrchestrator({
       startPlayMode,
       stopPlayMode,
       isLtr,
+      onOpenSectionIndexModal: handleOpenSectionIndexModal,
+      showSectionIndex: showSectionIndexTrigger,
     },
     overlaysProps: {
       scroll,
