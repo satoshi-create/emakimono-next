@@ -258,22 +258,33 @@ export function useEmakiSceneCommentary({
   const [textMode, setTextMode] = useState("desc");
   const [selectedMotifId, setSelectedMotifId] = useState(null);
   const [contentTab, setContentTab] = useState("scene");
-  const prevSelectedSpotIdRef = useRef(null);
+
+  // スポット選択時は必ず「バーを開く → 解説ビュー → スポットタブ」に一本化する。
+  // 同一ピンの再クリックでも確実に開くよう、id 差分ではなく毎回の選択で開く。
+  const openSpotCommentary = useCallback(() => {
+    setContentTab("spot");
+    setViewMode?.("commentary");
+    setExpanded?.(true);
+    setClosed?.(false);
+  }, [setViewMode, setExpanded, setClosed]);
 
   useEffect(() => {
     const id = selectedSpot?.id ? String(selectedSpot.id) : null;
-    if (id && id !== prevSelectedSpotIdRef.current) {
-      setContentTab("spot");
-      // スポットピン選択時はコメンタリーバーを閉じ状態からでも展開し、解説タブを表示する
-      setViewMode?.("commentary");
-      setExpanded?.(true);
-      setClosed?.(false);
-    }
-    if (!id) {
+    if (id) {
+      openSpotCommentary();
+    } else {
       setContentTab("scene");
     }
-    prevSelectedSpotIdRef.current = id;
-  }, [selectedSpot?.id, setViewMode, setExpanded, setClosed]);
+  }, [selectedSpot?.id, openSpotCommentary]);
+
+  // 同一スポット再クリック時は selectedSpot.id が変わらないためイベントでも開く
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onSpotBadgeSelect = () => openSpotCommentary();
+    window.addEventListener("emaki:spot-badge-select", onSpotBadgeSelect);
+    return () =>
+      window.removeEventListener("emaki:spot-badge-select", onSpotBadgeSelect);
+  }, [openSpotCommentary]);
 
   useEffect(() => {
     const paused = isFolkloreOpen || Boolean(folkloreItem);
@@ -435,13 +446,17 @@ const kobunHtml =
 
   const emakiSpotDisplay = useMemo(() => {
     if (isByobuSpotMode || !selectedSpot) return null;
-    const isEn = locale === "en";
     const spotTitle = getLocalizedSpotName(selectedSpot, locale);
-    let spotBody = selectedSpot.description || selectedSpot.summary || "";
+    let spotBody =
+      getLocalizedField(selectedSpot, "description", locale) ||
+      getLocalizedField(selectedSpot, "summary", locale) ||
+      "";
     if (!spotBody && emakiRakuchuMaster) {
-      spotBody = isEn
-        ? emakiRakuchuMaster.summaryEn || emakiRakuchuMaster.summaryJa
-        : emakiRakuchuMaster.summaryJa;
+      spotBody =
+        getLocalizedField(emakiRakuchuMaster, "summary", locale) ||
+        emakiRakuchuMaster.summaryEn ||
+        emakiRakuchuMaster.summaryJa ||
+        "";
     }
     return {
       spotTitle,

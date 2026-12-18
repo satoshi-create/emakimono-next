@@ -93,6 +93,9 @@
     "askAi": "Ask AI",
     "askAiGenerating": "Preparing…",
     "askAiSaved": "Image saved and prompt copied",
+    "askAiImageCopied": "Image copied (paste with Ctrl+V)",
+    "askAiCopyPrompt": "Copy prompt",
+    "askAiPromptCopied": "Prompt copied",
     "askAiError": "Could not create image"
   }
 }

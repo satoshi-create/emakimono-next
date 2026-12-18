@@ -17,6 +17,37 @@ import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
 const MAX_CANVAS_EDGE = 1600;
 const CANVAS_BG = "#f5f0e6";
 
+function describeError(err) {
+  if (!err) return "unknown error";
+  const name = err.name || "Error";
+  const message = err.message || String(err);
+  if (name === "SecurityError") {
+    return `${name}: ${message} (canvas tainted: image lacks CORS headers / crossOrigin="anonymous")`;
+  }
+  return `${name}: ${message}`;
+}
+
+async function waitForDomImageReady(img, timeoutMs = 3000) {
+  if (!img) return false;
+  if (img.naturalWidth > 0 && img.naturalHeight > 0) return true;
+  if (!img.complete) {
+    await new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        img.removeEventListener("load", finish);
+        img.removeEventListener("error", finish);
+        resolve();
+      };
+      img.addEventListener("load", finish);
+      img.addEventListener("error", finish);
+      setTimeout(finish, timeoutMs);
+    });
+  }
+  return img.naturalWidth > 0 && img.naturalHeight > 0;
+}
+
 function buildAskAiPrompt({ locale, workTitle, sceneHeading }) {
   const lang = String(locale || "ja").slice(0, 2);
   const title = String(workTitle || "").trim();
@@ -38,16 +69,38 @@ function buildAskAiPrompt({ locale, workTitle, sceneHeading }) {
 }
 
 // 表示中のスライス画像をステージ矩形でクリップし、Canvas 上に可視範囲を描画する
-async function renderVisibleRegionToFile({
+async function renderVisibleRegionToBlob({
   stageEl,
   stripEl,
   imgSelector = "img[data-scene-index]",
+  mimeType = "image/jpeg",
+  quality = 0.9,
 }) {
-  const stageRect = stageEl?.getBoundingClientRect?.();
-  if (!stageRect || !stripEl) return null;
-  if (!(stageRect.width > 0) || !(stageRect.height > 0)) return null;
+  if (!stageEl) {
+    console.error("[useZoomAskAi] stage element not found (stageRef/containerRef is null)");
+    return null;
+  }
+  if (!stripEl) {
+    console.error("[useZoomAskAi] strip element not found (stripRef is null)");
+    return null;
+  }
+  const stageRect = stageEl.getBoundingClientRect?.();
+  if (!stageRect || !(stageRect.width > 0) || !(stageRect.height > 0)) {
+    console.error("[useZoomAskAi] invalid stage rect", {
+      width: stageRect?.width,
+      height: stageRect?.height,
+    });
+    return null;
+  }
 
   const imgs = Array.from(stripEl.querySelectorAll(imgSelector));
+  if (!imgs.length) {
+    console.error("[useZoomAskAi] no images matched selector", {
+      imgSelector,
+      stripChildImages: stripEl.querySelectorAll?.("img")?.length ?? 0,
+    });
+    return null;
+  }
   const visible = [];
   imgs.forEach((img) => {
     const rect = img.getBoundingClientRect();
@@ -59,7 +112,13 @@ async function renderVisibleRegionToFile({
     if (x2 - x1 <= 1 || y2 - y1 <= 1) return;
     visible.push({ img, rect, x1, y1, x2, y2 });
   });
-  if (!visible.length) return null;
+  if (!visible.length) {
+    console.error("[useZoomAskAi] no images intersect the visible stage", {
+      imgSelector,
+      imageCount: imgs.length,
+    });
+    return null;
+  }
 
   const ratio = Math.min(
     1,
@@ -69,18 +128,82 @@ async function renderVisibleRegionToFile({
   canvas.width = Math.max(1, Math.round(stageRect.width * ratio));
   canvas.height = Math.max(1, Math.round(stageRect.height * ratio));
   const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
+  if (!ctx) {
+    console.error("[useZoomAskAi] failed to get 2d canvas context");
+    return null;
+  }
 
   ctx.fillStyle = CANVAS_BG;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+  let drawnCount = 0;
+  let corsFailedCount = 0;
   for (const item of visible) {
     const srcUrl = item.img.currentSrc || item.img.src || "";
-    const loaded = srcUrl ? await loadCrossOriginImage(srcUrl) : null;
+    let loaded = null;
+    if (srcUrl) {
+      loaded = await loadCrossOriginImage(srcUrl);
+      if (!loaded) {
+        corsFailedCount += 1;
+        console.error(
+          "[useZoomAskAi] crossOrigin image load failed (CORS header missing or network error); falling back to DOM <img>",
+          {
+            src: srcUrl.slice(0, 240),
+            sceneIndex: item.img.dataset?.sceneIndex ?? null,
+            domComplete: item.img.complete,
+            domNaturalWidth: item.img.naturalWidth,
+            domCrossOrigin: item.img.crossOrigin ?? null,
+          }
+        );
+      }
+    }
     const source = loaded?.naturalWidth ? loaded : item.img;
+    if (source === item.img && !(await waitForDomImageReady(item.img))) {
+      console.error(
+        "[useZoomAskAi] DOM <img> is not loaded yet (naturalWidth/naturalHeight = 0); skipping",
+        {
+          src: srcUrl.slice(0, 240),
+          sceneIndex: item.img.dataset?.sceneIndex ?? null,
+          complete: item.img.complete,
+        }
+      );
+      continue;
+    }
     const naturalW = source.naturalWidth || 0;
     const naturalH = source.naturalHeight || 0;
-    if (!naturalW || !naturalH) continue;
+    if (!naturalW || !naturalH) {
+      console.error("[useZoomAskAi] image has zero natural size; skipping", {
+        src: srcUrl.slice(0, 240),
+        sceneIndex: item.img.dataset?.sceneIndex ?? null,
+        naturalW,
+        naturalH,
+      });
+      continue;
+    }
+    const isCrossOriginSrc = (() => {
+      try {
+        return (
+          typeof window !== "undefined" &&
+          Boolean(srcUrl) &&
+          new URL(srcUrl, window.location.href).origin !== window.location.origin
+        );
+      } catch {
+        return false;
+      }
+    })();
+    if (
+      source === item.img &&
+      source.crossOrigin !== "anonymous" &&
+      isCrossOriginSrc
+    ) {
+      console.error(
+        '[useZoomAskAi] drawing cross-origin DOM <img> without crossOrigin="anonymous"; canvas will be tainted (CORS)',
+        {
+          src: srcUrl.slice(0, 240),
+          sceneIndex: item.img.dataset?.sceneIndex ?? null,
+        }
+      );
+    }
 
     // DOM 上の表示矩形から元画像座標へ逆算（useZoomShortVideo と同じサンプリング思想）
     const sx = ((item.x1 - item.rect.left) / item.rect.width) * naturalW;
@@ -95,23 +218,69 @@ async function renderVisibleRegionToFile({
     const dh = (item.y2 - item.y1) * ratio;
     try {
       ctx.drawImage(source, sx, sy, sw, sh, dx, dy, dw, dh);
-    } catch {
-      // 描画不可な画像はスキップ
+      drawnCount += 1;
+    } catch (err) {
+      console.error("[useZoomAskAi] drawImage failed; skipping image", {
+        src: srcUrl.slice(0, 240),
+        sceneIndex: item.img.dataset?.sceneIndex ?? null,
+        reason: describeError(err),
+        err,
+      });
     }
+  }
+
+  if (!drawnCount) {
+    console.error("[useZoomAskAi] no images were drawn onto the canvas", {
+      visibleCount: visible.length,
+      corsFailedCount,
+    });
+    return null;
+  }
+
+  // Canvas 汚染（CORS 不備）を事前検出して具体的な理由を出す
+  try {
+    ctx.getImageData(0, 0, 1, 1);
+  } catch (err) {
+    console.error(
+      "[useZoomAskAi] canvas is tainted (image missing CORS headers); aborting export",
+      { reason: describeError(err), err }
+    );
+    return null;
   }
 
   const blob = await new Promise((resolve) => {
     try {
-      canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9);
-    } catch {
+      if (typeof canvas.toBlob !== "function") {
+        console.error("[useZoomAskAi] canvas.toBlob is not supported");
+        resolve(null);
+        return;
+      }
+      canvas.toBlob(
+        (b) => {
+          if (!b) {
+            console.error("[useZoomAskAi] canvas.toBlob returned null", {
+              width: canvas.width,
+              height: canvas.height,
+              drawnCount,
+              corsFailedCount,
+            });
+          }
+          resolve(b);
+        },
+        mimeType,
+        quality
+      );
+    } catch (err) {
+      console.error("[useZoomAskAi] canvas.toBlob threw", {
+        reason: describeError(err),
+        err,
+      });
       resolve(null);
     }
   });
   if (!blob) return null;
 
-  return new File([blob], `emakimono-ask-ai-${Date.now()}.jpg`, {
-    type: "image/jpeg",
-  });
+  return blob;
 }
 
 function downloadFile(file) {
@@ -142,18 +311,37 @@ export function useZoomAskAi({
 }) {
   const [isAskingAi, setIsAskingAi] = useState(false);
   const [askAiToast, setAskAiToast] = useState("");
+  const [pendingAskAiPrompt, setPendingAskAiPrompt] = useState("");
   const busyRef = useRef(false);
   const toastTimerRef = useRef(null);
 
-  const showToast = useCallback((message) => {
+  const showToast = useCallback((message, duration = 2800) => {
     if (!message) return;
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setAskAiToast(message);
     toastTimerRef.current = setTimeout(() => {
       setAskAiToast("");
+      setPendingAskAiPrompt("");
       toastTimerRef.current = null;
-    }, 2800);
+    }, duration);
   }, []);
+
+  const copyPendingPrompt = useCallback(async () => {
+    if (!pendingAskAiPrompt) return;
+    if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+      console.error(
+        "[useZoomAskAi]",
+        new Error("clipboard.writeText is unavailable")
+      );
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(pendingAskAiPrompt);
+      showToast(askMessages.askAiPromptCopied || "");
+    } catch (err) {
+      console.error("[useZoomAskAi]", err);
+    }
+  }, [pendingAskAiPrompt, askMessages, showToast]);
 
   useEffect(
     () => () => {
@@ -170,30 +358,38 @@ export function useZoomAskAi({
       (isZoomed && typeof document !== "undefined"
         ? document.querySelector('[data-zoom-strip="true"]')
         : null);
-    if (!stageEl) return;
+    if (!stageEl) {
+      console.error("[useZoomAskAi] stage element not found (stageRef/containerRef is null)");
+      return;
+    }
 
     busyRef.current = true;
     setIsAskingAi(true);
 
     try {
+      setPendingAskAiPrompt("");
       const prompt = buildAskAiPrompt({ locale, workTitle, sceneHeading });
 
-      // 1. iOS Safari 等の files + text 同時共有でテキスト欠落する対策として先にコピー
-      if (
+      // ファイル共有対応環境（スマホ等）は OS 標準共有シートへ
+      // Windows デスクトップ等で OS 共有モーダルが開くのを避けるためモバイルのみに限定
+      const isMobile =
         typeof navigator !== "undefined" &&
-        navigator.clipboard?.writeText
-      ) {
-        try {
-          await navigator.clipboard.writeText(prompt);
-        } catch {
-          // クリップボード拒否時も共有処理は継続する
-        }
-      }
+        (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+          (navigator.maxTouchPoints > 1 &&
+            /Macintosh/i.test(navigator.userAgent || "")));
 
-      let file = null;
+      // 1. オフスクリーン描画対象を先に同期解決する
+      //    （ClipboardItem へ Blob の Promise を渡すため、write 前に await を挟まない）
+      let targetStripEl = stripEl;
+      let targetImgSelector = "img[data-scene-index]";
       if (isZoomed) {
-        if (!stripEl) return;
-        file = await renderVisibleRegionToFile({ stageEl, stripEl });
+        if (!stripEl) {
+          console.error(
+            '[useZoomAskAi] zoom strip element not found (stripRef missing and [data-zoom-strip="true"] not in DOM)'
+          );
+          showToast(askMessages.askAiError || "");
+          return;
+        }
       } else {
         // 非ズーム時: 通常表示の section#scene-{index} 配下の画像から可視範囲を切り出す
         const root = containerRef?.current || stageEl;
@@ -209,20 +405,71 @@ export function useZoomAskAi({
           showToast(askMessages.askAiError || "");
           return;
         }
-        file = await renderVisibleRegionToFile({
-          stageEl,
-          stripEl: sceneEl,
-          imgSelector: "img",
-        });
+        targetStripEl = sceneEl;
+        targetImgSelector = "img";
       }
-      if (!file) {
+
+      const copyPromptText = async () => {
+        if (
+          typeof navigator !== "undefined" &&
+          navigator.clipboard?.writeText
+        ) {
+          try {
+            await navigator.clipboard.writeText(prompt);
+          } catch {
+            // クリップボード拒否時も共有・保存処理は継続する
+          }
+        }
+      };
+
+      // 2. デスクトップ: 画像をクリップボードへ直接コピーする（案1）
+      //    Blob Promise を ClipboardItem に直接渡し、write() をユーザージェスチャー内で即時実行する
+      const canUseClipboardImage =
+        !isMobile &&
+        typeof navigator !== "undefined" &&
+        typeof navigator.clipboard?.write === "function" &&
+        typeof ClipboardItem !== "undefined";
+      if (canUseClipboardImage) {
+        try {
+          const pngBlobPromise = renderVisibleRegionToBlob({
+            stageEl,
+            stripEl: targetStripEl,
+            imgSelector: targetImgSelector,
+            mimeType: "image/png",
+          });
+          await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": pngBlobPromise }),
+          ]);
+          setPendingAskAiPrompt(prompt);
+          showToast(askMessages.askAiImageCopied || "", 5000);
+          return;
+        } catch (err) {
+          console.error("[useZoomAskAi]", err);
+        }
+      }
+
+      // 3. iOS Safari 等の files + text 同時共有でテキスト欠落する対策・
+      //    フォールバック時もプロンプトを自動コピーする
+      await copyPromptText();
+
+      const blob = await renderVisibleRegionToBlob({
+        stageEl,
+        stripEl: targetStripEl,
+        imgSelector: targetImgSelector,
+        mimeType: "image/jpeg",
+        quality: 0.9,
+      });
+      if (!blob) {
         showToast(askMessages.askAiError || "");
         return;
       }
+      const file = new File([blob], `emakimono-ask-ai-${Date.now()}.jpg`, {
+        type: "image/jpeg",
+      });
 
-      // 2. ファイル共有対応環境（スマホ等）は OS 標準共有シートへ
       let canShareFile = false;
       if (
+        isMobile &&
         typeof navigator !== "undefined" &&
         typeof navigator.share === "function" &&
         typeof navigator.canShare === "function"
@@ -234,7 +481,7 @@ export function useZoomAskAi({
         }
       }
 
-      if (canShareFile) {
+      if (isMobile && canShareFile) {
         try {
           await navigator.share({
             files: [file],
@@ -248,11 +495,11 @@ export function useZoomAskAi({
         }
       }
 
-      // 3. ファイル共有非対応環境: 画像保存＋プロンプトはコピー済み
+      // 4. ファイル共有非対応環境: 画像保存＋プロンプトはコピー済み
       downloadFile(file);
       showToast(askMessages.askAiSaved || "");
     } catch (err) {
-      console.error("[ZoomLayer] Ask AI failed:", err);
+      console.error("[useZoomAskAi] Ask AI failed:", describeError(err), err);
       showToast(askMessages.askAiError || "");
     } finally {
       busyRef.current = false;
@@ -271,7 +518,7 @@ export function useZoomAskAi({
     showToast,
   ]);
 
-  return { askAi, isAskingAi, askAiToast };
+  return { askAi, isAskingAi, askAiToast, pendingAskAiPrompt, copyPendingPrompt };
 }
 
 export default useZoomAskAi;

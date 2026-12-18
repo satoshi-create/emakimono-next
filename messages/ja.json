@@ -93,6 +93,9 @@
     "askAi": "AIに聞く",
     "askAiGenerating": "準備中…",
     "askAiSaved": "画像を保存し、質問文をコピーしました",
+    "askAiImageCopied": "画像をコピーしました（Ctrl+Vで貼り付け）",
+    "askAiCopyPrompt": "プロンプトをコピー",
+    "askAiPromptCopied": "プロンプトをコピーしました",
     "askAiError": "画像を作成できませんでした"
   }
 }

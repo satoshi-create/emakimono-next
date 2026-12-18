@@ -247,6 +247,19 @@ const ShareButtons = ({
     }
   };
 
+  // 切り抜きツールチップは約4.5秒で自動的に閉じ、以降は再表示しない
+  useEffect(() => {
+    if (!showPolaroidTip || typeof window === "undefined") return;
+    const timerId = window.setTimeout(() => {
+      setShowPolaroidTip(false);
+      setPolaroidTipPos(null);
+      try {
+        window.localStorage.setItem("emakimono_polaroid_tip_seen_v1", "1");
+      } catch {}
+    }, 4500);
+    return () => window.clearTimeout(timerId);
+  }, [showPolaroidTip]);
+
   const renderPolaroidButton = (className) =>
     openPolaroidModal ? (
       <>

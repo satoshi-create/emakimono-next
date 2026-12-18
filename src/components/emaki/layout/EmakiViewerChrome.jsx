@@ -3,11 +3,6 @@ import ActionButton from "@/components/emaki/viewer/ActionButton";
 import FullScreen from "@/components/emaki/viewer/FullScreen";
 import PositionIndicator from "@/components/emaki/viewer/PositionIndicator";
 import WheelScrollIndicator from "@/components/emaki/viewer/WheelScrollIndicator";
-import ViewerActionRail from "@/components/emaki/viewer/ViewerActionRail";
-import { useZoomAskAi } from "@/components/emaki/viewer/useZoomAskAi";
-import jaMessages from "../../../../messages/ja.json";
-import enMessages from "../../../../messages/en.json";
-import { useTranslation } from "next-i18next";
 import {
   faMagnifyingGlass,
   faMagnifyingGlassMinus,
@@ -42,62 +37,9 @@ export function EmakiViewerChrome({
   startPlayMode,
   stopPlayMode,
   isLtr = false,
-  sceneLikeIndex = null,
-  sceneLikeChapter = "",
-  sceneShareUrl = "",
-  sceneShareTitle = "",
-  workTitle = "",
-  sceneHeading = "",
-  openPolaroidModal,
+  onOpenSectionIndexModal = null,
+  showSectionIndex = false,
 }) {
-  const { i18n } = useTranslation("common");
-  const locale = (i18n?.language || "ja").slice(0, 2);
-  // messages/{ja,en}.json の zoomLayer は既存ラベルを通常表示でも共有する
-  const zoomMessages =
-    (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
-
-  // 通常表示（非ズーム）: current scene の section#scene-{index} から Canvas 化
-  const { askAi, isAskingAi, askAiToast } = useZoomAskAi({
-    stageRef: entryContainerRef,
-    containerRef: entryContainerRef,
-    sceneIndex: sceneLikeIndex,
-    workTitle,
-    sceneHeading,
-    isZoomed: false,
-    locale,
-    askMessages: zoomMessages,
-  });
-
-  const handleShareScene = async () => {
-    const url =
-      sceneShareUrl ||
-      (typeof window !== "undefined" ? window.location.href : "");
-    const shareTitleText = sceneShareTitle || workTitle || "";
-    if (!url) return;
-    try {
-      if (
-        typeof navigator !== "undefined" &&
-        typeof navigator.share === "function"
-      ) {
-        await navigator.share({
-          title: shareTitleText,
-          text: shareTitleText,
-          url,
-        });
-        return;
-      }
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(
-          shareTitleText ? `${shareTitleText}\n${url}` : url
-        );
-      }
-    } catch (err) {
-      if (err?.name !== "AbortError") {
-        console.error("[EmakiViewerChrome] Share failed:", err);
-      }
-    }
-  };
-
   return (
     <>
       {scroll && process.env.NODE_ENV === "development" && (
@@ -189,43 +131,6 @@ export function EmakiViewerChrome({
           />
         </div>
       )}
-      {scroll && !isZoomed && !isEditSpotsMode && (
-        <>
-          <ViewerActionRail
-            positionClassName="right-3 bottom-[calc(var(--commentary-bar-full-h,0px)+5.5rem)] lg:right-4 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2"
-            sceneLikeIndex={
-              typeof sceneLikeIndex === "number" ? sceneLikeIndex : undefined
-            }
-            titleen={data?.titleen}
-            title={data?.title}
-            likeChapter={sceneLikeChapter}
-            onCapture={
-              openPolaroidModal
-                ? () => openPolaroidModal("polaroid")
-                : undefined
-            }
-            onShare={handleShareScene}
-            onAskAi={askAi}
-            isAskingAi={isAskingAi}
-            labels={{
-              like: zoomMessages.likeShort || "Like",
-              capture: zoomMessages.captureShort || "Crop",
-              share: zoomMessages.shareShort || "Share",
-              askAi: zoomMessages.askAi || "Ask AI",
-              askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
-            }}
-          />
-          {askAiToast && (
-            <div
-              className="pointer-events-none absolute left-1/2 top-[6.25rem] z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
-              role="status"
-              aria-live="polite"
-            >
-              <span className="text-white/90">{askAiToast}</span>
-            </div>
-          )}
-        </>
-      )}
       {scroll && !isZoomed && (
         <>
           <div className="absolute inset-0 z-[80] pointer-events-none -translate-x-10 md:-translate-x-12">
@@ -265,6 +170,8 @@ export function EmakiViewerChrome({
             isAutoScrolling={isAutoScrolling}
             onStartPlayMode={startPlayMode}
             onStopPlayMode={stopPlayMode}
+            onOpenSectionIndexModal={onOpenSectionIndexModal}
+            showSectionIndex={showSectionIndex}
           />
         </>
       )}

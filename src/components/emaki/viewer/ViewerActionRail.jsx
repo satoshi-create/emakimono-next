@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCamera,
   faCommentDots,
+  faList,
   faShareNodes,
   faVideo,
 } from "@fortawesome/free-solid-svg-icons";
@@ -31,46 +32,65 @@ const ViewerActionRail = ({
   onGenerateShort,
   onShare,
   onAskAi,
+  onOpenSectionIndex,
+  sectionIndexLabel,
   isAskingAi,
   isGeneratingShort,
   labels,
 }) => {
+  const isHorizontal = variant === "horizontal";
   const position = positionClassName ?? POSITION_CLASS[variant] ?? POSITION_CLASS.default;
+  const containerClass = isHorizontal
+    ? "flex flex-row items-center gap-0.5 pointer-events-auto"
+    : `absolute z-[70] flex flex-col items-center gap-4 pointer-events-auto ${position}`;
+  const itemButtonClass = isHorizontal
+    ? "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent p-0 text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white disabled:cursor-default disabled:opacity-50"
+    : "flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:cursor-default disabled:opacity-50";
+  const iconClass = isHorizontal
+    ? "text-[0.95rem]"
+    : "text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]";
+  const labelClass = isHorizontal
+    ? "sr-only"
+    : "text-[10px] font-medium leading-none text-white drop-shadow";
 
   return (
     <div
-      className={`absolute z-[70] flex flex-col items-center gap-4 pointer-events-auto ${position}`}
+      className={containerClass}
       onMouseDown={(e) => e.stopPropagation()}
       onTouchStart={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {typeof sceneLikeIndex === "number" ? (
-        <div className="flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]">
+        <div
+          className={
+            isHorizontal
+              ? "flex flex-col items-center justify-center"
+              : "flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]"
+          }
+        >
           <SceneLikeButton
             titleen={titleen}
             title={title}
             chapter={likeChapter}
             index={sceneLikeIndex}
-            variant="overlay"
+            variant={isHorizontal ? "bar" : "overlay"}
           />
-          <span className="text-[10px] font-medium leading-none text-white drop-shadow">
-            {labels?.like || "Like"}
-          </span>
+          <span className={labelClass}>{labels?.like || "Like"}</span>
         </div>
       ) : null}
       {onCapture && (
         <button
           type="button"
-          className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
+          className={itemButtonClass}
           onClick={onCapture}
           aria-label={labels?.capture || "Crop"}
           title={labels?.capture || "Crop"}
         >
           <FontAwesomeIcon
             icon={faCamera}
-            className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            className={iconClass}
           />
-          <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+          <span className={labelClass}>
             {labels?.capture || "Crop"}
           </span>
         </button>
@@ -78,7 +98,7 @@ const ViewerActionRail = ({
       {onGenerateShort && (
         <button
           type="button"
-          className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
+          className={itemButtonClass}
           onClick={onGenerateShort}
           disabled={Boolean(isGeneratingShort)}
           aria-label={labels?.short || "Short"}
@@ -86,9 +106,9 @@ const ViewerActionRail = ({
         >
           <FontAwesomeIcon
             icon={faVideo}
-            className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            className={iconClass}
           />
-          <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+          <span className={labelClass}>
             {labels?.short || "Short"}
           </span>
         </button>
@@ -96,24 +116,41 @@ const ViewerActionRail = ({
       {onShare && (
         <button
           type="button"
-          className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
+          className={itemButtonClass}
           onClick={onShare}
           aria-label={labels?.share || "Share"}
           title={labels?.share || "Share"}
         >
           <FontAwesomeIcon
             icon={faShareNodes}
-            className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            className={iconClass}
           />
-          <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+          <span className={labelClass}>
             {labels?.share || "Share"}
+          </span>
+        </button>
+      )}
+      {onOpenSectionIndex && (
+        <button
+          type="button"
+          className={itemButtonClass}
+          onClick={onOpenSectionIndex}
+          aria-label={sectionIndexLabel || labels?.sectionIndex || "Index"}
+          title={sectionIndexLabel || labels?.sectionIndex || "Index"}
+        >
+          <FontAwesomeIcon
+            icon={faList}
+            className={iconClass}
+          />
+          <span className={labelClass}>
+            {sectionIndexLabel || labels?.sectionIndex || "Index"}
           </span>
         </button>
       )}
       {onAskAi && (
         <button
           type="button"
-          className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:opacity-50 disabled:cursor-default"
+          className={itemButtonClass}
           onClick={onAskAi}
           disabled={Boolean(isAskingAi)}
           aria-label={labels?.askAi || "Ask AI"}
@@ -121,9 +158,9 @@ const ViewerActionRail = ({
         >
           <FontAwesomeIcon
             icon={faCommentDots}
-            className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+            className={iconClass}
           />
-          <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+          <span className={labelClass}>
             {isAskingAi
               ? labels?.askAiGenerating || "Preparing"
               : labels?.askAi || "Ask AI"}

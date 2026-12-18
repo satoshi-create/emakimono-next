@@ -100,7 +100,7 @@ export const kusouzuSlugItem = (arr) =>
   ).sort((a, b) => (b.id > a.id ? -1 : 1));
 
 // 絵師名
-const convertAuthor = (arr) => {
+export const convertAuthor = (arr) => {
   const res = {};
   arr.forEach((obj) => {
     const key = `${obj.authoren}`;

@@ -69,6 +69,8 @@ const ZoomPlayerControls = ({
   onAskAi,
   isAskingAi,
   askAiToast,
+  pendingAskAiPrompt,
+  copyPendingPrompt,
 }) => {
   // ---------------------------------------------------------------------------
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
@@ -121,6 +123,36 @@ const ZoomPlayerControls = ({
         console.error("[ZoomLayer] Share failed:", err);
       }
     }
+  };
+
+  // 縦積みバー（isShortUI）とデスクトップ下部バー（横並び）で共有するアクション定義
+  const actionRailProps = {
+    sceneLikeIndex,
+    titleen: data?.titleen,
+    title: data?.title,
+    likeChapter: sceneLikeChapter,
+    onCapture: onCapture ? handleCaptureClick : undefined,
+    onGenerateShort: () => {
+      trackShortAction("short_video");
+      handleGenerateShortVideo();
+    },
+    onShare: handleShareScene,
+    onAskAi: onAskAi
+      ? () => {
+          trackShortAction("ask_ai");
+          onAskAi();
+        }
+      : undefined,
+    isAskingAi,
+    isGeneratingShort: shortState === "generating",
+    labels: {
+      like: zoomMessages.likeShort || "Like",
+      capture: zoomMessages.captureShort || "Crop",
+      short: zoomMessages.shortVideo || "Short",
+      share: zoomMessages.shareShort || "Share",
+      askAi: zoomMessages.askAi || "Ask AI",
+      askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
+    },
   };
 
   return (
@@ -273,48 +305,36 @@ const ZoomPlayerControls = ({
       {/* 縦画面ズーム: 「AIに聞く」の軽量トースト */}
       {askAiToast && (
         <div
-          className="pointer-events-none absolute left-1/2 top-[6.25rem] z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
+          className={`${
+            pendingAskAiPrompt ? "pointer-events-auto" : "pointer-events-none"
+          } absolute left-1/2 top-[6.25rem] z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs`}
           role="status"
           aria-live="polite"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
         >
           <span className="text-white/90">{askAiToast}</span>
+          {pendingAskAiPrompt && copyPendingPrompt && (
+            <button
+              type="button"
+              className="pointer-events-auto inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[11px] font-bold leading-none text-white transition-transform duration-150 active:scale-95"
+              onClick={copyPendingPrompt}
+              onMouseDown={(e) => e.stopPropagation()}
+              onTouchStart={(e) => e.stopPropagation()}
+              onPointerDown={(e) => e.stopPropagation()}
+              aria-label={zoomMessages.askAiCopyPrompt || "Copy prompt"}
+              title={zoomMessages.askAiCopyPrompt || "Copy prompt"}
+            >
+              {zoomMessages.askAiCopyPrompt || "Copy prompt"}
+            </button>
+          )}
         </div>
       )}
 
-      {/* ズーム中: 右端の縦積みアクション（いいね / 切り出し / ショート / 共有 / AIに聞く）
-          画面サイズに関わらず表示。SM横画面以下は下端キャプション上、デスクトップは中央右に配置して下部中央ズームバーと重ねない */}
-      {!isCleanMode && (
-        <ViewerActionRail
-          variant={isShortUI ? "short" : "default"}
-          sceneLikeIndex={sceneLikeIndex}
-          titleen={data?.titleen}
-          title={data?.title}
-          likeChapter={sceneLikeChapter}
-          onCapture={onCapture ? handleCaptureClick : undefined}
-          onGenerateShort={() => {
-            trackShortAction("short_video");
-            handleGenerateShortVideo();
-          }}
-          onShare={handleShareScene}
-          onAskAi={
-            onAskAi
-              ? () => {
-                  trackShortAction("ask_ai");
-                  onAskAi();
-                }
-              : undefined
-          }
-          isAskingAi={isAskingAi}
-          isGeneratingShort={shortState === "generating"}
-          labels={{
-            like: zoomMessages.likeShort || "Like",
-            capture: zoomMessages.captureShort || "Crop",
-            short: zoomMessages.shortVideo || "Short",
-            share: zoomMessages.shareShort || "Share",
-            askAi: zoomMessages.askAi || "Ask AI",
-            askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
-          }}
-        />
+      {/* 縦画面ズーム（スマホ縦・横）: 従来通り右端の縦積みアクション */}
+      {!isCleanMode && isShortUI && (
+        <ViewerActionRail variant="short" {...actionRailProps} />
       )}
 
       {!isShortUI && (
@@ -357,7 +377,20 @@ const ZoomPlayerControls = ({
           >
             ＋
           </button>
-          {/* ポラロイドキャプチャは右端アクションバーに集約済み */}
+          {/* デスクトップズーム: アクション（いいね / 切り出し / ショート / 共有 / AIに聞く）を横並びで統合 */}
+          {!isCleanMode && (
+            <>
+              <span
+                aria-hidden="true"
+                className="mx-0.5 h-5 w-px shrink-0 bg-[rgba(0,0,0,0.12)]"
+              />
+              <ViewerActionRail variant="horizontal" {...actionRailProps} />
+            </>
+          )}
+          <span
+            aria-hidden="true"
+            className="mx-0.5 h-5 w-px shrink-0 bg-black/10"
+          />
           {/* ズーム解除（閉じる）ボタン */}
           <button
             type="button"
@@ -372,7 +405,7 @@ const ZoomPlayerControls = ({
       )}
 
       {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
-      {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary) && (
+      {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)) && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12 [@media(max-height:450px)]:pb-3 [@media(max-height:450px)]:pt-8">
           <div className="max-w-[calc(100%-4.5rem)] text-white drop-shadow-sm">
             <div className="flex items-center gap-2">
@@ -399,7 +432,7 @@ const ZoomPlayerControls = ({
                   <span>{zoomMessages.commentaryShort || "Commentary"}</span>
                 </button>
               ) : null}
-              {onOpenSectionIndexModal && showSectionIndex ? (
+              {showSectionIndex && onOpenSectionIndexModal ? (
                 <button
                   type="button"
                   className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
@@ -413,7 +446,7 @@ const ZoomPlayerControls = ({
                   aria-label={zoomMessages.sectionIndexShort || "Index"}
                   title={zoomMessages.sectionIndexShort || "Index"}
                 >
-                  <FontAwesomeIcon icon={faList} />
+                  <FontAwesomeIcon icon={faList} className="text-[11px]" />
                 </button>
               ) : null}
             </div>

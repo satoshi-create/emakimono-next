@@ -182,7 +182,7 @@ const ZoomLayer = ({
   });
 
   // 表示中の範囲を画像化＋質問プロンプト生成して OS 共有シートへ渡す「AIに聞く」
-  const { askAi, isAskingAi, askAiToast } = useZoomAskAi({
+  const { askAi, isAskingAi, askAiToast, pendingAskAiPrompt, copyPendingPrompt } = useZoomAskAi({
     stageRef,
     stripRef,
     workTitle,
@@ -516,6 +516,8 @@ const ZoomLayer = ({
         onAskAi={askAi}
         isAskingAi={isAskingAi}
         askAiToast={askAiToast}
+        pendingAskAiPrompt={pendingAskAiPrompt}
+        copyPendingPrompt={copyPendingPrompt}
       />
     </div>
   );

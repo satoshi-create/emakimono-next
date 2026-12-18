@@ -201,6 +201,15 @@
   padding-right: 6px;
   overflow: hidden;
 }
+.portraitMetaFooterBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
 .portraitMetaTitleRow {
   display: flex;
   flex-direction: column;
@@ -376,7 +385,7 @@
   color: #334155;
   padding: 0 3px;
   font-variant-numeric: tabular-nums;
-  user-select: none;
+  user-select: text;
 }
 
 /* 本文左右の段ナビ矢印 */
