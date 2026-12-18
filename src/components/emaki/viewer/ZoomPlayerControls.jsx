@@ -344,6 +344,26 @@ const ZoomPlayerControls = ({
               {zoomMessages.shareShort || "Share"}
             </span>
           </button>
+          {showSectionIndex && onOpenSectionIndexModal ? (
+            <button
+              type="button"
+              className="flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white"
+              onClick={() => {
+                trackShortAction("section_index");
+                onOpenSectionIndexModal();
+              }}
+              aria-label={zoomMessages.sectionIndexShort || "Index"}
+              title={zoomMessages.sectionIndexShort || "Index"}
+            >
+              <FontAwesomeIcon
+                icon={faList}
+                className="text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+              />
+              <span className="text-[10px] font-medium leading-none text-white drop-shadow">
+                {zoomMessages.sectionIndexShort || "Index"}
+              </span>
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -438,23 +458,6 @@ const ZoomPlayerControls = ({
                 >
                   <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
                   <span>{zoomMessages.commentaryShort || "Commentary"}</span>
-                </button>
-              ) : null}
-              {onOpenSectionIndexModal && showSectionIndex ? (
-                <button
-                  type="button"
-                  className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={() => {
-                    trackShortAction("section_index");
-                    onOpenSectionIndexModal();
-                  }}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label={zoomMessages.sectionIndexShort || "Index"}
-                  title={zoomMessages.sectionIndexShort || "Index"}
-                >
-                  <FontAwesomeIcon icon={faList} />
                 </button>
               ) : null}
             </div>

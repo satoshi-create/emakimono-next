@@ -44,10 +44,26 @@ export function useCommentaryBarShell({
   isFolkloreOpen = false,
   workKey = "",
   isLtr = false,
+  forceOpen = false,
 }) {
   // 2. バー開閉・展開・段/スポット目次モード
   const [expanded, setExpanded] = useState(true);
-  const [closed, setClosed] = useState(false);
+  const [closedState, setClosedState] = useState(false);
+  // 縦画面通常表示など、閉じ状態を廃止するモードでは常に開いた状態を返す
+  const closed = forceOpen ? false : closedState;
+  const setClosed = useCallback(
+    (next) => {
+      if (forceOpen) {
+        setClosedState(false);
+        return;
+      }
+      setClosedState(next);
+    },
+    [forceOpen]
+  );
+  useEffect(() => {
+    if (forceOpen) setClosedState(false);
+  }, [forceOpen]);
   const initializedCompactKeyRef = useRef(null);
   // バー内表示は常に解説に固定する。目次は独立モーダル(indexModalOpen)のみで制御する。
   const [viewMode] = useState("commentary");
@@ -62,7 +78,7 @@ export function useCommentaryBarShell({
     setIndexModalOpen(false);
     setClosed(false);
     setExpanded(true);
-  }, [setViewMode]);
+  }, [setViewMode, setClosed]);
 
   // 独立目次トリガーはモーダルだけを開き、バー本体の開閉には触れない
   const openIndexModal = useCallback(() => {
@@ -92,7 +108,7 @@ export function useCommentaryBarShell({
     ) {
       setClosed(true);
     }
-  }, [workKey, orientation]);
+  }, [workKey, orientation, setClosed]);
 
   // 3. 横画面（<=1023px）時のみ閲覧域確保のため自動で閉じる（自動オープンはしない）
   useEffect(() => {
@@ -106,7 +122,7 @@ export function useCommentaryBarShell({
       setIsFolkloreOpen?.(false);
       setClosed(true);
     }
-  }, [orientation, setIsFolkloreOpen]);
+  }, [orientation, setIsFolkloreOpen, setClosed]);
 
   // 4. フローティングカード DnD
   const cardFloats = isFullscreen || commentaryFloating;
@@ -122,7 +138,7 @@ export function useCommentaryBarShell({
     if (!e.target.closest(`.${styles.titleLine}`)) return;
     if (
       e.target.closest(
-        `a, [role='button'], .${styles.titleActions}, button:not(.${styles.titleBtn})`
+        `a, [role='button']:not(.${styles.titleBtn}), .${styles.titleActions}, button:not(.${styles.titleBtn})`
       )
     ) {
       return;
@@ -285,6 +301,8 @@ export function useCommentaryBarMetrics({
   viewMode,
   cardPos,
   selectedSpot,
+  barFloats = false,
+  orientation = "",
 }) {
   useLayoutEffect(() => {
     const el = barRef.current;
@@ -336,5 +354,8 @@ export function useCommentaryBarMetrics({
     viewMode,
     cardPos,
     selectedSpot,
+    // フローティング／縦画面インライン等でバーDOMが差し替わったら再計測する
+    barFloats,
+    orientation,
   ]);
 }

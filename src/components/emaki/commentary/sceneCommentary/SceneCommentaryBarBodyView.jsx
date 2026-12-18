@@ -60,10 +60,21 @@ export function SceneCommentaryBarBodyView({
           activeByobuSpot={byobu.activeByobuSpot}
           categoryLabel={spotDisplay?.categoryLabel}
         />
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           className={styles.body}
-          onClick={toggleExpanded}
+          onClick={() => {
+            // テキスト選択（ドラッグ）直後の誤トグルを抑止
+            if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
+            toggleExpanded();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleExpanded();
+            }
+          }}
           aria-expanded={shell.expanded}
           aria-label={
             shell.expanded
@@ -79,7 +90,7 @@ export function SceneCommentaryBarBodyView({
               spotDisplay={byobu.spotDisplay}
             />
           </span>
-        </button>
+        </div>
         <div
           style={{
             padding: "0 14px 6px",
@@ -156,7 +167,19 @@ function EmakiSceneBodyBlock({
   const isPanelTab = emaki.contentTab === "panel";
   const bodyCommon = {
     className: styles.body,
-    onClick: toggleExpanded,
+    role: "button",
+    tabIndex: 0,
+    onClick: () => {
+      // テキスト選択（ドラッグ）直後の誤トグルを抑止
+      if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
+      toggleExpanded();
+    },
+    onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleExpanded();
+      }
+    },
     "aria-expanded": shell.expanded,
     "aria-label": shell.expanded
       ? t("viewer.closeDetails")
@@ -198,23 +221,6 @@ function EmakiSceneBodyBlock({
     </span>
   );
 
-  return isPanelTab ? (
-    <div
-      {...bodyCommon}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleExpanded();
-        }
-      }}
-    >
-      {bodyInner}
-    </div>
-  ) : (
-    <button type="button" {...bodyCommon}>
-      {bodyInner}
-    </button>
-  );
+  // テキスト選択・コピーを許可するため常に role="button" の div で描画
+  return <div {...bodyCommon}>{bodyInner}</div>;
 }

@@ -37,6 +37,8 @@ export function EmakiViewerChrome({
   startPlayMode,
   stopPlayMode,
   isLtr = false,
+  onOpenSectionIndexModal = null,
+  showSectionIndex = false,
 }) {
   return (
     <>
@@ -168,6 +170,8 @@ export function EmakiViewerChrome({
             isAutoScrolling={isAutoScrolling}
             onStartPlayMode={startPlayMode}
             onStopPlayMode={stopPlayMode}
+            onOpenSectionIndexModal={onOpenSectionIndexModal}
+            showSectionIndex={showSectionIndex}
           />
         </>
       )}

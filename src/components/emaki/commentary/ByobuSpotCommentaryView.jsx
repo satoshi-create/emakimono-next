@@ -212,6 +212,7 @@ export function ByobuSpotPersistentActions({
   titleen: titleenProp,
   onClearSelectedSpot = null,
 }) {
+  const { t } = useTranslation("common");
   const router = useRouter();
   const titleen =
     titleenProp ||
@@ -240,16 +241,41 @@ export function ByobuSpotPersistentActions({
 
   if (!isByobuSpotMode) return null;
 
+  const backLabel = t("viewer.backToSectionCommentary", {
+    defaultValue:
+      locale === "ja"
+        ? "段の解説に戻る"
+        : locale === "zh-Hans"
+          ? "返回段落解说"
+          : locale === "fr"
+            ? "Retour au commentaire de section"
+            : locale === "es"
+              ? "Volver al comentario de la sección"
+              : locale === "ko"
+                ? "단 해설로 돌아가기"
+                : "Back to section commentary",
+  });
+
   const backToSceneNode =
     typeof onClearSelectedSpot === "function" ? (
       <span
         role="button"
         tabIndex={0}
         style={{
-          ...BYOBU_TEXT_LINK,
-          display: "inline-block",
-          marginTop: "4px",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "4px",
+          marginTop: "6px",
+          padding: "4px 10px",
+          borderRadius: "var(--radius-control, 6px)",
+          border: "1px solid var(--bar-border)",
+          backgroundColor: "var(--era-soft-bg, rgba(0, 0, 0, 0.03))",
+          color: "var(--bar-text)",
           fontSize: "12px",
+          fontWeight: 600,
+          lineHeight: 1.4,
+          cursor: "pointer",
+          textDecoration: "none",
         }}
         onClick={(e) => {
           e.stopPropagation();
@@ -262,7 +288,7 @@ export function ByobuSpotPersistentActions({
           onClearSelectedSpot();
         }}
       >
-        {locale === "ja" ? "← 段の解説に戻る" : "← Back to section commentary"}
+        {`← ${backLabel}`}
       </span>
     ) : null;
 

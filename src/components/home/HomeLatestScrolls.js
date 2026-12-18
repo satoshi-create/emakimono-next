@@ -180,7 +180,7 @@ const HomeLatestScrolls = () => {
               getLocalizedField(item, "type", locale) ||
               item.type;
             return (
-              <Link href={`/${item.titleen}`} key={item.titleen} prefetch={false}>
+              <Link href={`/${item.titleen}`} key={item.titleen}>
                 <a className={styles.card}>
                   <div className={styles.thumbWrap}>
                     <Image

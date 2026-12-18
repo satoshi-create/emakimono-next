@@ -33,6 +33,14 @@
   box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.12);
   color: var(--clr-text);
   font-family: var(--font-ui);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* バー内の操作ボタン文字は選択対象から除外（本文・タイトルの標準選択を妨げない） */
+.bar :global(button) {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* 全モード共通の縦積みレイアウト: テキストを全幅表示するため縦積みにする。
@@ -765,6 +773,10 @@
 /* ドラッグハンドルは段タイトル行。選択開始・タッチスクロールを止める。
    操作ボタン（いいね・共有等）上では JS 側でドラッグを開始しないため pointer 表示 */
 .bar[data-fullscreen="true"] .header {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.bar[data-fullscreen="true"] .header :global(button) {
   -webkit-user-select: none;
   user-select: none;
 }
