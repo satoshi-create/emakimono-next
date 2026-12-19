@@ -1,6 +1,10 @@
 // === 1. 定数（研究用語 NG・slot 許可・LocalStorage キー） ===
 // アップロード画面と同期パイプラインで共有する検証用定数
 
+import knownEraen from "@/data/knownEraen.json";
+
+const KNOWN_ERAEN_SET = new Set<string>(knownEraen as string[]);
+
 export function extractYamlScalar(yaml: string, key: string): string {
   const re = new RegExp(`^\\s*${key}:\\s*["']?([^"'\\n#]+)["']?\\s*$`, "m");
   const m = yaml.match(re);
@@ -87,6 +91,7 @@ export function validateScrollYaml(
     existingScrolls?: ExistingScrollMeta[];
     imageCount?: number;
     yamlTitleen?: string;
+    knownEraens?: string[];
   } = {}
 ): ValidateScrollYamlResult {
   const errors = [];
@@ -109,6 +114,17 @@ export function validateScrollYaml(
   ];
   for (const [label, pattern] of required) {
     if (!pattern.test(trimmed)) errors.push(`必須キーがありません: ${label}`);
+  }
+
+  const eraenSet =
+    Array.isArray(knownEraens) && knownEraens.length > 0
+      ? new Set(knownEraens)
+      : KNOWN_ERAEN_SET;
+  const yamlEraen = extractMetadataScalar(trimmed, "eraen");
+  if (yamlEraen && !eraenSet.has(yamlEraen)) {
+    errors.push(
+      `metadata.eraen「${yamlEraen}」は既知の eraen に含まれていません（許可: ${[...eraenSet].sort().join(", ")}）`
+    );
   }
 
   if (trimmed.includes("\t")) {

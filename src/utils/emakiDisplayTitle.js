@@ -342,6 +342,7 @@ const ERA_LABELS = {
   medieval: { ja: "中世（11世紀）", en: "Medieval (11th c.)", "zh-Hans": "中世纪（11世纪）", fr: "Moyen Âge (XIe s.)", es: "Medieval (s. XI)", ko: "중세 (11세기)" },
   "ancient-egypt": { ja: "古代エジプト新王国時代（第19王朝）", en: "Ancient Egypt (19th Dynasty)", "zh-Hans": "古埃及新王国时期（第十九王朝）", fr: "Nouvel Empire (XIXe dynastie)", es: "Imperio Nuevo (Dinastía XIX)", ko: "고대 이집트 신왕국 (제19왕조)" },
   mesoamerica: { ja: "先コロンブス期・後古典期メソアメリカ（16世紀）", en: "Postclassic Mesoamerica (16th c.)", "zh-Hans": "前哥伦布时期·后古典期中美洲（16世纪）", fr: "Mésoamérique postclassique (XVIe s.)", es: "Mesoamérica posclásica (s. XVI)", ko: "선콜럼버스기·후고전기 메소아메리카 (16세기)" },
+  "classical-greece": { ja: "古代ギリシャ", en: "Classical Greece", "zh-Hans": "古希腊", fr: "Grèce antique", es: "Antigua Grecia", ko: "고대 그리스" },
 };
 
 export function formatTypeLabel(rawType, locale = "en") {

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from scroll_checks.post_sync import expected_thumb_path
@@ -14,20 +16,12 @@ if TYPE_CHECKING:
 SCROLL_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # eraen codes used by eraNameEn() / timeline modal (lowercase URL slugs)
+# 許可リストは src/data/knownEraen.json を単一の正本（SSOT）として読み込む
+_ERAEN_JSON_PATH = (
+    Path(__file__).resolve().parents[2] / "src" / "data" / "knownEraen.json"
+)
 KNOWN_ERAEN = frozenset(
-    {
-        "heiann",
-        "kamakura",
-        "muromachi",
-        "aduchimomoyama",
-        "ancient-egypt",
-        "mesoamerica",
-        "edo",
-        "meiji",
-        "medieval",
-        "showa",
-        "northern-song",
-    }
+    json.loads(_ERAEN_JSON_PATH.read_text(encoding="utf-8"))
 )
 
 # typeen codes used by category filters / viewer routing (lowercase URL slugs)

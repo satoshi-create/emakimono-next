@@ -109,6 +109,22 @@ class TestMetadataConventions(unittest.TestCase):
         check_eraen("Edo", report=report)
         self.assertTrue(any("lowercase" in msg for msg in report.errors))
 
+    def test_eraen_rejects_unknown(self) -> None:
+        from scroll_checks.metadata_conventions import check_eraen
+        from scroll_checks.report import ValidationReport
+
+        report = ValidationReport()
+        check_eraen("not-a-real-era", report=report)
+        self.assertTrue(any("unknown" in msg for msg in report.errors))
+
+    def test_eraen_accepts_classical_greece(self) -> None:
+        from scroll_checks.metadata_conventions import check_eraen
+        from scroll_checks.report import ValidationReport
+
+        report = ValidationReport()
+        check_eraen("classical-greece", report=report)
+        self.assertEqual(report.errors, [])
+
     def test_thumb_path_requires_prefix(self) -> None:
         from scroll_checks.metadata_conventions import check_thumb_path
         from scroll_checks.report import ValidationReport

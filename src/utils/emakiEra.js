@@ -25,6 +25,7 @@ export const eraNameEn = (eraen) => {
     "northern-song": "Northern Song",
     "ancient-egypt": "Ancient Egypt (19th Dynasty)",
     mesoamerica: "Postclassic Mesoamerica (16th c.)",
+    "classical-greece": "Classical Greece",
   };
   return map[eraen] || eraen;
 };

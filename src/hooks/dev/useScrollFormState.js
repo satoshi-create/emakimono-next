@@ -11,6 +11,7 @@ export function useScrollFormState(setResultLog) {
   const [yamlFileName, setYamlFileName] = useState("");
 
   const [scrollTemplates, setScrollTemplates] = useState([]);
+  const [knownEraens, setKnownEraens] = useState([]);
   const [existingScrolls, setExistingScrolls] = useState([]);
   const [nextAvailableId, setNextAvailableId] = useState(null);
   const [selectedTemplateId, setSelectedTemplateId] = useState("");
@@ -39,6 +40,33 @@ export function useScrollFormState(setResultLog) {
   }, [refreshScrollTemplates]);
 
   useEffect(() => {
+    fetch("/api/dev/eraen")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data?.eraens)) setKnownEraens(data.eraens);
+      })
+      .catch(() => {});
+  }, []);
+
+  const addEraen = useCallback(async (code) => {
+    try {
+      const r = await fetch("/api/dev/eraen", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        return { ok: false, error: data.error || "eraen の追加に失敗しました" };
+      }
+      if (Array.isArray(data.eraens)) setKnownEraens(data.eraens);
+      return { ok: true, added: Boolean(data.added) };
+    } catch {
+      return { ok: false, error: "eraen の追加に失敗しました" };
+    }
+  }, []);
+
+  useEffect(() => {
     const sid = yamlScrollId.trim();
     if (!sid || imageItems.length > 0) return;
     fetch(`/api/dev/scroll-templates?id=${encodeURIComponent(sid)}`)
@@ -60,8 +88,9 @@ export function useScrollFormState(setResultLog) {
         existingScrolls,
         imageCount: effectiveImageCount,
         yamlTitleen,
+        knownEraens,
       }),
-    [rawYaml, existingScrolls, effectiveImageCount, yamlTitleen]
+    [rawYaml, existingScrolls, effectiveImageCount, yamlTitleen, knownEraens]
   );
 
   const loadSelectedTemplate = useCallback(() => {
@@ -228,6 +257,8 @@ export function useScrollFormState(setResultLog) {
     yamlFileName,
     scrollTemplates,
     existingScrolls,
+    knownEraens,
+    addEraen,
     nextAvailableId,
     selectedTemplateId,
     setSelectedTemplateId,

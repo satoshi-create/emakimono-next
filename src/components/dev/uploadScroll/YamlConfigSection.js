@@ -29,11 +29,41 @@ export function YamlConfigSection({
   effectiveImageCount,
   applyImageCountToYamlScenes,
   isRtlSlice,
+  knownEraens = [],
+  addEraen,
 }) {
   const [isYamlDragging, setIsYamlDragging] = useState(false);
   const yamlDragCounterRef = useRef(0);
   const yamlFileInputRef = useRef(null);
+  const [newEraen, setNewEraen] = useState("");
+  const [eraenSubmitting, setEraenSubmitting] = useState(false);
+  const [eraenMessage, setEraenMessage] = useState("");
   const hasErr = liveValidation.errors.length > 0;
+
+  const submitNewEraen = async (e) => {
+    e.preventDefault();
+    const code = newEraen.trim();
+    if (!code || !addEraen) return;
+    setEraenSubmitting(true);
+    setEraenMessage("");
+    try {
+      const result = await addEraen(code);
+      if (result?.ok) {
+        setNewEraen("");
+        setEraenMessage(
+          result.added
+            ? `eraen を追加しました: ${code}`
+            : `既に登録済みです: ${code}`
+        );
+      } else {
+        setEraenMessage(result?.error || "eraen の追加に失敗しました");
+      }
+    } catch {
+      setEraenMessage("eraen の追加に失敗しました");
+    } finally {
+      setEraenSubmitting(false);
+    }
+  };
 
   return (
     <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
@@ -101,6 +131,46 @@ export function YamlConfigSection({
           <span className="text-xs font-semibold px-2.5 py-1 rounded-none bg-blue-100 text-blue-700 [font-family:monospace]">
             既存作品の上書き更新モード
           </span>
+        ) : null}
+      </div>
+
+      <div className="mb-4 p-3 border border-slate-200 rounded-none bg-slate-50">
+        <p className="m-0 mb-2 text-[13px] font-semibold text-slate-600">
+          既知の eraen（metadata.eraen 許可リスト）
+        </p>
+        {knownEraens.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {knownEraens.map((code) => (
+              <span key={code} className={badgeMutedClass}>
+                {code}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p className="m-0 mb-2 text-xs text-slate-500">既知 eraen を読み込み中…</p>
+        )}
+        <form onSubmit={submitNewEraen} className="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            value={newEraen}
+            onChange={(e) => setNewEraen(e.target.value)}
+            placeholder="例: classical-greece"
+            className="min-w-[200px] text-[13px] py-1.5 px-2.5 rounded-none border border-slate-300 bg-white [font-family:monospace]"
+            spellCheck={false}
+            aria-label="新規 eraen コード"
+          />
+          <button
+            type="submit"
+            className={btnSecondaryClass}
+            disabled={!newEraen.trim() || eraenSubmitting || !addEraen}
+          >
+            {eraenSubmitting ? "追加中…" : "eraenを追加"}
+          </button>
+        </form>
+        {eraenMessage ? (
+          <p className="mt-2 mb-0 text-xs text-slate-600" role="status" aria-live="polite">
+            {eraenMessage}
+          </p>
         ) : null}
       </div>
 

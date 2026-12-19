@@ -44,6 +44,8 @@ function DevUploadScrollPage() {
     addFiles,
     removeImage,
     moveImage,
+    knownEraens,
+    addEraen,
   } = useScrollFormState((payload) => setResultLogRef.current(payload));
 
   const clearAllNumberedImages = () => {
@@ -134,6 +136,8 @@ function DevUploadScrollPage() {
             effectiveImageCount={effectiveImageCount}
             applyImageCountToYamlScenes={applyImageCountToYamlScenes}
             isRtlSlice={slicer.isRtlSlice}
+            knownEraens={knownEraens}
+            addEraen={addEraen}
           />
 
           <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
