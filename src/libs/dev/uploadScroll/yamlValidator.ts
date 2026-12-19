@@ -87,6 +87,7 @@ export function validateScrollYaml(
     existingScrolls = [],
     imageCount = 0,
     yamlTitleen = "",
+    knownEraens = [],
   }: {
     existingScrolls?: ExistingScrollMeta[];
     imageCount?: number;
