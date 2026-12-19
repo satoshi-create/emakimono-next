@@ -12,6 +12,8 @@ import {
  * =============================================================================
  */
 const ORDER_JSON_BASENAME = "_order.json";
+// 本番ビルド時（getStaticProps 等）の O(N^2) ディスク全読みを防ぐためのインメモリキャッシュ
+let prodCache: EmakiMetadata[] | null = null;
 
 function assembleList(
   map: Map<string, EmakiMetadata>,
@@ -36,6 +38,9 @@ function assembleList(
 export function loadEmakiMetadataFresh(): EmakiMetadata[] {
   if (typeof window !== "undefined") {
     throw new Error("loadEmakiMetadataFresh() is server-only");
+  }
+  if (process.env.NODE_ENV === "production" && prodCache) {
+    return prodCache;
   }
 
   const scrollsDir = path.join(
@@ -66,7 +71,11 @@ export function loadEmakiMetadataFresh(): EmakiMetadata[] {
     map.set(titleen, item);
   }
 
-  return assembleList(map, order);
+  const result = assembleList(map, order);
+  if (process.env.NODE_ENV === "production") {
+    prodCache = result;
+  }
+  return result;
 }
 
 export default { loadEmakiMetadataFresh };
