@@ -73,6 +73,7 @@ jobs:
           GOOGLE_APPLICATION_PROPERTY_ID: ${{ secrets.GOOGLE_APPLICATION_PROPERTY_ID }}
           GOOGLE_CREDENTIALS_BASE64: ${{ secrets.GOOGLE_CREDENTIALS_BASE64 }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
           PYTHONIOENCODING: utf-8
           PYTHONUTF8: '1'
         run: |

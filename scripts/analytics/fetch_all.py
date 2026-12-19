@@ -7,6 +7,7 @@ Usage:
   py -3.14 scripts/analytics/fetch_all.py --dry-run
   py -3.14 scripts/analytics/fetch_all.py --date 2026-07-24
   py -3.14 scripts/analytics/fetch_all.py --skip-gsc
+  py -3.14 scripts/analytics/fetch_all.py --skip-bing
   py -3.14 scripts/analytics/fetch_all.py --skip-merge
 
 See docs/operations/analytics-pipeline.md
@@ -28,6 +29,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from _config import load_kpi_config, load_project_config  # noqa: E402
 from _paths import REPORTS_DIR, REPO_ROOT  # noqa: E402
 from fetch_ga4 import run_fetch as run_ga4_fetch  # noqa: E402
+from fetch_bing import run_fetch as run_bing_fetch  # noqa: E402
 from fetch_gsc import ga4_style_to_iso, run_fetch as run_gsc_fetch  # noqa: E402
 from merge_report import merge_report  # noqa: E402
 from _errors import format_google_api_error  # noqa: E402
@@ -650,6 +652,64 @@ def write_summary(report_dir: Path, manifest: dict) -> Path:
             ]
         )
 
+    bing_traffic_path = report_dir / "bing_traffic.json"
+    bing_pages_path = report_dir / "bing_zh_hans_pages.json"
+    if bing_traffic_path.is_file() and bing_pages_path.is_file():
+        bing_lines: list[str] = []
+        try:
+            traffic_raw = json.loads(bing_traffic_path.read_text(encoding="utf-8"))
+            pages_raw = json.loads(bing_pages_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            traffic_raw, pages_raw = {}, []
+        traffic_items = traffic_raw.get("d", traffic_raw) if isinstance(traffic_raw, dict) else traffic_raw
+        traffic_items = (
+            [x for x in traffic_items if isinstance(x, dict)]
+            if isinstance(traffic_items, list)
+            else []
+        )
+        if traffic_items:
+            bing_lines.append("### Site traffic (latest)")
+            bing_lines.append("")
+            bing_lines.append("| Date | Impressions | Clicks |")
+            bing_lines.append("|---|---|---|")
+            for item in traffic_items[-7:]:
+                raw_date = item.get("Date")
+                label = raw_date
+                if isinstance(raw_date, str) and raw_date.startswith("/Date("):
+                    try:
+                        millis = int(raw_date[6:].split(")", 1)[0].split("+", 1)[0])
+                        label = datetime.fromtimestamp(
+                            millis / 1000, tz=timezone.utc
+                        ).strftime("%Y-%m-%d")
+                    except (ValueError, OverflowError):
+                        label = raw_date
+                bing_lines.append(
+                    f"| {label} | {item.get('Impressions', 0)} | {item.get('Clicks', 0)} |"
+                )
+            bing_lines.append("")
+        pages = pages_raw.get("d", pages_raw) if isinstance(pages_raw, dict) else pages_raw
+        pages = [p for p in pages if isinstance(p, dict)] if isinstance(pages, list) else []
+        if pages:
+            pages.sort(key=lambda p: p.get("Impressions", 0) or 0, reverse=True)
+            bing_lines.append("### /zh-Hans/ pages (top)")
+            bing_lines.append("")
+            bing_lines.append("| URL | Impressions | Clicks |")
+            bing_lines.append("|---|---|---|")
+            for page in pages[:10]:
+                url = (
+                    page.get("Query")
+                    or page.get("Url")
+                    or page.get("URL")
+                    or page.get("Page")
+                    or ""
+                )
+                bing_lines.append(
+                    f"| `{url}` | {page.get('Impressions', 0)} | {page.get('Clicks', 0)} |"
+                )
+            bing_lines.append("")
+        if bing_lines:
+            lines.extend(["## Bing Webmaster", "", *bing_lines])
+
     # 2026-10-13 main: /emaki-assets プロキシ（甲巻のみ）。混在週の before/after 指示
     # 2026-10-27 以降のレポートでは通常の前週比に戻す（この節を出さない）
     proxy_verify_until = date(2026, 10, 27)
@@ -722,6 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-config-check", action="store_true")
     parser.add_argument("--skip-gsc", action="store_true")
     parser.add_argument("--skip-ga4", action="store_true")
+    parser.add_argument("--skip-bing", action="store_true")
     parser.add_argument("--skip-merge", action="store_true")
     parser.add_argument("--skip-content-map", action="store_true")
     args = parser.parse_args(argv)
@@ -762,6 +823,10 @@ def main(argv: list[str] | None = None) -> int:
         if not args.skip_ga4:
             ga4_manifest = run_ga4_fetch(report_dir, dry_run=args.dry_run)
             manifest["sources"]["ga4"] = ga4_manifest
+
+        if not args.skip_bing:
+            bing_manifest = run_bing_fetch(report_dir, dry_run=args.dry_run)
+            manifest["sources"]["bing"] = bing_manifest
 
         if not args.skip_merge and not args.dry_run:
             merge_payload = merge_report(report_dir)
