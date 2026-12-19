@@ -88,7 +88,7 @@ async function handleGet(req, res, boardId) {
     );
     const board = boards[0];
 
-    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=120");
     const titleI18n = {};
     try {
       const odaiMatch =
