@@ -352,6 +352,6 @@ export async function getStaticProps({ locale }) {
       hubs: enrichedHubs,
       ...(await serverSideTranslations(locale ?? "ja", ["common"])),
     },
-    revalidate: 60,
+    revalidate: 3600,
   };
 }

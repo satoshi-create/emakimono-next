@@ -147,7 +147,11 @@ async function handleGetPublicBoards(req, res) {
       })
       .map(({ _sortOrder, ...rest }) => rest);
 
-    res.setHeader("Cache-Control", "no-store");
+    if (req.query?.includeUnlisted === "1") {
+      res.setHeader("Cache-Control", "private, no-store");
+    } else {
+      res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
+    }
     return res.status(200).json({
       boards: normalizedBoards,
     });

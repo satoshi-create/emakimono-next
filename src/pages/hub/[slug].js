@@ -725,6 +725,6 @@ export async function getStaticProps({ params, locale }) {
       ...built.props,
       ...(await serverSideTranslations(locale ?? "ja", ["common"])),
     },
-    revalidate: 60,
+    revalidate: 3600,
   };
 }

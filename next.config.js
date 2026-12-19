@@ -101,6 +101,7 @@ const nextConfig = {
     path: "/_next/image", // デフォルトパス
     // デスクトップ横画面（75vh × DPR2）の上限は 2560。3840 は教室一斉時の過大配信になるため除外
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560],
+    minimumCacheTTL: 2678400, // 31 days (画像最適化キャッシュの長期化)
   },
   async headers() {
     // dev では 86400s キャッシュを付けない（HMR が古い chunk を掴んで崩れる）
@@ -152,7 +153,7 @@ const nextConfig = {
       },
       {
         // emaki-assets を除外し、プロキシ 404 を短命キャッシュで汚染しない
-        source: "/((?!_next/data/|emaki-assets/|(?:en|ja)/emaki-assets/).*)",
+        source: "/((?!api/|_next/data/|_next/image|_next/static/|emaki-assets/|(?:en|ja)/emaki-assets/|sw\\.js|sitemap).*)",
         headers: [
           {
             key: "Cache-Control",
