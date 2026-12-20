@@ -371,6 +371,7 @@ const EmakiPortraitContent = ({
           role="dialog"
           aria-modal="true"
           aria-label={t("viewer.sectionList")}
+          data-commentary-bar="true"
           onClick={() => setSectionIndexModal(null)}
           style={{
             position: "fixed",
