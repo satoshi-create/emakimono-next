@@ -44,3 +44,9 @@
   text-overflow: ellipsis;
   min-width: 0;
 }
+
+@media (max-width: 767px) {
+  .chapterbox {
+    display: none;
+  }
+}

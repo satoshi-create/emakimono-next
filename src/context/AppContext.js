@@ -38,7 +38,7 @@ const defaultAppContext = {
   handleFullScreen: noop,
   toggleBtn: true,
   setToggleBtn: noop,
-  chapterToggle: true,
+  chapterToggle: false,
   handleChapterToggle: noop,
 
   // 検索 / モーダル

@@ -55,7 +55,6 @@ function hasDeepLinkViewportQuery(query) {
  */
 export const useViewerDiscoveryRailState = ({
   viewerFullscreen = false,
-  articleRef,
   onLog,
 }) => {
   const router = useRouter();
@@ -90,12 +89,6 @@ export const useViewerDiscoveryRailState = ({
   ]);
 
   // ---------------------------------------------------------------------------
-  // 2. 定数定義（Constants）
-  // ---------------------------------------------------------------------------
-  // CSS transition（0.42s）およびレイアウト安定待ち時間（ミリ秒）
-  const RAIL_THEATER_SUPPRESS_MS = 1200;
-
-  // ---------------------------------------------------------------------------
   // 3. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
   // ---------------------------------------------------------------------------
   const suppressRailTheaterRef = useRef(0);
@@ -111,15 +104,6 @@ export const useViewerDiscoveryRailState = ({
     railOpenRef.current = railOpen;
     logDebug("State:RailOpenChanged", "D", { railOpen, viewerFullscreen });
   }, [railOpen, viewerFullscreen]);
-
-  // ---------------------------------------------------------------------------
-  // [ヘルパー関数] サプレスタイマーの武装
-  // ---------------------------------------------------------------------------
-  const armRailTheaterSuppress = useCallback(() => {
-    const until = Date.now() + RAIL_THEATER_SUPPRESS_MS;
-    suppressRailTheaterRef.current = until;
-    logDebug("ArmSuppress", "A", { suppressUntil: until, durationMs: RAIL_THEATER_SUPPRESS_MS });
-  }, [RAIL_THEATER_SUPPRESS_MS]);
 
   // ---------------------------------------------------------------------------
   // [フロー 1] スクロール開始通知ハンドラ（子 hook から呼ばれる）
@@ -193,85 +177,16 @@ export const useViewerDiscoveryRailState = ({
   // ---------------------------------------------------------------------------
 
   /**
-   * レール展開を実行する共通処理
+   * aside の onPointerDown ハンドラ（再展開しないため no-op）
    */
-  const triggerExpand = useCallback(
-    (triggerSource) => {
-      if (railOpenRef.current) return;
-      const currentLeft = articleRef?.current?.scrollLeft ?? 0;
-      logDebug(`DOM:${triggerSource}:Triggered`, "A", {
-        railOpen: railOpenRef.current,
-        currentScrollLeft: currentLeft,
-      });
-
-      armRailTheaterSuppress();
-      expandClickGuardUntilRef.current = Date.now() + 550;
-      theaterDismissedAtRef.current = 0;
-      railPinFromExpandRef.current = true;
-      railPinScrollLeftRef.current = currentLeft;
-
-      if (typeof onLog === "function") {
-        onLog(
-          "aside",
-          "aside-click-expand",
-          {
-            railOpen: false,
-            pinScrollLeft: currentLeft,
-            triggerSource,
-          },
-          "A"
-        );
-      }
-      logDebug("Action:OpenRail -> Expanded", "A", { pinScrollLeft: currentLeft });
-      setRailOpen(true);
-    },
-    [armRailTheaterSuppress, articleRef, onLog]
-  );
+  const handleRailPointerDown = useCallback(() => {}, []);
 
   /**
-   * aside の onPointerDown ハンドラ
-   * シアター時、clickイベント消失対策として即座に展開を実行
+   * aside の onClick ハンドラ（再展開しないため no-op）
    */
-  const handleRailPointerDown = useCallback(
-    (e) => {
-      // 内部のリンクやボタン（aタグ等）をクリックした場合は誤展開を防ぐ
-      if (e?.target?.closest("a, button")) return;
+  const handleRailClick = useCallback(() => {}, []);
 
-      logDebug("DOM:PointerDown", "A", { railOpen: railOpenRef.current });
-      if (!railOpenRef.current) {
-        e?.preventDefault?.();
-        e?.stopPropagation?.();
-        triggerExpand("PointerDown");
-      }
-    },
-    [triggerExpand]
-  );
-
-  /**
-   * aside の onClick ハンドラ（キーボード操作やフォールバック用）
-   */
-  const handleRailClick = useCallback(
-    (e) => {
-      if (e?.target?.closest("a, button")) return;
-      if (!railOpenRef.current) {
-        e?.preventDefault?.();
-        e?.stopPropagation?.();
-        triggerExpand("Click");
-      }
-    },
-    [triggerExpand]
-  );
-
-  const toggleRail = useCallback(() => {
-    if (railOpenRef.current) {
-      armRailTheaterSuppress();
-      theaterDismissedAtRef.current = Date.now();
-      railPinFromExpandRef.current = false;
-      setRailOpen(false);
-    } else {
-      triggerExpand("Toggle");
-    }
-  }, [armRailTheaterSuppress, triggerExpand, railPinFromExpandRef]);
+  const toggleRail = useCallback(() => {}, []);
 
   return {
     railOpen,

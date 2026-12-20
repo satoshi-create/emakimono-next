@@ -71,8 +71,8 @@ const SceneCommentaryBar = ({
     isFolkloreOpen,
     workKey: titleen,
     isLtr,
-    // 縦画面でもズーム中はバーを閉じられるようにする（通常表示のみ強制オープン）
-    forceOpen: isPortraitLike && !isZoomed,
+    // 縦画面でもズーム中・全画面時はバーを閉じられるようにする（通常表示のみ強制オープン）
+    forceOpen: isPortraitLike && !isZoomed && !isFullscreen,
   });
 
   // スポット選択は常に解説バーを開く（開閉とタブは useEmakiSceneCommentary が一元管理）。
@@ -134,7 +134,9 @@ const SceneCommentaryBar = ({
   const zoomOutsideTapRef = useRef(null);
 
   useEffect(() => {
-    if (shell.closed || !isZoomed || isPortraitLike) return undefined;
+    const canDismissOutside =
+      isZoomed || (isPortraitLike && isFullscreen);
+    if (shell.closed || !canDismissOutside) return undefined;
 
     const onPointerDown = (e) => {
       if (e.button !== 0) return;
@@ -162,7 +164,14 @@ const SceneCommentaryBar = ({
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("pointerup", onPointerUp, true);
     };
-  }, [shell.closed, isZoomed, isPortraitLike, shell.setClosed, barWrapRef]);
+  }, [
+    shell.closed,
+    isZoomed,
+    isPortraitLike,
+    isFullscreen,
+    shell.setClosed,
+    barWrapRef,
+  ]);
 
   const wasZoomedRef = useRef(isZoomed);
   const wasOpenBeforeZoomRef = useRef(false);
@@ -259,7 +268,6 @@ const SceneCommentaryBar = ({
   const sectionSwipeRef = useRef(null);
   const canPanelSwipe =
     isPortraitLike &&
-    !isZoomed &&
     !byobu.isByobuSpotMode &&
     emaki.contentTab === "panel" &&
     Array.isArray(data?.panels) &&
@@ -267,14 +275,12 @@ const SceneCommentaryBar = ({
 
   const canSpotSwipe =
     isPortraitLike &&
-    !isZoomed &&
     byobu.isByobuSpotMode &&
     Array.isArray(allSpots) &&
     allSpots.length > 1;
 
   const canSectionSwipe =
     isPortraitLike &&
-    !isZoomed &&
     !byobu.isByobuSpotMode &&
     (canPanelSwipe || hasMultipleSections);
 

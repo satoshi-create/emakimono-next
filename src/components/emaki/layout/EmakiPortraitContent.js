@@ -133,6 +133,11 @@ const EmakiPortraitContent = ({
               </a>
             </Link>
           )}
+          {author && rankInfo && (
+            <span className={barStyles.portraitMetaDivider} aria-hidden="true">
+              |
+            </span>
+          )}
           {author && (
             <Link href={`/author/${authoren}`}>
               <a className={barStyles.portraitMetaAuthor} title={authorLabel}>

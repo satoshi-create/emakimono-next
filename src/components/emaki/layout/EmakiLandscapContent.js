@@ -75,8 +75,6 @@ const EmakiLandscapContent = ({
     railPinScrollLeftRef,
     onUserScrollStart,
     onReachStartBoundary,
-    handleRailPointerDown,
-    handleRailClick,
     toggleRail,
   } = useViewerDiscoveryRailState({
     viewerFullscreen,
@@ -239,11 +237,6 @@ const EmakiLandscapContent = ({
               className={`${styles.discoveryRail} scrollbar${
                 isLtr ? ` ${styles.discoveryRailLtr}` : ""
               }`}
-              onPointerDown={handleRailPointerDown}
-              onClick={handleRailClick}
-              role={!railOpen ? "button" : undefined}
-              tabIndex={!railOpen ? 0 : undefined}
-              aria-label={!railOpen ? t("discovery.railExpandAria") : undefined}
             >
               {/* 内枠ラッパーを配線して責務を物理分離 */}
               <div
