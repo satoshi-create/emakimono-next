@@ -6,6 +6,9 @@ let db;
 
 /** @returns {boolean} */
 export function isDbConfigured() {
+  if (process.env.NODE_ENV === "development") {
+    return false;
+  }
   return Boolean(process.env.TURSO_DATABASE_URL);
 }
 

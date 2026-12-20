@@ -4,6 +4,10 @@ export type RankingPageViewRow = { pathName: string; pageView: number };
 
 /** Fetch page-view counts from GA4, aggregated by emaki slug (locale-agnostic). */
 export async function fetchRankingPageViews(): Promise<RankingPageViewRow[]> {
+  if (process.env.NODE_ENV === "development") {
+    return [];
+  }
+
   const propertyId = process.env.GOOGLE_APPLICATION_PROPERTY_ID;
   const credentialsBase64 = process.env.GOOGLE_CREDENTIALS_BASE64;
 

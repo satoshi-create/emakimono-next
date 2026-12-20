@@ -39,7 +39,7 @@ export function loadEmakiMetadataFresh(): EmakiMetadata[] {
   if (typeof window !== "undefined") {
     throw new Error("loadEmakiMetadataFresh() is server-only");
   }
-  if (process.env.NODE_ENV === "production" && prodCache) {
+  if (prodCache) {
     return prodCache;
   }
 
@@ -72,9 +72,7 @@ export function loadEmakiMetadataFresh(): EmakiMetadata[] {
   }
 
   const result = assembleList(map, order);
-  if (process.env.NODE_ENV === "production") {
-    prodCache = result;
-  }
+  prodCache = result;
   return result;
 }
 

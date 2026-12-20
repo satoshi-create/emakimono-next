@@ -8,7 +8,7 @@
   "scripts": {
     "generate:motifs": "node scripts/generate-motif-index.mjs",
     "prebuild": "npm run generate:motifs",
-    "dev": "next dev -p 3005",
+    "dev": "NODE_OPTIONS=--dns-result-order=ipv4first next dev -p 3005",
     "check": "npx tsc --noEmit && npm run lint",
     "clean:build": "rm -rf .next && npm run build",
     "build": "next build",
