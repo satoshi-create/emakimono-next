@@ -20,7 +20,9 @@
     "db:generate": "drizzle-kit generate --config drizzle.config.cjs",
     "db:push": "drizzle-kit push --config drizzle.config.cjs",
     "db:studio": "drizzle-kit studio --config drizzle.config.cjs",
-    "analytics:i18n": "node scripts/analytics/sync_i18n_weekly.mjs"
+    "analytics:i18n": "node scripts/analytics/sync_i18n_weekly.mjs",
+    "test": "vitest",
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@chakra-ui/button": "^2.0.14",
@@ -94,12 +96,17 @@
     "@babel/eslint-parser": "^7.29.7",
     "@types/node": "^22.14.1",
     "@types/react": "^19.1.2",
+    "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.21",
     "drizzle-kit": "^0.31.10",
     "eslint": "8.23.0",
     "eslint-config-next": "12.2.5",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.1.3",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite": "^8.4.4",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2"
   }
 }
