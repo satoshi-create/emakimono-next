@@ -18,6 +18,10 @@ import {
 } from "@/libs/api/measurementUtils";
 import { estimateSceneIndexFromScrollLeft } from "@/utils/emakiContentWindow";
 import { findSceneIndexAtViewportCenter } from "@/utils/emakiSceneDom";
+import {
+  resolveEdgeSceneIndex,
+  resolveEdgeState,
+} from "@/utils/emakiScrollEdge";
 import { scrollPositionStore as defaultScrollStore } from "@/hooks/emaki/scrollPositionStore";
 
 // シーン検出のデバウンス時間（ミリ秒）
@@ -118,32 +122,30 @@ const useEmakiScroll = ({
 
     const list = emakisRef.current;
     const isLtr = readingDirection === "ltr";
-    const maxScrollLeft = el.scrollWidth - el.clientWidth;
-    const atEndByScroll =
-      maxScrollLeft > 0 &&
-      el.scrollLeft + el.clientWidth >= el.scrollWidth - 5;
-    if (isLtr && (isAtEndRef.current === true || atEndByScroll)) {
-      const len = list?.length ?? 0;
-      let lastSceneIndex = len > 0 ? len - 1 : -1;
-      if (len > 0) {
-        for (let i = len - 1; i >= 0; i--) {
-          if (list[i]?.cat === "image") {
-            lastSceneIndex = i;
-            break;
-          }
-        }
-      }
-      if (lastSceneIndex >= 0) {
-        lastDetectedSceneRef.current = lastSceneIndex;
-        if (navIndex !== lastSceneIndex) {
-          setnavIndex(lastSceneIndex);
-        }
-      }
-      return;
-    }
+    // isAtStartRef / isAtEndRef はスクロールイベント未発火の直後（ResizeObserver・復元直後）に
+    // 古い値が残るため、DOM 実測値から端点を判定する。
+    const edgeState = resolveEdgeState({
+      scrollLeft: el.scrollLeft,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      isLtr,
+      threshold: 5,
+    });
 
-    const closestId = findSceneIndexAtViewportCenter(el);
-    if (closestId === null || isNaN(closestId)) return;
+    let closestId = null;
+    const forcedEdge = edgeState.atStart
+      ? "start"
+      : edgeState.atEnd
+        ? "end"
+        : null;
+    if (forcedEdge) {
+      const forcedIndex = resolveEdgeSceneIndex(list, forcedEdge);
+      if (forcedIndex < 0) return;
+      closestId = forcedIndex;
+    } else {
+      closestId = findSceneIndexAtViewportCenter(el);
+      if (closestId === null || isNaN(closestId)) return;
+    }
     if (closestId === lastDetectedSceneRef.current) return;
 
     const playing = isAutoScrolling || playModeAnimationRef.current;
@@ -178,8 +180,6 @@ const useEmakiScroll = ({
     palmActiveRef,
     lastDetectedSceneRef,
     readingDirection,
-    isAtEndRef,
-    navIndex,
   ]);
 
   if (detectCurrentSceneRef) {
@@ -312,16 +312,13 @@ const useEmakiScroll = ({
 
       // 【物理端点判定】RTL / LTR スクロールの誤差を考慮
       const isLtr = readingDirection === "ltr";
-      const atStart = isLtr
-        ? currentScrollX <= SCROLL_MARGIN
-        : Math.abs(currentScrollX) < SCROLL_MARGIN ||
-          currentScrollX >= maxScrollLeft - SCROLL_MARGIN;
-
-      const atEnd = isLtr
-        ? currentScrollX >= maxScrollLeft - SCROLL_MARGIN
-        : Math.abs(currentScrollX) >= maxScrollLeft - SCROLL_MARGIN ||
-          (currentScrollX < 0 &&
-            Math.abs(currentScrollX) >= maxScrollLeft - SCROLL_MARGIN);
+      const { atStart, atEnd } = resolveEdgeState({
+        scrollLeft: currentScrollX,
+        scrollWidth,
+        clientWidth,
+        isLtr,
+        threshold: SCROLL_MARGIN,
+      });
 
       // 端点ステートの変更通知（useEmakiRailSyncへ渡る）
       if (atStart !== isAtStartRef.current) {

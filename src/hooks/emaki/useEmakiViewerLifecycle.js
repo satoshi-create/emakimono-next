@@ -12,6 +12,7 @@ import {
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
 import { runAfterPaint } from "@/utils/runAfterPaint";
 import { shouldMountSceneContent } from "@/utils/emakiContentWindow";
+import { resolveEdgeState } from "@/utils/emakiScrollEdge";
 import { isByobuScroll } from "@/utils/isByobuScroll";
 
 let prevDataId = null;
@@ -309,22 +310,15 @@ export default function useEmakiViewerLifecycle({
         }
 
         const scrollDirection = e.deltaY > 0 ? 1 : -1;
-        const scrollLeft = el.scrollLeft;
-        const scrollWidth = el.scrollWidth;
-        const clientWidth = el.clientWidth;
-        const maxScrollLeft = scrollWidth - clientWidth;
         const SCROLL_MARGIN = 5;
 
-        const atStart = isLtr
-          ? scrollLeft <= SCROLL_MARGIN
-          : Math.abs(scrollLeft) < SCROLL_MARGIN ||
-            scrollLeft >= maxScrollLeft - SCROLL_MARGIN;
-
-        const atEnd = isLtr
-          ? scrollLeft >= maxScrollLeft - SCROLL_MARGIN
-          : Math.abs(scrollLeft) >= maxScrollLeft - SCROLL_MARGIN ||
-            (scrollLeft < 0 &&
-              Math.abs(scrollLeft) >= maxScrollLeft - SCROLL_MARGIN);
+        const { atStart, atEnd } = resolveEdgeState({
+          scrollLeft: el.scrollLeft,
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+          isLtr,
+          threshold: SCROLL_MARGIN,
+        });
 
         const shouldScroll = isLtr
           ? (scrollDirection === 1 && !atEnd) ||

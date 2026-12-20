@@ -8,6 +8,7 @@
  * - navIndex 変化では再実行しない（ref で最新値のみ参照）
  */
 import { useEffect, useRef } from "react";
+import { resolveEdgeState } from "@/utils/emakiScrollEdge";
 
 const RESTORE_WINDOW_MS = 2000;
 
@@ -119,9 +120,15 @@ const useScrollPositionRestore = ({
       const sceneId = navIndexRef.current;
       const toId = handleToIdRef.current;
       const isLtr = readingDirection === "ltr";
-      const stuckAtStart = isLtr
-        ? scrollPositionStore.scrollRatio > 0.05 && el.scrollLeft < 8
-        : scrollPositionStore.scrollRatio > 0.05 && Math.abs(el.scrollLeft) < 8;
+      const edgeState = resolveEdgeState({
+        scrollLeft: el.scrollLeft,
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        isLtr,
+        threshold: 8,
+      });
+      const stuckAtStart =
+        scrollPositionStore.scrollRatio > 0.05 && edgeState.atStart;
       if (
         !aborted &&
         typeof toId === "function" &&
