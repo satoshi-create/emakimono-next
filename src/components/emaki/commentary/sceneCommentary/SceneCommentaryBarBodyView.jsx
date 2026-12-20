@@ -12,6 +12,46 @@ import {
   EmakiSceneBodyContent,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import styles from "@/styles/SceneCommentaryBar.module.css";
+import portraitStyles from "@/styles/PortraitCommentaryBar.module.css";
+
+// 左右カルーセル矢印付きで本文を包む（矢印が無い場合は本文のみ）
+function renderWithNav(bodyEl, sectionNav) {
+  if (!sectionNav) return bodyEl;
+  const { left, right, onNavigate, emptyLeft, emptyRight, ariaLabel } = sectionNav;
+  return (
+    <div
+      className={portraitStyles.bodyRow}
+      role="navigation"
+      aria-label={ariaLabel}
+    >
+      <button
+        type="button"
+        className={portraitStyles.bodyNavBtn}
+        disabled={!left}
+        aria-label={left ? left.title : emptyLeft}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (left) onNavigate(left.idx);
+        }}
+      >
+        <span aria-hidden="true">‹</span>
+      </button>
+      {bodyEl}
+      <button
+        type="button"
+        className={portraitStyles.bodyNavBtn}
+        disabled={!right}
+        aria-label={right ? right.title : emptyRight}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (right) onNavigate(right.idx);
+        }}
+      >
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+  );
+}
 
 export function SceneCommentaryBarBodyView({
   shell,
@@ -34,6 +74,7 @@ export function SceneCommentaryBarBodyView({
   titleen,
   readMoreLabel,
   activeSliceNumber,
+  sectionNav = null,
 }) {
   if (showFolkloreList) {
     return (
@@ -60,37 +101,40 @@ export function SceneCommentaryBarBodyView({
           activeByobuSpot={byobu.activeByobuSpot}
           categoryLabel={spotDisplay?.categoryLabel}
         />
-        <div
-          role="button"
-          tabIndex={0}
-          className={styles.body}
-          onClick={() => {
-            // テキスト選択（ドラッグ）直後の誤トグルを抑止
-            if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
-            toggleExpanded();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
+        {renderWithNav(
+          <div
+            role="button"
+            tabIndex={0}
+            className={styles.body}
+            onClick={() => {
+              // テキスト選択（ドラッグ）直後の誤トグルを抑止
+              if (typeof window !== "undefined" && window.getSelection?.()?.toString()) return;
               toggleExpanded();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleExpanded();
+              }
+            }}
+            aria-expanded={shell.expanded}
+            aria-label={
+              shell.expanded
+                ? t("viewer.closeDetails")
+                : t("viewer.seeDetailsOfSection")
             }
-          }}
-          aria-expanded={shell.expanded}
-          aria-label={
-            shell.expanded
-              ? t("viewer.closeDetails")
-              : t("viewer.seeDetailsOfSection")
-          }
-        >
-          <span className={styles.bodyText}>
-            <ByobuSpotClampText
-              isByobuSpotMode={byobu.isByobuSpotMode}
-              activeByobuSpot={byobu.activeByobuSpot}
-              locale={locale}
-              spotDisplay={byobu.spotDisplay}
-            />
-          </span>
-        </div>
+          >
+            <span className={styles.bodyText}>
+              <ByobuSpotClampText
+                isByobuSpotMode={byobu.isByobuSpotMode}
+                activeByobuSpot={byobu.activeByobuSpot}
+                locale={locale}
+                spotDisplay={byobu.spotDisplay}
+              />
+            </span>
+          </div>,
+          sectionNav
+        )}
         <div
           style={{
             padding: "0 14px 6px",
@@ -134,19 +178,22 @@ export function SceneCommentaryBarBodyView({
         onClearSelectedSpot={onClearSelectedSpot}
         panels={data?.panels}
       />
-      <EmakiSceneBodyBlock
-        emaki={emaki}
-        shell={shell}
-        toggleExpanded={toggleExpanded}
-        t={t}
-        selectedSpot={selectedSpot}
-        spotDisplay={spotDisplay}
-        titleen={titleen}
-        locale={locale}
-        readMoreLabel={readMoreLabel}
-        panels={data?.panels}
-        activeSliceNumber={activeSliceNumber}
-      />
+      {renderWithNav(
+        <EmakiSceneBodyBlock
+          emaki={emaki}
+          shell={shell}
+          toggleExpanded={toggleExpanded}
+          t={t}
+          selectedSpot={selectedSpot}
+          spotDisplay={spotDisplay}
+          titleen={titleen}
+          locale={locale}
+          readMoreLabel={readMoreLabel}
+          panels={data?.panels}
+          activeSliceNumber={activeSliceNumber}
+        />,
+        sectionNav
+      )}
     </>
   );
 }

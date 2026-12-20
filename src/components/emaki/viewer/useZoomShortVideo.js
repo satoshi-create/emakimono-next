@@ -17,6 +17,7 @@ import {
   resolveShortVideoZoom,
 } from "@/utils/emakiVideoRecorder";
 import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
+import { isPhone, isTablet } from "@/utils/device";
 
 // =============================================================================
 // 1. 定数・デバッグヘルパー
@@ -124,7 +125,11 @@ export function useZoomShortVideo({
     if (shortState === "generating") return;
     const stripEl = stripRef?.current;
     const stageEl = stageRef?.current;
-    if (!stripEl) return;
+    if (!stripEl) {
+      setShortProgress(0);
+      setShortState("error");
+      return;
+    }
 
     const stageRect = stageEl?.getBoundingClientRect?.() ?? null;
     const centerX = stageRect
@@ -152,7 +157,11 @@ export function useZoomShortVideo({
         targetImg = el;
       }
     });
-    if (!targetImg) return;
+    if (!targetImg) {
+      setShortProgress(0);
+      setShortState("error");
+      return;
+    }
 
     const runId = shortRunIdRef.current + 1;
     shortRunIdRef.current = runId;
@@ -301,7 +310,9 @@ export function useZoomShortVideo({
     const baseMime = toBaseVideoMime(shortVideo.mimeType || shortVideo.blob.type);
     // マウント時のダミー判定ではなく、実際に生成した File で canShare を評価する
     const file = new File([shortVideo.blob], shortVideo.filename, { type: baseMime });
+    const isMobileOrTablet = isPhone() || isTablet();
     const canShareThisFile =
+      isMobileOrTablet &&
       typeof navigator !== "undefined" &&
       typeof navigator.share === "function" &&
       (!navigator.canShare || navigator.canShare({ files: [file] }));

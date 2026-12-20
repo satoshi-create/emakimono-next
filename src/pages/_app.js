@@ -81,7 +81,7 @@ function MyApp({ Component, pageProps, router }) {
     initEngagementTracking();
   }, []);
 
-  const [chapterToggle, setChapterToggle] = useState(true);
+  const [chapterToggle, setChapterToggle] = useState(false);
   const [oepnSidebar, setOepnSidebar] = useState(false);
   const [query, setQuery] = useState("");
   // 未使用レガシー state（コンテキスト互換のため空配列で維持）

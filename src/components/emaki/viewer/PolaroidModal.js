@@ -24,6 +24,7 @@ import { useTranslation } from "next-i18next";
 import styles from "@/styles/PolaroidModal.module.css";
 import reactionStyles from "./PolaroidModal.module.css";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
+import { isPhone, isTablet } from "@/utils/device";
 
 // --- レンダリング定数・カラーテーマ ---
 import {
@@ -91,11 +92,9 @@ export function PolaroidModal({
     setMessage((prev) => (prev === text ? "" : text));
   };
 
-  // モバイル端末判定（navigator.share を利用可能か判断）
+  // スマホ・タブレット判定（共通ヘルパー。navigator.share を利用可能か判断）
   useEffect(() => {
-    if (typeof navigator !== "undefined") {
-      setIsMobileDevice(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ""));
-    }
+    setIsMobileDevice(isPhone() || isTablet());
   }, []);
 
   const canShareFiles =

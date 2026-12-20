@@ -115,16 +115,19 @@ export function isCloudflareImageTransformEnabled(options = {}) {
   );
 }
 
+const DISPLAY_WIDTH_BUCKETS = [800, 1200, 1600, 2400, 3200, 4800, 6400];
+
 export function bucketDisplayWidth(requestWidth, options = {}) {
   const w = Number(requestWidth);
-  // forceMobileBucket でも 800 固定せず、要求幅に応じて 800/1200/1600 を選択
+  // forceMobileBucket でも 800 固定せず、要求幅に応じてバケツを選択
   const fallback = options?.forceMobileBucket
     ? DISPLAY_WIDTH_MOBILE_RETINA
     : DISPLAY_WIDTH_DESKTOP;
   if (!Number.isFinite(w) || w <= 0) return fallback;
-  if (w <= DISPLAY_WIDTH_MOBILE) return DISPLAY_WIDTH_MOBILE;
-  if (w <= DISPLAY_WIDTH_MOBILE_RETINA) return DISPLAY_WIDTH_MOBILE_RETINA;
-  return DISPLAY_WIDTH_DESKTOP;
+  for (const bucket of DISPLAY_WIDTH_BUCKETS) {
+    if (w <= bucket) return bucket;
+  }
+  return DISPLAY_WIDTH_BUCKETS[DISPLAY_WIDTH_BUCKETS.length - 1];
 }
 
 function stripCdnCgiPrefix(url) {

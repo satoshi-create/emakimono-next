@@ -35,7 +35,7 @@ const SpotPins = ({
   onSelectSpot,
   selectedSpotId,
 }) => {
-  const { handleToId, chapterToggle } = useContext(AppContext);
+  const { handleToId } = useContext(AppContext);
   const router = useRouter();
   const { locale } = router;
   const { isEditSpotsMode: isEditMode } = useSpotEditQueryMode();
@@ -101,7 +101,7 @@ const SpotPins = ({
     <div
       ref={layerRef}
       data-spotpins-layer="1"
-      className={`${styles.layer}${chapterToggle ? "" : ` ${styles.hidden}`}`}
+      className={styles.layer}
       style={{ zIndex: 20 }}
     >
       {spots.map((spot) => {

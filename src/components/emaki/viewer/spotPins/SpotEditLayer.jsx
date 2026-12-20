@@ -3,12 +3,10 @@ import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
  * SpotEditLayer — 開発時（?editSpots=1 / ?editQuiz=1）のみマウントする編集専用レイヤ。
  * 配置ヒット面・ピン編集・SpotEditOverlay・保存バーを SpotPins から分離して担う。
  */
-import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/SpotPins.module.css";
 import { useRouter } from "next/router";
 import {
   useCallback,
-  useContext,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -71,7 +69,6 @@ export default function SpotEditLayer({
   layerSpace: layerSpaceProp,
   stripBounds = null,
 }) {
-  const { chapterToggle } = useContext(AppContext);
   const router = useRouter();
   const { locale } = router;
 
@@ -194,7 +191,7 @@ export default function SpotEditLayer({
         data-spot-edit-layer="1"
         data-spotpins-layer="1"
         data-spot-place-surface={placeModeOn && placeDraft == null ? "1" : undefined}
-        className={`${styles.layer}${chapterToggle ? "" : ` ${styles.hidden}`}`}
+        className={styles.layer}
         style={{
           position: "absolute",
           inset: 0,

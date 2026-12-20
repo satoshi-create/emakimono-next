@@ -19,7 +19,6 @@ import {
   clampPanPx,
   computePanBoundsPx,
   computePanForScaleAtClientPoint,
-  panDeltaToCenterClientFocus,
 } from "@/libs/viewer/emakiCameraEngine";
 import useZoomAutoplay from "@/hooks/emaki/useZoomAutoplay";
 import useZoomTouchGestures from "@/hooks/emaki/useZoomTouchGestures";
@@ -311,31 +310,6 @@ export default function useEmakiZoomPan({
     [commitScale, resolveStageEl, getMinScale, maxScale]
   );
 
-  // 指定 viewport 座標がステージ中央に来るよう pan を確定する（スポット着地向け）
-  const applyScaleCenteringFocus = useCallback(
-    (nextScale, focusX, focusY) => {
-      const raw = isFiniteNumber(nextScale) ? nextScale : DEFAULT_SCALE;
-      const targetScale = clamp(raw, getMinScale(), maxScale);
-      const stage = resolveStageEl();
-      if (!stage || !isFiniteNumber(focusX) || !isFiniteNumber(focusY)) {
-        return commitScale(targetScale, panRef.current.x, panRef.current.y);
-      }
-      const rect = stage.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const { panX: nextX, panY: nextY } = panDeltaToCenterClientFocus(
-        panRef.current.x,
-        panRef.current.y,
-        focusX,
-        focusY,
-        cx,
-        cy
-      );
-      return commitScale(targetScale, nextX, nextY);
-    },
-    [commitScale, resolveStageEl, getMinScale, maxScale]
-  );
-
   const resetZoom = useCallback(() => {
     stopZoomPlay();
     isZoomedRef.current = false;
@@ -448,12 +422,8 @@ export default function useEmakiZoomPan({
   // 初期 focusScale へ巻き戻り、見た目上ズーム UI が消えたように見えるため。
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
-    const { x, y, scale: focusScale, centerAtFocus } = focusPointRef.current;
-    if (centerAtFocus) {
-      applyScaleCenteringFocus(focusScale, x, y);
-    } else {
-      applyScaleAtPoint(focusScale, x, y);
-    }
+    const { x, y, scale: focusScale } = focusPointRef.current;
+    applyScaleAtPoint(focusScale, x, y);
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- focusRevision / isZoomed のみで再実行
   }, [isZoomed, focusRevision]);

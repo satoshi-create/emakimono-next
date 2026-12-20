@@ -71,8 +71,8 @@ const SceneCommentaryBar = ({
     isFolkloreOpen,
     workKey: titleen,
     isLtr,
-    // 縦画面でもズーム中はバーを閉じられるようにする（通常表示のみ強制オープン）
-    forceOpen: isPortraitLike && !isZoomed,
+    // 縦画面でもズーム中・全画面時はバーを閉じられるようにする（通常表示のみ強制オープン）
+    forceOpen: isPortraitLike && !isZoomed && !isFullscreen,
   });
 
   // スポット選択は常に解説バーを開く（開閉とタブは useEmakiSceneCommentary が一元管理）。
@@ -134,7 +134,9 @@ const SceneCommentaryBar = ({
   const zoomOutsideTapRef = useRef(null);
 
   useEffect(() => {
-    if (shell.closed || !isZoomed || isPortraitLike) return undefined;
+    const canDismissOutside =
+      isZoomed || (isPortraitLike && isFullscreen);
+    if (shell.closed || !canDismissOutside) return undefined;
 
     const onPointerDown = (e) => {
       if (e.button !== 0) return;
@@ -162,7 +164,14 @@ const SceneCommentaryBar = ({
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("pointerup", onPointerUp, true);
     };
-  }, [shell.closed, isZoomed, isPortraitLike, shell.setClosed, barWrapRef]);
+  }, [
+    shell.closed,
+    isZoomed,
+    isPortraitLike,
+    isFullscreen,
+    shell.setClosed,
+    barWrapRef,
+  ]);
 
   const wasZoomedRef = useRef(isZoomed);
   const wasOpenBeforeZoomRef = useRef(false);
@@ -256,10 +265,54 @@ const SceneCommentaryBar = ({
     ? allSpots.length > 1
     : emaki.hasMultipleSections;
 
+  // スワイプ／カルーセルのコールバックより前に確定させる（依存配列でのTDZ回避）
+  const currentSliceItem = Array.isArray(data?.emakis)
+    ? data.emakis[navIndex]
+    : null;
+  const activeSliceNumber = (() => {
+    const emakis = data?.emakis;
+    if (!Array.isArray(emakis)) {
+      return (
+        emaki.current?.panel_id ??
+        emaki.current?.id ??
+        emaki.current?.index ??
+        (typeof navIndex === "number" ? navIndex + 1 : 1)
+      );
+    }
+    const imageOrdinal = emakis
+      .slice(0, navIndex + 1)
+      .filter((e) => e.cat === "image").length;
+    if (currentSliceItem?.cat === "image") {
+      const direct =
+        currentSliceItem.panel_id ??
+        currentSliceItem.id ??
+        currentSliceItem.scene_id ??
+        currentSliceItem.index;
+      if (direct != null && Number.isFinite(Number(direct))) {
+        return Number(direct);
+      }
+      return imageOrdinal > 0 ? imageOrdinal : 1;
+    }
+    if (currentSliceItem?.cat === "ekotoba") {
+      const nextImage = emakis.slice(navIndex + 1).find((e) => e.cat === "image");
+      if (nextImage) {
+        const n =
+          nextImage.panel_id ?? nextImage.id ?? nextImage.scene_id ?? nextImage.index;
+        if (n != null && Number.isFinite(Number(n))) return Number(n);
+      }
+      return imageOrdinal > 0 ? imageOrdinal : 1;
+    }
+    return (
+      emaki.current?.panel_id ??
+      emaki.current?.id ??
+      emaki.current?.index ??
+      (imageOrdinal > 0 ? imageOrdinal : 1)
+    );
+  })();
+
   const sectionSwipeRef = useRef(null);
   const canPanelSwipe =
     isPortraitLike &&
-    !isZoomed &&
     !byobu.isByobuSpotMode &&
     emaki.contentTab === "panel" &&
     Array.isArray(data?.panels) &&
@@ -267,14 +320,12 @@ const SceneCommentaryBar = ({
 
   const canSpotSwipe =
     isPortraitLike &&
-    !isZoomed &&
     byobu.isByobuSpotMode &&
     Array.isArray(allSpots) &&
     allSpots.length > 1;
 
   const canSectionSwipe =
     isPortraitLike &&
-    !isZoomed &&
     !byobu.isByobuSpotMode &&
     (canPanelSwipe || hasMultipleSections);
 
@@ -357,50 +408,6 @@ const SceneCommentaryBar = ({
 
   if (!emaki.current && !byobu.isByobuSpotMode) return null;
 
-  const currentSliceItem = Array.isArray(data?.emakis)
-    ? data.emakis[navIndex]
-    : null;
-  const activeSliceNumber = (() => {
-    const emakis = data?.emakis;
-    if (!Array.isArray(emakis)) {
-      return (
-        emaki.current?.panel_id ??
-        emaki.current?.id ??
-        emaki.current?.index ??
-        (typeof navIndex === "number" ? navIndex + 1 : 1)
-      );
-    }
-    const imageOrdinal = emakis
-      .slice(0, navIndex + 1)
-      .filter((e) => e.cat === "image").length;
-    if (currentSliceItem?.cat === "image") {
-      const direct =
-        currentSliceItem.panel_id ??
-        currentSliceItem.id ??
-        currentSliceItem.scene_id ??
-        currentSliceItem.index;
-      if (direct != null && Number.isFinite(Number(direct))) {
-        return Number(direct);
-      }
-      return imageOrdinal > 0 ? imageOrdinal : 1;
-    }
-    if (currentSliceItem?.cat === "ekotoba") {
-      const nextImage = emakis.slice(navIndex + 1).find((e) => e.cat === "image");
-      if (nextImage) {
-        const n =
-          nextImage.panel_id ?? nextImage.id ?? nextImage.scene_id ?? nextImage.index;
-        if (n != null && Number.isFinite(Number(n))) return Number(n);
-      }
-      return imageOrdinal > 0 ? imageOrdinal : 1;
-    }
-    return (
-      emaki.current?.panel_id ??
-      emaki.current?.id ??
-      emaki.current?.index ??
-      (imageOrdinal > 0 ? imageOrdinal : 1)
-    );
-  })();
-
   const panelsForNav =
     !byobu.isByobuSpotMode &&
     emaki.contentTab === "panel" &&
@@ -445,6 +452,135 @@ const SceneCommentaryBar = ({
     return null;
   })();
 
+  // ズーム時ショートUIコメンタリーバーの左右カルーセル（通常時の PortraitCommentaryBar と同一規則）
+  const carouselNav = (() => {
+    if (byobu.isByobuSpotMode) {
+      if (
+        !byobu.activeByobuSpot ||
+        !Array.isArray(allSpots) ||
+        allSpots.length <= 1
+      ) {
+        return null;
+      }
+      const prev = byobu.prevSpot;
+      const next = byobu.nextSpot;
+      const leftItem = isLtr ? prev : next;
+      const rightItem = isLtr ? next : prev;
+      const emptyPrev =
+        locale === "ja" ? "前のスポットなし" : "No previous spot";
+      const emptyNext =
+        locale === "ja" ? "次のスポットなし" : "No next spot";
+      return {
+        ariaLabel:
+          locale === "ja" ? "前後のスポットへ移動" : "Spot navigation",
+        left: leftItem ? { idx: leftItem.index, title: leftItem.title } : null,
+        right: rightItem
+          ? { idx: rightItem.index, title: rightItem.title }
+          : null,
+        emptyLeft: isLtr ? emptyPrev : emptyNext,
+        emptyRight: isLtr ? emptyNext : emptyPrev,
+        onNavigate: (idx) => byobu.handleNavigateSpot(idx),
+      };
+    }
+
+    const panels = data?.panels;
+    const usePanelNav =
+      emaki.contentTab === "panel" &&
+      Array.isArray(panels) &&
+      panels.length > 1;
+    const useChapterNav =
+      !usePanelNav &&
+      hasMultipleSections &&
+      Array.isArray(emaki.indexRows) &&
+      emaki.indexRows.length > 1;
+    if (!usePanelNav && !useChapterNav) return null;
+
+    let leftItem = null;
+    let rightItem = null;
+    let onNavigate = null;
+    let ariaLabel =
+      locale === "ja" ? "前後の段へ移動" : "Section navigation";
+    let emptyLeft = locale === "ja" ? "前の段なし" : "No previous section";
+    let emptyRight =
+      locale === "ja" ? "次の段なし" : "No next section";
+
+    if (usePanelNav) {
+      ariaLabel = locale === "ja" ? "前後の場面へ移動" : "Panel navigation";
+      emptyLeft = locale === "ja" ? "前の場面なし" : "No previous panel";
+      emptyRight = locale === "ja" ? "次の場面なし" : "No next panel";
+      const hasExplicitPanel =
+        Number.isInteger(emaki.selectedPanelIndex) &&
+        emaki.selectedPanelIndex >= 0 &&
+        emaki.selectedPanelIndex < panels.length;
+      const activePanel = hasExplicitPanel
+        ? panels[emaki.selectedPanelIndex]
+        : (resolveActivePanel(panels, activeSliceNumber) ?? panels[0]);
+      const cur = hasExplicitPanel
+        ? emaki.selectedPanelIndex
+        : Math.max(0, panels.indexOf(activePanel));
+      const prevIdx = cur > 0 ? cur - 1 : null;
+      const nextIdx = cur < panels.length - 1 ? cur + 1 : null;
+      const prevTitle =
+        prevIdx !== null
+          ? panels[prevIdx]?.title ||
+            panels[prevIdx]?.titleen ||
+            `Panel ${prevIdx + 1}`
+          : null;
+      const nextTitle =
+        nextIdx !== null
+          ? panels[nextIdx]?.title ||
+            panels[nextIdx]?.titleen ||
+            `Panel ${nextIdx + 1}`
+          : null;
+      leftItem = isLtr
+        ? prevIdx !== null
+          ? { idx: prevIdx, title: prevTitle }
+          : null
+        : nextIdx !== null
+          ? { idx: nextIdx, title: nextTitle }
+          : null;
+      rightItem = isLtr
+        ? nextIdx !== null
+          ? { idx: nextIdx, title: nextTitle }
+          : null
+        : prevIdx !== null
+          ? { idx: prevIdx, title: prevTitle }
+          : null;
+      onNavigate = (idx) => emaki.handleNavigatePanel?.(idx);
+    } else {
+      const total = emaki.indexRows.length;
+      const cur = Number.isInteger(emaki.activeIndex) ? emaki.activeIndex : 0;
+      const prevIdx = cur > 0 ? cur - 1 : null;
+      const nextIdx = cur < total - 1 ? cur + 1 : null;
+      const prevRow = prevIdx !== null ? emaki.indexRows[prevIdx] : null;
+      const nextRow = nextIdx !== null ? emaki.indexRows[nextIdx] : null;
+      leftItem = isLtr
+        ? prevRow
+          ? { idx: prevIdx, title: prevRow.title }
+          : null
+        : nextRow
+          ? { idx: nextIdx, title: nextRow.title }
+          : null;
+      rightItem = isLtr
+        ? nextRow
+          ? { idx: nextIdx, title: nextRow.title }
+          : null
+        : prevRow
+          ? { idx: prevIdx, title: prevRow.title }
+          : null;
+      onNavigate = (idx) => emaki.handleNavigate(idx);
+    }
+
+    return {
+      ariaLabel,
+      left: leftItem,
+      right: rightItem,
+      emptyLeft,
+      emptyRight,
+      onNavigate,
+    };
+  })();
+
   const baseShareTitle =
     locale === "en"
       ? emakiDisplayTitle(data, locale)
@@ -468,6 +604,7 @@ const SceneCommentaryBar = ({
         role="dialog"
         aria-modal="true"
         aria-label={t("viewer.sectionList")}
+        data-commentary-bar="true"
         onClick={closeIndexModal}
         className="fixed inset-0 z-[1200] flex items-end justify-center bg-slate-900/50 sm:items-center"
       >
@@ -829,6 +966,7 @@ const SceneCommentaryBar = ({
             title={title}
             readMoreLabel={readMoreLabel}
             activeSliceNumber={activeSliceNumber}
+            sectionNav={carouselNav}
           />
           <div className={styles.utilityActions}>
             {quizFab}

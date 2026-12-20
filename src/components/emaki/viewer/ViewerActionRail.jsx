@@ -8,7 +8,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCamera,
-  faCommentDots,
+  faWandMagicSparkles,
   faList,
   faShareNodes,
   faVideo,
@@ -157,7 +157,7 @@ const ViewerActionRail = ({
           title={labels?.askAi || "Ask AI"}
         >
           <FontAwesomeIcon
-            icon={faCommentDots}
+            icon={faWandMagicSparkles}
             className={iconClass}
           />
           <span className={labelClass}>

@@ -55,9 +55,7 @@ function hasDeepLinkViewportQuery(query) {
  */
 export const useViewerDiscoveryRailState = ({
   viewerFullscreen = false,
-  articleRef,
   onLog,
-  stickyTheater = false,
 }) => {
   const router = useRouter();
   // ---------------------------------------------------------------------------
@@ -65,9 +63,13 @@ export const useViewerDiscoveryRailState = ({
   // ---------------------------------------------------------------------------
   // レールの開閉状態（true: 2列表示 / false: シアター全幅モード）
   // 座標・スポット指定のディープリンク遷移時は最初からシアターモード（全幅）で開く
-  const [railOpen, setRailOpen] = useState(
-    () => !hasDeepLinkViewportQuery(router?.query)
-  );
+  // デフォルトはシアターモード（全幅）＋下部サイドバー配置
+  const [railOpen, setRailOpen] = useState(false);
+
+  // 作品遷移で再マウントされない場合に備え、作品パス変更時はシアターモードへ戻す
+  useEffect(() => {
+    setRailOpen(false);
+  }, [router?.asPath]);
 
   useEffect(() => {
     if (!router?.isReady) return;
@@ -87,14 +89,6 @@ export const useViewerDiscoveryRailState = ({
   ]);
 
   // ---------------------------------------------------------------------------
-  // 2. 定数定義（Constants）
-  // ---------------------------------------------------------------------------
-  // CSS transition（0.42s）およびレイアウト安定待ち時間（ミリ秒）
-  const RAIL_THEATER_SUPPRESS_MS = 1200;
-  // スクロールで閉じた直後の誤再オープン抑止時間（ミリ秒）
-  const RAIL_DISMISS_REOPEN_COOLDOWN_MS = 1200;
-
-  // ---------------------------------------------------------------------------
   // 3. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
   // ---------------------------------------------------------------------------
   const suppressRailTheaterRef = useRef(0);
@@ -110,15 +104,6 @@ export const useViewerDiscoveryRailState = ({
     railOpenRef.current = railOpen;
     logDebug("State:RailOpenChanged", "D", { railOpen, viewerFullscreen });
   }, [railOpen, viewerFullscreen]);
-
-  // ---------------------------------------------------------------------------
-  // [ヘルパー関数] サプレスタイマーの武装
-  // ---------------------------------------------------------------------------
-  const armRailTheaterSuppress = useCallback(() => {
-    const until = Date.now() + RAIL_THEATER_SUPPRESS_MS;
-    suppressRailTheaterRef.current = until;
-    logDebug("ArmSuppress", "A", { suppressUntil: until, durationMs: RAIL_THEATER_SUPPRESS_MS });
-  }, [RAIL_THEATER_SUPPRESS_MS]);
 
   // ---------------------------------------------------------------------------
   // [フロー 1] スクロール開始通知ハンドラ（子 hook から呼ばれる）
@@ -171,131 +156,37 @@ export const useViewerDiscoveryRailState = ({
   // [フロー 2] 先頭境界到達通知ハンドラ（子 hook から呼ばれる）
   // シアターモードである場合、レールを再展開（railOpen: true）
   // ---------------------------------------------------------------------------
+  // 先頭到達・逆方向 wheel による自動復活は無効化（下部サイドバークリック時のみ復活）
   const onReachStartBoundary = useCallback(() => {
-    if (stickyTheater) return;
-    const suppressed = Date.now() < suppressRailTheaterRef.current;
-    const now = Date.now();
-    const dismissCooldown = now - theaterDismissedAtRef.current < RAIL_DISMISS_REOPEN_COOLDOWN_MS;
-    const suppressRemainMs = Math.max(0, suppressRailTheaterRef.current - now);
-
     logDebug("Callback:ReachBoundary", "B", {
       railOpen: railOpenRef.current,
-      suppressed,
-      dismissCooldown,
-      suppressRemainMs,
-      viewerFullscreen,
+      autoReopen: false,
     });
-
     if (typeof onLog === "function") {
       onLog(
         "onReachStartBoundary",
-        suppressed
-          ? "boundary-open-suppressed"
-          : dismissCooldown
-            ? "boundary-open-dismiss-cooldown"
-            : "boundary-open-attempt",
-        {
-          railOpen: railOpenRef.current,
-          suppressed,
-          dismissCooldown,
-          suppressRemainMs,
-        },
+        "boundary-open-disabled",
+        { railOpen: railOpenRef.current },
         "B"
       );
     }
-
-    if (suppressed || dismissCooldown) return;
-
-    if (!railOpenRef.current && !viewerFullscreen) {
-      logDebug("Action:OpenRail -> ReopenFromBoundary", "B");
-      setRailOpen(true);
-    }
-  }, [stickyTheater, viewerFullscreen, RAIL_DISMISS_REOPEN_COOLDOWN_MS, onLog]);
+  }, [onLog]);
 
   // ---------------------------------------------------------------------------
   // [フロー 3] aside（レール要素）のイベントハンドラ群
   // ---------------------------------------------------------------------------
 
   /**
-   * レール展開を実行する共通処理
+   * aside の onPointerDown ハンドラ（再展開しないため no-op）
    */
-  const triggerExpand = useCallback(
-    (triggerSource) => {
-      if (railOpenRef.current) return;
-      const currentLeft = articleRef?.current?.scrollLeft ?? 0;
-      logDebug(`DOM:${triggerSource}:Triggered`, "A", {
-        railOpen: railOpenRef.current,
-        currentScrollLeft: currentLeft,
-      });
-
-      armRailTheaterSuppress();
-      expandClickGuardUntilRef.current = Date.now() + 550;
-      theaterDismissedAtRef.current = 0;
-      railPinFromExpandRef.current = true;
-      railPinScrollLeftRef.current = currentLeft;
-
-      if (typeof onLog === "function") {
-        onLog(
-          "aside",
-          "aside-click-expand",
-          {
-            railOpen: false,
-            pinScrollLeft: currentLeft,
-            triggerSource,
-          },
-          "A"
-        );
-      }
-      logDebug("Action:OpenRail -> Expanded", "A", { pinScrollLeft: currentLeft });
-      setRailOpen(true);
-    },
-    [armRailTheaterSuppress, articleRef, onLog]
-  );
+  const handleRailPointerDown = useCallback(() => {}, []);
 
   /**
-   * aside の onPointerDown ハンドラ
-   * シアター時、clickイベント消失対策として即座に展開を実行
+   * aside の onClick ハンドラ（再展開しないため no-op）
    */
-  const handleRailPointerDown = useCallback(
-    (e) => {
-      // 内部のリンクやボタン（aタグ等）をクリックした場合は誤展開を防ぐ
-      if (e?.target?.closest("a, button")) return;
+  const handleRailClick = useCallback(() => {}, []);
 
-      logDebug("DOM:PointerDown", "A", { railOpen: railOpenRef.current });
-      if (!railOpenRef.current) {
-        e?.preventDefault?.();
-        e?.stopPropagation?.();
-        triggerExpand("PointerDown");
-      }
-    },
-    [triggerExpand]
-  );
-
-  /**
-   * aside の onClick ハンドラ（キーボード操作やフォールバック用）
-   */
-  const handleRailClick = useCallback(
-    (e) => {
-      if (e?.target?.closest("a, button")) return;
-      if (!railOpenRef.current) {
-        e?.preventDefault?.();
-        e?.stopPropagation?.();
-        triggerExpand("Click");
-      }
-    },
-    [triggerExpand]
-  );
-
-  const toggleRail = useCallback(() => {
-    if (railOpenRef.current) {
-      armRailTheaterSuppress();
-      theaterDismissedAtRef.current = Date.now();
-      railPinFromExpandRef.current = false;
-      setRailOpen(false);
-    } else {
-      triggerExpand("Toggle");
-    }
-  }, [armRailTheaterSuppress, triggerExpand, railPinFromExpandRef]);
+  const toggleRail = useCallback(() => {}, []);
 
   return {
     railOpen,

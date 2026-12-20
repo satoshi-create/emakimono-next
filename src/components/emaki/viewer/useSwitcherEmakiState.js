@@ -168,9 +168,11 @@ export function useSwitcherEmakiState({
   });
 
   const spots = isImage && !usePanoramaSpots ? item?.spots : null;
+  const isPortraitViewport = orientation === "portrait";
   const showChapterTitle = Boolean(
     chapterTitle &&
       chapterToggle &&
+      !isPortraitViewport &&
       !isByobu &&
       data?.typeen !== "birdseye" &&
       shouldShowSceneChapterPill(data, item)
