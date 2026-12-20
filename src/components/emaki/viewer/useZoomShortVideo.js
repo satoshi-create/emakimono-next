@@ -17,6 +17,7 @@ import {
   resolveShortVideoZoom,
 } from "@/utils/emakiVideoRecorder";
 import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
+import { isPhone, isTablet } from "@/utils/device";
 
 // =============================================================================
 // 1. 定数・デバッグヘルパー
@@ -301,7 +302,9 @@ export function useZoomShortVideo({
     const baseMime = toBaseVideoMime(shortVideo.mimeType || shortVideo.blob.type);
     // マウント時のダミー判定ではなく、実際に生成した File で canShare を評価する
     const file = new File([shortVideo.blob], shortVideo.filename, { type: baseMime });
+    const isMobileOrTablet = isPhone() || isTablet();
     const canShareThisFile =
+      isMobileOrTablet &&
       typeof navigator !== "undefined" &&
       typeof navigator.share === "function" &&
       (!navigator.canShare || navigator.canShare({ files: [file] }));

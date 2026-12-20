@@ -23,7 +23,8 @@ import { isHyakkiClusterScroll } from "@/utils/buildHyakkiHubData";
 import { eraColor } from "@/utils/func";
 import { resolveReferenceUrl } from "@/utils/amazonUrl";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { getDeviceType } from "@/libs/api/measurementUtils";
 import { useTranslation } from "next-i18next";
 import { LinkedPublicBoards } from "@/components/hub/LinkedPublicBoards";
 import { fetchPublicBoards } from "@/libs/api/ugcApi";
@@ -41,6 +42,7 @@ const EmakiMetadataSection = ({
   inModal = false,
 }) => {
   const { t } = useTranslation("common");
+  const authorityRef = useRef(null);
   const {
     type,
     typeen,
@@ -71,6 +73,14 @@ const EmakiMetadataSection = ({
 
   const hubSlugs = useMemo(() => getHubSlugsForEmaki(data), [data]);
   const [relatedBoards, setRelatedBoards] = useState([]);
+
+  // デスクトップではマウント後に「出典・参考文献」をデフォルト展開（SSR不一致を回避）
+  useEffect(() => {
+    if (inModal || !authorityRef.current) return;
+    if (getDeviceType() === "pc") {
+      authorityRef.current.open = true;
+    }
+  }, [inModal]);
 
   useEffect(() => {
     if (inModal || !hubSlugs.length) {
@@ -211,7 +221,7 @@ const EmakiMetadataSection = ({
       )}
       {tagCloud}
       {/*メタ情報（出典・参考文献は折りたたみ表示）*/}
-      <details className={styles.authority} open={inModal}>
+      <details ref={authorityRef} className={styles.authority} open={inModal}>
         <summary className={styles.authoritySummary}>
           {{
             ja: "出典・参考文献",

@@ -309,14 +309,17 @@ const LazyImage = ({
   const useCdnLoader = isCdnImageConfig(config);
   const forceMobileBucket = !toggleFullscreen && isPortrait;
   const cdnRequestWidth = (() => {
-    if (!forceMobileBucket) return DISPLAY_WIDTH_DESKTOP;
     if (typeof window === "undefined" || !width || !height) {
-      return DISPLAY_WIDTH_MOBILE_RETINA;
+      return forceMobileBucket ? DISPLAY_WIDTH_MOBILE_RETINA : DISPLAY_WIDTH_DESKTOP;
     }
-    // 縦画面の画像高 ≈ 45vh（buildSceneShellStyle / --vh-45 と整合）
-    const cssHeight = window.innerHeight * 0.45;
+    // 縦画面の画像高 ≈ 45vh（buildSceneShellStyle / --vh-45 と整合）。
+    // 横画面・デスクトップも 1600 固定にせず、アスペクト比・表示高・DPR(≤2) から必要幅を算出する。
+    const heightRatio = forceMobileBucket ? 0.45 : toggleFullscreen ? 1 : 0.75;
+    const cssHeight = window.innerHeight * heightRatio;
     const cssWidth = (width / height) * cssHeight;
-    return Math.ceil(cssWidth * devicePixelRatio);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // 原寸（srcWidth）を上限にして過剰なアップスケール要求を防ぐ
+    return Math.min(width, Math.ceil(cssWidth * dpr));
   })();
 
   // 1回目は CF Transform（display）、リトライ時はオリジナル R2 URL（full）へフォールバック

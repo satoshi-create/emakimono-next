@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { trackPolaroidExportSuccess } from "@/libs/api/measurementUtils";
 import QRCode from "qrcode";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
+import { isIOSPhone, isPhone, isTablet } from "@/utils/device";
 import { recordEmakiLoopVideo } from "@/utils/emakiVideoRecorder";
 import {
   FORMATS,
@@ -147,6 +148,19 @@ export function usePolaroidExport({
       .join("\n\n");
   }, [displayTitle, displayChapter, message, isEn]);
 
+  const downloadBlobFile = useCallback((blob, fileName) => {
+    if (!blob) return false;
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = fileName;
+    link.href = blobUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    return true;
+  }, []);
+
   const handleDownload = useCallback(
     async (format = "polaroid") => {
       const isFanLayout = layoutMode === "senmen" || currentTheme === "senmen";
@@ -197,12 +211,15 @@ export function usePolaroidExport({
       }
 
       const fileName = `emakimono-${format}-${Date.now()}.png`;
-      const isTouchDevice =
-        typeof window !== "undefined" &&
-        (window.matchMedia?.("(pointer: coarse)")?.matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+      // 「保存」操作は直接ダウンロードを優先し、共有シートとは分離する。
+      // 例外として iOS スマホの「保存」のみ Photos 保存導線として Web Share を使う。
+      const preferIosShareSheet =
+        sheetMode === "save" &&
+        isIOSPhone() &&
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function";
 
-      // モバイル・タブレットでファイル共有APIが使える場合はシステム共有シート（写真に保存含む）を優先
-      if (isTouchDevice && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      if (preferIosShareSheet) {
         const file = new File([blob], fileName, { type: "image/png" });
         if (!navigator.canShare || navigator.canShare({ files: [file] })) {
           try {
@@ -215,19 +232,12 @@ export function usePolaroidExport({
             return;
           } catch (err) {
             if (err?.name === "AbortError") return;
-            // 共有失敗時は下のBlobダウンロードへフォールバック
+            // 共有失敗・キャンセル以外は下のBlobダウンロードへフォールバック
           }
         }
       }
 
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.download = fileName;
-      link.href = blobUrl;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+      downloadBlobFile(blob, fileName);
 
       trackPolaroidExportSuccess({
         exportType: format === "reel" ? "reel" : "polaroid",
@@ -235,7 +245,7 @@ export function usePolaroidExport({
         hasMessage: Boolean(message && message.trim()),
       });
     },
-    [drawPhoto, ensureLoadedForExport, currentTheme, isEn, message, scrollId]
+    [drawPhoto, ensureLoadedForExport, currentTheme, isEn, message, scrollId, sheetMode, downloadBlobFile]
   );
 
   const handleShareCopy = useCallback(
@@ -288,12 +298,10 @@ export function usePolaroidExport({
           return;
         }
 
-        const isTouchDevice =
-          typeof window !== "undefined" &&
-          (window.matchMedia?.("(pointer: coarse)")?.matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+        const isMobileOrTablet = isPhone() || isTablet();
 
         // モバイル・タブレットではClipboardItemがユーザージェスチャ失効で失敗しやすいためWeb Share APIを使用
-        if (isTouchDevice && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        if (isMobileOrTablet && typeof navigator !== "undefined" && typeof navigator.share === "function") {
           const fileName = `emakimono-${format}-${Date.now()}.png`;
           const file = new File([blob], fileName, { type: "image/png" });
           if (!navigator.canShare || navigator.canShare({ files: [file] })) {
@@ -478,6 +486,7 @@ export function usePolaroidExport({
       }
 
       if (!sharedViaApi) {
+        const downloaded = downloadBlobFile(videoBlob, videoFile.name);
         if (getShareTextPayload) {
           try {
             await navigator.clipboard.writeText(getShareTextPayload());
@@ -485,9 +494,11 @@ export function usePolaroidExport({
             console.warn("Clipboard text copy failed:", clipErr);
           }
         }
-        setFeedbackMessage(
-          isEn ? "Video saved and caption copied!" : "動画を保存し、投稿用本文をコピーしました！"
-        );
+        if (downloaded) {
+          setFeedbackMessage(
+            isEn ? "Video saved and caption copied!" : "動画を保存し、投稿用本文をコピーしました！"
+          );
+        }
         setIsShareSheetOpen(false);
       }
     } catch (err) {
@@ -513,6 +524,7 @@ export function usePolaroidExport({
     canShareFiles,
     isEn,
     scrollId,
+    downloadBlobFile,
   ]);
 
   return {

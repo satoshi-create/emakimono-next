@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
+import { isPhone, isTablet } from "@/utils/device";
 
 // =============================================================================
 // 1. 定数・ヘルパー
@@ -370,13 +371,9 @@ export function useZoomAskAi({
       setPendingAskAiPrompt("");
       const prompt = buildAskAiPrompt({ locale, workTitle, sceneHeading });
 
-      // ファイル共有対応環境（スマホ等）は OS 標準共有シートへ
-      // Windows デスクトップ等で OS 共有モーダルが開くのを避けるためモバイルのみに限定
-      const isMobile =
-        typeof navigator !== "undefined" &&
-        (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
-          (navigator.maxTouchPoints > 1 &&
-            /Macintosh/i.test(navigator.userAgent || "")));
+      // ファイル共有フォールバックはスマホ・タブレットに限定
+      // （Windows デスクトップ等で OS 共有モーダルが開くのを避ける）
+      const isMobileOrTablet = isPhone() || isTablet();
 
       // 1. オフスクリーン描画対象を先に同期解決する
       //    （ClipboardItem へ Blob の Promise を渡すため、write 前に await を挟まない）
@@ -422,10 +419,9 @@ export function useZoomAskAi({
         }
       };
 
-      // 2. デスクトップ: 画像をクリップボードへ直接コピーする（案1）
+      // 2. 画像をクリップボードへ直接コピーする（タブレットでも対応時は優先）
       //    Blob Promise を ClipboardItem に直接渡し、write() をユーザージェスチャー内で即時実行する
       const canUseClipboardImage =
-        !isMobile &&
         typeof navigator !== "undefined" &&
         typeof navigator.clipboard?.write === "function" &&
         typeof ClipboardItem !== "undefined";
@@ -469,7 +465,7 @@ export function useZoomAskAi({
 
       let canShareFile = false;
       if (
-        isMobile &&
+        isMobileOrTablet &&
         typeof navigator !== "undefined" &&
         typeof navigator.share === "function" &&
         typeof navigator.canShare === "function"
@@ -481,7 +477,7 @@ export function useZoomAskAi({
         }
       }
 
-      if (isMobile && canShareFile) {
+      if (isMobileOrTablet && canShareFile) {
         try {
           await navigator.share({
             files: [file],
