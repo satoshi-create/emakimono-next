@@ -57,7 +57,6 @@ export const useViewerDiscoveryRailState = ({
   viewerFullscreen = false,
   articleRef,
   onLog,
-  stickyTheater = false,
 }) => {
   const router = useRouter();
   // ---------------------------------------------------------------------------
@@ -65,9 +64,13 @@ export const useViewerDiscoveryRailState = ({
   // ---------------------------------------------------------------------------
   // レールの開閉状態（true: 2列表示 / false: シアター全幅モード）
   // 座標・スポット指定のディープリンク遷移時は最初からシアターモード（全幅）で開く
-  const [railOpen, setRailOpen] = useState(
-    () => !hasDeepLinkViewportQuery(router?.query)
-  );
+  // デフォルトはシアターモード（全幅）＋下部サイドバー配置
+  const [railOpen, setRailOpen] = useState(false);
+
+  // 作品遷移で再マウントされない場合に備え、作品パス変更時はシアターモードへ戻す
+  useEffect(() => {
+    setRailOpen(false);
+  }, [router?.asPath]);
 
   useEffect(() => {
     if (!router?.isReady) return;
@@ -91,8 +94,6 @@ export const useViewerDiscoveryRailState = ({
   // ---------------------------------------------------------------------------
   // CSS transition（0.42s）およびレイアウト安定待ち時間（ミリ秒）
   const RAIL_THEATER_SUPPRESS_MS = 1200;
-  // スクロールで閉じた直後の誤再オープン抑止時間（ミリ秒）
-  const RAIL_DISMISS_REOPEN_COOLDOWN_MS = 1200;
 
   // ---------------------------------------------------------------------------
   // 3. 参照管理（Refs）- 再レンダリングをトリガーしない値の保持
@@ -171,46 +172,21 @@ export const useViewerDiscoveryRailState = ({
   // [フロー 2] 先頭境界到達通知ハンドラ（子 hook から呼ばれる）
   // シアターモードである場合、レールを再展開（railOpen: true）
   // ---------------------------------------------------------------------------
+  // 先頭到達・逆方向 wheel による自動復活は無効化（下部サイドバークリック時のみ復活）
   const onReachStartBoundary = useCallback(() => {
-    if (stickyTheater) return;
-    const suppressed = Date.now() < suppressRailTheaterRef.current;
-    const now = Date.now();
-    const dismissCooldown = now - theaterDismissedAtRef.current < RAIL_DISMISS_REOPEN_COOLDOWN_MS;
-    const suppressRemainMs = Math.max(0, suppressRailTheaterRef.current - now);
-
     logDebug("Callback:ReachBoundary", "B", {
       railOpen: railOpenRef.current,
-      suppressed,
-      dismissCooldown,
-      suppressRemainMs,
-      viewerFullscreen,
+      autoReopen: false,
     });
-
     if (typeof onLog === "function") {
       onLog(
         "onReachStartBoundary",
-        suppressed
-          ? "boundary-open-suppressed"
-          : dismissCooldown
-            ? "boundary-open-dismiss-cooldown"
-            : "boundary-open-attempt",
-        {
-          railOpen: railOpenRef.current,
-          suppressed,
-          dismissCooldown,
-          suppressRemainMs,
-        },
+        "boundary-open-disabled",
+        { railOpen: railOpenRef.current },
         "B"
       );
     }
-
-    if (suppressed || dismissCooldown) return;
-
-    if (!railOpenRef.current && !viewerFullscreen) {
-      logDebug("Action:OpenRail -> ReopenFromBoundary", "B");
-      setRailOpen(true);
-    }
-  }, [stickyTheater, viewerFullscreen, RAIL_DISMISS_REOPEN_COOLDOWN_MS, onLog]);
+  }, [onLog]);
 
   // ---------------------------------------------------------------------------
   // [フロー 3] aside（レール要素）のイベントハンドラ群

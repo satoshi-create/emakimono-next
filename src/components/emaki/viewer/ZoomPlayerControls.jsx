@@ -206,7 +206,7 @@ const ZoomPlayerControls = ({
       )}
 
       {/* 縦画面ズーム: 上部中央のコンパクトなピルトースト（生成中 → 準備完了） */}
-      {isShortUI && shortState !== "idle" && (
+      {shortState !== "idle" && (
         <div
           className="pointer-events-auto absolute left-1/2 top-14 z-[75] flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-[11px] font-semibold leading-none text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-xs"
           role="status"

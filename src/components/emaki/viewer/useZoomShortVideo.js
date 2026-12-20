@@ -125,7 +125,11 @@ export function useZoomShortVideo({
     if (shortState === "generating") return;
     const stripEl = stripRef?.current;
     const stageEl = stageRef?.current;
-    if (!stripEl) return;
+    if (!stripEl) {
+      setShortProgress(0);
+      setShortState("error");
+      return;
+    }
 
     const stageRect = stageEl?.getBoundingClientRect?.() ?? null;
     const centerX = stageRect
@@ -153,7 +157,11 @@ export function useZoomShortVideo({
         targetImg = el;
       }
     });
-    if (!targetImg) return;
+    if (!targetImg) {
+      setShortProgress(0);
+      setShortState("error");
+      return;
+    }
 
     const runId = shortRunIdRef.current + 1;
     shortRunIdRef.current = runId;
