@@ -1,0 +1,321 @@
+{
+  "id": 115,
+  "title": "システィーナ礼拝堂天井画（創世記）",
+  "titleen": "sistine_chapel_ceiling_genesis",
+  "author": "ミケランジェロ・ブオナローティ",
+  "authoren": "michelangelo-buonarroti",
+  "edition": "バチカン美術館（システィーナ礼拝堂）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/sistine_chapel_ceiling_genesis_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "ルネサンス（1508年–1512年）",
+  "eraen": "renaissance",
+  "desc": "バチカン宮殿内にあるシスティーナ礼拝堂の天井画中央を飾る、『創世記』の9場面と両端の預言者（ヨナ・ゼカリヤ）を、左から右（ltr）の時系列順に横に並べて正位置（90度回転）でスライスした横長絵巻版です。\n\n世界的に有名な『アダムの創造』だけでなく、その前後に並ぶ「力業で光と闇をこじ開ける神様」「お尻を丸出しにして飛び去りながら太陽と月を配置する神様」「両手を広げてダイブしてくる神様」を連続して見ることで、日本の絵巻物と同じ「異時同図法」のような神様の怒涛のアクションと、『創世記』全体の壮大な物語の流れを直感的に楽しめます。\n",
+  "descen": "A horizontal scroll edition of Michelangelo's Sistine Chapel ceiling, presenting the central nine scenes of Genesis flanked by the Prophets Jonah and Zechariah. Each bay is rotated upright and arranged chronologically from left to right (ltr).\n\nViewed continuously, the ceiling reveals far more than the iconic Creation of Adam: God wrenching light from darkness with sheer physical force, rushing past to place the sun and moon, and diving forward to divide land from sea—creating an animated, sequential narrative much like the Japanese emaki technique of continuous narration.\n",
+  "readMore": false,
+  "type": "フレスコ画（天井画）",
+  "typeen": "fresco-ceiling",
+  "keyword": [
+    {
+      "name": "ルネサンス",
+      "id": "renaissance",
+      "slug": "renaissance",
+      "nameen": "Renaissance",
+      "name_zh": "文艺复兴",
+      "name_fr": "Renaissance",
+      "name_es": "Renacimiento",
+      "name_ko": "르네상스"
+    },
+    {
+      "name": "創世記",
+      "id": "genesis",
+      "slug": "genesis",
+      "nameen": "Genesis",
+      "name_zh": "创世记",
+      "name_fr": "Genèse",
+      "name_es": "Génesis",
+      "name_ko": "창세기"
+    },
+    {
+      "name": "ミケランジェロ",
+      "id": "michelangelo",
+      "slug": "michelangelo",
+      "nameen": "Michelangelo",
+      "name_zh": "米开朗基罗",
+      "name_fr": "Michel-Ange",
+      "name_es": "Miguel Ángel",
+      "name_ko": "미켈란젤로"
+    },
+    {
+      "name": "システィーナ礼拝堂",
+      "id": "sistine-chapel",
+      "slug": "sistine-chapel",
+      "nameen": "Sistine Chapel",
+      "name_zh": "西斯廷礼拜堂",
+      "name_fr": "Chapelle Sixtine",
+      "name_es": "Capilla Sixtina",
+      "name_ko": "시스티나 성당"
+    },
+    {
+      "name": "バチカン美術館",
+      "id": "vatican-museums",
+      "slug": "vatican-museums",
+      "nameen": "Vatican Museums",
+      "name_zh": "梵蒂冈博物馆",
+      "name_fr": "Musées du Vatican",
+      "name_es": "Museos Vaticanos",
+      "name_ko": "바티칸 박물관"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://commons.wikimedia.org/wiki/Sistine_Chapel_ceiling",
+  "sourceImage": "Wikimedia Commons（Sistine Chapel ceiling）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Sistine_Chapel_ceiling",
+      "title": "Sistine Chapel ceiling - Wikimedia Commons"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_01__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 916
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_02__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 1311
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_03__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 2137
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_04__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_04__01",
+      "srcHeight": 1080,
+      "srcWidth": 1747
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_05__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_05__01",
+      "srcHeight": 1080,
+      "srcWidth": 2272
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_06__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_06__01",
+      "srcHeight": 1080,
+      "srcWidth": 1531
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "7",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_07__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_07__01",
+      "srcHeight": 1080,
+      "srcWidth": 2384
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "8",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_08__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_08__01",
+      "srcHeight": 1080,
+      "srcWidth": 1635
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "9",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_09__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_09__01",
+      "srcHeight": 1080,
+      "srcWidth": 2083
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "10",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_10__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_10__01",
+      "srcHeight": 1080,
+      "srcWidth": 1689
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "11",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_11__01.webp",
+      "name": "sistine-chapel-ceiling-genesis__sistine-chapel-ceiling-genesis_1_11__01",
+      "srcHeight": 1080,
+      "srcWidth": 1308
+    }
+  ],
+  "title_en": "Sistine Chapel Ceiling (Genesis)",
+  "readingDirection": "ltr",
+  "title_zh": "西斯廷礼拜堂天顶画（创世记）",
+  "desc_zh": "本卷收录了梵蒂冈西斯廷礼拜堂天顶画中央的《创世记》九个场景及两端的先知（约拿、撒迦利亚），将原本需要仰望的画面旋转至正向，并按从左到右（ltr）的时间顺序排列为横卷。\n\n除了举世闻名的《创造亚当》之外，还能连贯欣赏上帝奋力分开光暗、飞奔放置日月、张开双臂俯冲分离水陆等充满力量感的连续动作，体验如同日本绘卷“异时同图法”般的生动叙事。\n",
+  "author_zh": "米开朗基罗·博纳罗蒂",
+  "era_zh": "文艺复兴（1508年–1512年）",
+  "type_zh": "湿壁画（天顶画）",
+  "sourceImage_zh": "Wikimedia Commons（西斯廷礼拜堂天顶画）",
+  "sourceAuthor_zh": "米开朗基罗 / 梵蒂冈博物馆 (Wikimedia Commons)",
+  "title_fr": "Plafond de la chapelle Sixtine (Genèse)",
+  "desc_fr": "Une édition en rouleau horizontal du plafond de la chapelle Sixtine de Michel-Ange, présentant les neuf scènes centrales de la Genèse encadrées par les prophètes Jonas et Zacharie, orientées à l'endroit et classées de gauche à droite (ltr) selon l'ordre chronologique.\n\nAu-delà de la célèbre Création d'Adam, la lecture continue révèle un Dieu dynamique et athlétique : séparant la lumière des ténèbres, créant le soleil et la lune en plein vol, et plongeant pour diviser les eaux et la terre.\n",
+  "author_fr": "Michel-Ange",
+  "era_fr": "Renaissance (1508–1512)",
+  "type_fr": "Fresque (plafond)",
+  "sourceImage_fr": "Wikimedia Commons (Plafond de la chapelle Sixtine)",
+  "sourceAuthor_fr": "Michel-Ange / Musées du Vatican (Wikimedia Commons)",
+  "title_ko": "시스티나 성당 천장화 (창세기)",
+  "desc_ko": "바티칸 시스티나 성당 천장화 중앙을 장식하는 《창세기》 9장면과 양끝의 예언자(요나, 스가랴)를 정위치(90도 회전)로 돌려 왼쪽에서 오른쪽(ltr) 시간순으로 배치한 가로형 두루마리판입니다.\n\n유명한 〈아담의 창조〉뿐만 아니라 빛과 어둠을 힘으로 가르는 하나님, 해와 달을 배치하며 날아가는 모습, 양팔을 벌리고 뛰어드는 모습 등 마치 일본 두루마리의 '이시동도법' 같은 연속 액션을 직관적으로 감상할 수 있습니다.\n",
+  "author_ko": "미켈란젤로 부오나로티",
+  "era_ko": "르네상스 (1508년–1512년)",
+  "type_ko": "프레스코화 (천장화)",
+  "sourceImage_ko": "Wikimedia Commons (시스티나 성당 천장화)",
+  "sourceAuthor_ko": "미켈란젤로 / 바티칸 박물관 (Wikimedia Commons)",
+  "sourceAuthor": "Michelangelo Buonarroti / Vatican Museums (Wikimedia Commons)",
+  "sourceCollection": "Vatican Museums (Sistine Chapel)",
+  "sourceLicense": "Public Domain",
+  "title_es": "Techo de la Capilla Sixtina (Génesis)",
+  "author_es": "Miguel Ángel",
+  "era_es": "Renacimiento (1508–1512)",
+  "type_es": "Fresco (techo)",
+  "desc_es": "Una edición en rollo horizontal del techo de la Capilla Sixtina de Miguel Ángel, que presenta las nueve escenas centrales del Génesis flanqueadas por los profetas Jonás y Zacarías, rotadas para una visualización cómoda y ordenadas cronológicamente de izquierda a derecha (ltr).\n\nAl recorrerlo de forma continua, se aprecia no solo la célebre Creación de Adán, sino también la acción trepidante de Dios separando la luz de la oscuridad, colocando el sol y la luna y lanzándose a dividir las aguas de la tierra.\n",
+  "sourceImage_es": "Wikimedia Commons (Techo de la Capilla Sixtina)",
+  "sourceAuthor_es": "Miguel Ángel / Museos Vaticanos (Wikimedia Commons)",
+  "publishedAt": "2026-12-20"
+}
