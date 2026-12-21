@@ -217,7 +217,9 @@ const EmakiLandscapContent = ({
               height={
                 viewerFullscreen
                   ? "var(--vh-100)"
-                  : "var(--vh-75)"
+                  : railOpen
+                    ? "var(--vh-75)"
+                    : "var(--vh-85)"
               }
               editionLinks={[
                 ...editionLinks,
@@ -254,7 +256,9 @@ const EmakiLandscapContent = ({
                 <ViewerDiscoveryRail
                   data={data}
                   isLtr={isLtr}
+                  isOpen={railOpen}
                   onClose={toggleRail}
+                  onExpand={toggleRail}
                   expandClickGuardUntilRef={expandClickGuardUntilRef}
                 />
               </div>
