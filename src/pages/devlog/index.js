@@ -14,6 +14,7 @@ const Devlog = ({ entries }) => {
       pageDesc={t("devlog.metaDesc")}
       breadcrumbName={t("devlog.breadcrumb")}
       sectionTitle={t("devlog.pagetitle")}
+      showRelated={false}
     >
       <p className={styles.lead}>{t("devlog.lead")}</p>
       {entries.length === 0 ? (

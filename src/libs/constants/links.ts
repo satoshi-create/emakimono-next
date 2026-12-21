@@ -92,6 +92,7 @@ export const navGroups = [
       { labelKey: "nav.items.copyright.label", path: "/copyright" },
       { labelKey: "nav.items.privacy.label", path: "/privacy" },
       { labelKey: "nav.items.terms.label", path: "/terms" },
+      { labelKey: "devlog.breadcrumb", path: "/devlog" },
     ],
   },
 ];

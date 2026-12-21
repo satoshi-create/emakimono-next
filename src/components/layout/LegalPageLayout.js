@@ -15,6 +15,7 @@ const LegalPageLayout = ({
   sectionTitle,
   jsonLd,
   noindex,
+  showRelated = true,
   children,
 }) => {
   const { t } = useTranslation("common");
@@ -32,18 +33,20 @@ const LegalPageLayout = ({
       <section className="section-grid section-padding">
         <Title sectiontitle={sectionTitle} />
         <div className={styles.content}>{children}</div>
-        <nav className={styles.related} aria-label={t("legal.relatedLinks")}>
-          <h3>{t("legal.relatedLinks")}</h3>
-          <ul>
-            {relatedSiteLinks.map(({ path, labelKey }) => (
-              <li key={path}>
-                <Link href={path}>
-                  <a>{t(labelKey)}</a>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {showRelated && (
+          <nav className={styles.related} aria-label={t("legal.relatedLinks")}>
+            <h3>{t("legal.relatedLinks")}</h3>
+            <ul>
+              {relatedSiteLinks.map(({ path, labelKey }) => (
+                <li key={path}>
+                  <Link href={path}>
+                    <a>{t(labelKey)}</a>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </section>
       <Footer />
     </>
