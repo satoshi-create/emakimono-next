@@ -14,11 +14,20 @@ export function buildTimelineJsonLd({
 }) {
   const pageUrl = buildLocaleUrl(locale, "/timeline", defaultLocale);
 
-  const itemList = rows.map((row, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: row.arts || String(row.yearText || row.year),
-  }));
+  const itemList = rows.map((row, index) => {
+    const fallbackName = [row.era, row.period].filter(Boolean).join(" ");
+    const name =
+      row.arts ||
+      row.yearText ||
+      (row.year !== undefined && row.year !== null ? String(row.year) : "") ||
+      fallbackName ||
+      "";
+    return {
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+    };
+  });
 
   const collectionPage = {
     "@type": "CollectionPage",
