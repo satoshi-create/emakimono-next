@@ -67,7 +67,7 @@ const ViewerDiscoveryRail = ({
   const rankingList = context?.rankingData || [];
 
   const { plan, relatedItems, byobuItems, scrollItems } = useMemo(() => {
-    const p = resolveViewerDiscoveryPlan(data);
+    const p = resolveViewerDiscoveryPlan(data, all);
     const byTitleen = new Map(all.map((item) => [item.titleen, item]));
 
     const relatedItems = (p.titleens || [])

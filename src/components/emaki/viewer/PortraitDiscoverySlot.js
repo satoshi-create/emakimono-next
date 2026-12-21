@@ -43,7 +43,7 @@ export default function PortraitDiscoverySlot({
   const items = useMemo(() => {
     if (!enabled || visibleCount <= 0) return [];
     const all = ExtractingListData();
-    const plan = resolveViewerDiscoveryPlan(data);
+    const plan = resolveViewerDiscoveryPlan(data, all);
     const ids = expandDiscoveryTitleens(
       plan.titleens,
       data?.titleen,
