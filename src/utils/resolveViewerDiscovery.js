@@ -22,11 +22,88 @@ const CHOJU_TITLEENS = [
   "Chōjū-jinbutsu-giga_fourth",
 ];
 
+const collectKeywordSlugs = (item) => {
+  const list = Array.isArray(item?.keyword) ? item.keyword : [];
+  const slugs = new Set();
+  for (const k of list) {
+    const slug = typeof k === "string" ? k : k?.slug;
+    if (slug) slugs.add(slug);
+  }
+  return slugs;
+};
+
+/**
+ * current と candidate の共通タグ・時代・国・種別による関連度スコア。
+ * 同一作品は除外し 0 を返す。
+ */
+export function scoreRelatedEmaki(current, candidate) {
+  if (!current || !candidate) return 0;
+  if (
+    current.titleen &&
+    candidate.titleen &&
+    current.titleen === candidate.titleen
+  ) {
+    return 0;
+  }
+  let score = 0;
+  const currentSlugs = collectKeywordSlugs(current);
+  if (currentSlugs.size > 0) {
+    for (const slug of collectKeywordSlugs(candidate)) {
+      if (currentSlugs.has(slug)) score += 3;
+    }
+  }
+  if (current.eraen && candidate.eraen && current.eraen === candidate.eraen) {
+    score += 2;
+  }
+  if (
+    current.countryen &&
+    candidate.countryen &&
+    current.countryen === candidate.countryen
+  ) {
+    score += 2;
+  }
+  if (
+    current.typeen &&
+    candidate.typeen &&
+    current.typeen === candidate.typeen
+  ) {
+    score += 1;
+  }
+  return score;
+}
+
+/**
+ * all から current 自身を除き、関連度スコア降順・titleen 昇順で上位 limit 件を返す。
+ */
+export function getRecommendedTitleens(current, all, limit = 6) {
+  if (!current || !Array.isArray(all) || all.length === 0 || limit <= 0) {
+    return [];
+  }
+  return all
+    .filter(
+      (candidate) =>
+        candidate &&
+        candidate.titleen &&
+        candidate.titleen !== current.titleen
+    )
+    .map((candidate) => ({
+      titleen: candidate.titleen,
+      score: scoreRelatedEmaki(current, candidate),
+    }))
+    .sort((a, b) =>
+      b.score !== a.score
+        ? b.score - a.score
+        : a.titleen.localeCompare(b.titleen)
+    )
+    .slice(0, limit)
+    .map((entry) => entry.titleen);
+}
+
 /**
  * ビューア横レール用の「次に見る」プラン。
  * 累計ランキングではなくクラスター／最新を優先する。
  */
-export function resolveViewerDiscoveryPlan(emaki) {
+export function resolveViewerDiscoveryPlan(emaki, all = []) {
   const current = emaki?.titleen;
   if (!current) {
     return {
@@ -84,6 +161,15 @@ export function resolveViewerDiscoveryPlan(emaki) {
       ctaHref: matched.ctaHref,
       ctaKey: matched.ctaKey,
       titleens: matched.titleens.filter((t) => t !== current),
+    };
+  }
+
+  if (Array.isArray(all) && all.length > 0) {
+    return {
+      titleKey: "discovery.railTitle",
+      ctaHref: "/type/emaki",
+      ctaKey: "discovery.ctaGallery",
+      titleens: getRecommendedTitleens(emaki, all),
     };
   }
 

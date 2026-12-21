@@ -26,6 +26,9 @@ export const eraNameEn = (eraen) => {
     "ancient-egypt": "Ancient Egypt (19th Dynasty)",
     mesoamerica: "Postclassic Mesoamerica (16th c.)",
     "classical-greece": "Classical Greece",
+    renaissance: "Renaissance",
+    showa: "Shōwa",
+    "azuchi-momoyama-edo": "Azuchi–Momoyama – Edo",
   };
   return map[eraen] || eraen;
 };

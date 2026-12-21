@@ -55,6 +55,7 @@ function hasDeepLinkViewportQuery(query) {
  */
 export const useViewerDiscoveryRailState = ({
   viewerFullscreen = false,
+  articleRef,
   onLog,
 }) => {
   const router = useRouter();
@@ -182,11 +183,41 @@ export const useViewerDiscoveryRailState = ({
   const handleRailPointerDown = useCallback(() => {}, []);
 
   /**
-   * aside の onClick ハンドラ（再展開しないため no-op）
+   * レールを手動展開する（下部バーのレールクリック / 関連カードボタン）
    */
-  const handleRailClick = useCallback(() => {}, []);
+  const expandRail = useCallback(
+    (reason) => {
+      if (railOpenRef.current) return;
+      suppressRailTheaterRef.current = Date.now() + 1200;
+      expandClickGuardUntilRef.current = Date.now() + 550;
+      railPinFromExpandRef.current = true;
+      railPinScrollLeftRef.current = articleRef?.current?.scrollLeft ?? 0;
+      logDebug("Action:ExpandRail", "A", { reason });
+      setRailOpen(true);
+    },
+    [articleRef]
+  );
 
-  const toggleRail = useCallback(() => {}, []);
+  /**
+   * aside の onClick ハンドラ（閉時のみクリックで展開。リンク・ボタン操作を優先）
+   */
+  const handleRailClick = useCallback(
+    (e) => {
+      if (railOpenRef.current) return;
+      if (e?.target?.closest?.("a, button")) return;
+      expandRail("Click");
+    },
+    [expandRail]
+  );
+
+  const toggleRail = useCallback(() => {
+    if (railOpenRef.current) {
+      railPinFromExpandRef.current = false;
+      setRailOpen(false);
+      return;
+    }
+    expandRail("Toggle");
+  }, [expandRail]);
 
   return {
     railOpen,

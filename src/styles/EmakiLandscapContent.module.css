@@ -136,8 +136,11 @@
   overflow-y: auto;
   overflow-x: hidden;
   transform: none;
-  cursor: default;
+  cursor: pointer;
   z-index: 10;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 6px);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
 }
 
 .wrapper.theater .discoveryRailSlide {
@@ -164,7 +167,8 @@
 }
 
 .wrapper.theater .discoveryRail:hover {
-  /* 内側 transform 退避時のホバー */
+  /* 内側 transform 退避時のホバー: パネル全体がクリックで展開できることを示す */
+  border-color: var(--clr-accent);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
   filter: brightness(1.03);
 }

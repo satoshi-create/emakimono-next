@@ -17,6 +17,8 @@ import { fetchPublicBoards } from "@/libs/api/ugcApi";
 import { getHubBySlug, getHubSlugsForEmaki } from "@/libs/hubPages";
 import { filterBoardsForHubSlug } from "@/libs/hubPublicBoards";
 import { emakiDisplayTitle, getLocalizedHubTitle } from "@/utils/emakiDisplayTitle";
+import { faTableColumns, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const RELATED_BOARDS_TITLE = {
   ja: "関連する公開ボード",
@@ -49,6 +51,8 @@ const HUB_CTA_LABEL = {
 const ViewerDiscoveryRail = ({
   data,
   onClose,
+  onExpand,
+  isOpen = true,
   expandClickGuardUntilRef,
   isLtr: isLtrProp,
 }) => {
@@ -63,7 +67,7 @@ const ViewerDiscoveryRail = ({
   const rankingList = context?.rankingData || [];
 
   const { plan, relatedItems, byobuItems, scrollItems } = useMemo(() => {
-    const p = resolveViewerDiscoveryPlan(data);
+    const p = resolveViewerDiscoveryPlan(data, all);
     const byTitleen = new Map(all.map((item) => [item.titleen, item]));
 
     const relatedItems = (p.titleens || [])
@@ -230,6 +234,35 @@ const ViewerDiscoveryRail = ({
     <div
       className={`${styles.rail} ${isLtr ? styles.ltr : ""}`}
     >
+      {isOpen
+        ? onClose && (
+            <button
+              type="button"
+              className={`${styles.railToggleBtn} ${styles.railCloseBtn}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              title={t("discovery.railCollapseAria")}
+              aria-label={t("discovery.railCollapseAria")}
+            >
+              <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+            </button>
+          )
+        : onExpand && (
+            <button
+              type="button"
+              className={`${styles.railToggleBtn} ${styles.railExpandBtn}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onExpand();
+              }}
+              title={t("discovery.railExpandAria")}
+              aria-label={t("discovery.railExpandAria")}
+            >
+              <FontAwesomeIcon icon={faTableColumns} aria-hidden="true" />
+            </button>
+          )}
       <div
         className={styles.head}
       >
@@ -246,16 +279,6 @@ const ViewerDiscoveryRail = ({
                 {resolvedCtaLabel} →
               </a>
             </Link>
-          )}
-          {onClose && (
-            <button
-              type="button"
-              className={styles.closeBtn}
-              onClick={onClose}
-              aria-label={t("discovery.railCollapseAria")}
-            >
-              {t("discovery.railCollapse")}
-            </button>
           )}
         </div>
       </div>

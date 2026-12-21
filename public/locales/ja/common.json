@@ -585,14 +585,34 @@
     "ctaRanking": "ランキングを見る"
   },
   "timeline": {
-    "pagetitle": "絵巻物と日本史の年表",
-    "metaDesc": "平安〜室町の歴史のできごとと、そこで生まれた絵巻物を時系列で対比。絵巻物と日本史の関係を一覧で把握できる年表ページ。",
-    "breadcrumb": "絵巻物と日本史の年表",
-    "sectionTitle": "絵巻物と日本史の年表",
-    "lead": "絵巻物は日本史のただなかで生まれました。年号や天皇、政治の動きと並べて、いつ・なぜ描かれたのかを見比べることができます。",
+    "pagetitle": "絵巻と世界の物語年表",
+    "metaDesc": "平安から明治まで、日本で生まれた絵巻物と同時代の世界の出来事を並べてたどる年表。古代・中世・近世・近代の4区分で、絵巻が生まれた時代の物語を一覧できます。",
+    "breadcrumb": "絵巻と世界の物語年表",
+    "sectionTitle": "絵巻と世界の物語年表",
+    "lead": "絵巻物は日本史のただなかで生まれました。同時代の世界で起きた出来事と重ね合わせながら、いつ・なぜ描かれたのかをたどります。",
     "eraJump": "時代からさがす",
     "comingSoon": "準備中",
     "nextEra": "次の時代（{{era}}）へ",
+    "worldEventLabel": "同時代の世界",
+    "periodGroups": {
+      "ancient": "古代",
+      "medieval": "中世",
+      "earlyModern": "近世",
+      "modern": "近代"
+    },
+    "regionTags": {
+      "japan": "日本",
+      "east-asia": "東アジア",
+      "egypt": "エジプト",
+      "africa": "アフリカ",
+      "greece": "ギリシャ",
+      "europe": "ヨーロッパ",
+      "china": "中国",
+      "mesoamerica": "メソアメリカ",
+      "americas": "アメリカ大陸",
+      "italy": "イタリア"
+    },
+    "viewEraTimeline": "この時代の年表を見る",
     "viewToggle": {
       "label": "年表の表示切替",
       "simple": "さくっと見る",
@@ -1115,6 +1135,14 @@
       "short": "KO",
       "ariaLabel": "한국어"
     }
+  },
+  "devlog": {
+    "pagetitle": "更新記録",
+    "metaDesc": "emakimono.com の更新記録。新機能・改善・データ追加の履歴を時系列でまとめています。",
+    "breadcrumb": "更新記録",
+    "lead": "絵巻ビューアーや年表、解説コンテンツの改善履歴です。",
+    "empty": "更新記録はまだありません。",
+    "viewPage": "ページを見る →"
   },
   "rank": {
     "badge": "{{rank}}位"

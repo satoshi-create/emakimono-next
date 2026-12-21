@@ -9,8 +9,27 @@ import KusouzuHubLink from "@/components/emaki/kusouzu/KusouzuHubLink";
 import { connectGenjiChapters } from "@/utils/emakiChapterText";
 import { resolveCommentaryShareTitle } from "@/components/emaki/commentary/sceneCommentaryBarShareTitle";
 import styles from "@/styles/SceneCommentaryBar.module.css";
-import { faList, faXmark } from "@fortawesome/free-solid-svg-icons";
+import {
+  faClockRotateLeft,
+  faList,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+
+const EmakiEraTimeline = dynamic(
+  () => import("@/components/chronology/EmakiEraTimeline"),
+  { ssr: false }
+);
+
+// 年表データの eraen は aduchimomoyama。絵巻データ側の別名を正規化する
+const TIMELINE_ERA_ALIAS = {
+  "azuchi-momoyama-edo": "aduchimomoyama",
+  "azuchi-momoyama": "aduchimomoyama",
+};
+const normalizeTimelineEraen = (eraen) =>
+  TIMELINE_ERA_ALIAS[eraen] || eraen;
 
 export function SceneCommentaryBarHeaderView({
   shell,
@@ -159,6 +178,36 @@ export function SceneCommentaryBarHeaderView({
               byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
                 ? String(byobu.activeByobuSpot.id)
                 : undefined
+            }
+          />
+        ) : null}
+        {emaki.eraen ? (
+          <EmakiEraTimeline
+            eraen={normalizeTimelineEraen(emaki.eraen)}
+            t={t}
+            trigger={(open) =>
+              open ? (
+                <button
+                  type="button"
+                  className={styles.floatCloseBtn}
+                  onClick={open}
+                  aria-haspopup="dialog"
+                  aria-label={t("timeline.viewEraTimeline")}
+                  title={t("timeline.viewEraTimeline")}
+                >
+                  <FontAwesomeIcon icon={faClockRotateLeft} />
+                </button>
+              ) : (
+                <Link href="/timeline">
+                  <a
+                    className={styles.floatCloseBtn}
+                    aria-label={t("timeline.viewEraTimeline")}
+                    title={t("timeline.viewEraTimeline")}
+                  >
+                    <FontAwesomeIcon icon={faClockRotateLeft} />
+                  </a>
+                </Link>
+              )
             }
           />
         ) : null}
