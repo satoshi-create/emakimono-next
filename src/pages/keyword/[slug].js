@@ -11,11 +11,11 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-function resolveKeywordDisplayName({ locale, name, nameen, name_zh, name_fr }) {
-  return getLocalizedField({ name, nameen, name_zh, name_fr }, "name", locale) || nameen || name || "";
+function resolveKeywordDisplayName({ locale, name, nameen, name_zh, name_fr, name_es, name_ko }) {
+  return getLocalizedField({ name, nameen, name_zh, name_fr, name_es, name_ko }, "name", locale) || nameen || name || "";
 }
 
-const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
+const Emaki = ({ name, posts, nameen, name_zh, name_fr, name_es, name_ko, slug }) => {
   const { locale } = useRouter();
   const { t } = useTranslation("common");
   const keywordName = resolveKeywordDisplayName({
@@ -24,6 +24,8 @@ const Emaki = ({ name, posts, nameen, name_zh, name_fr, slug }) => {
     nameen,
     name_zh,
     name_fr,
+    name_es,
+    name_ko,
   });
   const count = posts?.length ?? 0;
   const sampleItems = (posts ?? []).slice(0, 4);
@@ -131,6 +133,8 @@ export const getStaticProps = async (context) => {
       nameen: keyword.id ?? null,
       name_zh: keyword.name_zh ?? null,
       name_fr: keyword.name_fr ?? null,
+      name_es: keyword.name_es ?? null,
+      name_ko: keyword.name_ko ?? null,
       posts: removeNestedArrayObj,
       slug: keywordslug,
     },

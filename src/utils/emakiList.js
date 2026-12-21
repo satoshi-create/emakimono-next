@@ -13,11 +13,13 @@ import personProfiles from "@/data/persons/profiles";
 const convert = (arr) => {
   const res = {};
   arr.forEach((obj) => {
-    const key = `${obj.name}`;
+    const key = `${obj.slug || obj.name}`;
     if (!res[key]) {
       res[key] = { ...obj, total: 0 };
-    } else if (obj.name_zh && !res[key].name_zh) {
-      res[key].name_zh = obj.name_zh;
+    } else {
+      for (const f of ["name_zh", "name_fr", "name_es", "name_ko"]) {
+        if (obj[f] && !res[key][f]) res[key][f] = obj[f];
+      }
     }
     res[key].total += 1;
   });
