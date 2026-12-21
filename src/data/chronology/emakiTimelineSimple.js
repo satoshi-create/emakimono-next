@@ -164,6 +164,28 @@ const ja = [
     ],
   },
   {
+    era: "14世紀",
+    eraen: "14th-century",
+    period: "1300〜1399",
+    periodGroup: "medieval",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "イタリアの都市国家が栄え、ジョットの没後（1337年）にシエナやフィレンツェで絵画が革新され、黒死病（1347〜1351年）がヨーロッパを襲った時代。",
+    catch: "政体の善し悪しを寓意と都市景観で描く、世俗的な政治フレスコが生まれた時代",
+    keywords: ["シエナ", "都市国家", "黒死病"],
+    entries: [
+      {
+        year: 1338,
+        event: "善政と悪政の寓意および効果",
+        story:
+          "アンブロジオ・ロレンツェッティがシエナ市庁舎の九人評議会の間に、善政の繁栄と悪政の荒廃を対比するフレスコを描きます。宗教画が主流の時代に、政治と都市の理想を掲げた世俗画の傑作です。",
+        emaki: [
+          { name: "善政と悪政の寓意および効果", titleen: "allegory_of_good_and_bad_government" },
+        ],
+      },
+    ],
+  },
+  {
     era: "室町",
     eraen: "muromachi",
     period: "1336〜1572",
@@ -504,6 +526,28 @@ const en = [
     ],
   },
   {
+    era: "14th Century",
+    eraen: "14th-century",
+    period: "1300–1399",
+    periodGroup: "medieval",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Italian city-states flourished, painting was transformed in Siena and Florence after Giotto's death (1337), and the Black Death swept Europe (1347–1351).",
+    catch: "Civic frescoes of good and bad government, blending allegory and cityscape, emerged in an age of urban politics.",
+    keywords: ["Siena", "City-states", "Black Death"],
+    entries: [
+      {
+        year: 1338,
+        event: "The Allegory of Good and Bad Government",
+        story:
+          "Ambrogio Lorenzetti painted frescoes in the Sala dei Nove of Siena's Palazzo Pubblico, contrasting the prosperity of good government with the ruin of bad government. In an age dominated by religious art, it was a rare secular masterpiece on civic ideals.",
+        emaki: [
+          { name: "The Allegory of Good and Bad Government", titleen: "allegory_of_good_and_bad_government" },
+        ],
+      },
+    ],
+  },
+  {
     era: "Muromachi",
     eraen: "muromachi",
     period: "1336–1572",
@@ -835,6 +879,28 @@ const zhHans = [
     ],
   },
   {
+    era: "14世纪",
+    eraen: "14th-century",
+    period: "1300–1399",
+    periodGroup: "medieval",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "意大利城邦繁荣，乔托去世（1337年）后锡耶纳与佛罗伦萨的绘画继续革新，黑死病（1347–1351年）席卷欧洲。",
+    catch: "以寓意与城市景观描绘政体善恶的政治性湿壁画诞生的时代。",
+    keywords: ["锡耶纳", "城邦", "黑死病"],
+    entries: [
+      {
+        year: 1338,
+        event: "善政与恶政的寓意及其效果",
+        story:
+          "安布罗焦·洛伦采蒂在锡耶纳市政厅九人议事厅绘制湿壁画，将善政带来的繁荣与恶政造成的荒废相对照。在宗教画占主导的时代，这是一件歌颂城市政治理想的罕见世俗杰作。",
+        emaki: [
+          { name: "善政与恶政的寓意及其效果", titleen: "allegory_of_good_and_bad_government" },
+        ],
+      },
+    ],
+  },
+  {
     era: "室町",
     eraen: "muromachi",
     period: "1336–1572",
@@ -1138,6 +1204,29 @@ const fr = [
     catch: "Une broderie narrative fixe sur toile les batailles et la royauté.",
     keywords: ["Tapisserie de Bayeux", "Croisades", "Monastères"],
     entries: [],
+  },
+  {
+    era: "XIVe siècle",
+    eraen: "14th-century",
+    period: "1300–1399",
+    periodGroup: "medieval",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Les cités-États italiennes s’épanouissent, la peinture se renouvelle à Sienne et Florence après la mort de Giotto (1337), et la peste noire ravage l’Europe (1347–1351).",
+    catch:
+      "Des fresques civiques sur le bon et le mauvais gouvernement, mêlant allégorie et paysage urbain, voient le jour.",
+    keywords: ["Sienne", "Cités-États", "Peste noire"],
+    entries: [
+      {
+        year: 1338,
+        event: "Allégorie et Effets du Bon et du Mauvais Gouvernement",
+        story:
+          "Ambrogio Lorenzetti peint dans la Sala dei Nove du Palazzo Pubblico de Sienne des fresques opposant la prospérité du bon gouvernement à la ruine du mauvais. En un temps dominé par l’art religieux, c’est un chef-d’œuvre profane rare consacré aux idéaux civiques.",
+        emaki: [
+          { name: "Allégorie et Effets du Bon et du Mauvais Gouvernement", titleen: "allegory_of_good_and_bad_government" },
+        ],
+      },
+    ],
   },
   {
     era: "Muromachi",
@@ -1472,6 +1561,29 @@ const es = [
         emaki: [
           { name: "Eshi no Sōshi", titleen: "eshi-no-soshi_tohaku" },
           { name: "Naomoto Mōshibumi Ekotoba", titleen: "naomoto_moushibumi_ekotoba" },
+        ],
+      },
+    ],
+  },
+  {
+    era: "Siglo XIV",
+    eraen: "14th-century",
+    period: "1300–1399",
+    periodGroup: "medieval",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Las ciudades-estado italianas prosperaron, la pintura se renovó en Siena y Florencia tras la muerte de Giotto (1337) y la peste negra asoló Europa (1347–1351).",
+    catch:
+      "Surgieron frescos civiles sobre el buen y el mal gobierno que combinaban alegoría y paisaje urbano.",
+    keywords: ["Siena", "Ciudades-estado", "Peste negra"],
+    entries: [
+      {
+        year: 1338,
+        event: "Alegoría y efectos del buen y del mal gobierno",
+        story:
+          "Ambrogio Lorenzetti pintó en la Sala dei Nove del Palazzo Pubblico de Siena unos frescos que contraponen la prosperidad del buen gobierno con la ruina del mal gobierno. En una época dominada por el arte religioso, es una rara obra maestra profana sobre los ideales cívicos.",
+        emaki: [
+          { name: "Alegoría y efectos del buen y del mal gobierno", titleen: "allegory_of_good_and_bad_government" },
         ],
       },
     ],
@@ -1850,6 +1962,29 @@ const ko = [
           {
             "name": "나오모토 신문 에코토바",
             "titleen": "naomoto_moushibumi_ekotoba"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "14세기",
+    "eraen": "14th-century",
+    "period": "1300~1399",
+    "periodGroup": "medieval",
+    "regionTags": ["italy", "europe"],
+    "worldEvent": "이탈리아 도시국가들이 번성하고, 조토 사후(1337년) 시에나와 피렌체에서 회화가 새로워졌으며, 흑사병(1347~1351년)이 유럽을 휩쓸었다.",
+    "catch": "우의와 도시 경관으로 선정과 악정을 그린 세속적 정치 프레스코가 등장한 시대.",
+    "keywords": ["시에나", "도시국가", "흑사병"],
+    "entries": [
+      {
+        "year": 1338,
+        "event": "선정과 악정의 우의와 효과",
+        "story": "암브로조 로렌체티가 시에나 시청사 9인 평의회의 방에 선정의 번영과 악정의 황폐를 대비한 프레스코를 그렸습니다. 종교화가 주류였던 시대에 도시의 정치적 이상을 담은 드문 세속 걸작입니다.",
+        "emaki": [
+          {
+            "name": "선정과 악정의 우의와 효과",
+            "titleen": "allegory_of_good_and_bad_government"
           }
         ]
       }

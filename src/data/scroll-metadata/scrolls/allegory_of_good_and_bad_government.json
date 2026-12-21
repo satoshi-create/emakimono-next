@@ -1,0 +1,198 @@
+{
+  "id": 116,
+  "title": "善政と悪政の寓意および効果",
+  "titleen": "allegory_of_good_and_bad_government",
+  "author": "アンブロジオ・ロレンツェッティ",
+  "authoren": "ambrogio-lorenzetti",
+  "edition": "シエナ市庁舎（パラッツォ・プッブリコ）九人評議会の間",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/allegory_of_good_and_bad_government_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "14世紀（1338–1339年）",
+  "eraen": "14th-century",
+  "desc": "1338年から1339年にかけてアンブロジオ・ロレンツェッティがシエナ市庁舎（パラッツォ・プッブリコ）の「九人評議会の間」に描いた連作フレスコ画。\n当時の西洋絵画としては極めて珍しい「世俗的・政治的」な主題であり、評議会のメンバーが政策を決定する際、自らの決断が街の繁栄と破滅のどちらをもたらすかを戒めるために制作された。\n本絵巻では、実際のコの字型の壁面（西壁・北壁・東壁）を水平に展開し、中央の『善政の寓意』を起点に、左へ「悪政がもたらす荒廃」、右へ「善政がもたらす繁栄」の対比を一望できる構成となっている。\n",
+  "descen": "A series of fresco panels painted by Ambrogio Lorenzetti between 1338 and 1339 in the Sala dei Nove (Salon of the Nine) of the Palazzo Pubblico in Siena.\nRare for its time, the subject matter is civic rather than religious, designed to remind the nine magistrates of how much was at stake in their decisions.\nUnfolding the three painted walls horizontally, this scroll places the Allegory of Good Government at the center, contrasting the devastation of Bad Government on the left with the peace and prosperity of Good Government on the right.\n",
+  "readMore": false,
+  "type": "フレスコ画",
+  "typeen": "fresco",
+  "keyword": [
+    {
+      "name": "シエナ派",
+      "id": "sienese-school",
+      "slug": "sienese-school",
+      "nameen": "Sienese School",
+      "name_zh": "锡耶纳画派",
+      "name_fr": "École siennoise",
+      "name_es": "Escuela sienesa",
+      "name_ko": "시에나 화파"
+    },
+    {
+      "name": "フレスコ画",
+      "id": "fresco",
+      "slug": "fresco",
+      "nameen": "Fresco",
+      "name_zh": "湿壁画",
+      "name_fr": "Fresque",
+      "name_es": "Fresco",
+      "name_ko": "프레스코화"
+    },
+    {
+      "name": "寓意画",
+      "id": "allegory",
+      "slug": "allegory",
+      "nameen": "Allegory",
+      "name_zh": "寓意画",
+      "name_fr": "Allégorie",
+      "name_es": "Alegoría",
+      "name_ko": "우의화"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://en.wikipedia.org/wiki/The_Allegory_of_Good_and_Bad_Government",
+  "sourceImage": "善政と悪政の寓意および効果（シエナ市庁舎）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Reference",
+      "url": "https://en.wikipedia.org/wiki/The_Allegory_of_Good_and_Bad_Government",
+      "title": "The Allegory of Good and Bad Government - Wikipedia"
+    },
+    {
+      "type": "Reference",
+      "url": "https://de.wikipedia.org/wiki/Ambrogio_Lorenzetti",
+      "title": "Ambrogio Lorenzetti - Wikipedia"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_01__01.webp",
+      "name": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 1606
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_02__01.webp",
+      "name": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 3718
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_03__01.webp",
+      "name": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 2542
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_04__01.webp",
+      "name": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_04__01",
+      "srcHeight": 1080,
+      "srcWidth": 2407
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_05__01.webp",
+      "name": "allegory-of-good-and-bad-government__allegory-of-good-and-bad-government_1_05__01",
+      "srcHeight": 1080,
+      "srcWidth": 2365
+    }
+  ],
+  "title_en": "The Allegory of Good and Bad Government",
+  "readingDirection": "ltr",
+  "title_zh": "善政与恶政的寓意及其效果",
+  "desc_zh": "由安布罗焦·洛伦采蒂于1338年至1339年间为锡耶纳市政厅“九人议事厅”创作的湿壁画系列。\n与当时绝大多数宗教绘画不同，本作罕见地以“世俗政治”为主题，旨在警示议事会成员：他们的决策直接关系到城市的繁荣与毁灭。\n本绘卷将原本三面墙的壁画水平展开，以中央的《善政的寓意》为起点，左侧展现“恶政带来的荒废”，右侧展现“善政带来的繁荣”，形成鲜明对比。\n",
+  "author_zh": "安布罗焦·洛伦采蒂",
+  "era_zh": "14世纪（1338–1339年）",
+  "type_zh": "湿壁画",
+  "sourceImage_zh": "善政与恶政的寓意及其效果（锡耶纳市政厅）",
+  "sourceAuthor_zh": "安布罗焦·洛伦采蒂 / Wikimedia Commons",
+  "title_fr": "Allégorie et Effets du Bon et du Mauvais Gouvernement",
+  "desc_fr": "Série de fresques peintes par Ambrogio Lorenzetti entre 1338 et 1339 dans la Sala dei Nove (Salle des Neuf) du Palazzo Pubblico de Sienne.\nFait rare pour l'époque, le sujet est civique plutôt que religieux, conçu pour rappeler aux neuf magistrats les conséquences de leurs décisions.\nEn déployant horizontalement les trois murs peints, ce rouleau place l'Allégorie du Bon Gouvernement au centre, opposant les ravages du Mauvais Gouvernement à gauche à la paix et à la prospérité du Bon Gouvernement à droite.\n",
+  "author_fr": "Ambrogio Lorenzetti",
+  "era_fr": "XIVe siècle (1338–1339)",
+  "type_fr": "Fresque",
+  "sourceImage_fr": "Allégorie et Effets du Bon et du Mauvais Gouvernement (Palazzo Pubblico, Sienne)",
+  "sourceAuthor_fr": "Ambrogio Lorenzetti / Wikimedia Commons",
+  "title_ko": "선정과 악정의 우의와 효과",
+  "desc_ko": "1338년부터 1339년 사이에 암브로조 로렌체티가 시에나 시청사(팔라초 푸블리코) '9인 평의회의 방'에 그린 프레스코 연작.\n당시 대부분의 종교화와 달리 매우 드문 '세속적·정치적' 주제로, 평의회 의원들에게 자신들의 결정이 도시의 번영과 파멸을 좌우함을 일깨우기 위해 제작되었다.\n실제 세 벽면의 구성을 수평으로 펼쳐 중앙의 〈선정의 우의〉를 기점으로 왼쪽에는 '악정이 가져온 황폐함', 오른쪽에는 '선정이 가져온 번영'의 대비를 한눈에 볼 수 있게 구성했다.\n",
+  "author_ko": "암브로조 로렌체티",
+  "era_ko": "14세기 (1338–1339년)",
+  "type_ko": "프레스코화",
+  "sourceImage_ko": "선정과 악정의 우의와 효과 (시에나 시청사)",
+  "sourceAuthor_ko": "암브로조 로렌체티 / Wikimedia Commons",
+  "sourceAuthor": "アンブロジオ・ロレンツェッティ / Wikimedia Commons",
+  "sourceCollection": "Palazzo Pubblico, Siena",
+  "sourceLicense": "Public Domain",
+  "title_es": "Alegoría y efectos del buen y del mal gobierno",
+  "author_es": "Ambrogio Lorenzetti",
+  "era_es": "Siglo XIV (1338–1339)",
+  "type_es": "Fresco",
+  "desc_es": "Serie de frescos pintados por Ambrogio Lorenzetti entre 1338 y 1339 en la Sala dei Nove (Salón de los Nueve) del Palazzo Pubblico de Siena.\nAlgo excepcional para la época, el tema es cívico y no religioso, concebido para recordar a los nueve magistrados lo mucho que estaba en juego en sus decisiones.\nDesplegando horizontalmente los tres muros pintados, este rollo sitúa la Alegoría del Buen Gobierno en el centro, contrastando la devastación del Mal Gobierno a la izquierda con la paz y prosperidad del Buen Gobierno a la derecha.\n",
+  "sourceImage_es": "Alegoría y efectos del buen y del mal gobierno (Palazzo Pubblico, Siena)",
+  "sourceAuthor_es": "Ambrogio Lorenzetti / Wikimedia Commons",
+  "publishedAt": "2026-12-21"
+}

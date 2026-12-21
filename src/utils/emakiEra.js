@@ -22,6 +22,7 @@ export const eraNameEn = (eraen) => {
     edo: "Edo",
     meiji: "Meiji",
     medieval: "Medieval",
+    "14th-century": "14th Century",
     "northern-song": "Northern Song",
     "ancient-egypt": "Ancient Egypt (19th Dynasty)",
     mesoamerica: "Postclassic Mesoamerica (16th c.)",
