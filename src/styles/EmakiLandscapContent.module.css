@@ -136,7 +136,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   transform: none;
-  cursor: default;
+  cursor: pointer;
   z-index: 10;
 }
 

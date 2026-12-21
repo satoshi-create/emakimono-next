@@ -23,9 +23,9 @@ export default function useEmakiViewportState({
   handleRailTouchStart,
   handleRailTouchEnd,
 }) {
-  const [isMdLandscape, setIsMdLandscape] = useState(false);
+  const [, setIsMdLandscape] = useState(false);
   const [isMobileLandscape, setIsMobileLandscape] = useState(false);
-  const commentaryFloating = Boolean(toggleFullscreen) || isMdLandscape;
+  const commentaryFloating = Boolean(toggleFullscreen);
 
   useLayoutEffect(() => {
     if (typeof window === "undefined") return undefined;
