@@ -11,9 +11,37 @@
  */
 const ja = [
   {
+    era: "古代エジプト",
+    eraen: "ancient-egypt",
+    period: "前1279〜前1213頃",
+    periodGroup: "ancient",
+    regionTags: ["egypt", "africa"],
+    worldEvent:
+      "ラメセス2世の治世から新王国時代末期まで、ナイルのほとりで王権と来世観が栄えた時代。",
+    catch: "パピルスに死者の書が描かれ、古代の来世観が絵と文字で綴られた時代",
+    keywords: ["新王国", "死者の書", "パピルス"],
+    entries: [],
+  },
+  {
+    era: "古代ギリシャ",
+    eraen: "classical-greece",
+    period: "前5〜前4世紀",
+    periodGroup: "ancient",
+    regionTags: ["greece", "europe"],
+    worldEvent:
+      "アテネの民主政とペルシア戦争、ソクラテスやプラトンの哲学が花開いた時代。",
+    catch: "神話と祭礼の物語が、壺や杯の絵画に描き込まれた時代",
+    keywords: ["古典期", "神話画", "赤絵式"],
+    entries: [],
+  },
+  {
     era: "平安",
     eraen: "heiann",
     period: "794〜1191",
+    periodGroup: "ancient",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "唐の滅亡（907年）から第1回十字軍（1096年）まで、東アジアとヨーロッパが大きく動いた時代。",
     catch: "貴族の文化が花開き、絵巻物が生まれた時代",
     keywords: ["国風文化", "末法思想", "院政"],
     entries: [
@@ -62,9 +90,37 @@ const ja = [
     ],
   },
   {
+    era: "北宋",
+    eraen: "northern-song",
+    period: "960〜1127",
+    periodGroup: "medieval",
+    regionTags: ["china", "east-asia"],
+    worldEvent:
+      "開封を都に科挙官僚制と都市文化が栄え、画家や職人の技が宮廷に集った時代。",
+    catch: "都市の繁華と山水の広がりが、細密な長巻に描かれた時代",
+    keywords: ["開封", "山水画", "界画"],
+    entries: [],
+  },
+  {
+    era: "ヨーロッパ中世",
+    eraen: "medieval",
+    period: "1000〜1200頃",
+    periodGroup: "medieval",
+    regionTags: ["europe"],
+    worldEvent:
+      "ノルマン・コンクエスト（1066年）と十字軍の時代、修道院が学芸を支えた。",
+    catch: "刺繍の物語絵巻が、戦いと王権の記憶を布に紡いだ時代",
+    keywords: ["バイユー・タペストリー", "十字軍", "修道院"],
+    entries: [],
+  },
+  {
     era: "鎌倉",
     eraen: "kamakura",
     period: "1192〜1335",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "チンギス・ハンがモンゴル帝国を築き（1206年）、マルコ・ポーロが東方を旅した時代。",
     catch: "武士の世が始まり、仏教が民衆に広がった時代",
     keywords: ["鎌倉幕府", "武家文化", "民衆仏教"],
     entries: [
@@ -111,6 +167,10 @@ const ja = [
     era: "室町",
     eraen: "muromachi",
     period: "1336〜1572",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "ルネサンスが花開き（14〜16世紀）、コロンブスがアメリカに到達（1492年）、宗教改革が始まった時代。",
     catch: "禅や水墨画が栄え、戦乱の記憶も絵巻に残った時代",
     keywords: ["南北朝", "禅宗", "水墨画"],
     entries: [
@@ -145,9 +205,37 @@ const ja = [
     ],
   },
   {
+    era: "ルネサンス",
+    eraen: "renaissance",
+    period: "14〜16世紀",
+    periodGroup: "earlyModern",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "イタリアを中心に古典復興と遠近法が花開き、芸術家が宮廷に招かれた時代。",
+    catch: "古典の物語と人間の身体が、遠近法の空間に華開いた時代",
+    keywords: ["フィレンツェ", "遠近法", "古典復興"],
+    entries: [],
+  },
+  {
+    era: "先コロンブス期メソアメリカ",
+    eraen: "mesoamerica",
+    period: "16世紀",
+    periodGroup: "earlyModern",
+    regionTags: ["mesoamerica", "americas"],
+    worldEvent:
+      "アステカとマヤの都が栄え、スペインの到来で世界が激変した時代。",
+    catch: "暦と神々の物語が、蛇腹折りの絵文書に描かれた時代",
+    keywords: ["アステカ", "絵文書", "神殿"],
+    entries: [],
+  },
+  {
     era: "安土・桃山",
     eraen: "aduchimomoyama",
     period: "1573〜1602",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "シェイクスピアが活躍し、東インド会社が設立された（1600年）、大航海時代の只中。",
     catch: "桃山文化の華やかさが、書と絵が融合した工芸的な絵巻を生んだ時代",
     keywords: ["桃山文化", "茶の湯", "琳派"],
     entries: [
@@ -164,6 +252,10 @@ const ja = [
     era: "江戸",
     eraen: "edo",
     period: "1603〜1867",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "ルイ14世の治世から産業革命、アメリカ独立（1776年）とフランス革命（1789年）を経た時代。",
     catch: "町人の文化が花開き、記録や信仰が絵巻に描かれた時代",
     keywords: ["町人文化", "浮世絵", "九相図の再生"],
     entries: [
@@ -213,6 +305,10 @@ const ja = [
     era: "明治",
     eraen: "meiji",
     period: "1868〜1912",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "万国博覧会の時代、電灯と蒸気機関車が世界を結び、第一次世界大戦前夜へ向かった時代。",
     catch: "西洋の影響を受けながらも、伝統の絵巻が描き継がれた時代",
     keywords: ["文明開化", "浮世絵の流れ", "近代日本画"],
     entries: [
@@ -239,13 +335,53 @@ const ja = [
       },
     ],
   },
+  {
+    era: "昭和",
+    eraen: "showa",
+    period: "1926〜1989",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "戦災と復興を経て高度経済成長へと向かう、世界が激動した時代。",
+    catch: "鳥瞰図が都市の姿を記録し、絵巻の伝統が近代に続いた時代",
+    keywords: ["鳥瞰図", "復興", "近代"],
+    entries: [],
+  },
 ];
 
 const en = [
   {
+    era: "Ancient Egypt",
+    eraen: "ancient-egypt",
+    period: "c. 1279–1213 BCE",
+    periodGroup: "ancient",
+    regionTags: ["egypt", "africa"],
+    worldEvent:
+      "From the reign of Ramesses II to the late New Kingdom, royal power and visions of the afterlife flourished along the Nile.",
+    catch: "The Book of the Dead was painted on papyrus, recording ancient beliefs about the afterlife in word and image.",
+    keywords: ["New Kingdom", "Book of the Dead", "Papyrus"],
+    entries: [],
+  },
+  {
+    era: "Classical Greece",
+    eraen: "classical-greece",
+    period: "5th–4th c. BCE",
+    periodGroup: "ancient",
+    regionTags: ["greece", "europe"],
+    worldEvent:
+      "Athenian democracy, the Persian Wars, and the philosophy of Socrates and Plato flourished.",
+    catch: "Myths and festival stories were painted onto vessels and cups.",
+    keywords: ["Classical period", "Myth painting", "Red-figure"],
+    entries: [],
+  },
+  {
     era: "Heian",
     eraen: "heiann",
     period: "794–1191",
+    periodGroup: "ancient",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "From the fall of Tang China (907) to the First Crusade (1096), East Asia and Europe were both transformed.",
     catch: "The age when aristocratic culture blossomed and emaki were born",
     keywords: ["National culture", "Mappō", "Insei (cloistered rule)"],
     entries: [
@@ -294,9 +430,37 @@ const en = [
     ],
   },
   {
+    era: "Northern Song",
+    eraen: "northern-song",
+    period: "960–1127",
+    periodGroup: "medieval",
+    regionTags: ["china", "east-asia"],
+    worldEvent:
+      "With Kaifeng as its capital, a meritocratic bureaucracy and urban culture flourished and painters gathered at court.",
+    catch: "Urban bustle and panoramic landscapes were painted in finely detailed handscrolls.",
+    keywords: ["Kaifeng", "Landscape painting", "Architectural painting"],
+    entries: [],
+  },
+  {
+    era: "Medieval Europe",
+    eraen: "medieval",
+    period: "c. 1000–1200",
+    periodGroup: "medieval",
+    regionTags: ["europe"],
+    worldEvent:
+      "The Norman Conquest (1066) and the Crusades, while monasteries sustained learning and the arts.",
+    catch: "Narrative embroidery recorded battles and royal power on cloth.",
+    keywords: ["Bayeux Tapestry", "Crusades", "Monasteries"],
+    entries: [],
+  },
+  {
     era: "Kamakura",
     eraen: "kamakura",
     period: "1192–1335",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Genghis Khan founded the Mongol Empire (1206) and Marco Polo travelled to the East.",
     catch: "The rise of the warrior class and the spread of Buddhism to the people",
     keywords: ["Kamakura shogunate", "Warrior culture", "Popular Buddhism"],
     entries: [
@@ -343,6 +507,10 @@ const en = [
     era: "Muromachi",
     eraen: "muromachi",
     period: "1336–1572",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "The Renaissance flourished (14th–16th c.), Columbus reached the Americas (1492), and the Reformation began.",
     catch: "Zen culture flourished while memories of war remained on scrolls",
     keywords: ["Northern & Southern courts", "Zen Buddhism", "Ink painting"],
     entries: [
@@ -377,9 +545,37 @@ const en = [
     ],
   },
   {
+    era: "Renaissance",
+    eraen: "renaissance",
+    period: "14th–16th c.",
+    periodGroup: "earlyModern",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Centered on Italy, the revival of antiquity and linear perspective flourished, and artists were invited to courts.",
+    catch: "Classical stories and the human body bloomed in perspectival space.",
+    keywords: ["Florence", "Perspective", "Classical revival"],
+    entries: [],
+  },
+  {
+    era: "Pre-Columbian Mesoamerica",
+    eraen: "mesoamerica",
+    period: "16th century",
+    periodGroup: "earlyModern",
+    regionTags: ["mesoamerica", "americas"],
+    worldEvent:
+      "Aztec and Maya cities flourished before the Spanish arrival transformed the world.",
+    catch: "Calendars and stories of the gods were painted in screenfold codices.",
+    keywords: ["Aztec", "Codex", "Temple"],
+    entries: [],
+  },
+  {
     era: "Azuchi–Momoyama",
     eraen: "aduchimomoyama",
     period: "1573–1602",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Shakespeare was writing and the East India Company was founded (1600), in the midst of the Age of Discovery.",
     catch: "The splendor of Momoyama culture gave rise to craft-like scrolls blending calligraphy and painting",
     keywords: ["Momoyama culture", "Tea ceremony", "Rinpa"],
     entries: [
@@ -396,6 +592,10 @@ const en = [
     era: "Edo",
     eraen: "edo",
     period: "1603–1867",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "From Louis XIV's reign through the Industrial Revolution, the American Revolution (1776) and the French Revolution (1789).",
     catch: "Town culture flourished, and records and faith were painted onto scrolls",
     keywords: ["Town culture", "Ukiyo-e", "Kusōzu revival"],
     entries: [
@@ -436,6 +636,10 @@ const en = [
     era: "Meiji",
     eraen: "meiji",
     period: "1868–1912",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "The age of world's fairs, electric light and steam railways, moving toward the eve of the First World War.",
     catch: "While absorbing Western influence, the tradition of emaki was carried on",
     keywords: ["Civilization & Enlightenment", "Ukiyo-e legacy", "Modern painting"],
     entries: [
@@ -462,13 +666,53 @@ const en = [
       },
     ],
   },
+  {
+    era: "Shōwa",
+    eraen: "showa",
+    period: "1926–1989",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "An age of upheaval, from war and reconstruction to rapid economic growth.",
+    catch: "Bird's-eye views recorded the city while the emaki tradition carried into modern times.",
+    keywords: ["Bird's-eye view", "Reconstruction", "Modern era"],
+    entries: [],
+  },
 ];
 
 const zhHans = [
   {
+    era: "古埃及",
+    eraen: "ancient-egypt",
+    period: "约公元前1279–前1213",
+    periodGroup: "ancient",
+    regionTags: ["egypt", "africa"],
+    worldEvent:
+      "从拉美西斯二世统治到新王国末期，王权与来世观沿尼罗河两岸繁盛。",
+    catch: "《死者之书》被绘于纸草之上，以图文记录古埃及的来世信仰。",
+    keywords: ["新王国", "死者之书", "纸草"],
+    entries: [],
+  },
+  {
+    era: "古希腊",
+    eraen: "classical-greece",
+    period: "公元前5–前4世纪",
+    periodGroup: "ancient",
+    regionTags: ["greece", "europe"],
+    worldEvent:
+      "雅典民主、波希战争以及苏格拉底与柏拉图的哲学竞相绽放。",
+    catch: "神话与祭典故事被描绘在陶壶与酒杯之上。",
+    keywords: ["古典时期", "神话绘画", "红绘式"],
+    entries: [],
+  },
+  {
     era: "平安",
     eraen: "heiann",
     period: "794–1191",
+    periodGroup: "ancient",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "从唐朝灭亡（907年）到第一次十字军东征（1096年），东亚与欧洲都经历了巨大变动。",
     catch: "贵族文化繁盛、绘卷物诞生的时代",
     keywords: ["国风文化", "末法思想", "院政"],
     entries: [
@@ -517,9 +761,37 @@ const zhHans = [
     ],
   },
   {
+    era: "北宋",
+    eraen: "northern-song",
+    period: "960–1127",
+    periodGroup: "medieval",
+    regionTags: ["china", "east-asia"],
+    worldEvent:
+      "以开封为都，科举官僚制与城市文化繁荣，画师汇聚宫廷。",
+    catch: "都市繁华与山水全景被绘入精细的长卷。",
+    keywords: ["开封", "山水画", "界画"],
+    entries: [],
+  },
+  {
+    era: "欧洲中世纪",
+    eraen: "medieval",
+    period: "约1000–1200",
+    periodGroup: "medieval",
+    regionTags: ["europe"],
+    worldEvent:
+      "诺曼征服（1066年）与十字军东征的时代，修道院支撑着学术与艺术。",
+    catch: "叙事性刺绣将战争与王权的记忆织入布面。",
+    keywords: ["贝叶挂毯", "十字军", "修道院"],
+    entries: [],
+  },
+  {
     era: "镰仓",
     eraen: "kamakura",
     period: "1192–1335",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "成吉思汗建立蒙古帝国（1206年），马可·波罗东游的时代。",
     catch: "武士时代开启、佛教向民众普及的时代",
     keywords: ["镰仓幕府", "武家文化", "民众佛教"],
     entries: [
@@ -566,6 +838,10 @@ const zhHans = [
     era: "室町",
     eraen: "muromachi",
     period: "1336–1572",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "文艺复兴（14—16世纪）繁荣，哥伦布到达美洲（1492年），宗教改革兴起。",
     catch: "禅宗与水墨画兴盛、战乱记忆亦留于绘卷的时代",
     keywords: ["南北朝", "禅宗", "水墨画"],
     entries: [
@@ -600,9 +876,37 @@ const zhHans = [
     ],
   },
   {
+    era: "文艺复兴",
+    eraen: "renaissance",
+    period: "14–16世纪",
+    periodGroup: "earlyModern",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "以意大利为中心，古典复兴与透视法兴盛，艺术家受召入宫廷。",
+    catch: "古典故事与人体在透视空间中绽放光彩。",
+    keywords: ["佛罗伦萨", "透视法", "古典复兴"],
+    entries: [],
+  },
+  {
+    era: "前哥伦布时期中美洲",
+    eraen: "mesoamerica",
+    period: "16世纪",
+    periodGroup: "earlyModern",
+    regionTags: ["mesoamerica", "americas"],
+    worldEvent:
+      "阿兹特克与玛雅城邦繁荣之时，西班牙人的到来使世界剧变。",
+    catch: "历法与诸神故事被描绘在折屏式绘文书中。",
+    keywords: ["阿兹特克", "绘文书", "神庙"],
+    entries: [],
+  },
+  {
     era: "安土·桃山",
     eraen: "aduchimomoyama",
     period: "1573–1602",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "莎士比亚创作正盛，东印度公司成立（1600年），大航海时代方兴未艾。",
     catch: "桃山文化的华美催生出书画融合的工艺美绘卷",
     keywords: ["桃山文化", "茶道", "琳派"],
     entries: [
@@ -619,6 +923,10 @@ const zhHans = [
     era: "江户",
     eraen: "edo",
     period: "1603–1867",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "从路易十四统治到工业革命，经历美国独立（1776年）与法国大革命（1789年）的时代。",
     catch: "町人文化百花齐放、生活记录与信仰入画的时代",
     keywords: ["町人文化", "浮世绘", "九相图复兴"],
     entries: [
@@ -659,6 +967,10 @@ const zhHans = [
     era: "明治",
     eraen: "meiji",
     period: "1868–1912",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "万国博览会、电灯与蒸汽机车连接世界的时代，正走向第一次世界大战前夜。",
     catch: "吸收西方影响的同时，传统绘卷依然薪火相传",
     keywords: ["文明开化", "浮世绘脉络", "近代日本画"],
     entries: [
@@ -685,13 +997,53 @@ const zhHans = [
       },
     ],
   },
+  {
+    era: "昭和",
+    eraen: "showa",
+    period: "1926–1989",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent: "经历战乱与复兴走向高速经济增长的激荡时代。",
+    catch: "鸟瞰图记录城市风貌，绘卷传统延续至近代。",
+    keywords: ["鸟瞰图", "复兴", "近代"],
+    entries: [],
+  },
 ];
 
 const fr = [
   {
+    era: "Égypte antique",
+    eraen: "ancient-egypt",
+    period: "v. 1279–1213 av. J.-C.",
+    periodGroup: "ancient",
+    regionTags: ["egypt", "africa"],
+    worldEvent:
+      "Du règne de Ramsès II à la fin du Nouvel Empire, le pouvoir royal et la vision de l’au-delà fleurissent sur les rives du Nil.",
+    catch:
+      "Le Livre des morts est peint sur papyrus, consignant en images et en signes les croyances sur l’au-delà.",
+    keywords: ["Nouvel Empire", "Livre des morts", "Papyrus"],
+    entries: [],
+  },
+  {
+    era: "Grèce antique",
+    eraen: "classical-greece",
+    period: "Ve–IVe s. av. J.-C.",
+    periodGroup: "ancient",
+    regionTags: ["greece", "europe"],
+    worldEvent:
+      "La démocratie athénienne, les guerres médiques et la philosophie de Socrate et Platon s’épanouissent.",
+    catch: "Les mythes et les fêtes sont peints sur les vases et les coupes.",
+    keywords: ["Époque classique", "Peinture mythologique", "Figures rouges"],
+    entries: [],
+  },
+  {
     era: "Heian",
     eraen: "heiann",
     period: "794–1191",
+    periodGroup: "ancient",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "De la chute des Tang (907) à la première croisade (1096), l’Asie orientale et l’Europe connurent de grands bouleversements.",
     catch: "L’époque où la culture aristocratique s’épanouit et où naquirent les emaki",
     keywords: ["Culture nationale (Kokufū)", "Mappō", "Insei (gouvernement retiré)"],
     entries: [
@@ -743,6 +1095,10 @@ const fr = [
     era: "Kamakura",
     eraen: "kamakura",
     period: "1192–1335",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Gengis Khan fonde l’Empire mongol (1206) et Marco Polo voyage vers l’Orient.",
     catch: "L’avènement des guerriers et la diffusion du bouddhisme auprès du peuple",
     keywords: ["Shogunat de Kamakura", "Culture guerrière", "Bouddhisme populaire"],
     entries: [
@@ -759,9 +1115,106 @@ const fr = [
     ],
   },
   {
+    era: "Song du Nord",
+    eraen: "northern-song",
+    period: "960–1127",
+    periodGroup: "medieval",
+    regionTags: ["china", "east-asia"],
+    worldEvent:
+      "Avec Kaifeng pour capitale, une bureaucratie méritocratique et une culture urbaine prospèrent et les peintres affluent à la cour.",
+    catch:
+      "L’effervescence urbaine et les paysages se déploient en longs rouleaux minutieux.",
+    keywords: ["Kaifeng", "Paysage", "Peinture d’architecture"],
+    entries: [],
+  },
+  {
+    era: "Moyen Âge européen",
+    eraen: "medieval",
+    period: "v. 1000–1200",
+    periodGroup: "medieval",
+    regionTags: ["europe"],
+    worldEvent:
+      "La conquête normande (1066) et les croisades, tandis que les monastères soutiennent les arts et le savoir.",
+    catch: "Une broderie narrative fixe sur toile les batailles et la royauté.",
+    keywords: ["Tapisserie de Bayeux", "Croisades", "Monastères"],
+    entries: [],
+  },
+  {
+    era: "Muromachi",
+    eraen: "muromachi",
+    period: "1336–1572",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "La Renaissance fleurit (XIVe–XVIe s.), Colomb atteint l’Amérique (1492) et la Réforme commence.",
+    catch:
+      "La culture zen prospère tandis que la mémoire des guerres demeure sur les rouleaux.",
+    keywords: ["Cours du Nord et du Sud", "Bouddhisme zen", "Peinture à l’encre"],
+    entries: [
+      {
+        year: 1347,
+        event: "Mémoires de bataille",
+        story:
+          "La guerre de Gosannen (1083–87) est racontée à nouveau dans un rouleau de bataille, transmise en temps de guerre.",
+        emaki: [{ name: "Gosannen Kassen Emaki", titleen: "" }],
+      },
+      {
+        year: 1351,
+        event: "La dévotion des guerriers",
+        story:
+          "En des temps troublés, des rouleaux dépeignent la foi des samouraïs envers le bouddhisme.",
+        emaki: [{ name: "Boki Ekotoba", titleen: "" }],
+      },
+      {
+        year: 1450,
+        event: "Les rouleaux poétiques kusōshi",
+        story:
+          "Les poèmes s’ajoutent au kusōzu, donnant naissance aux rouleaux kusōshi qui unissent peinture et littérature.",
+        emaki: [{ name: "Kusōshi Emaki", titleen: "kusoushiemaki" }],
+      },
+      {
+        year: 1485,
+        event: "Attestation des rouleaux Tsukumogami",
+        story:
+          "Le journal de Sanjōnishi Sanetaka (1485) mentionne la vision d’une œuvre en deux rouleaux sur les tsukumogami, montrant leur existence dès la fin de Muromachi.",
+        emaki: [{ name: "Tsukumogami Emaki", titleen: "tsukumogami" }],
+      },
+    ],
+  },
+  {
+    era: "Renaissance",
+    eraen: "renaissance",
+    period: "XIVe–XVIe s.",
+    periodGroup: "earlyModern",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Centrée sur l’Italie, la redécouverte de l’Antiquité et la perspective linéaire s’épanouissent et les artistes sont appelés à la cour.",
+    catch:
+      "Récits antiques et corps humain s’épanouissent dans l’espace perspectif.",
+    keywords: ["Florence", "Perspective", "Renouveau antique"],
+    entries: [],
+  },
+  {
+    era: "Mésoamérique précolombienne",
+    eraen: "mesoamerica",
+    period: "XVIe s.",
+    periodGroup: "earlyModern",
+    regionTags: ["mesoamerica", "americas"],
+    worldEvent:
+      "Les cités aztèques et mayas prospèrent avant que l’arrivée des Espagnols ne bouleverse le monde.",
+    catch:
+      "Calendriers et récits des dieux sont peints dans des codex en accordéon.",
+    keywords: ["Aztèques", "Codex", "Temple"],
+    entries: [],
+  },
+  {
     era: "Azuchi–Momoyama",
     eraen: "aduchimomoyama",
     period: "1573–1602",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Shakespeare écrit et la Compagnie des Indes orientales est fondée (1600), en pleine ère des Grandes Découvertes.",
     catch: "Le faste de Momoyama engendra des rouleaux décoratifs unissant calligraphie et peinture",
     keywords: ["Culture Momoyama", "Cérémonie du thé", "École Rinpa"],
     entries: [
@@ -778,6 +1231,10 @@ const fr = [
     era: "Edo",
     eraen: "edo",
     period: "1603–1867",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Du règne de Louis XIV à la révolution industrielle, en passant par l’indépendance américaine (1776) et la Révolution française (1789).",
     catch: "L’essor de la culture urbaine des marchands, entre chroniques et dévotion",
     keywords: ["Culture citadine", "Ukiyo-e", "Renouveau du kusōzu"],
     entries: [
@@ -818,6 +1275,10 @@ const fr = [
     era: "Meiji",
     eraen: "meiji",
     period: "1868–1912",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "L’ère des expositions universelles, de la lumière électrique et des chemins de fer à vapeur, à la veille de la Première Guerre mondiale.",
     catch: "Malgré l’influence occidentale, la tradition de l’emaki se perpétue",
     keywords: ["Civilisation et Lumières", "Héritage ukiyo-e", "Peinture moderne"],
     entries: [
@@ -844,13 +1305,55 @@ const fr = [
       },
     ],
   },
+  {
+    era: "Shōwa",
+    eraen: "showa",
+    period: "1926–1989",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Une époque de bouleversements, de la guerre et de la reconstruction à la croissance économique.",
+    catch:
+      "Les vues à vol d’oiseau consignent la ville tandis que la tradition de l’emaki se poursuit.",
+    keywords: ["Vue à vol d’oiseau", "Reconstruction", "Époque moderne"],
+    entries: [],
+  },
 ];
 
 const es = [
   {
+    era: "Antiguo Egipto",
+    eraen: "ancient-egypt",
+    period: "c. 1279–1213 a. C.",
+    periodGroup: "ancient",
+    regionTags: ["egypt", "africa"],
+    worldEvent:
+      "Del reinado de Ramsés II al final del Imperio Nuevo, el poder real y la visión del más allá florecieron junto al Nilo.",
+    catch:
+      "El Libro de los Muertos se pintó en papiro, registrando en imagen y palabra las creencias sobre el más allá.",
+    keywords: ["Imperio Nuevo", "Libro de los Muertos", "Papiro"],
+    entries: [],
+  },
+  {
+    era: "Antigua Grecia",
+    eraen: "classical-greece",
+    period: "siglos V–IV a. C.",
+    periodGroup: "ancient",
+    regionTags: ["greece", "europe"],
+    worldEvent:
+      "Florecieron la democracia ateniense, las guerras médicas y la filosofía de Sócrates y Platón.",
+    catch: "Los mitos y las fiestas se pintaron en vasos y copas.",
+    keywords: ["Periodo clásico", "Pintura mitológica", "Figuras rojas"],
+    entries: [],
+  },
+  {
     era: "Heian",
     eraen: "heiann",
     period: "794–1191",
+    periodGroup: "ancient",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Desde la caída de los Tang (907) hasta la Primera Cruzada (1096), Asia Oriental y Europa vivieron grandes cambios.",
     catch: "La época en que floreció la cultura aristocrática y nacieron los emaki",
     keywords: ["Cultura nacional (Kokufū)", "Mappō", "Insei (gobierno enclaustrado)"],
     entries: [
@@ -899,9 +1402,38 @@ const es = [
     ],
   },
   {
+    era: "Song del Norte",
+    eraen: "northern-song",
+    period: "960–1127",
+    periodGroup: "medieval",
+    regionTags: ["china", "east-asia"],
+    worldEvent:
+      "Con Kaifeng como capital prosperaron una burocracia meritocrática y la cultura urbana, y los pintores acudieron a la corte.",
+    catch:
+      "El bullicio urbano y los paisajes se plasmaron en rollos horizontales de fina factura.",
+    keywords: ["Kaifeng", "Paisaje", "Pintura arquitectónica"],
+    entries: [],
+  },
+  {
+    era: "Edad Media europea",
+    eraen: "medieval",
+    period: "c. 1000–1200",
+    periodGroup: "medieval",
+    regionTags: ["europe"],
+    worldEvent:
+      "La conquista normanda (1066) y las cruzadas, mientras los monasterios sostenían el saber y las artes.",
+    catch: "Un bordado narrativo fijó en tela las batallas y la realeza.",
+    keywords: ["Tapiz de Bayeux", "Cruzadas", "Monasterios"],
+    entries: [],
+  },
+  {
     era: "Kamakura",
     eraen: "kamakura",
     period: "1192–1335",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Gengis Kan funda el Imperio mongol (1206) y Marco Polo viaja a Oriente.",
     catch: "El ascenso de la clase guerrera y la difusión del budismo entre el pueblo",
     keywords: ["Shogunato Kamakura", "Cultura samurái", "Budismo popular"],
     entries: [
@@ -948,6 +1480,10 @@ const es = [
     era: "Muromachi",
     eraen: "muromachi",
     period: "1336–1572",
+    periodGroup: "medieval",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Florece el Renacimiento (siglos XIV–XVI), Colón llega a América (1492) y comienza la Reforma.",
     catch: "Floreció la cultura zen y la pintura a tinta mientras la guerra quedaba en los rollos",
     keywords: ["Cortes del Norte y del Sur", "Budismo zen", "Pintura a tinta"],
     entries: [
@@ -982,8 +1518,38 @@ const es = [
     ],
   },
   {
-    era: "Azuchma",
+    era: "Renacimiento",
+    eraen: "renaissance",
+    period: "siglos XIV–XVI",
+    periodGroup: "earlyModern",
+    regionTags: ["italy", "europe"],
+    worldEvent:
+      "Centrado en Italia, florecieron el renacer de la Antigüedad y la perspectiva lineal, y los artistas fueron llamados a las cortes.",
+    catch:
+      "Los relatos clásicos y el cuerpo humano florecieron en el espacio perspectivo.",
+    keywords: ["Florencia", "Perspectiva", "Renacimiento clásico"],
+    entries: [],
+  },
+  {
+    era: "Mesoamérica precolombina",
+    eraen: "mesoamerica",
+    period: "siglo XVI",
+    periodGroup: "earlyModern",
+    regionTags: ["mesoamerica", "americas"],
+    worldEvent:
+      "Las ciudades aztecas y mayas prosperaron antes de que la llegada española transformara el mundo.",
+    catch: "Calendarios y relatos de los dioses se pintaron en códices en biombo.",
+    keywords: ["Azteca", "Códice", "Templo"],
+    entries: [],
+  },
+  {
+    era: "Azuchi–Momoyama",
+    eraen: "aduchimomoyama",
     period: "1573–1602",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Shakespeare escribía y se fundaba la Compañía de las Indias Orientales (1600), en plena Era de los Descubrimientos.",
     catch: "El esplendor de Momoyama produjo rollos decorativos que fusionan caligrafía y pintura",
     keywords: ["Cultura Momoyama", "Ceremonia del té", "Escuela Rinpa"],
     entries: [
@@ -1000,6 +1566,10 @@ const es = [
     era: "Edo",
     eraen: "edo",
     period: "1603–1867",
+    periodGroup: "earlyModern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Del reinado de Luis XIV a la Revolución Industrial, pasando por la independencia de EE. UU. (1776) y la Revolución francesa (1789).",
     catch: "Auge de la cultura urbana, con crónicas cotidianas y devoción en los rollos",
     keywords: ["Cultura urbana", "Ukiyo-e", "Renacimiento del kusōzu"],
     entries: [
@@ -1040,6 +1610,10 @@ const es = [
     era: "Meiji",
     eraen: "meiji",
     period: "1868–1912",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "La era de las exposiciones universales, la luz eléctrica y el ferrocarril de vapor, hacia la víspera de la Primera Guerra Mundial.",
     catch: "Pese a la influencia occidental, la tradición del emaki continuó viva",
     keywords: ["Civilización e Ilustración", "Legado ukiyo-e", "Pintura moderna"],
     entries: [
@@ -1066,13 +1640,51 @@ const es = [
       },
     ],
   },
+  {
+    era: "Shōwa",
+    eraen: "showa",
+    period: "1926–1989",
+    periodGroup: "modern",
+    regionTags: ["japan", "east-asia"],
+    worldEvent:
+      "Una época convulsa, de la guerra y la reconstrucción al rápido crecimiento económico.",
+    catch:
+      "Las vistas aéreas registraron la ciudad mientras la tradición del emaki continuaba en la era moderna.",
+    keywords: ["Vista aérea", "Reconstrucción", "Era moderna"],
+    entries: [],
+  },
 ];
 
 const ko = [
   {
+    "era": "고대 이집트",
+    "eraen": "ancient-egypt",
+    "period": "기원전 1279~1213년경",
+    "periodGroup": "ancient",
+    "regionTags": ["egypt", "africa"],
+    "worldEvent": "람세스 2세의 치세부터 신왕국 말기까지 나일강 유역에서 왕권과 내세관이 번성한 시대.",
+    "catch": "《사자의 책》이 파피루스에 그려져 고대의 내세관을 그림과 글로 엮었습니다.",
+    "keywords": ["신왕국", "사자의 책", "파피루스"],
+    "entries": []
+  },
+  {
+    "era": "고대 그리스",
+    "eraen": "classical-greece",
+    "period": "기원전 5~4세기",
+    "periodGroup": "ancient",
+    "regionTags": ["greece", "europe"],
+    "worldEvent": "아테네 민주정과 페르시아 전쟁, 소크라테스와 플라톤의 철학이 꽃핀 시대.",
+    "catch": "신화와 제전 이야기가 도자기와 잔에 그려진 시대.",
+    "keywords": ["고전기", "신화화", "적회식"],
+    "entries": []
+  },
+  {
     "era": "헤이안",
     "eraen": "heiann",
     "period": "794〜1191",
+    "periodGroup": "ancient",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "당나라 멸망(907년)부터 제1차 십자군(1096년)까지, 동아시아와 유럽 모두 큰 변동을 겪은 시대.",
     "catch": "귀족 문화가 꽃피고 그림 두루마리(에마키)가 탄생한 시대",
     "keywords": [
       "국풍문화",
@@ -1150,9 +1762,34 @@ const ko = [
     ]
   },
   {
+    "era": "북송",
+    "eraen": "northern-song",
+    "period": "960~1127",
+    "periodGroup": "medieval",
+    "regionTags": ["china", "east-asia"],
+    "worldEvent": "개봉을 수도로 과거 관료제와 도시 문화가 번성하고 화가들이 궁정에 모인 시대.",
+    "catch": "도시의 번화함과 산수 풍경이 정밀한 장권에 그려진 시대.",
+    "keywords": ["개봉", "산수화", "계화"],
+    "entries": []
+  },
+  {
+    "era": "유럽 중세",
+    "eraen": "medieval",
+    "period": "1000~1200년경",
+    "periodGroup": "medieval",
+    "regionTags": ["europe"],
+    "worldEvent": "노르만 정복(1066년)과 십자군의 시대, 수도원이 학예를 지탱했습니다.",
+    "catch": "자수 이야기 그림이 전쟁과 왕권의 기억을 천에 새긴 시대.",
+    "keywords": ["바이외 태피스트리", "십자군", "수도원"],
+    "entries": []
+  },
+  {
     "era": "가마쿠라",
     "eraen": "kamakura",
     "period": "1192〜1335",
+    "periodGroup": "medieval",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "칭기즈 칸이 몽골 제국을 세웠고(1206년), 마르코 폴로가 동방을 여행한 시대.",
     "catch": "무사의 시대가 열리고 불교가 민중 속으로 확산된 시대",
     "keywords": [
       "가마쿠라 막부",
@@ -1222,6 +1859,9 @@ const ko = [
     "era": "무로마치",
     "eraen": "muromachi",
     "period": "1336〜1572",
+    "periodGroup": "medieval",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "르네상스가 꽃피고(14~16세기), 콜럼버스가 아메리카에 도달했으며(1492년), 종교개혁이 시작된 시대.",
     "catch": "선종과 수묵화가 번성하고 전란의 기억이 에마키로 남은 시대",
     "keywords": [
       "남북조",
@@ -1276,9 +1916,34 @@ const ko = [
     ]
   },
   {
+    "era": "르네상스",
+    "eraen": "renaissance",
+    "period": "14~16세기",
+    "periodGroup": "earlyModern",
+    "regionTags": ["italy", "europe"],
+    "worldEvent": "이탈리아를 중심으로 고전 부흥과 원근법이 꽃피고 예술가들이 궁정에 초빙된 시대.",
+    "catch": "고전 서사와 인체가 원근법 공간 속에 꽃핀 시대.",
+    "keywords": ["피렌체", "원근법", "고전 부흥"],
+    "entries": []
+  },
+  {
+    "era": "선콜럼버스기 메소아메리카",
+    "eraen": "mesoamerica",
+    "period": "16세기",
+    "periodGroup": "earlyModern",
+    "regionTags": ["mesoamerica", "americas"],
+    "worldEvent": "아스테카와 마야 도시가 번성하다 스페인의 도래로 세계가 급변한 시대.",
+    "catch": "달력과 신들의 이야기가 병풍식 그림문서에 그려진 시대.",
+    "keywords": ["아스테카", "그림문서", "신전"],
+    "entries": []
+  },
+  {
     "era": "아즈치·모모야마",
     "eraen": "aduchimomoyama",
     "period": "1573〜1602",
+    "periodGroup": "earlyModern",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "셰익스피어가 활약하고 동인도회사가 설립된(1600년), 대항해 시대 한가운데.",
     "catch": "모모야마 문화의 화려함 속에 글씨와 그림이 융합된 공예적 두루마리의 시대",
     "keywords": [
       "모모야마 문화",
@@ -1303,6 +1968,9 @@ const ko = [
     "era": "에도",
     "eraen": "edo",
     "period": "1603〜1867",
+    "periodGroup": "earlyModern",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "루이 14세의 치세에서 산업혁명, 미국 독립(1776년)과 프랑스 혁명(1789년)을 거친 시대.",
     "catch": "조닌(상공업자) 문화가 꽃피고 기록과 신앙이 두루마리로 그려진 시대",
     "keywords": [
       "조닌 문화",
@@ -1373,6 +2041,9 @@ const ko = [
     "era": "메이지",
     "eraen": "meiji",
     "period": "1868〜1912",
+    "periodGroup": "modern",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "만국박람회, 전등과 증기기관차가 세계를 잇던 시대, 제1차 세계대전 전야로 향하던 시기.",
     "catch": "서양 문물의 영향을 받으면서도 전통 두루마리 회화가 계승된 시대",
     "keywords": [
       "문명개화",
@@ -1415,6 +2086,17 @@ const ko = [
         ]
       }
     ]
+  },
+  {
+    "era": "쇼와",
+    "eraen": "showa",
+    "period": "1926~1989",
+    "periodGroup": "modern",
+    "regionTags": ["japan", "east-asia"],
+    "worldEvent": "전쟁과 부흥을 거쳐 고도 경제성장으로 향한 격동의 시대.",
+    "catch": "조감도가 도시의 모습을 기록하고 에마키 전통이 근대까지 이어진 시대.",
+    "keywords": ["조감도", "부흥", "근대"],
+    "entries": []
   }
 ];
 

@@ -585,14 +585,34 @@
     "ctaRanking": "View rankings"
   },
   "timeline": {
-    "pagetitle": "Emaki & Japanese History Timeline",
-    "metaDesc": "A chronological table of Japanese historical events and the emaki (picture scrolls) created in each era. See how emaki relate to Japanese history.",
-    "breadcrumb": "Emaki & Japanese History Timeline",
-    "sectionTitle": "Emaki & Japanese History Timeline",
-    "lead": "Emaki were born in the midst of Japanese history. Compare them side by side with regnal years, emperors, and political events to see when and why they were painted.",
+    "pagetitle": "Emaki & the World's Story Timeline",
+    "metaDesc": "A timeline that sets Japanese emaki (picture scrolls) alongside the events of the wider world, from Heian to Meiji. Explore four broad periods—ancient, medieval, early modern and modern—to see the story of the age that produced each scroll.",
+    "breadcrumb": "Emaki & the World's Story Timeline",
+    "sectionTitle": "Emaki & the World's Story Timeline",
+    "lead": "Emaki were born in the midst of Japanese history. Trace when and why they were painted by comparing them with events unfolding in the wider world.",
     "eraJump": "Jump by era",
     "comingSoon": "Coming soon",
     "nextEra": "Next era ({{era}})",
+    "worldEventLabel": "Meanwhile in the world",
+    "periodGroups": {
+      "ancient": "Ancient",
+      "medieval": "Medieval",
+      "earlyModern": "Early modern",
+      "modern": "Modern"
+    },
+    "regionTags": {
+      "japan": "Japan",
+      "east-asia": "East Asia",
+      "egypt": "Egypt",
+      "africa": "Africa",
+      "greece": "Greece",
+      "europe": "Europe",
+      "china": "China",
+      "mesoamerica": "Mesoamerica",
+      "americas": "Americas",
+      "italy": "Italy"
+    },
+    "viewEraTimeline": "View this era on the timeline",
     "viewToggle": {
       "label": "Timeline view",
       "simple": "Quick view",

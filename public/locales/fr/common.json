@@ -574,14 +574,34 @@
     "ctaRanking": "Voir les classements"
   },
   "timeline": {
-    "pagetitle": "Chronologie des emaki et de l’histoire du Japon",
-    "metaDesc": "Tableau chronologique des événements historiques japonais et des emaki créés à chaque époque. Découvrez les liens entre les rouleaux peints et l’histoire du Japon.",
-    "breadcrumb": "Chronologie des emaki et de l’histoire du Japon",
-    "sectionTitle": "Chronologie des emaki et de l’histoire du Japon",
-    "lead": "Les emaki sont nés au cœur de l’histoire japonaise. Mettez-les en regard des ères, des empereurs et des événements politiques pour comprendre quand et pourquoi ils ont été peints.",
+    "pagetitle": "Chronologie des emaki et du récit du monde",
+    "metaDesc": "Une chronologie qui met en regard les emaki japonais et les événements du monde, de l’époque Heian à Meiji. Quatre grandes périodes — Antiquité, Moyen Âge, époque moderne et époque contemporaine — pour suivre l’histoire de chaque époque.",
+    "breadcrumb": "Chronologie des emaki et du récit du monde",
+    "sectionTitle": "Chronologie des emaki et du récit du monde",
+    "lead": "Les emaki sont nés au cœur de l’histoire japonaise. En les comparant aux événements du reste du monde, découvrez quand et pourquoi ils ont été peints.",
     "eraJump": "Aller à une époque",
     "comingSoon": "Bientôt disponible",
     "nextEra": "Époque suivante ({{era}})",
+    "worldEventLabel": "Dans le reste du monde",
+    "periodGroups": {
+      "ancient": "Antiquité",
+      "medieval": "Moyen Âge",
+      "earlyModern": "Époque moderne",
+      "modern": "Époque contemporaine"
+    },
+    "regionTags": {
+      "japan": "Japon",
+      "east-asia": "Asie de l’Est",
+      "egypt": "Égypte",
+      "africa": "Afrique",
+      "greece": "Grèce",
+      "europe": "Europe",
+      "china": "Chine",
+      "mesoamerica": "Mésoamérique",
+      "americas": "Amériques",
+      "italy": "Italie"
+    },
+    "viewEraTimeline": "Voir cette époque dans la chronologie",
     "viewToggle": {
       "label": "Affichage de la chronologie",
       "simple": "Vue rapide",

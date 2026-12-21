@@ -574,14 +574,34 @@
     "ctaRanking": "랭킹 보기"
   },
   "timeline": {
-    "pagetitle": "그림 두루마리·일본사 연표",
-    "metaDesc": "일본의 역사적 사건과 각 시대에 탄생한 그림 두루마리(에마키)를 대조한 연표입니다.",
-    "breadcrumb": "그림 두루마리·일본사 연표",
-    "sectionTitle": "그림 두루마리·일본사 연표",
-    "lead": "연호와 천황, 정치적 사건을 나란히 비교하며 언제 어떤 배경에서 그려졌는지 살펴보세요.",
+    "pagetitle": "에마키와 세계 이야기 연표",
+    "metaDesc": "헤이안부터 메이지까지, 일본에서 탄생한 에마키와 동시대 세계의 사건을 나란히 살펴보는 연표입니다. 고대·중세·근세·근대 네 구분으로 각 시대의 이야기를 따라갑니다.",
+    "breadcrumb": "에마키와 세계 이야기 연표",
+    "sectionTitle": "에마키와 세계 이야기 연표",
+    "lead": "에마키는 일본사 한가운데에서 태어났습니다. 동시대 세계에서 일어난 사건과 겹쳐 보며 언제, 왜 그려졌는지 살펴보세요.",
     "eraJump": "시대별 바로가기",
     "comingSoon": "준비 중",
     "nextEra": "다음 시대 ({{era}})",
+    "worldEventLabel": "동시대의 세계",
+    "periodGroups": {
+      "ancient": "고대",
+      "medieval": "중세",
+      "earlyModern": "근세",
+      "modern": "근대"
+    },
+    "regionTags": {
+      "japan": "일본",
+      "east-asia": "동아시아",
+      "egypt": "이집트",
+      "africa": "아프리카",
+      "greece": "그리스",
+      "europe": "유럽",
+      "china": "중국",
+      "mesoamerica": "메소아메리카",
+      "americas": "아메리카",
+      "italy": "이탈리아"
+    },
+    "viewEraTimeline": "이 시대의 연표 보기",
     "viewToggle": {
       "label": "연표 표시",
       "simple": "요약 보기",

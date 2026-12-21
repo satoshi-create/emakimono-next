@@ -1,18 +1,11 @@
 /**
- * コメントバー下部 — quizFab・屏風ナビ・絵引・目次・年表・閉じる。
+ * コメントバー下部 — quizFab・屏風ナビ・絵引・目次・閉じる。
  */
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
 import styles from "@/styles/SceneCommentaryBar.module.css";
-import { faList, faTimeline } from "@fortawesome/free-solid-svg-icons";
+import { faList } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import dynamic from "next/dynamic";
-import Link from "next/link";
-
-const EmakiEraTimeline = dynamic(
-  () => import("@/components/chronology/EmakiEraTimeline"),
-  { ssr: false }
-);
 
 export function SceneCommentaryUtilityView({
   quizFab,
@@ -83,36 +76,6 @@ export function SceneCommentaryUtilityView({
           >
             <FontAwesomeIcon icon={faList} />
           </button>
-        ) : null}
-        {emaki.eraen ? (
-          <EmakiEraTimeline
-            eraen={emaki.eraen}
-            t={t}
-            trigger={(open) =>
-              open ? (
-                <button
-                  type="button"
-                  className={styles.timelineBtn}
-                  onClick={open}
-                  aria-haspopup="dialog"
-                  aria-label={t("timeline.embedTitle")}
-                  title={t("timeline.embedTitle")}
-                >
-                  <FontAwesomeIcon icon={faTimeline} />
-                </button>
-              ) : (
-                <Link href="/timeline">
-                  <a
-                    className={styles.timelineBtn}
-                    aria-label={t("timeline.embedTitle")}
-                    title={t("timeline.embedTitle")}
-                  >
-                    <FontAwesomeIcon icon={faTimeline} />
-                  </a>
-                </Link>
-              )
-            }
-          />
         ) : null}
       </div>
     </div>

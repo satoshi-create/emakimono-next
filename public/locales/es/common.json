@@ -574,14 +574,34 @@
     "ctaRanking": "Ver clasificaciones"
   },
   "timeline": {
-    "pagetitle": "Cronología de emaki e historia de Japón",
-    "metaDesc": "Tabla cronológica de los acontecimientos históricos de Japón y los emaki (rollos ilustrados) creados en cada época. Descubre cómo se relacionan los emaki con la historia japonesa.",
-    "breadcrumb": "Cronología de emaki e historia de Japón",
-    "sectionTitle": "Cronología de emaki e historia de Japón",
-    "lead": "Los emaki nacieron en el corazón de la historia japonesa. Compáralos junto a los años de reinado, emperadores y acontecimientos políticos para ver cuándo y por qué fueron pintados.",
+    "pagetitle": "Cronología de los emaki y la historia del mundo",
+    "metaDesc": "Cronología que pone en paralelo los emaki japoneses y los acontecimientos del mundo, de Heian a Meiji. Cuatro grandes periodos —Antigüedad, Edad Media, Edad Moderna y Edad Contemporánea— para recorrer la historia de cada época.",
+    "breadcrumb": "Cronología de los emaki y la historia del mundo",
+    "sectionTitle": "Cronología de los emaki y la historia del mundo",
+    "lead": "Los emaki nacieron en el corazón de la historia japonesa. Compáralos con lo que ocurría en el resto del mundo para descubrir cuándo y por qué se pintaron.",
     "eraJump": "Saltar por época",
     "comingSoon": "Próximamente",
     "nextEra": "Siguiente época ({{era}})",
+    "worldEventLabel": "Mientras tanto, en el mundo",
+    "periodGroups": {
+      "ancient": "Antigüedad",
+      "medieval": "Edad Media",
+      "earlyModern": "Edad Moderna",
+      "modern": "Edad Contemporánea"
+    },
+    "regionTags": {
+      "japan": "Japón",
+      "east-asia": "Asia Oriental",
+      "egypt": "Egipto",
+      "africa": "África",
+      "greece": "Grecia",
+      "europe": "Europa",
+      "china": "China",
+      "mesoamerica": "Mesoamérica",
+      "americas": "América",
+      "italy": "Italia"
+    },
+    "viewEraTimeline": "Ver esta época en la cronología",
     "viewToggle": {
       "label": "Vista de cronología",
       "simple": "Vista rápida",

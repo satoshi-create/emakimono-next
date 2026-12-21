@@ -575,14 +575,34 @@
     "ctaRanking": "查看排行榜"
   },
   "timeline": {
-    "pagetitle": "绘卷与日本史年表",
-    "metaDesc": "日本史实与各时代诞生的绘卷对照年表，理解绘卷与日本史的关系。",
-    "breadcrumb": "绘卷与日本史年表",
-    "sectionTitle": "绘卷与日本史年表",
-    "lead": "绘卷生于日本史进程之中。与年号、天皇、政治事件并列，可知何时因何而作。",
+    "pagetitle": "绘卷与世界故事年表",
+    "metaDesc": "从平安到明治，将日本诞生的绘卷与同时代世界大事并置对照的年表。按古代、中世、近世、近代四大时期，梳理绘卷诞生时代的故事。",
+    "breadcrumb": "绘卷与世界故事年表",
+    "sectionTitle": "绘卷与世界故事年表",
+    "lead": "绘卷生于日本史进程之中。与同时代世界各地发生的事件相互对照，追索它们何时、为何而作。",
     "eraJump": "按时代跳转",
     "comingSoon": "即将上线",
     "nextEra": "下一时代（{{era}}）",
+    "worldEventLabel": "同时代的世界",
+    "periodGroups": {
+      "ancient": "古代",
+      "medieval": "中世",
+      "earlyModern": "近世",
+      "modern": "近代"
+    },
+    "regionTags": {
+      "japan": "日本",
+      "east-asia": "东亚",
+      "egypt": "埃及",
+      "africa": "非洲",
+      "greece": "希腊",
+      "europe": "欧洲",
+      "china": "中国",
+      "mesoamerica": "中美洲",
+      "americas": "美洲",
+      "italy": "意大利"
+    },
+    "viewEraTimeline": "查看此时代的年表",
     "viewToggle": {
       "label": "年表视图",
       "simple": "速览",
