@@ -1121,6 +1121,14 @@
       "ariaLabel": "Español"
     }
   },
+  "devlog": {
+    "pagetitle": "업데이트 기록",
+    "metaDesc": "emakimono.com의 업데이트 기록. 새 기능, 개선 사항, 추가된 작품 데이터를 시간순으로 정리했습니다.",
+    "breadcrumb": "업데이트 기록",
+    "lead": "에마키 뷰어, 연표, 해설 콘텐츠의 개선 이력입니다.",
+    "empty": "아직 업데이트 기록이 없습니다.",
+    "viewPage": "페이지 보기 →"
+  },
   "rank": {
     "badge": "#{{rank}}"
   },

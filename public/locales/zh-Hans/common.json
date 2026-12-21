@@ -1122,6 +1122,14 @@
       "ariaLabel": "한국어"
     }
   },
+  "devlog": {
+    "pagetitle": "更新记录",
+    "metaDesc": "emakimono.com 的更新记录，按时间顺序整理新功能、改进与新增数据。",
+    "breadcrumb": "更新记录",
+    "lead": "画卷浏览器、年表与解说内容的改进历史。",
+    "empty": "暂无更新记录。",
+    "viewPage": "查看页面 →"
+  },
   "rank": {
     "badge": "第{{rank}}名"
   },

@@ -1121,6 +1121,14 @@
       "ariaLabel": "한국어"
     }
   },
+  "devlog": {
+    "pagetitle": "Journal des mises à jour",
+    "metaDesc": "Journal des mises à jour d'emakimono.com : nouvelles fonctionnalités, améliorations et nouvelles œuvres.",
+    "breadcrumb": "Mises à jour",
+    "lead": "Historique des évolutions de la visionneuse, de la chronologie et des commentaires.",
+    "empty": "Aucune mise à jour pour le moment.",
+    "viewPage": "Voir la page →"
+  },
   "rank": {
     "badge": "n° {{rank}}"
   },

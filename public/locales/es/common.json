@@ -1121,6 +1121,14 @@
       "ariaLabel": "한국어"
     }
   },
+  "devlog": {
+    "pagetitle": "Registro de actualizaciones",
+    "metaDesc": "Registro de actualizaciones de emakimono.com: nuevas funciones, mejoras y nuevos rollos ilustrados.",
+    "breadcrumb": "Actualizaciones",
+    "lead": "Historial de mejoras del visor de emakimono, la cronología y los comentarios.",
+    "empty": "Aún no hay actualizaciones.",
+    "viewPage": "Ver página →"
+  },
   "rank": {
     "badge": "#{{rank}}"
   },

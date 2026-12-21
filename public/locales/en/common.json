@@ -1136,6 +1136,14 @@
       "ariaLabel": "한국어"
     }
   },
+  "devlog": {
+    "pagetitle": "Changelog",
+    "metaDesc": "Changelog for emakimono.com: a timeline of new features, improvements, and new scroll data.",
+    "breadcrumb": "Changelog",
+    "lead": "A running log of updates to the scroll viewer, timeline, and commentary content.",
+    "empty": "No updates yet.",
+    "viewPage": "View page →"
+  },
   "rank": {
     "badge": "#{{rank}}"
   },

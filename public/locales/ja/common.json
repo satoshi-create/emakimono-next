@@ -1136,6 +1136,14 @@
       "ariaLabel": "한국어"
     }
   },
+  "devlog": {
+    "pagetitle": "更新記録",
+    "metaDesc": "emakimono.com の更新記録。新機能・改善・データ追加の履歴を時系列でまとめています。",
+    "breadcrumb": "更新記録",
+    "lead": "絵巻ビューアーや年表、解説コンテンツの改善履歴です。",
+    "empty": "更新記録はまだありません。",
+    "viewPage": "ページを見る →"
+  },
   "rank": {
     "badge": "{{rank}}位"
   },
