@@ -1,9 +1,26 @@
 [
   {
     "date": "2026-12-21",
+    "title": "Add The Allegory of Good and Bad Government Scroll & 14th-Century Timeline Era",
+    "description": "Added Ambrogio Lorenzetti's Allegory of Good and Bad Government as a 5-scene scroll, introduced the 14th-century era across 6 timeline locales, mapped its English label, and removed unused timeline CSS.",
+    "tags": [
+      "Content",
+      "Timeline",
+      "i18n",
+      "CSS Modules",
+      "Next.js"
+    ],
+    "page_url": "https://emakimono.com/allegory_of_good_and_bad_government"
+  },
+  {
+    "date": "2026-12-21",
     "title": "絵巻年表ページの世界編リライトと作品バッジ自動表示",
     "description": "年表ページに古代エジプト〜昭和の7時代を追加し、公開作品のバッジが自動で並ぶように改善しました。",
-    "tags": ["Timeline", "Next.js", "i18n"],
+    "tags": [
+      "Timeline",
+      "Next.js",
+      "i18n"
+    ],
     "page_url": "/timeline"
   }
 ]
