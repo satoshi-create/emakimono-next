@@ -168,6 +168,12 @@ export default function useEmakiZoomBridge({
   const lastZoomShortSwipeRef = useRef("");
   const isLtrScrollRef = useRef(isLtrScroll);
   isLtrScrollRef.current = isLtrScroll;
+  // ズーム突入後、DOM 実測確定タイミングで 1 回だけ先頭ズレを再補正するための ref
+  const pendingZoomAlignRef = useRef(null);
+  const zoomAlignSettledRef = useRef(false);
+  const tryApplyZoomRealignRef = useRef(null);
+  const liveZoomPanRef = useRef({ x: panX, y: panY });
+  liveZoomPanRef.current = { x: panX, y: panY };
 
   useLayoutEffect(() => {
     if (!isZoomed) {
@@ -175,6 +181,8 @@ export default function useEmakiZoomBridge({
       programmaticJumpUntilRef.current = 0;
       lastZoomShortSwipeRef.current = "";
       prevZoomPanRef.current = { x: panX, y: panY };
+      pendingZoomAlignRef.current = null;
+      zoomAlignSettledRef.current = false;
       return;
     }
     const prev = prevZoomPanRef.current;
@@ -302,6 +310,7 @@ export default function useEmakiZoomBridge({
           ? prev
           : { height: h, width: w }
       );
+      tryApplyZoomRealignRef.current?.();
     };
     update();
     window.addEventListener("resize", update);
@@ -331,8 +340,8 @@ export default function useEmakiZoomBridge({
       const el = articleRef.current;
       const items = processedEmakis;
       if (!el || !items?.length || !(rowHeightPx > 0)) return 0;
-      const stageEl = getStageEl();
-      const viewportWidth = stageEl?.clientWidth || el.clientWidth;
+      // scrollAlong と同じ article 座標系で計算するため viewport 幅は el 基準に統一
+      const viewportWidth = el.clientWidth || 0;
       const { from, to } = computeZoomStripRange(
         items,
         centerIndex,
@@ -358,8 +367,66 @@ export default function useEmakiZoomBridge({
       const deltaFromStripCenter = viewportCenterFromStart - offsetFrom - stripWidth / 2;
       return isLtrScroll ? -deltaFromStripCenter : deltaFromStripCenter;
     },
-    [processedEmakis, zoomMinSlices, getArticleUnitHeight, getStageEl, articleRef, isLtrScroll]
+    [processedEmakis, zoomMinSlices, getArticleUnitHeight, articleRef, isLtrScroll]
   );
+
+  // ズーム突入後（strip / stage の実測 rect が確定したタイミング）に、
+  // 記事側の中心が指す内容とストリップ中心の差分を 1 回だけ再適用する。
+  // settled ref で再実行ループを防止する（初回のみ）。
+  const applyZoomRealign = useCallback(() => {
+    if (!isZoomed || zoomAlignSettledRef.current) return false;
+    const pending = pendingZoomAlignRef.current;
+    const stripEl = stripRef?.current;
+    const stageEl = getStageEl();
+    if (!pending || !stripEl || !stageEl) return false;
+    const stripRect = stripEl.getBoundingClientRect?.();
+    const stageRect = stageEl.getBoundingClientRect?.();
+    if (
+      !stripRect ||
+      !stageRect ||
+      !(stripRect.width > 0) ||
+      !(stripRect.height > 0) ||
+      !(stageRect.width > 0) ||
+      !(stageRect.height > 0)
+    ) {
+      return false;
+    }
+    const rowHeightPx =
+      stripEl.offsetHeight || stageEl.clientHeight || pending.rowHeightPx;
+    if (!(rowHeightPx > 0)) return false;
+    const actualAlignPanX = computeZoomAlignPanX(
+      pending.centerIndex,
+      rowHeightPx
+    );
+    const deltaContent = actualAlignPanX - pending.alignPanX;
+    zoomAlignSettledRef.current = true;
+    pendingZoomAlignRef.current = null;
+    if (Math.abs(deltaContent) > 0.5 && typeof applyPan === "function") {
+      const safeScale =
+        Number.isFinite(zoomScale) && zoomScale > 0 ? zoomScale : 1;
+      const currentPan = liveZoomPanRef.current;
+      applyPan(currentPan.x + deltaContent * safeScale, currentPan.y);
+    }
+    return true;
+  }, [
+    isZoomed,
+    getStageEl,
+    stripRef,
+    computeZoomAlignPanX,
+    applyPan,
+    zoomScale,
+  ]);
+
+  tryApplyZoomRealignRef.current = applyZoomRealign;
+
+  useLayoutEffect(() => {
+    if (!isZoomed) return undefined;
+    // pan フックの初期補正反映後に最新の pan で再アラインする（ペイント前 rAF）
+    const rafId = requestAnimationFrame(() => {
+      applyZoomRealign();
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [isZoomed, zoomSlices, zoomCenterIndex, zoomStageMetrics, applyZoomRealign]);
 
   // ---------------------------------------------------------------------------
   // [フロー 3] ズーム突入ハンドラ
@@ -407,6 +474,13 @@ export default function useEmakiZoomBridge({
           ? initialScale
           : undefined;
       let initialPanX = computeZoomAlignPanX(centerIndex, measuredHeight);
+      // 初期算出値を保持し、実測確定後の再アラインで差分を補正する
+      pendingZoomAlignRef.current = {
+        centerIndex,
+        rowHeightPx: measuredHeight,
+        alignPanX: initialPanX,
+      };
+      zoomAlignSettledRef.current = false;
       let initialPanY = 0;
       if (
         Number.isFinite(clientX) &&
@@ -607,6 +681,8 @@ export default function useEmakiZoomBridge({
       });
       // ジャンプ直後のパン変化をユーザーのパン操作と誤認しないようガードする
       programmaticJumpUntilRef.current = Date.now() + 600;
+      pendingZoomAlignRef.current = null;
+      zoomAlignSettledRef.current = false;
       openZoom(undefined, undefined, initialPanX, startScale, initialPanY);
     },
     [

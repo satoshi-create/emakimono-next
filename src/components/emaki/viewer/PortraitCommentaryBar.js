@@ -490,6 +490,8 @@ export default function PortraitCommentaryBar({
                 spotIndexRows={byobu.spotIndexRows}
                 spotActiveIndex={byobu.spotActiveIndex}
                 onNavigateSpot={byobu.handleNavigateSpot}
+                structure={emaki.structure}
+                emakis={data?.emakis}
               />
             )
           ) : showFolkloreList ? (

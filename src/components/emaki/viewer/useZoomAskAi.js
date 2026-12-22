@@ -309,6 +309,7 @@ export function useZoomAskAi({
   isZoomed = false,
   locale = "ja",
   askMessages = {},
+  comingSoon = false,
 }) {
   const [isAskingAi, setIsAskingAi] = useState(false);
   const [askAiToast, setAskAiToast] = useState("");
@@ -353,6 +354,11 @@ export function useZoomAskAi({
 
   const askAi = useCallback(async () => {
     if (busyRef.current) return;
+    if (comingSoon) {
+      setPendingAskAiPrompt("");
+      showToast(askMessages.askAiComingSoon || "");
+      return;
+    }
     const stageEl = stageRef?.current || containerRef?.current;
     const stripEl =
       stripRef?.current ||
@@ -512,6 +518,7 @@ export function useZoomAskAi({
     locale,
     askMessages,
     showToast,
+    comingSoon,
   ]);
 
   return { askAi, isAskingAi, askAiToast, pendingAskAiPrompt, copyPendingPrompt };

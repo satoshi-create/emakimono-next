@@ -22,11 +22,14 @@ const useScrollPositionRestore = ({
   handleToId,
   detectCurrentSceneRef,
   readingDirection = "rtl",
+  isZoomed = false,
 }) => {
   const navIndexRef = useRef(navIndex);
   const handleToIdRef = useRef(handleToId);
+  const isZoomedRef = useRef(isZoomed);
   navIndexRef.current = navIndex;
   handleToIdRef.current = handleToId;
+  isZoomedRef.current = isZoomed;
 
   useEffect(() => {
     const el = articleRef.current;
@@ -43,6 +46,8 @@ const useScrollPositionRestore = ({
       const r1 = requestAnimationFrame(() => {
         const r2 = requestAnimationFrame(() => {
           if (abortedInit) return;
+          // ズーム突入直後は先頭初期化で先頭ズレを起こさないようスキップ
+          if (isZoomedRef.current) return;
           const el = articleRef?.current;
           if (el) el.scrollLeft = 0;
           if (typeof handleToIdRef?.current === "function") {

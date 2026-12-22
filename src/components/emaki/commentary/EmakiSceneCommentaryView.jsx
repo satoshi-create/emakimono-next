@@ -130,6 +130,8 @@ export function EmakiSectionIndex({
   spotIndexRows = [],
   spotActiveIndex = -1,
   onNavigateSpot,
+  structure = null,
+  emakis = null,
 }) {
   if (viewMode !== "index" || isByobuSpotMode) return null;
   return (
@@ -146,6 +148,8 @@ export function EmakiSectionIndex({
       spotIndexRows={spotIndexRows}
       spotActiveIndex={spotActiveIndex}
       onNavigateSpot={onNavigateSpot}
+      structure={structure}
+      emakis={emakis}
     />
   );
 }

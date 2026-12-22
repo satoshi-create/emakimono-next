@@ -647,6 +647,8 @@ const SceneCommentaryBar = ({
                 byobu.handleNavigateSpot(spotIdx);
                 closeIndexModal();
               }}
+              structure={data?.originalStructure}
+              emakis={data?.emakis}
             />
           </div>
         </div>

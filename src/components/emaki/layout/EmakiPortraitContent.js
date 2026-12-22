@@ -454,6 +454,8 @@ const EmakiPortraitContent = ({
                   sectionIndexModal.onNavigateSpot?.(spotIdx);
                   setSectionIndexModal(null);
                 }}
+                structure={sectionIndexModal.structure ?? data?.originalStructure}
+                emakis={data?.emakis}
               />
             </div>
           </div>
