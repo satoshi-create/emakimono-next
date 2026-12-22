@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "title": "Interactive Spatial Layout Diagrams for Western Artworks",
+    "description": "Added interactive spatial layout diagrams to the index modal and commentary bar for frescoes and panel series, letting viewers see wall or ceiling positions and jump directly to each scene. Implemented for Allegory of Good and Bad Government, Sistine Chapel Ceiling, and The Story of Nastagio degli Onesti.",
+    "tags": [
+      "UIUX",
+      "Next.js",
+      "SVG",
+      "i18n"
+    ],
+    "page_url": "https://emakimono.com/allegory_of_good_and_bad_government"
+  },
+  {
+    "date": "2026-12-21",
     "title": "Add The Story of Nastagio degli Onesti (Panels 1–3, Prado) Scroll",
     "description": "Added Sandro Botticelli's The Story of Nastagio degli Onesti (focusing on Prado panels 1–3 and Palazzo Pucci panel 4) as a 4-scene left-to-right scroll with 6-language metadata highlighting continuous narrative.",
     "tags": [
