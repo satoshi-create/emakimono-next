@@ -6,6 +6,8 @@ import { useScrollSlicer } from "@/hooks/dev/useScrollSlicer";
 import { useScrollUploadSubmit } from "@/hooks/dev/useScrollUploadSubmit";
 import { YamlConfigSection } from "@/components/dev/uploadScroll/YamlConfigSection";
 import { AutoSlicePanel } from "@/components/dev/uploadScroll/AutoSlicePanel";
+import { SliceChecklistPanel } from "@/components/dev/uploadScroll/SliceChecklistPanel";
+import { WorkflowTimeline } from "@/components/dev/uploadScroll/WorkflowTimeline";
 import { ThumbCard } from "@/components/dev/uploadScroll/ThumbCard";
 import { UploadResultBanner } from "@/components/dev/uploadScroll/UploadResultBanner";
 
@@ -107,9 +109,12 @@ function DevUploadScrollPage() {
           <header className="mb-6 pb-4 border-b border-slate-200">
             <h1 className="m-0 text-2xl font-bold text-[#1e3a5f]">絵巻一発登録（開発専用）</h1>
             <p className="mt-2 mb-0 text-sm text-slate-500">
-              Step 1: scroll_config.yaml · Step 2: 連番画像 → R2 &amp; JSON 同期（development のみ）
+              Step 1: Figma 加工・書き出し → Step 2: 連番画像・自動スライス生成 → Step 3: scroll_config.yaml 作成・確認 → Step 4: 同期実行（development のみ）
             </p>
           </header>
+
+          <WorkflowTimeline />
+          <SliceChecklistPanel />
 
           <UploadResultBanner
             lastSuccessResult={lastSuccessResult}
@@ -118,31 +123,12 @@ function DevUploadScrollPage() {
             urlCopyMessage={urlCopyMessage}
           />
 
-          <YamlConfigSection
-            rawYaml={rawYaml}
-            setRawYaml={setRawYaml}
-            yamlFileName={yamlFileName}
-            scrollTemplates={scrollTemplates}
-            nextAvailableId={nextAvailableId}
-            selectedTemplateId={selectedTemplateId}
-            setSelectedTemplateId={setSelectedTemplateId}
-            loadSelectedTemplate={loadSelectedTemplate}
-            updateTemplate={updateTemplate}
-            templateUpdating={templateUpdating}
-            addYamlFiles={addYamlFiles}
-            yamlScrollId={yamlScrollId}
-            yamlTitleen={yamlTitleen}
-            liveValidation={liveValidation}
-            effectiveImageCount={effectiveImageCount}
-            applyImageCountToYamlScenes={applyImageCountToYamlScenes}
-            isRtlSlice={slicer.isRtlSlice}
-            knownEraens={knownEraens}
-            addEraen={addEraen}
-          />
-
-          <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
+          <section
+            id="numbered-images-section"
+            className="border border-slate-200 rounded-none p-5 mb-5 bg-white"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h2 className="m-0 text-lg font-semibold text-slate-700">2. 連番画像（{String(imageItems.length).padStart(2, "0")} 枚）</h2>
+              <h2 className="m-0 text-lg font-semibold text-slate-700">Step 2: 連番画像・自動スライス生成（{String(imageItems.length).padStart(2, "0")} 枚）</h2>
               <div className="flex items-center gap-1.5 text-[13px]">
                 <span className="text-slate-600 mr-1">進行方向:</span>
                 {[
@@ -192,6 +178,7 @@ function DevUploadScrollPage() {
               {...slicer}
               numberedListCount={imageItems.length}
               clearAllNumberedImages={clearAllNumberedImages}
+              scrollId={yamlScrollId}
             />
 
             <div
@@ -220,7 +207,36 @@ function DevUploadScrollPage() {
             </div>
           </section>
 
-          <section className="flex flex-wrap gap-3 mb-5">
+          <YamlConfigSection
+            rawYaml={rawYaml}
+            setRawYaml={setRawYaml}
+            yamlFileName={yamlFileName}
+            scrollTemplates={scrollTemplates}
+            nextAvailableId={nextAvailableId}
+            selectedTemplateId={selectedTemplateId}
+            setSelectedTemplateId={setSelectedTemplateId}
+            loadSelectedTemplate={loadSelectedTemplate}
+            updateTemplate={updateTemplate}
+            templateUpdating={templateUpdating}
+            addYamlFiles={addYamlFiles}
+            yamlScrollId={yamlScrollId}
+            yamlTitleen={yamlTitleen}
+            liveValidation={liveValidation}
+            effectiveImageCount={effectiveImageCount}
+            applyImageCountToYamlScenes={applyImageCountToYamlScenes}
+            isRtlSlice={slicer.isRtlSlice}
+            knownEraens={knownEraens}
+            addEraen={addEraen}
+          />
+
+          <section
+            id="sync-actions-section"
+            className="border border-slate-200 rounded-none p-5 mb-5 bg-white"
+          >
+            <h2 className="mt-0 mb-4 text-lg font-semibold text-slate-700">
+              Step 4: 同期実行
+            </h2>
+            <div className="flex flex-wrap gap-3">
             <button
               type="button"
               disabled={!canPreflight}
@@ -262,6 +278,7 @@ function DevUploadScrollPage() {
             >
               {isSubmitting ? "実行中…" : "② Cloudflare R2 へ本番アップロード ＆ 同期"}
             </button>
+            </div>
           </section>
 
           {resultLog && (

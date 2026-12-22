@@ -8,6 +8,7 @@ import {
   resolveUnifiedBatchTargetHeight,
   sliceRawImagesToFiles,
 } from "@/libs/dev/uploadScroll/sliceGeometry";
+import { generateSliceIndexSheet } from "@/libs/dev/uploadScroll/sliceIndexSheet";
 import { tDevUpload } from "@/libs/dev/uploadScroll/devUploadMessages";
 
 // === 1. スライス UI 状態 ===
@@ -21,6 +22,10 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
   const [isRtlSlice, setIsRtlSlice] = useState(true);
   const [isHighResSlice, setIsHighResSlice] = useState(false);
   const [sliceGenMessage, setSliceGenMessage] = useState("");
+  const [sliceStats, setSliceStats] = useState([]);
+  const [indexSheetUrl, setIndexSheetUrl] = useState("");
+  const [isIndexSheetGenerating, setIsIndexSheetGenerating] = useState(false);
+  const indexSheetUrlRef = useRef("");
   const [isSlicing, setIsSlicing] = useState(false);
   const [isRawSliceDragging, setIsRawSliceDragging] = useState(false);
   const rawSliceInputRef = useRef(null);
@@ -43,6 +48,62 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
   const [previewFitMode, setPreviewFitMode] = useState("scroll");
   const [previewHeight, setPreviewHeight] = useState(280);
 
+  // === 1.5 AI 用番号付きコンタクトシート URL 管理 ===
+  // 生成し直し・クリア・アンマウント時に旧 ObjectURL を revoke して解放する
+
+  const replaceIndexSheetUrl = useCallback((url) => {
+    if (indexSheetUrlRef.current) URL.revokeObjectURL(indexSheetUrlRef.current);
+    indexSheetUrlRef.current = url || "";
+    setIndexSheetUrl(url || "");
+  }, []);
+
+  const generateIndexSheet = useCallback(
+    async (items, opts = {}) => {
+      if (!items || items.length === 0) return null;
+      setIsIndexSheetGenerating(true);
+      try {
+        const url = await generateSliceIndexSheet(items, {
+          cols: opts.cols,
+          isRtl: opts.isRtl ?? isRtlSlice,
+          startIndex: opts.startIndex ?? 0,
+          scrollId: opts.scrollId ?? (yamlScrollId.trim() || "scroll"),
+        });
+        replaceIndexSheetUrl(url);
+        return url;
+      } catch {
+        return null;
+      } finally {
+        setIsIndexSheetGenerating(false);
+      }
+    },
+    [isRtlSlice, yamlScrollId, replaceIndexSheetUrl]
+  );
+
+  const generateCurrentIndexSheet = useCallback(
+    () =>
+      generateIndexSheet(imageItems, {
+        isRtl: isRtlSlice,
+        scrollId: yamlScrollId.trim() || "scroll",
+      }),
+    [generateIndexSheet, imageItems, isRtlSlice, yamlScrollId]
+  );
+
+  useEffect(
+    () => () => {
+      if (indexSheetUrlRef.current) {
+        URL.revokeObjectURL(indexSheetUrlRef.current);
+        indexSheetUrlRef.current = "";
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (imageItems.length === 0 && indexSheetUrlRef.current) {
+      replaceIndexSheetUrl("");
+    }
+  }, [imageItems.length, replaceIndexSheetUrl]);
+
   // === 2. 長尺プレビュー URL（createObjectURL / revoke） ===
   // 全元画像の naturalSize を取得しプレビュー用 blob URL 配列を維持する
 
@@ -51,6 +112,7 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
       setRawSlicePreviews([]);
       setRawSlicePreviewUrl("");
       setRawSliceNaturalSize(null);
+      setSliceStats([]);
       return undefined;
     }
 
@@ -291,9 +353,11 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     }
     setIsSlicing(true);
     setSliceGenMessage("");
+    setSliceStats([]);
     try {
       const scrollId = yamlScrollId.trim() || "scroll";
       const sliceWarnings = [];
+      const stats = [];
       const generated = await sliceRawImagesToFiles(rawSliceSourceFiles, {
         sliceAspectRatio,
         overlapPercent,
@@ -307,6 +371,7 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
         customCuts,
         customCutsByFile,
         sliceWarnings,
+        sliceStats: stats,
       });
       if (generated.length === 0) {
         setSliceGenMessage("スライスを生成できませんでした");
@@ -318,8 +383,14 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
         preview: URL.createObjectURL(file),
       }));
       const total = imageItems.length + generated.length;
+      const nextItems = [...imageItems, ...next];
       setImageItems((prev) => [...prev, ...next]);
-      let msg = `生成 ${generated.length} 枚を連番リストに追加（合計 ${total} 枚、出力高さ ${batchOutputTargetHeight ?? "—"}px）。scenes[].range の目安: [1, ${total}]`;
+      setSliceStats(stats);
+      generateIndexSheet(nextItems, {
+        isRtl: isRtlSlice,
+        scrollId: scrollId,
+      });
+      let msg = `生成 ${generated.length} 枚を連番リストに追加（合計 ${total} 枚、出力高さ ${batchOutputTargetHeight ?? "—"}px）。scenes[].range の目安: [${imageItems.length + 1}, ${total}]`;
       if (sliceWarnings.length > 0) {
         const wideDetail = sliceWarnings
           .slice(0, 5)
@@ -345,13 +416,14 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     isRtlSlice,
     isHighResSlice,
     yamlScrollId,
-    imageItems.length,
+    imageItems,
     sliceMode,
     sliceCount,
     customCuts,
     customCutsByFile,
     batchOutputTargetHeight,
     setImageItems,
+    generateIndexSheet,
   ]);
 
   return {
@@ -369,6 +441,11 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     setIsHighResSlice,
     sliceGenMessage,
     setSliceGenMessage,
+    sliceStats,
+    indexSheetUrl,
+    isIndexSheetGenerating,
+    generateIndexSheet,
+    generateCurrentIndexSheet,
     isSlicing,
     isRawSliceDragging,
     setIsRawSliceDragging,

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SlicePreviewCanvas } from "@/components/dev/uploadScroll/SlicePreviewCanvas";
 
 const dropZoneClass = (dragging) =>
@@ -56,11 +57,39 @@ export function AutoSlicePanel({
   isSlicing,
   runAutoSlice,
   sliceGenMessage,
+  sliceStats = [],
   numberedListCount = 0,
   clearAllNumberedImages,
+  indexSheetUrl = "",
+  isIndexSheetGenerating = false,
+  generateCurrentIndexSheet,
+  scrollId = "",
 }) {
+  const [promptCopyMessage, setPromptCopyMessage] = useState("");
+
+  const copyAiPrompt = async () => {
+    const total = numberedListCount;
+    const dirLabel = isRtlSlice ? "RTL（右→左）" : "LTR（左→右）";
+    const text = [
+      "以下の絵巻の scroll_config.yaml を作成してください。",
+      "",
+      `- scroll_id: ${scrollId || "scroll"}`,
+      `- 総枚数: ${total} 枚（連番は 01〜${String(total).padStart(2, "0")}）`,
+      `- 進行方向: ${dirLabel}`,
+      "",
+      `添付の番号付きコンタクトシート（slice_index_sheet.jpg）の各番号（01, 02, ...）を見て、絵巻の場面転換に合わせて scenes[].range を [開始, 終了]（1始まり・開始≦終了）で正確に指定して YAML を作成してください。range は 1〜${total} を欠番・重複なくすべてカバーするようにしてください。`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setPromptCopyMessage("AI 用プロンプトをコピーしました");
+    } catch {
+      setPromptCopyMessage("クリップボードへのコピーに失敗しました");
+    }
+  };
+
   return (
     <details
+      id="auto-slice-panel"
       className="mb-4 border border-slate-200 rounded-none px-3.5 py-3 bg-slate-50"
       open={slicePanelOpen}
       onToggle={(e) => setSlicePanelOpen(e.target.open)}
@@ -344,6 +373,100 @@ export function AutoSlicePanel({
             {sliceGenMessage}
           </p>
         ) : null}
+        {sliceStats.length > 0 ? (
+          <div className="flex flex-col gap-1.5">
+            <table className="w-full border-collapse border border-slate-200 rounded-none bg-white text-xs text-slate-600">
+              <thead>
+                <tr className="bg-slate-50 text-left text-slate-500">
+                  <th className="px-2 py-1 font-medium border-b border-slate-200">ファイル名</th>
+                  <th className="px-2 py-1 font-medium border-b border-slate-200">出力サイズ</th>
+                  <th className="px-2 py-1 font-medium border-b border-slate-200 text-right">ファイルサイズ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sliceStats.map((stat) => (
+                  <tr key={`${stat.index}-${stat.fileName}`} className="border-b border-slate-100 last:border-b-0">
+                    <td className="px-2 py-1 text-slate-700 break-all">{stat.fileName}</td>
+                    <td className="px-2 py-1 whitespace-nowrap">
+                      {stat.width} × {stat.height} px
+                    </td>
+                    <td className="px-2 py-1 text-right whitespace-nowrap">
+                      {(stat.bytes / 1024).toFixed(1)} KB
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="m-0 text-xs text-slate-500">
+              出力形式: JPEG（品質 {isHighResSlice ? "0.95（高精細）" : "0.92"}）・シャープネス {sharpenPercent}%・アップスケールなし
+            </p>
+          </div>
+        ) : null}
+        <div className="border border-slate-200 rounded-none bg-white p-3 flex flex-col gap-2">
+          <p className="m-0 text-[13px] font-bold text-slate-700">
+            AI 用 YAML 作成サポート
+          </p>
+          <p className="m-0 text-xs text-slate-500 leading-[1.5]">
+            全スライスを左上の連番バッジ付きで1枚にまとめます。AI に渡して scenes[].range を正確に指定させます。
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={numberedListCount === 0 || isIndexSheetGenerating}
+              onClick={() => generateCurrentIndexSheet?.()}
+              className={`px-3 py-1.5 text-[13px] rounded-none border border-slate-300 ${
+                numberedListCount === 0 || isIndexSheetGenerating
+                  ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                  : "bg-white text-slate-700 cursor-pointer"
+              }`}
+            >
+              {isIndexSheetGenerating
+                ? "シート生成中…"
+                : indexSheetUrl
+                  ? "番号付きシートを再作成"
+                  : "AI用インデックスシートを作成"}
+            </button>
+            {indexSheetUrl ? (
+              <a
+                href={indexSheetUrl}
+                download="slice_index_sheet.jpg"
+                className="inline-block px-3 py-1.5 text-[13px] font-semibold rounded-none border border-sky-600 bg-sky-600 text-white no-underline"
+              >
+                番号付きコンタクトシートをダウンロード（slice_index_sheet.jpg）
+              </a>
+            ) : null}
+            <button
+              type="button"
+              disabled={numberedListCount === 0}
+              onClick={copyAiPrompt}
+              className={`px-3 py-1.5 text-[13px] rounded-none border border-slate-300 ${
+                numberedListCount === 0
+                  ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                  : "bg-white text-slate-700 cursor-pointer"
+              }`}
+            >
+              AI 用プロンプトをコピー
+            </button>
+          </div>
+          {indexSheetUrl ? (
+            <a
+              href={indexSheetUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="block w-fit max-w-full border border-slate-200"
+              title="別タブで原寸表示"
+            >
+              <img
+                src={indexSheetUrl}
+                alt="番号付きコンタクトシートのプレビュー"
+                className="block max-h-52 max-w-full object-contain"
+              />
+            </a>
+          ) : null}
+          {promptCopyMessage ? (
+            <p className="m-0 text-xs text-slate-600">{promptCopyMessage}</p>
+          ) : null}
+        </div>
       </div>
     </details>
   );

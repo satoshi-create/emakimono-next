@@ -66,8 +66,11 @@ export function YamlConfigSection({
   };
 
   return (
-    <section className="border border-slate-200 rounded-none p-5 mb-5 bg-white">
-      <h2 className="mt-0 mb-4 text-lg font-semibold text-slate-700">1. scroll_config.yaml</h2>
+    <section
+      id="yaml-config-section"
+      className="border border-slate-200 rounded-none p-5 mb-5 bg-white"
+    >
+      <h2 className="mt-0 mb-4 text-lg font-semibold text-slate-700">Step 3: scroll_config.yaml 作成・確認</h2>
 
       <div className="flex flex-wrap items-center gap-2.5 mb-4">
         <label className="text-[13px] font-semibold text-slate-600">

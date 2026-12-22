@@ -247,6 +247,7 @@ export async function sliceRawImagesToFiles(
     customCutsByFile,
     highResMode = false,
     sliceWarnings = [],
+    sliceStats = [],
   }: {
     sliceAspectRatio: number;
     overlapPercent: number;
@@ -260,6 +261,13 @@ export async function sliceRawImagesToFiles(
     customCutsByFile?: Record<number, number[]>;
     highResMode?: boolean;
     sliceWarnings?: { sliceIndex: number; outputWidth: number }[];
+    sliceStats?: {
+      index: number;
+      fileName: string;
+      width: number;
+      height: number;
+      bytes: number;
+    }[];
   }
 ) {
   const sources = Array.from(rawFiles || []).filter(
@@ -321,6 +329,13 @@ export async function sliceRawImagesToFiles(
       }
       const fileName = `${idPrefix}_${String(index + 1).padStart(2, "0")}-${targetHeight}.jpg`;
       const file = await canvasToJpegFile(canvas, fileName, jpegQuality);
+      sliceStats.push({
+        index: index + 1,
+        fileName,
+        width: targetWidth,
+        height: targetHeight,
+        bytes: file.size,
+      });
       out.push(file);
       index += 1;
     }
