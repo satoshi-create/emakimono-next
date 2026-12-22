@@ -68,7 +68,6 @@ const ZoomPlayerControls = ({
   isLtr,
   onAskAi,
   isAskingAi,
-  isAskAiComingSoon = false,
   askAiToast,
   pendingAskAiPrompt,
   copyPendingPrompt,
@@ -155,17 +154,6 @@ const ZoomPlayerControls = ({
       askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
     },
   };
-
-  // 横画面バーは「AIに聞く」を「準備中」ラベルへ差し替える（縦画面ショートUIは既存維持）
-  const horizontalActionRailProps = isAskAiComingSoon
-    ? {
-        ...actionRailProps,
-        labels: {
-          ...actionRailProps.labels,
-          askAi: zoomMessages.askAiComingSoon || "Coming soon",
-        },
-      }
-    : actionRailProps;
 
   return (
     <>
@@ -396,7 +384,7 @@ const ZoomPlayerControls = ({
                 aria-hidden="true"
                 className="mx-0.5 h-5 w-px shrink-0 bg-[rgba(0,0,0,0.12)]"
               />
-              <ViewerActionRail variant="horizontal" {...horizontalActionRailProps} />
+              <ViewerActionRail variant="horizontal" {...actionRailProps} />
             </>
           )}
           <span

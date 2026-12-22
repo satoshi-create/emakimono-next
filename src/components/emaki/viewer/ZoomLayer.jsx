@@ -182,8 +182,6 @@ const ZoomLayer = ({
   });
 
   // 表示中の範囲を画像化＋質問プロンプト生成して OS 共有シートへ渡す「AIに聞く」
-  // 縦画面ショート UI 以外（タブレット・デスクトップ横画面）は「準備中」に統一する
-  const isAskAiComingSoon = !isShortUI;
   const { askAi, isAskingAi, askAiToast, pendingAskAiPrompt, copyPendingPrompt } = useZoomAskAi({
     stageRef,
     stripRef,
@@ -192,7 +190,6 @@ const ZoomLayer = ({
     isZoomed,
     locale,
     askMessages: zoomMessages,
-    comingSoon: isAskAiComingSoon,
   });
 
   // 縦画面ショートUIの表示をズームセッションごとに1回だけ計測
@@ -518,7 +515,6 @@ const ZoomLayer = ({
         isLtr={isLtr}
         onAskAi={askAi}
         isAskingAi={isAskingAi}
-        isAskAiComingSoon={isAskAiComingSoon}
         askAiToast={askAiToast}
         pendingAskAiPrompt={pendingAskAiPrompt}
         copyPendingPrompt={copyPendingPrompt}
