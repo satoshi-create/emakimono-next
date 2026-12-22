@@ -138,6 +138,64 @@
       "srcWidth": 1896
     }
   ],
+  "originalStructure": {
+    "type": "other",
+    "title": "連作4幕の配置・所蔵構成",
+    "titleEn": "Four-Panel Sequence & Collection Layout",
+    "caption": "婚礼の宴席を飾った4枚の連作パネル。左から物語順に第1〜3幕（プラド美術館蔵）と第4幕（プッチ宮殿蔵）が並ぶ。パネルをタップすると該当する幕へ移動する。",
+    "captionEn": "The four-panel series painted for a wedding banquet, arranged in narrative order: Panels 1–3 (Museo del Prado) followed by Panel 4 (Palazzo Pucci). Tap a panel to jump to its scene.",
+    "aspect": "16 / 8",
+    "regions": [
+      {
+        "id": "panel-1-prado",
+        "label": "第1幕（プラド）",
+        "labelEn": "Panel 1 (Prado)",
+        "x": 2,
+        "y": 5,
+        "w": 22.5,
+        "h": 40,
+        "target": {
+          "emakiIndex": 1
+        }
+      },
+      {
+        "id": "panel-2-prado",
+        "label": "第2幕（プラド）",
+        "labelEn": "Panel 2 (Prado)",
+        "x": 26.5,
+        "y": 5,
+        "w": 22.5,
+        "h": 40,
+        "target": {
+          "emakiIndex": 3
+        }
+      },
+      {
+        "id": "panel-3-prado",
+        "label": "第3幕（プラド）",
+        "labelEn": "Panel 3 (Prado)",
+        "x": 51,
+        "y": 5,
+        "w": 22.5,
+        "h": 40,
+        "target": {
+          "emakiIndex": 5
+        }
+      },
+      {
+        "id": "panel-4-pucci",
+        "label": "第4幕（プッチ宮殿）",
+        "labelEn": "Panel 4 (Palazzo Pucci)",
+        "x": 75.5,
+        "y": 5,
+        "w": 22.5,
+        "h": 40,
+        "target": {
+          "emakiIndex": 7
+        }
+      }
+    ]
+  },
   "title_en": "The Story of Nastagio degli Onesti",
   "readingDirection": "ltr",
   "title_zh": "纳斯塔焦·德利·奥内斯蒂的故事",

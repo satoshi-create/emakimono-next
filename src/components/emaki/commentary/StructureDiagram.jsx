@@ -18,6 +18,85 @@ function resolveRegionLabel(region, locale) {
   return region.labelEn || region.label || "";
 }
 
+const CJK_RE = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+
+function estimateTextEm(text) {
+  let em = 0;
+  for (const ch of Array.from(text)) em += CJK_RE.test(ch) ? 1 : 0.55;
+  return em;
+}
+
+// 既存の1行に収まるラベルはそのまま、収まらない場合のみ単語・文字単位で折り返す
+function wrapLabel(text, maxEm) {
+  if (!text) return [];
+  if (estimateTextEm(text) <= maxEm) return [text];
+  const tokens = [];
+  let word = "";
+  for (const ch of Array.from(text)) {
+    if (CJK_RE.test(ch) || /\s/.test(ch)) {
+      if (word) {
+        tokens.push({ text: word, em: estimateTextEm(word) });
+        word = "";
+      }
+      if (/\s/.test(ch)) tokens.push({ text: " ", em: 0.55 });
+      else tokens.push({ text: ch, em: 1 });
+    } else {
+      word += ch;
+    }
+  }
+  if (word) tokens.push({ text: word, em: estimateTextEm(word) });
+
+  const lines = [];
+  let current = "";
+  let currentEm = 0;
+  const flush = () => {
+    const trimmed = current.trim();
+    if (trimmed) lines.push(trimmed);
+    current = "";
+    currentEm = 0;
+  };
+  for (const token of tokens) {
+    const isSpace = token.text.trim().length === 0;
+    if (isSpace && current.length === 0) continue;
+    if (currentEm + token.em > maxEm && current.trim().length > 0) {
+      flush();
+      if (isSpace) continue;
+    }
+    if (token.em > maxEm && !isSpace) {
+      for (const ch of Array.from(token.text)) {
+        const em = CJK_RE.test(ch) ? 1 : 0.55;
+        if (currentEm + em > maxEm && current.trim().length > 0) flush();
+        current += ch;
+        currentEm += em;
+      }
+    } else {
+      current += token.text;
+      currentEm += token.em;
+    }
+  }
+  flush();
+  return lines;
+}
+
+function fitRegionLabel(label, rw, rh, baseFontSize) {
+  const empty = {
+    lines: [],
+    fontSize: baseFontSize,
+    lineHeight: baseFontSize * 1.2,
+  };
+  if (!label) return empty;
+  let size = baseFontSize;
+  let lines = wrapLabel(label, Math.max((rw - 2) / size, 1));
+  let lineHeight = size * 1.2;
+  // 縦幅に収まらない場合は当該領域のみフォントを縮小（既存の収まるラベルは不変）
+  while (lines.length * lineHeight > rh && size > 2.2) {
+    size *= 0.9;
+    lines = wrapLabel(label, Math.max((rw - 2) / size, 1));
+    lineHeight = size * 1.2;
+  }
+  return { lines, fontSize: size, lineHeight };
+}
+
 function parseAspectRatio(aspect) {
   if (typeof aspect === "number" && Number.isFinite(aspect) && aspect > 0) {
     return aspect;
@@ -86,6 +165,10 @@ export default function StructureDiagram({
   rows = [],
   emakis = null,
   onNavigate,
+  compact = false,
+  activeEmakiIndex = null,
+  onExpand = null,
+  expandLabel = "",
 }) {
   if (!structure) return null;
 
@@ -95,24 +178,79 @@ export default function StructureDiagram({
   const ratio = parseAspectRatio(structure.aspect);
   const viewW = 100;
   const viewH = viewW / ratio;
-  const fontSize = Math.max(2.2, Math.min(viewH * 0.075, 4.2));
+  const fontSize = compact
+    ? Math.max(2.2, Math.min(viewH * 0.08, 4.0))
+    : Math.max(2.2, Math.min(viewH * 0.075, 4.2));
+  const activeEmaki =
+    Array.isArray(emakis) &&
+    Number.isInteger(activeEmakiIndex) &&
+    activeEmakiIndex >= 0 &&
+    activeEmakiIndex < emakis.length
+      ? emakis[activeEmakiIndex]
+      : null;
 
   return (
     <div
       className={styles.sectionIndex}
-      style={{ padding: "8px 10px 10px", gap: "6px" }}
+      style={{
+        padding: compact ? "0" : "8px 10px 10px",
+        gap: compact ? "2px" : "6px",
+        ...(compact
+          ? {
+              background: "transparent",
+              maxHeight: "none",
+              overflowY: "visible",
+            }
+          : null),
+      }}
     >
-      {title ? (
+      {title || (compact && onExpand) ? (
         <div
           style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "6px",
+            minWidth: 0,
             fontFamily: "var(--font-ui)",
-            fontSize: "0.8rem",
+            fontSize: compact ? "0.68rem" : "0.8rem",
             fontWeight: 700,
             lineHeight: 1.35,
             color: "var(--clr-text)",
           }}
         >
-          {title}
+          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {title}
+          </span>
+          {compact && onExpand ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onExpand();
+              }}
+              aria-label={expandLabel || "Expand"}
+              title={expandLabel || "Expand"}
+              style={{
+                flex: "0 0 auto",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 22,
+                height: 22,
+                padding: 0,
+                border: "1px solid var(--bar-border, rgba(0, 0, 0, 0.12))",
+                borderRadius: "var(--radius-control, 6px)",
+                background: "var(--bar-surface-solid, #fff)",
+                color: "var(--clr-text-muted, #666)",
+                cursor: "pointer",
+                lineHeight: 1,
+                fontSize: "0.8rem",
+              }}
+            >
+              <span aria-hidden="true">⤢</span>
+            </button>
+          ) : null}
         </div>
       ) : null}
       <div
@@ -120,9 +258,13 @@ export default function StructureDiagram({
           position: "relative",
           width: "100%",
           aspectRatio: `${viewW} / ${viewH}`,
-          background: "var(--bar-subtle-bg, #f0ece6)",
-          border: "1px solid var(--bar-border, rgba(0, 0, 0, 0.08))",
-          borderRadius: "var(--radius-badge, 4px)",
+          background: compact
+            ? "transparent"
+            : "var(--bar-subtle-bg, #f0ece6)",
+          border: compact
+            ? "none"
+            : "1px solid var(--bar-border, rgba(0, 0, 0, 0.08))",
+          borderRadius: compact ? "0" : "var(--radius-badge, 4px)",
           overflow: "hidden",
         }}
       >
@@ -152,20 +294,39 @@ export default function StructureDiagram({
             const rw = Number(region.w) || 0;
             const rh = ((Number(region.h) || 0) / 100) * viewH;
             const label = resolveRegionLabel(region, locale);
+            const regionText = fitRegionLabel(label, rw, rh, fontSize);
             const targetIndex = resolveTargetIndex(region.target, rows, emakis);
             const clickable =
               targetIndex >= 0 && typeof onNavigate === "function";
+            const targetEmakiIndex = region.target?.emakiIndex;
+            const isActive =
+              activeEmakiIndex != null &&
+              ((Number.isInteger(targetEmakiIndex) &&
+                targetEmakiIndex === activeEmakiIndex) ||
+                (Boolean(activeEmaki) &&
+                  targetIndex >= 0 &&
+                  rows[targetIndex]?.linkId != null &&
+                  Number(rows[targetIndex].linkId) ===
+                    Number(activeEmaki.linkId)));
             return (
               <g
                 key={region.id || `region-${idx}`}
                 role={clickable ? "button" : undefined}
                 tabIndex={clickable ? 0 : undefined}
-                onClick={clickable ? () => onNavigate(targetIndex) : undefined}
+                onClick={
+                  clickable
+                    ? (e) => {
+                        e.stopPropagation();
+                        onNavigate(targetIndex);
+                      }
+                    : undefined
+                }
                 onKeyDown={
                   clickable
                     ? (e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
+                          e.stopPropagation();
                           onNavigate(targetIndex);
                         }
                       }
@@ -184,32 +345,54 @@ export default function StructureDiagram({
                   height={rh}
                   rx="0.8"
                   fill={
-                    clickable
-                      ? "var(--era-soft-bg, rgba(255, 140, 119, 0.12))"
-                      : "transparent"
+                    isActive
+                      ? "var(--era-soft-bg, rgba(255, 140, 119, 0.24))"
+                      : clickable
+                        ? "var(--era-soft-bg, rgba(255, 140, 119, 0.12))"
+                        : "transparent"
                   }
                   stroke="var(--era-accent, #ff8c77)"
-                  strokeWidth="0.6"
+                  strokeWidth={isActive ? "1.4" : "0.6"}
                   vectorEffect="non-scaling-stroke"
                 />
-                {label ? (
+                {regionText.lines.length > 0 ? (
                   <text
                     x={rx + rw / 2}
-                    y={ry + rh / 2}
+                    y={
+                      regionText.lines.length === 1
+                        ? ry + rh / 2
+                        : ry +
+                          rh / 2 -
+                          ((regionText.lines.length - 1) *
+                            regionText.lineHeight) /
+                            2
+                    }
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fill="var(--clr-text)"
-                    fontSize={fontSize}
+                    fontSize={regionText.fontSize}
                     style={{
                       fontFamily: "var(--font-ui)",
                       fontWeight: 700,
                       pointerEvents: "none",
                       paintOrder: "stroke",
-                      stroke: "rgba(255, 255, 255, 0.85)",
-                      strokeWidth: 0.7,
+                      stroke: "rgba(255, 255, 255, 0.9)",
+                      strokeWidth: compact ? 1.0 : 0.7,
                     }}
                   >
-                    {label}
+                    {regionText.lines.length === 1 ? (
+                      label
+                    ) : (
+                      regionText.lines.map((line, lineIdx) => (
+                        <tspan
+                          key={lineIdx}
+                          x={rx + rw / 2}
+                          dy={lineIdx === 0 ? 0 : regionText.lineHeight}
+                        >
+                          {line}
+                        </tspan>
+                      ))
+                    )}
                   </text>
                 ) : null}
               </g>
@@ -222,7 +405,7 @@ export default function StructureDiagram({
           style={{
             margin: 0,
             fontFamily: "var(--font-story)",
-            fontSize: "0.7rem",
+            fontSize: compact ? "0.66rem" : "0.7rem",
             lineHeight: 1.45,
             color: "var(--clr-text-muted)",
           }}

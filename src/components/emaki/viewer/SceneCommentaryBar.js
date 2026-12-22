@@ -969,6 +969,8 @@ const SceneCommentaryBar = ({
             readMoreLabel={readMoreLabel}
             activeSliceNumber={activeSliceNumber}
             sectionNav={carouselNav}
+            navIndex={navIndex}
+            onOpenSectionIndexModal={shell.openIndexModal}
           />
           <div className={styles.utilityActions}>
             {quizFab}

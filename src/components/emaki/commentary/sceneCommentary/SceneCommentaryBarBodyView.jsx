@@ -11,22 +11,28 @@ import {
   EmakiModeTabs,
   EmakiSceneBodyContent,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
+import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
 import styles from "@/styles/SceneCommentaryBar.module.css";
 import portraitStyles from "@/styles/PortraitCommentaryBar.module.css";
 
 // 左右カルーセル矢印付きで本文を包む（矢印が無い場合は本文のみ）
-function renderWithNav(bodyEl, sectionNav) {
+function renderWithNav(bodyEl, sectionNav, compactNav = false) {
   if (!sectionNav) return bodyEl;
   const { left, right, onNavigate, emptyLeft, emptyRight, ariaLabel } = sectionNav;
+  const navBtnCompactStyle = compactNav
+    ? { flex: "0 0 20px", width: 20, minWidth: 18, maxWidth: 20, fontSize: "1.05rem" }
+    : undefined;
   return (
     <div
       className={portraitStyles.bodyRow}
       role="navigation"
       aria-label={ariaLabel}
+      style={compactNav ? { gap: 0, padding: "0 2px" } : undefined}
     >
       <button
         type="button"
         className={portraitStyles.bodyNavBtn}
+        style={navBtnCompactStyle}
         disabled={!left}
         aria-label={left ? left.title : emptyLeft}
         onClick={(e) => {
@@ -40,6 +46,7 @@ function renderWithNav(bodyEl, sectionNav) {
       <button
         type="button"
         className={portraitStyles.bodyNavBtn}
+        style={navBtnCompactStyle}
         disabled={!right}
         aria-label={right ? right.title : emptyRight}
         onClick={(e) => {
@@ -75,6 +82,8 @@ export function SceneCommentaryBarBodyView({
   readMoreLabel,
   activeSliceNumber,
   sectionNav = null,
+  navIndex = null,
+  onOpenSectionIndexModal = null,
 }) {
   if (showFolkloreList) {
     return (
@@ -177,6 +186,7 @@ export function SceneCommentaryBarBodyView({
         setContentTab={emaki.setContentTab}
         onClearSelectedSpot={onClearSelectedSpot}
         panels={data?.panels}
+        structure={emaki.structure}
       />
       {renderWithNav(
         <EmakiSceneBodyBlock
@@ -191,8 +201,12 @@ export function SceneCommentaryBarBodyView({
           readMoreLabel={readMoreLabel}
           panels={data?.panels}
           activeSliceNumber={activeSliceNumber}
+          emakis={data?.emakis}
+          navIndex={navIndex}
+          onOpenSectionIndexModal={onOpenSectionIndexModal}
         />,
-        sectionNav
+        sectionNav,
+        emaki.contentTab === "structure" && Boolean(emaki.structure)
       )}
     </>
   );
@@ -210,8 +224,33 @@ function EmakiSceneBodyBlock({
   readMoreLabel,
   panels,
   activeSliceNumber,
+  emakis = null,
+  navIndex = null,
+  onOpenSectionIndexModal = null,
 }) {
   const isPanelTab = emaki.contentTab === "panel";
+  const isStructureTab =
+    emaki.contentTab === "structure" && Boolean(emaki.structure);
+  if (isStructureTab) {
+    return (
+      <div
+        className={styles.body}
+        style={{ cursor: "default", padding: "0 2px 2px" }}
+      >
+        <StructureDiagram
+          structure={emaki.structure}
+          locale={locale}
+          rows={emaki.indexRows}
+          emakis={emakis}
+          activeEmakiIndex={navIndex}
+          onNavigate={emaki.handleNavigate}
+          compact
+          onExpand={onOpenSectionIndexModal || undefined}
+          expandLabel={t("viewer.sectionList")}
+        />
+      </div>
+    );
+  }
   const bodyCommon = {
     className: styles.body,
     role: "button",

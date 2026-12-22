@@ -16,6 +16,7 @@ import {
   resolveActivePanel,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
+import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
 import shared from "@/styles/SceneCommentaryBar.module.css";
 import styles from "@/styles/PortraitCommentaryBar.module.css";
 import { faCircleInfo, faList } from "@fortawesome/free-solid-svg-icons";
@@ -173,6 +174,8 @@ export default function PortraitCommentaryBar({
     }
 
     const isPanelTab = emaki.contentTab === "panel";
+    const isStructureTab =
+      emaki.contentTab === "structure" && Boolean(emaki.structure);
     const textWrapClass = isPanelTab
       ? shared.bodyTextPanelRoot
       : `${shared.bodyText} ${styles.bodyText} ${
@@ -180,7 +183,19 @@ export default function PortraitCommentaryBar({
             ? shared.bodyTextClassical
             : ""
         }`;
-    const bodyInner = (
+    const bodyInner = isStructureTab ? (
+      <StructureDiagram
+        structure={emaki.structure}
+        locale={locale}
+        rows={emaki.indexRows}
+        emakis={data?.emakis}
+        activeEmakiIndex={navIndex}
+        onNavigate={emaki.handleNavigate}
+        compact
+        onExpand={onOpenSectionIndexModal || undefined}
+        expandLabel={t("viewer.sectionList")}
+      />
+    ) : (
       <span className={textWrapClass}>
         <EmakiSceneBodyContent
           isByobuSpotMode={false}
@@ -210,14 +225,16 @@ export default function PortraitCommentaryBar({
     const bodyNode = (
       <div
         className={`${shared.body} ${styles.body}`}
-        role="button"
-        tabIndex={0}
-        aria-expanded={shell.expanded}
-        aria-label={
-          shell.expanded
-            ? t("viewer.closeDetails")
-            : t("viewer.seeDetailsOfSection")
-        }
+        {...(isStructureTab
+          ? { style: { cursor: "default", padding: "0 2px 2px" } }
+          : {
+              role: "button",
+              tabIndex: 0,
+              "aria-expanded": shell.expanded,
+              "aria-label": shell.expanded
+                ? t("viewer.closeDetails")
+                : t("viewer.seeDetailsOfSection"),
+            })}
       >
         {bodyInner}
       </div>
@@ -311,15 +328,20 @@ export default function PortraitCommentaryBar({
       onNav = (idx) => emaki.handleNavigate(idx);
     }
 
+    const compactNavBtnStyle = isStructureTab
+      ? { flex: "0 0 20px", width: 20, minWidth: 18, maxWidth: 20, fontSize: "1.05rem" }
+      : undefined;
     return (
       <div
         className={styles.bodyRow}
         role="navigation"
         aria-label={navAria}
+        style={isStructureTab ? { gap: 0, padding: "0 2px" } : undefined}
       >
         <button
           type="button"
           className={styles.bodyNavBtn}
+          style={compactNavBtnStyle}
           disabled={!leftItem}
           aria-label={leftItem ? leftItem.title : emptyPrev}
           onClick={(e) => {
@@ -333,6 +355,7 @@ export default function PortraitCommentaryBar({
         <button
           type="button"
           className={styles.bodyNavBtn}
+          style={compactNavBtnStyle}
           disabled={!rightItem}
           aria-label={rightItem ? rightItem.title : emptyNext}
           onClick={(e) => {
@@ -532,6 +555,7 @@ export default function PortraitCommentaryBar({
                   setContentTab={emaki.setContentTab}
                   onClearSelectedSpot={onClearSelectedSpot}
                   panels={data?.panels}
+                  structure={emaki.structure}
                 />
               )}
               {renderBody()}

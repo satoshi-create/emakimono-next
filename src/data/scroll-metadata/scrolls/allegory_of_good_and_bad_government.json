@@ -161,6 +161,76 @@
       "srcWidth": 2365
     }
   ],
+  "originalStructure": {
+    "type": "wall-layout",
+    "title": "九人評議会の間 壁面配置（北＝上・西＝左・東＝右）",
+    "titleEn": "Sala dei Nove wall layout (north top, west left, east right)",
+    "caption": "実際の壁画は北壁・西壁・東壁のコの字型に配置されている。各区域をタップすると該当する段へ移動する。",
+    "captionEn": "The frescoes wrap around the north, west, and east walls in a U shape. Tap a region to jump to its scene.",
+    "aspect": "16 / 10",
+    "regions": [
+      {
+        "id": "north-allegory-good",
+        "label": "第3段 善政の寓意",
+        "labelEn": "3. Allegory of Good Government (North wall)",
+        "x": 25,
+        "y": 4,
+        "w": 50,
+        "h": 28,
+        "target": {
+          "emakiIndex": 5
+        }
+      },
+      {
+        "id": "west-north-bad-city",
+        "label": "第2段 悪政の寓意と都市における悪政の効果",
+        "labelEn": "2. Allegory and City Effects of Bad Government (West wall, north)",
+        "x": 2,
+        "y": 4,
+        "w": 21,
+        "h": 44,
+        "target": {
+          "emakiIndex": 3
+        }
+      },
+      {
+        "id": "west-south-bad-country",
+        "label": "第1段 農村における悪政の効果",
+        "labelEn": "1. Countryside Effects of Bad Government (West wall, south)",
+        "x": 2,
+        "y": 50,
+        "w": 21,
+        "h": 44,
+        "target": {
+          "emakiIndex": 1
+        }
+      },
+      {
+        "id": "east-north-good-city",
+        "label": "第4段 都市における善政の効果",
+        "labelEn": "4. City Effects of Good Government (East wall, north)",
+        "x": 77,
+        "y": 4,
+        "w": 21,
+        "h": 44,
+        "target": {
+          "emakiIndex": 7
+        }
+      },
+      {
+        "id": "east-south-good-country",
+        "label": "第5段 農村における善政の効果",
+        "labelEn": "5. Countryside Effects of Good Government (East wall, south)",
+        "x": 77,
+        "y": 50,
+        "w": 21,
+        "h": 44,
+        "target": {
+          "emakiIndex": 9
+        }
+      }
+    ]
+  },
   "title_en": "The Allegory of Good and Bad Government",
   "readingDirection": "ltr",
   "title_zh": "善政与恶政的寓意及其效果",

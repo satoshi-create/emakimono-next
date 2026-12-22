@@ -28,6 +28,14 @@ const VIEWER_PANEL_LABELS = {
     "zh-Hans": "章节解说",
     ko: "장 해설",
   },
+  structureTab: {
+    ja: "配置図",
+    en: "Layout",
+    es: "Plano",
+    fr: "Plan",
+    "zh-Hans": "配置图",
+    ko: "배치도",
+  },
   folkloreChip: {
     ja: "絵引",
     en: "Folklore Index",
@@ -219,9 +227,10 @@ export function EmakiModeTabs({
   setContentTab,
   onClearSelectedSpot,
   panels,
+  structure = null,
 }) {
   const hasPanels = Array.isArray(panels) && panels.length > 0;
-  if (isByobuSpotMode || (!showModeTabs && !hasPanels)) return null;
+  if (isByobuSpotMode || (!showModeTabs && !hasPanels && !structure)) return null;
   return (
     <div
       className={styles.modeTabs}
@@ -337,6 +346,23 @@ export function EmakiModeTabs({
           onClick={() => setContentTab("panel")}
         >
           {viewerPanelLabel("panelTab", locale)}
+        </button>
+      ) : null}
+      {structure ? (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={contentTab === "structure"}
+          className={`${styles.modeTab} ${
+            contentTab === "structure" ? styles.modeTabActive : ""
+          }`}
+          onClick={() => {
+            setIsFolkloreOpen?.(false);
+            setViewMode?.("commentary");
+            setContentTab("structure");
+          }}
+        >
+          {viewerPanelLabel("structureTab", locale)}
         </button>
       ) : null}
     </div>
