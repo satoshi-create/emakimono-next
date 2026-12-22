@@ -2,16 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
+import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
 import styles from "@/styles/SceneCommentaryBar.module.css";
 
 // 目次タブの多言語ラベル（未定義ロケールは en にフォールバック）
 const INDEX_TAB_LABELS = {
-  ja: { sections: "目次", likes: "いいね", spots: "スポットピン" },
-  en: { sections: "Chapters", likes: "Most Liked", spots: "Spots" },
-  es: { sections: "Índice", likes: "Más gustados", spots: "Puntos" },
-  fr: { sections: "Index", likes: "Plus aimés", spots: "Points" },
-  ko: { sections: "목차", likes: "좋아요순", spots: "스팟" },
-  "zh-Hans": { sections: "目录", likes: "点赞最多", spots: "看点" },
+  ja: { sections: "目次", likes: "いいね", spots: "スポットピン", structure: "構造" },
+  en: { sections: "Chapters", likes: "Most Liked", spots: "Spots", structure: "Structure" },
+  es: { sections: "Índice", likes: "Más gustados", spots: "Puntos", structure: "Estructura" },
+  fr: { sections: "Index", likes: "Plus aimés", spots: "Points", structure: "Structure" },
+  ko: { sections: "목차", likes: "좋아요순", spots: "스팟", structure: "구조" },
+  "zh-Hans": { sections: "目录", likes: "点赞最多", spots: "看点", structure: "结构" },
 };
 
 const CommentarySectionIndex = ({
@@ -28,6 +29,8 @@ const CommentarySectionIndex = ({
   spotIndexRows = [],
   spotActiveIndex = -1,
   onNavigateSpot,
+  structure = null,
+  emakis = null,
 }) => {
   const router = useRouter();
   const locale = router?.locale || "ja";
@@ -52,7 +55,9 @@ const CommentarySectionIndex = ({
 
   const activeLinkId = indexRows[activeIndex]?.linkId;
   const hasSpotTab = spotIndexRows.length > 0;
+  const hasStructureTab = Boolean(structure);
   const isSpotTab = hasSpotTab && indexTab === "spots";
+  const isStructureTab = hasStructureTab && indexTab === "structure";
   const spotRows = useMemo(
     () => spotIndexRows.map((row, order) => ({ row, order })),
     [spotIndexRows]
@@ -88,9 +93,11 @@ const CommentarySectionIndex = ({
         <button
           type="button"
           role="tab"
-          aria-selected={!isSpotTab && sortOrder === "default"}
+          aria-selected={!isSpotTab && !isStructureTab && sortOrder === "default"}
           className={`${styles.indexTab} ${
-            !isSpotTab && sortOrder === "default" ? styles.indexTabActive : ""
+            !isSpotTab && !isStructureTab && sortOrder === "default"
+              ? styles.indexTabActive
+              : ""
           }`}
           onClick={() => {
             setIndexTab("sections");
@@ -103,9 +110,11 @@ const CommentarySectionIndex = ({
           <button
             type="button"
             role="tab"
-            aria-selected={!isSpotTab && sortOrder === "likes"}
+            aria-selected={!isSpotTab && !isStructureTab && sortOrder === "likes"}
             className={`${styles.indexTab} ${
-              !isSpotTab && sortOrder === "likes" ? styles.indexTabActive : ""
+              !isSpotTab && !isStructureTab && sortOrder === "likes"
+                ? styles.indexTabActive
+                : ""
             }`}
             onClick={() => {
               setIndexTab("sections");
@@ -128,7 +137,29 @@ const CommentarySectionIndex = ({
             {`${tabLabels.spots} (${spotIndexRows.length})`}
           </button>
         ) : null}
+        {hasStructureTab ? (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isStructureTab}
+            className={`${styles.indexTab} ${
+              isStructureTab ? styles.indexTabActive : ""
+            }`}
+            onClick={() => setIndexTab("structure")}
+          >
+            {tabLabels.structure}
+          </button>
+        ) : null}
       </div>
+      {isStructureTab ? (
+        <StructureDiagram
+          structure={structure}
+          locale={locale}
+          rows={indexRows}
+          emakis={emakis}
+          onNavigate={onNavigate}
+        />
+      ) : (
       <nav
         className={`${styles.sectionIndex} ${isLtr ? styles.ltr : ""} ${variant === "modal" ? styles.modalSectionIndex : ""}`}
         aria-label={t("viewer.sectionList")}
@@ -213,6 +244,7 @@ const CommentarySectionIndex = ({
           );
         })}
       </nav>
+      )}
     </>
   );
 };

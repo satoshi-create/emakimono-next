@@ -98,6 +98,39 @@ export interface EmakiSceneItem {
 
 /**
  * =============================================================================
+ * 2.9 元の構造・配置位置（目次「構造」タブ用の任意フィールド）
+ * -----------------------------------------------------------------------------
+ * 既存作品は未定義のまま無影響。regions の座標は図解領域内の %（0〜100）。
+ * =============================================================================
+ */
+export interface EmakiOriginalStructureRegion {
+  id: string;
+  label: string;
+  labelEn?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  target?: {
+    emakiIndex?: number;
+    chapter?: string;
+    linkId?: number | string;
+  };
+}
+
+export interface EmakiOriginalStructure {
+  type: string;
+  title: string;
+  titleEn?: string;
+  caption?: string;
+  captionEn?: string;
+  image?: string;
+  aspect?: number | string;
+  regions?: EmakiOriginalStructureRegion[];
+}
+
+/**
+ * =============================================================================
  * 3. 絵巻メタデータ1巻分型定義 (EmakiMetadata)
  * -----------------------------------------------------------------------------
  * scroll-metadata/scrolls/{titleen}.json のスキーマ契約。
@@ -139,6 +172,8 @@ export interface EmakiMetadata {
   emakis: EmakiSceneItem[];
   /** パノラマ／panels パイプライン用の巻全体スポット */
   spots?: EmakiSpot[];
+  /** 目次「構造」タブ用の元の構造・配置位置図解（任意） */
+  originalStructure?: EmakiOriginalStructure;
   title_zh?: string;
   author_zh?: string;
   era_zh?: string;

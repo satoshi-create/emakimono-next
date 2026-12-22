@@ -197,6 +197,19 @@
   }
 }
 
+/* 配置図タブ: コメンタリーバー内で収まる高さにし、必要ならスクロール */
+.bar[data-content-tab="structure"] .body {
+  max-height: min(42vh, 300px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-height: 768px) {
+  .bar[data-content-tab="structure"] .body {
+    max-height: min(38vh, 240px);
+  }
+}
+
 /* 解説 / 現代文 / 古文 — 下線タブ（枠線・塗りつぶしなし） */
 .modeTabs {
   display: flex;

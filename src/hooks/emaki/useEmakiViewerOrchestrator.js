@@ -419,6 +419,7 @@ export default function useEmakiViewerOrchestrator({
     handleToId,
     detectCurrentSceneRef,
     readingDirection: data?.readingDirection || "rtl",
+    isZoomed,
   });
 
   const { showWheelToast, setShowWheelToast } = useEmakiViewerLifecycle({

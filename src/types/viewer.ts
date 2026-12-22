@@ -105,6 +105,8 @@ export type UseScrollPositionRestoreParams = {
   toggleFullscreen: boolean;
   orientation: string;
   navIndex?: number;
+  /** ズーム中は先頭スクロール初期化をスキップする */
+  isZoomed?: boolean;
   handleToId?: (
     id: number,
     opts?: {

@@ -284,6 +284,148 @@
       "srcWidth": 1308
     }
   ],
+  "originalStructure": {
+    "type": "ceiling",
+    "title": "システィーナ礼拝堂天井画（中央軸・創世記）",
+    "titleEn": "Sistine Chapel Ceiling (Central Axis: Genesis)",
+    "caption": "天井中央軸に並ぶ預言者ヨナ、創世記の9場面、預言者ゼカリヤの全11段（emakis の左→右順）。上段が第1〜6段、下段が第7〜11段に対応し、各区域をタップすると該当シーンへ移動する。",
+    "captionEn": "All eleven bays along the central axis of the ceiling: the Prophet Jonah, the nine Genesis scenes, and the Prophet Zechariah, in scroll order (left to right). The top row covers scenes 1–6 and the bottom row scenes 7–11; tap a region to jump to its scene.",
+    "aspect": "16 / 4",
+    "regions": [
+      {
+        "id": "jonah",
+        "label": "1 ヨナ",
+        "labelEn": "1. Jonah",
+        "x": 2,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 1
+        }
+      },
+      {
+        "id": "light-darkness",
+        "label": "2 光と闇",
+        "labelEn": "2. Light & Darkness",
+        "x": 18.2,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 3
+        }
+      },
+      {
+        "id": "sun-moon-plants",
+        "label": "3 日月と植物",
+        "labelEn": "3. Sun, Moon & Plants",
+        "x": 34.4,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 5
+        }
+      },
+      {
+        "id": "earth-waters",
+        "label": "4 大地と水",
+        "labelEn": "4. Earth & Waters",
+        "x": 50.6,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 7
+        }
+      },
+      {
+        "id": "creation-adam",
+        "label": "5 アダム",
+        "labelEn": "5. Creation of Adam",
+        "x": 66.8,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 9
+        }
+      },
+      {
+        "id": "creation-eve",
+        "label": "6 イヴ",
+        "labelEn": "6. Creation of Eve",
+        "x": 83,
+        "y": 2,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 11
+        }
+      },
+      {
+        "id": "fall-expulsion",
+        "label": "7 原罪と追放",
+        "labelEn": "7. Fall & Expulsion",
+        "x": 2,
+        "y": 52,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 13
+        }
+      },
+      {
+        "id": "sacrifice-noah",
+        "label": "8 ノアの犠牲",
+        "labelEn": "8. Sacrifice of Noah",
+        "x": 18.2,
+        "y": 52,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 15
+        }
+      },
+      {
+        "id": "great-flood",
+        "label": "9 大洪水",
+        "labelEn": "9. The Great Flood",
+        "x": 34.4,
+        "y": 52,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 17
+        }
+      },
+      {
+        "id": "drunkenness-noah",
+        "label": "10 ノアの酔態",
+        "labelEn": "10. Drunkenness of Noah",
+        "x": 50.6,
+        "y": 52,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 19
+        }
+      },
+      {
+        "id": "zechariah",
+        "label": "11 ゼカリヤ",
+        "labelEn": "11. Zechariah",
+        "x": 66.8,
+        "y": 52,
+        "w": 15,
+        "h": 46,
+        "target": {
+          "emakiIndex": 21
+        }
+      }
+    ]
+  },
   "title_en": "Sistine Chapel Ceiling (Genesis)",
   "readingDirection": "ltr",
   "title_zh": "西斯廷礼拜堂天顶画（创世记）",

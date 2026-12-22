@@ -139,6 +139,7 @@ export function useEmakiSceneCommentary({
     const panelsArg = data?.panels;
     return filterEkotobas.map((item) => ({
       linkId: item.linkId,
+      chapter: item.chapter,
       title: isEn
         ? ChaptersTitle(
             titleen,
@@ -629,6 +630,7 @@ const kobunHtml =
     isKusouzu,
     era,
     eraen,
+    structure: data?.originalStructure,
     current,
     filterEkotobas,
     activeIndex,

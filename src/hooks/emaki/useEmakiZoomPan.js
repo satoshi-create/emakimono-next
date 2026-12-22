@@ -424,7 +424,12 @@ export default function useEmakiZoomPan({
     if (!isZoomed) return undefined;
     const { x, y, scale: focusScale } = focusPointRef.current;
     applyScaleAtPoint(focusScale, x, y);
-    return undefined;
+    // レイアウト確定直後の実測で可動域が変わっていた場合に 1 回だけ再クランプする
+    const rafId = requestAnimationFrame(() => {
+      if (!isZoomedRef.current) return;
+      applyScale(scaleRef.current);
+    });
+    return () => cancelAnimationFrame(rafId);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- focusRevision / isZoomed のみで再実行
   }, [isZoomed, focusRevision]);
 

@@ -139,24 +139,49 @@ async function renderVisibleRegionToBlob({
 
   let drawnCount = 0;
   let corsFailedCount = 0;
-  for (const item of visible) {
-    const srcUrl = item.img.currentSrc || item.img.src || "";
-    let loaded = null;
-    if (srcUrl) {
-      loaded = await loadCrossOriginImage(srcUrl);
-      if (!loaded) {
-        corsFailedCount += 1;
-        console.error(
-          "[useZoomAskAi] crossOrigin image load failed (CORS header missing or network error); falling back to DOM <img>",
-          {
-            src: srcUrl.slice(0, 240),
-            sceneIndex: item.img.dataset?.sceneIndex ?? null,
-            domComplete: item.img.complete,
-            domNaturalWidth: item.img.naturalWidth,
-            domCrossOrigin: item.img.crossOrigin ?? null,
-          }
-        );
+  // 可視画像の読み込みを並列化（直列 await による累積待ちを解消）
+  const prefetched = await Promise.all(
+    visible.map(async (item) => {
+      const srcUrl = item.img.currentSrc || item.img.src || "";
+      if (!srcUrl) return { srcUrl, loaded: null };
+      const isSameOrigin = (() => {
+        try {
+          return (
+            typeof window !== "undefined" &&
+            new URL(srcUrl, window.location.href).origin ===
+              window.location.origin
+          );
+        } catch {
+          return false;
+        }
+      })();
+      // 既に描画済みの DOM <img> は再取得せずそのまま使う（同一オリジン or CORS 済み）
+      if (
+        item.img.complete &&
+        item.img.naturalWidth > 0 &&
+        (isSameOrigin || item.img.crossOrigin === "anonymous")
+      ) {
+        return { srcUrl, loaded: item.img };
       }
+      const loaded = await loadCrossOriginImage(srcUrl);
+      return { srcUrl, loaded };
+    })
+  );
+  for (let i = 0; i < visible.length; i += 1) {
+    const item = visible[i];
+    const { srcUrl, loaded } = prefetched[i];
+    if (srcUrl && !loaded) {
+      corsFailedCount += 1;
+      console.error(
+        "[useZoomAskAi] crossOrigin image load failed (CORS header missing or network error); falling back to DOM <img>",
+        {
+          src: srcUrl.slice(0, 240),
+          sceneIndex: item.img.dataset?.sceneIndex ?? null,
+          domComplete: item.img.complete,
+          domNaturalWidth: item.img.naturalWidth,
+          domCrossOrigin: item.img.crossOrigin ?? null,
+        }
+      );
     }
     const source = loaded?.naturalWidth ? loaded : item.img;
     if (source === item.img && !(await waitForDomImageReady(item.img))) {

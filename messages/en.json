@@ -91,6 +91,7 @@
     "shortVideoSaved": "Video saved (direct SNS sharing works on phones over HTTPS)",
     "shortVideoShareFailed": "Saved to device because direct sharing is unsupported.",
     "askAi": "Ask AI",
+    "askAiComingSoon": "Coming soon",
     "askAiGenerating": "Preparing…",
     "askAiSaved": "Image saved and prompt copied",
     "askAiImageCopied": "Image copied (paste with Ctrl+V)",

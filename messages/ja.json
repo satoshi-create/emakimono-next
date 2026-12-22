@@ -91,6 +91,7 @@
     "shortVideoSaved": "動画を保存しました（スマホHTTPS環境では直接SNS共有が可能）",
     "shortVideoShareFailed": "直接共有できないため端末に保存しました",
     "askAi": "AIに聞く",
+    "askAiComingSoon": "準備中",
     "askAiGenerating": "準備中…",
     "askAiSaved": "画像を保存し、質問文をコピーしました",
     "askAiImageCopied": "画像をコピーしました（Ctrl+Vで貼り付け）",

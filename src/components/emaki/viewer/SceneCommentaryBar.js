@@ -647,6 +647,8 @@ const SceneCommentaryBar = ({
                 byobu.handleNavigateSpot(spotIdx);
                 closeIndexModal();
               }}
+              structure={data?.originalStructure}
+              emakis={data?.emakis}
             />
           </div>
         </div>
@@ -967,6 +969,8 @@ const SceneCommentaryBar = ({
             readMoreLabel={readMoreLabel}
             activeSliceNumber={activeSliceNumber}
             sectionNav={carouselNav}
+            navIndex={navIndex}
+            onOpenSectionIndexModal={shell.openIndexModal}
           />
           <div className={styles.utilityActions}>
             {quizFab}
