@@ -19,12 +19,13 @@ alwaysApply: false
 - レポート: `analytics/reports/{date}/summary.md`, `merged.json`
 - KPI: `analytics/kpi.yaml`
 
-## Scroll / Cloudinary
+## Scroll / R2
 
 - 命名: `docs/operations/naming-convention.md`（B 形式 public_id）
 - `scroll_id`（kebab-case）と `titleen`（URL スラッグ）は別物
 - `scrolls/` は gitignore — ローカルのみ
+- 公開 URL 検証: `node scripts/verify-r2-assets.mjs`
 
 ## Secrets
 
-`.env*`, `GOOGLE_CREDENTIALS_BASE64`, Cloudinary keys をコードやコミットに含めない。
+`.env*`, `GOOGLE_CREDENTIALS_BASE64`, Cloudflare R2 / API トークンをコードやコミットに含めない。

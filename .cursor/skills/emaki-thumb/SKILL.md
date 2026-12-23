@@ -81,13 +81,13 @@ node src/script/generateOgImages.js  # SKIP が出る = ローカル thumb が�
 2. `image-metadata-cache.json` の `emakis[]` で `cat: "image"` のシーン
 3. 縦長（portrait）シーンは横に強くクロップされる → **横長・正方に近いシーンを優先**（安住院本 1_01__02 775×1080 は不適、1_04__02 1561×1080 を採用した実績あり）
 
-### 3. 画像を Cloudinary から取得
+### 3. 画像を R2 から取得
 
 ```
-https://res.cloudinary.com/dw2gjxrrf/image/upload/emakimono/{public_id}.jpg
+https://assets.emakimono.com/emakimono/{public_id}.webp
 ```
 
-一時保存: `scrolls/_tmp-thumb/{titleen}.jpg`（gitignore 対象）
+一時保存: `scrolls/_tmp-thumb/{titleen}.webp`（gitignore 対象）
 
 ### 4. Figma で組版
 

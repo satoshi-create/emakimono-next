@@ -92,7 +92,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901520/emakimono/hyakki-utokyo__hyakki-utokyo_1_01__01.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_01__01.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 2714
@@ -101,7 +101,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901520/emakimono/hyakki-utokyo__hyakki-utokyo_1_01__02.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_01__02.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_01__02",
       "srcHeight": 1080,
       "srcWidth": 2714
@@ -119,7 +119,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901520/emakimono/hyakki-utokyo__hyakki-utokyo_1_02__01.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_02__01.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_02__01",
       "srcHeight": 1080,
       "srcWidth": 2527
@@ -128,7 +128,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901523/emakimono/hyakki-utokyo__hyakki-utokyo_1_02__02.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_02__02.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_02__02",
       "srcHeight": 1080,
       "srcWidth": 2527
@@ -146,7 +146,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901523/emakimono/hyakki-utokyo__hyakki-utokyo_1_03__01.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_03__01.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 3088
@@ -155,7 +155,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901523/emakimono/hyakki-utokyo__hyakki-utokyo_1_03__02.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_03__02.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_03__02",
       "srcHeight": 1080,
       "srcWidth": 3088
@@ -164,7 +164,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901525/emakimono/hyakki-utokyo__hyakki-utokyo_1_03__03.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_03__03.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_03__03",
       "srcHeight": 1080,
       "srcWidth": 3088
@@ -173,7 +173,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901526/emakimono/hyakki-utokyo__hyakki-utokyo_1_03__04.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_03__04.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_03__04",
       "srcHeight": 1080,
       "srcWidth": 3542
@@ -191,7 +191,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901525/emakimono/hyakki-utokyo__hyakki-utokyo_1_04__01.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_04__01.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_04__01",
       "srcHeight": 1080,
       "srcWidth": 3542
@@ -209,7 +209,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "v1787901529/emakimono/hyakki-utokyo__hyakki-utokyo_1_05__01.jpg",
+      "src": "emakimono/hyakki-utokyo__hyakki-utokyo_1_05__01.webp",
       "name": "hyakki-utokyo__hyakki-utokyo_1_05__01",
       "srcHeight": 1080,
       "srcWidth": 4069

@@ -497,6 +497,7 @@ const LazyImage = ({
           }
           if (retryCount < 1) {
             if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+            emittedFallbackReasonRef.current = "load_error";
             resetLoadStartTime();
             retryTimerRef.current = setTimeout(() => {
               retryTimerRef.current = null;

@@ -54,10 +54,10 @@ Copy-Item -Recurse scrolls\_template scrolls\my-new-scroll
 
 # 3. 検証
 py -3.14 scripts/preflight_scroll.py scrolls/my-new-scroll/scroll_config.yaml
-py -3.14 scripts/check_cloudinary_usage.py --warn-at 18 --fail-at 20 --no-save
+node scripts/verify-r2-assets.mjs --limit 20
 py -3.14 scripts/sync_all.py scrolls/my-new-scroll/scroll_config.yaml --dry-run
 
-# 4. 本番 sync（.env.local に CLOUDINARY_URL）
+# 4. 本番 sync（R2 用 .env.local を用意）
 py -3.14 scripts/sync_all.py scrolls/my-new-scroll/scroll_config.yaml
 ```
 

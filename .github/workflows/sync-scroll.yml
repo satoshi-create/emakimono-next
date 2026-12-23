@@ -1,6 +1,6 @@
-name: Sync scroll to Cloudinary
+name: Sync scroll to R2
 
-# Cloudinary upload runs only via manual dispatch (no push trigger).
+# R2 upload runs only via manual dispatch (no push trigger).
 # Default: --skip-upload to avoid duplicate uploads after local sync.
 # See docs/operations/scroll-pipeline.md
 
@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       skip_upload:
-        description: 'Skip Cloudinary upload (JSON only). Uncheck to upload from CI (opt-in).'
+        description: 'Skip R2 upload (JSON only). Uncheck to upload from CI (opt-in).'
         required: false
         default: true
         type: boolean
@@ -56,17 +56,12 @@ jobs:
           head -20 "$CONFIG"
 
       - name: Run sync pipeline
-        env:
-          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
         run: |
           CONFIG="${{ github.event.inputs.config_path }}"
           SKIP_FLAG="--skip-upload"
           if [ "${{ github.event.inputs.skip_upload }}" = "false" ]; then
             SKIP_FLAG=""
-            if [ -z "$CLOUDINARY_URL" ]; then
-              echo "Error: CLOUDINARY_URL secret is required when upload is enabled"
-              exit 1
-            fi
+            echo "Note: R2 upload from CI requires wrangler auth (Cloudflare API token) on the runner."
           fi
           python scripts/sync_all.py "$CONFIG" $SKIP_FLAG
 
