@@ -108,6 +108,21 @@ ga4_reports:
       - sessions
     limit: 10
 
+  # 海外・多言語（国 × パス × デバイス。summary でボット除外・言語別集計）
+  - id: locale_by_country
+    dimensions:
+      - country
+      - region
+      - city
+      - deviceCategory
+      - pagePath
+    metrics:
+      - sessions
+      - engagedSessions
+      - engagementRate
+      - averageSessionDuration
+    limit: 1000
+
   - id: viewer_by_emaki
     optional: true
     requires_custom_dimension: emaki_id

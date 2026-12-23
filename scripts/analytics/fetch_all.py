@@ -32,6 +32,10 @@ from fetch_ga4 import run_fetch as run_ga4_fetch  # noqa: E402
 from fetch_bing import run_fetch as run_bing_fetch  # noqa: E402
 from fetch_gsc import ga4_style_to_iso, run_fetch as run_gsc_fetch  # noqa: E402
 from merge_report import merge_report  # noqa: E402
+from locale_overseas import (  # noqa: E402
+    format_overseas_locale_summary_lines,
+    summarize_locale_overseas,
+)
 from _errors import format_google_api_error  # noqa: E402
 
 
@@ -153,6 +157,38 @@ def _week_over_week_summary_lines(merged_path: Path) -> list[str]:
     lines.append("")
     return lines
 
+
+
+def _build_overseas_locale_lines(report_dir: Path) -> list[str]:
+    locale_json_path = report_dir / "ga4_locale_by_country.json"
+    bing_zh_path = report_dir / "bing_zh_hans_pages.json"
+    bing_zh_raw = None
+    if bing_zh_path.is_file():
+        try:
+            bing_zh_raw = json.loads(bing_zh_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            bing_zh_raw = None
+    if locale_json_path.is_file():
+        locale_rows = _load_json_list(locale_json_path)
+        if locale_rows:
+            return format_overseas_locale_summary_lines(
+                summarize_locale_overseas(locale_rows),
+                bing_pages_raw=bing_zh_raw,
+            )
+        return format_overseas_locale_summary_lines({}, data_missing=True)
+    if bing_zh_raw is not None:
+        return format_overseas_locale_summary_lines(
+            {
+                "overseas_sessions": 0,
+                "bot_sessions": 0,
+                "estimated_real_engaged_sessions": 0,
+                "table_rows": [],
+            },
+            bing_pages_raw=bing_zh_raw,
+            data_missing=True,
+        )
+    return []
+
 def write_summary(report_dir: Path, manifest: dict) -> Path:
     kpi = load_kpi_config()
     project = load_project_config()
@@ -175,8 +211,10 @@ def write_summary(report_dir: Path, manifest: dict) -> Path:
     quiz_lines: list[str] = []
     polaroid_lines: list[str] = []
     education_geo_lines: list[str] = []
+    overseas_locale_lines: list[str] = []
     env_lines: list[str] = []
     severity_lines: list[str] = []
+    overseas_locale_lines = _build_overseas_locale_lines(report_dir)
     if merged_path.is_file():
         merged = json.loads(merged_path.read_text(encoding="utf-8"))
         flagged = [r for r in merged.get("rows", []) if r.get("insight_flags")]
@@ -630,6 +668,20 @@ def write_summary(report_dir: Path, manifest: dict) -> Path:
             ]
         )
 
+    if overseas_locale_lines or (report_dir / "ga4_locale_by_country.json").is_file():
+        lines.extend(
+            [
+                "## 海外・多言語（推定実ユーザー）",
+                "",
+                *(
+                    overseas_locale_lines
+                    if overseas_locale_lines
+                    else format_overseas_locale_summary_lines({}, data_missing=True)
+                ),
+                "",
+            ]
+        )
+
     if env_lines:
         lines.extend(
             [
@@ -749,6 +801,7 @@ def write_summary(report_dir: Path, manifest: dict) -> Path:
             "4. `ga4_events_summary.json` — event counts",
             "5. `ga4_fallback_by_reason.json` — fallback reason breakdown",
             "6. `ga4_sessions_by_region.json` / `ga4_sessions_by_city.json` — geo",
+            "6b. `ga4_locale_by_country.json` — overseas locale × country（ボット除外集計用）",
             "7. `ga4_quiz_*.json` / `ga4_polaroid_*.json` — optional breakdowns（Admin 登録後）",
             "8. `ga4_fallback_crosstab.json` / `ga4_slow_crosstab.json` — device × emaki × reason",
             "9. `ga4_continuity_crosstab.json` — 閲覧継続の並列集計（Admin 登録後）",

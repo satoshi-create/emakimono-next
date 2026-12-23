@@ -133,7 +133,7 @@ def run_ga4_report(
                     item[name] = float(raw)
                 except ValueError:
                     item[name] = raw
-            elif name in ("sessions", "screenPageViews", "eventCount"):
+            elif name in ("sessions", "engagedSessions", "screenPageViews", "eventCount"):
                 try:
                     item[name] = int(float(raw))
                 except ValueError:
