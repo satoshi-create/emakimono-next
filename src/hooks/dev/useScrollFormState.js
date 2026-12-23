@@ -20,6 +20,8 @@ export function useScrollFormState(setResultLog) {
   const [imageItems, setImageItems] = useState([]);
   const [rtlPreview, setRtlPreview] = useState(true);
   const [templateUpdating, setTemplateUpdating] = useState(false);
+  const [originalStructureEnabled, setOriginalStructureEnabled] = useState(false);
+  const [originalStructureYaml, setOriginalStructureYaml] = useState("");
 
   const yamlScrollId = useMemo(() => extractYamlScalar(rawYaml, "scroll_id"), [rawYaml]);
   const yamlTitleen = useMemo(() => extractMetadataScalar(rawYaml, "titleen"), [rawYaml]);
@@ -282,5 +284,9 @@ export function useScrollFormState(setResultLog) {
     addFiles,
     removeImage,
     moveImage,
+    originalStructureEnabled,
+    setOriginalStructureEnabled,
+    originalStructureYaml,
+    setOriginalStructureYaml,
   };
 }

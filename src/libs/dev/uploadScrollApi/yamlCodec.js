@@ -252,9 +252,16 @@ export function readScrollConfigForLocal(scrollId) {
     doc.metadata && typeof doc.metadata === "object" && !Array.isArray(doc.metadata)
       ? doc.metadata
       : {};
+  const originalStructure =
+    doc.originalStructure &&
+    typeof doc.originalStructure === "object" &&
+    !Array.isArray(doc.originalStructure)
+      ? doc.originalStructure
+      : undefined;
   return {
     metadata,
     scenes: normalizeScenesFromDoc(doc.scenes),
     panels: normalizePanelsFromDoc(doc.panels),
+    ...(originalStructure ? { originalStructure } : {}),
   };
 }

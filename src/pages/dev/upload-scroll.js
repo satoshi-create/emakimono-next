@@ -48,6 +48,10 @@ function DevUploadScrollPage() {
     moveImage,
     knownEraens,
     addEraen,
+    originalStructureEnabled,
+    setOriginalStructureEnabled,
+    originalStructureYaml,
+    setOriginalStructureYaml,
   } = useScrollFormState((payload) => setResultLogRef.current(payload));
 
   const clearAllNumberedImages = () => {
@@ -74,7 +78,14 @@ function DevUploadScrollPage() {
     dismissLastSuccessResult,
     copyViewerUrl,
     submitUpload,
-  } = useScrollUploadSubmit({ rawYaml, yamlScrollId, yamlTitleen, imageItems });
+  } = useScrollUploadSubmit({
+    rawYaml,
+    yamlScrollId,
+    yamlTitleen,
+    imageItems,
+    originalStructureEnabled,
+    originalStructureYaml,
+  });
 
   setResultLogRef.current = setResultLog;
 
@@ -227,6 +238,10 @@ function DevUploadScrollPage() {
             isRtlSlice={slicer.isRtlSlice}
             knownEraens={knownEraens}
             addEraen={addEraen}
+            originalStructureEnabled={originalStructureEnabled}
+            setOriginalStructureEnabled={setOriginalStructureEnabled}
+            originalStructureYaml={originalStructureYaml}
+            setOriginalStructureYaml={setOriginalStructureYaml}
           />
 
           <section
@@ -287,6 +302,9 @@ function DevUploadScrollPage() {
                 <p className="mt-0 mb-3 font-semibold text-red-600">
                   エラー: {resultLog.error}
                 </p>
+              )}
+              {resultLog.warning && (
+                <p className="mt-0 mb-3 text-sm text-amber-700">{resultLog.warning}</p>
               )}
               {resultLog.ok != null && (
                 <p

@@ -51,7 +51,7 @@ graph TD
 ### 4.1 yamlCodec.js（①）
 * **シリアライズ**: `yamlQuote`, `yamlScalar`, `yamlLine`, `serializeYamlValue`, `serializeYamlObjectBody`, `serializeYamlObject`, `serializeScene`, `buildScrollConfigYaml`
 * **識別子抽出**: `extractScrollIdFromRawYaml`, `extractTitleenFromRawYaml`
-* **パース**: `parseYamlViaPyYaml`, `readScrollConfigForLocal`（`/usr/bin/python3` + `yaml.safe_load` → JSON）
+* **パース**: `parseYamlViaPyYaml`, `readScrollConfigForLocal`（`/usr/bin/python3` + `yaml.safe_load` → JSON。ルート `originalStructure` を任意で返却）
 
 ### 4.2 scrollValidator.js（②）
 * `validateScrollConfig(metadata, scenes, panels)` → `{ errors, warnings }`
@@ -62,6 +62,7 @@ graph TD
 * `sceneTextFields`, `normalizeSceneText`, `normalizeKeyword`
 * `buildChapters`, `buildMetaJson`, `buildScrollTextEntries`, `hasScrollTextContent`, `resolvePanelsConfig`
 * 出力キー契約: `bayeux_tapestry.json` / `papyrus_of_hunefer` 互換（`title_en`, `sourceImageen`, `sourceAuthoren`, `sceneText` boolean, `keyword` オブジェクト配列）
+* **配置図（`originalStructure`）**: `scroll_config.yaml` ルート直下（`metadata` 内ではない）にあれば、`readScrollConfigForLocal` → `executeLocalVerification` → `buildMetaJson` 経由で `scroll-metadata/scrolls/{titleen}.json` 直下に透過出力。未指定時はキーを出さず既存作品に影響しない。本番 `scripts/sync_all.py` の `build_emaki_entry` も同ルートを `entry.originalStructure` に反映。
 
 ### 4.4 localVerification.js（④）
 * **I/O**: `copyScrollImagesToPublicDev`, `defaultLocalThumbPublicPath`, `patchMetadataJsonDeliveryLocal`, `applyLocalDeliveryToSyncedMetadata`, `readImageDimensionsFromBuffer`, `readImageDimensions`, `listSortedScrollImages`, `executeLocalVerification`

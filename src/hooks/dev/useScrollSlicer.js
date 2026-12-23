@@ -340,17 +340,6 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
       setSliceGenMessage("元画像を選択してください");
       return;
     }
-    if (sliceMode === "custom") {
-      const missingIdx = rawSliceSourceFiles.findIndex(
-        (_, i) => (customCutsByFile[i] || []).length === 0
-      );
-      if (missingIdx >= 0) {
-        setSliceGenMessage(
-          `自由区切り: 画像 #${missingIdx + 1} に区切り線を1本以上指定してください`
-        );
-        return;
-      }
-    }
     setIsSlicing(true);
     setSliceGenMessage("");
     setSliceStats([]);

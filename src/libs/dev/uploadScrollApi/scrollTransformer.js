@@ -142,6 +142,7 @@ export function buildMetaJson({
   emakis,
   usePanels,
   panelConfig,
+  originalStructure,
 }) {
   const m = meta && typeof meta === "object" ? meta : {};
   const keyword = normalizeKeyword(m);
@@ -209,6 +210,11 @@ export function buildMetaJson({
     chapters,
     emakis,
     ...(usePanels ? { panels: buildPanelsForViewer(panelConfig) } : {}),
+    ...(originalStructure &&
+    typeof originalStructure === "object" &&
+    !Array.isArray(originalStructure)
+      ? { originalStructure }
+      : {}),
   };
 }
 

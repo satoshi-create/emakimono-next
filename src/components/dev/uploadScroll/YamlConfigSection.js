@@ -11,6 +11,45 @@ const dropZoneClass = (dragging) =>
     dragging ? "border-blue-500 bg-blue-50" : "border-slate-400 bg-slate-50"
   }`;
 
+const THREE_PANEL_ORIGINAL_STRUCTURE_TEMPLATE = `originalStructure:
+  type: wall-layout
+  title: "配置図タイトル（日本語）"
+  titleEn: "Layout title (English)"
+  caption: "各区域をタップすると該当シーンへ移動します（日本語）"
+  captionEn: "Tap a region to jump to the matching scene (English)"
+  aspect: "16 / 10"
+  regions:
+    - id: panel-left
+      label: "左パネル"
+      labelEn: "Left panel"
+      x: 2
+      y: 10
+      w: 30
+      h: 80
+      target:
+        emakiIndex: 1
+    - id: panel-center
+      label: "中央パネル"
+      labelEn: "Center panel"
+      x: 34
+      y: 10
+      w: 32
+      h: 80
+      target:
+        emakiIndex: 3
+    - id: panel-right
+      label: "右パネル"
+      labelEn: "Right panel"
+      x: 68
+      y: 10
+      w: 30
+      h: 80
+      target:
+        emakiIndex: 5
+`;
+
+const HAS_ORIGINAL_STRUCTURE_KEY = /^\s*originalStructure\s*:/m;
+
 export function YamlConfigSection({
   rawYaml,
   setRawYaml,
@@ -31,6 +70,10 @@ export function YamlConfigSection({
   isRtlSlice,
   knownEraens = [],
   addEraen,
+  originalStructureEnabled,
+  setOriginalStructureEnabled,
+  originalStructureYaml,
+  setOriginalStructureYaml,
 }) {
   const [isYamlDragging, setIsYamlDragging] = useState(false);
   const yamlDragCounterRef = useRef(0);
@@ -39,6 +82,12 @@ export function YamlConfigSection({
   const [eraenSubmitting, setEraenSubmitting] = useState(false);
   const [eraenMessage, setEraenMessage] = useState("");
   const hasErr = liveValidation.errors.length > 0;
+  const mainYamlHasOriginalStructure =
+    Boolean(rawYaml.trim()) && HAS_ORIGINAL_STRUCTURE_KEY.test(rawYaml);
+  const showOriginalStructureDuplicateWarning =
+    originalStructureEnabled &&
+    mainYamlHasOriginalStructure &&
+    originalStructureYaml.trim().length > 0;
 
   const submitNewEraen = async (e) => {
     e.preventDefault();
@@ -247,6 +296,49 @@ export function YamlConfigSection({
         placeholder="# scroll_config.yaml の内容がここに表示されます（直接編集可）"
         spellCheck={false}
       />
+
+      <div className="mt-4 border border-slate-200 rounded-none bg-slate-50">
+        <button
+          type="button"
+          className="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left text-[13px] font-semibold text-slate-700 bg-transparent border-0 cursor-pointer"
+          onClick={() => setOriginalStructureEnabled((v) => !v)}
+          aria-expanded={originalStructureEnabled}
+        >
+          <span>配置図（originalStructure）を登録する（任意）</span>
+          <span className="text-slate-500 text-xs font-normal" aria-hidden="true">
+            {originalStructureEnabled ? "▲ 閉じる" : "▼ 開く"}
+          </span>
+        </button>
+        {originalStructureEnabled ? (
+          <div className="px-3.5 pb-3.5 border-t border-slate-200">
+            <p className="mt-2 mb-3 text-xs text-slate-600 leading-[1.55]">
+              同期時のみメイン YAML の末尾に結合されます。テンプレート更新には含まれません。
+            </p>
+            {showOriginalStructureDuplicateWarning ? (
+              <p className="mt-0 mb-3 text-xs text-amber-700 bg-amber-50 border border-amber-200 py-2 px-2.5 rounded-none">
+                メイン YAML に既に originalStructure があるため、送信時はオプション側の結合をスキップします。
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2 mb-2">
+              <button
+                type="button"
+                className={btnSecondaryClass}
+                onClick={() => setOriginalStructureYaml(THREE_PANEL_ORIGINAL_STRUCTURE_TEMPLATE)}
+              >
+                3パネル雛形を挿入
+              </button>
+            </div>
+            <textarea
+              className="border border-slate-300 rounded-none p-3 w-full box-border text-[13px] min-h-[200px] resize-y bg-white text-slate-900 [font-family:monospace] leading-[1.45]"
+              value={originalStructureYaml}
+              onChange={(e) => setOriginalStructureYaml(e.target.value)}
+              placeholder={`originalStructure: から始めるか、type / regions 以下のみ貼り付け可`}
+              spellCheck={false}
+              aria-label="originalStructure YAML"
+            />
+          </div>
+        ) : null}
+      </div>
 
       <div
         className={`mt-3 py-3 px-3.5 rounded-none border ${

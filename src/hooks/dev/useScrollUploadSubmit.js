@@ -8,7 +8,41 @@ import { extFromFile, fileToDataUrl } from "@/libs/dev/uploadScroll/sliceGeometr
 // === 1. 送信・結果ログ状態 ===
 // Preflight / local / R2 実行と API 応答ログ
 
-export function useScrollUploadSubmit({ rawYaml, yamlScrollId, yamlTitleen, imageItems }) {
+const HAS_ORIGINAL_STRUCTURE_KEY = /^\s*originalStructure\s*:/m;
+
+function mergeOriginalStructureYaml(baseYaml, { enabled, extraYaml }) {
+  const trimmed = baseYaml.trim();
+  const extra = (extraYaml || "").trim();
+  if (!enabled || !extra) {
+    return { yaml: trimmed, mergeSkipped: false };
+  }
+  if (HAS_ORIGINAL_STRUCTURE_KEY.test(trimmed)) {
+    return {
+      yaml: trimmed,
+      mergeSkipped: true,
+      mergeSkipReason:
+        "メインの scroll_config.yaml に既に originalStructure: があるため、オプションの結合をスキップしました",
+    };
+  }
+  let block = extra;
+  if (!HAS_ORIGINAL_STRUCTURE_KEY.test(block)) {
+    const indented = block
+      .split("\n")
+      .map((line) => (line.length > 0 ? `  ${line}` : line))
+      .join("\n");
+    block = `originalStructure:\n${indented}`;
+  }
+  return { yaml: `${trimmed}\n\n${block}`, mergeSkipped: false };
+}
+
+export function useScrollUploadSubmit({
+  rawYaml,
+  yamlScrollId,
+  yamlTitleen,
+  imageItems,
+  originalStructureEnabled = false,
+  originalStructureYaml = "",
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resultLog, setResultLog] = useState(null);
   const [lastSuccessResult, setLastSuccessResult] = useState(null);
@@ -66,6 +100,15 @@ export function useScrollUploadSubmit({ rawYaml, yamlScrollId, yamlTitleen, imag
       return;
     }
 
+    const mergeResult =
+      trimmed && !useSavedLocalConfig
+        ? mergeOriginalStructureYaml(trimmed, {
+            enabled: originalStructureEnabled,
+            extraYaml: originalStructureYaml,
+          })
+        : { yaml: trimmed, mergeSkipped: false };
+    const yamlForUpload = mergeResult.yaml;
+
     const scrollId = trimmed ? yamlScrollId.trim() : resolvedFallbackScrollId;
     if (!scrollId) {
       setResultLog({ error: "YAML 内に scroll_id が見つかりません" });
@@ -88,7 +131,7 @@ export function useScrollUploadSubmit({ rawYaml, yamlScrollId, yamlTitleen, imag
 
       const payload = {
         scrollId,
-        rawYaml: trimmed,
+        rawYaml: yamlForUpload,
         images,
         dryRun,
       };
@@ -121,6 +164,9 @@ export function useScrollUploadSubmit({ rawYaml, yamlScrollId, yamlTitleen, imag
         titleen: data.titleen,
         dryRun,
         mode,
+        ...(mergeResult.mergeSkipped && mergeResult.mergeSkipReason
+          ? { warning: mergeResult.mergeSkipReason }
+          : {}),
       });
 
       if (data.ok && !dryRun && (mode === "local" || mode === "r2")) {

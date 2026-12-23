@@ -735,6 +735,10 @@ def build_emaki_entry(config: dict, image_rows: list[dict], existing_entry: dict
         if panels:
             entry["panels"] = panels
 
+    os_struct = config.get("originalStructure")
+    if isinstance(os_struct, dict):
+        entry["originalStructure"] = os_struct
+
     # 既存エントリにある、本スクリプトが生成しないフィールドを保持する（再 sync で失わない）
     # character / ebiki は旧ビューア注釈フラグ（廃止）。preserve しない。
     _drop_legacy = {"character", "ebiki"}

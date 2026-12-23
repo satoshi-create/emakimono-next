@@ -181,7 +181,14 @@ export function listSortedScrollImages(scrollId) {
     .sort();
 }
 
-export function executeLocalVerification(scrollId, titleen, metadata, scenes, panels) {
+export function executeLocalVerification(
+  scrollId,
+  titleen,
+  metadata,
+  scenes,
+  panels,
+  originalStructure
+) {
   const meta = metadata && typeof metadata === "object" ? { ...metadata } : {};
   const sceneList = Array.isArray(scenes) ? scenes : [];
   const panelConfig = resolvePanelsConfig(panels);
@@ -301,6 +308,7 @@ export function executeLocalVerification(scrollId, titleen, metadata, scenes, pa
     emakis,
     usePanels,
     panelConfig,
+    originalStructure,
   });
 
   const scrollsMetaDir = path.join(

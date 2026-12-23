@@ -303,6 +303,8 @@ export function AutoSlicePanel({
             </div>
             <p className="m-0 text-xs text-slate-500">
               プレビュー上をクリックで赤線追加 · ドラッグで微調整 · ダブルクリックで削除
+              <br />
+              区切り線0本の場合は画像全体を1コマとして出力します
             </p>
             {customCuts.length > 0 ? (
               <ul className="m-0 p-0 list-none text-xs text-slate-600">

@@ -291,7 +291,8 @@ export default async function handler(req, res) {
           titleen,
           mergedMeta,
           yamlScenes,
-          yamlPanels
+          yamlPanels,
+          parsedYaml.originalStructure
         );
         const warnBlock = formatValidationStdout(warnings);
         const stdout = warnBlock
@@ -438,12 +439,14 @@ export default async function handler(req, res) {
           warnings,
         });
       }
+      const parsedLocal = readScrollConfigForLocal(scrollId);
       const verifyStdout = executeLocalVerification(
         scrollId,
         titleen,
         mergedMeta,
         sceneList,
-        panelList
+        panelList,
+        parsedLocal.originalStructure
       );
       const warnBlock = formatValidationStdout(warnings);
       const stdout = warnBlock
