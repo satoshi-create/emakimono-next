@@ -107,9 +107,11 @@
    ※ :global のみのセレクタは CSS Modules の Pure selector 制約に違反するため、
      article（ローカル .container）でルールを閉じる。--vh-float は .container 内で
      定義し、子 section の幅計算（emakiContentWindow）へ継承させる */
-:global(html:not(.fullscreen-enabled)) :global(.entry-container[data-commentary-float]) .container {
-  --vh-float: var(--vh-75);
-  height: var(--vh-75);
+@media (orientation: landscape), (min-width: 1024px) {
+  :global(html:not(.fullscreen-enabled)) :global(.entry-container[data-commentary-float]) .container {
+    --vh-float: var(--vh-75);
+    height: var(--vh-75);
+  }
 }
 
 

@@ -119,6 +119,7 @@ const EmakiContainer = ({
         data-commentary-float={
           layoutState.commentaryFloating ? "true" : undefined
         }
+        data-orientation={layoutState.orientation || undefined}
         data-viewer-mode={layoutState.viewerLayout.viewerMode}
         data-layout-placement={layoutState.viewerLayout.layoutPlacement}
         className={`js-scrollable entry-container ${

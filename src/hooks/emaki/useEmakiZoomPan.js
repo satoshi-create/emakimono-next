@@ -437,7 +437,11 @@ export default function useEmakiZoomPan({
   // （現在倍率を維持してクランプのみ）。window.resize に加え ResizeObserver で追従。
   useEffect(() => {
     if (!isZoomed) return undefined;
-    const onResize = () => applyScale(scaleRef.current);
+    const onResize = () => {
+      requestAnimationFrame(() => {
+        if (isZoomedRef.current) applyScale(scaleRef.current);
+      });
+    };
     window.addEventListener("resize", onResize);
     let ro;
     if (typeof ResizeObserver !== "undefined") {

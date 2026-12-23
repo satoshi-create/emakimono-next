@@ -167,7 +167,7 @@ const EmakiPortraitContent = ({
   }, [sectionIndexModal]);
 
   return (
-    <div className={styles.portraitViewportShell}>
+    <div className={styles.portraitViewportShell} data-orientation="portrait">
       <EmakiConteiner
         key={data.id}
         data={{ ...data }}
