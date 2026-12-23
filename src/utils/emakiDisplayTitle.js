@@ -352,7 +352,7 @@ export function formatTypeLabel(rawType, locale = "en") {
   const key = String(rawType || "").trim().toLowerCase();
   const entry = TYPE_LABELS[key];
   if (entry) return entry[locale] || entry.en;
-  return rawType || "";
+  return "";
 }
 
 export function formatEraLabel(rawEra, locale = "en") {

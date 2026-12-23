@@ -358,7 +358,14 @@ export default function useEmakiZoomBridge({
       if (!el || !items?.length || !(rowHeightPx > 0)) return 0;
       const stageW = stageEl?.clientWidth || el.clientWidth || 0;
       const articleW = el.clientWidth || 0;
-      const articleInsetX = (stageW - articleW) / 2;
+      let articleInsetX = 0;
+      if (Math.abs(stageW - articleW) > 1) {
+        const articleRect = el.getBoundingClientRect?.();
+        const stageRect = stageEl?.getBoundingClientRect?.();
+        if (articleRect && stageRect) {
+          articleInsetX = articleRect.left - stageRect.left;
+        }
+      }
       const { from, to } = computeZoomStripRange(
         items,
         centerIndex,
@@ -375,7 +382,10 @@ export default function useEmakiZoomBridge({
         stripWidth += sceneWidthPx(items[i], rowHeightPx);
       }
       const articleUnit = getArticleUnitHeight(el);
-      const k = articleUnit > 0 ? rowHeightPx / articleUnit : 1;
+      const k =
+        articleUnit > 0
+          ? Math.min(rowHeightPx, articleUnit) / articleUnit
+          : 1;
       const scrollAlong =
         isLtrScroll
           ? Math.max(0, el.scrollLeft)
@@ -411,6 +421,10 @@ export default function useEmakiZoomBridge({
     const rowHeightPx =
       stripEl.offsetHeight || stageEl.clientHeight || pending.rowHeightPx;
     if (!(rowHeightPx > 0)) return false;
+    if (pending.touchAnchored) {
+      zoomAlignSettledRef.current = true;
+      return true;
+    }
     const alignPanX = computeZoomAlignPanX(pending.centerIndex, rowHeightPx);
     const contentPanAdjust = Number.isFinite(pending.contentPanAdjust)
       ? pending.contentPanAdjust
@@ -492,10 +506,15 @@ export default function useEmakiZoomBridge({
       const alignAtCenter = computeZoomAlignPanX(centerIndex, measuredHeight);
       let initialPanX = alignAtCenter;
       // 突入時のスライス index と中央合わせからの相対オフセットを固定アンカーとして保持
+      const touchAnchored =
+        startScale === 1 &&
+        Number.isFinite(clientX) &&
+        Number.isFinite(clientY);
       pendingZoomAlignRef.current = {
         centerIndex,
         rowHeightPx: measuredHeight,
         contentPanAdjust: 0,
+        touchAnchored,
       };
       zoomAlignSettledRef.current = false;
       let initialPanY = 0;
