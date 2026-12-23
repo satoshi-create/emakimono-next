@@ -1,0 +1,267 @@
+{
+  "id": 119,
+  "title": "グリゼルダの物語",
+  "titleen": "story_of_griselda",
+  "author": "グリゼルダの物語の画家",
+  "authoren": "master-of-the-story-of-griselda",
+  "edition": "ロンドン・ナショナル・ギャラリー蔵（全3枚・スパッリエラ連作パネル）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/story_of_griselda_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "イタリア・ルネサンス（1490年頃）",
+  "eraen": "renaissance",
+  "desc": "ジョヴァンニ・ボッカッチョ『デカメロン』第10日・第10話を題材とした、1490年頃のイタリア・ルネサンス期の連作壁面装飾パネル（スパッリエラ）。作者は本名不詳のため「グリゼルダの物語の画家」と呼ばれ、シエナまたはウンブリア地方で活動していたと考えられている。1枚の横長画面に同じ人物が何度も登場する異時同図法を用い、全3部（結婚・追放・再会）にわたって侯爵グアルティエーリと農民の娘グリゼルダの試練と再会を描く。\n",
+  "descen": "A cycle of three Italian Renaissance spalliera panels painted around 1490 by the anonymous artist known as the Master of the Story of Griselda. Based on the final tale of Giovanni Boccaccio's Decameron (Day 10, Story 10), the panels use continuous narrative (simultaneous narration) to depict the marriage, exile, and eventual reunion of the humble peasant girl Griselda and the Marquis Gualtieri.\n",
+  "readMore": false,
+  "type": "スパッリエラ（壁面装飾パネル）",
+  "typeen": "spalliera",
+  "keyword": [
+    {
+      "name": "デカメロン",
+      "id": "decameron",
+      "slug": "decameron",
+      "nameen": "Decameron",
+      "name_zh": "十日谈",
+      "name_fr": "Décaméron",
+      "name_es": "Decamerón",
+      "name_ko": "데카메론"
+    },
+    {
+      "name": "イタリア・ルネサンス",
+      "id": "italian-renaissance",
+      "slug": "italian-renaissance",
+      "nameen": "Italian Renaissance",
+      "name_zh": "意大利文艺复兴",
+      "name_fr": "Renaissance italienne",
+      "name_es": "Renacimiento italiano",
+      "name_ko": "이탈리아 르네상스"
+    },
+    {
+      "name": "スパッリエラ",
+      "id": "spalliera",
+      "slug": "spalliera",
+      "nameen": "Spalliera",
+      "name_zh": "装饰嵌板画",
+      "name_fr": "Spalliera",
+      "name_es": "Spalliera",
+      "name_ko": "스팔리에라"
+    },
+    {
+      "name": "異時同図法",
+      "id": "continuous-narrative",
+      "slug": "continuous-narrative",
+      "nameen": "Continuous Narrative",
+      "name_zh": "异时同图法",
+      "name_fr": "Narration continue",
+      "name_es": "Narración continua",
+      "name_ko": "이시동도법"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://en.wikipedia.org/wiki/Master_of_the_Story_of_Griselda",
+  "sourceImage": "グリゼルダの物語（全3枚）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Master_of_the_Story_of_Griselda",
+      "title": "Master of the Story of Griselda - Wikipedia"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_01__01.webp",
+      "name": "story-of-griselda__story-of-griselda_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 874
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_01__02.webp",
+      "name": "story-of-griselda__story-of-griselda_1_01__02",
+      "srcHeight": 1080,
+      "srcWidth": 964
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_01__03.webp",
+      "name": "story-of-griselda__story-of-griselda_1_01__03",
+      "srcHeight": 1080,
+      "srcWidth": 892
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_02__01.webp",
+      "name": "story-of-griselda__story-of-griselda_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 928
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_02__02.webp",
+      "name": "story-of-griselda__story-of-griselda_1_02__02",
+      "srcHeight": 1080,
+      "srcWidth": 1014
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_02__03.webp",
+      "name": "story-of-griselda__story-of-griselda_1_02__03",
+      "srcHeight": 1080,
+      "srcWidth": 906
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_03__01.webp",
+      "name": "story-of-griselda__story-of-griselda_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 955
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_03__02.webp",
+      "name": "story-of-griselda__story-of-griselda_1_03__02",
+      "srcHeight": 1080,
+      "srcWidth": 983
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "story-of-griselda__story-of-griselda_1_03__03.webp",
+      "name": "story-of-griselda__story-of-griselda_1_03__03",
+      "srcHeight": 1080,
+      "srcWidth": 782
+    }
+  ],
+  "title_en": "The Story of Griselda",
+  "readingDirection": "ltr",
+  "title_zh": "格里泽尔达的故事",
+  "desc_zh": "约1490年意大利文艺复兴时期的三联壁面装饰嵌板画（Spalliera），题材取自薄伽丘《十日谈》第十日第十个故事。作者佚名，被称为“格里泽尔达故事画家”。作品采用异时同图法（连续叙事），分为结婚、放逐、重逢三部分，描绘了侯爵瓜尔蒂耶里与农家女格里泽尔达历经考验后团圆的故事。\n",
+  "author_zh": "格里泽尔达故事画家",
+  "era_zh": "意大利文艺复兴时期（约1490年）",
+  "type_zh": "装饰嵌板画（Spalliera）",
+  "sourceImage_zh": "格里泽尔达的故事（全三幅）",
+  "sourceAuthor_zh": "格里泽尔达故事画家 / 伦敦国家美术馆",
+  "title_fr": "L'Histoire de Griselda",
+  "desc_fr": "Cycle de trois panneaux décoratifs (spalliera) de la Renaissance italienne peints vers 1490 par le Maître de l'histoire de Griselda. Inspirés du dernier récit du Décaméron de Giovanni Boccaccio (Xe journée, nouvelle 10), ils illustrent par narration continue le mariage, l'exil et les retrouvailles de la paysanne Griselda et du marquis Gualtieri.\n",
+  "author_fr": "Maître de l'histoire de Griselda",
+  "era_fr": "Renaissance italienne (vers 1490)",
+  "type_fr": "Panneau décoratif (Spalliera)",
+  "sourceImage_fr": "L'Histoire de Griselda (3 panneaux)",
+  "sourceAuthor_fr": "Maître de l'histoire de Griselda / National Gallery, Londres",
+  "title_ko": "그리젤다의 이야기",
+  "desc_ko": "조반니 보카치오의 《데카메론》 제10일 제10화를 소재로 1490년경 제작된 이탈리아 르네상스 시대의 연작 벽면 장식 패널(스팔리에라). 작자 미상의 '그리젤다 이야기의 화가'가 그렸으며, 한 화면에 같은 인물이 여러 번 등장하는 이시동도법을 통해 결혼, 추방, 재회의 3부작을 펼쳐 보인다.\n",
+  "author_ko": "그리젤다 이야기의 화가",
+  "era_ko": "이탈리아 르네상스 (1490년경)",
+  "type_ko": "스팔리에라 (벽면 장식 패널)",
+  "sourceImage_ko": "그리젤다의 이야기 (전 3점)",
+  "sourceAuthor_ko": "그리젤다 이야기의 화가 / 런던 내셔널 갤러리",
+  "sourceAuthor": "Master of the Story of Griselda / National Gallery, London",
+  "sourceCollection": "National Gallery, London",
+  "sourceLicense": "Public Domain",
+  "title_es": "La historia de Griselda",
+  "author_es": "Maestro de la historia de Griselda",
+  "era_es": "Renacimiento italiano (c. 1490)",
+  "type_es": "Panel decorativo (Spalliera)",
+  "desc_es": "Serie de tres paneles decorativos (spalliera) del Renacimiento italiano pintados alrededor de 1490 por el Maestro de la historia de Griselda. Basados en el último relato del Decamerón de Giovanni Boccaccio (Jornada 10, Novela 10), emplean la narración continua para mostrar el matrimonio, el exilio y el reencuentro de la campesina Griselda y el marqués Gualtieri.\n",
+  "sourceImage_es": "La historia de Griselda (3 paneles)",
+  "sourceAuthor_es": "Maestro de la historia de Griselda / National Gallery, Londres",
+  "publishedAt": "2026-12-23",
+  "originalStructure": {
+    "type": "spalliera-triptych",
+    "title": "スパッリエラ連作（全3枚）の配置",
+    "titleEn": "Layout of the Three Spalliera Panels",
+    "caption": "シエナの名門邸宅（ピッコロミニ家またはスパノッキ家）の私室壁面を飾ったとされる横長3枚組。左から第1部「結婚」、第2部「追放」、第3部「再会」の順で物語が展開する。",
+    "captionEn": "A set of three horizontal spalliera panels commissioned for a private room of a prominent Sienese family (Piccolomini or Spannocchi). From left to right, the narrative unfolds across Marriage, Exile, and Reunion.",
+    "aspect": 4.5,
+    "regions": [
+      {
+        "id": "part-1",
+        "label": "第1部：結婚",
+        "labelEn": "Part I: Marriage",
+        "x": 2,
+        "y": 12,
+        "w": 31,
+        "h": 76,
+        "target": {
+          "emakiIndex": 1
+        }
+      },
+      {
+        "id": "part-2",
+        "label": "第2部：追放",
+        "labelEn": "Part II: Exile",
+        "x": 34.5,
+        "y": 12,
+        "w": 31,
+        "h": 76,
+        "target": {
+          "emakiIndex": 5
+        }
+      },
+      {
+        "id": "part-3",
+        "label": "第3部：再会",
+        "labelEn": "Part III: Reunion",
+        "x": 67,
+        "y": 12,
+        "w": 31,
+        "h": 76,
+        "target": {
+          "emakiIndex": 9
+        }
+      }
+    ]
+  }
+}
