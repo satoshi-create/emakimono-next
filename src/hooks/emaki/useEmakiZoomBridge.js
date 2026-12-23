@@ -1,11 +1,18 @@
 import { useState, useMemo, useCallback, useRef, useEffect, useLayoutEffect } from "react";
 import {
-  buildSceneLayoutFromEmakis,
   computeZoomPanSliceShift,
   computeZoomStripRange,
-  sceneIndexAtContentX,
   sceneWidthPx,
 } from "@/utils/emakiContentWindow";
+import {
+  computeArticleToStripHeightScale,
+  computeTouchAnchoredPanAdjust,
+  computeZoomAlignPanXContent,
+  computeZoomRealignScreenPan,
+  contentXFromArticleClientPoint,
+  readZoomViewportSnapshot,
+  sceneIndexAtContentXForZoom,
+} from "@/libs/viewer/emakiZoomEntryAlign";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { isByobuScroll } from "@/utils/isByobuScroll";
 import {
@@ -34,20 +41,6 @@ function logDebug(tag, ...args) {
   if (!DEBUG_QUIZ_JUMP) return;
   const time = performance.now().toFixed(1);
   console.log(`%c[${time}ms][${tag}]`, "color: #3b82f6; font-weight: bold;", ...args);
-}
-
-/** スライス境界上では直後の image を優先（第4段左端で第3段 image が選ばれるのを防ぐ） */
-function sceneIndexAtContentXForZoom(emakis, contentX, rowHeightPx) {
-  const idx = sceneIndexAtContentX(emakis, contentX, rowHeightPx);
-  if (!emakis?.length || !(rowHeightPx > 0)) return idx;
-  const layout = buildSceneLayoutFromEmakis(emakis, rowHeightPx);
-  const x = Number.isFinite(contentX) ? contentX : 0;
-  for (let i = 0; i < layout.widths.length - 1; i += 1) {
-    if (!(layout.widths[i] > 0)) continue;
-    const boundary = layout.starts[i] + layout.widths[i];
-    if (Math.abs(x - boundary) < 0.5 && emakis[i + 1]?.cat === "image") return i + 1;
-  }
-  return idx;
 }
 
 export default function useEmakiZoomBridge({
@@ -356,45 +349,24 @@ export default function useEmakiZoomBridge({
       const stageEl = getStageEl();
       const items = processedEmakis;
       if (!el || !items?.length || !(rowHeightPx > 0)) return 0;
-      const stageW = stageEl?.clientWidth || el.clientWidth || 0;
-      const articleW = el.clientWidth || 0;
-      let articleInsetX = 0;
-      if (Math.abs(stageW - articleW) > 1) {
-        const articleRect = el.getBoundingClientRect?.();
-        const stageRect = stageEl?.getBoundingClientRect?.();
-        if (articleRect && stageRect) {
-          articleInsetX = articleRect.left - stageRect.left;
-        }
-      }
-      const { from, to } = computeZoomStripRange(
-        items,
+      const snap = readZoomViewportSnapshot(el, stageEl, isLtrScroll);
+      return computeZoomAlignPanXContent({
+        emakis: items,
         centerIndex,
         rowHeightPx,
-        stageW,
-        zoomMinSlices
-      );
-      let offsetFrom = 0;
-      for (let i = 0; i < from; i += 1) {
-        offsetFrom += sceneWidthPx(items[i], rowHeightPx);
-      }
-      let stripWidth = 0;
-      for (let i = from; i <= to; i += 1) {
-        stripWidth += sceneWidthPx(items[i], rowHeightPx);
-      }
-      const articleUnit = getArticleUnitHeight(el);
-      const k =
-        articleUnit > 0
-          ? Math.min(rowHeightPx, articleUnit) / articleUnit
-          : 1;
-      const scrollAlong =
-        isLtrScroll
-          ? Math.max(0, el.scrollLeft)
-          : Math.abs(el.scrollLeft);
-      const viewportCenterFromStart = (scrollAlong + articleW / 2 + articleInsetX) * k;
-      const deltaFromStripCenter = viewportCenterFromStart - offsetFrom - stripWidth / 2;
-      return isLtrScroll ? -deltaFromStripCenter : deltaFromStripCenter;
+        stageWidthPx: snap.stageWidthPx,
+        zoomMinSlices,
+        articleWidthPx: snap.articleWidthPx,
+        scrollAlongPx: snap.scrollAlongPx,
+        articleInsetX: snap.articleInsetX,
+        k: computeArticleToStripHeightScale(
+          rowHeightPx,
+          snap.articleUnitHeightPx
+        ),
+        isLtr: isLtrScroll,
+      });
     },
-    [processedEmakis, zoomMinSlices, getArticleUnitHeight, articleRef, getStageEl, isLtrScroll]
+    [processedEmakis, zoomMinSlices, articleRef, getStageEl, isLtrScroll]
   );
 
   // ズーム突入後（strip / stage の実測 rect が確定したタイミング）に、
@@ -426,16 +398,15 @@ export default function useEmakiZoomBridge({
       return true;
     }
     const alignPanX = computeZoomAlignPanX(pending.centerIndex, rowHeightPx);
-    const contentPanAdjust = Number.isFinite(pending.contentPanAdjust)
-      ? pending.contentPanAdjust
-      : 0;
-    const contentPanX = alignPanX + contentPanAdjust;
-    const safeScale =
-      Number.isFinite(zoomScale) && zoomScale > 0 ? zoomScale : 1;
+    const screenPanX = computeZoomRealignScreenPan({
+      alignPanXContent: alignPanX,
+      contentPanAdjust: pending.contentPanAdjust,
+      scale: zoomScale,
+    });
     zoomAlignSettledRef.current = true;
     pending.rowHeightPx = rowHeightPx;
     if (typeof applyPan === "function") {
-      applyPan(contentPanX * safeScale, liveZoomPanRef.current.y);
+      applyPan(screenPanX, liveZoomPanRef.current.y);
     }
     return true;
   }, [
@@ -479,12 +450,12 @@ export default function useEmakiZoomBridge({
         el.clientHeight > 0
       ) {
         const rect = el.getBoundingClientRect();
-        const focusX = Number.isFinite(clientX)
-          ? clientX
-          : rect.left + rect.width / 2;
-        const contentX = isLtrScroll
-          ? el.scrollLeft + (focusX - rect.left)
-          : Math.abs(el.scrollLeft) + (rect.right - focusX);
+        const contentX = contentXFromArticleClientPoint({
+          scrollLeftPx: el.scrollLeft,
+          rect,
+          clientX,
+          isLtr: isLtrScroll,
+        });
         const estimated = sceneIndexAtContentXForZoom(
           data.emakis,
           contentX,
@@ -504,38 +475,43 @@ export default function useEmakiZoomBridge({
           ? initialScale
           : undefined;
       const alignAtCenter = computeZoomAlignPanX(centerIndex, measuredHeight);
-      let initialPanX = alignAtCenter;
       // 突入時のスライス index と中央合わせからの相対オフセットを固定アンカーとして保持
       const touchAnchored =
         startScale === 1 &&
         Number.isFinite(clientX) &&
         Number.isFinite(clientY);
-      pendingZoomAlignRef.current = {
-        centerIndex,
-        rowHeightPx: measuredHeight,
-        contentPanAdjust: 0,
-        touchAnchored,
-      };
-      zoomAlignSettledRef.current = false;
-      let initialPanY = 0;
-      if (
+      const stageElForAnchor = entryContainerRef.current || el;
+      const stageRect = stageElForAnchor?.getBoundingClientRect?.();
+      const touchPan =
         Number.isFinite(clientX) &&
         Number.isFinite(clientY) &&
         startScale > 0
-      ) {
-        const stageEl = entryContainerRef.current || el;
-        const stageRect = stageEl?.getBoundingClientRect?.();
-        if (stageRect) {
-          const stageCenterX = stageRect.left + stageRect.width / 2;
-          const stageCenterY = stageRect.top + stageRect.height / 2;
-          initialPanX -= (clientX - stageCenterX) / startScale;
-          initialPanY -= (clientY - stageCenterY) / startScale;
-        }
-      }
-      if (pendingZoomAlignRef.current) {
-        pendingZoomAlignRef.current.contentPanAdjust = initialPanX - alignAtCenter;
-      }
-      openZoom(clientX, clientY, initialPanX, initialScale, initialPanY);
+          ? computeTouchAnchoredPanAdjust({
+              alignPanXContent: alignAtCenter,
+              clientX,
+              clientY,
+              stageRect,
+              startScale,
+            })
+          : {
+              initialPanX: alignAtCenter,
+              initialPanY: 0,
+              contentPanAdjust: 0,
+            };
+      pendingZoomAlignRef.current = {
+        centerIndex,
+        rowHeightPx: measuredHeight,
+        contentPanAdjust: touchPan.contentPanAdjust,
+        touchAnchored,
+      };
+      zoomAlignSettledRef.current = false;
+      openZoom(
+        clientX,
+        clientY,
+        touchPan.initialPanX,
+        initialScale,
+        touchPan.initialPanY
+      );
     },
     [
       data.emakis,
