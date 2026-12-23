@@ -213,12 +213,6 @@ export default function useZoomStripWindow({
         if (prev.height === h && prev.width === w) return prev;
         return { height: h, width: w };
       });
-      if (
-        zoomAlignModeRef.current === "scroll" &&
-        !zoomAlignSettledRef.current
-      ) {
-        tryApplyZoomRealignRef.current?.();
-      }
     };
     update();
     window.addEventListener("resize", update);

@@ -43,7 +43,8 @@ export function computeArticleStageInsetX(articleRect, stageRect) {
 
 export function computeArticleToStripHeightScale(rowHeightPx, articleUnitHeightPx) {
   if (!(articleUnitHeightPx > 0)) return 1;
-  return Math.min(rowHeightPx, articleUnitHeightPx) / articleUnitHeightPx;
+  const row = rowHeightPx > 0 ? rowHeightPx : articleUnitHeightPx;
+  return row / articleUnitHeightPx;
 }
 
 export function computeZoomAlignPanXContent({

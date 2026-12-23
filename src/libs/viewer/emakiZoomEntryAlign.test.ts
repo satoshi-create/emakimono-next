@@ -51,9 +51,9 @@ describe("computeArticleStageInsetX", () => {
 });
 
 describe("computeArticleToStripHeightScale", () => {
-  it("k は 1 を超えない", () => {
+  it("記事高とストリップ高の対称スケール", () => {
     expect(computeArticleToStripHeightScale(400, 800)).toBe(0.5);
-    expect(computeArticleToStripHeightScale(600, 400)).toBe(1);
+    expect(computeArticleToStripHeightScale(600, 400)).toBe(1.5);
     expect(computeArticleToStripHeightScale(400, 0)).toBe(1);
   });
 });

@@ -208,7 +208,9 @@ export default function useZoomEntryAlign({
         typeof initialScale === "number" && Number.isFinite(initialScale)
           ? initialScale
           : undefined;
-      const alignAtCenter = computeZoomAlignPanX(centerIndex, measuredHeight);
+      const articleH = el ? getArticleUnitHeight(el) : 0;
+      const rowForAlign = articleH > 0 ? articleH : measuredHeight;
+      const alignAtCenter = computeZoomAlignPanX(centerIndex, rowForAlign);
       const touchAnchored =
         startScale === 1 &&
         Number.isFinite(clientX) &&
