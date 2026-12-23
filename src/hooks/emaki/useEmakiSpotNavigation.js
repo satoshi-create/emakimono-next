@@ -51,7 +51,16 @@ export function getLinkIdForVisitorScene(emakis, sceneNum) {
   if (!Array.isArray(emakis) || emakis.length === 0) return 0;
   const n = Math.max(1, Math.floor(Number(sceneNum) || 1));
   const ekotobas = emakis.filter((item) => item.cat === "ekotoba");
-  if (ekotobas.length > 0) return ekotobas[Math.min(n - 1, ekotobas.length - 1)].linkId;
+  if (ekotobas.length > 0) {
+    const ek = ekotobas[Math.min(n - 1, ekotobas.length - 1)];
+    const ekIdx = emakis.findIndex((item) => item.linkId === ek.linkId);
+    if (ekIdx >= 0) {
+      for (let j = ekIdx + 1; j < emakis.length; j += 1) {
+        if (emakis[j].cat === "image") return emakis[j].linkId;
+      }
+    }
+    return ek.linkId;
+  }
   return n - 1;
 }
 
@@ -412,7 +421,8 @@ export default function useEmakiSpotNavigation({
     didApplyEntryHashRef.current = true;
     if (targetIndex === null || targetIndex === undefined) return;
     if (navIndex === targetIndex) { pinTop(); return; }
-    handleToId(targetIndex, { realign: true, scrollBehavior: "auto", align: "right", offsetPercent: -50 });
+    const isLtr = data?.readingDirection === "ltr";
+    handleToId(targetIndex, { realign: true, scrollBehavior: "auto", edgeAlign: true, isLtr });
     return schedulePinTop();
   }, [scroll, isReady, data.id, handleToId, navIndex, query?.ebiki, query?.spot, data?.emakis]);
 

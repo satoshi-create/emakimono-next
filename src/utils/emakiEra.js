@@ -28,6 +28,7 @@ export const eraNameEn = (eraen) => {
     mesoamerica: "Postclassic Mesoamerica (16th c.)",
     "classical-greece": "Classical Greece",
     renaissance: "Renaissance",
+    modern: "Modern",
     showa: "Shōwa",
     "azuchi-momoyama-edo": "Azuchi–Momoyama – Edo",
   };

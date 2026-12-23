@@ -328,7 +328,7 @@ export async function sliceRawImagesToFiles(
         applyUnsharpMask(ctx, canvas.width, canvas.height, sharpenPercent);
       }
       const fileName = `${idPrefix}_${String(index + 1).padStart(2, "0")}-${targetHeight}.jpg`;
-      const file = await canvasToJpegFile(canvas, fileName, jpegQuality);
+      const file = (await canvasToJpegFile(canvas, fileName, jpegQuality)) as File;
       sliceStats.push({
         index: index + 1,
         fileName,

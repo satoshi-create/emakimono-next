@@ -107,6 +107,7 @@ export default function useEmakiZoomPan({
     y: null,
     scale: DEFAULT_SCALE,
     centerAtFocus: false,
+    alignMode: "none",
   });
   // 直近のカーソル位置（+/- ボタン・ホイールでのズーム基準）
   const cursorRef = useRef({ x: null, y: null });
@@ -321,6 +322,7 @@ export default function useEmakiZoomPan({
       y: null,
       scale: DEFAULT_SCALE,
       centerAtFocus: false,
+      alignMode: "none",
     };
     lastTapRef.current = { time: 0, x: 0, y: 0 };
     setScale(DEFAULT_SCALE);
@@ -343,7 +345,7 @@ export default function useEmakiZoomPan({
   // 実測前の初期フレームは補正済みパンで描画し、レイアウト確定後の
   // useLayoutEffect でカーソル基準の倍率・パンへ（ペイント前に）補正する。
   const openZoom = useCallback(
-    (focusX, focusY, initialPanX, initialScale, initialPanY) => {
+    (focusX, focusY, initialPanX, initialScale, initialPanY, alignMode) => {
       // 先に pan/scale を確定してから isZoomed を立てる。
       // （レイヤーは isZoomed=true で初描画されるため、未初期化値の描画＝ちらつきを防ぐ）
       // initialScale: ボタン/ダブルクリックは既定倍率、ピンチ/ホイールは等倍から開始する
@@ -352,11 +354,18 @@ export default function useEmakiZoomPan({
         : DEFAULT_SCALE;
       const centerAtFocus =
         isFiniteNumber(focusX) && isFiniteNumber(focusY);
+      const entryAlignMode =
+        alignMode === "scroll" || alignMode === "client" || alignMode === "none"
+          ? alignMode
+          : centerAtFocus
+            ? "client"
+            : "scroll";
       focusPointRef.current = {
         x: isFiniteNumber(focusX) ? focusX : null,
         y: isFiniteNumber(focusY) ? focusY : null,
         scale: startScale,
         centerAtFocus,
+        alignMode: entryAlignMode,
       };
       const initialPan =
         (isFiniteNumber(initialPanX) ? initialPanX : 0) * startScale;
@@ -422,8 +431,13 @@ export default function useEmakiZoomPan({
   // 初期 focusScale へ巻き戻り、見た目上ズーム UI が消えたように見えるため。
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
-    const { x, y, scale: focusScale } = focusPointRef.current;
-    applyScaleAtPoint(focusScale, x, y);
+    const { x, y, scale: focusScale, alignMode, centerAtFocus } =
+      focusPointRef.current;
+    if (alignMode === "client" && centerAtFocus) {
+      applyScaleAtPoint(focusScale, x, y);
+    } else {
+      applyScale(focusScale);
+    }
     // レイアウト確定直後の実測で可動域が変わっていた場合に 1 回だけ再クランプする
     const rafId = requestAnimationFrame(() => {
       if (!isZoomedRef.current) return;
@@ -437,7 +451,11 @@ export default function useEmakiZoomPan({
   // （現在倍率を維持してクランプのみ）。window.resize に加え ResizeObserver で追従。
   useEffect(() => {
     if (!isZoomed) return undefined;
-    const onResize = () => applyScale(scaleRef.current);
+    const onResize = () => {
+      requestAnimationFrame(() => {
+        if (isZoomedRef.current) applyScale(scaleRef.current);
+      });
+    };
     window.addEventListener("resize", onResize);
     let ro;
     if (typeof ResizeObserver !== "undefined") {
