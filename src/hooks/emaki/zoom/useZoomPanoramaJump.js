@@ -30,6 +30,7 @@ export default function useZoomPanoramaJump({
   programmaticJumpUntilRef,
   pendingZoomAlignRef,
   zoomAlignSettledRef,
+  zoomAlignModeRef,
 }) {
   const zoomToSlicePercent = useCallback(
     ({
@@ -192,8 +193,16 @@ export default function useZoomPanoramaJump({
       });
       programmaticJumpUntilRef.current = Date.now() + 600;
       pendingZoomAlignRef.current = null;
-      zoomAlignSettledRef.current = false;
-      openZoom(undefined, undefined, initialPanX, startScale, initialPanY);
+      zoomAlignSettledRef.current = true;
+      zoomAlignModeRef.current = "none";
+      openZoom(
+        undefined,
+        undefined,
+        initialPanX,
+        startScale,
+        initialPanY,
+        "none"
+      );
     },
     [
       processedEmakis,
@@ -208,6 +217,7 @@ export default function useZoomPanoramaJump({
       programmaticJumpUntilRef,
       pendingZoomAlignRef,
       zoomAlignSettledRef,
+      zoomAlignModeRef,
     ]
   );
 

@@ -23,6 +23,7 @@ export default function useZoomEntryAlign({
   isZoomed,
   zoomScale,
   panX,
+  panY,
   applyPan,
   openZoom,
   zoomCenterIndex,
@@ -32,6 +33,7 @@ export default function useZoomEntryAlign({
   zoomStageMetrics,
   pendingZoomAlignRef,
   zoomAlignSettledRef,
+  zoomAlignModeRef,
   tryApplyZoomRealignRef,
 }) {
   const liveZoomPanRef = useRef({ x: panX, y: panY });
@@ -65,6 +67,13 @@ export default function useZoomEntryAlign({
 
   const applyZoomRealign = useCallback(() => {
     if (!isZoomed || zoomAlignSettledRef.current) return false;
+    if (zoomAlignModeRef.current !== "scroll") {
+      if (zoomAlignModeRef.current === "client") {
+        zoomAlignSettledRef.current = true;
+        zoomAlignModeRef.current = "none";
+      }
+      return zoomAlignModeRef.current === "none";
+    }
     const pending = pendingZoomAlignRef.current;
     const stripEl = stripRef?.current;
     const stageEl = getStageEl();
@@ -84,10 +93,6 @@ export default function useZoomEntryAlign({
     const rowHeightPx =
       stripEl.offsetHeight || stageEl.clientHeight || pending.rowHeightPx;
     if (!(rowHeightPx > 0)) return false;
-    if (pending.touchAnchored) {
-      zoomAlignSettledRef.current = true;
-      return true;
-    }
     const alignPanX = computeZoomAlignPanX(pending.centerIndex, rowHeightPx);
     const screenPanX = computeZoomRealignScreenPan({
       alignPanXContent: alignPanX,
@@ -99,6 +104,7 @@ export default function useZoomEntryAlign({
     if (typeof applyPan === "function") {
       applyPan(screenPanX, liveZoomPanRef.current.y);
     }
+    zoomAlignModeRef.current = "none";
     return true;
   }, [
     isZoomed,
@@ -113,11 +119,52 @@ export default function useZoomEntryAlign({
 
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
-    const rafId = requestAnimationFrame(() => {
-      applyZoomRealign();
-    });
-    return () => cancelAnimationFrame(rafId);
-  }, [isZoomed, zoomSlices, zoomCenterIndex, zoomStageMetrics, applyZoomRealign]);
+    if (zoomAlignModeRef.current !== "scroll") return undefined;
+    if (zoomAlignSettledRef.current) return undefined;
+
+    let cancelled = false;
+    let stableFrames = 0;
+    let lastH = -1;
+    let lastW = -1;
+
+    const tick = () => {
+      if (cancelled || zoomAlignSettledRef.current) return;
+      const stripEl = stripRef?.current;
+      const stageEl = getStageEl();
+      const h =
+        stripEl?.offsetHeight ||
+        stageEl?.clientHeight ||
+        zoomStageMetrics.height ||
+        0;
+      const w = stageEl?.clientWidth || zoomStageMetrics.width || 0;
+      if (h > 0 && h === lastH && w === lastW) {
+        stableFrames += 1;
+      } else {
+        stableFrames = 0;
+        lastH = h;
+        lastW = w;
+      }
+      if (stableFrames >= 2) {
+        applyZoomRealign();
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+
+    const rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+    };
+  }, [
+    isZoomed,
+    zoomSlices,
+    zoomCenterIndex,
+    zoomStageMetrics,
+    applyZoomRealign,
+    getStageEl,
+    stripRef,
+  ]);
 
   const enterZoomAtPoint = useCallback(
     (clientX, clientY, initialScale, preferredCenterIndex) => {
@@ -166,6 +213,9 @@ export default function useZoomEntryAlign({
         startScale === 1 &&
         Number.isFinite(clientX) &&
         Number.isFinite(clientY);
+      const alignMode = touchAnchored ? "client" : "scroll";
+      zoomAlignModeRef.current = alignMode;
+      zoomAlignSettledRef.current = alignMode === "client";
       const stageElForAnchor = entryContainerRef.current || el;
       const stageRect = stageElForAnchor?.getBoundingClientRect?.();
       const touchPan =
@@ -190,13 +240,16 @@ export default function useZoomEntryAlign({
         contentPanAdjust: touchPan.contentPanAdjust,
         touchAnchored,
       };
-      zoomAlignSettledRef.current = false;
+      if (alignMode === "scroll") {
+        zoomAlignSettledRef.current = false;
+      }
       openZoom(
         clientX,
         clientY,
         touchPan.initialPanX,
         initialScale,
-        touchPan.initialPanY
+        touchPan.initialPanY,
+        alignMode
       );
     },
     [

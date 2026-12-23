@@ -24,6 +24,7 @@ export default function useZoomStripWindow({
   getStageEl,
   pendingZoomAlignRef,
   zoomAlignSettledRef,
+  zoomAlignModeRef,
   tryApplyZoomRealignRef,
   programmaticJumpUntilRef,
 }) {
@@ -91,6 +92,7 @@ export default function useZoomStripWindow({
       prevZoomPanRef.current = { x: panX, y: panY };
       pendingZoomAlignRef.current = null;
       zoomAlignSettledRef.current = false;
+      zoomAlignModeRef.current = "none";
       return;
     }
     const prev = prevZoomPanRef.current;
@@ -209,10 +211,14 @@ export default function useZoomStripWindow({
       if (!(h > 0 || w > 0)) return;
       setZoomStageMetrics((prev) => {
         if (prev.height === h && prev.width === w) return prev;
-        zoomAlignSettledRef.current = false;
         return { height: h, width: w };
       });
-      tryApplyZoomRealignRef.current?.();
+      if (
+        zoomAlignModeRef.current === "scroll" &&
+        !zoomAlignSettledRef.current
+      ) {
+        tryApplyZoomRealignRef.current?.();
+      }
     };
     update();
     window.addEventListener("resize", update);

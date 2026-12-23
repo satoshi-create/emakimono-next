@@ -56,6 +56,8 @@ export default function useEmakiZoomBridge({
   const pendingZoomAlignRef = useRef(null);
   const zoomAlignSettledRef = useRef(false);
   const tryApplyZoomRealignRef = useRef(null);
+  /** @type {import('react').MutableRefObject<'scroll' | 'client' | 'none'>} */
+  const zoomAlignModeRef = useRef("none");
 
   const {
     zoomCenterIndex,
@@ -80,6 +82,7 @@ export default function useEmakiZoomBridge({
     getStageEl,
     pendingZoomAlignRef,
     zoomAlignSettledRef,
+    zoomAlignModeRef,
     tryApplyZoomRealignRef,
     programmaticJumpUntilRef,
   });
@@ -98,6 +101,7 @@ export default function useEmakiZoomBridge({
     isZoomed,
     zoomScale,
     panX,
+    panY,
     applyPan,
     openZoom,
     zoomCenterIndex,
@@ -107,6 +111,7 @@ export default function useEmakiZoomBridge({
     zoomStageMetrics,
     pendingZoomAlignRef,
     zoomAlignSettledRef,
+    zoomAlignModeRef,
     tryApplyZoomRealignRef,
   });
 
@@ -122,6 +127,7 @@ export default function useEmakiZoomBridge({
     programmaticJumpUntilRef,
     pendingZoomAlignRef,
     zoomAlignSettledRef,
+    zoomAlignModeRef,
   });
 
   useZoomNavSync({
