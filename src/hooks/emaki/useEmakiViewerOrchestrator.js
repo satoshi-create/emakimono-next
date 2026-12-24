@@ -15,7 +15,7 @@ import {
 import { AppContext } from "@/context/AppContext";
 import { assignUniqueIndex } from "@/utils/emakiItemIndexer";
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
-import { getChapterFieldRaw } from "@/utils/emakiChapterText";
+import { ChaptersTitle } from "@/utils/emakiChapterText";
 import useEmakiAutoPlay from "@/hooks/emaki/useEmakiAutoPlay";
 import useEmakiPalmDrag from "@/hooks/emaki/useEmakiPalmDrag";
 import useEmakiZoomPan from "@/hooks/emaki/useEmakiZoomPan";
@@ -610,76 +610,66 @@ export default function useEmakiViewerOrchestrator({
     return {
       likeIndex: active.linkId,
       chapter: active.chapter || fallbackChapter,
+      sectionEkotoba: active,
     };
   }, [data?.emakis, liveSceneIndex]);
 
-  // 縦画面ズーム下部キャプション用: ロケール別の段タイトル（章見出し）。
-  // emakis[n] の chapter は "1" 等の番号のみのことがあるため、
-  // chapters[] のローカライズ済み見出しを優先し、数値のみは空文字に落とす。
+  // 縦画面ズーム下部キャプション用: SceneCommentaryBar（emakiChapterTitle）と同一経路。
   const zoomSceneHeading = useMemo(() => {
-    const item = data?.emakis?.[liveSceneIndex];
-    if (!item) return "";
-    const chapterVal = String(item.chapter ?? "").trim();
-    const chapterEntry =
-      Array.isArray(data?.chapters) && chapterVal
-        ? data.chapters.find(
-            (c) => String(c?.chapter ?? "").trim() === chapterVal
-          )
-        : null;
-    const candidates =
+    const current =
+      zoomSceneMeta.sectionEkotoba ?? data?.emakis?.[liveSceneIndex];
+    if (!current) return "";
+    const panelsArg = data?.panels;
+    const titleen = data?.titleen;
+    const title = data?.title;
+    const fromTexts =
       locale === "ja"
-        ? [
-            chapterEntry?.title,
-            getChapterFieldRaw(
-              data?.titleen,
-              data?.title,
-              chapterVal,
-              "title",
-              "",
-              item.genji_chapter
-            ),
-            item.chapterTitle,
-            item.title,
-            item.chapter,
-          ]
-        : [
-            chapterEntry?.[`title_${locale}`],
-            getChapterFieldRaw(
-              data?.titleen,
-              data?.title,
-              chapterVal,
-              locale === "zh-Hans" ? "title_zh" : `title_${locale}`,
-              "",
-              item.genji_chapter
-            ),
-            getChapterFieldRaw(
-              data?.titleen,
-              data?.title,
-              chapterVal,
-              "titleen",
-              "",
-              item.genji_chapter
-            ),
-            chapterEntry?.titleen,
-            chapterEntry?.title_en,
-            chapterEntry?.title,
-            item[`chapter_${locale}`],
-            item.chapteren,
-            item.chapterTitleen,
-            item.titleen,
-            item.title,
-            item.chapter,
-          ];
-    const raw = candidates.find(
-      (v) => typeof v === "string" && v.trim() !== ""
-    );
-    let text = String(raw ?? "").trim();
-    if (/^\d+$/.test(text)) text = "";
-    if (text) return text;
-    const linkId = String(item.linkId ?? item.link_id ?? "").trim();
-    if (linkId) return linkId;
-    return String(liveSceneIndex + 1);
-  }, [data?.emakis, data?.chapters, liveSceneIndex, locale]);
+        ? ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            "title",
+            current.genji_chapter,
+            panelsArg
+          )
+        : ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            locale === "en"
+              ? "titleen"
+              : locale === "zh-Hans"
+                ? "title_zh"
+                : `title_${locale}`,
+            current.genji_chapter,
+            panelsArg
+          ) ||
+          ChaptersTitle(
+            titleen,
+            title,
+            current.chapter,
+            "titleen",
+            current.genji_chapter,
+            panelsArg
+          );
+    if (fromTexts) {
+      if (typeof fromTexts === "string") {
+        const trimmed = fromTexts.trim();
+        if (trimmed && !/^\d+$/.test(trimmed)) return trimmed;
+      } else {
+        return fromTexts;
+      }
+    }
+    if (locale === "ja") {
+      const ch = String(current.chapter || "").trim();
+      return /^\d+$/.test(ch) ? "" : ch;
+    }
+    const locKey = `chapter_${locale}`;
+    const fallback = String(
+      current[locKey] || current.chapteren || current.chapter || ""
+    ).trim();
+    return /^\d+$/.test(fallback) ? "" : fallback;
+  }, [zoomSceneMeta.sectionEkotoba, data?.emakis, data?.panels, data?.titleen, data?.title, liveSceneIndex, locale]);
 
   const zoomSceneShareTitle = zoomSceneMeta.chapter
     ? `${shareTitle} — ${zoomSceneMeta.chapter}`

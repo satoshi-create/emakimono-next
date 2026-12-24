@@ -215,6 +215,31 @@ const ZoomPlayerControls = ({
         </div>
       )}
 
+      {/* 横画面・デスクトップ: 左上クリーン表示トグル（縦画面と同デザイン） */}
+      {!isShortUI && (
+        <div
+          className="pointer-events-auto absolute left-3 top-3 z-[70] flex items-center"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+            onClick={() => setIsCleanMode((v) => !v)}
+            aria-label={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            title={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            aria-pressed={isCleanMode}
+          >
+            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
+          </button>
+        </div>
+      )}
+
       {/* 縦画面ズーム: 上部中央のコンパクトなピルトースト（生成中 → 準備完了） */}
       {shortState !== "idle" && (
         <div
@@ -347,7 +372,7 @@ const ZoomPlayerControls = ({
         <ViewerActionRail variant="short" {...actionRailProps} />
       )}
 
-      {!isShortUI && (
+      {!isShortUI && !isCleanMode && (
         <div
           className="absolute bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-[var(--radius-control,6px)] bg-[var(--clr-surface)] p-1 [font-family:var(--font-ui)] shadow-[0_1px_4px_rgb(0_0_0_/_12%)] pointer-events-auto"
           onMouseDown={(e) => e.stopPropagation()}
@@ -401,20 +426,6 @@ const ZoomPlayerControls = ({
             aria-hidden="true"
             className="mx-0.5 h-5 w-px shrink-0 bg-black/10"
           />
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[0.95rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
-            onClick={() => setIsCleanMode((v) => !v)}
-            aria-label={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            title={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            aria-pressed={isCleanMode}
-          >
-            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
-          </button>
           <button
             type="button"
             className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
