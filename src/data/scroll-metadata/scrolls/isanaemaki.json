@@ -1,0 +1,327 @@
+{
+  "id": 120,
+  "title": "鯨絵巻（いさなえまき）",
+  "titleen": "isanaemaki",
+  "author": "和田氏図／幽卜写",
+  "authoren": "wada-shi",
+  "edition": "国文学研究資料館所蔵（祭魚洞文庫旧蔵水産史料）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/isanaemaki_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "江戸時代（写）",
+  "eraen": "edo",
+  "desc": "江戸時代の古式捕鯨の拠点・紀州熊野太地浦に伝わる博物誌的な鯨絵巻（全1軸）。\n巻頭に太地浦の風景と鯨船を描き、続けて鯱（シャチ）、海豚（イルカ）、ゴンドウクジラ、ナガスクジラ、マッコウクジラ、コククジラ、ザトウクジラ、セミクジラなど多様な鯨類を部位名や寸法の注記付きで精細に図示し、巻末に覚書を付している。\n",
+  "descen": "A natural-history-style whale picture scroll associated with Taiji-ura in Kumano, Kishū, a historic center of traditional Japanese whaling.\nOpening with a view of Taiji Bay and a whaling boat, the scroll meticulously illustrates various cetaceans—including orcas, dolphins, pilot whales, fin whales, sperm whales, gray whales, humpback whales, and right whales—complete with anatomical annotations and measurements, concluding with written notes.\n",
+  "readMore": false,
+  "type": "絵巻物",
+  "typeen": "emaki",
+  "keyword": [
+    {
+      "name": "捕鯨・鯨類",
+      "id": "whaling",
+      "slug": "whaling",
+      "nameen": "Whaling & Cetaceans",
+      "name_zh": "捕鲸与鲸类",
+      "name_fr": "Pêche à la baleine et cétacés",
+      "name_es": "Caza de ballenas y cetáceos",
+      "name_ko": "포경과 고래류"
+    },
+    {
+      "name": "博物図譜",
+      "id": "natural-history",
+      "slug": "natural-history",
+      "nameen": "Natural History",
+      "name_zh": "博物图谱",
+      "name_fr": "Histoire naturelle",
+      "name_es": "Historia natural",
+      "name_ko": "박물 도보"
+    },
+    {
+      "name": "熊野・太地",
+      "id": "taiji",
+      "slug": "taiji",
+      "nameen": "Taiji, Kumano",
+      "name_zh": "熊野太地",
+      "name_fr": "Taiji, Kumano",
+      "name_es": "Taiji, Kumano",
+      "name_ko": "구마노 다이지"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://kokusho.nijl.ac.jp/biblio/200022120/1?ln=en",
+  "sourceImage": "\"鯨之図\" owned by National Institute of Japanese Literature, retrieved from Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Reference",
+      "url": "https://doi.org/10.20730/200022120",
+      "title": "\"鯨之図\" — Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_01__01.webp",
+      "name": "isanaemaki__isanaemaki_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 2243
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_02__01.webp",
+      "name": "isanaemaki__isanaemaki_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 1599
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_03__01.webp",
+      "name": "isanaemaki__isanaemaki_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 1599
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_04__01.webp",
+      "name": "isanaemaki__isanaemaki_1_04__01",
+      "srcHeight": 1080,
+      "srcWidth": 1599
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_05__01.webp",
+      "name": "isanaemaki__isanaemaki_1_05__01",
+      "srcHeight": 1080,
+      "srcWidth": 1599
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_06__01.webp",
+      "name": "isanaemaki__isanaemaki_1_06__01",
+      "srcHeight": 1080,
+      "srcWidth": 1642
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "7",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_07__01.webp",
+      "name": "isanaemaki__isanaemaki_1_07__01",
+      "srcHeight": 1080,
+      "srcWidth": 1642
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_07__02.webp",
+      "name": "isanaemaki__isanaemaki_1_07__02",
+      "srcHeight": 1080,
+      "srcWidth": 1455
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "8",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_08__01.webp",
+      "name": "isanaemaki__isanaemaki_1_08__01",
+      "srcHeight": 1080,
+      "srcWidth": 1681
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "9",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_09__01.webp",
+      "name": "isanaemaki__isanaemaki_1_09__01",
+      "srcHeight": 1080,
+      "srcWidth": 1553
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "10",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_10__01.webp",
+      "name": "isanaemaki__isanaemaki_1_10__01",
+      "srcHeight": 1080,
+      "srcWidth": 1637
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "11",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_11__01.webp",
+      "name": "isanaemaki__isanaemaki_1_11__01",
+      "srcHeight": 1080,
+      "srcWidth": 1637
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "12",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "isanaemaki__isanaemaki_1_12__01.webp",
+      "name": "isanaemaki__isanaemaki_1_12__01",
+      "srcHeight": 1080,
+      "srcWidth": 1387
+    }
+  ],
+  "title_en": "Whale Picture Scroll (Isanaemaki)",
+  "title_zh": "鲸绘卷",
+  "desc_zh": "流传于江户时代古式捕鲸重镇纪州熊野太地浦的博物志式鲸类绘卷（全1轴）。\n卷首描绘太地浦风景与捕鲸船，随后以部位名称和尺寸注释精细绘制虎鲸、海豚、领航鲸、长须鲸、抹香鲸、灰鲸、座头鲸、露脊鲸等多种鲸类，卷末附有备忘说明。\n",
+  "author_zh": "和田氏绘／幽卜临写",
+  "era_zh": "江户时代（抄本）",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "\"鯨之図\" owned by National Institute of Japanese Literature, retrieved from Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)",
+  "sourceAuthor_zh": "国文学研究资料馆",
+  "title_fr": "Rouleau illustré des baleines (Isanaemaki)",
+  "desc_fr": "Rouleau illustré d'histoire naturelle consacré aux baleines, lié à Taiji-ura (Kumano, province de Kishū), haut lieu de la pêche traditionnelle à la baleine à l'époque d'Edo.\nS'ouvrant sur un paysage de la baie de Taiji et un baleinier, il représente avec précision divers cétacés (orque, dauphin, globicéphale, rorqual commun, cachalot, baleine grise, baleine à bosse, baleine franche) accompagnés d'annotations anatomiques et de mesures, avant de s'achever par des notes explicatives.\n",
+  "author_fr": "Illustration de Wada / Copié par Yūboku",
+  "era_fr": "Époque d'Edo (manuscrit)",
+  "type_fr": "Rouleau peint",
+  "sourceImage_fr": "\"鯨之図\" owned by National Institute of Japanese Literature, retrieved from Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)",
+  "sourceAuthor_fr": "National Institute of Japanese Literature",
+  "title_ko": "고래 두루마리 그림 (이사나에마키)",
+  "desc_ko": "에도 시대 전통 포경의 거점인 기슈 구마노 다이지우라에 전해지는 박물지적 고래 두루마리 그림(전 1축).\n권두에 다이지우라 풍경과 포경선을 그리고, 이어서 범고래, 돌고래, 들쇠고래, 긴수염고래, 향유고래, 귀신고래, 혹등고래, 참고래 등 다양한 고래류를 부위명 및 치수 주석과 함께 정밀하게 도해하였으며, 권말에 메모를 덧붙였다.\n",
+  "author_ko": "와다시 그림 / 유보쿠 필사",
+  "era_ko": "에도 시대 (필사본)",
+  "type_ko": "두루마리 그림",
+  "sourceImage_ko": "\"鯨之図\" owned by National Institute of Japanese Literature, retrieved from Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)",
+  "sourceAuthor_ko": "국문학연구자료관",
+  "sourceAuthor": "National Institute of Japanese Literature",
+  "sourceCollection": "Union Catalogue Database of Japanese Texts",
+  "sourceLicense": "制限なく自由に利活用いただけます（クレジット表示推奨）",
+  "title_es": "Rollo ilustrado de ballenas (Isanaemaki)",
+  "author_es": "Ilustración de Wada / Copia de Yūboku",
+  "era_es": "Período Edo (manuscrito)",
+  "type_es": "Rollo ilustrado",
+  "desc_es": "Rollo ilustrado de historia natural sobre ballenas procedente de Taiji-ura en Kumano, Kishū, centro histórico de la caza tradicional de ballenas en el período Edo.\nComienza con una vista de la bahía de Taiji y un barco ballenero, y continúa con ilustraciones detalladas y anotadas de diversos cetáceos (orca, delfín, calderón, rorcual común, cachalote, ballena gris, jorobada y franca), concluyendo con notas escritas.\n",
+  "sourceImage_es": "\"鯨之図\" owned by National Institute of Japanese Literature, retrieved from Union Catalogue Database of Japanese Texts (https://doi.org/10.20730/200022120)",
+  "sourceAuthor_es": "National Institute of Japanese Literature",
+  "publishedAt": "2026-12-24"
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from scroll_checks.post_sync import expected_thumb_path
+from scroll_checks.scroll_id_guard import check_scroll_id_not_reserved
 
 if TYPE_CHECKING:
     from scroll_checks.report import ValidationReport
@@ -37,7 +38,6 @@ KNOWN_TYPEEN = frozenset(
 
 # special scaffold dirs under scrolls/
 SKIP_SCROLL_ID_FOLDERS = frozenset({"_template", "_examples", "_drafts"})
-
 
 def check_scroll_id_kebab(scroll_id: str, *, report: ValidationReport) -> None:
     if not scroll_id:
@@ -104,7 +104,18 @@ def check_metadata_conventions(
 ) -> None:
     scroll_id = config.get("scroll_id") or ""
     if folder_name not in SKIP_SCROLL_ID_FOLDERS:
+        check_scroll_id_not_reserved(str(scroll_id), report=report)
         check_scroll_id_kebab(str(scroll_id), report=report)
+        if (
+            folder_name
+            and folder_name not in SKIP_SCROLL_ID_FOLDERS
+            and str(scroll_id).strip()
+            and folder_name != str(scroll_id).strip()
+        ):
+            report.error(
+                f"Folder name '{folder_name}' does not match scroll_id '{scroll_id}' "
+                f"(expected scrolls/{scroll_id}/scroll_config.yaml)"
+            )
 
     meta = config.get("metadata") or {}
     check_eraen(meta.get("eraen"), report=report)

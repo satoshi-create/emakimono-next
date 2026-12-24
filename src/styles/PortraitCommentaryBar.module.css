@@ -84,11 +84,9 @@
   flex: 1 1 auto;
 }
 
-/* --- スマホ縦画面ヘッダー上部の2段レイアウト ---
-   1行目: タイトル（改行なし・全幅）
-   2行目: 段番号バッジ＋いいね/シェア/カメラ（横並びのまま右寄せ）
-   .portraitInlineBar 配下に限定することで SceneCommentaryBar の
-   .titleLine / .titleActions（landscape・PC）には影響させない。 */
+/* --- スマホ縦画面ヘッダー上部の2段レイアウト（SceneCommentaryBarHeaderView と同順） ---
+   1行目: 段番号バッジ＋いいね/シェア/カメラ
+   2行目: 段タイトル全幅（折り返し） */
 .portraitInlineBar .titleLine {
   flex-direction: column;
   flex-wrap: nowrap;
@@ -103,7 +101,7 @@
   flex: 0 0 auto;
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .portraitInlineBar .title {
@@ -111,14 +109,12 @@
   flex: 0 0 auto;
   width: 100%;
   max-width: 100%;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: unset;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
 }
 
-/* 2行目: バッジ＋操作アイコン群を右寄せで整列 */
+/* 1行目: 操作アイコン群を右寄せで整列 */
 .portraitInlineBar .titleActions {
   display: flex;
   align-items: center;

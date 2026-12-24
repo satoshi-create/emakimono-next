@@ -101,6 +101,26 @@ class TestMetadataConventions(unittest.TestCase):
         check_scroll_id_kebab("hyakki_kokkai_a", report=report)
         self.assertTrue(any("kebab-case" in msg for msg in report.errors))
 
+    def test_scroll_id_rejects_reserved_placeholder(self) -> None:
+        from scroll_checks.scroll_id_guard import check_scroll_id_not_reserved
+        from scroll_checks.report import ValidationReport
+
+        report = ValidationReport()
+        check_scroll_id_not_reserved("scroll", report=report)
+        self.assertTrue(any("reserved placeholder" in msg for msg in report.errors))
+
+    def test_folder_name_must_match_scroll_id(self) -> None:
+        from scroll_checks.metadata_conventions import check_metadata_conventions
+        from scroll_checks.report import ValidationReport
+
+        report = ValidationReport()
+        check_metadata_conventions(
+            {"scroll_id": "isanaemaki", "metadata": {"titleen": "isanaemaki"}},
+            report=report,
+            folder_name="scroll",
+        )
+        self.assertTrue(any("does not match scroll_id" in msg for msg in report.errors))
+
     def test_eraen_rejects_edo_titlecase(self) -> None:
         from scroll_checks.metadata_conventions import check_eraen
         from scroll_checks.report import ValidationReport

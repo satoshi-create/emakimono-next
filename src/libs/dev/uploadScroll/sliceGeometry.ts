@@ -20,6 +20,21 @@ export function extFromFile(file) {
   return "jpg";
 }
 
+export function compareFileNamesNatural(a: File, b: File): number {
+  return a.name.localeCompare(b.name, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+}
+
+export function sortImageFilesByNaturalName(
+  files: FileList | File[] | Iterable<File> | null | undefined
+): File[] {
+  return Array.from(files || [])
+    .filter((f): f is File => f instanceof File && f.type.startsWith("image/"))
+    .sort(compareFileNamesNatural);
+}
+
 export function loadImageElementFromFile(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -270,9 +285,7 @@ export async function sliceRawImagesToFiles(
     }[];
   }
 ) {
-  const sources = Array.from(rawFiles || []).filter(
-    (f): f is File => f instanceof File && f.type.startsWith("image/")
-  );
+  const sources = sortImageFilesByNaturalName(rawFiles);
   const out = [];
   let index = startIndex;
   const idPrefix = scrollId || "scroll";

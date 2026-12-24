@@ -5,17 +5,77 @@ const CHECKLIST_SECTIONS = [
     title: "Figma での下処理（目視作業）",
     items: [
       {
-        id: "figma-manual",
-        text: "トリミング・回転・位置合わせは Figma 上で行う",
+        id: "figma-trim-frame-1080",
+        text: (
+          <span className="block space-y-1">
+            <strong className="text-slate-700">
+              上下に余白がある場合（フレームでトリミング＆高さ統一）
+            </strong>
+            <ul className="m-0 pl-4 list-disc space-y-0.5 text-xs text-slate-600">
+              <li>
+                画像をすべて選択し、
+                <kbd className="px-1 bg-slate-100 text-slate-700">
+                  Ctrl + Alt + G
+                </kbd>
+                （Mac は{" "}
+                <kbd className="px-1 bg-slate-100 text-slate-700">
+                  Cmd + Option + G
+                </kbd>
+                ）でフレーム化する
+              </li>
+              <li>
+                右側パネルの{" "}
+                <code className="px-1 bg-slate-100 text-slate-700">
+                  □ コンテンツを隠す
+                </code>{" "}
+                にチェックを入れる
+              </li>
+              <li>
+                <kbd className="px-1 bg-slate-100 text-slate-700">Ctrl</kbd>
+                （Mac は{" "}
+                <kbd className="px-1 bg-slate-100 text-slate-700">Cmd</kbd>
+                ）を押しながらフレームの上下の端をドラッグし、グレーの余白が隠れる位置まで縮める
+              </li>
+              <li>
+                <kbd className="px-1 bg-slate-100 text-slate-700">K</kbd>{" "}
+                を押して右パネルに拡大縮小（スケールツール）を表示し、高さを{" "}
+                <strong>1080</strong> にする
+              </li>
+            </ul>
+          </span>
+        ),
       },
       {
-        id: "figma-scale",
+        id: "figma-adjust-rectangle",
         text: (
-          <>
-            複数画像の高さを揃えるときは「スケールツール（
-            <strong>K</strong>）」を使う（通常の <strong>H</strong>{" "}
-            変更だとレイアウトが崩れる）
-          </>
+          <span className="block space-y-1">
+            <strong className="text-slate-700">
+              色調・コントラストの一括調整（調整用長方形レイヤー）
+            </strong>
+            <ul className="m-0 pl-4 list-disc space-y-0.5 text-xs text-slate-600">
+              <li>
+                フレーム（
+                <code className="px-1 bg-slate-100 text-slate-700">
+                  Frame 1
+                </code>{" "}
+                等）の中で、同サイズの長方形（Rectangle）を作成し、レイヤーの最前面（全画像の上）に配置する
+              </li>
+              <li>
+                コントラストを上げたい／色味を引き締めたい場合：塗りを黒{" "}
+                <code className="px-1 bg-slate-100 text-slate-700">#000000</code>{" "}
+                または白{" "}
+                <code className="px-1 bg-slate-100 text-slate-700">#FFFFFF</code>
+                （明るくしたいなら白、引き締めたいなら黒）にし、外観の描画モード（雫アイコン）を「オーバーレイ」または「ソフトライト」、不透明度を{" "}
+                <strong>10%〜25%</strong> 程度で微調整する
+              </li>
+              <li>
+                全体をシンプルに明るくしたい場合：塗りを白{" "}
+                <code className="px-1 bg-slate-100 text-slate-700">#FFFFFF</code>
+                、描画モードを「通常」（または「スクリーン」）、不透明度を{" "}
+                <strong>10%〜20%</strong> 程度で微調整する
+              </li>
+            </ul>
+          </span>
         ),
       },
     ],

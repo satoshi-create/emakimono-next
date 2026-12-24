@@ -849,6 +849,17 @@ def main(args: argparse.Namespace | None = None) -> list[dict]:
     if parsed.json_output:
         print(json.dumps(image_rows, ensure_ascii=False))
 
+    if not parsed.skip_upload and not parsed.dry_run:
+        from scroll_checks.post_sync import check_metadata_json_public_id_alignment
+        from scroll_checks.report import ValidationReport
+
+        align_report = ValidationReport()
+        check_metadata_json_public_id_alignment(config, report=align_report)
+        for msg in align_report.warnings:
+            print(f"WARNING: {msg}", file=sys.stderr, flush=True)
+        for msg in align_report.errors:
+            print(f"ERROR: {msg}", file=sys.stderr, flush=True)
+
     return image_rows
 
 

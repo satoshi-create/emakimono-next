@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 import sync_scroll as ss
 from scroll_checks.i18n_keys import metadata_i18n_keys, scene_title_i18n_keys, text_layer_i18n_keys
+from scroll_checks.scroll_id_guard import INVALID_SCROLL_IDS
 
 if TYPE_CHECKING:
     from scroll_checks.report import ValidationReport
@@ -83,6 +84,71 @@ def _collect_public_ids(entry: dict) -> set[str]:
         if isinstance(src, str) and "emakimono/" in src:
             ids.add(src.split("emakimono/", 1)[-1].replace(".jpg", ""))
     return ids
+
+
+def check_metadata_json_public_id_alignment(
+    config: dict,
+    *,
+    report: ValidationReport,
+) -> None:
+    """Detect stale public_id prefixes in per-scroll metadata JSON after sync."""
+    scroll_id = (config.get("scroll_id") or "").strip()
+    meta = config.get("metadata") or {}
+    titleen = (meta.get("titleen") or "").strip()
+    if not scroll_id:
+        return
+
+    candidates: list[Path] = []
+    if titleen:
+        candidates.append(SCROLLS_CACHE_DIR / f"{titleen}.json")
+    if scroll_id != titleen:
+        candidates.append(SCROLLS_CACHE_DIR / f"{scroll_id}.json")
+
+    seen_paths: set[Path] = set()
+    entry: dict | None = None
+    loaded_from: Path | None = None
+    for path in candidates:
+        if path in seen_paths or not path.is_file():
+            continue
+        seen_paths.add(path)
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict):
+            entry = data
+            loaded_from = path
+            break
+
+    if entry is None:
+        report.warn(
+            f"No scroll-metadata JSON found for scroll_id='{scroll_id}' "
+            f"(expected scrolls/{titleen or scroll_id}.json under scroll-metadata)"
+        )
+        return
+
+    expected_prefix = f"{scroll_id}__"
+    cache_ids = _collect_public_ids(entry)
+    mismatched = sorted(pid for pid in cache_ids if not pid.startswith(expected_prefix))
+    placeholder_hits = sorted(
+        pid
+        for pid in cache_ids
+        if any(reserved in pid for reserved in INVALID_SCROLL_IDS)
+        or pid.startswith("scroll__")
+    )
+
+    if mismatched:
+        sample = ", ".join(mismatched[:3])
+        suffix = f" (+{len(mismatched) - 3} more)" if len(mismatched) > 3 else ""
+        report.error(
+            f"Metadata JSON ({loaded_from.name if loaded_from else '?'}) has public_id(s) "
+            f"not prefixed with '{expected_prefix}': {sample}{suffix}. "
+            f"Re-run full sync (sync_scroll / scroll_upload) after fixing scroll_id."
+        )
+    if placeholder_hits:
+        report.error(
+            f"Metadata JSON contains placeholder-style public_id(s): "
+            f"{', '.join(placeholder_hits[:3])}. "
+            f"Replace scroll_id in scroll_config.yaml and regenerate metadata."
+        )
 
 
 def check_post_sync(

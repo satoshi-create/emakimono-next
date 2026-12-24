@@ -22,6 +22,7 @@ import {
 import { useByobuSpotCommentary } from "@/components/emaki/commentary/useByobuSpotCommentary";
 import { useEmakiSceneCommentary } from "@/components/emaki/commentary/useEmakiSceneCommentary";
 import { SceneCommentaryBarBodyView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarBodyView";
+import { SceneCommentaryBarFooterView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarFooterView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import { faBookOpen, faList, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -943,18 +944,6 @@ const SceneCommentaryBar = ({
             byobu={byobu}
             titleen={titleen}
             title={title}
-            baseShareTitle={baseShareTitle}
-            spotDisplay={spotDisplay}
-            locale={locale}
-            navIndex={navIndex}
-            openPolaroidModal={openPolaroidModal}
-            sectionPageLabel={sectionPageLabel}
-            showHubLinks={!isShortUI}
-            showShare
-            // スマホズーム中も Like / Share / × をコメンタリーバー内に表示する
-            showSectionIndex={!isShortUI && hasMultipleSections}
-            onOpenSectionIndexModal={shell.openIndexModal}
-            showCloseButton={!isPortraitLike || isZoomed}
           />
           <SceneCommentaryBarBodyView
             shell={shell}
@@ -982,6 +971,25 @@ const SceneCommentaryBar = ({
             sectionNav={carouselNav}
             navIndex={navIndex}
             onOpenSectionIndexModal={shell.openIndexModal}
+          />
+          <SceneCommentaryBarFooterView
+            shell={shell}
+            t={t}
+            emaki={emaki}
+            byobu={byobu}
+            titleen={titleen}
+            title={title}
+            baseShareTitle={baseShareTitle}
+            spotDisplay={spotDisplay}
+            locale={locale}
+            navIndex={navIndex}
+            openPolaroidModal={openPolaroidModal}
+            sectionPageLabel={sectionPageLabel}
+            showHubLinks={!isShortUI}
+            showShare
+            showSectionIndex={!isShortUI && hasMultipleSections}
+            onOpenSectionIndexModal={shell.openIndexModal}
+            showCloseButton={!isPortraitLike || isZoomed}
           />
           <div className={styles.utilityActions}>
             {quizFab}

@@ -190,6 +190,9 @@ function DevUploadScrollPage() {
               numberedListCount={imageItems.length}
               clearAllNumberedImages={clearAllNumberedImages}
               scrollId={yamlScrollId}
+              scrollConfigTemplateYaml={
+                scrollTemplates.find((t) => t.id === "_template")?.yaml ?? ""
+              }
             />
 
             <div

@@ -96,11 +96,6 @@ def run_preflight(
         return report
 
     folder_name = config_path.parent.name
-    if folder_name not in ("_template", "_examples", "_drafts") and folder_name != scroll_id:
-        report.error(
-            f"Folder name '{folder_name}' does not match scroll_id '{scroll_id}' "
-            f"(expected scrolls/{scroll_id}/scroll_config.yaml)"
-        )
 
     check_metadata_conventions(config, report=report, folder_name=folder_name)
 

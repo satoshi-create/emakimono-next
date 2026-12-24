@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { SlicePreviewCanvas } from "@/components/dev/uploadScroll/SlicePreviewCanvas";
+import { buildScrollUploadAiPrompt } from "@/libs/dev/uploadScroll/buildScrollUploadAiPrompt";
+import { scrollIdGuardMessage } from "@/libs/dev/uploadScroll/invalidScrollIds";
 
 const dropZoneClass = (dragging) =>
   `rounded-none min-h-[120px] flex flex-col items-center justify-center text-center px-4 py-8 mb-4 cursor-pointer border-2 border-dashed ${
@@ -64,21 +66,39 @@ export function AutoSlicePanel({
   isIndexSheetGenerating = false,
   generateCurrentIndexSheet,
   scrollId = "",
+  scrollConfigTemplateYaml = "",
 }) {
   const [promptCopyMessage, setPromptCopyMessage] = useState("");
+  const scrollIdBlockReason = scrollIdGuardMessage(scrollId);
+  const aiPromptDisabled = numberedListCount === 0 || Boolean(scrollIdBlockReason);
+
+  const resolveTemplateYaml = async () => {
+    if (scrollConfigTemplateYaml.trim()) return scrollConfigTemplateYaml;
+    try {
+      const r = await fetch("/api/dev/scroll-templates?id=_template");
+      if (r.ok) {
+        const data = await r.json();
+        if (typeof data?.yaml === "string") return data.yaml;
+      }
+    } catch {
+      /* fetch 失敗時はテンプレート無しで続行 */
+    }
+    return "";
+  };
 
   const copyAiPrompt = async () => {
+    if (scrollIdBlockReason) {
+      setPromptCopyMessage(scrollIdBlockReason);
+      return;
+    }
     const total = numberedListCount;
-    const dirLabel = isRtlSlice ? "RTL（右→左）" : "LTR（左→右）";
-    const text = [
-      "以下の絵巻の scroll_config.yaml を作成してください。",
-      "",
-      `- scroll_id: ${scrollId || "scroll"}`,
-      `- 総枚数: ${total} 枚（連番は 01〜${String(total).padStart(2, "0")}）`,
-      `- 進行方向: ${dirLabel}`,
-      "",
-      `添付の番号付きコンタクトシート（slice_index_sheet.jpg）の各番号（01, 02, ...）を見て、絵巻の場面転換に合わせて scenes[].range を [開始, 終了]（1始まり・開始≦終了）で正確に指定して YAML を作成してください。range は 1〜${total} を欠番・重複なくすべてカバーするようにしてください。`,
-    ].join("\n");
+    const templateYaml = await resolveTemplateYaml();
+    const text = buildScrollUploadAiPrompt({
+      scrollId,
+      total,
+      isRtl: isRtlSlice,
+      templateYaml,
+    });
     try {
       await navigator.clipboard.writeText(text);
       setPromptCopyMessage("AI 用プロンプトをコピーしました");
@@ -439,10 +459,12 @@ export function AutoSlicePanel({
             ) : null}
             <button
               type="button"
-              disabled={numberedListCount === 0}
+              disabled={aiPromptDisabled}
               onClick={copyAiPrompt}
+              title={scrollIdBlockReason || undefined}
+              suppressHydrationWarning
               className={`px-3 py-1.5 text-[13px] rounded-none border border-slate-300 ${
-                numberedListCount === 0
+                aiPromptDisabled
                   ? "bg-slate-100 text-slate-400 cursor-not-allowed"
                   : "bg-white text-slate-700 cursor-pointer"
               }`}

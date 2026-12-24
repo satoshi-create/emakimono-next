@@ -74,10 +74,11 @@
   width: 100%;
 }
 
-/* 段タイトル行: タイトル＋件数＋いいね/共有/カメラ（×は titleActions 内に並列） */
+/* 段タイトル行: 上段＝件数＋操作、下段＝段タイトル全幅（折り返し） */
 .titleLine {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
   gap: 0.25rem;
   padding: 6px 14px 4px 14px;
@@ -85,7 +86,8 @@
   width: 100%;
 }
 .titleBtn {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
+  width: 100%;
   min-width: 0;
   text-align: left;
   padding: 0;
@@ -152,14 +154,12 @@
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.35;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  display: block;
   white-space: normal;
-  overflow: hidden;
+  overflow: visible;
+  word-break: break-word;
   min-width: 0;
   max-width: 100%;
-  flex: 1 1 auto;
 }
 
 /* 横書き見出しでは縦中横の text-combine-upright を無効化し、数字潰れ・文字化け表示を防ぐ */

@@ -7,6 +7,8 @@ import {
   ratioFromPointerOnElement,
   resolveUnifiedBatchTargetHeight,
   sliceRawImagesToFiles,
+  sortImageFilesByNaturalName,
+  compareFileNamesNatural,
 } from "@/libs/dev/uploadScroll/sliceGeometry";
 import { generateSliceIndexSheet } from "@/libs/dev/uploadScroll/sliceIndexSheet";
 import { tDevUpload } from "@/libs/dev/uploadScroll/devUploadMessages";
@@ -330,9 +332,9 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
   // Canvas 切り出し結果を連番 imageItems へマージする
 
   const addRawSliceSources = useCallback((fileList) => {
-    const picked = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+    const picked = sortImageFilesByNaturalName(fileList);
     if (picked.length === 0) return;
-    setRawSliceSourceFiles((prev) => [...prev, ...picked]);
+    setRawSliceSourceFiles((prev) => [...prev, ...picked].sort(compareFileNamesNatural));
   }, []);
 
   const runAutoSlice = useCallback(async () => {

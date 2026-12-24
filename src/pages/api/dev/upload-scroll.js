@@ -10,6 +10,7 @@ import {
 } from "@/libs/dev/uploadScrollApi/yamlCodec";
 import { validateScrollConfig } from "@/libs/dev/uploadScrollApi/scrollValidator";
 import { executeLocalVerification } from "@/libs/dev/uploadScrollApi/localVerification";
+import { scrollIdGuardMessage } from "@/libs/dev/uploadScroll/invalidScrollIds";
 
 function formatValidationStdout(warnings) {
   if (!Array.isArray(warnings) || warnings.length === 0) return "";
@@ -29,7 +30,7 @@ function validateScrollId(scrollId) {
   if (typeof scrollId !== "string" || !SCROLL_ID_RE.test(scrollId)) {
     return "Invalid scrollId";
   }
-  return null;
+  return scrollIdGuardMessage(scrollId);
 }
 
 function validateImages(images) {

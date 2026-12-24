@@ -2,6 +2,7 @@
 // アップロード画面と同期パイプラインで共有する検証用定数
 
 import knownEraen from "@/data/knownEraen.json";
+import { scrollIdGuardMessage } from "@/libs/dev/uploadScroll/invalidScrollIds";
 
 const KNOWN_ERAEN_SET = new Set<string>(knownEraen as string[]);
 
@@ -116,6 +117,10 @@ export function validateScrollYaml(
   for (const [label, pattern] of required) {
     if (!pattern.test(trimmed)) errors.push(`必須キーがありません: ${label}`);
   }
+
+  const yamlScrollId = extractYamlScalar(trimmed, "scroll_id");
+  const scrollIdErr = scrollIdGuardMessage(yamlScrollId);
+  if (scrollIdErr) errors.push(scrollIdErr);
 
   const eraenSet =
     Array.isArray(knownEraens) && knownEraens.length > 0

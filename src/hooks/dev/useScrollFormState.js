@@ -5,6 +5,7 @@ import {
   syncYamlScenesWithImageCount,
   validateScrollYaml,
 } from "@/libs/dev/uploadScroll/yamlValidator";
+import { sortImageFilesByNaturalName } from "@/libs/dev/uploadScroll/sliceGeometry";
 
 export function useScrollFormState(setResultLog) {
   const [rawYaml, setRawYaml] = useState("");
@@ -199,9 +200,7 @@ export function useScrollFormState(setResultLog) {
   );
 
   const addFiles = useCallback((fileList) => {
-    const files = Array.from(fileList || []).filter((f) =>
-      f.type.startsWith("image/")
-    );
+    const files = sortImageFilesByNaturalName(fileList);
     if (files.length === 0) return;
     const next = files.map((file) => ({
       key: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,

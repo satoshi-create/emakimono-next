@@ -316,8 +316,8 @@ const ViewerDiscoveryRail = ({
         const initialSecondary = secondaryPool.slice(0, 3);
         const hiddenSecondary = secondaryPool.slice(3);
 
-        const renderCard = (item, isPrimary = false) => (
-          <li key={item.titleen}>
+        const renderCard = (item, isPrimary = false, keySuffix = "") => (
+          <li key={`${item.titleen}${keySuffix ? `-${keySuffix}` : ""}`}>
             <Link href={`/${item.titleen}`} prefetch={false}>
               <a
                 className={`${styles.card} ${isPrimary ? styles.primaryNudgeCard : ""}`}
@@ -374,9 +374,9 @@ const ViewerDiscoveryRail = ({
                   </span>
                 </li>
               )}
-              {initialSecondary.map((item) => renderCard(item, false))}
+              {initialSecondary.map((item, idx) => renderCard(item, false, idx))}
               {isExpanded &&
-                hiddenSecondary.map((item) => renderCard(item, false))}
+                hiddenSecondary.map((item, idx) => renderCard(item, false, idx))}
             </ul>
             {!isDesktop && hiddenSecondary.length > 0 && (
               <button

@@ -15,6 +15,7 @@ import {
   EmakiSceneBodyContent,
   resolveActivePanel,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
+import { SceneCommentaryBarFooterView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarFooterView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
 import shared from "@/styles/SceneCommentaryBar.module.css";
@@ -456,35 +457,10 @@ export default function PortraitCommentaryBar({
             byobu={byobu}
             titleen={titleen}
             title={title}
-            baseShareTitle={baseShareTitle}
-            spotDisplay={spotDisplay}
-            locale={locale}
-            navIndex={navIndex}
-            openPolaroidModal={openPolaroidModal}
-            sectionPageLabel={sectionPageLabel}
-            showHubLinks={false}
-            showShare
-            extraActions={
-              <FolkloreToggleButton
-                count={emaki.folkloreCount}
-                open={isFolkloreOpen}
-                disabled={isPlayMode}
-                label={folkloreToggleLabel}
-                onToggle={() => {
-                  onIdleActivity?.();
-                  setIsFolkloreOpen((v) => {
-                    const next = !v;
-                    if (next) shell.setViewMode("commentary");
-                    return next;
-                  });
-                }}
-              />
-            }
             titleLineClassName={styles.titleLine}
             titleBtnClassName={styles.titleBtn}
             titleClassName={styles.title}
             titleActionsClassName={styles.titleActions}
-            sectionPageClassName={styles.sectionPageIndicator}
           />
 
           {shell.viewMode === "index" ? (
@@ -562,6 +538,24 @@ export default function PortraitCommentaryBar({
             </>
           )}
 
+          <SceneCommentaryBarFooterView
+            shell={shell}
+            t={t}
+            emaki={emaki}
+            byobu={byobu}
+            titleen={titleen}
+            title={title}
+            baseShareTitle={baseShareTitle}
+            spotDisplay={spotDisplay}
+            locale={locale}
+            navIndex={navIndex}
+            openPolaroidModal={openPolaroidModal}
+            sectionPageLabel={sectionPageLabel}
+            showHubLinks={false}
+            showShare
+            showSectionIndex={showSectionIndex}
+            onOpenSectionIndexModal={onOpenSectionIndexModal}
+          />
         </div>
         <div className={`${styles.utilityActions} ${styles.portraitMetaRow}`}>
           {portraitFooterMeta ? (
@@ -590,6 +584,20 @@ export default function PortraitCommentaryBar({
             <span className={styles.portraitMetaFooter} />
           )}
           <div className={styles.utilityActionsEnd}>
+            <FolkloreToggleButton
+              count={emaki.folkloreCount}
+              open={isFolkloreOpen}
+              disabled={isPlayMode}
+              label={folkloreToggleLabel}
+              onToggle={() => {
+                onIdleActivity?.();
+                setIsFolkloreOpen((v) => {
+                  const next = !v;
+                  if (next) shell.setViewMode("commentary");
+                  return next;
+                });
+              }}
+            />
             <button
               type="button"
               className={`${shared.listBtn} ${styles.metaListBtn}`}
