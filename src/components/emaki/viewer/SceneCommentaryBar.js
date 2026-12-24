@@ -61,6 +61,16 @@ const SceneCommentaryBar = ({
   const isShortUI = isPortraitLike || (isMobileLandscape && isZoomed);
 
   const [isFolkloreOpen, setIsFolkloreOpen] = useState(false);
+  const [isZoomCleanMode, setIsZoomCleanMode] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onZoomCleanMode = (e) => {
+      setIsZoomCleanMode(Boolean(e?.detail?.clean));
+    };
+    window.addEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+    return () =>
+      window.removeEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+  }, []);
 
   const shell = useCommentaryBarShell({
     isFullscreen,
@@ -657,6 +667,7 @@ const SceneCommentaryBar = ({
 
   // 縦画面ズーム中は右端の「解説」アイコンから開くため、再オープンピルは描画しない
   // （独立目次モーダルだけは単独で開けるよう描画する）
+  if (shell.closed && isZoomed && isZoomCleanMode) return null;
   if (shell.closed && isZoomed && isShortUI) return sectionIndexModal;
 
   if (shell.closed) {

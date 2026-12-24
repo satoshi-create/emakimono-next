@@ -53,6 +53,7 @@ export const useEmakiRailSync = ({
   railPinFromExpandRef,
   railPinScrollLeftRef,
   onLog,
+  isZoomedRef,
 }) => {
   // ---------------------------------------------------------------------------
   // 1. 参照管理（Refs）
@@ -66,6 +67,7 @@ export const useEmakiRailSync = ({
   // wheel, touchstart, pointerdown から共通で呼び出され、条件に応じて親コールバックを叩く
   // ---------------------------------------------------------------------------
   const notifyUserScroll = (e, source = "unknown") => {
+    if (isZoomedRef?.current) return;
     // 自動再生モード中や初期ナッジ中はレール開閉イベントを誘発させない
     if (isAutoScrolling || isPlayMode) return;
 
@@ -276,6 +278,7 @@ export const useEmakiRailSync = ({
    * チラ見えクリックによる展開直後、80px 以上の有意な移動があるまで閉じを保留（ピン留め制御）
    */
   const handleWheel = (e) => {
+    if (isZoomedRef?.current) return;
     if (railPinFromExpandRef?.current) {
       const el = articleRef.current;
       const current = el?.scrollLeft ?? 0;

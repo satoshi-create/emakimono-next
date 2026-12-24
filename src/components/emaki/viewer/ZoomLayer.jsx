@@ -130,6 +130,19 @@ const ZoomLayer = ({
   const [showHint, setShowHint] = useState(true);
   // SNSショート風クリーン表示（画面録画向け）: ON の間は他の操作 UI を隠す
   const [isCleanMode, setIsCleanMode] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    window.dispatchEvent(
+      new CustomEvent("emaki:zoom-clean-mode", {
+        detail: { clean: isCleanMode },
+      })
+    );
+    return undefined;
+  }, [isCleanMode]);
+  useEffect(() => {
+    if (isZoomed) return;
+    setIsCleanMode(false);
+  }, [isZoomed]);
   const prevTransformRef = useRef({ scale: null, panX: null, panY: null });
   const shortViewTrackedRef = useRef(false);
 

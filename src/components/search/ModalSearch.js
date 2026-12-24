@@ -2,8 +2,8 @@ import CardA from "@/components/ui/CardA";
 import { AppContext } from "@/context/AppContext";
 import styles from "@/styles/Search.css.module.css";
 import { formatEraLabel, formatTypeLabel } from "@/utils/emakiDisplayTitle";
-import ExtractingListData from "@/utils/ExtractingListData";
-import { authorItem, typeItem } from "@/utils/func";
+import { resolveRotatingThumb } from "@/data/thumbRotationConfig";
+import { authorItem, removeNestedEmakisObj, typeItem, useLocaleData } from "@/utils/func";
 import { faClose, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "next-i18next";
@@ -52,14 +52,16 @@ const ModalSearch = () => {
   const { t } = useTranslation("common");
   const router = useRouter();
   const { locale = "ja" } = router;
+  const { t: localeData } = useLocaleData();
   const initialData = useMemo(() => {
-    const indexed = ExtractingListData().map((item, _idx) => ({
-      ...item,
-      _idx,
-    }));
+    const indexed = localeData.map((item, _idx) => {
+      const { thumb, thumbObjectPosition } = resolveRotatingThumb(item);
+      const flattened = removeNestedEmakisObj(item);
+      return { ...flattened, thumb, thumbObjectPosition, _idx };
+    });
     indexed.sort(compareNewest);
     return indexed.map(({ _idx, ...rest }) => rest);
-  }, []);
+  }, [localeData]);
 
   const [state, dispatch] = useReducer(reducer, {
     data: initialData,
@@ -227,10 +229,23 @@ const ModalSearch = () => {
     return Array.from(map.values());
   }, [state.data, locale]);
 
-  const authors = useMemo(
-    () => authorItem(state.data).sort((a, b) => (a.total > b.total ? -1 : 1)),
-    [state.data]
-  );
+  const authors = useMemo(() => {
+    const byValue = new Map();
+    authorItem(state.data)
+      .sort((a, b) => (a.total > b.total ? -1 : 1))
+      .forEach((item) => {
+        const valueKey = locale === "ja" ? item.author : item.authoren;
+        const prev = byValue.get(valueKey);
+        if (prev) {
+          byValue.set(valueKey, { ...prev, total: prev.total + item.total });
+        } else {
+          byValue.set(valueKey, item);
+        }
+      });
+    return Array.from(byValue.values()).sort((a, b) =>
+      a.total > b.total ? -1 : 1
+    );
+  }, [state.data, locale]);
 
   const hasActiveConditions =
     Boolean(searchKeyword.trim()) ||

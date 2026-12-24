@@ -88,7 +88,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_01__01.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_01__01.webp",
       "name": "story-of-griselda__story-of-griselda_1_01__01",
       "srcHeight": 1080,
       "srcWidth": 874
@@ -97,7 +97,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_01__02.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_01__02.webp",
       "name": "story-of-griselda__story-of-griselda_1_01__02",
       "srcHeight": 1080,
       "srcWidth": 964
@@ -106,7 +106,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_01__03.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_01__03.webp",
       "name": "story-of-griselda__story-of-griselda_1_01__03",
       "srcHeight": 1080,
       "srcWidth": 892
@@ -124,7 +124,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_02__01.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_02__01.webp",
       "name": "story-of-griselda__story-of-griselda_1_02__01",
       "srcHeight": 1080,
       "srcWidth": 928
@@ -133,7 +133,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_02__02.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_02__02.webp",
       "name": "story-of-griselda__story-of-griselda_1_02__02",
       "srcHeight": 1080,
       "srcWidth": 1014
@@ -142,7 +142,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_02__03.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_02__03.webp",
       "name": "story-of-griselda__story-of-griselda_1_02__03",
       "srcHeight": 1080,
       "srcWidth": 906
@@ -160,7 +160,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_03__01.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_03__01.webp",
       "name": "story-of-griselda__story-of-griselda_1_03__01",
       "srcHeight": 1080,
       "srcWidth": 955
@@ -169,7 +169,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_03__02.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_03__02.webp",
       "name": "story-of-griselda__story-of-griselda_1_03__02",
       "srcHeight": 1080,
       "srcWidth": 983
@@ -178,7 +178,7 @@
       "cat": "image",
       "chapter": "",
       "config": "cloudflare",
-      "src": "story-of-griselda__story-of-griselda_1_03__03.webp",
+      "src": "emakimono/story-of-griselda__story-of-griselda_1_03__03.webp",
       "name": "story-of-griselda__story-of-griselda_1_03__03",
       "srcHeight": 1080,
       "srcWidth": 782
@@ -218,6 +218,8 @@
   "sourceImage_es": "La historia de Griselda (3 paneles)",
   "sourceAuthor_es": "Maestro de la historia de Griselda / National Gallery, Londres",
   "publishedAt": "2026-12-23",
+  "country": "イタリア",
+  "countryen": "italy",
   "originalStructure": {
     "type": "spalliera-triptych",
     "title": "スパッリエラ連作（全3枚）の配置",

@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Add The Story of Griselda Spalliera Panels and Optional Layout Diagram Pipeline",
+    "description": "Published The Story of Griselda (3 spalliera panels, 9 LTR slices) with 6-language metadata, and enhanced /dev/upload-scroll to support 0-cut single images and optional originalStructure layout diagrams end-to-end across YAML, API, and sync_all.py.",
+    "tags": [
+      "Next.js",
+      "UIUX",
+      "Python",
+      "Vitest",
+      "Content"
+    ],
+    "page_url": "https://emakimono.com/story_of_griselda"
+  },
+  {
     "date": "2026-12-21",
     "title": "Interactive Spatial Layout Diagrams for Western Artworks",
     "description": "Added interactive spatial layout diagrams to the index modal and commentary bar for frescoes and panel series, letting viewers see wall or ceiling positions and jump directly to each scene. Implemented for Allegory of Good and Bad Government, Sistine Chapel Ceiling, and The Story of Nastagio degli Onesti.",
