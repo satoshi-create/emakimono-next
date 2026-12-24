@@ -7,14 +7,15 @@ alwaysApply: false
 # Design system (emakimono-next)
 
 **Canonical source:** `src/styles/globals.css` (`:root` + layout classes).  
-**Do not** introduce Tailwind utility classes. Use CSS Modules + existing CSS variables.
+**Styling policy:** Migrate incrementally to **Tailwind CSS** starting with frequently edited files (coexistence with existing CSS Modules is acceptable). Always reference existing CSS variables (`var(--clr-*)`, `var(--font-*)`) instead of hardcoding colors or fonts.
 
-**Mode:** Single light palette only — no portal/viewer color switching.
+**Mode:** Light palette is currently the default, with planned **incremental dark mode support** (starting from mobile portrait viewer). Avoid hardcoding light-only hex values in new or refactored UI.
 
 ## Stack
 
 - Global tokens + layout: `globals.css`
-- Component styles: `src/styles/{Component}.module.css` (co-located by component name)
+- Utility-first styling (preferred for new/refactored UI): **Tailwind CSS** (`@tailwindcss/postcss`)
+- Legacy component styles: `src/styles/{Component}.module.css` (migrate incrementally when editing frequently changed files)
 - Partial Chakra UI: Footer, some viewer controls — prefer `var(--clr-*)` when adding colors
 - Fonts loaded in `src/pages/_document.js` (Google Fonts: Noto Sans JP, Zen Maru Gothic, Hina Mincho)
 - PWA / browser chrome: `theme-color` `#ff8c77` (`_document.js`)
@@ -66,11 +67,12 @@ Legacy aliases map to the three stacks:
 
 Responsive sizes: `--title-size-prt`, `--text-size-prt`, `--mokuji-size` (viewer TOC).
 
-## Viewer immersion (without dark mode)
+## Viewer immersion (light default / future dark mode)
 
-- Keep light backgrounds; reduce chrome prominence via smaller/muted `--font-ui` + `--clr-text-muted`
+- Keep light backgrounds as default; reduce chrome prominence via smaller/muted `--font-ui` + `--clr-text-muted`
 - Classical font only where user opts into 詞書 overlay
 - Footer dark gradient (`#121212` → `#000`) is page anchor only — not a site-wide dark theme
+- When touching viewer canvas/overlay backgrounds, prefer CSS variables (e.g. `--viewer-canvas-bg`) so dark mode can be layered incrementally later
 
 ## Layout classes (globals.css)
 
@@ -87,7 +89,7 @@ General pages pattern: `className="section-grid section-padding"`.
 
 ## New UI checklist
 
-1. Prefer `--clr-*` semantic tokens and `--font-ui` / `--font-story` / `--font-classical` before legacy names or hardcoded hex
-2. Add component styles in `{Name}.module.css`, not inline (except Chakra props where already used)
+1. Prefer `--clr-*` semantic tokens and `--font-ui` / `--font-story` / `--font-classical` before legacy names or hardcoded hex (enables future dark mode)
+2. Use **Tailwind CSS** utility classes for new or refactored components (referencing CSS variables where needed); migrate existing `{Name}.module.css` incrementally when touching frequently changed files
 3. Match existing Footer gradient: `linear(to-r, #121212, #000)` for dark bands
 4. Viewer work: read `EmakiConteiner.module.css`, `HelpModal.module.css` first
