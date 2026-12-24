@@ -51,6 +51,7 @@ const useEmakiScroll = ({
   toggleFullscreen,
   scrollPositionStore = defaultScrollStore,
   detectCurrentSceneRef,
+  isZoomedRef,
 }) => {
   const sceneDetectionTimerRef = useRef(null);
   const lastSceneDetectionTimeRef = useRef(0);
@@ -236,6 +237,7 @@ const useEmakiScroll = ({
      * スクロールイベントリスナー（物理計算・端点判定）
      */
     const handleScroll = () => {
+      if (isZoomedRef?.current) return;
       const currentScrollX = el.scrollLeft;
       const now = Date.now();
 

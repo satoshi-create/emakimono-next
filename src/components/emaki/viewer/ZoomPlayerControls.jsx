@@ -72,6 +72,16 @@ const ZoomPlayerControls = ({
   pendingAskAiPrompt,
   copyPendingPrompt,
 }) => {
+  const showShortVerticalRail = isShortUI && !isCleanMode;
+  const hasBottomInlineActions = Boolean(
+    onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)
+  );
+  const bottomTitleMaxClass = showShortVerticalRail
+    ? hasBottomInlineActions
+      ? "max-w-[calc(100%-4.5rem)]"
+      : "max-w-[calc(100%-3rem)]"
+    : "max-w-full";
+
   // ---------------------------------------------------------------------------
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
   // ---------------------------------------------------------------------------
@@ -391,7 +401,20 @@ const ZoomPlayerControls = ({
             aria-hidden="true"
             className="mx-0.5 h-5 w-px shrink-0 bg-black/10"
           />
-          {/* ズーム解除（閉じる）ボタン */}
+          <button
+            type="button"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[0.95rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
+            onClick={() => setIsCleanMode((v) => !v)}
+            aria-label={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            title={
+              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+            }
+            aria-pressed={isCleanMode}
+          >
+            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
+          </button>
           <button
             type="button"
             className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
@@ -407,10 +430,10 @@ const ZoomPlayerControls = ({
       {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
       {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)) && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12 [@media(max-height:450px)]:pb-3 [@media(max-height:450px)]:pt-8">
-          <div className="max-w-[calc(100%-4.5rem)] text-white drop-shadow-sm">
-            <div className="flex items-center gap-2">
+          <div className={`${bottomTitleMaxClass} text-white drop-shadow-sm`}>
+            <div className="flex items-start gap-2">
               {workTitle ? (
-                <p className="m-0 min-w-0 truncate text-sm font-bold leading-tight">
+                <p className="m-0 min-w-0 flex-1 break-words text-sm font-bold leading-tight line-clamp-2">
                   {workTitle}
                 </p>
               ) : null}

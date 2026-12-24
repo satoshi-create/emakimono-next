@@ -161,6 +161,9 @@ const EmakiContainer = ({
             "--screen-width": width,
             "--overflow-x": overflowX,
             "--box-shadow": boxshadow,
+            ...(layoutState.isZoomed
+              ? { pointerEvents: "none", overflow: "hidden" }
+              : null),
           }}
           onPointerDown={stageProps.handleRailPointerDown}
           {...stageProps.stageHandlers}

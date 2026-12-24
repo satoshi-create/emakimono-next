@@ -214,6 +214,7 @@ export default function useEmakiViewerOrchestrator({
     toggleFullscreen,
     scrollPositionStore,
     detectCurrentSceneRef,
+    isZoomedRef,
   });
 
   const {
@@ -289,6 +290,7 @@ export default function useEmakiViewerOrchestrator({
     theaterSuppressRef,
     railPinFromExpandRef,
     railPinScrollLeftRef,
+    isZoomedRef,
   });
 
   // =============================================================================
@@ -671,9 +673,12 @@ export default function useEmakiViewerOrchestrator({
     const raw = candidates.find(
       (v) => typeof v === "string" && v.trim() !== ""
     );
-    const text = String(raw ?? "").trim();
-    // 「1」「2」等の数値のみは段タイトルとして採用しない
-    return /^\d+$/.test(text) ? "" : text;
+    let text = String(raw ?? "").trim();
+    if (/^\d+$/.test(text)) text = "";
+    if (text) return text;
+    const linkId = String(item.linkId ?? item.link_id ?? "").trim();
+    if (linkId) return linkId;
+    return String(liveSceneIndex + 1);
   }, [data?.emakis, data?.chapters, liveSceneIndex, locale]);
 
   const zoomSceneShareTitle = zoomSceneMeta.chapter
