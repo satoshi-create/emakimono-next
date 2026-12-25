@@ -1,0 +1,518 @@
+{
+    "@context": "http://iiif.io/api/presentation/2/context.json",
+    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/manifest",
+    "@type": "sc:Manifest",
+    "metadata": [
+        {
+            "label": "Title",
+            "value": "鯨絵巻"
+        },
+        {
+            "label": "DOI",
+            "value": "10.20730/200022190"
+        }
+    ],
+    "label": "鯨絵巻",
+    "attribution": "国文学研究資料館",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/deed.ja",
+    "viewingDirection": "right-to-left",
+    "viewingHint": "individuals",
+    "sequences": [
+        {
+            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/sequence/normal",
+            "@type": "sc:Sequence",
+            "canvases": [
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/1",
+                    "@type": "sc:Canvas",
+                    "label": "1",
+                    "height": 2605,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/1",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00001.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2605,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00001.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/1"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00001.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2605px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/2",
+                    "@type": "sc:Canvas",
+                    "label": "2",
+                    "height": 2524,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/2",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00002.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2524,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00002.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/2"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00002.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2524px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/3",
+                    "@type": "sc:Canvas",
+                    "label": "3",
+                    "height": 2557,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/3",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00003.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2557,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00003.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/3"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00003.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2557px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/4",
+                    "@type": "sc:Canvas",
+                    "label": "4",
+                    "height": 2543,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/4",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00004.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2543,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00004.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/4"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00004.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2543px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/5",
+                    "@type": "sc:Canvas",
+                    "label": "5",
+                    "height": 2545,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/5",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00005.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2545,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00005.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/5"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00005.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2545px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/6",
+                    "@type": "sc:Canvas",
+                    "label": "6",
+                    "height": 2514,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/6",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00006.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2514,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00006.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/6"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00006.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2514px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/7",
+                    "@type": "sc:Canvas",
+                    "label": "7",
+                    "height": 2556,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/7",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00007.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2556,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00007.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/7"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00007.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2556px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/8",
+                    "@type": "sc:Canvas",
+                    "label": "8",
+                    "height": 2523,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/8",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00008.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2523,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00008.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/8"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00008.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2523px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/9",
+                    "@type": "sc:Canvas",
+                    "label": "9",
+                    "height": 2523,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/9",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00009.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2523,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00009.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/9"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00009.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2523px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/10",
+                    "@type": "sc:Canvas",
+                    "label": "10",
+                    "height": 2538,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/10",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00010.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2538,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00010.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/10"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00010.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2538px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/11",
+                    "@type": "sc:Canvas",
+                    "label": "11",
+                    "height": 2510,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/11",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00011.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2510,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00011.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/11"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00011.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2510px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/12",
+                    "@type": "sc:Canvas",
+                    "label": "12",
+                    "height": 2530,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/12",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00012.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2530,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00012.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/12"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00012.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2530px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/13",
+                    "@type": "sc:Canvas",
+                    "label": "13",
+                    "height": 2530,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/13",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00013.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2530,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00013.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/13"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00013.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2530px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                },
+                {
+                    "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/14",
+                    "@type": "sc:Canvas",
+                    "label": "14",
+                    "height": 2546,
+                    "width": 3223,
+                    "images": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/biblio/200022190/annotation/14",
+                            "@type": "oa:Annotation",
+                            "motivation": "sc:painting",
+                            "resource": {
+                                "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00014.tif/full/full/0/default.jpg",
+                                "@type": "dctypes:Image",
+                                "format": "image/jpeg",
+                                "height": 2546,
+                                "width": 3223,
+                                "dc:identifier": "SGD-23Z1-01465",
+                                "service": {
+                                    "@context": "http://iiif.io/api/image/2/context.json",
+                                    "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00014.tif",
+                                    "profile": "http://iiif.io/api/image/2/level1.json"
+                                }
+                            },
+                            "on": "https://kokusho.nijl.ac.jp/biblio/200022190/canvas/14"
+                        }
+                    ],
+                    "rendering": [
+                        {
+                            "@id": "https://kokusho.nijl.ac.jp/api/iiif/200022190/v4/NIAC/SGD-23Z1-01465/SGD-23Z1-01465-00014.tif/full/full/0/default.jpg",
+                            "label": "Original (3223 x 2546px)",
+                            "format": "image/jpeg"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

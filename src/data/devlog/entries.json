@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Add Isanaemaki whale scroll, commentary bar footer layout, and scroll_id guards",
+    "description": "Added the Isanaemaki whale scroll with R2 sync, moved commentary bar controls to the footer, and added preflight guards against reserved scroll_id values.",
+    "tags": [
+      "Next.js",
+      "Cloudflare R2",
+      "UIUX",
+      "Python"
+    ],
+    "page_url": "https://emakimono.com/isanaemaki?scene=1"
+  },
+  {
     "date": "2026-12-23",
     "title": "Add The Story of Griselda Spalliera Panels and Optional Layout Diagram Pipeline",
     "description": "Published The Story of Griselda (3 spalliera panels, 9 LTR slices) with 6-language metadata, and enhanced /dev/upload-scroll to support 0-cut single images and optional originalStructure layout diagrams end-to-end across YAML, API, and sync_all.py.",
