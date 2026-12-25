@@ -3,7 +3,7 @@ import { getLocalizedSpotName } from "@/utils/emakiDisplayTitle";
  * SpotEditLayer — 開発時（?editSpots=1 / ?editQuiz=1）のみマウントする編集専用レイヤ。
  * 配置ヒット面・ピン編集・SpotEditOverlay・保存バーを SpotPins から分離して担う。
  */
-import styles from "@/styles/SpotPins.module.css";
+import styles from "@/components/emaki/viewer/spotPins/spotPinsStyles";
 import { useRouter } from "next/router";
 import {
   useCallback,

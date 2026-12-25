@@ -19,7 +19,7 @@ import { resolveScrollSpotConfig } from "@/components/emaki/viewer/spotPins/reso
 import { useMemo } from "react";
 import useEmakiViewerOrchestrator from "@/hooks/emaki/useEmakiViewerOrchestrator";
 import styles from "@/styles/EmakiConteiner.module.css";
-import commentaryStyles from "@/styles/SceneCommentaryBar.module.css";
+import commentaryStyles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
 
 const QuizFab = dynamic(

@@ -4,7 +4,7 @@ import { eraColor } from "@/utils/func";
 import Title from "@/components/ui/Title";
 import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks";
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
-import styles from "@/styles/HomeLatestScrolls.module.css";
+import styles from "@/components/home/homeLatestScrollsStyles";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { emakiDisplayTitle, formatEraLabel, formatTypeLabel, getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Image from "next/image";

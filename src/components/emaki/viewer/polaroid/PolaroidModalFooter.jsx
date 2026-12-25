@@ -2,7 +2,7 @@ import { resolvePublicBoardLocale } from "@/utils/resolvePublicBoardLocale";
 import { useTranslation } from "next-i18next";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import styles from "@/styles/PolaroidModal.module.css";
+import styles from "@/components/emaki/viewer/polaroid/polaroidModalStyles";
 import { appendBoardItem } from "../board/polaroidBoardStorage";
 import { addCollabBoardItem, fetchPublicBoards } from "@/libs/api/ugcApi";
 import { trackBoardItemPin } from "@/libs/api/measurementUtils";

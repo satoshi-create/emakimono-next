@@ -1,4 +1,4 @@
-import styles from "@/styles/ViewerDiscoveryRail.module.css";
+import styles from "@/components/discovery/viewerDiscoveryRailStyles";
 import { RAKUCHU_RAKUGAI_CLUSTER_TITLEEN } from "@/libs/constants/discoveryLinks";
 import { HOME_LATEST_SCROLLS } from "@/libs/constants/links";
 import {

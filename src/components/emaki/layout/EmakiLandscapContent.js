@@ -20,7 +20,7 @@ import CustomTagCloud from "@/components/keyword/CustomTagCloud";
 import Footer from "@/components/layout/Footer";
 import { AppContext } from "@/context/AppContext";
 import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
-import styles from "@/styles/EmakiLandscapContent.module.css";
+import styles from "@/components/emaki/layout/emakiLandscapContentStyles";
 import useViewerDiscoveryRailState from "@/hooks/emaki/useViewerDiscoveryRailState";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";

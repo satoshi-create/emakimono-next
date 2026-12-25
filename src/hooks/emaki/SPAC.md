@@ -9,7 +9,7 @@
 | `useEmakiScroll.js` | 幾何層 | DOM 実測値に基づく `isAtStart`（先頭判定）/ `isAtEnd`（末尾判定）の算出と更新、シーン中央判定 | レールの開閉状態や CSS クラスの操作には関知しない。 |
 | `EmakiLandscapContent.js` | UI 統合層 | 全体レイアウト（2列グリッド／`.theater` 全幅モード）の切り替え、`<aside>` レール要素のクリック/ポインタ配置 | スクロールイベント内部の幾何計算や差分検出は行わない。 |
 | `EmakiConteiner.js` | ビューア描画層 | 絵巻スライスの描画窓管理、横スクロールコンテナ（`<article>`）のレンダリング | レール開閉判定のためのタイマーやクールダウン時間を独自に保持しない。 |
-| `EmakiLandscapContent.module.css` | スタイル層 | グリッドトラック（`grid-template-columns`）、sticky 配置、シアター時アニメーション（`transform: translateY`） | JS 側フラグの介入なしに自己判断でレイアウト構造を変更しない。 |
+| `emakiLandscapContentStyles.js / globals.css (.elc-*)` | スタイル層 | グリッドトラック（`grid-template-columns`）、sticky 配置、シアター時アニメーション（`transform: translateY`） | JS 側フラグの介入なしに自己判断でレイアウト構造を変更しない。 |
 
 ---
 
@@ -27,7 +27,7 @@ graph TD
 
     %% UI統合層
     Land["EmakiLandscapContent.js<br/>【UI統合層】<br/>全体レイアウト・グリッド制御"]:::ui
-    CSS["EmakiLandscapContent.module.css<br/>【スタイル層】<br/>grid / sticky / translateY"]:::style
+    CSS["emakiLandscapContentStyles.js / globals.css (.elc-*)<br/>【スタイル層】<br/>grid / sticky / translateY"]:::style
 
     %% 状態層フック
     HookLand["useViewerDiscoveryRailState.js<br/>【状態層】<br/>railOpen / サプレス / ピン留め"]:::hook

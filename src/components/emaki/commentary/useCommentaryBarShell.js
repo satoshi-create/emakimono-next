@@ -2,7 +2,11 @@
  * コメントバー共通枠: 開閉・展開・一覧モード、フローティングカード DnD、CSS 変数同期。
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import {
+  SCB_TITLE_ACTIONS,
+  SCB_TITLE_BTN,
+  SCB_TITLE_LINE,
+} from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 
 const SAFE_SHEET_BOTTOM = "460px";
 
@@ -135,10 +139,10 @@ export function useCommentaryBarShell({
   const onCardPointerDown = (e) => {
     if (!cardFloats) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (!e.target.closest(`.${styles.titleLine}`)) return;
+    if (!e.target.closest(`.${SCB_TITLE_LINE}`)) return;
     if (
       e.target.closest(
-        `a, [role='button']:not(.${styles.titleBtn}), .${styles.titleActions}, button:not(.${styles.titleBtn})`
+        `a, [role='button']:not(.${SCB_TITLE_BTN}), .${SCB_TITLE_ACTIONS}, button:not(.${SCB_TITLE_BTN})`
       )
     ) {
       return;

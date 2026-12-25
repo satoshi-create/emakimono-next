@@ -10,7 +10,7 @@ import {
   expandDiscoveryTitleens,
   resolveViewerDiscoveryPlan,
 } from "@/utils/resolveViewerDiscovery";
-import styles from "@/styles/PortraitCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 
 export default function PortraitDiscoverySlot({
   data,

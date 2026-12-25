@@ -6,7 +6,7 @@ import {
   getRakuchuSpotKindClass,
 } from "./rakuchuSpotPreset";
 
-/** 汎用 `spot.kind` → SpotPins.module.css のクラスキー */
+/** 汎用 `spot.kind` → spotPinsStyles.js / globals.css (.sp-*) のクラスキー */
 const GENERIC_SPOT_KIND_CLASS_BY_KIND = {
   highlight: "pinHighlight",
   character: "pinCharacter",

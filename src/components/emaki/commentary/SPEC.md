@@ -29,7 +29,7 @@ graph TD
   SCB --> UtilV
   BodyV --> ByobuV
   BodyV --> EmakiV
-  Shell --> CSS["SceneCommentaryBar.module.css"]
+  Shell --> CSS["sceneCommentaryBarStyles.js + globals.css (scb-*)"]
   SCB --> CSS
 ```
 
@@ -120,7 +120,7 @@ sequenceDiagram
 
 ## 段・スポット目次（`CommentarySectionIndex`）
 
-絵巻・屏風共通。`SceneCommentaryBar.module.css` の `.sectionIndex` に `max-height: min(300px, 44vh)` と `overflow-y: auto` を設け、`.entry-container` 上端からはみ出さない。フルスクリーン（フローティングカード）時は `max-height: min(380px, 52vh)`。行はコンパクト（サムネ 40×28px、行 padding 6px 8px）。`activeIndex` 変更時は選択行へ `scrollIntoView({ block: "nearest" })`。
+絵巻・屏風共通。`sceneCommentaryBarStyles.js` の `sectionIndex`（`.scb-section-index`）に `max-height: min(300px, 44vh)` と `overflow-y: auto` を設け、`.entry-container` 上端からはみ出さない。フルスクリーン（フローティングカード）時は globals.css で `max-height: min(380px, 52vh)`。行はコンパクト（サムネ 40×28px、行 padding 6px 8px）。`activeIndex` 変更時は選択行へ `scrollIntoView({ block: "nearest" })`。
 
 ## 小画面でのコメンタリーバー初期状態
 

@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
 import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 
 // 目次タブの多言語ラベル（未定義ロケールは en にフォールバック）
 const INDEX_TAB_LABELS = {

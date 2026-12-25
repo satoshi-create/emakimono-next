@@ -12,8 +12,8 @@ import {
   EmakiSceneBodyContent,
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
-import styles from "@/styles/SceneCommentaryBar.module.css";
-import portraitStyles from "@/styles/PortraitCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
+import portraitStyles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 
 // 左右カルーセル矢印付きで本文を包む（矢印が無い場合は本文のみ）
 function renderWithNav(bodyEl, sectionNav, compactNav = false) {

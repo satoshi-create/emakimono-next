@@ -2,6 +2,11 @@
  * コメントバー共通ヘッダー（段タイトル＋Like）。
  */
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
+import {
+  SCB_TITLE_ACTIONS,
+  SCB_TITLE_BTN,
+  SCB_TITLE_LINE,
+} from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 
 export function SceneCommentaryBarHeaderView({
   shell,
@@ -21,12 +26,12 @@ export function SceneCommentaryBarHeaderView({
 }) {
   return (
     <div
-      className={`flex w-full min-w-0 box-border items-start justify-between gap-2 px-3.5 pt-1.5 pb-1 ${titleLineClassName}`.trim()}
+      className={`${SCB_TITLE_LINE} flex w-full min-w-0 box-border items-start justify-between gap-2 px-3.5 pt-1.5 pb-1 ${titleLineClassName}`.trim()}
     >
         <div
           role="button"
           tabIndex={0}
-          className={`min-w-0 flex-1 cursor-pointer border-none bg-transparent p-0 text-left ${titleBtnClassName}`.trim()}
+          className={`${SCB_TITLE_BTN} min-w-0 flex-1 cursor-pointer border-none bg-transparent p-0 text-left ${titleBtnClassName}`.trim()}
           onClick={() => {
             if (
               typeof window !== "undefined" &&
@@ -56,7 +61,7 @@ export function SceneCommentaryBarHeaderView({
           </span>
         </div>
         <div
-          className={`shrink-0 [&_button]:h-7 [&_button]:w-7 [&_button]:min-h-7 [&_button]:min-w-7 [&_button]:rounded-[var(--radius-control,6px)] [&_button]:p-0 [@media(pointer:coarse)]:[&_button]:h-[30px] [@media(pointer:coarse)]:[&_button]:w-[30px] ${titleActionsClassName}`.trim()}
+          className={`${SCB_TITLE_ACTIONS} shrink-0 [&_button]:h-7 [&_button]:w-7 [&_button]:min-h-7 [&_button]:min-w-7 [&_button]:rounded-[var(--radius-control,6px)] [&_button]:p-0 [@media(pointer:coarse)]:[&_button]:h-[30px] [@media(pointer:coarse)]:[&_button]:w-[30px] ${titleActionsClassName}`.trim()}
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >

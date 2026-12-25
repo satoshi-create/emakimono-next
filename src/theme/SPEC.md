@@ -27,7 +27,7 @@ graph TB
   end
 
   subgraph css["参照側"]
-    MOD["SceneCommentaryBar.module.css"]
+    MOD["sceneCommentaryBarStyles.js / globals.css scb-*"]
     CV["commentary/* View"]
   end
 

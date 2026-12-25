@@ -85,7 +85,7 @@ export function SceneCommentaryBarFooterView({
       <div className="flex min-w-0 flex-1 items-center gap-1.5">
         {sectionPageLabel ? (
           <span
-            className="shrink-0 rounded-[var(--radius-badge,4px)] bg-slate-400/20 px-2 py-0.5 text-[0.72rem] font-semibold leading-snug tracking-wide text-slate-600 whitespace-nowrap"
+            className="scb-section-page-indicator shrink-0 rounded-[var(--radius-badge,4px)] bg-slate-400/20 px-2 py-0.5 text-[0.72rem] font-semibold leading-snug tracking-wide text-slate-600 whitespace-nowrap"
             aria-label={pageAria}
           >
             {sectionPageLabel}

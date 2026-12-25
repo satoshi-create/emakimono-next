@@ -1,4 +1,4 @@
-import styles from "@/styles/QuizModal.module.css";
+import styles from "@/components/emaki/quiz/quizModalStyles";
 import { AppContext } from "@/context/AppContext";
 import { faLightbulb } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

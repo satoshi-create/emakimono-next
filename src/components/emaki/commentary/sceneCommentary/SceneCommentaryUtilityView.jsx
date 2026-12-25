@@ -3,7 +3,7 @@
  */
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import { ByobuSpotFooterNav } from "@/components/emaki/commentary/ByobuSpotCommentaryView";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { faList } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 

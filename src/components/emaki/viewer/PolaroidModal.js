@@ -21,7 +21,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
-import styles from "@/styles/PolaroidModal.module.css";
+import styles from "@/components/emaki/viewer/polaroid/polaroidModalStyles";
 import reactionStyles from "./PolaroidModal.module.css";
 import { buildCloudflareImageUrl } from "@/utils/cloudflareImageUrl";
 import { isPhone, isTablet } from "@/utils/device";

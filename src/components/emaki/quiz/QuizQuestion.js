@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import styles from "@/styles/QuizModal.module.css";
+import styles from "@/components/emaki/quiz/quizModalStyles";
 import { isQuizQuestionSceneJumpable } from "@/utils/resolveQuizJump";
 import { useTranslation } from "next-i18next";
 import { getLocalizedQuizLabel } from "@/utils/emakiDisplayTitle";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "@/styles/QuizModal.module.css";
+import styles from "@/components/emaki/quiz/quizModalStyles";
 import quizStats from "@/data/quiz/quizStats";
 import { trackQuizShareChallenge } from "@/libs/api/measurementUtils";
 import { getQuizNavigation } from "@/data/quiz";

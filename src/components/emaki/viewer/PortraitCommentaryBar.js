@@ -18,8 +18,8 @@ import {
 import { SceneCommentaryBarFooterView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarFooterView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
 import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
-import shared from "@/styles/SceneCommentaryBar.module.css";
-import styles from "@/styles/PortraitCommentaryBar.module.css";
+import shared from "@/components/emaki/commentary/sceneCommentaryBarStyles";
+import styles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 import { faCircleInfo, faList } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 

@@ -2,10 +2,10 @@
  * StructureDiagram.jsx — 目次「構造」タブ用の簡易SVG図解。
  * originalStructure.image があれば背景画像として表示し、
  * regions の矩形とラベルを viewBox ベースで重ねる。
- * 既存の styles.sectionIndex と CSS 変数トークンのみ流用する。
+ * sceneCommentaryBarStyles の sectionIndex と CSS 変数トークンのみ流用する。
  */
 import React from "react";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 
 function pickLocalized(locale, ja, en) {
   if (locale === "ja") return ja || en || "";

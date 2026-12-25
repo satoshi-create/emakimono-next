@@ -1,5 +1,5 @@
 import { useTranslation } from "next-i18next";
-import styles from "@/styles/PolaroidModal.module.css";
+import styles from "@/components/emaki/viewer/polaroid/polaroidModalStyles";
 import {
   THEMES,
   FORMATS,

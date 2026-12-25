@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 
 const CommentaryTextView = ({
   activeMode,

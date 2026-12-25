@@ -5,7 +5,7 @@
  * 開発編集は SpotEditLayer が担当する。
  */
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/SpotPins.module.css";
+import styles from "@/components/emaki/viewer/spotPins/spotPinsStyles";
 import { useRouter } from "next/router";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
 import { BYOBU_SPOT_LIKE_INDEX_OFFSET } from "@/components/emaki/commentary/useByobuSpotCommentary";

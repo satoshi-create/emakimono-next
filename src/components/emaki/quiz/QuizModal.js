@@ -12,7 +12,7 @@ import {
   markQuizCompleted,
 } from "@/libs/api/quizCompletionStore";
 import { sendQuizAnalyticsCompletion } from "@/libs/api/quizSessionStore";
-import styles from "@/styles/QuizModal.module.css";
+import styles from "@/components/emaki/quiz/quizModalStyles";
 import quizStats from "@/data/quiz/quizStats";
 import {
   resolveEffectiveQuizQuestionTarget,

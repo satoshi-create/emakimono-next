@@ -1,7 +1,7 @@
 /**
  * コメントバー閉じ状態 — 再表示ピル + quizFab スロット（全画面時は右下隅の1行コンパクト）。
  */
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 

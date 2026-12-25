@@ -4,8 +4,8 @@ import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySect
 import ViewerDiscoveryRail from "@/components/discovery/ViewerDiscoveryRail";
 import CustomTagCloud from "@/components/keyword/CustomTagCloud";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/EmakiPortraitContent.module.css";
-import barStyles from "@/styles/PortraitCommentaryBar.module.css";
+import styles from "@/components/emaki/layout/emakiPortraitContentStyles";
+import barStyles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
 import { isChojuGigaScroll } from "@/utils/buildChojuGigaHubData";

@@ -7,7 +7,7 @@ import CommentaryTextView from "@/components/emaki/commentary/CommentaryTextView
 import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySectionIndex";
 import FolkloreSceneList from "@/components/emaki/folklore/FolkloreSceneList";
 import { getMotifDefinition } from "@/utils/motifNetwork";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import jaMessages from "../../../../messages/ja.json";
 import enMessages from "../../../../messages/en.json";
 

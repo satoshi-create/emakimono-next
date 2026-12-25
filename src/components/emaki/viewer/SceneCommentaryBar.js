@@ -3,7 +3,7 @@
  */
 import * as gtag from "@/libs/api/gtag";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/SceneCommentaryBar.module.css";
+import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import FolkloreDetailSheet from "@/components/emaki/folklore/FolkloreDetailSheet";
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import PortraitCommentaryBar from "@/components/emaki/viewer/PortraitCommentaryBar";

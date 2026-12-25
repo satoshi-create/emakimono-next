@@ -47,7 +47,7 @@ graph TD
   Popup --> Store
   SpotPins --> AppContext["@/context/AppContext"]
   EditLayer --> AppContext
-  SpotPins --> Styles["SpotPins.module.css"]
+  SpotPins --> Styles["spotPinsStyles.js / globals.css (.sp-*)"]
   EditLayer --> Styles
   Resolver --> Preset
   Resolver -.->|"ZoomLayer / SwitcherEmaki / EmakiConteiner"| SpotPins
