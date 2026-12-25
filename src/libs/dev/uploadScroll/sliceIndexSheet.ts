@@ -74,10 +74,16 @@ export async function generateSliceIndexSheet(
   const aspectOf = (img: HTMLImageElement) =>
     img.naturalHeight > 0 ? img.naturalWidth / img.naturalHeight : 1;
   const maxAspect = Math.max(...images.map(aspectOf));
-  const autoCols = list.length > 1 && maxAspect < 1.2 ? 2 : 1;
+  const resolveAutoCols = (count: number) => {
+    if (count > 12) return 3;
+    if (count > 6) return 2;
+    if (count > 1 && maxAspect < 1.2) return 2;
+    return 1;
+  };
+  const autoCols = resolveAutoCols(list.length);
   const cols =
     options.cols != null
-      ? Math.max(1, Math.min(2, Math.floor(options.cols)))
+      ? Math.max(1, Math.min(3, Math.floor(options.cols)))
       : autoCols;
 
   const cellHeights = images.map((img) =>
@@ -123,7 +129,10 @@ export async function generateSliceIndexSheet(
     headerHeight / 2 + 1
   );
 
-  const badgeFontSize = Math.max(28, Math.round(cellWidth * 0.04));
+  const badgeFontSize = Math.max(
+    32,
+    Math.round(cellWidth * (cols >= 3 ? 0.045 : 0.04))
+  );
   const badgePadX = Math.round(badgeFontSize * 0.45);
   const badgeHeight = Math.round(badgeFontSize * 1.45);
 

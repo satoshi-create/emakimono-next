@@ -23,6 +23,7 @@ export function useScrollFormState(setResultLog) {
   const [templateUpdating, setTemplateUpdating] = useState(false);
   const [originalStructureEnabled, setOriginalStructureEnabled] = useState(false);
   const [originalStructureYaml, setOriginalStructureYaml] = useState("");
+  const [aiSourceUrls, setAiSourceUrls] = useState("");
 
   const yamlScrollId = useMemo(() => extractYamlScalar(rawYaml, "scroll_id"), [rawYaml]);
   const yamlTitleen = useMemo(() => extractMetadataScalar(rawYaml, "titleen"), [rawYaml]);
@@ -287,5 +288,7 @@ export function useScrollFormState(setResultLog) {
     setOriginalStructureEnabled,
     originalStructureYaml,
     setOriginalStructureYaml,
+    aiSourceUrls,
+    setAiSourceUrls,
   };
 }

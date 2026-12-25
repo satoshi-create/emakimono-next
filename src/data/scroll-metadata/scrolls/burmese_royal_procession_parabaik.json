@@ -1,0 +1,537 @@
+{
+  "id": 121,
+  "title": "ビルマ王室の行列と祝祭図（パラバイック）",
+  "titleen": "burmese_royal_procession_parabaik",
+  "author": "作者不詳",
+  "authoren": "unknown-artist",
+  "edition": "メトロポリタン美術館所蔵（The Metropolitan Museum of Art）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/burmese_royal_procession_parabaik_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "コンバウン朝後期（19世紀）",
+  "eraen": "late-konbaung",
+  "desc": "19世紀ビルマ（ミャンマー）のコンバウン朝期に制作された、蛇腹折りの写本（パラバイック）に描かれた宮廷の行列と祝祭の図巻。色彩豊かな顔料と金彩を用い、兵士や儀仗隊の壮麗な行進、野生の象の捕獲、仏塔周辺の祭礼、格闘技や闘鶏、乗馬の曲芸、象の演技、装飾舟がひしめく水上行事など、当時の王権の威光と宮廷文化の活気が細密かつ躍動的に記録されている。\n",
+  "descen": "A vividly painted folding manuscript (parabaik) from nineteenth-century Konbaung Burma depicting royal processions, court ceremonies, and traditional entertainments. Rendered in rich mineral pigments and gold, the scenes capture marching soldiers and royal guards, the rounding up of elephants, festivities around stupas, boxing and cockfighting, equestrian acrobatics, elephant performances, and ornate river barges, offering a lively panorama of Burmese courtly life and royal prestige.\n",
+  "readMore": false,
+  "type": "絵巻物",
+  "typeen": "emaki",
+  "keyword": [
+    {
+      "name": "ビルマ",
+      "id": "burma",
+      "slug": "burma",
+      "nameen": "Burma",
+      "name_zh": "缅甸",
+      "name_fr": "Birmanie",
+      "name_es": "Birmania",
+      "name_ko": "버마"
+    },
+    {
+      "name": "パラバイック",
+      "id": "parabaik",
+      "slug": "parabaik",
+      "nameen": "Parabaik",
+      "name_zh": "帕拉拜克",
+      "name_fr": "Parabaik",
+      "name_es": "Parabaik",
+      "name_ko": "파라바이크"
+    },
+    {
+      "name": "行列",
+      "id": "procession",
+      "slug": "procession",
+      "nameen": "Procession",
+      "name_zh": "仪仗行列",
+      "name_fr": "Procession",
+      "name_es": "Procesión",
+      "name_ko": "행렬"
+    },
+    {
+      "name": "祝祭",
+      "id": "festival",
+      "slug": "festival",
+      "nameen": "Festival",
+      "name_zh": "庆典",
+      "name_fr": "Fête",
+      "name_es": "Festival",
+      "name_ko": "축제"
+    },
+    {
+      "name": "象",
+      "id": "elephant",
+      "slug": "elephant",
+      "nameen": "Elephant",
+      "name_zh": "大象",
+      "name_fr": "Éléphant",
+      "name_es": "Elefante",
+      "name_ko": "코끼리"
+    },
+    {
+      "name": "コンバウン朝",
+      "id": "konbaung-dynasty",
+      "slug": "konbaung-dynasty",
+      "nameen": "Konbaung Dynasty",
+      "name_zh": "贡榜王朝",
+      "name_fr": "Dynastie Konbaung",
+      "name_es": "Dinastía Konbaung",
+      "name_ko": "꼰바웅 왕조"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://www.metmuseum.org/art/collection/search/744940",
+  "sourceImage": "メトロポリタン美術館所蔵 パラバイック写本",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Reference",
+      "url": "https://www.metmuseum.org/art/collection/search/744940",
+      "title": "The Metropolitan Museum of Art - Collection Search 744940"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_01__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 1460
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_01__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_01__02",
+      "srcHeight": 1080,
+      "srcWidth": 1460
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_02__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 1460
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_02__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_02__02",
+      "srcHeight": 1080,
+      "srcWidth": 1513
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_03__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 1513
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_03__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_03__02",
+      "srcHeight": 1080,
+      "srcWidth": 1465
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_04__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_04__01",
+      "srcHeight": 1080,
+      "srcWidth": 1979
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_05__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_05__01",
+      "srcHeight": 1080,
+      "srcWidth": 1630
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_05__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_05__02",
+      "srcHeight": 1080,
+      "srcWidth": 1355
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_06__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_06__01",
+      "srcHeight": 1080,
+      "srcWidth": 1010
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "7",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_07__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_07__01",
+      "srcHeight": 1080,
+      "srcWidth": 1466
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_07__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_07__02",
+      "srcHeight": 1080,
+      "srcWidth": 1502
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "8",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_08__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_08__01",
+      "srcHeight": 1080,
+      "srcWidth": 982
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "9",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_09__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_09__01",
+      "srcHeight": 1080,
+      "srcWidth": 1544
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_09__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_09__02",
+      "srcHeight": 1080,
+      "srcWidth": 1444
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "10",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_10__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_10__01",
+      "srcHeight": 1080,
+      "srcWidth": 1324
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_10__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_10__02",
+      "srcHeight": 1080,
+      "srcWidth": 1403
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "11",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_11__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_11__01",
+      "srcHeight": 1080,
+      "srcWidth": 994
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "12",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_12__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_12__01",
+      "srcHeight": 1080,
+      "srcWidth": 994
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "13",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_13__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_13__01",
+      "srcHeight": 1080,
+      "srcWidth": 1516
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_13__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_13__02",
+      "srcHeight": 1080,
+      "srcWidth": 1451
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "14",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_14__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_14__01",
+      "srcHeight": 1080,
+      "srcWidth": 1487
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_14__02.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_14__02",
+      "srcHeight": 1080,
+      "srcWidth": 1459
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "15",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_15__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_15__01",
+      "srcHeight": 1080,
+      "srcWidth": 978
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "16",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_16__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_16__01",
+      "srcHeight": 1080,
+      "srcWidth": 939
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "17",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_17__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_17__01",
+      "srcHeight": 1080,
+      "srcWidth": 667
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "18",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_18__01.webp",
+      "name": "burmese-royal-procession-parabaik__burmese-royal-procession-parabaik_1_18__01",
+      "srcHeight": 1080,
+      "srcWidth": 816
+    }
+  ],
+  "title_en": "Royal Procession and Festivities (Parabaik)",
+  "title_zh": "缅甸王室仪仗与庆典图（帕拉拜克）",
+  "desc_zh": "绘制于19世纪缅甸贡榜王朝时期的折页写本（帕拉拜克），生动再现了宫廷仪仗与盛大庆典的场面。作品以鲜艳的颜料与金彩细致描绘了整齐行进的士兵与仪仗队、围捕大象、佛塔祭礼、拳击与斗鸡、马术杂技、大象表演以及彩舟云集的水上盛会，充分展现了当时缅甸王权的威严与宫廷生活的活力。\n",
+  "author_zh": "佚名",
+  "era_zh": "贡榜王朝后期（19世纪）",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "大都会艺术博物馆藏 帕拉拜克写本",
+  "sourceAuthor_zh": "大都会艺术博物馆",
+  "title_fr": "Procession royale et festivités de Birmanie (Parabaik)",
+  "desc_fr": "Manuscrit pliant (parabaik) richement peint en Birmanie sous la dynastie Konbaung au XIXe siècle, illustrant processions royales, cérémonies de cour et divertissements traditionnels. On y découvre des défilés de soldats, la capture d'éléphants, des fêtes autour de stupas, des combats de boxe et de coqs, des acrobaties équestres, des spectacles d'éléphants et des régates de barges décorées.\n",
+  "author_fr": "Artiste anonyme",
+  "era_fr": "Fin de la dynastie Konbaung (XIXe siècle)",
+  "type_fr": "Rouleau peint",
+  "sourceImage_fr": "Manuscrit parabaik, The Metropolitan Museum of Art",
+  "sourceAuthor_fr": "The Metropolitan Museum of Art",
+  "title_ko": "버마 왕실 행렬과 축제도 (파라바이크)",
+  "desc_ko": "19세기 버마(미얀마) 꼰바웅 왕조 시기에 제작된 병풍식 사본(파라바이크)으로, 궁정의 행렬과 축제를 생생하게 담아낸 그림책이다. 화려한 채색과 금채를 사용하여 병사와 의장대의 행진, 코끼리 포획, 불탑 주변의 제례, 격투기와 닭싸움, 마상 곡예, 코끼리 공연, 장식된 배들이 가득한 수상 행사 등 당시 왕권의 위엄과 궁정 문화의 활기를 세밀하게 기록하고 있다.\n",
+  "author_ko": "작자 미상",
+  "era_ko": "꼰바웅 왕조 후기 (19세기)",
+  "type_ko": "두루마리 그림",
+  "sourceImage_ko": "메트로폴리탄 미술관 소장 파라바이크 사본",
+  "sourceAuthor_ko": "메트로폴리탄 미술관",
+  "sourceAuthor": "The Metropolitan Museum of Art",
+  "sourceCollection": "The Metropolitan Museum of Art",
+  "sourceLicense": "Public Domain",
+  "title_es": "Procesión real y festividades de Birmania (Parabaik)",
+  "author_es": "Artista anónimo",
+  "era_es": "Finales de la dinastía Konbaung (siglo XIX)",
+  "type_es": "Rollo ilustrado",
+  "desc_es": "Manuscrito plegable (parabaik) profusamente pintado en la Birmania del siglo XIX bajo la dinastía Konbaung, que representa procesiones reales, ceremonias cortesanas y festividades tradicionales. Incluye desfiles militares, la captura de elefantes, celebraciones junto a estupas, combates de boxeo y peleas de gallos, acrobacias ecuestres, exhibiciones con elefantes y embarcaciones ceremoniales engalanadas.\n",
+  "sourceImage_es": "Manuscrito parabaik, The Metropolitan Museum of Art",
+  "sourceAuthor_es": "The Metropolitan Museum of Art",
+  "publishedAt": "2026-12-15"
+}

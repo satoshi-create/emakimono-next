@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { SlicePreviewCanvas } from "@/components/dev/uploadScroll/SlicePreviewCanvas";
 import { buildScrollUploadAiPrompt } from "@/libs/dev/uploadScroll/buildScrollUploadAiPrompt";
-import { scrollIdGuardMessage } from "@/libs/dev/uploadScroll/invalidScrollIds";
 
 const dropZoneClass = (dragging) =>
   `rounded-none min-h-[120px] flex flex-col items-center justify-center text-center px-4 py-8 mb-4 cursor-pointer border-2 border-dashed ${
@@ -67,10 +66,11 @@ export function AutoSlicePanel({
   generateCurrentIndexSheet,
   scrollId = "",
   scrollConfigTemplateYaml = "",
+  aiSourceUrls = "",
+  setAiSourceUrls,
 }) {
   const [promptCopyMessage, setPromptCopyMessage] = useState("");
-  const scrollIdBlockReason = scrollIdGuardMessage(scrollId);
-  const aiPromptDisabled = numberedListCount === 0 || Boolean(scrollIdBlockReason);
+  const aiPromptDisabled = numberedListCount === 0;
 
   const resolveTemplateYaml = async () => {
     if (scrollConfigTemplateYaml.trim()) return scrollConfigTemplateYaml;
@@ -87,10 +87,6 @@ export function AutoSlicePanel({
   };
 
   const copyAiPrompt = async () => {
-    if (scrollIdBlockReason) {
-      setPromptCopyMessage(scrollIdBlockReason);
-      return;
-    }
     const total = numberedListCount;
     const templateYaml = await resolveTemplateYaml();
     const text = buildScrollUploadAiPrompt({
@@ -98,6 +94,7 @@ export function AutoSlicePanel({
       total,
       isRtl: isRtlSlice,
       templateYaml,
+      sourceUrls: aiSourceUrls,
     });
     try {
       await navigator.clipboard.writeText(text);
@@ -431,6 +428,18 @@ export function AutoSlicePanel({
           <p className="m-0 text-xs text-slate-500 leading-[1.5]">
             全スライスを左上の連番バッジ付きで1枚にまとめます。AI に渡して scenes[].range を正確に指定させます。
           </p>
+          {typeof setAiSourceUrls === "function" ? (
+            <label className="flex flex-col gap-1 text-[13px] text-slate-600">
+              <span>出典先 URL（任意・1行に1件）</span>
+              <textarea
+                rows={3}
+                value={aiSourceUrls}
+                onChange={(e) => setAiSourceUrls(e.target.value)}
+                placeholder="https://example.org/collection/..."
+                className="w-full py-1.5 px-2 text-xs font-mono border border-slate-300 rounded-none resize-y min-h-[4.5rem]"
+              />
+            </label>
+          ) : null}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -461,7 +470,11 @@ export function AutoSlicePanel({
               type="button"
               disabled={aiPromptDisabled}
               onClick={copyAiPrompt}
-              title={scrollIdBlockReason || undefined}
+              title={
+                numberedListCount === 0
+                  ? "連番リストに画像を追加するとコピーできます"
+                  : "YAML 作成用の AI プロンプトをクリップボードにコピー"
+              }
               suppressHydrationWarning
               className={`px-3 py-1.5 text-[13px] rounded-none border border-slate-300 ${
                 aiPromptDisabled

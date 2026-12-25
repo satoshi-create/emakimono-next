@@ -135,6 +135,11 @@ function resolveUploadMode(mode) {
   return mode === "local" ? "local" : "r2";
 }
 
+function buildR2PipelineEnv(highResMode) {
+  const height = highResMode === true ? "1600" : "1080";
+  return { R2_TARGET_HEIGHT: height };
+}
+
 function buildPipelineArgs(dryRun, uploadMode) {
   if (dryRun === true) {
     return ["--dry-run", "--ack-no-color-correction"];
@@ -146,10 +151,17 @@ function buildPipelineArgs(dryRun, uploadMode) {
   return args;
 }
 
-async function runPipelineWithPreflight(scrollId, dryRun, preflightOnly, uploadMode) {
+async function runPipelineWithPreflight(
+  scrollId,
+  dryRun,
+  preflightOnly,
+  uploadMode,
+  pipelineEnv
+) {
   const preflightRes = await executeScrollUpload({
     scrollId,
     args: ["--preflight-only"],
+    env: pipelineEnv,
   });
 
   if (preflightRes.exitCode !== 0) {
@@ -163,6 +175,7 @@ async function runPipelineWithPreflight(scrollId, dryRun, preflightOnly, uploadM
   const prodRes = await executeScrollUpload({
     scrollId,
     args: buildPipelineArgs(dryRun, uploadMode),
+    env: pipelineEnv,
   });
 
   const stdout = [preflightRes.stdout, prodRes.stdout]
@@ -194,9 +207,11 @@ export default async function handler(req, res) {
     rawYaml,
     preflightOnly,
     mode: bodyMode,
+    highResMode: bodyHighResMode,
   } = req.body ?? {};
 
   const uploadMode = resolveUploadMode(bodyMode);
+  const pipelineEnv = buildR2PipelineEnv(bodyHighResMode === true);
 
   const hasRawYaml =
     typeof rawYaml === "string" && rawYaml.trim().length > 0;
@@ -315,7 +330,8 @@ export default async function handler(req, res) {
         scrollId,
         dryRun,
         preflightOnly,
-        uploadMode
+        uploadMode,
+        pipelineEnv
       );
 
       if (pipeline.kind === "preflight_failed") {
@@ -469,7 +485,8 @@ export default async function handler(req, res) {
       scrollId,
       dryRun,
       preflightOnly,
-      uploadMode
+      uploadMode,
+      pipelineEnv
     );
 
     if (pipeline.kind === "preflight_failed") {

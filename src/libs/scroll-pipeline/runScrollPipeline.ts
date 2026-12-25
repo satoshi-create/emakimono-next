@@ -61,9 +61,11 @@ export function buildScrollUploadArgv({
 export function executeScrollUpload({
   scrollId,
   args = [],
+  env: extraEnv = {},
 }: {
   scrollId: string;
   args?: string[];
+  env?: Record<string, string>;
 }): Promise<{ stdout: string; stderr: string; exitCode: number | null }> {
   const argv = buildScrollUploadArgv({ scrollId, args });
   const scriptPath = argv[0];
@@ -73,6 +75,7 @@ export function executeScrollUpload({
     const child = spawn("python3", [scriptPath, ...scriptArgs], {
       cwd: process.cwd(),
       stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, ...extraEnv },
     });
 
     let stdout = "";

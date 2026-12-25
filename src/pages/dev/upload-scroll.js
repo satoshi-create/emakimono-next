@@ -52,6 +52,8 @@ function DevUploadScrollPage() {
     setOriginalStructureEnabled,
     originalStructureYaml,
     setOriginalStructureYaml,
+    aiSourceUrls,
+    setAiSourceUrls,
   } = useScrollFormState((payload) => setResultLogRef.current(payload));
 
   const clearAllNumberedImages = () => {
@@ -85,6 +87,7 @@ function DevUploadScrollPage() {
     imageItems,
     originalStructureEnabled,
     originalStructureYaml,
+    highResMode: slicer.isHighResSlice,
   });
 
   setResultLogRef.current = setResultLog;
@@ -193,6 +196,8 @@ function DevUploadScrollPage() {
               scrollConfigTemplateYaml={
                 scrollTemplates.find((t) => t.id === "_template")?.yaml ?? ""
               }
+              aiSourceUrls={aiSourceUrls}
+              setAiSourceUrls={setAiSourceUrls}
             />
 
             <div

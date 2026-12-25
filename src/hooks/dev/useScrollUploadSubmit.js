@@ -42,6 +42,7 @@ export function useScrollUploadSubmit({
   imageItems,
   originalStructureEnabled = false,
   originalStructureYaml = "",
+  highResMode = false,
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resultLog, setResultLog] = useState(null);
@@ -134,6 +135,7 @@ export function useScrollUploadSubmit({
         rawYaml: yamlForUpload,
         images,
         dryRun,
+        highResMode: Boolean(highResMode),
       };
       if (mode === "local" || mode === "r2") {
         payload.mode = mode;
