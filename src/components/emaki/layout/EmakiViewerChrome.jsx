@@ -113,7 +113,7 @@ export function EmakiViewerChrome({
           isLtr={isLtr}
         />
       )}
-      {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && (
+      {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && !toggleFullscreen && (
         <div className="hidden lg:block absolute inset-0 z-50 pointer-events-none -translate-x-24">
           <ActionButton
             icon={<TbRectangle style={{ fontSize: "1.5em" }} aria-hidden />}

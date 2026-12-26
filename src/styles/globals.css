@@ -75,6 +75,8 @@ html {
     clamp(20px, 1.4vw, 32px)
   );
   --title-size-prt: clamp(1rem, 0.6389rem + 1.5408vw, 1.625rem);
+  --pcb-title-size: clamp(1.02rem, 2.6vw, 1.3rem);
+  --pcb-body-size: clamp(0.9rem, 2.1vw, 1.08rem);
   --mokuji-size: max(
     calc(14px + (20 - 14) * ((100vh - 375px) / (1080 - 375))),
     clamp(14px, 1vw, 22px)
@@ -107,10 +109,12 @@ html {
 }
 
 /* タブレット縦: フォント一段上げ + 絵巻縦幅を広げ下半分の過大余白を抑える */
-@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+@media (orientation: portrait) and (min-width: 768px) {
   :root {
     --text-size-prt: clamp(1rem, 0.75rem + 1.1vw, 1.375rem);
     --title-size-prt: clamp(1.125rem, 0.85rem + 1.6vw, 1.75rem);
+    --pcb-title-size: clamp(1.08rem, 2.35vw, 1.38rem);
+    --pcb-body-size: clamp(0.95rem, 2vw, 1.14rem);
     --vh-45: 58vh;
   }
 }
@@ -503,7 +507,7 @@ button {
       --vh-45: 57dvh;
     }
   }
-  @media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  @media (orientation: portrait) and (min-width: 768px) {
     :root {
       --vh-45: 58dvh;
     }
@@ -539,7 +543,7 @@ button {
       --vh-45: 57svh;
     }
   }
-  @media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  @media (orientation: portrait) and (min-width: 768px) {
     :root {
       --vh-45: 58svh;
     }
@@ -895,22 +899,35 @@ button {
     }
   }
 
-  @media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+  @media (orientation: portrait) and (min-width: 768px) {
     .scb-title {
-      font-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+      font-size: clamp(1.05rem, 0.92rem + 0.45vw, 1.2rem);
     }
     .scb-body-text,
     .scb-gendaibun {
-      font-size: clamp(0.9rem, 0.82rem + 0.35vw, 1rem);
+      font-size: clamp(0.92rem, 0.84rem + 0.4vw, 1.08rem);
     }
     .scb-mode-tab {
       font-size: 0.8rem;
     }
     .scb-panel-scene-title {
-      font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.05rem);
+      font-size: clamp(1rem, 0.9rem + 0.35vw, 1.12rem);
     }
   }
 
+
+@media (orientation: portrait) and (min-width: 768px) {
+  .pcb-portrait-meta-title {
+    font-size: clamp(0.78rem, 2.6vw, 1rem);
+  }
+  .pcb-inline-bar .pcb-title {
+    font-size: var(--pcb-title-size);
+  }
+  .pcb-body-text,
+  .pcb-gendaibun {
+    font-size: var(--pcb-body-size);
+  }
+}
 
 /* 縦画面インライン解説バー（旧 PortraitCommentaryBar.module.css の子孫・属性連動） */
 .pcb-title-actions button {
@@ -1228,7 +1245,7 @@ button {
     grid-column: 1;
   }
 }
-@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+@media (orientation: portrait) and (min-width: 768px) {
   .elc-name,
   .elc-cat {
     font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
@@ -1882,7 +1899,7 @@ button {
     margin-top: 1rem;
   }
 }
-@media (orientation: portrait) and (min-width: 768px) and (max-width: 1023px) {
+@media (orientation: portrait) and (min-width: 768px) {
   .epc-name,
   .epc-cat {
     font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);

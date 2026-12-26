@@ -123,7 +123,9 @@ function MyApp({ Component, pageProps, router }) {
       const pvMap = {};
       data.forEach((item) => {
         // ロケールプレフィックス(/ja/)を除去し、先頭の/を除去してスラグを取得
-        const pathName = item.pagePath.replace(/^\/(ja\/)?/, "");
+        const pathName = item.pagePath
+          .replace(/^\/(ja\/)?/, "")
+          .replace(/\/$/, "");
         if (!pathName || isWithdrawnScroll(pathName)) return; // "/" や "/ja" は除外
         const pv = Number(item.uniquePageviews) || 0;
         pvMap[pathName] = (pvMap[pathName] || 0) + pv;
@@ -135,7 +137,8 @@ function MyApp({ Component, pageProps, router }) {
 
       // metadata JSON はランキング構築時だけ遅延ロード（_app 初回バンドルから外す）
       const { buildRankingData } = await import("@/utils/buildRankingData");
-      setRankingData(buildRankingData(encodeURL));
+      const { default: emakisMetadata } = await import("@/data/scroll-metadata");
+      setRankingData(buildRankingData(encodeURL, emakisMetadata.length));
     } catch (error) {
       console.error("Error fetching data:", error);
     } finally {

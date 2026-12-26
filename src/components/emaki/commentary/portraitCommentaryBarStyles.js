@@ -10,7 +10,7 @@ export const portraitStyles = {
   titleActions: "pcb-title-actions",
   titleBtn: "pcb-title-btn flex-1 min-w-0 cursor-default",
   title:
-    "pcb-title text-[clamp(1.02rem,2.6vw,1.3rem)] leading-[1.35] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] whitespace-normal overflow-hidden min-w-0 max-w-full flex-1",
+    "pcb-title text-[var(--pcb-title-size)] leading-[1.35] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] whitespace-normal overflow-hidden min-w-0 max-w-full flex-1",
   bodyRow:
     "pcb-body-row flex items-stretch flex-1 min-h-0 overflow-hidden w-full gap-[2px] px-[clamp(4px,1.2vw,10px)]",
   body:
@@ -26,7 +26,7 @@ export const portraitStyles = {
     "border-0 bg-transparent p-0 text-left font-inherit text-inherit cursor-pointer",
   portraitMetaTitleRow: "flex flex-col items-stretch gap-[2px] min-w-0 w-full",
   portraitMetaTitle:
-    "block w-full font-bold text-[clamp(0.7rem,3.3vw,0.84rem)] leading-[1.25] text-[var(--clr-black,#141414)] whitespace-nowrap overflow-hidden text-ellipsis",
+    "pcb-portrait-meta-title block w-full font-bold text-[clamp(0.7rem,3.3vw,0.84rem)] leading-[1.25] text-[var(--clr-black,#141414)] whitespace-nowrap overflow-hidden text-ellipsis",
   portraitMetaSubRow:
     "flex items-center flex-nowrap gap-[5px] min-w-0 w-full overflow-hidden",
   portraitMetaRank:
@@ -69,8 +69,10 @@ export const portraitStyles = {
     "flex-none w-[56px] h-[36px] rounded-none object-cover bg-[#e2e8f0]",
   inlineDiscoveryTitle:
     "flex-1 min-w-0 font-[var(--font-ui)] text-[0.78rem] font-semibold leading-[1.3] text-[var(--clr-text,#141414)] [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden",
-  bodyText: "max-w-[64ch] text-[clamp(0.9rem,2.1vw,1.08rem)] leading-[1.65]",
-  gendaibun: "max-w-[64ch] text-[clamp(0.9rem,2.1vw,1.08rem)] leading-[1.65]",
+  bodyText:
+    "pcb-body-text max-w-[64ch] text-[var(--pcb-body-size)] leading-[1.65]",
+  gendaibun:
+    "pcb-gendaibun max-w-[64ch] text-[var(--pcb-body-size)] leading-[1.65]",
 };
 
 export default portraitStyles;
