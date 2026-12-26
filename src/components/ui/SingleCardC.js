@@ -1,4 +1,4 @@
-import styles from "@/styles/CardC.module.css";
+import styles from "@/components/ui/cardCStyles";
 import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import Image from "next/image";

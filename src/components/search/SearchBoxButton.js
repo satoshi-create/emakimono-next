@@ -1,5 +1,5 @@
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/SearchBoxButton.module.css";
+import styles from "@/components/search/searchBoxButtonStyles";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "next-i18next";

@@ -1,6 +1,6 @@
 import { emakiDisplayTitle, formatEraBadgeLabel, getLocalizedField, getLocalizedEntityName } from "@/utils/emakiDisplayTitle";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/CardForSearchResults.module.css";
+import styles from "@/components/search/cardForSearchResultsStyles";
 import { eraColor } from "@/utils/func";
 import Image from "next/image";
 import Link from "next/link";

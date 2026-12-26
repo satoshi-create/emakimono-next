@@ -1,7 +1,7 @@
 import SocialLinks from "@/components/social/SocialLinks";
 import { getContactUrl, navGroups } from "@/libs/constants/links";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/SidebarHome.module.css";
+import styles from "@/components/ui/sidebarHomeStyles";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useContext } from "react";

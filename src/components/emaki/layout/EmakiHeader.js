@@ -1,5 +1,5 @@
 import SiteHeaderControls from "@/components/layout/SiteHeaderControls";
-import styles from "@/styles/EmakiPageHeader.module.css";
+import styles from "@/components/emaki/layout/emakiPageHeaderStyles";
 
 const EmakiHeader = () => {
   return (

@@ -1,4 +1,4 @@
-import styles from "@/styles/Title.module.css";
+import styles from "@/components/ui/titleStyles";
 
 const Title = ({ sectiontitle }) => {
   return (

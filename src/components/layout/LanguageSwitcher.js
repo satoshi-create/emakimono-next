@@ -1,4 +1,4 @@
-import styles from "@/styles/LanguageSwitcher.module.css";
+import styles from "@/components/layout/languageSwitcherStyles";
 import { useRouter } from "next/router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";

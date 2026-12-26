@@ -2,7 +2,7 @@ import { useTranslation } from "next-i18next";
 import React, { useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import styles from "./PolaroidBoardView.module.css";
+import styles from "./polaroidBoardViewStyles";
 import { PolaroidBoardCard } from "./PolaroidBoardCard";
 import { PolaroidBoardHeader } from "./PolaroidBoardHeader";
 import { PolaroidBoardTabs } from "./PolaroidBoardTabs";

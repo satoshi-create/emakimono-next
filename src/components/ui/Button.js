@@ -1,4 +1,4 @@
-import styles from "@/styles/Button.module.css";
+import styles from "@/components/ui/buttonStyles";
 import Link from "next/link";
 
 const Button = ({ title, path, style }) => {

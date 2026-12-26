@@ -4,7 +4,7 @@ import {
   legalLinks,
   primaryNavLinks,
 } from "@/libs/constants/links";
-import styles from "@/styles/Footer.module.css";
+import styles from "@/components/layout/footerStyles";
 import {
   Box,
   Link as ChakraLink,

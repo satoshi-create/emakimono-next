@@ -1,4 +1,4 @@
-import styles from "@/styles/EmakiBreadcrumbs.module.css";
+import styles from "@/components/emaki/navigation/emakiBreadcrumbsStyles";
 import Link from "next/link";
 
 const EmakiBreadcrumbs = ({

@@ -1,4 +1,4 @@
-import styles from "@/styles/Breadcrumbs.module.css";
+import styles from "@/components/navigation/breadcrumbsStyles";
 import { getHubBySlug } from "@/libs/hubPages";
 import Link from "next/link";
 import { useRouter } from "next/router";
