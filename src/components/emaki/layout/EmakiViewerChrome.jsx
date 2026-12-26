@@ -9,6 +9,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { TbRectangle } from "react-icons/tb";
+import { ImmersedViewerShortChrome } from "@/components/emaki/viewer/ImmersedViewerShortChrome";
+import { useViewerChromeVariant } from "@/hooks/emaki/useViewerChromeVariant";
 
 export function EmakiViewerChrome({
   scroll,
@@ -39,7 +41,40 @@ export function EmakiViewerChrome({
   isLtr = false,
   onOpenSectionIndexModal = null,
   showSectionIndex = false,
+  orientation = "",
+  isMobileLandscape = false,
+  onExitImmersed,
+  articleRef,
+  getScrollRatio,
+  onOpenCommentary,
+  onCapture,
+  isCommentaryExpanded = false,
+  sceneLikeIndex = null,
+  sceneLikeChapter = "",
+  sceneShareUrl = "",
+  sceneShareTitle = "",
+  workTitle = "",
+  sceneHeading = "",
 }) {
+  const { isShortUI } = useViewerChromeVariant({
+    orientation,
+    isMobileLandscape,
+    isZoomed,
+    isFullscreen: toggleFullscreen,
+  });
+  const showImmersedShortChrome = Boolean(
+    toggleFullscreen && !isZoomed && isShortUI
+  );
+  const hideStandardChrome = isZoomed || showImmersedShortChrome;
+
+  const handleImmersedTogglePlay = () => {
+    if (isAutoScrolling) {
+      stopPlayMode?.();
+    } else {
+      startPlayMode?.();
+    }
+  };
+
   return (
     <>
       {scroll && process.env.NODE_ENV === "development" && (
@@ -75,7 +110,7 @@ export function EmakiViewerChrome({
           )}
         </div>
       )}
-      {scroll && !isZoomed && (
+      {scroll && !hideStandardChrome && (
         <FullScreen isUIVisible={isUIVisible} isBarFloating={commentaryFloating} />
       )}
       {scroll && !isEditSpotsMode && (
@@ -84,7 +119,7 @@ export function EmakiViewerChrome({
           onToastComplete={() => setShowWheelToast(false)}
         />
       )}
-      {scroll && !isEditSpotsMode && !isZoomed && (
+      {scroll && !isEditSpotsMode && !hideStandardChrome && (
         <PositionIndicator
           indicatorElRef={indicatorElRef}
           isScrolling={isScrolling}
@@ -92,7 +127,11 @@ export function EmakiViewerChrome({
           isLtr={isLtr}
         />
       )}
-      {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && !toggleFullscreen && (
+      {scroll &&
+        !isEditSpotsMode &&
+        !hideStandardChrome &&
+        onToggleTheater &&
+        !toggleFullscreen && (
         <div className="hidden lg:block absolute inset-0 z-50 pointer-events-none -translate-x-24">
           <ActionButton
             icon={<TbRectangle className="text-[1.5em]" aria-hidden />}
@@ -110,7 +149,7 @@ export function EmakiViewerChrome({
           />
         </div>
       )}
-      {scroll && !isZoomed && (
+      {scroll && !hideStandardChrome && (
         <>
           <div className="absolute inset-0 z-[80] pointer-events-none -translate-x-10 md:-translate-x-12">
             <ActionButton
@@ -139,7 +178,33 @@ export function EmakiViewerChrome({
           </div>
         </>
       )}
-      {scroll && !isEditSpotsMode && !isZoomed && (
+      {showImmersedShortChrome && (
+        <ImmersedViewerShortChrome
+          toggleFullscreen={toggleFullscreen}
+          isZoomed={isZoomed}
+          orientation={orientation}
+          isMobileLandscape={isMobileLandscape}
+          onExitImmersed={onExitImmersed}
+          articleRef={articleRef}
+          getScrollRatio={getScrollRatio}
+          isAutoScrolling={isAutoScrolling}
+          onTogglePlay={handleImmersedTogglePlay}
+          onOpenCommentary={onOpenCommentary}
+          onOpenSectionIndexModal={onOpenSectionIndexModal}
+          showSectionIndex={showSectionIndex}
+          workTitle={workTitle}
+          sceneHeading={sceneHeading}
+          sceneLikeIndex={sceneLikeIndex}
+          sceneLikeChapter={sceneLikeChapter}
+          sceneShareUrl={sceneShareUrl}
+          sceneShareTitle={sceneShareTitle}
+          data={data}
+          onCapture={onCapture}
+          isCommentaryExpanded={isCommentaryExpanded}
+          isLtr={isLtr}
+        />
+      )}
+      {scroll && !isEditSpotsMode && !hideStandardChrome && (
         <>
           <EmakiNavigation
             handleToId={handleToId}

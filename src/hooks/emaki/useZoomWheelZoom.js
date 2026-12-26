@@ -35,6 +35,7 @@ export default function useZoomWheelZoom({
   getMinScale,
   applyScaleAtPoint,
   resetZoom,
+  onWheelZoomEnter,
 }) {
   const wheelSettleTimerRef = useRef(0);
 
@@ -73,6 +74,9 @@ export default function useZoomWheelZoom({
       if (!zooming) {
         // 等倍以下へ縮小する向きではズーム状態へ入らない
         if (delta >= 0) return;
+        if (typeof onWheelZoomEnter === "function") {
+          onWheelZoomEnter();
+        }
         if (typeof requestZoomRef?.current === "function") {
           requestZoomRef.current(
             event.clientX,
@@ -126,5 +130,6 @@ export default function useZoomWheelZoom({
     cursorRef,
     focusPointRef,
     manualExitOnlyRef,
+    onWheelZoomEnter,
   ]);
 }

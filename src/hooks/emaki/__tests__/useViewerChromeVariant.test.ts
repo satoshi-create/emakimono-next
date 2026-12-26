@@ -121,7 +121,24 @@ describe("resolveViewerChromeVariant", () => {
     });
   });
 
-  it("8. デスクトップ横・ズーム → short（スマホ縦ショート UI と統一）", () => {
+  it("8. デスクトップ横・全画面のみ → short", () => {
+    expect(
+      resolveViewerChromeVariant({
+        orientation: "landscape",
+        isMobileLandscape: false,
+        isZoomed: false,
+        isFullscreen: true,
+      })
+    ).toEqual({
+      isPortraitLike: false,
+      isImmersed: true,
+      isShortUI: true,
+      isDesktopLandscapeZoom: true,
+      chromeVariant: "short",
+    });
+  });
+
+  it("9. デスクトップ横・ズーム → short（スマホ縦ショート UI と統一）", () => {
     expect(
       resolveViewerChromeVariant({
         orientation: "landscape",

@@ -57,7 +57,7 @@ const SceneCommentaryBar = ({
   const { t } = useTranslation("common");
   const { title, titleen } = data;
   const isLtr = data?.readingDirection === "ltr";
-  const { isPortraitLike, isShortUI } = useViewerChromeVariant({
+  const { isPortraitLike, isShortUI, isImmersed } = useViewerChromeVariant({
     orientation,
     isMobileLandscape,
     isZoomed,
@@ -148,8 +148,7 @@ const SceneCommentaryBar = ({
   const zoomOutsideTapRef = useRef(null);
 
   useEffect(() => {
-    const canDismissOutside =
-      isZoomed || (isPortraitLike && isFullscreen);
+    const canDismissOutside = isImmersed;
     if (shell.closed || !canDismissOutside) return undefined;
 
     const onPointerDown = (e) => {
@@ -180,9 +179,7 @@ const SceneCommentaryBar = ({
     };
   }, [
     shell.closed,
-    isZoomed,
-    isPortraitLike,
-    isFullscreen,
+    isImmersed,
     shell.setClosed,
     barWrapRef,
   ]);
@@ -672,7 +669,7 @@ const SceneCommentaryBar = ({
   // 縦画面ズーム中は右端の「解説」アイコンから開くため、再オープンピルは描画しない
   // （独立目次モーダルだけは単独で開けるよう描画する）
   if (shell.closed && isZoomed && isZoomCleanMode) return null;
-  if (shell.closed && isZoomed && isShortUI) return sectionIndexModal;
+  if (shell.closed && isImmersed && isShortUI) return sectionIndexModal;
 
   if (shell.closed) {
     const compactDefault = locale === "en" ? "Commentary" : "解説";
@@ -722,7 +719,7 @@ const SceneCommentaryBar = ({
           data-orientation={orientation}
           data-fullscreen={shell.cardFloats ? "true" : "false"}
           style={
-            isZoomed && isShortUI
+            isImmersed && isShortUI
               ? { maxWidth: "calc(100% - 4.5rem)" }
               : undefined
           }
@@ -903,7 +900,7 @@ const SceneCommentaryBar = ({
       style={{
         ...viewerThemeStyle,
         /* ズーム中は右端の縦積みアクションバーと重ならない幅に収める */
-        ...(isZoomed && isShortUI
+        ...(isImmersed && isShortUI
           ? { maxWidth: "calc(100% - 4.5rem)" }
           : null),
         ...(shell.cardFloats && shell.cardPos
@@ -992,7 +989,7 @@ const SceneCommentaryBar = ({
             showShare
             showSectionIndex={!isShortUI && hasMultipleSections}
             onOpenSectionIndexModal={shell.openIndexModal}
-            showCloseButton={!isPortraitLike || isZoomed}
+            showCloseButton={!isPortraitLike || isImmersed}
           />
           <div className={styles.utilityActions}>
             {quizFab}

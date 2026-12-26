@@ -54,6 +54,8 @@ export default function useEmakiZoomPan({
   linkedFullscreen = false,
   /** × / Escape 等の明示的ズーム解除時に全画面連動解除へ通知 */
   onExplicitZoomDismiss,
+  /** Ctrl/⌘+ホイールでズーム突入する直前（同一ユーザーアクティベーション内で全画面へ） */
+  onWheelZoomEnter,
 } = {}) {
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
@@ -527,6 +529,7 @@ export default function useEmakiZoomPan({
     getMinScale,
     applyScaleAtPoint,
     resetZoom,
+    onWheelZoomEnter,
   });
 
   // 1本指パン / 2本指ピンチのタッチジェスチャは useZoomTouchGestures へ分離。

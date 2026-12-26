@@ -13,11 +13,10 @@ export function resolveViewerChromeVariant({
   const isPortraitLike = orientation === "portrait";
   const isImmersed = Boolean(isZoomed || isFullscreen);
   const isDesktopLandscapeZoom =
-    orientation === "landscape" && !isMobileLandscape && Boolean(isZoomed);
+    orientation === "landscape" && !isMobileLandscape && isImmersed;
   const isShortUI =
     isPortraitLike ||
-    (isMobileLandscape && isImmersed) ||
-    isDesktopLandscapeZoom;
+    isImmersed;
 
   let chromeVariant = "desktop";
   if (isPortraitLike && !isImmersed) {

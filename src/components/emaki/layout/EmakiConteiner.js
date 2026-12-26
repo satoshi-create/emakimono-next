@@ -134,9 +134,10 @@ const EmakiContainer = ({
           overflow:
             layoutState.orientation === "landscape" &&
             scroll &&
-            !layoutState.toggleFullscreen &&
+            !layoutState.viewerLayout.isFullscreen &&
             "hidden",
-          ...(layoutState.orientation === "portrait" && !layoutState.toggleFullscreen
+          ...(layoutState.orientation === "portrait" &&
+          !layoutState.viewerLayout.isFullscreen
             ? {
                 flex: "1 1 auto",
                 minHeight: 0,
@@ -144,8 +145,8 @@ const EmakiContainer = ({
                 flexDirection: "column",
               }
             : null),
-          width: layoutState.toggleFullscreen ? "100%" : undefined,
-          height: layoutState.toggleFullscreen ? "100%" : undefined,
+          width: layoutState.viewerLayout.isFullscreen ? "100%" : undefined,
+          height: layoutState.viewerLayout.isFullscreen ? "100%" : undefined,
           position: "relative",
           touchAction: stageTouchAction,
           ...(layoutState.viewerTopInset != null
@@ -203,7 +204,7 @@ const EmakiContainer = ({
                   isPlayMode={layoutState.windowIsPlaying}
                   floatLandscape={
                     layoutState.commentaryFloating &&
-                    !layoutState.toggleFullscreen
+                    !layoutState.viewerLayout.isFullscreen
                   }
                   mountContent={layoutState.nextContentMounted.has(index)}
                   ebikiPickerEnabled={layoutState.ebikiPickerEnabled}

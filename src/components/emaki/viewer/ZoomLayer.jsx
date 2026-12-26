@@ -86,6 +86,7 @@ const ZoomLayer = ({
   isLtr = false,
   orientation = "",
   isMobileLandscape = false,
+  isFullscreen = false,
   isZoomPlaying = false,
   onToggleZoomPlay,
   onOpenCommentary,
@@ -112,7 +113,7 @@ const ZoomLayer = ({
     orientation,
     isMobileLandscape,
     isZoomed,
-    isFullscreen: false,
+    isFullscreen,
   });
   // 縦画面ショートUIの右端アクション等を計測（gtag 側の isGtagEnabled ガードは維持）
   const trackShortAction = (action) => {

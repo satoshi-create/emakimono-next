@@ -96,6 +96,8 @@ export default function useEmakiViewerOrchestrator({
 
   // 内部ブリッジ Ref
   const enterZoomRef = useRef(null);
+  /** ホイール直前で全画面を同期的に叩いた直後、onOpen 側の二重呼び出しを抑止 */
+  const zoomFullscreenFromWheelRef = useRef(false);
   const zoomToSlicePercentRef = useRef(null);
   const isZoomedRef = useRef(false);
   const touchDoubleTapAtRef = useRef(0);
@@ -343,6 +345,23 @@ export default function useEmakiViewerOrchestrator({
     handleFullScreen("landscape");
   }, [toggleFullscreen, handleFullScreen]);
 
+  const handleZoomOpen = useCallback(() => {
+    handleZoomOpenWithTrack("unknown");
+    if (zoomFullscreenFromWheelRef.current) {
+      zoomFullscreenFromWheelRef.current = false;
+      return;
+    }
+    if (!toggleFullscreen) {
+      handleFullScreen("landscape");
+    }
+  }, [handleZoomOpenWithTrack, toggleFullscreen, handleFullScreen]);
+
+  const handleWheelZoomEnter = useCallback(() => {
+    // wheel イベントは browser の user gesture 制約で requestFullscreen() が拒否されるため、
+    // handleZoomOpen 側の handleFullScreen("landscape") をスキップさせ、CSS 没入モードのみで遷移させる。
+    zoomFullscreenFromWheelRef.current = true;
+  }, []);
+
   const {
     isZoomed,
     scale: zoomScale,
@@ -361,7 +380,7 @@ export default function useEmakiViewerOrchestrator({
     toggleZoomPlay,
     handlers: zoomHandlers,
   } = useEmakiZoomPan({
-    onOpen: () => handleZoomOpenWithTrack("unknown"),
+    onOpen: handleZoomOpen,
     onDoubleTap: handleViewerDoubleTap,
     containerRef: entryContainerRef,
     requestZoomRef: enterZoomRef,
@@ -369,6 +388,7 @@ export default function useEmakiViewerOrchestrator({
     isLtr,
     linkedFullscreen: Boolean(toggleFullscreen),
     onExplicitZoomDismiss: exitLinkedFullscreenIfNeeded,
+    onWheelZoomEnter: handleWheelZoomEnter,
     maxScale:
       typeof data?.maxScale === "number"
         ? data.maxScale
@@ -535,6 +555,25 @@ export default function useEmakiViewerOrchestrator({
     exitLinkedFullscreenIfNeeded();
   }, [resetZoom, exitLinkedFullscreenIfNeeded]);
 
+  const handleExitImmersed = useCallback(() => {
+    if (isZoomed) {
+      handleResetZoom();
+      return;
+    }
+    exitLinkedFullscreenIfNeeded();
+  }, [isZoomed, handleResetZoom, exitLinkedFullscreenIfNeeded]);
+
+  useEffect(() => {
+    if (!toggleFullscreen || isZoomed) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      handleExitImmersed();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggleFullscreen, isZoomed, handleExitImmersed]);
+
   const handleToggleZoom = useCallback(
     (e) => {
       const closing = Boolean(isZoomed);
@@ -542,7 +581,6 @@ export default function useEmakiViewerOrchestrator({
         toggleZoom(e);
         if (toggleFullscreen) handleFullScreen("landscape");
       } else {
-        if (!toggleFullscreen) handleFullScreen("landscape");
         toggleZoom(e);
       }
     },
@@ -753,6 +791,14 @@ export default function useEmakiViewerOrchestrator({
       openPolaroidModal: handleOpenPolaroidModal,
       onOpenSectionIndexModal: handleOpenSectionIndexModal,
       showSectionIndex: showSectionIndexTrigger,
+      orientation,
+      isMobileLandscape,
+      onExitImmersed: handleExitImmersed,
+      articleRef,
+      getScrollRatio,
+      onOpenCommentary: handleOpenCommentaryFromZoom,
+      onCapture: handleCaptureFromZoom,
+      isCommentaryExpanded,
     },
     overlaysProps: {
       scroll,
@@ -840,6 +886,7 @@ export default function useEmakiViewerOrchestrator({
       sceneLikeChapter: zoomSceneMeta.chapter,
       sceneShareTitle: zoomSceneShareTitle,
       sceneShareUrl: zoomSceneShareUrl,
+      isFullscreen: Boolean(toggleFullscreen),
     },
     commentaryBarProps: {
       data,
