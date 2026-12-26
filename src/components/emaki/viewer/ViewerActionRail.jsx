@@ -138,23 +138,6 @@ const ViewerActionRail = ({
           </span>
         </button>
       )}
-      {onOpenSectionIndex && (
-        <button
-          type="button"
-          className={itemButtonClass}
-          onClick={onOpenSectionIndex}
-          aria-label={sectionIndexLabel || labels?.sectionIndex || "Index"}
-          title={sectionIndexLabel || labels?.sectionIndex || "Index"}
-        >
-          <FontAwesomeIcon
-            icon={faList}
-            className={iconClass}
-          />
-          <span className={labelClass}>
-            {sectionIndexLabel || labels?.sectionIndex || "Index"}
-          </span>
-        </button>
-      )}
       {onAskAi && (
         <button
           type="button"
@@ -172,6 +155,23 @@ const ViewerActionRail = ({
             {isAskingAi
               ? labels?.askAiGenerating || "Preparing"
               : labels?.askAi || "Ask AI"}
+          </span>
+        </button>
+      )}
+      {onOpenSectionIndex && (
+        <button
+          type="button"
+          className={itemButtonClass}
+          onClick={onOpenSectionIndex}
+          aria-label={sectionIndexLabel || labels?.sectionIndex || "Index"}
+          title={sectionIndexLabel || labels?.sectionIndex || "Index"}
+        >
+          <FontAwesomeIcon
+            icon={faList}
+            className={iconClass}
+          />
+          <span className={labelClass}>
+            {sectionIndexLabel || labels?.sectionIndex || "Index"}
           </span>
         </button>
       )}

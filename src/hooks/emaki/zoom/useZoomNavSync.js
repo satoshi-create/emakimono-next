@@ -86,8 +86,6 @@ export default function useZoomNavSync({
       return;
     }
     if (!Number.isFinite(Number(navIndex))) return;
-    // ズーム中は裏側の scroll_detect 等による navIndex 変化で強制ジャンプさせない
-    if (isZoomed) return;
     const targetIndex = resolveEmakiIndexForNav(navIndex);
     zoomToSlicePercent({
       sliceIndex: targetIndex,

@@ -122,7 +122,11 @@ export default function useZoomStripWindow({
       zoomScale
     );
     if (!bounds || !(bounds.maxX > 0)) return;
-    if (Math.abs(panX) < bounds.maxX - 1.5) return;
+    const preloadThreshold = Math.min(
+      bounds.maxX * 0.5,
+      Math.max(120, (zoomStageMetrics.width || stage.clientWidth || 0) * 0.4)
+    );
+    if (Math.abs(panX) < bounds.maxX - preloadThreshold) return;
     if (Math.sign(panX) !== direction) return;
     const rowHeightPx =
       zoomStageMetrics.height || stage.clientHeight || 0;

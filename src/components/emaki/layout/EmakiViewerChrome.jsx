@@ -1,7 +1,5 @@
-import EmakiNavigation from "@/components/emaki/navigation/EmakiNavigation";
 import ActionButton from "@/components/emaki/viewer/ActionButton";
 import FullScreen from "@/components/emaki/viewer/FullScreen";
-import PositionIndicator from "@/components/emaki/viewer/PositionIndicator";
 import WheelScrollIndicator from "@/components/emaki/viewer/WheelScrollIndicator";
 import {
   faMagnifyingGlass,
@@ -10,6 +8,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { TbRectangle } from "react-icons/tb";
 import { ImmersedViewerShortChrome } from "@/components/emaki/viewer/ImmersedViewerShortChrome";
+import ViewerActionRail from "@/components/emaki/viewer/ViewerActionRail";
 import { useViewerChromeVariant } from "@/hooks/emaki/useViewerChromeVariant";
 
 export function EmakiViewerChrome({
@@ -113,14 +112,6 @@ export function EmakiViewerChrome({
           onToastComplete={() => setShowWheelToast(false)}
         />
       )}
-      {scroll && !isEditSpotsMode && !hideStandardChrome && (
-        <PositionIndicator
-          indicatorElRef={indicatorElRef}
-          isScrolling={isScrolling}
-          isUIVisible={isUIVisible}
-          isLtr={isLtr}
-        />
-      )}
       {scroll &&
         !isEditSpotsMode &&
         !hideStandardChrome &&
@@ -200,17 +191,45 @@ export function EmakiViewerChrome({
       )}
       {scroll && !isEditSpotsMode && !hideStandardChrome && (
         <>
-          <EmakiNavigation
-            handleToId={handleToId}
-            data={data}
-            isUIVisible={isUIVisible}
-            isPlayMode={isPlayMode}
-            isAutoScrolling={isAutoScrolling}
-            onStartPlayMode={startPlayMode}
-            onStopPlayMode={stopPlayMode}
-            onOpenSectionIndexModal={onOpenSectionIndexModal}
-            showSectionIndex={showSectionIndex}
-          />
+          <div
+            className={`transition-opacity duration-300 ${
+              isUIVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+          >
+            <ViewerActionRail
+              variant="short"
+              positionClassName={
+                orientation === "portrait"
+                  ? "right-2 top-12 gap-2.5"
+                  : "right-3 bottom-24 [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
+              }
+              sceneLikeIndex={sceneLikeIndex}
+              titleen={data?.titleen}
+              title={data?.title}
+              likeChapter={sceneLikeChapter}
+              onCapture={onCapture}
+              onShare={
+                sceneShareUrl
+                  ? () => {
+                      if (typeof navigator !== "undefined" && navigator.share) {
+                        navigator.share({
+                          title: sceneShareTitle || workTitle || data?.title || "",
+                          url: sceneShareUrl,
+                        }).catch(() => {});
+                      } else if (typeof navigator !== "undefined" && navigator.clipboard) {
+                        navigator.clipboard.writeText(sceneShareUrl).catch(() => {});
+                      }
+                    }
+                  : undefined
+              }
+              onOpenSectionIndex={
+                showSectionIndex && onOpenSectionIndexModal
+                  ? onOpenSectionIndexModal
+                  : undefined
+              }
+              sectionIndexLabel="Chapter"
+            />
+          </div>
         </>
       )}
     </>

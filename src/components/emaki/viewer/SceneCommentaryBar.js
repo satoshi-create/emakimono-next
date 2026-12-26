@@ -987,8 +987,8 @@ const SceneCommentaryBar = ({
             openPolaroidModal={openPolaroidModal}
             sectionPageLabel={sectionPageLabel}
             showHubLinks={!isShortUI}
-            showShare
-            showSectionIndex={!isShortUI && hasMultipleSections}
+            showShare={false}
+            showSectionIndex={false}
             onOpenSectionIndexModal={shell.openIndexModal}
             showCloseButton={!isPortraitLike || isImmersed}
           />

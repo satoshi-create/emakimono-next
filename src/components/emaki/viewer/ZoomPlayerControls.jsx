@@ -154,6 +154,14 @@ const ZoomPlayerControls = ({
     title: data?.title,
     likeChapter: sceneLikeChapter,
     onCapture: onCapture ? handleCaptureClick : undefined,
+    onOpenSectionIndex:
+      showSectionIndex && onOpenSectionIndexModal
+        ? () => {
+            trackShortAction("section_index");
+            onOpenSectionIndexModal();
+          }
+        : undefined,
+    sectionIndexLabel: zoomMessages.sectionIndexShort || "Chapter",
     onGenerateShort: () => {
       trackShortAction("short_video");
       handleGenerateShortVideo();
@@ -394,23 +402,6 @@ const ZoomPlayerControls = ({
                   >
                     <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
                     <span>{zoomMessages.commentaryShort || "Commentary"}</span>
-                  </button>
-                ) : null}
-                {showSectionIndex && onOpenSectionIndexModal ? (
-                  <button
-                    type="button"
-                    className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                    onClick={() => {
-                      trackShortAction("section_index");
-                      onOpenSectionIndexModal();
-                    }}
-                    onMouseDown={(e) => e.stopPropagation()}
-                    onTouchStart={(e) => e.stopPropagation()}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    aria-label={zoomMessages.sectionIndexShort || "Index"}
-                    title={zoomMessages.sectionIndexShort || "Index"}
-                  >
-                    <FontAwesomeIcon icon={faList} className="text-[11px]" />
                   </button>
                 ) : null}
               </div>

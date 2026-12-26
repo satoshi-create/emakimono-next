@@ -552,8 +552,8 @@ export default function PortraitCommentaryBar({
             openPolaroidModal={openPolaroidModal}
             sectionPageLabel={sectionPageLabel}
             showHubLinks={false}
-            showShare
-            showSectionIndex={showSectionIndex}
+            showShare={false}
+            showSectionIndex={false}
             onOpenSectionIndexModal={onOpenSectionIndexModal}
           />
         </div>
@@ -612,7 +612,7 @@ export default function PortraitCommentaryBar({
             >
               <FontAwesomeIcon icon={faCircleInfo} />
             </button>
-            {showSectionIndex && onOpenSectionIndexModal ? (
+            {false && showSectionIndex && onOpenSectionIndexModal ? (
               <button
                 type="button"
                 className={`${shared.listBtn} ${styles.metaListBtn}`}
