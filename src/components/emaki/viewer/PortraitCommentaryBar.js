@@ -1,3 +1,4 @@
+import ShareButtons from "@/components/emaki/viewer/ShareButtons";
 /**
  * 縦画面インライン解説バー（フッター固定・本文縦スクロール・段ナビ・発見スロット）。
  */
@@ -135,7 +136,7 @@ export default function PortraitCommentaryBar({
       return (
         <>
           <div
-            className={styles.bodyRow}
+            className={`${styles.bodyRow} !items-center !justify-center`}
             role="navigation"
             aria-label={
               locale === "ja" ? "前後のスポットへ移動" : "Spot navigation"
@@ -237,7 +238,7 @@ export default function PortraitCommentaryBar({
                 : t("viewer.seeDetailsOfSection"),
             })}
       >
-        {bodyInner}
+        <div className="mx-auto max-w-[60ch] w-full">{bodyInner}</div>
       </div>
     );
 
@@ -457,10 +458,27 @@ export default function PortraitCommentaryBar({
             byobu={byobu}
             titleen={titleen}
             title={title}
-            titleLineClassName={styles.titleLine}
-            titleBtnClassName={styles.titleBtn}
+            titleLineClassName={`${styles.titleLine} !flex !flex-row !flex-nowrap !items-center !justify-between !pt-1 !pb-0.5`}
+            titleBtnClassName={`${styles.titleBtn} !w-auto !min-w-0 !flex-1`}
             titleClassName={styles.title}
-            titleActionsClassName={styles.titleActions}
+            titleActionsClassName={`${styles.titleActions} !flex !flex-row !flex-nowrap !w-auto !shrink-0 !items-center gap-0.5 sm:gap-1 [&_button]:!h-[22px] [&_button]:!w-[22px] [&_button]:!min-h-[22px] [&_button]:!min-w-[22px] sm:[&_button]:!h-7 sm:[&_button]:!w-7 sm:[&_button]:!min-h-7 sm:[&_button]:!min-w-7 [&_button]:text-[0.85rem] sm:[&_button]:text-[0.95rem] [&_button]:!p-0`}
+            extraActions={
+              <ShareButtons
+                variant="share"
+                navIndex={
+                  byobu.isByobuSpotMode
+                    ? byobu.activeByobuSpotEntry?.linkId ?? navIndex
+                    : navIndex
+                }
+                emakiId={titleen}
+                shareTitle={baseShareTitle}
+                spotId={
+                  byobu.isByobuSpotMode && byobu.activeByobuSpot?.id
+                    ? String(byobu.activeByobuSpot.id)
+                    : undefined
+                }
+              />
+            }
           />
 
           {shell.viewMode === "index" ? (
@@ -538,6 +556,7 @@ export default function PortraitCommentaryBar({
             </>
           )}
 
+          {false && (
           <SceneCommentaryBarFooterView
             shell={shell}
             t={t}
@@ -553,9 +572,11 @@ export default function PortraitCommentaryBar({
             sectionPageLabel={sectionPageLabel}
             showHubLinks={false}
             showShare={false}
+            footerClassName="!py-1"
             showSectionIndex={false}
             onOpenSectionIndexModal={onOpenSectionIndexModal}
           />
+          )}
         </div>
         <div className={`${styles.utilityActions} ${styles.portraitMetaRow}`}>
           {portraitFooterMeta ? (
@@ -583,7 +604,7 @@ export default function PortraitCommentaryBar({
           ) : (
             <span className={styles.portraitMetaFooter} />
           )}
-          <div className={styles.utilityActionsEnd}>
+          <div className={`${styles.utilityActionsEnd} !gap-0.5`}>
             <FolkloreToggleButton
               count={emaki.folkloreCount}
               open={isFolkloreOpen}
@@ -600,7 +621,7 @@ export default function PortraitCommentaryBar({
             />
             <button
               type="button"
-              className={`${shared.listBtn} ${styles.metaListBtn}`}
+              className={`${shared.listBtn} ${styles.metaListBtn} !h-6 !w-6 !min-h-6 !min-w-6 sm:!h-7 sm:!w-7 sm:!min-h-7 sm:!min-w-7 !p-0 text-[0.85rem] sm:text-[0.95rem]`}
               onClick={(e) => {
                 e.stopPropagation();
                 onOpenMetadataModal?.();
@@ -612,10 +633,10 @@ export default function PortraitCommentaryBar({
             >
               <FontAwesomeIcon icon={faCircleInfo} />
             </button>
-            {false && showSectionIndex && onOpenSectionIndexModal ? (
+            {showSectionIndex && onOpenSectionIndexModal ? (
               <button
                 type="button"
-                className={`${shared.listBtn} ${styles.metaListBtn}`}
+                className={`${shared.listBtn} ${styles.metaListBtn} !h-6 !w-6 !min-h-6 !min-w-6 sm:!h-7 sm:!w-7 sm:!min-h-7 sm:!min-w-7 !p-0 text-[0.85rem] sm:text-[0.95rem]`}
                 onClick={(e) => {
                   e.stopPropagation();
                   onOpenSectionIndexModal?.();

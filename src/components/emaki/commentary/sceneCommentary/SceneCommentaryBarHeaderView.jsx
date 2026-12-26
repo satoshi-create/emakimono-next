@@ -23,6 +23,7 @@ export function SceneCommentaryBarHeaderView({
   titleBtnClassName = "",
   titleClassName = "",
   titleActionsClassName = "",
+  extraActions = null,
 }) {
   return (
     <div
@@ -85,6 +86,7 @@ export function SceneCommentaryBarHeaderView({
               variant="bar"
             />
           ) : null}
+          {extraActions}
         </div>
     </div>
   );

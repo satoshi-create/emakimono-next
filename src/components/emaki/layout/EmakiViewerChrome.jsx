@@ -179,12 +179,12 @@ export function EmakiViewerChrome({
           showSectionIndex={showSectionIndex}
           workTitle={workTitle}
           sceneHeading={sceneHeading}
-          sceneLikeIndex={sceneLikeIndex}
+          sceneLikeIndex={orientation === "portrait" ? undefined : sceneLikeIndex}
           sceneLikeChapter={sceneLikeChapter}
           sceneShareUrl={sceneShareUrl}
           sceneShareTitle={sceneShareTitle}
           data={data}
-          onCapture={onCapture}
+          onCapture={orientation === "portrait" ? undefined : onCapture}
           isCommentaryExpanded={isCommentaryExpanded}
           isLtr={isLtr}
         />
@@ -200,7 +200,7 @@ export function EmakiViewerChrome({
               variant="short"
               positionClassName={
                 orientation === "portrait"
-                  ? "right-2 top-12 gap-2.5"
+                  ? "right-2 bottom-[calc(var(--commentary-bar-full-h,var(--commentary-bar-h,0px))+12px)] gap-2 scale-90 sm:right-3 sm:bottom-[calc(var(--commentary-bar-full-h,var(--commentary-bar-h,0px))+16px)] sm:scale-100 md:scale-110 origin-bottom-right"
                   : "right-3 bottom-24 [@media(max-height:450px)]:bottom-14 [@media(max-height:450px)]:gap-2"
               }
               sceneLikeIndex={sceneLikeIndex}
@@ -209,7 +209,7 @@ export function EmakiViewerChrome({
               likeChapter={sceneLikeChapter}
               onCapture={onCapture}
               onShare={
-                sceneShareUrl
+                orientation !== "portrait" && sceneShareUrl
                   ? () => {
                       if (typeof navigator !== "undefined" && navigator.share) {
                         navigator.share({
@@ -223,7 +223,7 @@ export function EmakiViewerChrome({
                   : undefined
               }
               onOpenSectionIndex={
-                showSectionIndex && onOpenSectionIndexModal
+                orientation !== "portrait" && showSectionIndex && onOpenSectionIndexModal
                   ? onOpenSectionIndexModal
                   : undefined
               }

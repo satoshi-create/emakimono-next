@@ -12,6 +12,11 @@ import {
   faList,
   faShareNodes,
   faVideo,
+  faMagnifyingGlass,
+  faMagnifyingGlassMinus,
+  faExpand,
+  faCompress,
+  faTableColumns,
 } from "@fortawesome/free-solid-svg-icons";
 import SceneLikeButton from "./SceneLikeButton";
 
@@ -36,6 +41,12 @@ const ViewerActionRail = ({
   sectionIndexLabel,
   isAskingAi,
   isGeneratingShort,
+  onToggleTheater,
+  isTheaterMode = false,
+  onToggleZoom,
+  isZoomed = false,
+  onToggleFullscreen,
+  isFullscreen = false,
   labels,
 }) => {
   const isHorizontal = variant === "horizontal";
@@ -172,6 +183,54 @@ const ViewerActionRail = ({
           />
           <span className={labelClass}>
             {sectionIndexLabel || labels?.sectionIndex || "Index"}
+          </span>
+        </button>
+      )}
+      {onToggleTheater && (
+        <button
+          type="button"
+          className={itemButtonClass}
+          onClick={onToggleTheater}
+          aria-label={labels?.theater || (isTheaterMode ? "Expand" : "Theater")}
+          title={labels?.theater || (isTheaterMode ? "Expand" : "Theater")}
+        >
+          <FontAwesomeIcon icon={faTableColumns} className={iconClass} />
+          <span className={labelClass}>
+            {labels?.theater || "Theater"}
+          </span>
+        </button>
+      )}
+      {onToggleZoom && (
+        <button
+          type="button"
+          className={itemButtonClass}
+          onClick={onToggleZoom}
+          aria-label={labels?.zoom || (isZoomed ? "Zoom out" : "Zoom in")}
+          title={labels?.zoom || (isZoomed ? "Zoom out" : "Zoom in")}
+        >
+          <FontAwesomeIcon
+            icon={isZoomed ? faMagnifyingGlassMinus : faMagnifyingGlass}
+            className={iconClass}
+          />
+          <span className={labelClass}>
+            {labels?.zoom || (isZoomed ? "Out" : "Zoom")}
+          </span>
+        </button>
+      )}
+      {onToggleFullscreen && (
+        <button
+          type="button"
+          className={itemButtonClass}
+          onClick={onToggleFullscreen}
+          aria-label={labels?.fullscreen || (isFullscreen ? "Exit" : "Full")}
+          title={labels?.fullscreen || (isFullscreen ? "Exit" : "Full")}
+        >
+          <FontAwesomeIcon
+            icon={isFullscreen ? faCompress : faExpand}
+            className={iconClass}
+          />
+          <span className={labelClass}>
+            {labels?.fullscreen || (isFullscreen ? "Exit" : "Full")}
           </span>
         </button>
       )}

@@ -74,7 +74,7 @@ const ZoomPlayerControls = ({
   copyPendingPrompt,
 }) => {
   const showShortVerticalRail =
-    isShortUI && !isDesktopLandscapeZoom && !isCleanMode;
+    isShortUI && !isCleanMode;
   const hasBottomInlineActions = Boolean(
     onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)
   );
@@ -413,19 +413,6 @@ const ZoomPlayerControls = ({
                 </p>
               ) : null}
             </div>
-            {isDesktopLandscapeZoom ? (
-              <div
-                className="pointer-events-auto absolute bottom-3 left-1/2 z-[60] flex max-w-full shrink-0 -translate-x-1/2 items-center"
-                onMouseDown={(e) => e.stopPropagation()}
-                onTouchStart={(e) => e.stopPropagation()}
-                onPointerDown={(e) => e.stopPropagation()}
-              >
-                <ViewerActionRail
-                  variant="horizontal-overlay"
-                  {...actionRailProps}
-                />
-              </div>
-            ) : null}
           </div>
           {isDesktopLandscapeZoom && sceneHeading && !isCommentaryExpanded ? (
             <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 drop-shadow-sm [@media(max-height:450px)]:mt-1">
