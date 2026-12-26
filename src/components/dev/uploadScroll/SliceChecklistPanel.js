@@ -107,6 +107,32 @@ const CHECKLIST_SECTIONS = [
         text: "フォーマットは PNG（可逆圧縮）推奨",
       },
     ],
+    supplement: (
+      <div className="mt-2 rounded-none border border-slate-200 border-l-[3px] border-l-slate-400 bg-slate-50/90 px-3 py-2.5 text-xs text-slate-600 leading-[1.55]">
+        <p className="m-0 mb-1.5 font-bold text-slate-700">おすすめのバランス</p>
+        <ul className="m-0 pl-4 list-disc space-y-1">
+          <li>
+            <strong className="text-slate-700">1600px 高精細モード</strong>{" "}
+            を使う場合、横幅があまり長くなりすぎるスライス（例：
+            <code className="px-1 bg-slate-100 text-slate-700">2900×1080</code>{" "}
+            → 1600px 化すると横幅が{" "}
+            <code className="px-1 bg-slate-100 text-slate-700">4300px</code>{" "}
+            超えになるもの）だけを <strong>2〜3分割</strong>{" "}
+            して、1枚あたり <strong>幅 1500〜2500px 程度</strong>{" "}
+            に収めるのが最もバランスが良いです。
+          </li>
+          <li>
+            逆にすべての場面を細かく割りすぎると、
+            <code className="px-1 bg-slate-100 text-slate-700">
+              scroll_config.yaml
+            </code>{" "}
+            の管理や通信リクエスト数（HTTP リクエスト）が増えるため、
+            <strong>「特に横長なコマだけ割る」</strong>
+            くらいがちょうど快適です。
+          </li>
+        </ul>
+      </div>
+    ),
   },
   {
     title: "Figma での命名規則（Rename It）",
@@ -225,6 +251,9 @@ export function SliceChecklistPanel() {
                     </li>
                   ))}
                 </ul>
+                {"supplement" in section && section.supplement
+                  ? section.supplement
+                  : null}
               </div>
             </li>
           ))}

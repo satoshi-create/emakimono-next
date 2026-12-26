@@ -34,7 +34,7 @@ export async function fetchRankingPageViews(): Promise<RankingPageViewRow[]> {
   const pvMap: Record<string, number> = {};
   (response.rows || []).forEach((row) => {
     const pagePath = row.dimensionValues[0].value;
-    const pathName = pagePath.replace(/^\/(ja\/)?/, "");
+    const pathName = pagePath.replace(/^\/(ja\/)?/, "").replace(/\/$/, "");
     if (!pathName) return;
     const pv = Number(row.metricValues[0].value) || 0;
     pvMap[pathName] = (pvMap[pathName] || 0) + pv;
