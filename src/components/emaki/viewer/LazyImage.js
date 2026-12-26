@@ -30,7 +30,7 @@ import {
   isCdnImageConfig,
   R2_UPLOAD_BASE,
 } from "@/utils/cloudflareImageUrl";
-import styles from "@/styles/LazyImage.module.css";
+import styles from "@/components/emaki/viewer/lazyImageStyles";
 import Image from "next/image";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 

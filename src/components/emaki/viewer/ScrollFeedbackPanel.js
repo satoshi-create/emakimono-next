@@ -6,7 +6,7 @@ import {
 } from "@/libs/api/scrollFeedbackSession";
 import { SCROLL_FEEDBACK_CHOICES } from "@/libs/constants/scrollFeedback";
 import * as gtag from "@/libs/api/gtag";
-import styles from "@/styles/ScrollFeedbackPanel.module.css";
+import styles from "@/components/emaki/viewer/scrollFeedbackPanelStyles";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";

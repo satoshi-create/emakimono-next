@@ -18,7 +18,7 @@ import { EbikiCoordinatePickerHud } from "@/components/dev/EbikiCoordinatePicker
 import { resolveScrollSpotConfig } from "@/components/emaki/viewer/spotPins/resolveScrollSpotConfig";
 import { useMemo } from "react";
 import useEmakiViewerOrchestrator from "@/hooks/emaki/useEmakiViewerOrchestrator";
-import styles from "@/styles/EmakiConteiner.module.css";
+import styles from "@/components/emaki/layout/emakiConteinerStyles";
 import commentaryStyles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
 

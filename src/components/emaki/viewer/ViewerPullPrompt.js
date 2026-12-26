@@ -1,4 +1,4 @@
-import styles from "@/styles/ViewerPullPrompt.module.css";
+import styles from "@/components/emaki/viewer/viewerPullPromptStyles";
 import { useTranslation } from "next-i18next";
 
 // ---------------------------------------------------------------------------

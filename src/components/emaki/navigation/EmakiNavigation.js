@@ -1,4 +1,4 @@
-import styles from "@/styles/EmakiNavigation.module.css";
+import styles from "@/components/emaki/navigation/emakiNavigationStyles";
 import {
   faAnglesLeft,
   faAnglesRight,

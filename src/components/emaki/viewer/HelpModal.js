@@ -1,4 +1,4 @@
-import styles from "@/styles/HelpModal.module.css";
+import styles from "@/components/emaki/viewer/helpModalStyles";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useContext, useEffect, useState } from "react";

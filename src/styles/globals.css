@@ -1951,3 +1951,370 @@ button {
       box-shadow: none;
     }
   }
+
+
+/* 絵巻コンテナ（旧 EmakiConteiner.module.css の :global / scrollbar / @media 連動） */
+html.fullscreen-enabled .ec-land {
+  height: 100%;
+  overflow: hidden;
+}
+.ec-palm-mode img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.ec-container::-webkit-scrollbar-track {
+  border-bottom-right-radius: 100px;
+  border-bottom-left-radius: 100px;
+}
+@media (orientation: landscape), (min-width: 1024px) {
+  html:not(.fullscreen-enabled) .entry-container[data-commentary-float] .ec-container {
+    --vh-float: var(--vh-75);
+    height: var(--vh-75);
+  }
+}
+.ec-prt .entry-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ec-prt .entry-container > div:last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* 絵巻ナビゲーション（旧 EmakiNavigation.module.css の疑似要素・data属性・@media 連動） */
+.en-container::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 480px) {
+  .en-prt {
+    gap: 4px;
+    padding: 2px 6px;
+  }
+  .en-prt button {
+    padding: 4px;
+    min-width: 28px;
+    height: 28px;
+  }
+}
+.entry-container[data-commentary-float] .en-land {
+  bottom: calc(4% + env(safe-area-inset-bottom, 0px));
+}
+.entry-container[data-commentary-float] .en-prt {
+  bottom: calc(2% + env(safe-area-inset-bottom, 0px));
+}
+.en-button > i {
+  transition: var(--transition);
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  opacity: 0.8;
+  font-size: 1.5em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .en-button:hover {
+    transform: scale(1.4);
+  }
+  .en-button:hover.en-button > i {
+    color: var(--clr-accent-02);
+  }
+}
+
+
+/* フルスクリーン補助（旧 FullScreenComp.module.css の子孫・左右グラデーション連動） */
+.fsc-genjieslug-title .rt {
+  font-size: clamp(1.125rem, 0.7841rem + 1.4545vw, 1.875rem);
+  font-family: var(--font-ui);
+}
+.fsc-fullscreen.fsc-right .fsc-genjieslug-title {
+  background-image: linear-gradient(90deg, rgb(255 191 193), rgb(217 220 255));
+}
+.fsc-fullscreen.fsc-left .fsc-genjieslug-title {
+  background-image: linear-gradient(270deg, rgb(255 191 193), rgb(217 220 255));
+}
+
+
+/* チャプターオーバーレイ（旧 SwitcherEmaki.module.css の :global(button)・.ltr・@media 連動） */
+.se-chapterbox.se-ltr {
+  right: auto;
+  left: 12px;
+}
+.se-chapterbox button {
+  color: #44403c;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .se-chapterbox {
+    display: none;
+  }
+}
+
+
+/* 絵巻画像（旧 EmakiImage.module.css のアニメーション連動） */
+.ei-img {
+  animation: ei-fade 1.5s forwards;
+}
+@keyframes ei-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+/* 位置インジケーター（旧 PositionIndicator.module.css の data-commentary-float / @media 連動） */
+.pi-container {
+  bottom: calc(4% + 4rem + var(--commentary-bar-full-h, var(--commentary-bar-h, 0px)) + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1023px) {
+  .pi-container {
+    bottom: calc(2% + 4rem + var(--commentary-bar-full-h, var(--commentary-bar-h, 0px)) + env(safe-area-inset-bottom, 0px));
+  }
+}
+.entry-container[data-commentary-float] .pi-container {
+  bottom: calc(4% + 4rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1023px) {
+  .entry-container[data-commentary-float] .pi-container {
+    bottom: calc(2% + 4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .pi-track {
+    width: 180px;
+    height: 4.5px;
+    border-radius: 0;
+  }
+  .pi-indicator {
+    width: 12px;
+    height: 12px;
+    box-shadow:
+      0 0 0 2.25px rgba(255, 255, 255, 0.5),
+      inset 0 1.5px 1.5px rgba(0, 0, 0, 0.2);
+  }
+}
+
+
+/* 絵巻シーン画像・遅延読み込み（旧 LazyImage.module.css の子要素上書き連動） */
+.li-wrapper > span,
+.li-wrapper > div {
+  background-color: #f5f0e6 !important;
+  max-width: 100% !important;
+}
+
+
+/* ホイールスクロール案内トースト（旧 WheelScrollIndicator.module.css のアニメーション・@media 連動） */
+.wsi-toast {
+  animation: wsi-toast-fade-in-out 3s ease-in-out forwards;
+}
+@keyframes wsi-toast-fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (max-width: 767px) {
+  .wsi-toast-container {
+    display: none;
+  }
+}
+
+
+/* ビューア引き上げ案内プロンプト（旧 ViewerPullPrompt.module.css のアニメーション連動） */
+.vpp-prompt {
+  animation: vpp-fade-in 0.35s ease-out;
+}
+@keyframes vpp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+
+/* シーンいいねボタン（旧 SceneLikeButton.module.css の子孫・@media・アニメーション連動） */
+.slb-bar-liked-group .slb-bar-count {
+  color: var(--clr-accent);
+}
+.slb-overlay-liked-group .slb-overlay-count {
+  color: var(--clr-accent);
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .slb-overlay-like-group {
+    gap: 0.06em;
+  }
+  .slb-overlay-framed {
+    padding: 0.1em 0.2em 0.1em 0.12em;
+  }
+  .slb-overlay-count {
+    font-size: 0.6em;
+  }
+}
+@media (pointer: coarse) {
+  .slb-bar-button {
+    width: 30px;
+    height: 30px;
+  }
+}
+.slb-animating {
+  animation: slb-thumb-pop 0.3s ease-out;
+}
+@keyframes slb-thumb-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* 内部ヘルプモーダル（旧 HelpModal.module.css のアニメーション・@media 連動） */
+.hm-modal {
+  animation: hm-slide-up 0.2s ease-out;
+}
+@keyframes hm-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media screen and (max-width: 767px) {
+  .hm-overlay {
+    padding-bottom: 12vh;
+  }
+  .hm-modal {
+    padding: 1rem 1.25rem 1.25rem;
+    max-width: 320px;
+    width: 90%;
+  }
+  .hm-title {
+    font-size: 0.9375rem;
+    margin-bottom: 0.75rem;
+  }
+  .hm-content {
+    gap: 0.75rem;
+  }
+  .hm-help-item {
+    gap: 0.75rem;
+  }
+  .hm-icon-wrapper,
+  .hm-icon-wrapper svg {
+    width: 36px;
+    height: 36px;
+  }
+  .hm-label {
+    font-size: 0.8125rem;
+  }
+}
+@media screen and (min-height: 600px) and (max-height: 800px) {
+  .hm-overlay {
+    padding-bottom: 15vh;
+  }
+}
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .hm-overlay {
+    padding-bottom: 8vh;
+  }
+  .hm-modal {
+    padding: 0.75rem 1.25rem 1rem;
+  }
+  .hm-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+  .hm-content {
+    gap: 0.5rem;
+  }
+  .hm-icon-wrapper,
+  .hm-icon-wrapper svg {
+    width: 32px;
+    height: 32px;
+  }
+  .hm-label {
+    font-size: 0.75rem;
+  }
+}
+
+
+/* 共有ボタン（旧 ShareButtons.module.css の子孫・@media 連動） */
+@media (pointer: coarse) {
+  .sb-icon-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0;
+  }
+}
+.sb-icon-btn-light .sb-brand-icon {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.sb-icon-btn-light .sb-line-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+.sb-menu-item .sb-brand-icon {
+  width: 1em;
+  height: 1em;
+}
+
+
+/* 絵巻フィードバックパネル（旧 ScrollFeedbackPanel.module.css のアニメーション連動） */
+.sfp-modal {
+  animation: sfp-slide-up 0.2s ease-out;
+}
+@keyframes sfp-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 絵巻読了フィードバックプロンプト（旧 ScrollFeedbackEndPrompt.module.css のアニメーション連動） */
+.sfep-prompt {
+  animation: sfep-fade-in 0.35s ease-out;
+}
+@keyframes sfep-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

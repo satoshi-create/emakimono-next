@@ -1,4 +1,4 @@
-import styles from "@/styles/FullScreenComp.module.css";
+import styles from "@/components/emaki/viewer/fullScreenCompStyles";
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import Link from "next/link";
 import { useRouter } from "next/router";
