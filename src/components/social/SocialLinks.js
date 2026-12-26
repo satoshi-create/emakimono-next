@@ -1,5 +1,5 @@
 import { socialLinks } from "@/libs/constants/socialLinks";
-import styles from "@/styles/SocialLinks.module.css";
+import styles from "@/components/social/socialLinksStyles";
 import Link from "next/link";
 
 const SocialLinks = ({ footerStyle, iconStyle }) => {

@@ -1,5 +1,5 @@
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/SearchForm.module.css";
+import styles from "@/components/search/searchFormStyles";
 import { useContext } from "react";
 
 const SearchForm = () => {

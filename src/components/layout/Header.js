@@ -1,7 +1,7 @@
 import SiteHeaderControls from "@/components/layout/SiteHeaderControls";
 import NavLinks from "@/components/navigation/NavLinks";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/Header.module.css";
+import styles from "@/components/layout/headerStyles";
 import { useContext, useEffect } from "react";
 
 const Header = ({ slug, fixed }) => {

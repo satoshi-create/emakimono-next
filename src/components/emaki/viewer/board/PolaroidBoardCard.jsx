@@ -1,7 +1,7 @@
 import { useTranslation } from "next-i18next";
 import React, { useState } from "react";
 import Link from "next/link";
-import styles from "./PolaroidBoardView.module.css";
+import styles from "./polaroidBoardViewStyles";
 import {
   THEMES,
   FORMATS,

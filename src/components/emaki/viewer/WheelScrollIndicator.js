@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import styles from "@/styles/WheelScrollIndicator.module.css";
+import styles from "@/components/emaki/viewer/wheelScrollIndicatorStyles";
 import { useTranslation } from "next-i18next";
 
 const WheelScrollIndicator = ({ showToast, onToastComplete }) => {

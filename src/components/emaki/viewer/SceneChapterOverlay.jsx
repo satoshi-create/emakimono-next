@@ -1,6 +1,6 @@
 import React from "react";
 import SceneLikeButton from "@/components/emaki/viewer/SceneLikeButton";
-import styles from "@/styles/SwitcherEmaki.module.css";
+import styles from "@/components/emaki/viewer/switcherEmakiStyles";
 
 export function SceneChapterOverlay({
   chapterTitle,

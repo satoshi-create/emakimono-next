@@ -1,6 +1,6 @@
 import LazyImage from "@/components/emaki/viewer/LazyImage";
 import { AppContext } from "@/context/AppContext";
-import styles from "@/styles/EmakiImage.module.css";
+import styles from "@/components/emaki/viewer/emakiImageStyles";
 import { useContext } from "react";
 
 const EmakiImage = ({

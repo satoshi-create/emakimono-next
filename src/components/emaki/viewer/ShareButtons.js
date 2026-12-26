@@ -1,6 +1,6 @@
 import ActionButton from "@/components/emaki/viewer/ActionButton";
 import * as gtag from "@/libs/api/gtag";
-import styles from "@/styles/ShareButtons.module.css";
+import styles from "@/components/emaki/viewer/shareButtonsStyles";
 import {
   buildLineShareUrl,
   buildShareUrl,

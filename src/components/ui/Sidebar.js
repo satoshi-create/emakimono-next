@@ -1,7 +1,7 @@
 import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { AppContext } from "@/context/AppContext";
 import SourceAttribution from "@/components/emaki/metadata/SourceAttribution";
-import styles from "@/styles/Sidebar.module.css";
+import styles from "@/components/ui/sidebarStyles";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";

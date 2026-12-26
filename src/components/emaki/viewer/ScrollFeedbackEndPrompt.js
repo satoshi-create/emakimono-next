@@ -1,5 +1,5 @@
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
-import styles from "@/styles/ScrollFeedbackEndPrompt.module.css";
+import styles from "@/components/emaki/viewer/scrollFeedbackEndPromptStyles";
 import { useTranslation } from "next-i18next";
 
 // ---------------------------------------------------------------------------

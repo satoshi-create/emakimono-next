@@ -1,6 +1,6 @@
 import * as gtag from "@/libs/api/gtag";
 import { useSceneLikeCounts } from "@/context/SceneLikeCountsContext";
-import styles from "@/styles/SceneLikeButton.module.css";
+import styles from "@/components/emaki/viewer/sceneLikeButtonStyles";
 import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { FaThumbsUp } from "react-icons/fa";

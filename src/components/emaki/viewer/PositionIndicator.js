@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import styles from "@/styles/PositionIndicator.module.css";
+import styles from "@/components/emaki/viewer/positionIndicatorStyles";
 
 const PositionIndicator = ({
   indicatorElRef,

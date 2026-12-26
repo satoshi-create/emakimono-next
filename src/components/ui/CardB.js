@@ -1,7 +1,7 @@
 import { getLocalizedField } from "@/utils/emakiDisplayTitle";
 import Button from "@/components/ui/Button";
 import Title from "@/components/ui/Title";
-import styles from "@/styles/CardB.module.css";
+import styles from "@/components/ui/cardBStyles";
 import { eraColor } from "@/utils/func";
 import parse from "html-react-parser";
 import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";

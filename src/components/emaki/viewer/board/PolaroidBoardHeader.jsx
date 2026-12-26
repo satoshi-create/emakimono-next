@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
-import styles from "./PolaroidBoardView.module.css";
+import styles from "./polaroidBoardViewStyles";
 
 export function PolaroidBoardHeader({
   isEn,

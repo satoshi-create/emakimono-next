@@ -1,5 +1,5 @@
 import { getContactUrl, navGroups } from "@/libs/constants/links";
-import styles from "@/styles/NavLinks.module.css";
+import styles from "@/components/navigation/navLinksStyles";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";

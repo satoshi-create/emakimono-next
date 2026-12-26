@@ -1,7 +1,7 @@
 import { useTranslation } from "next-i18next";
 import React from "react";
 import styles from "@/components/emaki/viewer/polaroid/polaroidModalStyles";
-import polaroidAnim from "./PolaroidModal.anim.module.css";
+import polaroidAnim from "./polaroidAnimStyles";
 
 const optionBtnStyle = {
   display: "flex",
