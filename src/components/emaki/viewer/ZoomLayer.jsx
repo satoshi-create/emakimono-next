@@ -34,6 +34,7 @@ import {
   trackZoomShortAction,
   trackZoomShortView,
 } from "@/libs/api/measurementUtils";
+import { useViewerChromeVariant } from "@/hooks/emaki/useViewerChromeVariant";
 
 // =============================================================================
 // デバッグスイッチ（検証完了後は false にして一括停止）
@@ -107,9 +108,12 @@ const ZoomLayer = ({
   // /fr・/es 等の ja 以外のロケールは英語辞書（en.json）へフォールバックする。
   const zoomMessages =
     (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
-  const isPortrait = orientation === "portrait";
-  // 縦画面またはスマホ横画面（<=767px）でショート動画風 UI を表示する
-  const isShortUI = isPortrait || isMobileLandscape;
+  const { isShortUI } = useViewerChromeVariant({
+    orientation,
+    isMobileLandscape,
+    isZoomed,
+    isFullscreen: false,
+  });
   // 縦画面ショートUIの右端アクション等を計測（gtag 側の isGtagEnabled ガードは維持）
   const trackShortAction = (action) => {
     if (!isShortUI) return;

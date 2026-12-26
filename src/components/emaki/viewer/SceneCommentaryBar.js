@@ -29,6 +29,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { useViewerChromeVariant } from "@/hooks/emaki/useViewerChromeVariant";
 
 const SceneCommentaryBar = ({
   data,
@@ -56,10 +57,12 @@ const SceneCommentaryBar = ({
   const { t } = useTranslation("common");
   const { title, titleen } = data;
   const isLtr = data?.readingDirection === "ltr";
-  // 縦画面 UI。通常表示は従来どおり横画面レイアウトを維持する。
-  const isPortraitLike = orientation === "portrait";
-  // ショート動画風 UI を表示する条件（縦画面ズーム・スマホ横画面の全画面/ズーム）
-  const isShortUI = isPortraitLike || (isMobileLandscape && isZoomed);
+  const { isPortraitLike, isShortUI } = useViewerChromeVariant({
+    orientation,
+    isMobileLandscape,
+    isZoomed,
+    isFullscreen,
+  });
 
   const [isFolkloreOpen, setIsFolkloreOpen] = useState(false);
   const [isZoomCleanMode, setIsZoomCleanMode] = useState(false);
