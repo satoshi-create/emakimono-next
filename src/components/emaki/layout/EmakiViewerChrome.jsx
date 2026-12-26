@@ -92,18 +92,12 @@ export function EmakiViewerChrome({
             <button
               type="button"
               onClick={handleToggleEditQuiz}
-              style={{
-                padding: "6px 10px",
-                fontSize: 12,
-                fontWeight: 600,
-                borderRadius: 6,
-                border: "1px solid rgba(255, 255, 255, 0.35)",
-                background: isQuizEditMode
-                  ? "rgba(255, 140, 119, 0.92)"
-                  : "rgba(107, 33, 168, 0.88)",
-                color: "#fff",
-                cursor: "pointer",
-              }}
+              className={
+                "px-[10px] py-[6px] text-xs font-semibold rounded-[6px] border border-white/35 text-white cursor-pointer " +
+                (isQuizEditMode
+                  ? "bg-[rgba(255,140,119,0.92)]"
+                  : "bg-[rgba(107,33,168,0.88)]")
+              }
             >
               {isQuizEditMode ? "クイズ編集終了" : "クイズ編集"}
             </button>

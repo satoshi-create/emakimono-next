@@ -125,29 +125,24 @@ const EmakiContainer = ({
         data-viewer-immersed={
           layoutState.viewerLayout.isFullscreen ? "true" : undefined
         }
-        className={`js-scrollable entry-container ${
-          layoutState.hasCommentaryData ? commentaryStyles.hasCommentaryBar : ""
-        }`}
+        className={[
+          "js-scrollable entry-container relative rounded-none",
+          layoutState.hasCommentaryData ? commentaryStyles.hasCommentaryBar : "",
+          layoutState.orientation === "landscape" &&
+            scroll &&
+            !layoutState.viewerLayout.isFullscreen
+            ? "overflow-hidden"
+            : "",
+          layoutState.orientation === "portrait" &&
+            !layoutState.viewerLayout.isFullscreen
+            ? "flex flex-auto flex-col min-h-0"
+            : "",
+          "data-[viewer-immersed=true]:w-full data-[viewer-immersed=true]:h-full",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         style={{
           ...buildViewerThemeStyle(data),
-          borderRadius: 0,
-          overflow:
-            layoutState.orientation === "landscape" &&
-            scroll &&
-            !layoutState.viewerLayout.isFullscreen &&
-            "hidden",
-          ...(layoutState.orientation === "portrait" &&
-          !layoutState.viewerLayout.isFullscreen
-            ? {
-                flex: "1 1 auto",
-                minHeight: 0,
-                display: "flex",
-                flexDirection: "column",
-              }
-            : null),
-          width: layoutState.viewerLayout.isFullscreen ? "100%" : undefined,
-          height: layoutState.viewerLayout.isFullscreen ? "100%" : undefined,
-          position: "relative",
           touchAction: stageTouchAction,
           ...(layoutState.viewerTopInset != null
             ? { "--emaki-top-inset": `${layoutState.viewerTopInset}px` }
@@ -175,15 +170,9 @@ const EmakiContainer = ({
           ref={refs.articleRef}
         >
           <div
-            style={{
-              position: "relative",
-              display: "inline-flex",
-              flexDirection:
-                data?.readingDirection === "ltr" ? "row" : "row-reverse",
-              width: "max-content",
-              height: "100%",
-              flexShrink: 0,
-            }}
+            className={`relative inline-flex w-max h-full shrink-0 ${
+              data?.readingDirection === "ltr" ? "flex-row" : "flex-row-reverse"
+            }`}
           >
             {layoutState.processedEmakis.map((item, index) => {
               const { cat, src } = item;

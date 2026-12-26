@@ -890,19 +890,20 @@ const SceneCommentaryBar = ({
     <>
       <div
         ref={shell.wrapRef}
-        className={`${styles.wrap} ${shell.isCardDragging ? styles.dragging : ""} ${
-          isLtr ? styles.ltr : ""
-        }`}
+        className={[
+          styles.wrap,
+          shell.isCardDragging ? styles.dragging : "",
+          isLtr ? styles.ltr : "",
+          isImmersed && isShortUI ? "max-w-[calc(100%-4.5rem)]" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
       data-commentary-bar="true"
       data-viewer-mode={viewerLayout.viewerMode}
       data-layout-placement={viewerLayout.layoutPlacement}
       data-fullscreen={shell.cardFloats ? "true" : "false"}
       style={{
         ...viewerThemeStyle,
-        /* ズーム中は右端の縦積みアクションバーと重ならない幅に収める */
-        ...(isImmersed && isShortUI
-          ? { maxWidth: "calc(100% - 4.5rem)" }
-          : null),
         ...(shell.cardFloats && shell.cardPos
           ? {
               transform: `translate3d(${shell.cardPos.x}px, ${shell.cardPos.y}px, 0)`,
