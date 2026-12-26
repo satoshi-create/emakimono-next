@@ -43,33 +43,12 @@ export function EmakiViewerChrome({
   return (
     <>
       {scroll && process.env.NODE_ENV === "development" && (
-        <div
-          style={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-            zIndex: 120,
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-          }}
-        >
+        <div className="absolute top-3 right-3 z-[120] flex items-center gap-2">
           {!isQuizEditMode && (
             <button
               type="button"
               onClick={handleToggleEditSpots}
-              style={{
-                padding: "6px 10px",
-                fontSize: 12,
-                fontWeight: 600,
-                borderRadius: 6,
-                border: "1px solid rgba(255, 255, 255, 0.35)",
-                background: isSpotEditMode
-                  ? "rgba(255, 140, 119, 0.92)"
-                  : "rgba(45, 106, 79, 0.88)",
-                color: "#fff",
-                cursor: "pointer",
-              }}
+              className={"px-[10px] py-[6px] text-xs font-semibold rounded-[6px] border border-white/35 text-white cursor-pointer " + (isSpotEditMode ? "bg-[rgba(255,140,119,0.92)]" : "bg-[rgba(45,106,79,0.88)]")}
             >
               {isSpotEditMode ? "スポット編集終了" : "スポット編集"}
             </button>
@@ -116,7 +95,7 @@ export function EmakiViewerChrome({
       {scroll && !isEditSpotsMode && !isZoomed && onToggleTheater && !toggleFullscreen && (
         <div className="hidden lg:block absolute inset-0 z-50 pointer-events-none -translate-x-24">
           <ActionButton
-            icon={<TbRectangle style={{ fontSize: "1.5em" }} aria-hidden />}
+            icon={<TbRectangle className="text-[1.5em]" aria-hidden />}
             description={
               isTheaterMode
                 ? t("discovery.railExpand")
@@ -138,7 +117,7 @@ export function EmakiViewerChrome({
               icon={
                 <FontAwesomeIcon
                   icon={isZoomed ? faMagnifyingGlassMinus : faMagnifyingGlass}
-                  style={{ fontSize: "1.5em" }}
+                  className="text-[1.5em]"
                 />
               }
               description={

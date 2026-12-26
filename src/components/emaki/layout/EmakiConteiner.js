@@ -253,18 +253,8 @@ const EmakiContainer = ({
         {/* SP縦 QuizFab(float) のポータル先: 絵巻キャンバス領域（コメンタリーバーより上） */}
         {layoutState.orientation === "portrait" && (
           <div
-            className="emaki-canvas-overlay-root"
+            className="emaki-canvas-overlay-root absolute inset-x-0 top-0 bottom-[var(--commentary-bar-full-h,var(--commentary-bar-h,0px))] pointer-events-none z-[65]"
             aria-hidden
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 0,
-              bottom:
-                "var(--commentary-bar-full-h, var(--commentary-bar-h, 0px))",
-              pointerEvents: "none",
-              zIndex: 65,
-            }}
           />
         )}
         <ZoomLayer {...zoomLayerProps} />

@@ -27,17 +27,7 @@ const EndNudgeCard = ({
   const { locale } = useRouter();
 
   return (
-    <div
-      style={{
-        position: "sticky",
-        left: 0,
-        flexShrink: 0,
-        width: 0,
-        height: "100%",
-        pointerEvents: "none",
-        zIndex: 10,
-      }}
-    >
+    <div className="sticky left-0 shrink-0 w-0 h-full pointer-events-none z-10">
       <div
         style={{
           position: "absolute",
@@ -128,16 +118,9 @@ const EndNudgeCard = ({
                 width={48}
                 height={27}
                 alt={item.title}
-                style={{ borderRadius: "0", objectFit: "cover" }}
+                className="rounded-none object-cover"
               />
-              <span
-                style={{
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  lineHeight: 1.3,
-                  flex: 1,
-                }}
-              >
+              <span className="text-xs font-semibold leading-[1.3] flex-1">
                 {locale === "en"
                   ? emakiDisplayTitle(item, locale)
                   : item.edition || item.title}

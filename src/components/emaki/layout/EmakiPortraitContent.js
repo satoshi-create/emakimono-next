@@ -202,50 +202,14 @@ const EmakiPortraitContent = ({
           aria-modal="true"
           aria-label={emakiDisplayTitle(data, locale)}
           onClick={() => setIsMetaModalOpen(false)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 1200,
-            background: "rgba(15, 23, 42, 0.55)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
+          className="fixed inset-0 z-[1200] bg-slate-900/55 flex items-end justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: "680px",
-              maxHeight: "84vh",
-              background: "#ffffff",
-              borderTopLeftRadius: "16px",
-              borderTopRightRadius: "16px",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-              boxShadow: "0 -8px 30px rgba(0, 0, 0, 0.22)",
-            }}
+            className="w-full max-w-[680px] max-h-[84vh] bg-white rounded-t-2xl flex flex-col overflow-hidden shadow-[0_-8px_30px_rgba(0,0,0,0.22)]"
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "12px",
-                padding: "14px 16px 10px",
-                borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
-                flexShrink: 0,
-              }}
-            >
-              <strong
-                style={{
-                  fontSize: "0.95rem",
-                  lineHeight: 1.35,
-                  color: "#0f172a",
-                  minWidth: 0,
-                }}
-              >
+            <div className="flex items-center justify-between gap-3 px-4 pt-[14px] pb-[10px] border-b border-black/[0.06] shrink-0">
+              <strong className="text-[0.95rem] leading-[1.35] text-slate-900 min-w-0">
                 {emakiDisplayTitle(data, locale)}
                 {locale === "ja" && edition ? ` ${edition}` : ""}
               </strong>
@@ -253,19 +217,7 @@ const EmakiPortraitContent = ({
                 type="button"
                 onClick={() => setIsMetaModalOpen(false)}
                 aria-label={t("ui.close", { defaultValue: "Close" })}
-                style={{
-                  border: "none",
-                  background: "#f1f5f9",
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: 2,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  color: "#334155",
-                  flexShrink: 0,
-                }}
+                className="border-0 bg-slate-100 w-8 h-8 rounded-[2px] inline-flex items-center justify-center cursor-pointer text-slate-700 shrink-0"
               >
                 <FontAwesomeIcon icon={faXmark} />
               </button>
@@ -273,14 +225,7 @@ const EmakiPortraitContent = ({
             <div
               role="tablist"
               aria-label={locale === "ja" ? "詳細情報タブ" : "Work details tabs"}
-              style={{
-                display: "flex",
-                borderBottom: "1px solid #e2e8f0",
-                background: "#f8fafc",
-                padding: "0 16px",
-                gap: "8px",
-                flexShrink: 0,
-              }}
+              className="flex border-b border-slate-200 bg-slate-50 px-4 gap-2 shrink-0"
             >
               {[
                 {
@@ -300,19 +245,7 @@ const EmakiPortraitContent = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setMetaModalTab(tab.id)}
-                    style={{
-                      flex: 1,
-                      padding: "10px 8px",
-                      border: "none",
-                      borderBottom: active
-                        ? "2px solid #0f172a"
-                        : "2px solid transparent",
-                      background: "transparent",
-                      fontWeight: active ? 700 : 500,
-                      fontSize: "0.85rem",
-                      color: active ? "#0f172a" : "#64748b",
-                      cursor: "pointer",
-                    }}
+                    className={"flex-1 px-2 py-[10px] border-0 border-b-2 bg-transparent text-[0.85rem] cursor-pointer " + (active ? "border-slate-900 font-bold text-slate-900" : "border-transparent font-medium text-slate-500")}
                   >
                     {tab.label}
                   </button>
@@ -373,67 +306,26 @@ const EmakiPortraitContent = ({
           aria-label={t("viewer.sectionList")}
           data-commentary-bar="true"
           onClick={() => setSectionIndexModal(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 1200,
-            background: "rgba(15, 23, 42, 0.55)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
+          className="fixed inset-0 z-[1200] bg-slate-900/55 flex items-end justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: "680px",
-              maxHeight: "80vh",
-              background: "#ffffff",
-              borderTopLeftRadius: "16px",
-              borderTopRightRadius: "16px",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-              boxShadow: "0 -8px 30px rgba(0, 0, 0, 0.22)",
-            }}
+            className="w-full max-w-[680px] max-h-[80vh] bg-white rounded-t-2xl flex flex-col overflow-hidden shadow-[0_-8px_30px_rgba(0,0,0,0.22)]"
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "12px",
-                padding: "14px 16px 12px",
-                borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
-                flexShrink: 0,
-              }}
-            >
-              <strong style={{ fontSize: "0.95rem", lineHeight: 1.35, color: "#0f172a" }}>
+            <div className="flex items-center justify-between gap-3 px-4 pt-[14px] pb-3 border-b border-black/[0.08] shrink-0">
+              <strong className="text-[0.95rem] leading-[1.35] text-slate-900">
                 {t("viewer.sectionList")}
               </strong>
               <button
                 type="button"
                 onClick={() => setSectionIndexModal(null)}
                 aria-label={t("ui.close", { defaultValue: "Close" })}
-                style={{
-                  border: "none",
-                  background: "#f1f5f9",
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: 2,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  color: "#334155",
-                  flexShrink: 0,
-                }}
+                className="border-0 bg-slate-100 w-8 h-8 rounded-[2px] inline-flex items-center justify-center cursor-pointer text-slate-700 shrink-0"
               >
                 <FontAwesomeIcon icon={faXmark} />
               </button>
             </div>
-            <div style={{ padding: "8px 10px 20px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
+            <div className="px-[10px] pt-2 pb-5 overflow-y-auto flex flex-col">
               <CommentarySectionIndex
                 variant="modal"
                 indexRows={sectionIndexModal.indexRows}
