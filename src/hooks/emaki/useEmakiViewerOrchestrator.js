@@ -338,6 +338,11 @@ export default function useEmakiViewerOrchestrator({
     zoomMaxScaleRef,
   } = useEmakiZoomOpenHandlers({ emakiId, stopPlayMode });
 
+  const exitLinkedFullscreenIfNeeded = useCallback(() => {
+    if (!toggleFullscreen) return;
+    handleFullScreen("landscape");
+  }, [toggleFullscreen, handleFullScreen]);
+
   const {
     isZoomed,
     scale: zoomScale,
@@ -362,6 +367,8 @@ export default function useEmakiViewerOrchestrator({
     requestZoomRef: enterZoomRef,
     orientation,
     isLtr,
+    linkedFullscreen: Boolean(toggleFullscreen),
+    onExplicitZoomDismiss: exitLinkedFullscreenIfNeeded,
     maxScale:
       typeof data?.maxScale === "number"
         ? data.maxScale
@@ -521,35 +528,26 @@ export default function useEmakiViewerOrchestrator({
     setnavIndex,
   });
 
-  // スマホ（横画面・縦画面の狭幅）: 全画面ボタン押下でも ZoomLayer（ショートUI）を開く。
-  // 全画面状態が false→true になった瞬間のみ連動し、ズーム解除時は全画面も解除する。
-  const prevToggleFullscreenRef = useRef(Boolean(toggleFullscreen));
-  useEffect(() => {
-    const wasFullscreen = prevToggleFullscreenRef.current;
-    prevToggleFullscreenRef.current = Boolean(toggleFullscreen);
-    const isPhoneNarrow =
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 767px)").matches;
-    const opensShortZoom =
-      isMobileLandscape || (orientation === "portrait" && isPhoneNarrow);
-    if (!opensShortZoom) return;
-    if (!wasFullscreen && toggleFullscreen && !isZoomed) {
-      toggleZoom();
-    }
-  }, [toggleFullscreen, isMobileLandscape, orientation, isZoomed, toggleZoom]);
+
 
   const handleResetZoom = useCallback(() => {
-    const isPhoneNarrow =
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 767px)").matches;
-    const openedShortZoom =
-      isMobileLandscape || (orientation === "portrait" && isPhoneNarrow);
-    const shouldExitFullscreen = openedShortZoom && Boolean(toggleFullscreen);
     resetZoom();
-    if (shouldExitFullscreen) {
-      handleFullScreen("landscape");
-    }
-  }, [isMobileLandscape, orientation, toggleFullscreen, resetZoom, handleFullScreen]);
+    exitLinkedFullscreenIfNeeded();
+  }, [resetZoom, exitLinkedFullscreenIfNeeded]);
+
+  const handleToggleZoom = useCallback(
+    (e) => {
+      const closing = Boolean(isZoomed);
+      if (closing) {
+        toggleZoom(e);
+        if (toggleFullscreen) handleFullScreen("landscape");
+      } else {
+        if (!toggleFullscreen) handleFullScreen("landscape");
+        toggleZoom(e);
+      }
+    },
+    [isZoomed, toggleZoom, toggleFullscreen, handleFullScreen]
+  );
 
   const hasCommentaryData = Boolean(scroll);
   const isByobu = isByobuScroll(data);
@@ -737,7 +735,7 @@ export default function useEmakiViewerOrchestrator({
       t,
       toggleFullscreen,
       isZoomed,
-      toggleZoom,
+      toggleZoom: handleToggleZoom,
       entryContainerRef,
       handleToId,
       data,

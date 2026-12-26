@@ -39,16 +39,22 @@ const ViewerActionRail = ({
   labels,
 }) => {
   const isHorizontal = variant === "horizontal";
+  const isHorizontalOverlay = variant === "horizontal-overlay";
+  const isHorizontalLike = isHorizontal || isHorizontalOverlay;
   const position = positionClassName ?? POSITION_CLASS[variant] ?? POSITION_CLASS.default;
-  const containerClass = isHorizontal
-    ? "flex flex-row items-center gap-0.5 pointer-events-auto"
+  const containerClass = isHorizontalLike
+    ? "flex flex-row items-center gap-5 pointer-events-auto"
     : `absolute z-[70] flex flex-col items-center gap-4 pointer-events-auto ${position}`;
-  const itemButtonClass = isHorizontal
-    ? "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent p-0 text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white disabled:cursor-default disabled:opacity-50"
-    : "flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:cursor-default disabled:opacity-50";
-  const iconClass = isHorizontal
-    ? "text-[0.95rem]"
-    : "text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]";
+  const itemButtonClass = isHorizontalOverlay
+    ? "flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white transition-transform duration-150 active:scale-95 disabled:cursor-default disabled:opacity-50"
+    : isHorizontal
+      ? "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent p-0 text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white disabled:cursor-default disabled:opacity-50"
+      : "flex cursor-pointer flex-col items-center gap-1 border-none bg-transparent p-0 text-white disabled:cursor-default disabled:opacity-50";
+  const iconClass = isHorizontalOverlay
+    ? "text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+    : isHorizontal
+      ? "text-[0.95rem]"
+      : "text-[1.3rem] drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]";
   const labelClass = isHorizontal
     ? "sr-only"
     : "text-[10px] font-medium leading-none text-white drop-shadow";
@@ -63,8 +69,10 @@ const ViewerActionRail = ({
       {typeof sceneLikeIndex === "number" ? (
         <div
           className={
-            isHorizontal
-              ? "flex flex-col items-center justify-center"
+            isHorizontalLike
+              ? isHorizontalOverlay
+                ? "flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]"
+                : "flex flex-col items-center justify-center"
               : "flex flex-col items-center gap-1 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-[1.15rem]"
           }
         >
@@ -73,7 +81,7 @@ const ViewerActionRail = ({
             title={title}
             chapter={likeChapter}
             index={sceneLikeIndex}
-            variant={isHorizontal ? "bar" : "overlay"}
+            variant={isHorizontalOverlay ? "overlay" : isHorizontal ? "bar" : "overlay"}
           />
           <span className={labelClass}>{labels?.like || "Like"}</span>
         </div>

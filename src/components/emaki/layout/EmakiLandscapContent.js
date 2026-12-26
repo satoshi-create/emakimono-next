@@ -57,6 +57,7 @@ const EmakiLandscapContent = ({
   navIndex,
   articleRef,
   viewerFullscreen = false,
+  onZoomChange = null,
 }) => {
   const { rankingData } = useContext(AppContext);
   const { totalCount } = useSceneLikeCounts();
@@ -197,7 +198,7 @@ const EmakiLandscapContent = ({
         >
           {/* ビューア領域（行1 / 列1）。シアター時は全幅へ拡張 */}
           <div
-            className={viewerFullscreen ? null : styles.viewerCell}
+            className={viewerFullscreen ? "w-full h-full" : styles.viewerCell}
           >
             <EmakiConteiner
               key={data.id}
@@ -229,6 +230,7 @@ const EmakiLandscapContent = ({
               showKusouzuHubLink={isKusouzu}
               showChojuGigaHubLink={isChojuGiga}
               showHyakkiHubLink={isHyakki}
+              onZoomChange={onZoomChange}
             />
           </div>
 

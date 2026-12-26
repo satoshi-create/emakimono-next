@@ -50,6 +50,10 @@ export default function useEmakiZoomPan({
   orientation = "",
   /** 絵巻の読み方向。LTR は自動パンで panX を減少、RTL は増加させる */
   isLtr = false,
+  /** 全画面連動時は等倍までピンチ/ホイール縮小してもズーム状態を維持する */
+  linkedFullscreen = false,
+  /** × / Escape 等の明示的ズーム解除時に全画面連動解除へ通知 */
+  onExplicitZoomDismiss,
 } = {}) {
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
@@ -82,9 +86,12 @@ export default function useEmakiZoomPan({
       mqTablet.removeEventListener?.("change", sync);
     };
   }, []);
+  const isDesktopLandscape =
+    orientation === "landscape" && !isNarrowViewport && !isTabletViewport;
   const manualExitOnly =
+    Boolean(linkedFullscreen) ||
     (orientation === "portrait" && (isNarrowViewport || isTabletViewport)) ||
-    (orientation === "landscape" && isNarrowViewport);
+    orientation === "landscape";
   const manualExitOnlyRef = useRef(manualExitOnly);
   manualExitOnlyRef.current = manualExitOnly;
 
@@ -160,9 +167,8 @@ export default function useEmakiZoomPan({
 
   // スマホ縦・TB縦: fit の約 50% まで縮小可（自動解除なし）。それ以外: 等倍が下限。
   const getMinScale = useCallback(() => {
-    if (manualExitOnly) return Math.max(0.1, getFitScale() * 0.5);
-    return FALLBACK_MIN_SCALE;
-  }, [getFitScale, manualExitOnly]);
+    return Math.max(0.1, getFitScale() * 0.5);
+  }, [getFitScale]);
 
   // scale 倍時の可動域（transform-origin: center center 前提）。
   // 未マウント / 未実測（幅 0）は「可動域 0」ではなく null（未知）を返し、
@@ -256,21 +262,31 @@ export default function useEmakiZoomPan({
   );
 
   const applyScale = useCallback(
-    (nextScale) => commitScale(nextScale, panRef.current.x, panRef.current.y),
-    [commitScale]
+    (nextScale) => {
+      const prevX = panRef.current.x;
+      const result = commitScale(nextScale, panRef.current.x, panRef.current.y);
+      const nextX = panRef.current.x;
+      if (Math.abs(nextX - prevX) > 30) {
+      }
+      return result;
+    },
+    [commitScale, getPanBounds]
   );
 
   // スライス窓の入替後（DOM 幅更新後）に、可動域へクランプしつつ pan を直接確定する。
   // useEmakiZoomBridge が窓スライド時の相殺補正をこの関数で適用する。
   const applyPan = useCallback(
     (nextX, nextY) => {
+      const prevX = panRef.current.x;
       const [x, y] = clampPan(nextX, nextY, scaleRef.current);
+      if (Math.abs(x - prevX) > 30) {
+      }
       panRef.current = { x, y };
       setPanX(x);
       setPanY(y);
       return [x, y];
     },
-    [clampPan]
+    [clampPan, getPanBounds]
   );
 
   // カーソル位置（clientX / clientY）を固定したまま拡大縮小する。
@@ -281,34 +297,36 @@ export default function useEmakiZoomPan({
       const targetScale = clamp(raw, getMinScale(), maxScale);
       // 基準点は entry-container（containerRef）を正本とする。
       const stage = resolveStageEl();
-      if (!stage || !isFiniteNumber(focusX) || !isFiniteNumber(focusY)) {
+      if (!stage) {
         return commitScale(targetScale, panRef.current.x, panRef.current.y);
       }
       const rect = stage.getBoundingClientRect();
-      const stripRect = stripRef.current?.getBoundingClientRect();
-      const originX = stripRect
-        ? stripRect.left + stripRect.width / 2 - panRef.current.x
-        : rect.left + rect.width / 2;
-      const originY = stripRect
-        ? stripRect.top + stripRect.height / 2 - panRef.current.y
-        : rect.top + rect.height / 2;
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const fx = isFiniteNumber(focusX) ? focusX : originX;
+      const fy = isFiniteNumber(focusY) ? focusY : originY;
       const prevScale =
         isFiniteNumber(scaleRef.current) && scaleRef.current > 0
           ? scaleRef.current
           : 1;
+      const prevX = panRef.current.x;
       const { panX: nextX, panY: nextY } = computePanForScaleAtClientPoint({
         prevPanX: panRef.current.x,
         prevPanY: panRef.current.y,
         prevScale,
         nextScale: targetScale,
-        focusClientX: focusX,
-        focusClientY: focusY,
+        focusClientX: fx,
+        focusClientY: fy,
         originClientX: originX,
         originClientY: originY,
       });
-      return commitScale(targetScale, nextX, nextY);
+      const result = commitScale(targetScale, nextX, nextY);
+      const committedX = panRef.current.x;
+      if (Math.abs(committedX - prevX) > 30) {
+      }
+      return result;
     },
-    [commitScale, resolveStageEl, getMinScale, maxScale]
+    [commitScale, resolveStageEl, getMinScale, maxScale, getPanBounds]
   );
 
   const resetZoom = useCallback(() => {
@@ -346,6 +364,7 @@ export default function useEmakiZoomPan({
   // useLayoutEffect でカーソル基準の倍率・パンへ（ペイント前に）補正する。
   const openZoom = useCallback(
     (focusX, focusY, initialPanX, initialScale, initialPanY, alignMode) => {
+      if (isZoomedRef.current) return;
       // 先に pan/scale を確定してから isZoomed を立てる。
       // （レイヤーは isZoomed=true で初描画されるため、未初期化値の描画＝ちらつきを防ぐ）
       // initialScale: ボタン/ダブルクリックは既定倍率、ピンチ/ホイールは等倍から開始する
@@ -401,13 +420,7 @@ export default function useEmakiZoomPan({
       cursorRef.current.x,
       cursorRef.current.y
     );
-    if (
-      !manualExitOnlyRef.current &&
-      applied <= getMinScale() + MIN_SCALE_EPSILON
-    ) {
-      resetZoom();
-      return FALLBACK_MIN_SCALE;
-    }
+
     return applied;
   }, [applyScaleAtPoint, endProgrammaticTransition, getMinScale, resetZoom]);
 
@@ -431,9 +444,15 @@ export default function useEmakiZoomPan({
   // 初期 focusScale へ巻き戻り、見た目上ズーム UI が消えたように見えるため。
   useLayoutEffect(() => {
     if (!isZoomed) return undefined;
-    const { x, y, scale: focusScale, alignMode, centerAtFocus } =
+    const { x, y, scale: focusScale, centerAtFocus } =
       focusPointRef.current;
-    if (alignMode === "client" && centerAtFocus) {
+    const focusAtCursor =
+      centerAtFocus &&
+      Number.isFinite(x) &&
+      Number.isFinite(y);
+    endProgrammaticTransition();
+    const layoutBranch = focusAtCursor ? "applyScaleAtPoint" : "applyScale";
+    if (focusAtCursor) {
       applyScaleAtPoint(focusScale, x, y);
     } else {
       applyScale(focusScale);
@@ -441,7 +460,14 @@ export default function useEmakiZoomPan({
     // レイアウト確定直後の実測で可動域が変わっていた場合に 1 回だけ再クランプする
     const rafId = requestAnimationFrame(() => {
       if (!isZoomedRef.current) return;
-      applyScale(scaleRef.current);
+      endProgrammaticTransition();
+      if (focusAtCursor) {
+        applyScaleAtPoint(scaleRef.current, x, y);
+      } else {
+        applyScale(scaleRef.current);
+      }
+      const strip = stripRef.current;
+      const stage = resolveStageEl();
     });
     return () => cancelAnimationFrame(rafId);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- focusRevision / isZoomed のみで再実行
@@ -453,7 +479,7 @@ export default function useEmakiZoomPan({
     if (!isZoomed) return undefined;
     const onResize = () => {
       requestAnimationFrame(() => {
-        if (isZoomedRef.current) applyScale(scaleRef.current);
+        if (isZoomedRef.current) applyScaleAtPoint(scaleRef.current, cursorRef.current.x, cursorRef.current.y);
       });
     };
     window.addEventListener("resize", onResize);
@@ -477,10 +503,11 @@ export default function useEmakiZoomPan({
       if (event.key !== "Escape") return;
       event.stopPropagation();
       resetZoom();
+      if (typeof onExplicitZoomDismiss === "function") onExplicitZoomDismiss();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isZoomed, resetZoom]);
+  }, [isZoomed, resetZoom, onExplicitZoomDismiss]);
 
   // ホイール（Ctrl/⌘+ホイール / ズーム中のホイール）は useZoomWheelZoom へ分離。
   useZoomWheelZoom({

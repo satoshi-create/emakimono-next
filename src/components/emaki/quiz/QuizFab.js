@@ -121,6 +121,9 @@ const QuizFab = ({
   if (isPortrait && (isZoomed || toggleFullscreen)) {
     return null;
   }
+  if (isZoomed && variant === "float") {
+    return null;
+  }
 
   const label =
     mode === "resume" ? t("quiz.resumeLabel") : t("quiz.fabLabel");

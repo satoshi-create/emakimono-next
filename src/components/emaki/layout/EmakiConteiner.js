@@ -122,6 +122,9 @@ const EmakiContainer = ({
         data-orientation={layoutState.orientation || undefined}
         data-viewer-mode={layoutState.viewerLayout.viewerMode}
         data-layout-placement={layoutState.viewerLayout.layoutPlacement}
+        data-viewer-immersed={
+          layoutState.viewerLayout.isFullscreen ? "true" : undefined
+        }
         className={`js-scrollable entry-container ${
           layoutState.hasCommentaryData ? commentaryStyles.hasCommentaryBar : ""
         }`}

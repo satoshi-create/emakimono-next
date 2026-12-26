@@ -108,7 +108,7 @@ const ZoomLayer = ({
   // /fr・/es 等の ja 以外のロケールは英語辞書（en.json）へフォールバックする。
   const zoomMessages =
     (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
-  const { isShortUI } = useViewerChromeVariant({
+  const { isShortUI, isDesktopLandscapeZoom } = useViewerChromeVariant({
     orientation,
     isMobileLandscape,
     isZoomed,
@@ -373,7 +373,7 @@ const ZoomLayer = ({
     <div
       ref={zoomRef}
       data-zoom-layer="true"
-      className="absolute inset-0 z-40 flex items-center justify-center overflow-hidden overscroll-contain bg-[#f5f0e6] cursor-grab select-none touch-none active:cursor-grabbing [animation:zoomLayerFadeIn_180ms_ease-out] motion-reduce:animate-none"
+      className="absolute inset-0 z-40 flex items-center justify-center overflow-hidden overscroll-contain bg-[#f5f0e6] cursor-grab select-none touch-none active:cursor-grabbing motion-reduce:animate-none"
       role="dialog"
       aria-modal="true"
       aria-label={zoomMessages.dialogLabel || "Zoom view"}
@@ -431,7 +431,7 @@ const ZoomLayer = ({
                   src={s.src}
                   alt=""
                   draggable={false}
-                  loading={s.key === centerKey ? "eager" : "lazy"}
+                  loading="eager"
                   fetchpriority={s.key === centerKey ? "high" : "low"}
                   onError={() => {
                     if (process.env.NODE_ENV !== "production") {
@@ -496,6 +496,7 @@ const ZoomLayer = ({
         t={t}
         zoomMessages={zoomMessages}
         isShortUI={isShortUI}
+        isDesktopLandscapeZoom={isDesktopLandscapeZoom}
         isCleanMode={isCleanMode}
         setIsCleanMode={setIsCleanMode}
         isZoomPlaying={isZoomPlaying}

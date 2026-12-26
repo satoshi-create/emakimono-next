@@ -48,11 +48,7 @@ export default function useEmakiZoomBridge({
   );
 
   const getStageEl = useCallback(() => {
-    const stage = stageRef?.current;
-    if (stage) return stage;
-    const article = articleRef?.current;
-    if (article) return article;
-    return entryContainerRef.current || null;
+    return entryContainerRef.current || stageRef?.current || articleRef?.current || null;
   }, [articleRef, entryContainerRef, stageRef]);
 
   const programmaticJumpUntilRef = useRef(0);

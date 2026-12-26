@@ -14,6 +14,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: true,
       isImmersed: false,
       isShortUI: true,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "inline-portrait",
     });
   });
@@ -30,6 +31,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: true,
       isImmersed: true,
       isShortUI: true,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "short",
     });
   });
@@ -46,6 +48,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: true,
       isImmersed: true,
       isShortUI: true,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "short",
     });
   });
@@ -62,6 +65,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: false,
       isImmersed: false,
       isShortUI: false,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "desktop",
     });
   });
@@ -78,6 +82,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: false,
       isImmersed: true,
       isShortUI: true,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "short",
     });
   });
@@ -94,6 +99,7 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: false,
       isImmersed: true,
       isShortUI: true,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "short",
     });
   });
@@ -110,11 +116,12 @@ describe("resolveViewerChromeVariant", () => {
       isPortraitLike: false,
       isImmersed: false,
       isShortUI: false,
+      isDesktopLandscapeZoom: false,
       chromeVariant: "desktop",
     });
   });
 
-  it("8. デスクトップ横・ズーム → desktop（没入のみ）", () => {
+  it("8. デスクトップ横・ズーム → short（スマホ縦ショート UI と統一）", () => {
     expect(
       resolveViewerChromeVariant({
         orientation: "landscape",
@@ -125,8 +132,9 @@ describe("resolveViewerChromeVariant", () => {
     ).toEqual({
       isPortraitLike: false,
       isImmersed: true,
-      isShortUI: false,
-      chromeVariant: "desktop",
+      isShortUI: true,
+      isDesktopLandscapeZoom: true,
+      chromeVariant: "short",
     });
   });
 });

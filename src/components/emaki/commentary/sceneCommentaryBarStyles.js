@@ -72,7 +72,7 @@ const scb = {
 
   reopenBtnLabel: "scb-reopen-btn-label min-w-0 overflow-hidden text-ellipsis whitespace-nowrap",
 
-  wrap: "scb-wrap relative z-[60] w-full overscroll-contain touch-pan-y",
+  wrap: "scb-wrap relative data-[fullscreen=true]:absolute data-[fullscreen=true]:bottom-0 data-[fullscreen=true]:inset-x-0 z-[60] w-full overscroll-contain touch-pan-y",
 
   dragging: "scb-wrap-dragging",
 

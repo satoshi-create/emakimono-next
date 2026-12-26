@@ -629,7 +629,7 @@ button {
    animation-fill-mode: both / will-change / 3D 昇格は付与しない。 */
 @keyframes zoomLayerFadeIn {
   from {
-    opacity: 0;
+    opacity: 1;
   }
 
   to {
@@ -1984,9 +1984,17 @@ html.fullscreen-enabled .ec-land {
   border-bottom-left-radius: 100px;
 }
 @media (orientation: landscape), (min-width: 1024px) {
-  html:not(.fullscreen-enabled) .entry-container[data-commentary-float] .ec-container {
+  html:not(.fullscreen-enabled)
+    .entry-container[data-commentary-float]:not([data-viewer-immersed="true"])
+    .ec-container {
     --vh-float: var(--vh-75);
     height: var(--vh-75);
+  }
+  html:not(.fullscreen-enabled)
+    .entry-container[data-viewer-immersed="true"]
+    .ec-container {
+    --vh-float: var(--vh-100);
+    height: var(--vh-100);
   }
 }
 .ec-prt .entry-container {

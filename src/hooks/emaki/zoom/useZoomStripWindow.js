@@ -101,6 +101,11 @@ export default function useZoomStripWindow({
     if (programmaticJumpUntilRef.current && Date.now() < programmaticJumpUntilRef.current) {
       return;
     }
+    if (!zoomAlignSettledRef.current) return;
+    if (pendingZoomAlignRef.current) return;
+    if (zoomAlignModeRef.current !== "none") return;
+    // scale 変化直後（ホイールズーム中）の境界誤発火を防ぐ
+    if (panSlideRef.current) return;
     programmaticJumpUntilRef.current = 0;
     const direction = Math.sign((panX || 0) - (prev.x || 0));
     if (!direction) return;

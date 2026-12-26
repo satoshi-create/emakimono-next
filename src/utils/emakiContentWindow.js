@@ -368,8 +368,8 @@ export function computeZoomStripRange(
   const c = clampSceneLayoutIndex(centerIndex, count);
   const rowH = rowHeightPx > 0 ? rowHeightPx : 0;
   const stageW = stageWidthPx > 0 ? stageWidthPx : 0;
-  // ストリップ高さはステージ高さに一致するため fit 倍率は 1（横幅条件のみ効く）
-  const requiredW = stageW;
+  // 0.5倍（100%以下）まで縮小しても左右の段が見えてパンできるよう、ステージ幅の2倍以上を確保する
+  const requiredW = stageW * 2;
   const canCover = rowH > 0 && stageW > 0;
   const widthOf = (i) => sceneWidthPx(items[i], rowH);
   // 屏風は minSlices を 5 に引き上げる。不正値は既定枚数へフォールバック
@@ -391,7 +391,6 @@ export function computeZoomStripRange(
       to = Math.max(to, forward);
       width += widthOf(forward);
     }
-    if (canCover && covered()) break;
     if (backward >= 0) {
       from = Math.min(from, backward);
       width += widthOf(backward);

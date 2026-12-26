@@ -1,8 +1,8 @@
 /**
  * ZoomPlayerControls.jsx — ズームレイヤーのプレイヤー操作 UI。
  *
- * 縦画面上部プレイヤーバー、縦画面ショート UI（トースト・右端アクション・下端タイトル）、
- * 下部ズーム・再生操作バー、画面最下部の進捗バーを描画する。
+ * 上部プレイヤーバー（縦/デスクトップ共通）、ショート UI（トースト・右端アクション）、
+ * 下端グラデーション（タイトル・解説・デスクトップはズーム＋横アクション）、進捗バーを描画する。
  * ZoomLayer からクラス名・インラインスタイル・props を変更せずに切り出した純粋な表示コンポーネント。
  */
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -32,6 +32,7 @@ const ZoomPlayerControls = ({
   t,
   zoomMessages,
   isShortUI,
+  isDesktopLandscapeZoom = false,
   isCleanMode,
   setIsCleanMode,
   isZoomPlaying,
@@ -72,7 +73,8 @@ const ZoomPlayerControls = ({
   pendingAskAiPrompt,
   copyPendingPrompt,
 }) => {
-  const showShortVerticalRail = isShortUI && !isCleanMode;
+  const showShortVerticalRail =
+    isShortUI && !isDesktopLandscapeZoom && !isCleanMode;
   const hasBottomInlineActions = Boolean(
     onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)
   );
@@ -81,6 +83,16 @@ const ZoomPlayerControls = ({
       ? "max-w-[calc(100%-4.5rem)]"
       : "max-w-[calc(100%-3rem)]"
     : "max-w-full";
+  const showBottomChrome =
+    !isCleanMode &&
+    (isShortUI
+      ? workTitle ||
+        sceneHeading ||
+        onOpenCommentary ||
+        (showSectionIndex && onOpenSectionIndexModal)
+      : true);
+  const zoomOverlayBtnClass =
+    "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-none bg-white/15 text-[1.1rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 hover:bg-white/25 active:scale-95";
 
   // ---------------------------------------------------------------------------
   // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
@@ -167,78 +179,51 @@ const ZoomPlayerControls = ({
 
   return (
     <>
-      {/* 縦画面ズーム: 上部プレイヤーバー（閉じる・自動再生・クリーン表示） */}
-      {isShortUI && (
-        <div
-          className="absolute top-3 left-3 z-[70] flex items-center gap-2 pointer-events-auto"
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
+      {/* ズーム: 上部プレイヤーバー（閉じる・自動再生・クリーン表示）— 縦/デスクトップ共通 */}
+      <div
+        className="pointer-events-auto absolute left-3 top-3 z-[70] flex items-center gap-2"
+        onMouseDown={(e) => e.stopPropagation()}
+        onTouchStart={(e) => e.stopPropagation()}
+        onPointerDown={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+          onClick={resetZoom}
+          aria-label="Reset zoom"
+          title={t("viewer.zoomResetTitle")}
         >
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
-            onClick={resetZoom}
-            aria-label="Reset zoom"
-            title={t("viewer.zoomResetTitle")}
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.9rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
-            onClick={onToggleZoomPlay}
-            aria-label={
-              isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
-            }
-            title={
-              isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
-            }
-            aria-pressed={Boolean(isZoomPlaying)}
-          >
-            <FontAwesomeIcon icon={isZoomPlaying ? faPause : faPlay} />
-          </button>
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs cursor-pointer transition-transform duration-150 active:scale-95"
-            onClick={() => setIsCleanMode((v) => !v)}
-            aria-label={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            title={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            aria-pressed={isCleanMode}
-          >
-            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
-          </button>
-        </div>
-      )}
-
-      {/* 横画面・デスクトップ: 左上クリーン表示トグル（縦画面と同デザイン） */}
-      {!isShortUI && (
-        <div
-          className="pointer-events-auto absolute left-3 top-3 z-[70] flex items-center"
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
+        <button
+          type="button"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-[0.9rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+          onClick={onToggleZoomPlay}
+          aria-label={
+            isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
+          }
+          title={
+            isZoomPlaying ? zoomMessages.pauseAutoPlay : zoomMessages.autoPlay
+          }
+          aria-pressed={Boolean(isZoomPlaying)}
         >
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-            onClick={() => setIsCleanMode((v) => !v)}
-            aria-label={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            title={
-              isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
-            }
-            aria-pressed={isCleanMode}
-          >
-            <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
-          </button>
-        </div>
-      )}
+          <FontAwesomeIcon icon={isZoomPlaying ? faPause : faPlay} />
+        </button>
+        <button
+          type="button"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-[0.95rem] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+          onClick={() => setIsCleanMode((v) => !v)}
+          aria-label={
+            isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+          }
+          title={
+            isCleanMode ? zoomMessages.cleanModeExit : zoomMessages.cleanMode
+          }
+          aria-pressed={isCleanMode}
+        >
+          <FontAwesomeIcon icon={isCleanMode ? faEyeSlash : faEye} />
+        </button>
+      </div>
 
       {/* 縦画面ズーム: 上部中央のコンパクトなピルトースト（生成中 → 準備完了） */}
       {shortState !== "idle" && (
@@ -368,128 +353,94 @@ const ZoomPlayerControls = ({
       )}
 
       {/* 縦画面ズーム（スマホ縦・横）: 従来通り右端の縦積みアクション */}
-      {!isCleanMode && isShortUI && (
+      {showShortVerticalRail && (
         <ViewerActionRail variant="short" {...actionRailProps} />
       )}
 
-      {!isShortUI && !isCleanMode && (
-        <div
-          className="absolute bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-[var(--radius-control,6px)] bg-[var(--clr-surface)] p-1 [font-family:var(--font-ui)] shadow-[0_1px_4px_rgb(0_0_0_/_12%)] pointer-events-auto"
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
-        >
-          {showHint && (
-            <div className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-[2] -translate-x-1/2 whitespace-nowrap bg-[rgba(30,30,30,0.88)] px-3 py-1.5 text-[0.78rem] text-white shadow-[0_2px_10px_rgba(0,0,0,0.25)] [animation:zoomHintFadeInOut_3.2s_ease_forwards]">
-              {t("viewer.zoomWheelHint")}
-            </div>
-          )}
-          {/* ズームアウトボタン */}
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
-            onClick={zoomOut}
-            aria-label="Zoom out"
-            title={t("viewer.zoomOutTitle")}
+      {/* 下端グラデーション: タイトル行＋（デスクトップ横はズーム／アクション同列）＋段見出し */}
+      {showBottomChrome && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-11 pt-12 [@media(max-height:450px)]:pb-9 [@media(max-height:450px)]:pt-8">
+          <div
+            className={
+              isDesktopLandscapeZoom
+                ? "flex flex-wrap items-start justify-between gap-x-3 gap-y-2"
+                : "flex items-start justify-between gap-3"
+            }
           >
-            −
-          </button>
-          {/* 現在の倍率表示（%） */}
-          <span
-            className="min-w-[2.5rem] text-center text-[0.75rem] text-[var(--clr-text-muted)]"
-            title={t("viewer.zoomWheelHint")}
-            style={{ cursor: "help" }}
-          >
-            {Math.round(safeScale * 100)}%
-          </span>
-          {/* ズームインボタン */}
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
-            onClick={zoomIn}
-            aria-label="Zoom in"
-            title={t("viewer.zoomInTitle")}
-          >
-            ＋
-          </button>
-          {/* デスクトップズーム: アクション（いいね / 切り出し / ショート / 共有 / AIに聞く）を横並びで統合 */}
-          {!isCleanMode && (
-            <>
-              <span
-                aria-hidden="true"
-                className="mx-0.5 h-5 w-px shrink-0 bg-[rgba(0,0,0,0.12)]"
-              />
-              <ViewerActionRail variant="horizontal" {...actionRailProps} />
-            </>
-          )}
-          <span
-            aria-hidden="true"
-            className="mx-0.5 h-5 w-px shrink-0 bg-black/10"
-          />
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-control,6px)] border-none bg-transparent text-[1.1rem] leading-none text-[var(--clr-text)] hover:bg-[var(--clr-accent)] hover:text-white"
-            onClick={resetZoom}
-            aria-label="Reset zoom"
-            title={t("viewer.zoomResetTitle")}
-          >
-            ×
-          </button>
-        </div>
-      )}
-
-      {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
-      {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12 [@media(max-height:450px)]:pb-3 [@media(max-height:450px)]:pt-8">
-          <div className={`${bottomTitleMaxClass} text-white drop-shadow-sm`}>
-            <div className="flex items-start gap-2">
-              {workTitle ? (
-                <p className="m-0 min-w-0 flex-1 break-words text-sm font-bold leading-tight line-clamp-2">
-                  {workTitle}
+            <div
+              className={`min-w-0 text-white drop-shadow-sm ${
+                isDesktopLandscapeZoom ? "flex-1" : `flex-1 ${bottomTitleMaxClass}`
+              }`}
+            >
+              <div className="flex items-start gap-2">
+                {workTitle ? (
+                  <p className="m-0 min-w-0 break-words text-sm font-bold leading-tight line-clamp-2">
+                    {workTitle}
+                  </p>
+                ) : null}
+                {onOpenCommentary ? (
+                  <button
+                    type="button"
+                    className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                    onClick={() => {
+                      trackShortAction("commentary");
+                      onOpenCommentary();
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label={zoomMessages.commentaryShort || "Commentary"}
+                    title={zoomMessages.commentaryShort || "Commentary"}
+                  >
+                    <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
+                    <span>{zoomMessages.commentaryShort || "Commentary"}</span>
+                  </button>
+                ) : null}
+                {showSectionIndex && onOpenSectionIndexModal ? (
+                  <button
+                    type="button"
+                    className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                    onClick={() => {
+                      trackShortAction("section_index");
+                      onOpenSectionIndexModal();
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label={zoomMessages.sectionIndexShort || "Index"}
+                    title={zoomMessages.sectionIndexShort || "Index"}
+                  >
+                    <FontAwesomeIcon icon={faList} className="text-[11px]" />
+                  </button>
+                ) : null}
+              </div>
+              {!isDesktopLandscapeZoom &&
+              sceneHeading &&
+              !isCommentaryExpanded ? (
+                <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 [@media(max-height:450px)]:mt-1">
+                  {sceneHeading}
                 </p>
               ) : null}
-              {onOpenCommentary ? (
-                <button
-                  type="button"
-                  className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={() => {
-                    trackShortAction("commentary");
-                    onOpenCommentary();
-                  }}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label={zoomMessages.commentaryShort || "Commentary"}
-                  title={zoomMessages.commentaryShort || "Commentary"}
-                >
-                  <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
-                  <span>{zoomMessages.commentaryShort || "Commentary"}</span>
-                </button>
-              ) : null}
-              {showSectionIndex && onOpenSectionIndexModal ? (
-                <button
-                  type="button"
-                  className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={() => {
-                    trackShortAction("section_index");
-                    onOpenSectionIndexModal();
-                  }}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label={zoomMessages.sectionIndexShort || "Index"}
-                  title={zoomMessages.sectionIndexShort || "Index"}
-                >
-                  <FontAwesomeIcon icon={faList} className="text-[11px]" />
-                </button>
-              ) : null}
             </div>
-            {sceneHeading && !isCommentaryExpanded ? (
-              <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 [@media(max-height:450px)]:mt-1">
-                {sceneHeading}
-              </p>
+            {isDesktopLandscapeZoom ? (
+              <div
+                className="pointer-events-auto absolute bottom-3 left-1/2 z-[60] flex max-w-full shrink-0 -translate-x-1/2 items-center"
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+                onPointerDown={(e) => e.stopPropagation()}
+              >
+                <ViewerActionRail
+                  variant="horizontal-overlay"
+                  {...actionRailProps}
+                />
+              </div>
             ) : null}
           </div>
+          {isDesktopLandscapeZoom && sceneHeading && !isCommentaryExpanded ? (
+            <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 drop-shadow-sm [@media(max-height:450px)]:mt-1">
+              {sceneHeading}
+            </p>
+          ) : null}
         </div>
       )}
 

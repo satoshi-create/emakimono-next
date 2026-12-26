@@ -91,19 +91,14 @@ export default function useZoomWheelZoom({
       }, 160);
       const next = scaleRef.current - delta * WHEEL_ZOOM_RATE;
       focusPointRef.current = {
+        ...focusPointRef.current,
         x: event.clientX,
         y: event.clientY,
         scale: next,
       };
       const applied = applyScaleAtPoint(next, event.clientX, event.clientY);
       // 縮小で下限付近に達したら通常スクロールへ復帰（スマホ縦は手動のみ）
-      if (
-        !manualExitOnlyRef.current &&
-        delta > 0 &&
-        applied <= getMinScale() + MIN_SCALE_EPSILON
-      ) {
-        resetZoom();
-      }
+
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });

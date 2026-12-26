@@ -30,6 +30,7 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const Emaki = ({ data, locale, locales, slug }) => {
   const [isPortraitZoomed, setIsPortraitZoomed] = useState(false);
+  const [isLandscapeZoomed, setIsLandscapeZoomed] = useState(false);
   const { t } = useLocaleMeta();
   const { t: tc } = useTranslation("common");
   const router = useRouter();
@@ -220,10 +221,11 @@ const Emaki = ({ data, locale, locales, slug }) => {
 
   const matchMediaContainer = (full, ori) => {
     if (ori === "landscape") {
+      const effectiveFull = full || isLandscapeZoomed;
       return (
         <>
-          {!full && <EmakiHeader />}
-          {!full && <EmakiBreadcrumbs {...breadcrumbProps} />}
+          {!effectiveFull && <EmakiHeader />}
+          {!effectiveFull && <EmakiBreadcrumbs {...breadcrumbProps} />}
           <EmakiLandscapContent
             data={emaki}
             emaki={emaki}
@@ -231,7 +233,8 @@ const Emaki = ({ data, locale, locales, slug }) => {
             scroll={true}
             selectedRef={selectedRef}
             navIndex={navIndex}
-            viewerFullscreen={full}
+            viewerFullscreen={effectiveFull}
+            onZoomChange={setIsLandscapeZoomed}
             showHyakkiHubLink={isHyakki}
             showRakuchuRakugaiHubLink={isRakuchuRakugai}
           />
