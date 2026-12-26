@@ -665,7 +665,7 @@ button {
 }
 
 /* === Scene commentary bar (migrated from SceneCommentaryBar.module.css) === */
-@layer components {
+/* 旧 @layer components（Tailwind @layer utilities より優先させるためレイヤー外に展開） */
   .scb-title-actions > span:not(.scb-section-page-indicator) {
     align-self: center;
     box-sizing: border-box;
@@ -910,7 +910,7 @@ button {
       font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.05rem);
     }
   }
-}
+
 
 /* 縦画面インライン解説バー（旧 PortraitCommentaryBar.module.css の子孫・属性連動） */
 .pcb-title-actions button {
