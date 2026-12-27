@@ -2003,11 +2003,34 @@ html.fullscreen-enabled .ec-land {
   display: flex;
   flex-direction: column;
 }
-.ec-prt .entry-container > div:last-child {
+.ec-prt .entry-container > .emaki-portrait-split {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
+}
+.ec-prt .entry-container > div:last-child:not(.emaki-portrait-split) {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ec-prt .entry-container[data-split-dragging="true"],
+.ec-prt .entry-container[data-split-dragging="true"] .emaki-portrait-split {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.emaki-portrait-split-commentary .pcb-inline-bar > header,
+.emaki-portrait-split-commentary .pcb-inline-bar .pcb-header {
+  flex: 0 0 auto;
+  flex-basis: auto;
+  height: auto;
+  max-height: none;
+}
+.emaki-portrait-split-commentary .pcb-body-row {
+  flex: 1 1 0;
+  min-height: 0;
 }
 
 

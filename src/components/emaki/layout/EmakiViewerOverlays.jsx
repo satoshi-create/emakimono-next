@@ -78,6 +78,7 @@ export function EmakiViewerOverlays({
   liveSceneIndex,
   scrollFeedbackSubmitted,
   isLtr = false,
+  orientation,
 }) {
   return (
     <>
@@ -98,7 +99,7 @@ export function EmakiViewerOverlays({
           titleen={data?.titleen}
         />
       )}
-      {canShowQuizChrome && (
+      {orientation !== "portrait" && canShowQuizChrome && (
         <QuizFab
           onOpen={openQuizUi}
           isUIVisible={isUIVisible}

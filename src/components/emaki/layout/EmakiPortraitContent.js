@@ -175,7 +175,7 @@ const EmakiPortraitContent = ({
         selectedRef={selectedRef}
         navIndex={navIndex}
         articleRef={articleRef}
-        height={viewerFullscreen ? "var(--vh-100)" : "var(--vh-45)"}
+        height={viewerFullscreen ? "var(--vh-100)" : "100%"}
         editionLinks={[
           ...editionLinks,
           ...(isKusouzu ? LinksToKusouzu : []),

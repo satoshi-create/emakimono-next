@@ -5,6 +5,8 @@ export const styles = {
   prt: "ec-prt relative z-[26] flex-1 min-h-0 flex flex-col shadow-none bg-[#f5f0e6] min-w-0",
   container:
     "ec-container flex h-[var(--screen-height,75vh)] overflow-y-hidden overflow-x-[var(--overflow-x,auto)] [overflow-anchor:none] touch-pan-x touch-pan-y",
+  containerPortraitSplit:
+    "ec-container-split relative min-h-0 h-full flex-1 overflow-y-hidden overflow-x-[var(--overflow-x,auto)] [overflow-anchor:none] touch-pan-x touch-pan-y",
   EmakiConteiner_container__A_oLx:
     "!flex h-[var(--screen-height,75vh)] overflow-y-hidden overflow-x-[var(--overflow-x,auto)] relative shadow-[var(--shadow-1)]",
   emakiplayer:

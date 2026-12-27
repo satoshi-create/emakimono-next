@@ -475,10 +475,11 @@ export function computeZoomPanSliceShift({
 /**
  * section に常置する幅スタイル（殻／中身差し替えで flex 幅を変えない）。
  * @param {{ cat?: string, src?: string, srcWidth?: number, srcHeight?: number }} item
- * @param {{ toggleFullscreen?: boolean, orientation?: string, floatLandscape?: boolean, isByobu?: boolean }} ctx
+ * @param {{ toggleFullscreen?: boolean, orientation?: string, floatLandscape?: boolean, isByobu?: boolean, portraitSplit?: boolean }} ctx
  *   floatLandscape: 非全画面でも解説カードがフローティング化された md+ 横画面。
  *   article が画面下端まで広がるため、画像高基準を実キャンバス高（--vh-float）にする
  *   isByobu: 屏風。縦持ちの画像高基準にフロア（480px）を設ける
+ *   portraitSplit: 縦画面の解説分割 UI。レール高に合わせて width を aspect-ratio から決める
  */
 export function buildSceneShellStyle(item, ctx = {}) {
   const { cat, src, srcWidth, srcHeight } = item || {};
@@ -503,7 +504,23 @@ export function buildSceneShellStyle(item, ctx = {}) {
       backgroundColor: "#f5f0e6",
     };
   }
-  const { toggleFullscreen, orientation, floatLandscape, isByobu } = ctx;
+  const { toggleFullscreen, orientation, floatLandscape, portraitSplit } = ctx;
+  const portraitSplitFill =
+    portraitSplit && orientation === "portrait" && !toggleFullscreen;
+  if (portraitSplitFill) {
+    const heightVar = "var(--split-emaki-px, var(--vh-45))";
+    const width = `calc(${srcWidth / srcHeight} * ${heightVar})`;
+    return {
+      width,
+      minWidth: width,
+      maxWidth: width,
+      height: "100%",
+      flexShrink: 0,
+      overflow: "hidden",
+      aspectRatio: `${srcWidth} / ${srcHeight}`,
+      backgroundColor: "#f5f0e6",
+    };
+  }
   let heightVar = "var(--vh-75)";
   if (toggleFullscreen) heightVar = "var(--vh-100)";
   else if (orientation === "portrait")

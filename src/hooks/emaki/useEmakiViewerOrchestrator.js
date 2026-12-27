@@ -844,6 +844,7 @@ export default function useEmakiViewerOrchestrator({
       liveSceneIndex,
       scrollFeedbackSubmitted,
       isLtr,
+      orientation,
     },
     stageProps: {
       handleRailPointerDown,

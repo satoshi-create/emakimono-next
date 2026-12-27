@@ -1,7 +1,7 @@
 // 縦画面インライン解説バー専用スタイル（Tailwind CSS + pcb-* 安定マーカー）
 // sceneCommentaryBarStyles.js の共有クラスと併用（dual className）する。
 export const portraitStyles = {
-  wrap: "flex-1 h-full max-h-full min-h-0 overflow-hidden flex flex-col",
+  wrap: "flex-1 h-full max-h-full min-h-0 overflow-hidden flex flex-col min-w-0",
   portraitInlineBar:
     "pcb-inline-bar relative z-[26] flex-1 h-full max-h-full min-h-0 overflow-hidden flex flex-col justify-start bg-[var(--bar-bg,#fffcf6)] backdrop-blur-none shadow-none",
   header:

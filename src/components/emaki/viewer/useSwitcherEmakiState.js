@@ -65,6 +65,7 @@ export function useSwitcherEmakiState({
   chapterToggle,
   floatLandscape,
   ebikiPickerEnabled,
+  portraitSplit = false,
 }) {
   const { isEditSpotsMode } = useSpotEditQueryMode();
 
@@ -165,6 +166,7 @@ export function useSwitcherEmakiState({
     orientation,
     floatLandscape,
     isByobu,
+    portraitSplit,
   });
 
   const spots = isImage && !usePanoramaSpots ? item?.spots : null;

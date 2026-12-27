@@ -31,6 +31,7 @@ const SwitcherEmaki = forwardRef(
       onEbikiPick,
       onSelectSpot,
       selectedSpotId,
+      portraitSplit = false,
     },
     ref
   ) => {
@@ -66,6 +67,7 @@ const SwitcherEmaki = forwardRef(
       chapterToggle,
       floatLandscape,
       ebikiPickerEnabled,
+      portraitSplit,
     });
 
     if (!isSupportedCat) {
@@ -103,7 +105,11 @@ const SwitcherEmaki = forwardRef(
       >
         {item?.src ? (
           <div
-            style={{ position: "relative", zIndex: isEditSpotsMode ? 0 : 1 }}
+            style={{
+              position: "relative",
+              zIndex: isEditSpotsMode ? 0 : 1,
+              height: "100%",
+            }}
           >
             <EmakiImage
               key={index}

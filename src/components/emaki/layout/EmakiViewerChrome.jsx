@@ -189,7 +189,7 @@ export function EmakiViewerChrome({
           isLtr={isLtr}
         />
       )}
-      {scroll && !isEditSpotsMode && !hideStandardChrome && (
+      {scroll && !isEditSpotsMode && !hideStandardChrome && orientation !== "portrait" && (
         <>
           <div
             className={`transition-opacity duration-300 ${
