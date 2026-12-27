@@ -66,7 +66,12 @@
     "previewScrollHint": "超横長画像は横スクロールで左右端まで赤線を操作できます",
     "rawSlicePreviewAlt": "長尺元画像プレビュー {n}",
     "sliceWideBatchHint": "一部コマの出力幅が大きすぎます。区切り線を追加して分割することを検討してください。",
-    "sliceWideItem": "コマ{index}: 幅{outputWidth}px"
+    "sliceWideItem": "コマ{index}: 幅{outputWidth}px",
+    "slicePreviewSelectInterval": "このコマを出力プレビュー対象にする",
+    "sliceOutputOneFramePreview": "出力1コマ（画質設定反映）",
+    "sliceOutputOneFramePreviewAlt": "スライス出力1コマのプレビュー",
+    "sliceOutputPreviewZoom": "拡大して確認",
+    "sliceOutputPreviewHint": "番号バッジでコマを切り替え。明るさ・コントラスト・彩度・シャープネス・出力リサイズは生成前プレビューに反映されます。"
   },
   "zoomLayer": {
     "dialogLabel": "ズーム表示",
