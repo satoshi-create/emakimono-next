@@ -27,6 +27,14 @@ const isSpotEditControlTarget = (target) =>
     )
   );
 
+const isSplitResizeTarget = (target) =>
+  Boolean(target?.closest?.('[role="separator"]'));
+
+const isSplitDraggingContainer = (containerEl) =>
+  Boolean(
+    containerEl?.closest?.('.entry-container[data-split-dragging="true"]')
+  );
+
 export default function useZoomTouchGestures({
   containerRef,
   touchRef,
@@ -59,6 +67,8 @@ export default function useZoomTouchGestures({
       if (typeof document !== "undefined" && document.body?.dataset?.mapDrawerOpen === "true") return;
       if (isCommentaryBarTarget(event.target)) return;
       if (isSpotEditControlTarget(event.target)) return;
+      if (isSplitResizeTarget(event.target)) return;
+      if (isSplitDraggingContainer(el)) return;
       if (event.target.closest?.("button, a, [role='button']")) return;
       const touches = event.touches;
       const t = touchRef.current;

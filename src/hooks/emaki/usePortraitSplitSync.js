@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
 
 const SPLIT_RESIZE_HANDLE_PX = 20;
-export const PORTRAIT_SPLIT_COMMENTARY_MIN_PX = 200;
+export const PORTRAIT_SPLIT_COMMENTARY_MIN_PX = 260;
 const PORTRAIT_SPLIT_EMAKI_MAX_RATIO = 0.65;
 
 export function usePortraitSplitSync({
@@ -15,12 +15,14 @@ export function usePortraitSplitSync({
   articleRef,
   emakiRatio,
   readingDirection,
+  isSplitDragging = false,
 }) {
   useEffect(() => {
     if (!portraitSplitActive) return;
     const el = splitContainerRef.current;
     if (!el) return;
-    const isRtl = readingDirection !== "ltr";
+    const isLtrScroll = readingDirection === "ltr";
+    const isRtl = !isLtrScroll;
     let rtlAlignTimers = [];
 
     const alignPortraitSplitRtlStart = () => {
@@ -42,7 +44,7 @@ export function usePortraitSplitSync({
       rtlAlignTimers.push(setTimeout(alignPortraitSplitRtlStart, 500));
     };
 
-    const syncSplitEmakiPx = () => {
+    const syncSplitEmakiPx = ({ skipRtlAlign = false } = {}) => {
       const containerH = el.getBoundingClientRect().height;
       if (containerH <= 0) return;
 
@@ -51,7 +53,9 @@ export function usePortraitSplitSync({
       if (articleEl) {
         const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
         if (maxScroll > 0) {
-          preservedScrollRatio = Math.max(0, articleEl.scrollLeft) / maxScroll;
+          preservedScrollRatio = isLtrScroll
+            ? Math.max(0, articleEl.scrollLeft) / maxScroll
+            : Math.abs(articleEl.scrollLeft) / maxScroll;
         }
       }
 
@@ -65,27 +69,34 @@ export function usePortraitSplitSync({
       const emakiMin = Math.max(100, containerH * 0.25);
       emakiH = Math.max(emakiMin, emakiH);
 
-      const measuredArtH = articleEl?.clientHeight ?? 0;
-      if (measuredArtH > 0) {
-        emakiH = measuredArtH;
+      const emakiPx = Math.floor(Math.max(100, emakiH));
+      const nextVal = `${emakiPx}px`;
+      if (el.style.getPropertyValue("--split-emaki-px") !== nextVal) {
+        el.style.setProperty("--split-emaki-px", nextVal);
       }
 
-      const emakiPx = Math.floor(Math.max(100, emakiH));
-      el.style.setProperty("--split-emaki-px", `${emakiPx}px`);
+      if (isSplitDragging) return;
 
+      const shouldSkipRtlAlign = skipRtlAlign;
       requestAnimationFrame(() => {
-        if (articleEl && preservedScrollRatio != null) {
-          const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
-          if (maxScroll > 0) {
-            articleEl.scrollLeft = preservedScrollRatio * maxScroll;
+        requestAnimationFrame(() => {
+          if (articleEl && preservedScrollRatio != null) {
+            const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
+            if (maxScroll > 0) {
+              articleEl.scrollLeft = isLtrScroll
+                ? preservedScrollRatio * maxScroll
+                : preservedScrollRatio * maxScroll;
+            }
           }
-        }
-        scheduleRtlAlign();
+          if (!shouldSkipRtlAlign) {
+            scheduleRtlAlign();
+          }
+        });
       });
     };
 
     const ro = new ResizeObserver(() => {
-      syncSplitEmakiPx();
+      syncSplitEmakiPx({ skipRtlAlign: true });
     });
     ro.observe(el);
     syncSplitEmakiPx();
@@ -101,5 +112,6 @@ export function usePortraitSplitSync({
     splitContainerRef,
     articleRef,
     readingDirection,
+    isSplitDragging,
   ]);
 }

@@ -514,10 +514,9 @@ export function buildSceneShellStyle(item, ctx = {}) {
       width,
       minWidth: width,
       maxWidth: width,
-      height: heightVar,
+      height: "100%",
       flexShrink: 0,
       overflow: "hidden",
-      aspectRatio: `${srcWidth} / ${srcHeight}`,
       backgroundColor: "#f5f0e6",
     };
   }

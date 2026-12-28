@@ -2023,14 +2023,21 @@ html.fullscreen-enabled .ec-land {
 }
 .emaki-portrait-split-commentary .pcb-inline-bar > header,
 .emaki-portrait-split-commentary .pcb-inline-bar .pcb-header {
-  flex: 0 0 auto;
-  flex-basis: auto;
-  height: auto;
-  max-height: none;
+  flex: 1 1 0;
+  min-height: 0;
 }
 .emaki-portrait-split-commentary .pcb-body-row {
   flex: 1 1 0;
   min-height: 0;
+}
+@media (pointer: fine) {
+  .ec-prt .ec-container-split.scrollbar {
+    scrollbar-width: thin;
+  }
+  .ec-prt .ec-container-split.scrollbar::-webkit-scrollbar,
+  .ec-prt .ec-container-split.scrollbar::-webkit-scrollbar-corner {
+    height: 8px;
+  }
 }
 
 

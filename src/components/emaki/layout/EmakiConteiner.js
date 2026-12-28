@@ -23,10 +23,7 @@ import { SplitResizeHandle } from "@/components/emaki/layout/SplitResizeHandle";
 import styles from "@/components/emaki/layout/emakiConteinerStyles";
 import commentaryStyles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
-import {
-  PORTRAIT_SPLIT_COMMENTARY_MIN_PX,
-  usePortraitSplitSync,
-} from "@/hooks/emaki/usePortraitSplitSync";
+import { usePortraitSplitSync } from "@/hooks/emaki/usePortraitSplitSync";
 
 const QuizFab = dynamic(
   () => import("@/components/emaki/quiz/QuizFab"),
@@ -117,6 +114,7 @@ const EmakiContainer = ({
     articleRef: refs.articleRef,
     emakiRatio: split.emakiRatio,
     readingDirection: data?.readingDirection,
+    isSplitDragging: split.isDragging,
   });
 
   const spotConfig = useMemo(
@@ -162,8 +160,8 @@ const EmakiContainer = ({
     "--box-shadow": boxshadow,
     ...(portraitSplitActive
       ? {
-          flex: `${split.emakiRatio} 1 0%`,
-          minHeight: "25%",
+          height: "var(--split-emaki-px)",
+          flex: "0 0 var(--split-emaki-px)",
         }
       : null),
     ...(layoutState.isZoomed
@@ -335,8 +333,8 @@ const EmakiContainer = ({
             <div
               className="emaki-portrait-split-commentary flex min-h-0 flex-col overflow-hidden"
               style={{
-                flex: `${1 - split.emakiRatio} 1 0%`,
-                minHeight: `${PORTRAIT_SPLIT_COMMENTARY_MIN_PX}px`,
+                flex: "1 1 0",
+                minHeight: 0,
               }}
             >
               {commentaryBarNode}

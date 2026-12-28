@@ -138,6 +138,10 @@ export function useResizableSplit(defaultRatio = 0.55, options = {}) {
     };
   }, [isDragging, cyclePreset, saveRatio, minRatio, maxRatio]);
 
+  const stopTouchPropagation = useCallback((e) => {
+    e.stopPropagation();
+  }, []);
+
   const handlePointerDown = useCallback(
     (e) => {
       // マウス右クリックのみ除外（DevTools エミュレーションの button: -1 や touch を通す）
@@ -177,6 +181,8 @@ export function useResizableSplit(defaultRatio = 0.55, options = {}) {
     handleProps: {
       onPointerDown: handlePointerDown,
       onMouseDown: handlePointerDown,
+      onTouchStart: stopTouchPropagation,
+      onTouchMove: stopTouchPropagation,
     },
   };
 }
