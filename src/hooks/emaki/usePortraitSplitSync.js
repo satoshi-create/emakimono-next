@@ -2,7 +2,7 @@
  * 縦分割（portrait + 解説）時の --split-emaki-px 同期と RTL 先頭整列。
  * 抽出元: EmakiConteiner.js の ResizeObserver effect。
  */
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { scrollPositionStore } from "@/hooks/emaki/scrollPositionStore";
 
 const SPLIT_RESIZE_HANDLE_PX = 20;
@@ -17,8 +17,39 @@ export function usePortraitSplitSync({
   readingDirection,
   isSplitDragging = false,
 }) {
+  const isSplitDraggingRef = useRef(isSplitDragging);
+  isSplitDraggingRef.current = isSplitDragging;
+  const hasAlignedRef = useRef(false);
+  const anchorCenterRatioRef = useRef(null);
+  const prevDraggingRef = useRef(false);
+
   useEffect(() => {
-    if (!portraitSplitActive) return;
+    const wasDragging = prevDraggingRef.current;
+    prevDraggingRef.current = isSplitDragging;
+
+    if (isSplitDragging && !wasDragging) {
+      const articleEl = articleRef?.current;
+      if (articleEl && articleEl.scrollWidth > 0) {
+        const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
+        if (articleEl.scrollLeft >= maxScroll - 4) {
+          anchorCenterRatioRef.current = "END";
+        } else {
+          anchorCenterRatioRef.current =
+            (articleEl.scrollLeft + articleEl.clientWidth / 2) /
+            articleEl.scrollWidth;
+        }
+      }
+    }
+    if (!isSplitDragging && wasDragging) {
+      anchorCenterRatioRef.current = null;
+    }
+  }, [isSplitDragging, articleRef]);
+
+  useEffect(() => {
+    if (!portraitSplitActive) {
+      hasAlignedRef.current = false;
+      return;
+    }
     const el = splitContainerRef.current;
     if (!el) return;
     const isLtrScroll = readingDirection === "ltr";
@@ -48,17 +79,6 @@ export function usePortraitSplitSync({
       const containerH = el.getBoundingClientRect().height;
       if (containerH <= 0) return;
 
-      const articleEl = articleRef?.current;
-      let preservedScrollRatio = null;
-      if (articleEl) {
-        const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
-        if (maxScroll > 0) {
-          preservedScrollRatio = isLtrScroll
-            ? Math.max(0, articleEl.scrollLeft) / maxScroll
-            : Math.abs(articleEl.scrollLeft) / maxScroll;
-        }
-      }
-
       const flexStackH = containerH - SPLIT_RESIZE_HANDLE_PX;
       const r = Math.min(emakiRatio, PORTRAIT_SPLIT_EMAKI_MAX_RATIO);
       const commentaryFromRatio = flexStackH * (1 - r);
@@ -75,24 +95,41 @@ export function usePortraitSplitSync({
         el.style.setProperty("--split-emaki-px", nextVal);
       }
 
-      if (isSplitDragging) return;
-
-      const shouldSkipRtlAlign = skipRtlAlign;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (articleEl && preservedScrollRatio != null) {
-            const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
-            if (maxScroll > 0) {
-              articleEl.scrollLeft = isLtrScroll
-                ? preservedScrollRatio * maxScroll
-                : preservedScrollRatio * maxScroll;
+      if (
+        isSplitDraggingRef.current &&
+        anchorCenterRatioRef.current != null
+      ) {
+        const anchor = anchorCenterRatioRef.current;
+        const articleEl = articleRef?.current;
+        if (articleEl) {
+          requestAnimationFrame(() => {
+            if (
+              !isSplitDraggingRef.current ||
+              anchorCenterRatioRef.current !== anchor
+            ) {
+              return;
             }
-          }
-          if (!shouldSkipRtlAlign) {
-            scheduleRtlAlign();
-          }
-        });
-      });
+            const maxScroll = articleEl.scrollWidth - articleEl.clientWidth;
+            if (anchor === "END") {
+              articleEl.scrollLeft = Math.max(0, maxScroll);
+            } else {
+              articleEl.scrollLeft = Math.min(
+                maxScroll,
+                Math.max(
+                  0,
+                  anchor * articleEl.scrollWidth - articleEl.clientWidth / 2,
+                ),
+              );
+            }
+          });
+        }
+        return;
+      }
+
+      if (!skipRtlAlign && !hasAlignedRef.current) {
+        hasAlignedRef.current = true;
+        scheduleRtlAlign();
+      }
     };
 
     const ro = new ResizeObserver(() => {
@@ -112,6 +149,5 @@ export function usePortraitSplitSync({
     splitContainerRef,
     articleRef,
     readingDirection,
-    isSplitDragging,
   ]);
 }
