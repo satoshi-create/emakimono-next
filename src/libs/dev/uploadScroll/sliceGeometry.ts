@@ -215,14 +215,19 @@ export function ratioFromPointerOnElement(
 // === 3. Canvas JPEG スライス生成 ===
 // 元画像から区間ごとに Canvas 切り出しし、scroll_id 命名の JPEG File 配列を返す
 
-function applyUnsharpMask(ctx, width, height, percent) {
+export function applyUnsharpMask(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  percent: number
+) {
   const amount = Math.max(0, Math.min(100, Number(percent) || 0)) / 100;
   if (amount <= 0 || width < 3 || height < 3) return;
   const imgData = ctx.getImageData(0, 0, width, height);
   const src = imgData.data;
   const copy = new Uint8ClampedArray(src);
   // 3x3 ガウシアン近似ぼかしとの差分を加算して輪郭を強調
-  const strength = amount * 1.2;
+  const strength = amount * 2.5;
   for (let y = 1; y < height - 1; y++) {
     const row = y * width;
     for (let x = 1; x < width - 1; x++) {
@@ -247,12 +252,63 @@ function applyUnsharpMask(ctx, width, height, percent) {
   ctx.putImageData(imgData, 0, 0);
 }
 
+export type SliceFrameQualityOptions = {
+  sharpenPercent?: number;
+  brightnessPercent?: number;
+  contrastPercent?: number;
+  saturationPercent?: number;
+};
+
+/** 1コマ分を Canvas に描画（フィルタ・リサイズ・シャープネス）。戻り値は出力ピクセル寸法。 */
+export function renderSliceFrameToCanvas(
+  canvas: HTMLCanvasElement,
+  img: HTMLImageElement,
+  startRatio: number,
+  endRatio: number,
+  batchTargetHeight: number,
+  {
+    sharpenPercent = 0,
+    brightnessPercent = 100,
+    contrastPercent = 100,
+    saturationPercent = 100,
+  }: SliceFrameQualityOptions = {}
+): { targetWidth: number; targetHeight: number } {
+  const w = img.naturalWidth;
+  const srcHeight = img.naturalHeight;
+  const sx = Math.round(w * startRatio);
+  const sw = Math.max(1, Math.round(w * (endRatio - startRatio)));
+  const { targetWidth, targetHeight } = computeSliceOutputDimensions(
+    sw,
+    srcHeight,
+    batchTargetHeight
+  );
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas が利用できません");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  const b = Math.max(50, Math.min(150, Number(brightnessPercent) || 100));
+  const c = Math.max(50, Math.min(150, Number(contrastPercent) || 100));
+  const s = Math.max(0, Math.min(200, Number(saturationPercent) || 100));
+  ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+  ctx.drawImage(img, sx, 0, sw, srcHeight, 0, 0, targetWidth, targetHeight);
+  ctx.filter = "none";
+  if (sharpenPercent > 0) {
+    applyUnsharpMask(ctx, canvas.width, canvas.height, sharpenPercent);
+  }
+  return { targetWidth, targetHeight };
+}
+
 export async function sliceRawImagesToFiles(
   rawFiles: FileList | File[] | null | undefined,
   {
     sliceAspectRatio,
     overlapPercent,
     sharpenPercent = 0,
+    brightnessPercent = 100,
+    contrastPercent = 100,
+    saturationPercent = 100,
     isRtlSlice,
     scrollId,
     startIndex = 0,
@@ -267,6 +323,9 @@ export async function sliceRawImagesToFiles(
     sliceAspectRatio: number;
     overlapPercent: number;
     sharpenPercent?: number;
+    brightnessPercent?: number;
+    contrastPercent?: number;
+    saturationPercent?: number;
     isRtlSlice: boolean;
     scrollId: string;
     startIndex?: number;
@@ -319,26 +378,22 @@ export async function sliceRawImagesToFiles(
     intervals = orderIntervalsForRtl(intervals, isRtlSlice);
 
     for (const [startRatio, endRatio] of intervals) {
-      const sx = Math.round(w * startRatio);
-      const sw = Math.max(1, Math.round(w * (endRatio - startRatio)));
-      const { targetWidth, targetHeight } = computeSliceOutputDimensions(
-        sw,
-        srcHeight,
-        batchTargetHeight
+      const canvas = document.createElement("canvas");
+      const { targetWidth, targetHeight } = renderSliceFrameToCanvas(
+        canvas,
+        img,
+        startRatio,
+        endRatio,
+        batchTargetHeight,
+        {
+          sharpenPercent,
+          brightnessPercent,
+          contrastPercent,
+          saturationPercent,
+        }
       );
       if (targetWidth > SLICE_OUTPUT_MAX_WIDTH) {
         sliceWarnings.push({ sliceIndex: index + 1, outputWidth: targetWidth });
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas が利用できません");
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, sx, 0, sw, srcHeight, 0, 0, targetWidth, targetHeight);
-      if (sharpenPercent > 0) {
-        applyUnsharpMask(ctx, canvas.width, canvas.height, sharpenPercent);
       }
       const fileName = `${idPrefix}_${String(index + 1).padStart(2, "0")}-${targetHeight}.jpg`;
       const file = (await canvasToJpegFile(canvas, fileName, jpegQuality)) as File;

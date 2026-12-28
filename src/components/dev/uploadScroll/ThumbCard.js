@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { applyUnsharpMask } from "@/libs/dev/uploadScroll/sliceGeometry";
 
 function renderSharpenedPreview(img, canvas, percent, zoom) {
   if (!img || !canvas) return;
@@ -12,34 +13,7 @@ function renderSharpenedPreview(img, canvas, percent, zoom) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.drawImage(img, 0, 0, w, h);
-  const amount = Math.max(0, Math.min(100, Number(percent) || 0)) / 100;
-  if (amount <= 0 || w < 3 || h < 3) return;
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const src = imgData.data;
-  const copy = new Uint8ClampedArray(src);
-  const strength = amount * 1.2;
-  for (let y = 1; y < h - 1; y++) {
-    const row = y * w;
-    for (let x = 1; x < w - 1; x++) {
-      const idx = (row + x) * 4;
-      for (let c = 0; c < 3; c++) {
-        const center = copy[idx + c];
-        const blur =
-          (copy[((row - w) + (x - 1)) * 4 + c] +
-            2 * copy[((row - w) + x) * 4 + c] +
-            copy[((row - w) + (x + 1)) * 4 + c] +
-            2 * copy[(row + (x - 1)) * 4 + c] +
-            4 * center +
-            2 * copy[(row + (x + 1)) * 4 + c] +
-            copy[((row + w) + (x - 1)) * 4 + c] +
-            2 * copy[((row + w) + x) * 4 + c] +
-            copy[((row + w) + (x + 1)) * 4 + c]) /
-          16;
-        src[idx + c] = center + (center - blur) * strength;
-      }
-    }
-  }
-  ctx.putImageData(imgData, 0, 0);
+  applyUnsharpMask(ctx, w, h, percent);
 }
 
 const btnSmallClass =
@@ -143,17 +117,22 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
                   </button>
                 ))}
               </label>
-              <label className="flex items-center gap-2 text-[13px] text-slate-700">
-                追加シャープネス確認:
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={testSharpen}
-                  onChange={(e) => setTestSharpen(Number(e.target.value))}
-                />
-                <span className="[font-family:monospace] min-w-[42px]">+{testSharpen}%</span>
+              <label className="flex flex-col gap-0.5 text-[13px] text-slate-700">
+                <span className="flex flex-wrap items-center gap-2">
+                  追加シャープネス確認:
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={testSharpen}
+                    onChange={(e) => setTestSharpen(Number(e.target.value))}
+                  />
+                  <span className="[font-family:monospace] min-w-[42px]">+{testSharpen}%</span>
+                </span>
+                <span className="text-[11px] text-slate-500 font-normal">
+                  ※確認用（保存時はスライス設定に反映して再生成）
+                </span>
               </label>
               <button
                 type="button"
@@ -178,5 +157,3 @@ export function ThumbCard({ nn, item, index, total, onMove, onRemove, rtl }) {
     </>
   );
 }
-
-export default ThumbCard;

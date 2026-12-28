@@ -1,0 +1,424 @@
+{
+  "id": 122,
+  "title": "鯨捕之図",
+  "titleen": "kujiratori_no_zu",
+  "author": "作者不詳",
+  "authoren": "unknown-artist",
+  "edition": "国文学研究資料館（祭魚洞文庫旧蔵史料）",
+  "encodeUrl": "",
+  "backgroundImage": "",
+  "thumb": "/thumb/kujiratori_no_zu_thumb.webp",
+  "thumb2": "",
+  "video": "",
+  "era": "江戸時代",
+  "eraen": "edo",
+  "desc": "江戸時代の捕鯨（古式捕鯨）の様子を網羅的に描いた彩色絵巻です。漁船や大網といった準備から始まり、海上での勢子船と鯨の緊迫した攻防、岸辺に設えられた納屋での解体・製油作業までが臨場感豊かに表現されています。後半には大小さまざまな鯨類やシャチ・イルカの図鑑的な描写、骨格や内臓を示した解剖図と部位図、さらに銛や旗印などの漁具一覧が並び、歴史的な捕鯨技術と博物学的関心をあわせて伝える貴重な史料となっています。\n",
+  "descen": "A colored handscroll comprehensively depicting traditional Japanese whaling (koshiki hogei) during the Edo period. Beginning with whaling boats and a large net, it moves vividly through the tense battle at sea between chaser boats and whales, followed by flensing and oil-rendering operations at shore-based processing sheds. The latter half presents an encyclopedic catalog of large and small whales, orcas, and dolphins, alongside anatomical cross-sections showing skeleton and internal organs, cut-out body parts, and an illustrated inventory of harpoons, flags, and other whaling gear.\n",
+  "readMore": false,
+  "type": "絵巻物",
+  "typeen": "emaki",
+  "keyword": [
+    {
+      "name": "捕鯨",
+      "id": "whaling",
+      "slug": "whaling",
+      "nameen": "Whaling",
+      "name_zh": "捕鲸",
+      "name_fr": "Chasse à la baleine",
+      "name_es": "Caza de ballenas",
+      "name_ko": "포경"
+    },
+    {
+      "name": "鯨",
+      "id": "whale",
+      "slug": "whale",
+      "nameen": "Whale",
+      "name_zh": "鲸",
+      "name_fr": "Baleine",
+      "name_es": "Ballena",
+      "name_ko": "고래"
+    },
+    {
+      "name": "古式捕鯨",
+      "id": "traditional-whaling",
+      "slug": "traditional-whaling",
+      "nameen": "Traditional Whaling",
+      "name_zh": "古式捕鲸",
+      "name_fr": "Chasse traditionnelle",
+      "name_es": "Caza tradicional",
+      "name_ko": "고식 포경"
+    },
+    {
+      "name": "解剖図",
+      "id": "anatomy",
+      "slug": "anatomy",
+      "nameen": "Anatomy",
+      "name_zh": "解剖图",
+      "name_fr": "Anatomie",
+      "name_es": "Anatomía",
+      "name_ko": "해부도"
+    },
+    {
+      "name": "江戸時代",
+      "id": "edo-period",
+      "slug": "edo-period",
+      "nameen": "Edo Period",
+      "name_zh": "江户时代",
+      "name_fr": "Époque d'Edo",
+      "name_es": "Período Edo",
+      "name_ko": "에도 시대"
+    }
+  ],
+  "kotobagaki": false,
+  "sceneText": true,
+  "favorite": false,
+  "sourceImageUrl": "https://kokusho.nijl.ac.jp/biblio/200022125",
+  "sourceImage": "鯨捕之図（国文学研究資料館）",
+  "metadesc": "",
+  "gif": "",
+  "sourceEkotoba": "",
+  "reference": [
+    {
+      "type": "Reference",
+      "url": "https://kokusho.nijl.ac.jp/biblio/200022125",
+      "title": "鯨捕之図 - 国書データベース"
+    },
+    {
+      "type": "Reference",
+      "url": "https://kokusho.nijl.ac.jp/page/list-saigyodo.html",
+      "title": "祭魚洞文庫旧蔵史料 画像一覧 / Saigyodō Collection List"
+    }
+  ],
+  "emakis": [
+    {
+      "cat": "ekotoba",
+      "chapter": "1",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_01__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_01__01",
+      "srcHeight": 1080,
+      "srcWidth": 3116
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_01__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_01__02",
+      "srcHeight": 1080,
+      "srcWidth": 1911
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "2",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__01",
+      "srcHeight": 1080,
+      "srcWidth": 1458
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__02",
+      "srcHeight": 1080,
+      "srcWidth": 2093
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__03.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__03",
+      "srcHeight": 1080,
+      "srcWidth": 1397
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__04.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__04",
+      "srcHeight": 1080,
+      "srcWidth": 1753
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__05.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__05",
+      "srcHeight": 1080,
+      "srcWidth": 1521
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__06.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__06",
+      "srcHeight": 1080,
+      "srcWidth": 1714
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__07.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__07",
+      "srcHeight": 1080,
+      "srcWidth": 2084
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__08.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__08",
+      "srcHeight": 1080,
+      "srcWidth": 1621
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__09.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__09",
+      "srcHeight": 1080,
+      "srcWidth": 1441
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_02__10.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_02__10",
+      "srcHeight": 1080,
+      "srcWidth": 1578
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "3",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_03__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_03__01",
+      "srcHeight": 1080,
+      "srcWidth": 1578
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_03__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_03__02",
+      "srcHeight": 1080,
+      "srcWidth": 1783
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "4",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__01",
+      "srcHeight": 1080,
+      "srcWidth": 2112
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__02",
+      "srcHeight": 1080,
+      "srcWidth": 2569
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__03.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__03",
+      "srcHeight": 1080,
+      "srcWidth": 2346
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__04.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__04",
+      "srcHeight": 1080,
+      "srcWidth": 2025
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__05.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__05",
+      "srcHeight": 1080,
+      "srcWidth": 1733
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__06.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__06",
+      "srcHeight": 1080,
+      "srcWidth": 1903
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_04__07.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_04__07",
+      "srcHeight": 1080,
+      "srcWidth": 1194
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "5",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_05__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_05__01",
+      "srcHeight": 1080,
+      "srcWidth": 939
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_05__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_05__02",
+      "srcHeight": 1080,
+      "srcWidth": 1463
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_05__03.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_05__03",
+      "srcHeight": 1080,
+      "srcWidth": 1665
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_05__04.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_05__04",
+      "srcHeight": 1080,
+      "srcWidth": 1868
+    },
+    {
+      "cat": "ekotoba",
+      "chapter": "6",
+      "config": "",
+      "src": "",
+      "name": "",
+      "srcHeight": 0,
+      "srcWidth": 0
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_06__01.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_06__01",
+      "srcHeight": 1080,
+      "srcWidth": 2473
+    },
+    {
+      "cat": "image",
+      "chapter": "",
+      "config": "cloudflare",
+      "src": "kujiratori-no-zu__kujiratori-no-zu_1_06__02.webp",
+      "name": "kujiratori-no-zu__kujiratori-no-zu_1_06__02",
+      "srcHeight": 1080,
+      "srcWidth": 2473
+    }
+  ],
+  "title_en": "Kujiratori no Zu (Illustrations of Whaling)",
+  "title_zh": "鲸捕之图",
+  "desc_zh": "这是一幅全面描绘江户时代日本传统捕鲸（古式捕鲸）场景的彩绘长卷。画卷从渔船与大网的准备开始，生动展现了海上追捕船与鲸鱼之间紧张激烈的搏斗，以及岸边工坊中的解体与炼油作业。后半部分则以图鉴形式呈现了大小不一的鲸类、虎鲸与海豚，并附有展现骨骼与内脏的解剖图、各部位图解，以及鱼叉、旗帜等捕鲸器具，是兼具历史技术价值与博物学意义的珍贵史料。\n",
+  "author_zh": "佚名",
+  "era_zh": "江户时代",
+  "type_zh": "绘卷",
+  "sourceImage_zh": "鲸捕之图（国文学研究资料馆）",
+  "sourceAuthor_zh": "日本国文学研究资料馆",
+  "title_fr": "Kujiratori no Zu (Illustrations de la chasse à la baleine)",
+  "desc_fr": "Un rouleau peint illustrant de manière exhaustive la chasse à la baleine traditionnelle japonaise (koshiki hogei) à l'époque d'Edo. S'ouvrant sur les bateaux et un grand filet, il retrace avec vivacité l'affrontement en mer entre les embarcations de chasse et les baleines, puis le dépeçage et l'extraction de l'huile sur le rivage. La seconde partie offre un catalogue encyclopédique de baleines, d'orques et de dauphins, accompagné de vues anatomiques du squelette et des organes internes, de représentations des différentes parties du corps et d'un inventaire des harpons, drapeaux et agrès de chasse.\n",
+  "author_fr": "Artiste anonyme",
+  "era_fr": "Époque d'Edo",
+  "type_fr": "Rouleau peint",
+  "sourceImage_fr": "Kujiratori no Zu (National Institute of Japanese Literature)",
+  "sourceAuthor_fr": "National Institute of Japanese Literature",
+  "title_ko": "고래잡이 그림 (鯨捕之図)",
+  "desc_ko": "에도 시대 일본의 전통 고래잡이(고식 포경) 모습을 망라하여 그린 채색 두루마리 그림입니다. 어선과 큰 그물로 시작해 바다에서 펼쳐지는 포경선과 고래의 긴박한 사투, 해변 작업장에서의 해체와 기름 추출 과정까지 생동감 있게 담아냈습니다. 후반부에는 크고 작은 고래류와 범고래·돌고래의 도감식 묘사, 골격과 내장을 보여주는 해부도와 부위도, 작살과 깃발 등 포경 도구 일람이 이어져 당시의 기술과 박물학적 관심을 함께 전하는 귀중한 사료입니다.\n",
+  "author_ko": "작자 미상",
+  "era_ko": "에도 시대",
+  "type_ko": "두루마리 그림",
+  "sourceImage_ko": "고래잡이 그림 (국문학연구자료관)",
+  "sourceAuthor_ko": "국문학연구자료관",
+  "sourceAuthor": "国文学研究資料館 / National Institute of Japanese Literature",
+  "sourceCollection": "Saigyodō Collection (祭魚洞文庫旧蔵史料)",
+  "sourceLicense": "Public Domain",
+  "title_es": "Kujiratori no Zu (Ilustraciones de la caza de ballenas)",
+  "author_es": "Artista anónimo",
+  "era_es": "Período Edo",
+  "type_es": "Rollo ilustrado",
+  "desc_es": "Un rollo ilustrado que representa de forma exhaustiva la caza tradicional de ballenas en Japón (koshiki hogei) durante el período Edo. Comienza con las embarcaciones y una gran red, avanza con dinamismo por la tensa batalla en el mar entre las lanchas de caza y las ballenas, y muestra el despiece y la extracción de aceite en la costa. La segunda mitad presenta un catálogo enciclopédico de ballenas, orcas y delfines, junto con dibujos anatómicos del esqueleto y los órganos internos, partes del cuerpo y un inventario de arpones, banderas y aparejos de caza.\n",
+  "sourceImage_es": "Kujiratori no Zu (National Institute of Japanese Literature)",
+  "sourceAuthor_es": "National Institute of Japanese Literature",
+  "publishedAt": "2026-12-27"
+}

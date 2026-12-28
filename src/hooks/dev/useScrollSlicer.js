@@ -6,6 +6,8 @@ import {
   orderIntervalsForRtl,
   ratioFromPointerOnElement,
   resolveUnifiedBatchTargetHeight,
+  renderSliceFrameToCanvas,
+  loadImageElementFromFile,
   sliceRawImagesToFiles,
   sortImageFilesByNaturalName,
   compareFileNamesNatural,
@@ -21,6 +23,15 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
   const [sliceAspectRatio, setSliceAspectRatio] = useState(1.5);
   const [overlapPercent, setOverlapPercent] = useState(0);
   const [sharpenPercent, setSharpenPercent] = useState(25);
+  const [brightnessPercent, setBrightnessPercent] = useState(100);
+  const [contrastPercent, setContrastPercent] = useState(100);
+  const [saturationPercent, setSaturationPercent] = useState(100);
+  const resetSliceQuality = useCallback(() => {
+    setSharpenPercent(25);
+    setBrightnessPercent(100);
+    setContrastPercent(100);
+    setSaturationPercent(100);
+  }, []);
   const [isRtlSlice, setIsRtlSlice] = useState(true);
   const [isHighResSlice, setIsHighResSlice] = useState(false);
   const [sliceGenMessage, setSliceGenMessage] = useState("");
@@ -49,6 +60,18 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
   const rawSlicePreviewRefs = useRef({});
   const [previewFitMode, setPreviewFitMode] = useState("scroll");
   const [previewHeight, setPreviewHeight] = useState(280);
+  const [selectedPreviewFrame, setSelectedPreviewFrame] = useState(null);
+  const [sliceQualityPreviewUrl, setSliceQualityPreviewUrl] = useState("");
+  const [sliceQualityPreviewMeta, setSliceQualityPreviewMeta] = useState(null);
+  const sliceQualityPreviewUrlRef = useRef("");
+
+  const replaceSliceQualityPreviewUrl = useCallback((url) => {
+    if (sliceQualityPreviewUrlRef.current) {
+      URL.revokeObjectURL(sliceQualityPreviewUrlRef.current);
+    }
+    sliceQualityPreviewUrlRef.current = url || "";
+    setSliceQualityPreviewUrl(url || "");
+  }, []);
 
   // === 1.5 AI 用番号付きコンタクトシート URL 管理 ===
   // 生成し直し・クリア・アンマウント時に旧 ObjectURL を revoke して解放する
@@ -96,6 +119,10 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
         URL.revokeObjectURL(indexSheetUrlRef.current);
         indexSheetUrlRef.current = "";
       }
+      if (sliceQualityPreviewUrlRef.current) {
+        URL.revokeObjectURL(sliceQualityPreviewUrlRef.current);
+        sliceQualityPreviewUrlRef.current = "";
+      }
     },
     []
   );
@@ -115,6 +142,9 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
       setRawSlicePreviewUrl("");
       setRawSliceNaturalSize(null);
       setSliceStats([]);
+      replaceSliceQualityPreviewUrl("");
+      setSliceQualityPreviewMeta(null);
+      setSelectedPreviewFrame(null);
       return undefined;
     }
 
@@ -153,7 +183,14 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
       cancelled = true;
       entries.forEach((entry) => URL.revokeObjectURL(entry.url));
     };
-  }, [rawSliceSourceFiles]);
+  }, [rawSliceSourceFiles, replaceSliceQualityPreviewUrl]);
+
+  const previewQualityFileIndex = selectedPreviewFrame?.fileIndex ?? 0;
+  const selectedPreviewIntervalIndex = selectedPreviewFrame?.intervalIndex ?? 0;
+
+  const selectPreviewInterval = useCallback((fileIndex, intervalIndex) => {
+    setSelectedPreviewFrame({ fileIndex, intervalIndex });
+  }, []);
 
   // === 3. 区間プレビュー（モード別 interval + RTL 並べ替え） ===
 
@@ -328,6 +365,91 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     [getPreviewIntervalsForFile]
   );
 
+  // === 4.5 画質パラメータ反映の代表1コマプレビュー（debounce） ===
+
+  useEffect(() => {
+    if (!rawSliceSourceFiles?.length || batchOutputTargetHeight == null) {
+      replaceSliceQualityPreviewUrl("");
+      setSliceQualityPreviewMeta(null);
+      return undefined;
+    }
+    const fileIndex = previewQualityFileIndex;
+    const intervals = getPreviewIntervalsForFile(fileIndex);
+    if (!intervals?.length) {
+      replaceSliceQualityPreviewUrl("");
+      setSliceQualityPreviewMeta(null);
+      return undefined;
+    }
+    const intervalIndex = Math.min(
+      Math.max(0, selectedPreviewIntervalIndex),
+      intervals.length - 1
+    );
+    const file = rawSliceSourceFiles[fileIndex];
+    if (!file) return undefined;
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const img = await loadImageElementFromFile(file);
+        if (cancelled) return;
+        const [startRatio, endRatio] = intervals[intervalIndex];
+        const canvas = document.createElement("canvas");
+        const { targetWidth, targetHeight } = renderSliceFrameToCanvas(
+          canvas,
+          img,
+          startRatio,
+          endRatio,
+          batchOutputTargetHeight,
+          {
+            sharpenPercent,
+            brightnessPercent,
+            contrastPercent,
+            saturationPercent,
+          }
+        );
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("プレビュー Blob 生成失敗"))),
+            "image/jpeg",
+            isHighResSlice ? 0.95 : 0.92
+          );
+        });
+        if (cancelled) return;
+        const url = URL.createObjectURL(blob);
+        replaceSliceQualityPreviewUrl(url);
+        setSliceQualityPreviewMeta({
+          fileIndex,
+          intervalIndex,
+          width: targetWidth,
+          height: targetHeight,
+          label: String(intervalIndex + 1).padStart(2, "0"),
+        });
+      } catch {
+        if (!cancelled) {
+          replaceSliceQualityPreviewUrl("");
+          setSliceQualityPreviewMeta(null);
+        }
+      }
+    }, 200);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [
+    rawSliceSourceFiles,
+    batchOutputTargetHeight,
+    previewQualityFileIndex,
+    selectedPreviewIntervalIndex,
+    getPreviewIntervalsForFile,
+    sharpenPercent,
+    brightnessPercent,
+    contrastPercent,
+    saturationPercent,
+    isHighResSlice,
+    replaceSliceQualityPreviewUrl,
+  ]);
+
   // === 5. 元画像追加と自動スライス実行 ===
   // Canvas 切り出し結果を連番 imageItems へマージする
 
@@ -353,6 +475,9 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
         sliceAspectRatio,
         overlapPercent,
         sharpenPercent,
+        brightnessPercent,
+        contrastPercent,
+        saturationPercent,
         isRtlSlice,
         highResMode: isHighResSlice,
         scrollId,
@@ -404,6 +529,9 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     sliceAspectRatio,
     overlapPercent,
     sharpenPercent,
+    brightnessPercent,
+    contrastPercent,
+    saturationPercent,
     isRtlSlice,
     isHighResSlice,
     yamlScrollId,
@@ -426,6 +554,13 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     setOverlapPercent,
     sharpenPercent,
     setSharpenPercent,
+    brightnessPercent,
+    setBrightnessPercent,
+    contrastPercent,
+    setContrastPercent,
+    saturationPercent,
+    setSaturationPercent,
+    resetSliceQuality,
     isRtlSlice,
     setIsRtlSlice,
     isHighResSlice,
@@ -477,6 +612,11 @@ export function useScrollSlicer({ yamlScrollId, imageItems, setImageItems }) {
     previewHeight,
     setPreviewHeight,
     batchOutputTargetHeight,
+    sliceQualityPreviewUrl,
+    sliceQualityPreviewMeta,
+    previewQualityFileIndex,
+    selectedPreviewIntervalIndex,
+    selectPreviewInterval,
     addRawSliceSources,
     runAutoSlice,
   };

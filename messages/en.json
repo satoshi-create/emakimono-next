@@ -66,7 +66,12 @@
     "previewScrollHint": "Panorama images: scroll horizontally to edit cut lines at both ends",
     "rawSlicePreviewAlt": "Source panorama preview {n}",
     "sliceWideBatchHint": "Some panels are extremely wide in output pixels—consider adding more cut lines.",
-    "sliceWideItem": "Panel {index}: {outputWidth}px wide"
+    "sliceWideItem": "Panel {index}: {outputWidth}px wide",
+    "slicePreviewSelectInterval": "Preview this panel with output settings",
+    "sliceOutputOneFramePreview": "Single-panel output (with quality settings)",
+    "sliceOutputOneFramePreviewAlt": "Preview of one sliced output panel",
+    "sliceOutputPreviewZoom": "Zoom to inspect",
+    "sliceOutputPreviewHint": "Click numbered badges to switch panels. Brightness, contrast, saturation, sharpness, and resize apply before generation."
   },
   "zoomLayer": {
     "dialogLabel": "Zoom view",

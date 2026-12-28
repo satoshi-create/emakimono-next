@@ -24,6 +24,12 @@ export function SlicePreviewCanvas({
   addCustomCutAtRatio,
   removeCustomCutAt,
   sortCustomCutsForFile,
+  sliceQualityPreviewUrl = "",
+  sliceQualityPreviewMeta = null,
+  previewQualityFileIndex = 0,
+  selectedPreviewIntervalIndex = 0,
+  selectPreviewInterval,
+  onOpenOutputPreview,
 }) {
   if (!(rawSlicePreviews.length > 0 || rawSlicePreviewUrl)) return null;
 
@@ -131,15 +137,30 @@ export function SlicePreviewCanvas({
                     }
                     style={previewFitMode === "scroll" ? { height: previewHeight } : undefined}
                   />
-                  {fileIntervals.map(([start, end], idx) => (
-                    <span
-                      key={`badge-${fileIndex}-${idx}`}
-                      className="absolute -translate-x-1/2 top-1.5 text-[11px] font-bold text-white bg-slate-900/75 px-1.5 py-0.5 rounded-none pointer-events-none"
-                      style={{ left: `${((start + end) / 2) * 100}%` }}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  ))}
+                  {fileIntervals.map(([start, end], idx) => {
+                    const isSelected =
+                      fileIndex === previewQualityFileIndex &&
+                      idx === selectedPreviewIntervalIndex;
+                    return (
+                      <button
+                        key={`badge-${fileIndex}-${idx}`}
+                        type="button"
+                        title={tDevUpload("slicePreviewSelectInterval")}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          selectPreviewInterval?.(fileIndex, idx);
+                        }}
+                        className={`absolute -translate-x-1/2 top-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded-none border-0 cursor-pointer ${
+                          isSelected
+                            ? "text-slate-900 bg-amber-300 ring-2 ring-amber-500"
+                            : "text-white bg-slate-900/75 hover:bg-slate-800/90"
+                        }`}
+                        style={{ left: `${((start + end) / 2) * 100}%` }}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </button>
+                    );
+                  })}
                   {sliceMode === "custom"
                     ? fileCuts.map((ratio, cutIndex) => (
                         <div
@@ -169,6 +190,40 @@ export function SlicePreviewCanvas({
                       ))}
                 </div>
               </div>
+              {fileIndex === previewQualityFileIndex &&
+              sliceQualityPreviewUrl &&
+              sliceQualityPreviewMeta?.fileIndex === fileIndex ? (
+                <div className="flex flex-col gap-1 mt-2 border-t border-slate-200 pt-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-semibold text-slate-600">
+                      {tDevUpload("sliceOutputOneFramePreview")}
+                      {sliceQualityPreviewMeta.label
+                        ? ` · ${sliceQualityPreviewMeta.label}`
+                        : ""}
+                      {sliceQualityPreviewMeta.width
+                        ? ` · ${sliceQualityPreviewMeta.width}×${sliceQualityPreviewMeta.height}px`
+                        : ""}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenOutputPreview?.()}
+                      className="px-2 py-0.5 text-[11px] font-semibold rounded-none border border-sky-500 bg-sky-50 text-sky-800 cursor-pointer"
+                    >
+                      {tDevUpload("sliceOutputPreviewZoom")}
+                    </button>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={sliceQualityPreviewUrl}
+                    alt={tDevUpload("sliceOutputOneFramePreviewAlt")}
+                    onClick={() => onOpenOutputPreview?.()}
+                    className="block w-auto max-w-full max-h-[200px] border border-slate-200 bg-slate-50 cursor-zoom-in object-contain"
+                  />
+                  <p className="m-0 text-[10px] text-slate-500">
+                    {tDevUpload("sliceOutputPreviewHint")}
+                  </p>
+                </div>
+              ) : null}
             </div>
           </div>
         );
