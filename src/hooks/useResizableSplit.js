@@ -10,7 +10,9 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
-export function useResizableSplit(defaultRatio = 0.55) {
+export function useResizableSplit(defaultRatio = 0.55, options = {}) {
+  const minRatio = options.minRatio ?? MIN_RATIO;
+  const maxRatio = options.maxRatio ?? MAX_RATIO;
   const [emakiRatio, setEmakiRatio] = useState(defaultRatio);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -31,7 +33,7 @@ export function useResizableSplit(defaultRatio = 0.55) {
       if (saved !== null) {
         const parsed = parseFloat(saved);
         if (!Number.isNaN(parsed)) {
-          const clamped = clamp(parsed, MIN_RATIO, MAX_RATIO);
+          const clamped = clamp(parsed, minRatio, maxRatio);
           setEmakiRatio(clamped);
           dragStateRef.current.latestRatio = clamped;
         }
@@ -88,8 +90,8 @@ export function useResizableSplit(defaultRatio = 0.55) {
 
       const nextRatio = clamp(
         dragStateRef.current.startRatio + deltaY / height,
-        MIN_RATIO,
-        MAX_RATIO
+        minRatio,
+        maxRatio
       );
       dragStateRef.current.latestRatio = nextRatio;
       setEmakiRatio(nextRatio);
@@ -134,7 +136,7 @@ export function useResizableSplit(defaultRatio = 0.55) {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseup", handleUp);
     };
-  }, [isDragging, cyclePreset, saveRatio]);
+  }, [isDragging, cyclePreset, saveRatio, minRatio, maxRatio]);
 
   const handlePointerDown = useCallback(
     (e) => {

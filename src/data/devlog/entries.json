@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Add \"Kujiratori no Zu\" whaling handscroll with 27 slices and metadata",
+    "description": "Added the Edo-period whaling handscroll \"Kujiratori no Zu\" (27 RTL slices) with multilingual metadata, scene descriptions, thumb, and OGP.",
+    "tags": [
+      "Data",
+      "Content",
+      "Next.js"
+    ],
+    "page_url": "https://emakimono.com/kujiratori_no_zu"
+  },
+  {
     "date": "2026-12-24",
     "title": "Add Isanaemaki whale scroll, commentary bar footer layout, and scroll_id guards",
     "description": "Added the Isanaemaki whale scroll with R2 sync, moved commentary bar controls to the footer, and added preflight guards against reserved scroll_id values.",

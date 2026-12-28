@@ -23,6 +23,10 @@ import { SplitResizeHandle } from "@/components/emaki/layout/SplitResizeHandle";
 import styles from "@/components/emaki/layout/emakiConteinerStyles";
 import commentaryStyles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import { buildViewerThemeStyle } from "@/theme/colorMode";
+import {
+  PORTRAIT_SPLIT_COMMENTARY_MIN_PX,
+  usePortraitSplitSync,
+} from "@/hooks/emaki/usePortraitSplitSync";
 
 const QuizFab = dynamic(
   () => import("@/components/emaki/quiz/QuizFab"),
@@ -100,39 +104,20 @@ const EmakiContainer = ({
 
   const stageTouchAction = "pan-x pan-y";
 
-  const split = useResizableSplit(0.55);
+  const split = useResizableSplit(0.55, { maxRatio: 0.65 });
   const portraitSplitActive =
     layoutState.orientation === "portrait" &&
     layoutState.hasCommentaryData &&
     !layoutState.ebikiPickerEnabled &&
     !layoutState.viewerLayout.isFullscreen;
 
-  const SPLIT_RESIZE_HANDLE_PX = 20;
-  useEffect(() => {
-    if (!portraitSplitActive) return;
-    const el = split.containerRef.current;
-    if (!el) return;
-    const syncSplitEmakiPx = () => {
-      const containerH = el.getBoundingClientRect().height;
-      if (containerH <= 0) return;
-      const emakiPx = Math.floor(
-        Math.max(
-          100,
-          (containerH - SPLIT_RESIZE_HANDLE_PX) * split.emakiRatio
-        )
-      );
-      el.style.setProperty("--split-emaki-px", `${emakiPx}px`);
-    };
-    const ro = new ResizeObserver(() => {
-      syncSplitEmakiPx();
-    });
-    ro.observe(el);
-    syncSplitEmakiPx();
-    return () => {
-      ro.disconnect();
-      el.style.removeProperty("--split-emaki-px");
-    };
-  }, [portraitSplitActive, split.emakiRatio, split.containerRef]);
+  usePortraitSplitSync({
+    portraitSplitActive,
+    splitContainerRef: split.containerRef,
+    articleRef: refs.articleRef,
+    emakiRatio: split.emakiRatio,
+    readingDirection: data?.readingDirection,
+  });
 
   const spotConfig = useMemo(
     () => resolveScrollSpotConfig(data, {
@@ -351,7 +336,7 @@ const EmakiContainer = ({
               className="emaki-portrait-split-commentary flex min-h-0 flex-col overflow-hidden"
               style={{
                 flex: `${1 - split.emakiRatio} 1 0%`,
-                minHeight: "120px",
+                minHeight: `${PORTRAIT_SPLIT_COMMENTARY_MIN_PX}px`,
               }}
             >
               {commentaryBarNode}
