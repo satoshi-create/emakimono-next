@@ -192,6 +192,7 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            bounds={[[-85.0511, -180], [85.0511, 180]]}
             noWrap
           />
           <MapFitPins positions={pinPositions} />
