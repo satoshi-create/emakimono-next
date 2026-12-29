@@ -5,12 +5,14 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-LOCALE_ORDER = ("en", "zh-Hans", "zh-Hant", "ja")
+LOCALE_ORDER = ("en", "ja", "fr", "es", "ko", "zh-Hans")
 LOCALE_LABELS = {
     "en": "en",
-    "zh-Hans": "zh-Hans",
-    "zh-Hant": "zh-Hant",
     "ja": "ja (海外)",
+    "fr": "fr",
+    "es": "es",
+    "ko": "ko",
+    "zh-Hans": "zh-Hans",
 }
 
 OVERSEAS_COUNTRY_JAPAN = "Japan"
@@ -18,13 +20,19 @@ OVERSEAS_COUNTRY_JAPAN = "Japan"
 
 def locale_from_page_path(page_path: str) -> str:
     path = page_path or ""
-    if path.startswith("/en/") or path == "/en":
-        return "en"
-    if path.startswith("/zh-Hans/") or path == "/zh-Hans":
+    if path == "/ja" or path.startswith("/ja/"):
+        return "ja"
+    if path == "/fr" or path.startswith("/fr/"):
+        return "fr"
+    if path == "/es" or path.startswith("/es/"):
+        return "es"
+    if path == "/ko" or path.startswith("/ko/"):
+        return "ko"
+    if path == "/zh-Hans" or path.startswith("/zh-Hans/"):
         return "zh-Hans"
-    if path.startswith("/zh-Hant/") or path == "/zh-Hant":
-        return "zh-Hant"
-    return "ja"
+    if path == "/en" or path.startswith("/en/"):
+        return "en"
+    return "en"
 
 
 def is_estimated_bot(row: dict[str, Any]) -> bool:

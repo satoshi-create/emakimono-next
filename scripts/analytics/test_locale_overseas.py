@@ -14,9 +14,16 @@ from locale_overseas import (
 
 class LocaleOverseasTests(unittest.TestCase):
     def test_locale_from_page_path(self) -> None:
+        self.assertEqual(locale_from_page_path("/"), "en")
+        self.assertEqual(locale_from_page_path("/kusouzumaki"), "en")
+        self.assertEqual(locale_from_page_path("/en"), "en")
         self.assertEqual(locale_from_page_path("/en/foo"), "en")
-        self.assertEqual(locale_from_page_path("/zh-Hans/foo"), "zh-Hans")
+        self.assertEqual(locale_from_page_path("/ja"), "ja")
         self.assertEqual(locale_from_page_path("/ja/foo"), "ja")
+        self.assertEqual(locale_from_page_path("/fr/foo"), "fr")
+        self.assertEqual(locale_from_page_path("/es/foo"), "es")
+        self.assertEqual(locale_from_page_path("/ko/foo"), "ko")
+        self.assertEqual(locale_from_page_path("/zh-Hans/foo"), "zh-Hans")
 
     def test_bot_singapore_desktop(self) -> None:
         row = {
