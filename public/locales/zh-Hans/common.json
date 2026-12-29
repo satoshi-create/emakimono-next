@@ -203,6 +203,9 @@
       "timeline": {
         "label": "年表"
       },
+      "worldMap": {
+        "label": "世界绘卷地图"
+      },
       "about": {
         "label": "About"
       },
@@ -573,6 +576,24 @@
     "railShowFewerCards": "收起 ←",
     "ctaGallery": "查看绘卷卡片",
     "ctaRanking": "查看排行榜"
+  },
+  "worldMap": {
+    "pagetitle": "世界绘卷地图",
+    "metaDesc": "在地图上探索世界各地绘卷、叙事长卷相关的制作与收藏地点，可从标注直接进入横向滚动鉴赏。",
+    "breadcrumb": "世界绘卷地图",
+    "sectionTitle": "世界绘卷地图",
+    "lead": "从九相图、鸟兽戏画到贝叶挂毯、清明上河图——在世界地图上察看卷轴文化的渊源，并进入各作品的鉴赏。",
+    "filterAll": "全部",
+    "filterFeatured": "仅精选作品",
+    "viewScroll": "打开鉴赏",
+    "mapLoading": "正在加载地图…",
+    "homeViewLink": "查看世界绘卷地图 →",
+    "regions": {
+      "east-asia": "东亚",
+      "europe": "欧洲",
+      "southeast-asia": "东南亚",
+      "americas": "美洲"
+    }
   },
   "timeline": {
     "pagetitle": "绘卷与世界故事年表",

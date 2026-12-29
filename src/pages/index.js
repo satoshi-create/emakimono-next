@@ -7,6 +7,12 @@ import HomeLatestScrolls, {
   getLatestScrollTitleens,
 } from "@/components/home/HomeLatestScrolls";
 import HomePublicBoards from "@/components/home/HomePublicBoards";
+import { buildWorldMapEntries } from "@/lib/worldMap/buildWorldMapEntries";
+import {
+  emakiDisplayTitle,
+  formatCountryLabel,
+} from "@/utils/emakiDisplayTitle";
+import dynamic from "next/dynamic";
 import TopRanking from "@/components/emaki/ranking/TopRanking";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -14,6 +20,7 @@ import Head from "@/components/meta/Meta";
 import CustomTagCloud from "@/components/keyword/CustomTagCloud";
 import CardA from "@/components/ui/CardA";
 import Title from "@/components/ui/Title";
+import worldMapStyles from "@/components/world-map/worldMapStyles";
 import emakisData from "@/data/scroll-metadata";
 import ExtractingListData from "@/utils/ExtractingListData";
 import { isKusouzuScroll } from "@/utils/buildKusouzuHubData";
@@ -25,7 +32,6 @@ import {
 import { filterEmakisForHub, getAllHubPages } from "@/libs/hubPages";
 import { fetchRankingPageViews } from "@/libs/api/fetchRankingPageViews";
 import { buildRankingData } from "@/utils/buildRankingData";
-import { emakiDisplayTitle } from "@/utils/emakiDisplayTitle";
 import { removeNestedEmakisObj } from "@/utils/emakiList";
 import { keywordItem, useLocaleMeta } from "@/utils/func";
 import "lazysizes";
@@ -35,6 +41,22 @@ import { useRouter } from "next/router";
 import { useMemo } from "react";
 
 const isChoujuScroll = (emaki) => emaki.title.includes("鳥獣人物戯画絵巻");
+
+/** トップのポラロイド・ホワイトボード（BETA）— true で HomePublicBoards を再表示 */
+const SHOW_HOME_POLAROID_BOARD = false;
+
+const WorldScrollMap = dynamic(
+  () => import("@/components/world-map/WorldScrollMap"),
+  { ssr: false }
+);
+
+function localizeMapCountry(meta, locale) {
+  if (!meta) return "";
+  if (locale === "ja") return meta.country || "";
+  if (locale === "zh-Hans" && meta.country_zh) return meta.country_zh;
+  if (locale === "fr" && meta.country_fr) return meta.country_fr;
+  return formatCountryLabel(meta.countryen, locale) || meta.countryen || "";
+}
 
 /** JSON-LD: WebPage + ItemList（テーマハブ + 注目絵巻） */
 const buildHomeJsonLd = ({
@@ -108,7 +130,13 @@ const buildHomeJsonLd = ({
   );
 };
 
-const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {}, heroStatsBySlug = {} }) => {
+const Home = ({
+  popularEmakis = [],
+  themeHubs = [],
+  heroScenesBySlug = {},
+  heroStatsBySlug = {},
+  mapEntries = [],
+}) => {
   const { t: tCommon } = useTranslation("common");
   const { t: meta } = useLocaleMeta();
   const { locale, defaultLocale } = useRouter();
@@ -165,7 +193,24 @@ const Home = ({ popularEmakis = [], themeHubs = [], heroScenesBySlug = {}, heroS
       />
       <HomeLatestScrolls />
       <TopRanking bcg="var(--clr-surface)" emakis={popularEmakis} />
-      <HomePublicBoards />
+      {SHOW_HOME_POLAROID_BOARD ? (
+        <HomePublicBoards />
+      ) : mapEntries.length > 0 ? (
+        <section
+          className="section-grid section-padding"
+          aria-label={tCommon("worldMap.sectionTitle")}
+          style={{ background: "var(--clr-surface)" }}
+        >
+          <Title sectiontitle={tCommon("worldMap.sectionTitle")} />
+          <p className={worldMapStyles.lead}>{tCommon("worldMap.lead")}</p>
+          <WorldScrollMap
+            entries={mapEntries}
+            t={tCommon}
+            showList={false}
+            showMapCta
+          />
+        </section>
+      ) : null}
       <HomeHubSection hubs={themeHubs} surface />
       {allKeywords.length > 0 && (
         <section className="section-grid section-padding">
@@ -260,13 +305,27 @@ export const getStaticProps = async ({ locale }) => {
     }
   }
 
+  const resolvedLocale = locale ?? "ja";
+  const rawMapEntries = buildWorldMapEntries();
+  const mapEntries = rawMapEntries.map(
+    ({ meta, countryen, readingDirection, theme, ...rest }) => ({
+      ...rest,
+      countryen: countryen ?? null,
+      readingDirection,
+      theme: theme ?? null,
+      displayTitle: emakiDisplayTitle(meta, resolvedLocale) || rest.titleen || "",
+      countryLabel: localizeMapCountry(meta, resolvedLocale) || null,
+    })
+  );
+
   return {
     props: {
       popularEmakis,
       themeHubs,
       heroScenesBySlug,
       heroStatsBySlug,
-      ...(await serverSideTranslations(locale ?? "ja", ["common"])),
+      mapEntries,
+      ...(await serverSideTranslations(resolvedLocale, ["common"])),
     },
     // /ranking と同様。人気枠を初回 HTML に載せ CLS を防ぐ
     revalidate: 86400,

@@ -202,6 +202,9 @@
       "timeline": {
         "label": "Cronología"
       },
+      "worldMap": {
+        "label": "Mapa mundial de rollos"
+      },
       "about": {
         "label": "Acerca de"
       },
@@ -572,6 +575,24 @@
     "railShowFewerCards": "Mostrar menos ←",
     "ctaGallery": "Ver tarjetas de emaki",
     "ctaRanking": "Ver clasificaciones"
+  },
+  "worldMap": {
+    "pagetitle": "Mapa mundial de rollos",
+    "metaDesc": "Explora en un mapa los lugares vinculados a rollos pictóricos y narrativos de todo el mundo. Abre cada pin en el visor de desplazamiento horizontal.",
+    "breadcrumb": "Mapa mundial de rollos",
+    "sectionTitle": "Mapa mundial de rollos",
+    "lead": "Del Kusōzu y el Chōjū-giga al Tapiz de Bayeux y el Qingming: descubre dónde echó raíz la cultura del rollo y entra en cada obra.",
+    "filterAll": "Todo",
+    "filterFeatured": "Solo destacados",
+    "viewScroll": "Abrir en el visor",
+    "mapLoading": "Cargando mapa…",
+    "homeViewLink": "Ver el mapa mundial de rollos →",
+    "regions": {
+      "east-asia": "Asia Oriental",
+      "europe": "Europa",
+      "southeast-asia": "Sudeste asiático",
+      "americas": "Américas"
+    }
   },
   "timeline": {
     "pagetitle": "Cronología de los emaki y la historia del mundo",

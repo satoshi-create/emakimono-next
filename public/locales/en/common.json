@@ -213,6 +213,9 @@
       "timeline": {
         "label": "Timeline"
       },
+      "worldMap": {
+        "label": "World Scroll Map"
+      },
       "about": {
         "label": "About"
       },
@@ -583,6 +586,24 @@
     "railShowFewerCards": "Show fewer ←",
     "ctaGallery": "Browse emaki cards",
     "ctaRanking": "View rankings"
+  },
+  "worldMap": {
+    "pagetitle": "World Scroll Map",
+    "metaDesc": "Explore where picture scrolls and narrative scrolls were made or are kept around the world. Open any pin in the horizontal scroll viewer.",
+    "breadcrumb": "World Scroll Map",
+    "sectionTitle": "World Scroll Map",
+    "lead": "From Kusōzu and Chōjū-giga to the Bayeux Tapestry and Qingming scroll—see where scroll culture took root, then step into each work.",
+    "filterAll": "All",
+    "filterFeatured": "Featured only",
+    "viewScroll": "Open in viewer",
+    "mapLoading": "Loading map…",
+    "homeViewLink": "Explore the World Scroll Map →",
+    "regions": {
+      "east-asia": "East Asia",
+      "europe": "Europe",
+      "southeast-asia": "Southeast Asia",
+      "americas": "Americas"
+    }
   },
   "timeline": {
     "pagetitle": "Emaki & the World's Story Timeline",

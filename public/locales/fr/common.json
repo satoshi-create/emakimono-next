@@ -202,6 +202,9 @@
       "timeline": {
         "label": "Chronologie"
       },
+      "worldMap": {
+        "label": "Carte mondiale des rouleaux"
+      },
       "about": {
         "label": "À propos"
       },
@@ -572,6 +575,24 @@
     "railShowFewerCards": "Afficher moins ←",
     "ctaGallery": "Voir les cartes d’emaki",
     "ctaRanking": "Voir les classements"
+  },
+  "worldMap": {
+    "pagetitle": "Carte mondiale des rouleaux",
+    "metaDesc": "Parcourez sur une carte les lieux liés à la création ou à la conservation des rouleaux illustrés et narratifs du monde. Ouvrez chaque épingle dans le visualiseur horizontal.",
+    "breadcrumb": "Carte mondiale des rouleaux",
+    "sectionTitle": "Carte mondiale des rouleaux",
+    "lead": "Du Kusōzu au Chōjū-giga, de la Tapisserie de Bayeux à la Quête le long de la rivière — découvrez où la culture du rouleau s’est enracinée, puis entrez dans chaque œuvre.",
+    "filterAll": "Tout",
+    "filterFeatured": "Œuvres à la une",
+    "viewScroll": "Ouvrir le visualiseur",
+    "mapLoading": "Chargement de la carte…",
+    "homeViewLink": "Voir la carte mondiale des rouleaux →",
+    "regions": {
+      "east-asia": "Asie de l’Est",
+      "europe": "Europe",
+      "southeast-asia": "Asie du Sud-Est",
+      "americas": "Amériques"
+    }
   },
   "timeline": {
     "pagetitle": "Chronologie des emaki et du récit du monde",

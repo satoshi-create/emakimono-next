@@ -731,6 +731,45 @@ export const trackBoardView = ({ boardType, boardId = "", itemCount = 0 }) => {
   });
 };
 
+// =====================================================
+// 世界巻物マップ（/map）
+// =====================================================
+
+export const trackMapView = ({ map_scope = "world" } = {}) => {
+  sendEvent("map_view", { map_scope });
+};
+
+export const trackMapPinClick = ({
+  emaki_id,
+  countryen = "",
+  lat,
+  lng,
+} = {}) => {
+  sendEvent("map_pin_click", {
+    emaki_id: emaki_id || "",
+    countryen,
+    lat,
+    lng,
+  });
+};
+
+export const trackMapFilterSelect = ({
+  filter_type,
+  filter_value,
+} = {}) => {
+  sendEvent("map_filter_select", {
+    filter_type: filter_type || "",
+    filter_value: filter_value || "",
+  });
+};
+
+export const trackMapToViewerClick = ({ emaki_id, source = "pin" } = {}) => {
+  sendEvent("map_to_viewer_click", {
+    emaki_id: emaki_id || "",
+    source,
+  });
+};
+
 /**
  * ポラロイドボードへの新規カード投稿計測
  * @param {Object} params

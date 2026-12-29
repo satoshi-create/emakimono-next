@@ -1,0 +1,52 @@
+{
+  "kusouzumaki": {
+    "lat": 35.0116,
+    "lng": 135.7681,
+    "region": "east-asia",
+    "featured": true,
+    "theme": "kusouzu"
+  },
+  "Chōjū-jinbutsu-giga_first": {
+    "lat": 35.0604,
+    "lng": 135.6788,
+    "region": "east-asia",
+    "featured": true,
+    "theme": "chouju-giga"
+  },
+  "bayeux_tapestry": {
+    "lat": 49.2765,
+    "lng": -0.7024,
+    "region": "europe",
+    "featured": true
+  },
+  "allegory_of_good_and_bad_government": {
+    "lat": 43.3188,
+    "lng": 11.3308,
+    "region": "europe",
+    "featured": true
+  },
+  "the_story_of_nastagio_degli_onesti": {
+    "lat": 43.7696,
+    "lng": 11.2558,
+    "region": "europe",
+    "featured": false
+  },
+  "along_the_river_during_the_qingming_festival": {
+    "lat": 34.7973,
+    "lng": 114.3076,
+    "region": "east-asia",
+    "featured": true
+  },
+  "burmese_royal_procession_parabaik": {
+    "lat": 21.975,
+    "lng": 96.0836,
+    "region": "southeast-asia",
+    "featured": true
+  },
+  "codex_borgia_rites": {
+    "lat": 19.0414,
+    "lng": -98.2063,
+    "region": "americas",
+    "featured": true
+  }
+}

@@ -213,6 +213,9 @@
       "timeline": {
         "label": "年表"
       },
+      "worldMap": {
+        "label": "世界巻物マップ"
+      },
       "about": {
         "label": "About"
       },
@@ -583,6 +586,24 @@
     "railShowFewerCards": "表示を減らす ←",
     "ctaGallery": "絵巻カードを見る",
     "ctaRanking": "ランキングを見る"
+  },
+  "worldMap": {
+    "pagetitle": "世界巻物マップ",
+    "metaDesc": "世界各地で生まれた絵巻・物語図巻の制作や所蔵に関わる場所を地図上でたどれます。ピンや一覧から横スクロールビューアへそのまま開けます。",
+    "breadcrumb": "世界巻物マップ",
+    "sectionTitle": "世界巻物マップ",
+    "lead": "九相図や鳥獣戯画、ベイユー・タペストリー、清明上河図など。巻物文化が根ざした土地を世界地図で眺め、作品ごとの鑑賞へつながります。",
+    "filterAll": "すべて",
+    "filterFeatured": "注目作品のみ",
+    "viewScroll": "ビューアで開く",
+    "mapLoading": "地図を読み込み中…",
+    "homeViewLink": "世界巻物マップを見る →",
+    "regions": {
+      "east-asia": "東アジア",
+      "europe": "ヨーロッパ",
+      "southeast-asia": "東南アジア",
+      "americas": "アメリカ大陸"
+    }
   },
   "timeline": {
     "pagetitle": "絵巻と世界の物語年表",

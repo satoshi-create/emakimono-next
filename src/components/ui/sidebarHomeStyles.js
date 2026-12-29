@@ -5,7 +5,7 @@ export const styles = {
     "sh-wrapper fixed inset-0 w-full h-[100dvh] m-0 p-0 bg-[#000000cc] z-[555] opacity-0 invisible pointer-events-none [transition:opacity_0.25s_ease,visibility_0.25s_ease]",
   active: "sh-active",
   aside:
-    "sh-aside absolute inset-0 flex flex-col items-stretch w-full h-full m-0 p-0 box-border bg-[#111] rounded-none shadow-none [font-family:var(--title-font)] capitalize overflow-hidden translate-x-full transition-transform duration-[250ms] ease-out",
+    "sh-aside absolute inset-0 flex flex-col items-stretch w-full h-full m-0 p-0 box-border bg-[#111] rounded-none shadow-none [font-family:var(--title-font)] capitalize overflow-hidden transition-[transform,translate] duration-[250ms] ease-out",
   navLink: "sh-nav-link text-center",
   linksNameAlpha:
     "sh-links-name-alpha text-[20px] text-[var(--clr-white)] transition-[var(--transition)] flex items-center gap-x-[5px]",

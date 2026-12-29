@@ -82,6 +82,7 @@ export const navGroups = [
         path: "/manga-roots",
       },
       { labelKey: "nav.items.timeline.label", path: "/timeline" },
+      { labelKey: "nav.items.worldMap.label", path: "/map" },
       { labelKey: "nav.items.guide.label", path: "/guide" },
     ],
   },

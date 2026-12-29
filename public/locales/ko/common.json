@@ -202,6 +202,9 @@
       "timeline": {
         "label": "에마키·일본사 연표"
       },
+      "worldMap": {
+        "label": "세계 롤 맵"
+      },
       "about": {
         "label": "About"
       },
@@ -572,6 +575,24 @@
     "railShowFewerCards": "간단히 보기 ←",
     "ctaGallery": "에마키 카드 보기",
     "ctaRanking": "랭킹 보기"
+  },
+  "worldMap": {
+    "pagetitle": "세계 롤 맵",
+    "metaDesc": "세계 각지의 그림 롤·이야기 롤과 연결된 장소를 지도에서 탐색합니다. 핀에서 가로 스크롤 뷰어로 바로 열 수 있습니다.",
+    "breadcrumb": "세계 롤 맵",
+    "sectionTitle": "세계 롤 맵",
+    "lead": "구소즈·초중희화가부터 바이외 태피스트리, 청명상하도까지. 롤 문화가 뿌리내린 곳을 세계 지도에서 살펴보고 각 작품으로 이어집니다.",
+    "filterAll": "전체",
+    "filterFeatured": "주요 작품만",
+    "viewScroll": "뷰어에서 열기",
+    "mapLoading": "지도 불러오는 중…",
+    "homeViewLink": "세계 회화 지도 보기 →",
+    "regions": {
+      "east-asia": "동아시아",
+      "europe": "유럽",
+      "southeast-asia": "동남아시아",
+      "americas": "아메리카"
+    }
   },
   "timeline": {
     "pagetitle": "에마키와 세계 이야기 연표",
