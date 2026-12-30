@@ -21,6 +21,7 @@ import { buildI18nStaticPaths } from "@/utils/i18nStaticPaths";
 import { getFolkloreItemById } from "@/data/folklore/folkloreIndex";
 import { useLocaleMeta } from "@/utils/func";
 import { resolveLinkIdByChapter } from "@/utils/resolveQuizJump";
+import { devDeleteScroll } from "@/libs/dev/devDeleteScroll";
 import { useRouter } from "next/router";
 import {useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
@@ -38,6 +39,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
   const {
     navIndex,
     setnavIndex,
+    devToolsVisible,
     setHash,
     orientation,
     toggleFullscreen,
@@ -260,29 +262,12 @@ const Emaki = ({ data, locale, locales, slug }) => {
     }
   };
 
-  const handleDevDeleteScroll = async () => {
-    if (!data?.titleen) return;
-    const label = data.title || data.titleen;
-    const confirmed = window.confirm(
-      `開発環境: 「${label}」（${data.titleen}）のローカルJSON・画像・サムネイルを削除しますか？`
-    );
-    if (!confirmed) return;
-    try {
-      const res = await fetch("/api/dev/delete-scroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ titleen: data.titleen }),
-      });
-      const payload = await res.json();
-      if (res.ok && payload.ok) {
-        window.location.href = "/";
-        return;
-      }
-      alert(payload?.error || payload?.message || "削除に失敗しました");
-    } catch (err) {
-      alert(err?.message || "削除に失敗しました");
-    }
-  };
+  const handleDevDeleteScroll = () =>
+    devDeleteScroll({
+      titleen: data.titleen,
+      title: data.title,
+      t: tc,
+    });
 
   return (
     <>
@@ -300,7 +285,7 @@ const Emaki = ({ data, locale, locales, slug }) => {
       <SceneLikeCountsProvider emakiId={data.titleen}>
         {matchMediaContainer(toggleFullscreen, orientation)}
       </SceneLikeCountsProvider>
-      {process.env.NODE_ENV === "development" && data?.titleen ? (
+      {devToolsVisible && data?.titleen ? (
         <button
           type="button"
           onClick={handleDevDeleteScroll}

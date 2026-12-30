@@ -32,6 +32,7 @@ const ZoomPlayerControls = ({
   t,
   zoomMessages,
   isShortUI,
+  isPortrait = false,
   isCleanMode,
   setIsCleanMode,
   isZoomPlaying,
@@ -167,8 +168,30 @@ const ZoomPlayerControls = ({
 
   return (
     <>
+      {/* スマホ縦・ライブ対話モード: 復帰ボタンのみ */}
+      {isPortrait && isCleanMode && (
+        <div
+          className="pointer-events-auto absolute left-3 top-3 z-[70] flex items-center"
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3 text-xs font-medium leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+            onClick={() => setIsCleanMode(false)}
+            aria-label={zoomMessages.cleanModeExit}
+            title={zoomMessages.cleanModeExit}
+            aria-pressed
+          >
+            <FontAwesomeIcon icon={faEye} />
+            <span>{zoomMessages.cleanModeExit}</span>
+          </button>
+        </div>
+      )}
+
       {/* 縦画面ズーム: 上部プレイヤーバー（閉じる・自動再生・クリーン表示） */}
-      {isShortUI && (
+      {isShortUI && (!isCleanMode || !isPortrait) && (
         <div
           className="absolute top-3 left-3 z-[70] flex items-center gap-2 pointer-events-auto"
           onMouseDown={(e) => e.stopPropagation()}

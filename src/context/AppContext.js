@@ -61,6 +61,9 @@ const defaultAppContext = {
   loading: false,
   rankingData: [],
   windowHeight: 0,
+
+  // 開発用 UI（development のみ有効）
+  devToolsVisible: false,
 };
 
 /** Shared app shell state — import from here, not from _app.js (avoids circular deps). */

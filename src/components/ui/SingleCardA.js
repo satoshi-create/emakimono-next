@@ -14,6 +14,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
 import emakisData from "@/data/scroll-metadata";
+import { devDeleteScroll } from "@/libs/dev/devDeleteScroll";
 import { resolveRotatingThumb } from "@/data/thumbRotationConfig";
 import { isCloudflareDeliveredUrl } from "@/utils/cloudflareImageUrl";
 import { useTranslation } from "next-i18next";
@@ -39,7 +40,8 @@ const SingleCardA = ({
 }) => {
   const { locale, asPath } = useRouter();
   const { t } = useTranslation("common");
-  const { closeSearchModal, rankingData } = useContext(AppContext);
+  const { closeSearchModal, rankingData, devToolsVisible } =
+    useContext(AppContext);
   const resolvedThumbInfo = useMemo(() => {
     const fullRecord = Array.isArray(emakisData)
       ? emakisData.find((e) => e && e.titleen === item?.titleen)
@@ -85,32 +87,10 @@ const SingleCardA = ({
     author && `（${author}）`
   }の全シーンを、縦書き、横スクロールで楽しむことができます。`;
 
-  const handleDevDeleteScroll = async (e) => {
+  const handleDevDeleteScroll = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    const confirmed = window.confirm(
-      `開発環境: 「${title || titleen}」（${titleen}）のローカルJSON・画像・サムネイルを削除しますか？`
-    );
-    if (!confirmed) return;
-    try {
-      const res = await fetch("/api/dev/delete-scroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ titleen }),
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        window.location.reload();
-      } else {
-        alert(
-          data.error ||
-            data.message ||
-            `削除に失敗しました (${res.status})`
-        );
-      }
-    } catch (err) {
-      alert(err?.message || String(err));
-    }
+    void devDeleteScroll({ titleen, title, t });
   };
 
   const handleCardClick = (e) => {
@@ -140,7 +120,7 @@ const SingleCardA = ({
         </h4>
       )}
       <div className={styles.card} style={{ position: "relative" }}>
-        {process.env.NODE_ENV === "development" && titleen ? (
+        {devToolsVisible && titleen ? (
           <button
             type="button"
             aria-label="開発: 作品削除"

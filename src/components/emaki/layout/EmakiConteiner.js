@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { isPortraitLiveDialogueActive } from "@/libs/viewer/portraitLiveDialogue";
 /**
  * EmakiConteiner.js
  *
@@ -94,6 +95,22 @@ const EmakiContainer = ({
     onZoomChange?.(Boolean(layoutState?.isZoomed));
   }, [layoutState?.isZoomed, onZoomChange]);
 
+  const [isPortraitLiveDialogue, setIsPortraitLiveDialogue] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onZoomCleanMode = (e) => {
+      setIsPortraitLiveDialogue(Boolean(e?.detail?.clean));
+    };
+    window.addEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+    return () =>
+      window.removeEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+  }, []);
+
+  const portraitLiveMaximized = isPortraitLiveDialogueActive({
+    orientation: layoutState.orientation,
+    isZoomCleanMode: isPortraitLiveDialogue,
+  });
+
   const { backgroundImage } = data;
 
   const stageTouchAction = "pan-x pan-y";
@@ -139,6 +156,12 @@ const EmakiContainer = ({
                 minHeight: 0,
                 display: "flex",
                 flexDirection: "column",
+                ...(portraitLiveMaximized
+                  ? {
+                      "--commentary-bar-h": "0px",
+                      "--commentary-bar-full-h": "0px",
+                    }
+                  : null),
               }
             : null),
           width: layoutState.toggleFullscreen ? "100%" : undefined,
@@ -260,8 +283,9 @@ const EmakiContainer = ({
               left: 0,
               right: 0,
               top: 0,
-              bottom:
-                "var(--commentary-bar-full-h, var(--commentary-bar-h, 0px))",
+              bottom: portraitLiveMaximized
+                ? 0
+                : "var(--commentary-bar-full-h, var(--commentary-bar-h, 0px))",
               pointerEvents: "none",
               zIndex: 65,
             }}

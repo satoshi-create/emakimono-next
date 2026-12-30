@@ -16,6 +16,7 @@ import * as gtag from "@/libs/api/gtag";
 import { initEngagementTracking } from "@/libs/api/measurementUtils";
 import { isWithdrawnScroll } from "@/libs/constants/withdrawnScrolls";
 import useEmakiFullscreen from "@/hooks/useEmakiFullscreen";
+import { useDevToolsVisible } from "@/hooks/dev/useDevToolsVisible";
 import { querySceneSection } from "@/utils/emakiSceneDom";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -111,6 +112,7 @@ function MyApp({ Component, pageProps, router }) {
   const [rankingData, setRankingData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [windowHeight, setWindowHeight] = useState(0);
+  const { devToolsVisible } = useDevToolsVisible();
 
   async function fetchData() {
     setLoading(true);
@@ -441,6 +443,7 @@ function MyApp({ Component, pageProps, router }) {
         isHelpModalOpen,
         openHelpModal,
         closeHelpModal,
+        devToolsVisible,
       }}
     >
       {/* google analytics */}

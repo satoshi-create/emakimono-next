@@ -7,6 +7,7 @@ import styles from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import FolkloreDetailSheet from "@/components/emaki/folklore/FolkloreDetailSheet";
 import FolkloreToggleButton from "@/components/emaki/folklore/FolkloreToggleButton";
 import PortraitCommentaryBar from "@/components/emaki/viewer/PortraitCommentaryBar";
+import { shouldHidePortraitCommentary } from "@/libs/viewer/portraitLiveDialogue";
 import CommentarySectionIndex from "@/components/emaki/commentary/CommentarySectionIndex";
 import { resolveActivePanel } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import {
@@ -666,9 +667,19 @@ const SceneCommentaryBar = ({
       </div>
     ) : null;
 
+  // スマホ縦ライブ対話モード: コメンタリーバー全体を非表示（目次モーダルは残す）
+  if (
+    shouldHidePortraitCommentary({
+      orientation,
+      isZoomCleanMode,
+      isFullscreen,
+    })
+  ) {
+    return sectionIndexModal ?? null;
+  }
+
   // 縦画面ズーム中は右端の「解説」アイコンから開くため、再オープンピルは描画しない
   // （独立目次モーダルだけは単独で開けるよう描画する）
-  if (shell.closed && isZoomed && isZoomCleanMode) return null;
   if (shell.closed && isZoomed && isShortUI) return sectionIndexModal;
 
   if (shell.closed) {

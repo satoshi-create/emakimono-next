@@ -2,6 +2,7 @@ import { useRouter } from "next/router";
 
 /**
  * URL クエリからスポット／クイズ編集モードを解決（router.query + window フォールバック）。
+ * 編集 UI ボタンの表示は AppContext.devToolsVisible で別制御（?editSpots=1 等の URL は従来どおり有効）。
  * @param {Record<string, string | string[] | undefined> | undefined} query
  */
 export function resolveSpotEditQueryMode(query) {

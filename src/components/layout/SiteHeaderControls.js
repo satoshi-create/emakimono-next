@@ -29,7 +29,8 @@ const SiteHeaderControls = ({
 }) => {
   const { t } = useTranslation("common");
   const { locale } = useRouter();
-  const { openSidebar = () => {} } = useContext(AppContext) ?? {};
+  const { openSidebar = () => {}, devToolsVisible = false } =
+    useContext(AppContext) ?? {};
 
   const mobileToolbarClass =
     mobileToolbarVariant === "langMobile"
@@ -42,6 +43,7 @@ const SiteHeaderControls = ({
 
   const showDev =
     showDevLink &&
+    devToolsVisible &&
     (process.env.NODE_ENV === "development" ||
       (typeof window !== "undefined" &&
         Boolean(process.env.NEXT_PUBLIC_BOARD_ADMIN_KEY) &&

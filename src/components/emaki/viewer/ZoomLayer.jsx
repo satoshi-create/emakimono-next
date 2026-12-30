@@ -130,8 +130,30 @@ const ZoomLayer = ({
   const [showHint, setShowHint] = useState(true);
   // SNSショート風クリーン表示（画面録画向け）: ON の間は他の操作 UI を隠す
   const [isCleanMode, setIsCleanMode] = useState(false);
+  const skipCleanModeDispatchRef = useRef(false);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
+    const onExternalCleanMode = (e) => {
+      const clean = Boolean(e?.detail?.clean);
+      skipCleanModeDispatchRef.current = true;
+      setIsCleanMode(clean);
+    };
+    window.addEventListener("emaki:zoom-clean-mode", onExternalCleanMode);
+    return () => {
+      window.removeEventListener("emaki:zoom-clean-mode", onExternalCleanMode);
+      window.dispatchEvent(
+        new CustomEvent("emaki:zoom-clean-mode", {
+          detail: { clean: false },
+        })
+      );
+    };
+  }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    if (skipCleanModeDispatchRef.current) {
+      skipCleanModeDispatchRef.current = false;
+      return undefined;
+    }
     window.dispatchEvent(
       new CustomEvent("emaki:zoom-clean-mode", {
         detail: { clean: isCleanMode },
@@ -141,8 +163,9 @@ const ZoomLayer = ({
   }, [isCleanMode]);
   useEffect(() => {
     if (isZoomed) return;
+    if (isPortrait) return;
     setIsCleanMode(false);
-  }, [isZoomed]);
+  }, [isZoomed, isPortrait]);
   const prevTransformRef = useRef({ scale: null, panX: null, panY: null });
   const shortViewTrackedRef = useRef(false);
 
@@ -492,6 +515,7 @@ const ZoomLayer = ({
         t={t}
         zoomMessages={zoomMessages}
         isShortUI={isShortUI}
+        isPortrait={isPortrait}
         isCleanMode={isCleanMode}
         setIsCleanMode={setIsCleanMode}
         isZoomPlaying={isZoomPlaying}

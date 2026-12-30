@@ -3,11 +3,14 @@ import ActionButton from "@/components/emaki/viewer/ActionButton";
 import FullScreen from "@/components/emaki/viewer/FullScreen";
 import PositionIndicator from "@/components/emaki/viewer/PositionIndicator";
 import WheelScrollIndicator from "@/components/emaki/viewer/WheelScrollIndicator";
+import { AppContext } from "@/context/AppContext";
+import { isPortraitLiveDialogueActive } from "@/libs/viewer/portraitLiveDialogue";
 import {
   faMagnifyingGlass,
   faMagnifyingGlassMinus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useContext, useEffect, useState } from "react";
 import { TbRectangle } from "react-icons/tb";
 
 export function EmakiViewerChrome({
@@ -40,9 +43,39 @@ export function EmakiViewerChrome({
   onOpenSectionIndexModal = null,
   showSectionIndex = false,
 }) {
+  const { orientation, devToolsVisible } = useContext(AppContext);
+  const [isZoomCleanMode, setIsZoomCleanMode] = useState(false);
+  const [isPhoneNarrow, setIsPhoneNarrow] = useState(false);
+  const isPortrait = orientation === "portrait";
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsPhoneNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onZoomCleanMode = (e) => {
+      setIsZoomCleanMode(Boolean(e?.detail?.clean));
+    };
+    window.addEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+    return () =>
+      window.removeEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+  }, []);
+
+  const portraitLiveActive = isPortraitLiveDialogueActive({
+    orientation,
+    isZoomCleanMode,
+  });
+  const chromeUIVisible = isUIVisible && !portraitLiveActive;
+
   return (
     <>
-      {scroll && process.env.NODE_ENV === "development" && (
+      {scroll && devToolsVisible && (
         <div
           style={{
             position: "absolute",
@@ -97,7 +130,10 @@ export function EmakiViewerChrome({
         </div>
       )}
       {scroll && !isZoomed && (
-        <FullScreen isUIVisible={isUIVisible} isBarFloating={commentaryFloating} />
+        <FullScreen
+          isUIVisible={chromeUIVisible}
+          isBarFloating={commentaryFloating}
+        />
       )}
       {scroll && !isEditSpotsMode && (
         <WheelScrollIndicator
@@ -109,7 +145,7 @@ export function EmakiViewerChrome({
         <PositionIndicator
           indicatorElRef={indicatorElRef}
           isScrolling={isScrolling}
-          isUIVisible={isUIVisible}
+          isUIVisible={chromeUIVisible}
           isLtr={isLtr}
         />
       )}
@@ -127,11 +163,11 @@ export function EmakiViewerChrome({
             isOn={false}
             isFullscreen={toggleFullscreen}
             isBarFloating={commentaryFloating || isZoomed}
-            isUIVisible={isUIVisible}
+            isUIVisible={chromeUIVisible}
           />
         </div>
       )}
-      {scroll && !isZoomed && (
+      {scroll && !isZoomed && !portraitLiveActive && (
         <>
           <div className="absolute inset-0 z-[80] pointer-events-none -translate-x-10 md:-translate-x-12">
             <ActionButton
@@ -155,17 +191,17 @@ export function EmakiViewerChrome({
               isOn={isZoomed}
               isFullscreen={toggleFullscreen}
               isBarFloating={commentaryFloating || isZoomed}
-              isUIVisible={isUIVisible}
+              isUIVisible={chromeUIVisible}
             />
           </div>
         </>
       )}
-      {scroll && !isEditSpotsMode && !isZoomed && (
+      {scroll && !isEditSpotsMode && !isZoomed && !portraitLiveActive && (
         <>
           <EmakiNavigation
             handleToId={handleToId}
             data={data}
-            isUIVisible={isUIVisible}
+            isUIVisible={chromeUIVisible}
             isPlayMode={isPlayMode}
             isAutoScrolling={isAutoScrolling}
             onStartPlayMode={startPlayMode}
