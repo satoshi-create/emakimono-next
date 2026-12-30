@@ -930,53 +930,7 @@ button {
 }
 
 /* 縦画面インライン解説バー（旧 PortraitCommentaryBar.module.css の子孫・属性連動） */
-.pcb-title-actions button {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  min-height: 28px;
-  padding: 0;
-}
-.pcb-title-actions > span:not(.scb-section-page-indicator) {
-  height: 28px;
-  max-height: 30px;
-  padding: 0 8px;
-  border-radius: var(--radius-control, 6px);
-  box-sizing: border-box;
-  align-self: center;
-}
-.pcb-inline-bar .pcb-title-line {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 0.35rem;
-  padding: 0;
-}
-.pcb-inline-bar .pcb-title-btn {
-  flex: 0 0 auto;
-  width: 100%;
-  min-width: 0;
-  overflow: visible;
-}
-.pcb-inline-bar .pcb-title {
-  display: block;
-  flex: 0 0 auto;
-  width: 100%;
-  max-width: 100%;
-  white-space: normal;
-  overflow: visible;
-  word-break: break-word;
-}
-.pcb-inline-bar .pcb-title-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-  flex: 0 0 auto;
-  width: 100%;
-  margin-left: 0;
-}
+/* 縦画面インライン解説バー: ヘッダー行レイアウトは portraitCommentaryBarStyles / SceneCommentaryBarHeaderView の Tailwind を正本とする */
 .pcb-body-row .pcb-body {
   padding: 4px 6px 8px;
 }

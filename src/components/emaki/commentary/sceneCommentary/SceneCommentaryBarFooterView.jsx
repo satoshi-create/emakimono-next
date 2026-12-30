@@ -1,5 +1,6 @@
 /**
  * コメントバー共通フッター（ページ番号・Share・カメラ・年表・段一覧・×）。
+ * Portrait ではシーンアクションは本文直下へ移し、showShare=false のまま hidden 維持。
  */
 import ShareButtons from "@/components/emaki/viewer/ShareButtons";
 import GenjiHubLink from "@/components/genji/GenjiHubLink";
@@ -78,7 +79,7 @@ export function SceneCommentaryBarFooterView({
 
   return (
     <div
-      className={`flex w-full items-center justify-between gap-2 border-t border-black/[0.06] px-3.5 py-2 ${footerClassName}`.trim()}
+      className={`hidden w-full items-center justify-between gap-2 border-t border-black/[0.06] px-3.5 py-2 ${footerClassName}`.trim()}
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => e.stopPropagation()}
     >

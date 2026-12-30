@@ -17,11 +17,31 @@ import {
 } from "@/components/emaki/commentary/EmakiSceneCommentaryView";
 import { SceneCommentaryBarFooterView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarFooterView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
+import { SceneCommentaryInlineActions } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryInlineActions";
 import StructureDiagram from "@/components/emaki/commentary/StructureDiagram";
 import shared from "@/components/emaki/commentary/sceneCommentaryBarStyles";
 import styles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 import { faCircleInfo, faList } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useCallback } from "react";
+
+function resolvePortraitCommentaryPlainText({
+  byobu,
+  emaki,
+  spotDisplay,
+}) {
+  if (byobu.isByobuSpotMode) {
+    return String(spotDisplay?.spotBody || "").trim();
+  }
+  if (emaki.contentTab === "structure") {
+    return "";
+  }
+  const texts = emaki.chapterTexts || {};
+  const mode = emaki.activeMode;
+  if (mode === "gendaibun") return String(texts.gendaibun || "").trim();
+  if (mode === "kobun") return String(texts.kobun || "").trim();
+  return String(texts.desc || "").trim();
+}
 
 export default function PortraitCommentaryBar({
   data,
@@ -66,6 +86,25 @@ export default function PortraitCommentaryBar({
   const spotDisplay = byobu.isByobuSpotMode
     ? byobu.spotDisplay
     : emaki.emakiSpotDisplay;
+
+  const handlePortraitAskAi = useCallback(async () => {
+    const body = resolvePortraitCommentaryPlainText({
+      byobu,
+      emaki,
+      spotDisplay,
+    });
+    const payload = [String(chapterTitle || "").trim(), body]
+      .filter(Boolean)
+      .join("\n\n");
+    if (!payload) return;
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload);
+      }
+    } catch {
+      // clipboard 失敗時はフォールバックしない
+    }
+  }, [byobu, emaki, spotDisplay, chapterTitle]);
 
   const renderBody = () => {
     if (byobu.isByobuSpotMode) {
@@ -457,10 +496,13 @@ export default function PortraitCommentaryBar({
             byobu={byobu}
             titleen={titleen}
             title={title}
+            titleOnly
+            navIndex={navIndex}
+            spotDisplay={spotDisplay}
+            locale={locale}
             titleLineClassName={styles.titleLine}
             titleBtnClassName={styles.titleBtn}
             titleClassName={styles.title}
-            titleActionsClassName={styles.titleActions}
           />
 
           {shell.viewMode === "index" ? (
@@ -535,6 +577,21 @@ export default function PortraitCommentaryBar({
                 />
               )}
               {renderBody()}
+              {shell.viewMode !== "index" && !showFolkloreList ? (
+                <SceneCommentaryInlineActions
+                  t={t}
+                  byobu={byobu}
+                  emaki={emaki}
+                  titleen={titleen}
+                  title={title}
+                  navIndex={navIndex}
+                  openPolaroidModal={openPolaroidModal}
+                  baseShareTitle={baseShareTitle}
+                  spotDisplay={spotDisplay}
+                  locale={locale}
+                  onAskAi={handlePortraitAskAi}
+                />
+              ) : null}
             </>
           )}
 
@@ -552,7 +609,7 @@ export default function PortraitCommentaryBar({
             openPolaroidModal={openPolaroidModal}
             sectionPageLabel={sectionPageLabel}
             showHubLinks={false}
-            showShare
+            showShare={false}
             showSectionIndex={showSectionIndex}
             onOpenSectionIndexModal={onOpenSectionIndexModal}
           />

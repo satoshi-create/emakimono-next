@@ -83,86 +83,15 @@ const ZoomPlayerControls = ({
       : "max-w-[calc(100%-3rem)]"
     : "max-w-full";
 
-  // ---------------------------------------------------------------------------
-  // [フロー 4] キャプチャボタン押下ハンドラ（デバッグ計測付き）
-  // ---------------------------------------------------------------------------
-  const handleCaptureClick = () => {
-    trackShortAction("capture");
-    if (stripRef?.current) {
-      const rect = stripRef.current.getBoundingClientRect();
-      const imgs = Array.from(stripRef.current.querySelectorAll("img[data-scene-index]"));
-      logDebug("CaptureTriggered", {
-        stripRect: { left: rect.left.toFixed(1), width: rect.width.toFixed(1) },
-        renderedImages: imgs.map((img) => ({
-          sceneIndex: img.dataset.sceneIndex,
-          rectLeft: img.getBoundingClientRect().left.toFixed(1),
-          rectWidth: img.getBoundingClientRect().width.toFixed(1),
-        })),
-      });
-    }
-    // 切り出しは常にポラロイドモーダル（"polaroid" モード）で開く
-    if (onCapture) onCapture("polaroid");
-  };
-
-  // 右端縦積みバー: 現在のシーンURL＋タイトルを共有（ネイティブ共有→不可時はコピー）
-  const handleShareScene = async () => {
-    trackShortAction("share");
-    const url =
-      sceneShareUrl ||
-      (typeof window !== "undefined" ? window.location.href : "");
-    const shareTitleText = sceneShareTitle || workTitle || "";
-    if (!url) return;
-    try {
-      if (
-        typeof navigator !== "undefined" &&
-        typeof navigator.share === "function"
-      ) {
-        await navigator.share({
-          title: shareTitleText,
-          text: shareTitleText,
-          url,
-        });
-        return;
-      }
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(
-          shareTitleText ? `${shareTitleText}\n${url}` : url
-        );
-      }
-    } catch (err) {
-      if (err?.name !== "AbortError") {
-        console.error("[ZoomLayer] Share failed:", err);
-      }
-    }
-  };
-
-  // 縦積みバー（isShortUI）とデスクトップ下部バー（横並び）で共有するアクション定義
+  // 右端レール: ショート動画のみ（いいね・共有・ポラロイド・AIはコメンタリーバーへ一本化）
   const actionRailProps = {
-    sceneLikeIndex,
-    titleen: data?.titleen,
-    title: data?.title,
-    likeChapter: sceneLikeChapter,
-    onCapture: onCapture ? handleCaptureClick : undefined,
     onGenerateShort: () => {
       trackShortAction("short_video");
       handleGenerateShortVideo();
     },
-    onShare: handleShareScene,
-    onAskAi: onAskAi
-      ? () => {
-          trackShortAction("ask_ai");
-          onAskAi();
-        }
-      : undefined,
-    isAskingAi,
     isGeneratingShort: shortState === "generating",
     labels: {
-      like: zoomMessages.likeShort || "Like",
-      capture: zoomMessages.captureShort || "Crop",
       short: zoomMessages.shortVideo || "Short",
-      share: zoomMessages.shareShort || "Share",
-      askAi: zoomMessages.askAi || "Ask AI",
-      askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
     },
   };
 

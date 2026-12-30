@@ -14,10 +14,10 @@ const scb = {
   bar:
     "scb-bar relative z-[60] flex w-full flex-col bg-[var(--bar-bg,rgba(255,252,246,0.92))] text-[var(--clr-text)] shadow-[0_-2px_16px_rgba(0,0,0,0.12)] backdrop-blur-[10px] [-webkit-backdrop-filter:blur(10px)] [font-family:var(--font-ui)] select-text [&_button]:select-none",
 
-  header: "scb-header relative flex min-h-[var(--commentary-bar-h)] flex-col items-stretch",
+  header: "scb-header relative flex flex-col items-stretch",
 
   body:
-    "scb-body flex min-w-0 flex-1 flex-col items-start justify-center gap-0.5 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y w-full max-h-[28vh] px-3.5 pt-0.5 pb-1.5 text-left",
+    "scb-body flex min-w-0 flex-1 flex-col items-start justify-start gap-0.5 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y w-full max-h-[28vh] px-3 pt-0.5 pb-0 text-left",
 
   titleLine: SCB_TITLE_LINE,
   titleBtn: SCB_TITLE_BTN,

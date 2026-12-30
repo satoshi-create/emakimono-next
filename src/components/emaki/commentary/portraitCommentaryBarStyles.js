@@ -5,19 +5,21 @@ export const portraitStyles = {
   portraitInlineBar:
     "pcb-inline-bar relative z-[26] flex-1 h-full max-h-full min-h-0 overflow-hidden flex flex-col justify-start bg-[var(--bar-bg,#fffcf6)] backdrop-blur-none shadow-none",
   header:
-    "flex-1 basis-0 h-full max-h-full min-h-0 flex flex-col justify-start overflow-hidden cursor-default pt-[clamp(12px,2.4vw,18px)] px-[clamp(16px,3.6vw,32px)] pb-1",
-  titleLine: "pcb-title-line shrink-0",
-  titleActions: "pcb-title-actions",
-  titleBtn: "pcb-title-btn flex-1 min-w-0 cursor-default",
+    "flex-1 basis-0 h-full max-h-full min-h-0 flex flex-col justify-start overflow-hidden cursor-default pt-1.5 px-[clamp(16px,3.6vw,32px)] pb-1",
+  titleLine:
+    "pcb-title-line flex w-full min-w-0 shrink-0 items-center justify-start gap-2 px-0 pb-0.5",
+  sceneActionsRow:
+    "pcb-scene-actions flex w-full min-w-0 shrink-0 items-center justify-end gap-2.5 pt-0.5 pb-0.5 px-3 text-slate-500 [&_button]:border-0 [&_button]:bg-transparent [&_button]:p-0 [&_button]:shadow-none [&_button]:text-slate-500 [&_button]:transition-colors [&_button]:hover:text-slate-800 [&_.slb-bar-button]:h-auto [&_.slb-bar-button]:w-auto [&_.slb-bar-button]:min-h-0 [&_.slb-bar-button]:min-w-0 [&_.slb-bar-button]:hover:scale-100 [&_svg]:h-[14px] [&_svg]:w-[14px] [&_svg]:text-[14px]",
+  titleBtn: "pcb-title-btn min-w-0 flex-1 cursor-default overflow-hidden",
   title:
-    "pcb-title text-[var(--pcb-title-size)] leading-[1.35] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] whitespace-normal overflow-hidden min-w-0 max-w-full flex-1",
+    "pcb-title block min-w-0 max-w-full truncate text-[var(--pcb-title-size)] leading-[1.35]",
   bodyRow:
-    "pcb-body-row flex items-stretch flex-1 min-h-0 overflow-hidden w-full gap-[2px] px-[clamp(4px,1.2vw,10px)]",
+    "pcb-body-row flex items-stretch shrink-0 min-h-0 overflow-hidden w-full gap-[2px] px-[clamp(4px,1.2vw,10px)]",
   body:
     "pcb-body flex-1 min-w-0 min-h-0 max-h-full overflow-x-hidden overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] pt-1 px-[clamp(16px,3.6vw,32px)] pb-[10px]",
   inlineDiscoverySlot: "hidden flex-[0_0_0] min-h-0 h-0 overflow-hidden w-full",
   utilityActions:
-    "flex-none shrink-0 min-h-[52px] mt-auto flex items-center pt-[6px] px-3 pb-[max(10px,env(safe-area-inset-bottom,0px))] bg-white border-t border-black/[0.08] shadow-none",
+    "flex-none shrink-0 min-h-[42px] mt-auto flex items-center pt-[6px] px-3 pb-[max(10px,env(safe-area-inset-bottom,0px))] bg-white border-t border-black/[0.08] shadow-none",
   byobuActionsRow:
     "flex-none w-full min-w-0 px-[clamp(10px,2.4vw,16px)] pb-[6px] box-border overflow-hidden",
   portraitMetaFooter:

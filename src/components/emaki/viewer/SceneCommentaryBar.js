@@ -25,11 +25,26 @@ import { useEmakiSceneCommentary } from "@/components/emaki/commentary/useEmakiS
 import { SceneCommentaryBarBodyView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarBodyView";
 import { SceneCommentaryBarFooterView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarFooterView";
 import { SceneCommentaryBarHeaderView } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryBarHeaderView";
+import { SceneCommentaryInlineActions } from "@/components/emaki/commentary/sceneCommentary/SceneCommentaryInlineActions";
 import { faBookOpen, faList, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+
+function resolveCommentaryPlainTextForAsk({ byobu, emaki, spotDisplay }) {
+  if (byobu.isByobuSpotMode) {
+    return String(spotDisplay?.spotBody || "").trim();
+  }
+  if (emaki.contentTab === "structure") {
+    return "";
+  }
+  const texts = emaki.chapterTexts || {};
+  const mode = emaki.activeMode;
+  if (mode === "gendaibun") return String(texts.gendaibun || "").trim();
+  if (mode === "kobun") return String(texts.kobun || "").trim();
+  return String(texts.desc || "").trim();
+}
 
 const SceneCommentaryBar = ({
   data,
@@ -64,6 +79,7 @@ const SceneCommentaryBar = ({
 
   const [isFolkloreOpen, setIsFolkloreOpen] = useState(false);
   const [isZoomCleanMode, setIsZoomCleanMode] = useState(false);
+  const [zoomAskAiBusy, setZoomAskAiBusy] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const onZoomCleanMode = (e) => {
@@ -72,6 +88,16 @@ const SceneCommentaryBar = ({
     window.addEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
     return () =>
       window.removeEventListener("emaki:zoom-clean-mode", onZoomCleanMode);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onAskAiBusy = (e) => {
+      setZoomAskAiBusy(Boolean(e?.detail?.busy));
+    };
+    window.addEventListener("emaki:zoom-ask-ai-busy", onAskAiBusy);
+    return () =>
+      window.removeEventListener("emaki:zoom-ask-ai-busy", onAskAiBusy);
   }, []);
 
   const shell = useCommentaryBarShell({
@@ -846,6 +872,34 @@ const SceneCommentaryBar = ({
           defaultValue: folkloreDefault.plain,
         });
 
+  const handleCommentaryAskAi = async () => {
+    if (isZoomed) {
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("emaki:zoom-ask-ai-request"));
+      }
+      return;
+    }
+    const body = resolveCommentaryPlainTextForAsk({
+      byobu,
+      emaki,
+      spotDisplay,
+    });
+    const payload = [String(chapterTitle || "").trim(), body]
+      .filter(Boolean)
+      .join("\n\n");
+    if (!payload) return;
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload);
+      }
+    } catch {
+      // clipboard 失敗時はフォールバックしない
+    }
+  };
+
+  const showInlineSceneActions =
+    shell.viewMode !== "index" && !showFolkloreList;
+
   if (isPortraitInline && !(isFullscreen || isZoomed)) {
     return (
       <>
@@ -955,6 +1009,7 @@ const SceneCommentaryBar = ({
             byobu={byobu}
             titleen={titleen}
             title={title}
+            hideSceneActions
           />
           <SceneCommentaryBarBodyView
             shell={shell}
@@ -983,6 +1038,22 @@ const SceneCommentaryBar = ({
             navIndex={navIndex}
             onOpenSectionIndexModal={shell.openIndexModal}
           />
+          {showInlineSceneActions ? (
+            <SceneCommentaryInlineActions
+              t={t}
+              byobu={byobu}
+              emaki={emaki}
+              titleen={titleen}
+              title={title}
+              navIndex={navIndex}
+              openPolaroidModal={openPolaroidModal}
+              baseShareTitle={baseShareTitle}
+              spotDisplay={spotDisplay}
+              locale={locale}
+              onAskAi={handleCommentaryAskAi}
+              isAskingAi={isZoomed && zoomAskAiBusy}
+            />
+          ) : null}
           <SceneCommentaryBarFooterView
             shell={shell}
             t={t}
@@ -997,7 +1068,8 @@ const SceneCommentaryBar = ({
             openPolaroidModal={openPolaroidModal}
             sectionPageLabel={sectionPageLabel}
             showHubLinks={!isShortUI}
-            showShare
+            showShare={false}
+            hideSceneActions
             showSectionIndex={!isShortUI && hasMultipleSections}
             onOpenSectionIndexModal={shell.openIndexModal}
             showCloseButton={!isPortraitLike || isZoomed}

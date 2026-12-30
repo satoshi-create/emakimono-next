@@ -228,6 +228,26 @@ const ZoomLayer = ({
     askMessages: zoomMessages,
   });
 
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    window.dispatchEvent(
+      new CustomEvent("emaki:zoom-ask-ai-busy", {
+        detail: { busy: isAskingAi },
+      })
+    );
+    return undefined;
+  }, [isAskingAi]);
+
+  useEffect(() => {
+    if (!isZoomed || typeof window === "undefined") return undefined;
+    const onRequest = () => {
+      askAi();
+    };
+    window.addEventListener("emaki:zoom-ask-ai-request", onRequest);
+    return () =>
+      window.removeEventListener("emaki:zoom-ask-ai-request", onRequest);
+  }, [isZoomed, askAi]);
+
   // 縦画面ショートUIの表示をズームセッションごとに1回だけ計測
   useEffect(() => {
     if (!isZoomed) {
