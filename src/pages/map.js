@@ -28,7 +28,7 @@ const WorldMapPage = ({ mapEntries }) => {
       <Header fixed={false} />
       <Breadcrumbs name={t("worldMap.breadcrumb")} />
       <section className="section-grid section-padding">
-        <Title sectiontitle={t("worldMap.sectionTitle")} />
+        <Title as="h1" sectiontitle={t("worldMap.sectionTitle")} />
         <p className={styles.lead}>{t("worldMap.lead")}</p>
         <WorldScrollMap entries={mapEntries} t={t} />
       </section>

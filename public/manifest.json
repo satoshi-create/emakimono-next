@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "横スクロールで楽しむ絵巻物 | EMAKIMONO",
-  "short_name": "EMAKIMONO",
+  "name": "Handscroll Viewer | emakimono.com",
+  "short_name": "Handscroll",
   "description": "Picture scrolls in horizontal scrolling mode — emakimono.com",
   "start_url": "/",
   "scope": "/",

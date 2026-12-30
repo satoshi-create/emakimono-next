@@ -163,7 +163,7 @@
     "fullGuide": "Guide complet sur ce site"
   },
   "header": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Visionneuse de rouleaux",
     "feedback": "Envoyez-nous vos retours"
   },
   "nav": {
@@ -232,7 +232,7 @@
     }
   },
   "home": {
-    "metaTitle": "Emakimono Viewer",
+    "metaTitle": "Visionneuse de rouleaux",
     "metaDesc": "Admirez les rouleaux peints des époques Heian–Kamakura par défilement horizontal — Chōjū-jinbutsu-giga, rouleaux des Enfers, des Esprits affamés, Kusōzu et bien d’autres. Explorez par thème.",
     "themeSectionTitle": "Explorer par thème",
     "latestSectionTitle": "Dernières œuvres ajoutées",
@@ -586,6 +586,8 @@
     "filterFeatured": "Œuvres à la une",
     "viewScroll": "Ouvrir le visualiseur",
     "mapLoading": "Chargement de la carte…",
+    "fullscreenEnter": "⛶ Plein écran",
+    "fullscreenExit": "× Fermer",
     "homeViewLink": "Voir la carte mondiale des rouleaux →",
     "regions": {
       "east-asia": "Asie de l’Est",
@@ -1032,7 +1034,7 @@
     "clear": "Effacer",
     "clearMemoAria": "Effacer le message",
     "loading": "Chargement...",
-    "canvasFooter": "Visionneuse d’Emakimono  |  emakimono.com",
+    "canvasFooter": "Visionneuse de rouleaux  |  emakimono.com",
     "reactions": [
       {
         "emoji": "❤️",
@@ -1101,7 +1103,7 @@
     }
   },
   "meta": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Visionneuse de rouleaux",
     "siteDesc": "Admirez les rouleaux peints des époques Heian–Kamakura par défilement horizontal — Chōjū-jinbutsu-giga, rouleaux des Enfers, des Esprits affamés, Kusōzu et bien d’autres.",
     "siteLang": "fr",
     "siteLocale": "fr_FR",
@@ -1175,7 +1177,7 @@
     "reset": "Réinitialiser"
   },
   "polaroidBoard": {
-    "pageTitle": "Tableau blanc Polaroid Emaki | Visionneuse d’Emakimono",
+    "pageTitle": "Tableau blanc Polaroid Emaki | Visionneuse de rouleaux",
     "pageDesc": "Découpez vos scènes préférées en Polaroid et disposez-les sur un tableau blanc interactif pour les annoter et les partager.",
     "betaNotice": "Le tableau Polaroid est actuellement en version bêta. Ses fonctionnalités peuvent évoluer sans préavis.",
     "betaBadge": "Bêta",
@@ -1255,7 +1257,7 @@
     "badgeDuplicate": "⚠️ Scène en double",
     "chapterNumber": "Chapitre {{num}}",
     "chapterNumberWithTitle": "Chapitre {{num}} : {{title}}",
-    "personalPageTitle": "Mes tableaux Polaroid personnels | Visionneuse d’Emakimono",
+    "personalPageTitle": "Mes tableaux Polaroid personnels | Visionneuse de rouleaux",
     "personalListTab": "Tableaux personnels",
     "publicListTab": "Tableaux publics",
     "backToGallery": "← Galerie d’emaki",
@@ -1270,7 +1272,7 @@
     "deleteConfirm": "Supprimer ce tableau personnel ? Les Polaroid épinglés seront également supprimés.",
     "polaroidCount": "{{count}} polaroids",
     "openBtn": "Ouvrir →",
-    "publicPageTitle": "Tableaux Polaroid publics | Visionneuse d’Emakimono",
+    "publicPageTitle": "Tableaux Polaroid publics | Visionneuse de rouleaux",
     "publicHeading": "Tableaux Polaroid publics",
     "publicLead": "Tableaux collaboratifs ouverts où chacun peut explorer et épingler des scènes.",
     "loadingPublicBoards": "Chargement des tableaux...",

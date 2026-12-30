@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Launch Interactive World Scroll Map on Dedicated Page and Homepage",
+    "description": "Built a full-width Leaflet World Scroll Map with 6-language support, region filters, and thumbnail pins, embedding it on the homepage with a CTA to the dedicated /map page and migrating styles to Tailwind CSS.",
+    "tags": [
+      "UIUX",
+      "Next.js",
+      "Leaflet",
+      "Tailwind CSS",
+      "i18n"
+    ],
+    "page_url": "https://emakimono.com/map"
+  },
+  {
     "date": "2026-12-24",
     "title": "Add Isanaemaki whale scroll, commentary bar footer layout, and scroll_id guards",
     "description": "Added the Isanaemaki whale scroll with R2 sync, moved commentary bar controls to the footer, and added preflight guards against reserved scroll_id values.",

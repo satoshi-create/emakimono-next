@@ -17,7 +17,13 @@ const Meta = ({
   const { t } = useLocaleMeta();
   const { locale, locales, asPath, defaultLocale } = useRouter();
 
-  const title = pagetitle ? `${pagetitle} | ${t.siteTitle}` : t.siteTitle;
+  const siteTitle = t.siteTitle;
+  const title = (() => {
+    if (!pagetitle) return siteTitle;
+    if (pagetitle === siteTitle) return siteTitle;
+    if (pagetitle.includes(siteTitle)) return pagetitle;
+    return `${pagetitle} | ${siteTitle}`;
+  })();
 
   const pageDescAll = pageDesc ? pageDesc : t.siteDesc;
 

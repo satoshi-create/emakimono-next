@@ -22,7 +22,7 @@ const meta = {
     ctaHref: "/type/emaki?sort=views",
   },
   en: {
-    pagetitle: "Emakimono guide | Emakimono Viewer",
+    pagetitle: "Emakimono guide | Handscroll Viewer",
     pageDesc:
       "What emakimono are, famous works, how to view them in scroll order, kotobagaki captions, and how they differ from byōbu — with links to theme hubs and the horizontal viewer.",
     breadcrumb: "Emaki guide & FAQ",
@@ -42,7 +42,7 @@ const meta = {
     ctaHref: "/type/emaki?sort=views",
   },
   "zh-Hans": {
-    pagetitle: "绘卷物指南｜绘卷物浏览器",
+    pagetitle: "绘卷物指南｜手卷阅览器",
     pageDesc:
       "什么是绘卷物、名作有哪些、如何按卷轴展开顺序鉴赏、四大绘卷与词书（题记）的阅读方法，以及绘卷与屏风的区别——并链接至主题特集与横向滚动浏览器。",
     breadcrumb: "绘卷物指南",
@@ -62,7 +62,7 @@ const meta = {
     ctaHref: "/type/emaki?sort=views",
   },
   fr: {
-    pagetitle: "Guide des emakimono | Emakimono Viewer",
+    pagetitle: "Guide des emakimono | Visionneuse de rouleaux",
     pageDesc:
       "Qu’est-ce qu’un emakimono, les œuvres célèbres, l’ordre de déroulement, les kotobagaki (légendes) et la différence avec les byōbu — avec des liens vers les pages thématiques et le lecteur horizontal.",
     breadcrumb: "Guide des emakimono",
@@ -83,7 +83,7 @@ const meta = {
   },
 
   es: {
-    pagetitle: "Guía de emakimono | Visor de Emakimono",
+    pagetitle: "Guía de emakimono | Visor de rollos",
     pageDesc:
       "Qué son los emakimono, obras célebres, cómo verlos en el sentido del rollo, las inscripciones kotobagaki y en qué se diferencian de los biombos byōbu, con enlaces a ejes temáticos y al visor horizontal.",
     breadcrumb: "Guía de emaki y preguntas frecuentes",
@@ -104,43 +104,24 @@ const meta = {
   },
 
   ko: {
-    pagetitle: "Emakimono guide | Emakimono Viewer",
+    pagetitle: "에마키모노 가이드 | 핸드스크롤 뷰어",
     pageDesc:
-      "What emakimono are, famous works, how to view them in scroll order, kotobagaki captions, and how they differ from byōbu — with links to theme hubs and the horizontal viewer.",
-    breadcrumb: "Emaki guide & FAQ",
-    heroTitle: "Emakimono guide",
+      "그림 두루마리(에마키)의 개념, 대표 명작, 감상 방향, 사서(코토바가키)와 병풍화의 차이점, 테마별 허브와 핸드스크롤 뷰어 이용법을 안내합니다.",
+    breadcrumb: "에마키 가이드 & FAQ",
+    heroTitle: "에마키모노 가이드",
     heroLead:
-      "Basics of handscrolls, famous masterpieces, viewing from the emaki direction, and themed hubs — a concise starting point for first-time visitors.",
-    tocLabel: "On this page",
-    tocToggleLabel: "Contents (tap to expand)",
-    tocOpenLabel: "Open table of contents",
-    guideHeading: "Basics, famous works & how to view",
-    hubsHeading: "Explore by theme",
-    relatedHeading: "Go deeper (related content)",
-    hubsCtaLabel: "View all theme hubs",
+      "그림 두루마리의 기초 지식, 대표 명작, 본연의 감상 방향과 테마별 허브까지 처음 방문하시는 분들을 위한 핵심 입문 가이드입니다.",
+    tocLabel: "페이지 목차",
+    tocToggleLabel: "목차 (탭하여 펼치기)",
+    tocOpenLabel: "목차 열기",
+    guideHeading: "기초 지식·대표 작품·감상 방법",
+    hubsHeading: "테마별로 둘러보기",
+    relatedHeading: "더 깊이 알아보기 (관련 콘텐츠)",
+    hubsCtaLabel: "전체 테마 허브 보기",
     hubsCtaHref: "/hub",
-    faqHeading: "Frequently asked questions (FAQ)",
-    ctaLabel: "Browse all works by views or era",
+    faqHeading: "자주 묻는 질문 (FAQ)",
+    ctaLabel: "인기순·시대순으로 전체 작품 보기",
     ctaHref: "/type/emaki?sort=views",
-  },
-
-  ko: {
-    "pagetitle": "에마키모노 가이드 | 에마키모노 뷰어",
-    "pageDesc": "그림 두루마리(에마키)의 개념, 대표 명작, 감상 방향, 사서(코토바가키)와 병풍화의 차이점, 테마별 허브와 가로 스크롤 뷰어 이용법을 안내합니다.",
-    "breadcrumb": "에마키 가이드 & FAQ",
-    "heroTitle": "에마키모노 가이드",
-    "heroLead": "그림 두루마리의 기초 지식, 대표 명작, 본연의 감상 방향과 테마별 허브까지 처음 방문하시는 분들을 위한 핵심 입문 가이드입니다.",
-    "tocLabel": "페이지 목차",
-    "tocToggleLabel": "목차 (탭하여 펼치기)",
-    "tocOpenLabel": "목차 열기",
-    "guideHeading": "기초 지식·대표 작품·감상 방법",
-    "hubsHeading": "테마별로 둘러보기",
-    "relatedHeading": "더 깊이 알아보기 (관련 콘텐츠)",
-    "hubsCtaLabel": "전체 테마 허브 보기",
-    "hubsCtaHref": "/hub",
-    "faqHeading": "자주 묻는 질문 (FAQ)",
-    "ctaLabel": "인기순·시대순으로 전체 작품 보기",
-    "ctaHref": "/type/emaki?sort=views"
   },
 };
 
@@ -345,46 +326,6 @@ const guideSections = {
   ko: [
     {
       id: "basics",
-      title: "What is emakimono? — Unrolling, scroll direction & kotobagaki",
-      icon: "scroll",
-      paragraphs: [
-        "Emakimono are Japanese handscroll paintings: story and image unfold along a long horizontal sheet of paper or silk that you unroll bit by bit. Moving the scene from right to left lets you follow time and setting almost like a film.",
-        "Many scrolls alternate kotobagaki (caption text) with pictures — as in the Eshi no Soshi (絵師草紙), where scenes of painters' lives unfold through alternating text and image — so you can enter the narrative through both words and image.",
-      ],
-      targetSlugs: ["eshi-no-soshi_tohaku"],
-    },
-    {
-      id: "famous",
-      title: "Famous emaki — the four great scrolls and highlights",
-      icon: "crown",
-      paragraphs: [
-        "Four landmarks — the Genji emaki, Shigisan Engi emaki, Ban Dainagon emaki, and Chōjū-jinbutsu-giga — are often called the “four great emaki” of Japan. From humorous animal scrolls to court romance and Buddhist reflections on impermanence, you can pick a work that interests you and follow every scene in our horizontal viewer.",
-      ],
-      targetSlugs: ["choju_jinbutsu_giga_ko"],
-    },
-    {
-      id: "formats",
-      title: "Emaki vs byōbu and other formats",
-      icon: "compare",
-      paragraphs: [
-        "Emaki and byōbu (folding screens) are both defining forms of Japanese painting, but you enjoy them differently. Emaki unfold in your hands as time advances; byōbu stand in a room as a broad panorama — Kyoto streetscapes, seasons, and festivals seen at a glance.",
-      ],
-      targetSlugs: ["choju_jinbutsu_giga_ko", "rakuchu_rakugai_funaki"],
-    },
-    {
-      id: "overseas-scrolls",
-      title: "Narrative Scrolls & Panoramas Beyond Japan",
-      icon: "scroll",
-      paragraphs: [
-        "Laying out stories and cityscapes along a long horizontal surface is not unique to Japan. Medieval Europe's Bayeux Tapestry (~70 meters of embroidery on the Norman Conquest) and Zhang Zeduan's Qingming Scroll (Along the River During the Qingming Festival), with its meticulous view of Kaifeng in the Northern Song, are masterpieces you can enjoy by scrolling through scene after scene.",
-      ],
-      targetSlugs: ["bayeux_tapestry", "along_the_river_during_the_qingming_festival"],
-    },
-  ],
-
-  ko: [
-    {
-      "id": "basics",
       "title": "에마키모노(그림 두루마리)란? — 펼치는 감상 방향과 사서(詞書)",
       "icon": "scroll",
       "paragraphs": [
@@ -920,50 +861,6 @@ const faqItems = {
   ko: [
     {
       id: "q1",
-      question: "Do you read emaki right-to-left or left-to-right?",
-      answer:
-        "Unrolled Japanese emaki progress along the length of the handscroll; our viewer mimics that by horizontal scrolling. Some Genji emaki arrangements differ between text and image — check each work's on-screen guide.",
-      relatedLinks: [
-        { label: "Viewer guide", href: "/guide" },
-        { label: "Emaki gallery", href: "/type/emaki" },
-      ],
-    },
-    {
-      id: "q2",
-      question: "What is kotobagaki (詞書), and how does it relate to the pictures?",
-      answer:
-        "Kotobagaki are prose or poem captions that explain who and what appears in each scene. In Heian–Muromachi emaki, text and image blocks often alternate; where available, our viewer shows translations beside the scene.",
-      relatedLinks: [
-        { label: "Viewer guide", href: "/guide" },
-        { label: "Genji emaki (Tokugawa)", href: "/genjimonogatari-emaki-tokugawa" },
-      ],
-    },
-    {
-      id: "q3",
-      question: "Can I view all scenes of Chōjū-jinbutsu-giga Scrolls A and B online?",
-      answer:
-        "Yes. Each scroll is published as one continuous horizontal work on this site. Open the Chōjū hub or go directly to Scroll A (Kō) or B (Otsu) and move scene by scene.",
-      relatedLinks: [
-        { label: "Scroll A", href: "/choju_jinbutsu_giga_ko" },
-        { label: "Scroll B", href: "/choju_jinbutsu_giga_otsu" },
-        { label: "Chōjū hub", href: "/hub/chouju-giga" },
-      ],
-    },
-    {
-      id: "q4",
-      question: "What is a Kusōzu, and where can I view one?",
-      answer:
-        "A Kusōzu depicts nine stages of bodily decay to teach Buddhist impermanence. Originals survive at temples and in collections; on this site use the Kusōzu hub and dedicated scroll viewers in horizontal mode.",
-      relatedLinks: [
-        { label: "Kusōzu hub", href: "/hub/kusouzu" },
-        { label: "Kusōzu emaki", href: "/kusouzu_emaki" },
-      ],
-    },
-  ],
-
-  ko: [
-    {
-      "id": "q1",
       "question": "에마키는 오른쪽에서 왼쪽으로 읽나요, 왼쪽에서 오른쪽으로 읽나요?",
       "answer": "전통 일본 에마키는 오른쪽에서 왼쪽으로 두루마리를 펼치며 감상하며, 본 뷰어 역시 이러한 가로 스크롤 방식을 재현하고 있습니다. 《겐지모노가타리 에마키》 등 일부 작품은 글과 그림의 배치가 다를 수 있으므로 각 작품 화면의 안내를 참고해 주세요.",
       "relatedLinks": [

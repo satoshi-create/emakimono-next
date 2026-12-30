@@ -163,7 +163,7 @@
     "fullGuide": "Guía completa de este sitio"
   },
   "header": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Visor de rollos",
     "feedback": "Envíanos tus comentarios"
   },
   "nav": {
@@ -232,7 +232,7 @@
     }
   },
   "home": {
-    "metaTitle": "Emakimono Viewer",
+    "metaTitle": "Visor de rollos",
     "metaDesc": "Contempla rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal: Chōjū-jinbutsu-giga, Rollos del Infierno, Rollos de los Espíritus Hambrientos, Kusōzu y más. Explora por tema.",
     "themeSectionTitle": "Explorar por tema",
     "latestSectionTitle": "Últimas obras",
@@ -586,6 +586,8 @@
     "filterFeatured": "Solo destacados",
     "viewScroll": "Abrir en el visor",
     "mapLoading": "Cargando mapa…",
+    "fullscreenEnter": "⛶ Pantalla completa",
+    "fullscreenExit": "× Cerrar",
     "homeViewLink": "Ver el mapa mundial de rollos →",
     "regions": {
       "east-asia": "Asia Oriental",
@@ -1032,7 +1034,7 @@
     "clear": "Borrar",
     "clearMemoAria": "Borrar mensaje",
     "loading": "Cargando...",
-    "canvasFooter": "Visor de Emakimono  |  emakimono.com",
+    "canvasFooter": "Visor de rollos  |  emakimono.com",
     "reactions": [
       {
         "emoji": "❤️",
@@ -1101,7 +1103,7 @@
     }
   },
   "meta": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Visor de rollos",
     "siteDesc": "Contempla rollos ilustrados de los períodos Heian y Kamakura con desplazamiento horizontal: Chōjū-jinbutsu-giga, Rollos del Infierno, Rollos de los Espíritus Hambrientos, Kusōzu y más.",
     "siteLang": "es",
     "siteLocale": "es_ES",
@@ -1175,7 +1177,7 @@
     "reset": "Restablecer"
   },
   "polaroidBoard": {
-    "pageTitle": "Pizarra Polaroid de Emaki | Visor de Emakimono",
+    "pageTitle": "Pizarra Polaroid de Emaki | Visor de rollos",
     "pageDesc": "Recorta tus escenas favoritas de los emaki como tarjetas Polaroid y organízalas en una pizarra interactiva para anotar y compartir.",
     "betaNotice": "El tablero Polaroid está actualmente en fase beta. Sus funciones y diseño pueden cambiar sin previo aviso.",
     "betaBadge": "Beta",
@@ -1255,7 +1257,7 @@
     "badgeDuplicate": "⚠️ Escena duplicada",
     "chapterNumber": "Capítulo {{num}}",
     "chapterNumberWithTitle": "Capítulo {{num}}: {{title}}",
-    "personalPageTitle": "Mis tableros Polaroid personales | Visor de Emakimono",
+    "personalPageTitle": "Mis tableros Polaroid personales | Visor de rollos",
     "personalListTab": "Tableros personales",
     "publicListTab": "Tableros públicos",
     "backToGallery": "← Galería de emaki",
@@ -1270,7 +1272,7 @@
     "deleteConfirm": "¿Eliminar este tablero personal? También se borrarán las tarjetas Polaroid fijadas en él.",
     "polaroidCount": "{{count}} polaroids",
     "openBtn": "Abrir →",
-    "publicPageTitle": "Tableros Polaroid públicos | Visor de Emakimono",
+    "publicPageTitle": "Tableros Polaroid públicos | Visor de rollos",
     "publicHeading": "Tableros Polaroid públicos",
     "publicLead": "Tableros abiertos donde cualquiera puede explorar y fijar escenas Polaroid.",
     "loadingPublicBoards": "Cargando tableros...",

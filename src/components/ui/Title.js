@@ -1,10 +1,10 @@
 import styles from "@/components/ui/titleStyles";
 
-const Title = ({ sectiontitle }) => {
+const Title = ({ sectiontitle, as: Heading = "h2" }) => {
   return (
     <div className={styles.title}>
       {/* <h3>{sectiontitleen}</h3> */}
-      <h2>{sectiontitle}</h2>
+      <Heading>{sectiontitle}</Heading>
     </div>
   );
 };

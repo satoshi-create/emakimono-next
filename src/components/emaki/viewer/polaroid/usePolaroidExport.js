@@ -28,6 +28,7 @@ export function usePolaroidExport({
   isEn,
   canShareFiles,
   scrollId,
+  siteTitle = "Handscroll Viewer",
 }) {
   const [copiedStep, setCopiedStep] = useState(null); // null | "image" | "text"
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false);
@@ -129,7 +130,7 @@ export function usePolaroidExport({
     const titleLines = [chapter, mainTitle].filter(Boolean).join("\n");
     const cleanMsg = typeof message === "string" ? message.trim() : "";
     const customLine = cleanMsg ? cleanMsg : "";
-    const tags = isEn ? "#EmakiViewer #JapaneseArt" : "#絵巻物ビューアー #日本美術";
+    const tags = isEn ? "#HandscrollViewer #JapaneseArt" : "#絵巻物ビューアー #日本美術";
     let url = typeof window !== "undefined" ? window.location.href : "";
     if (url && !isEn) {
       try {
@@ -469,7 +470,9 @@ export function usePolaroidExport({
           await navigator.share({
             files: [videoFile],
             title: displayTitle,
-            text: getShareTextPayload ? getShareTextPayload() : `${displayTitle} | 絵巻物ビューアー`,
+            text: getShareTextPayload
+              ? getShareTextPayload()
+              : `${displayTitle} | ${siteTitle}`,
           });
           sharedViaApi = true;
           setIsShareSheetOpen(false);

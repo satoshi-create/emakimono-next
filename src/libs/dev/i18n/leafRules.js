@@ -17,7 +17,7 @@ export const MAIN_PAGE_PATHS = [
 ];
 
 const SAME_AS_EN_EXACT = new Set([
-  "Emakimono Viewer", "emakimono-next", "EN", "JA", "简体", "FR",
+  "Handscroll Viewer", "emakimono-next", "EN", "JA", "简体", "FR",
   "Q{{n}}", "ON", "OFF", "NEW", "About", "Contact", "Guide", "Quiz",
   "Ebiki", "Byōbu", "Byobu", "Manga", "Anime", "Kusōzu",
   "Chōjū-jinbutsu-giga", "Hyakki Yagyō & Tsukumogami", "Rakuchū-rakugai-zu",

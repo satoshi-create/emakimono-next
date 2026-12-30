@@ -116,7 +116,12 @@ const buildHomeJsonLd = ({
           name: siteTitle,
           description: pageDesc,
           url: pageUrl,
-          isPartOf: { "@type": "WebSite", name: siteTitle, url: SITE_ORIGIN },
+          isPartOf: {
+            "@type": "WebSite",
+            name: siteTitle,
+            url: SITE_ORIGIN,
+            alternateName: ["絵巻物ビューアー", "Handscroll Viewer", "emakimono.com"],
+          },
           mainEntity: {
             "@type": "ItemList",
             numberOfItems: hubListItems.length + scrollItems.length,

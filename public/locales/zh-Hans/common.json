@@ -164,7 +164,7 @@
     "fullGuide": "站点完整使用指南"
   },
   "header": {
-    "siteTitle": "绘卷阅卷器",
+    "siteTitle": "手卷阅览器",
     "feedback": "欢迎反馈"
   },
   "nav": {
@@ -233,7 +233,7 @@
     }
   },
   "home": {
-    "metaTitle": "绘卷阅卷器",
+    "metaTitle": "手卷阅览器",
     "metaDesc": "横向滚动观赏平安至镰仓时期的绘卷——鸟兽人物戏画、地狱绘卷、饿鬼绘卷、九相图等。可按主题浏览。",
     "themeSectionTitle": "按主题浏览",
     "latestSectionTitle": "最新作品",
@@ -587,6 +587,8 @@
     "filterFeatured": "仅精选作品",
     "viewScroll": "打开鉴赏",
     "mapLoading": "正在加载地图…",
+    "fullscreenEnter": "⛶ 全屏",
+    "fullscreenExit": "× 关闭",
     "homeViewLink": "查看世界绘卷地图 →",
     "regions": {
       "east-asia": "东亚",
@@ -1033,7 +1035,7 @@
     "clear": "清除",
     "clearMemoAria": "清除寄语",
     "loading": "加载中...",
-    "canvasFooter": "绘卷物浏览器  |  emakimono.com",
+    "canvasFooter": "手卷阅览器  |  emakimono.com",
     "reactions": [
       {
         "emoji": "❤️",
@@ -1102,7 +1104,7 @@
     }
   },
   "meta": {
-    "siteTitle": "绘卷阅卷器",
+    "siteTitle": "手卷阅览器",
     "siteDesc": "以横向滚动观赏平安至镰仓时代的绘卷——鸟兽人物戏画、地狱草纸、饿鬼草纸、九相图等，按主题持续扩充中。",
     "siteLang": "zh-Hans",
     "siteLocale": "zh_CN",
@@ -1176,7 +1178,7 @@
     "reset": "重置"
   },
   "polaroidBoard": {
-    "pageTitle": "绘卷拍立得白板 | 绘卷物浏览器",
+    "pageTitle": "绘卷拍立得白板 | 手卷阅览器",
     "pageDesc": "将喜爱的绘卷场景裁切为拍立得卡片，排列在白板上记录观赏心得与分享。",
     "betaNotice": "拍立得白板目前处于测试阶段，功能与界面可能会在不另行通知的情况下调整。",
     "betaBadge": "测试版",
@@ -1256,7 +1258,7 @@
     "badgeDuplicate": "⚠️ 场景重复！",
     "chapterNumber": "第{{num}}帖",
     "chapterNumberWithTitle": "第{{num}}帖 {{title}}",
-    "personalPageTitle": "我的拍立得白板列表 | 绘卷物浏览器",
+    "personalPageTitle": "我的拍立得白板列表 | 手卷阅览器",
     "personalListTab": "个人白板列表",
     "publicListTab": "公开白板列表",
     "backToGallery": "← 返回绘卷一览",
@@ -1271,7 +1273,7 @@
     "deleteConfirm": "确定要删除此个人白板吗？贴在上面的拍立得也会一并删除。",
     "polaroidCount": "拍立得 {{count}}张",
     "openBtn": "打开 →",
-    "publicPageTitle": "大家的公开拍立得白板 | 绘卷物浏览器",
+    "publicPageTitle": "大家的公开拍立得白板 | 手卷阅览器",
     "publicHeading": "大家的公开拍立得白板",
     "publicLead": "任何人都可以自由浏览和贴图参与的公开画廊白板。",
     "loadingPublicBoards": "正在加载公开白板...",

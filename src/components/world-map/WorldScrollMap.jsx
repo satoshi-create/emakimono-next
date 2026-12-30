@@ -96,7 +96,7 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
       const half = size / 2;
       return L.divIcon({
         className: styles.mapPinWrap,
-        html: `<div class="${styles.mapPinThumb}${featured ? ` ${styles.mapPinThumbFeatured}` : ""}" style="width:${size}px;height:${size}px"><img src="${escapeAttr(entry.thumb)}" alt="" /></div>`,
+        html: `<div class="${styles.mapPinThumb}${featured ? ` ${styles.mapPinThumbFeatured}` : ""}" style="width:${size}px;height:${size}px"><img src="${escapeAttr(entry.thumb)}" alt="${escapeAttr(entry.displayTitle)}" /></div>`,
         iconSize: [size, size],
         iconAnchor: [half, half],
         popupAnchor: [0, -half],
@@ -127,31 +127,42 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
       ? `${styles.mapWrap} ${styles.mapWrapPreview}`
       : styles.mapWrap;
 
-  if (!rl) {
-    return (
-      <div className={mapWrapClass}>
-        <div className={styles.mapLoading}>{t("worldMap.mapLoading")}</div>
+  const listSection =
+    showList ? (
+      <div className={styles.list}>
+        {filtered.map((entry) => (
+          <Link
+            key={`list-${entry.titleen}`}
+            href={`/${encodeURIComponent(String(entry.titleen ?? ""))}`}
+          >
+            <a
+              className={styles.listItem}
+              onClick={() =>
+                trackMapToViewerClick({
+                  emaki_id: entry.titleen,
+                  source: "list",
+                })
+              }
+            >
+              {entry.thumb ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={entry.thumb}
+                  alt={entry.displayTitle || ""}
+                  className={styles.listThumb}
+                />
+              ) : null}
+              <div className={styles.listBody}>
+                <p className={styles.listTitle}>{entry.displayTitle}</p>
+                {entry.countryLabel ? (
+                  <p className={styles.listCountry}>{entry.countryLabel}</p>
+                ) : null}
+              </div>
+            </a>
+          </Link>
+        ))}
       </div>
-    );
-  }
-
-  const { L, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } = rl;
-  const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
-
-  const MapFitPins = ({ positions }) => {
-    const map = useMap();
-    useEffect(() => {
-      if (!map) return;
-      setTimeout(() => map.invalidateSize(), 50);
-      if (positions.length === 0) return;
-      if (positions.length === 1) {
-        map.setView(positions[0], 4, { animate: false });
-        return;
-      }
-      map.fitBounds(positions, { padding: [36, 36], maxZoom: 4, animate: false });
-    }, [map, positions]);
-    return null;
-  };
+    ) : null;
 
   return (
     <>
@@ -182,48 +193,107 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
 
       <div className={showMapCta ? styles.mapPreviewShell : undefined}>
         <div className={mapWrapClass}>
-          <button
-            type="button"
-            onClick={() => setIsFullscreen((v) => !v)}
-            className="absolute top-[0.75rem] right-[0.75rem] z-[600] px-[0.75rem] py-[0.4rem] text-[0.8rem] font-semibold bg-white/95 border border-[rgb(211_211_211/0.8)] text-[var(--clr-text)] shadow-sm cursor-pointer"
+          {!rl ? (
+            <div className={styles.mapLoading}>{t("worldMap.mapLoading")}</div>
+          ) : (
+            <LeafletMap
+              rl={rl}
+              t={t}
+              styles={styles}
+              hubStyles={hubStyles}
+              isFullscreen={isFullscreen}
+              setIsFullscreen={setIsFullscreen}
+              positioned={positioned}
+              pinPositions={pinPositions}
+              makeIcon={makeIcon}
+            />
+          )}
+        </div>
+      </div>
+
+      {listSection}
+    </>
+  );
+};
+
+function LeafletMap({
+  rl,
+  t,
+  styles,
+  hubStyles,
+  isFullscreen,
+  setIsFullscreen,
+  positioned,
+  pinPositions,
+  makeIcon,
+}) {
+  const { L, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } = rl;
+  const isTouch =
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
+  const MapFitPins = ({ positions }) => {
+    const map = useMap();
+    useEffect(() => {
+      if (!map) return;
+      setTimeout(() => map.invalidateSize(), 50);
+      if (positions.length === 0) return;
+      if (positions.length === 1) {
+        map.setView(positions[0], 4, { animate: false });
+        return;
+      }
+      map.fitBounds(positions, { padding: [36, 36], maxZoom: 4, animate: false });
+    }, [map, positions]);
+    return null;
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setIsFullscreen((v) => !v)}
+        className="absolute top-[0.75rem] right-[0.75rem] z-[600] px-[0.75rem] py-[0.4rem] text-[0.8rem] font-semibold bg-white/95 border border-[rgb(211_211_211/0.8)] text-[var(--clr-text)] shadow-sm cursor-pointer"
+      >
+        {isFullscreen ? t("worldMap.fullscreenExit") : t("worldMap.fullscreenEnter")}
+      </button>
+      <MapContainer
+        center={WORLD_CENTER}
+        zoom={WORLD_ZOOM}
+        minZoom={2}
+        maxZoom={8}
+        className={`${styles.map} ${hubStyles.map}`}
+        scrollWheelZoom
+        maxBounds={WORLD_MAX_BOUNDS}
+        maxBoundsViscosity={0.5}
+        worldCopyJump={false}
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          bounds={[
+            [-85.0511, -180],
+            [85.0511, 180],
+          ]}
+          noWrap
+        />
+        <MapFitPins positions={pinPositions} />
+        {positioned.map((entry) => (
+          <Marker
+            key={entry.titleen}
+            position={[entry.pinLat, entry.pinLng]}
+            icon={makeIcon(L, entry)}
+            eventHandlers={{
+              click: () => {
+                trackMapPinClick({
+                  emaki_id: entry.titleen,
+                  countryen: entry.countryen,
+                  lat: entry.lat,
+                  lng: entry.lng,
+                });
+              },
+            }}
           >
-            {isFullscreen ? "× 閉じる" : "⛶ 全画面"}
-          </button>
-        <MapContainer
-          center={WORLD_CENTER}
-          zoom={WORLD_ZOOM}
-          minZoom={2}
-          maxZoom={8}
-          className={`${styles.map} ${hubStyles.map}`}
-          scrollWheelZoom
-          maxBounds={WORLD_MAX_BOUNDS}
-          maxBoundsViscosity={0.5}
-          worldCopyJump={false}
-        >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            bounds={[[-85.0511, -180], [85.0511, 180]]}
-            noWrap
-          />
-          <MapFitPins positions={pinPositions} />
-          {positioned.map((entry) => (
-            <Marker
-              key={entry.titleen}
-              position={[entry.pinLat, entry.pinLng]}
-              icon={makeIcon(L, entry)}
-              eventHandlers={{
-                click: () => {
-                  trackMapPinClick({
-                    emaki_id: entry.titleen,
-                    countryen: entry.countryen,
-                    lat: entry.lat,
-                    lng: entry.lng,
-                  });
-                },
-              }}
-            >
-              {!isTouch ? (
+            {!isTouch ? (
               <Tooltip
                 direction="top"
                 offset={[0, -6]}
@@ -235,75 +305,41 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
                   <span className={styles.pinTooltipMeta}>{entry.countryLabel}</span>
                 ) : null}
               </Tooltip>
-              ) : null}
-              <Popup className={hubStyles.mapPopup} maxWidth={280} autoPan={false}>
-                <div className={styles.popupCard}>
-                  {entry.thumb ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={entry.thumb}
-                      alt=""
-                      className={styles.popupImg}
-                    />
-                  ) : null}
-                  <p className={styles.popupTitle}>{entry.displayTitle}</p>
-                  {entry.countryLabel ? (
-                    <p className={styles.popupMeta}>{entry.countryLabel}</p>
-                  ) : null}
-                  <Link href={`/${encodeURIComponent(String(entry.titleen ?? ""))}`}>
-                    <a
-                      className={styles.popupBtn}
-                      onClick={() =>
-                        trackMapToViewerClick({
-                          emaki_id: entry.titleen,
-                          source: "pin",
-                        })
-                      }
-                    >
-                      {t("worldMap.viewScroll")}
-                    </a>
-                  </Link>
-                </div>
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
-        </div>
-      </div>
-
-      {showList && (
-      <div className={styles.list}>
-        {filtered.map((entry) => (
-          <Link
-            key={`list-${entry.titleen}`}
-            href={`/${encodeURIComponent(String(entry.titleen ?? ""))}`}
-          >
-            <a
-              className={styles.listItem}
-              onClick={() =>
-                trackMapToViewerClick({
-                  emaki_id: entry.titleen,
-                  source: "list",
-                })
-              }
-            >
-              {entry.thumb ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.thumb} alt="" className={styles.listThumb} />
-              ) : null}
-              <div className={styles.listBody}>
-                <p className={styles.listTitle}>{entry.displayTitle}</p>
-                {entry.countryLabel ? (
-                  <p className={styles.listCountry}>{entry.countryLabel}</p>
+            ) : null}
+            <Popup className={hubStyles.mapPopup} maxWidth={280} autoPan={false}>
+              <div className={styles.popupCard}>
+                {entry.thumb ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={entry.thumb}
+                    alt={entry.displayTitle || ""}
+                    className={styles.popupImg}
+                  />
                 ) : null}
+                <p className={styles.popupTitle}>{entry.displayTitle}</p>
+                {entry.countryLabel ? (
+                  <p className={styles.popupMeta}>{entry.countryLabel}</p>
+                ) : null}
+                <Link href={`/${encodeURIComponent(String(entry.titleen ?? ""))}`}>
+                  <a
+                    className={styles.popupBtn}
+                    onClick={() =>
+                      trackMapToViewerClick({
+                        emaki_id: entry.titleen,
+                        source: "pin",
+                      })
+                    }
+                  >
+                    {t("worldMap.viewScroll")}
+                  </a>
+                </Link>
               </div>
-            </a>
-          </Link>
+            </Popup>
+          </Marker>
         ))}
-      </div>
-      )}
+      </MapContainer>
     </>
   );
-};
+}
 
 export default WorldScrollMap;

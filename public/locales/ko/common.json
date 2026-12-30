@@ -163,7 +163,7 @@
     "fullGuide": "자세한 감상 가이드 보기"
   },
   "header": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "핸드스크롤 뷰어",
     "feedback": "의견 보내기"
   },
   "nav": {
@@ -232,7 +232,7 @@
     }
   },
   "home": {
-    "metaTitle": "Emakimono Viewer",
+    "metaTitle": "핸드스크롤 뷰어",
     "metaDesc": "헤이안~가마쿠라 시대의 그림 두루마리(에마키)를 가로 스크롤로 감상하세요. 조수인물희화, 지옥초지, 아귀초지, 구상도 등 테마별로 탐색할 수 있습니다.",
     "themeSectionTitle": "테마별로 찾기",
     "latestSectionTitle": "최신 공개 작품",
@@ -586,6 +586,8 @@
     "filterFeatured": "주요 작품만",
     "viewScroll": "뷰어에서 열기",
     "mapLoading": "지도 불러오는 중…",
+    "fullscreenEnter": "⛶ 전체 화면",
+    "fullscreenExit": "× 닫기",
     "homeViewLink": "세계 회화 지도 보기 →",
     "regions": {
       "east-asia": "동아시아",
@@ -1032,7 +1034,7 @@
     "clear": "지우기",
     "clearMemoAria": "메모 지우기",
     "loading": "불러오는 중...",
-    "canvasFooter": "에마키모노 뷰어  |  emakimono.com",
+    "canvasFooter": "핸드스크롤 뷰어  |  emakimono.com",
     "reactions": [
       {
         "emoji": "❤️",
@@ -1101,7 +1103,7 @@
     }
   },
   "meta": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "핸드스크롤 뷰어",
     "siteDesc": "헤이안~가마쿠라 시대의 그림 두루마리를 가로 스크롤로 감상하세요.",
     "siteLang": "ko",
     "siteLocale": "ko_KR",
@@ -1175,7 +1177,7 @@
     "reset": "초기화"
   },
   "polaroidBoard": {
-    "pageTitle": "에마키 폴라로이드 화이트보드 | 에마키모노 뷰어",
+    "pageTitle": "에마키 폴라로이드 화이트보드 | 핸드스크롤 뷰어",
     "pageDesc": "그림 두루마리의 마음에 드는 장면을 폴라로이드로 오려내어 화이트보드에 배치하고 관찰 메모와 함께 공유해 보세요.",
     "betaNotice": "폴라로이드 보드는 현재 베타 버전입니다. 기능과 레이아웃은 예고 없이 변경될 수 있습니다.",
     "betaBadge": "베타",
@@ -1255,7 +1257,7 @@
     "badgeDuplicate": "⚠️ 중복 장면",
     "chapterNumber": "제{{num}}첩",
     "chapterNumberWithTitle": "제{{num}}첩 {{title}}",
-    "personalPageTitle": "내 개인 폴라로이드 보드 목록 | 에마키모노 뷰어",
+    "personalPageTitle": "내 개인 폴라로이드 보드 목록 | 핸드스크롤 뷰어",
     "personalListTab": "개인 보드 목록",
     "publicListTab": "공개 보드 목록",
     "backToGallery": "← 그림 두루마리 목록",
@@ -1270,7 +1272,7 @@
     "deleteConfirm": "이 개인 보드를 삭제할까요? 보드에 붙인 폴라로이드도 함께 삭제됩니다.",
     "polaroidCount": "{{count}} polaroids",
     "openBtn": "열기 →",
-    "publicPageTitle": "모두의 공개 폴라로이드 보드 | 에마키모노 뷰어",
+    "publicPageTitle": "모두의 공개 폴라로이드 보드 | 핸드스크롤 뷰어",
     "publicHeading": "모두의 공개 폴라로이드 보드",
     "publicLead": "누구나 자유롭게 감상하고 마음에 드는 장면을 붙일 수 있는 공개 갤러리 보드입니다.",
     "loadingPublicBoards": "공개 보드 불러오는 중...",

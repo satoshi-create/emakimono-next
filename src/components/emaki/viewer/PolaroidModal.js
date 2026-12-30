@@ -224,6 +224,7 @@ export function PolaroidModal({
     isEn,
     canShareFiles,
     scrollId,
+    siteTitle: t("meta.siteTitle"),
   });
 
   // モーダルが閉じられた際のエクスポート状態初期化

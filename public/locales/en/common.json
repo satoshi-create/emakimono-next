@@ -174,7 +174,7 @@
     "fullGuide": "Full guide on this site"
   },
   "header": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Handscroll Viewer",
     "feedback": "Send us your feedback"
   },
   "nav": {
@@ -243,7 +243,7 @@
     }
   },
   "home": {
-    "metaTitle": "Emakimono Viewer",
+    "metaTitle": "Handscroll Viewer",
     "metaDesc": "View Heian–Kamakura picture scrolls with horizontal scrolling — Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls, Kusōzu, and more. Browse by theme.",
     "themeSectionTitle": "Browse by theme",
     "latestSectionTitle": "Latest works",
@@ -597,6 +597,8 @@
     "filterFeatured": "Featured only",
     "viewScroll": "Open in viewer",
     "mapLoading": "Loading map…",
+    "fullscreenEnter": "⛶ Full screen",
+    "fullscreenExit": "× Close",
     "homeViewLink": "Explore the World Scroll Map →",
     "regions": {
       "east-asia": "East Asia",
@@ -1044,7 +1046,7 @@
     "clear": "Clear",
     "clearMemoAria": "Clear message",
     "loading": "Loading...",
-    "canvasFooter": "Emakimono Viewer  |  emakimono.com",
+    "canvasFooter": "Handscroll Viewer  |  emakimono.com",
     "reactions": [
       {
         "emoji": "❤️",
@@ -1116,7 +1118,7 @@
     }
   },
   "meta": {
-    "siteTitle": "Emakimono Viewer",
+    "siteTitle": "Handscroll Viewer",
     "siteDesc": "View Heian–Kamakura picture scrolls with horizontal scrolling — Chōjū-jinbutsu-giga, Hell Scrolls, Hungry Ghosts Scrolls, Kusōzu, and more.",
     "siteLang": "en",
     "siteLocale": "en_US",
@@ -1193,7 +1195,7 @@
     "reset": "Reset"
   },
   "polaroidBoard": {
-    "pageTitle": "Emaki Polaroid Whiteboard | Emakimono Viewer",
+    "pageTitle": "Emaki Polaroid Whiteboard | Handscroll Viewer",
     "pageDesc": "Crop your favorite scenes from emaki scrolls as Polaroids and arrange them on an interactive whiteboard to annotate and share.",
     "betaNotice": "Polaroid Board is currently in beta. Features and layout may change without notice.",
     "betaBadge": "Preview",
@@ -1273,7 +1275,7 @@
     "badgeDuplicate": "⚠️ Duplicate Scene",
     "chapterNumber": "Chapter {{num}}",
     "chapterNumberWithTitle": "Chapter {{num}}: {{title}}",
-    "personalPageTitle": "My Personal Polaroid Boards | Emakimono Viewer",
+    "personalPageTitle": "My Personal Polaroid Boards | Handscroll Viewer",
     "personalListTab": "Personal List",
     "publicListTab": "Public List",
     "backToGallery": "← Emaki Gallery",
@@ -1288,7 +1290,7 @@
     "deleteConfirm": "Delete this personal board? All pinned Polaroids on it will also be removed.",
     "polaroidCount": "{{count}} polaroids",
     "openBtn": "Open →",
-    "publicPageTitle": "Public Polaroid Boards | Emakimono Viewer",
+    "publicPageTitle": "Public Polaroid Boards | Handscroll Viewer",
     "publicHeading": "Public Polaroid Boards",
     "publicLead": "Open gallery boards where anyone can browse and pin Polaroid scenes.",
     "loadingPublicBoards": "Loading boards...",
