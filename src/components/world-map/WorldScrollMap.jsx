@@ -49,6 +49,7 @@ function offsetDuplicatePins(entries) {
 const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => {
   const [rl, setRl] = useState(null);
   const [regionFilter, setRegionFilter] = useState("all");
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -120,9 +121,11 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
     trackMapFilterSelect({ filter_type: "region", filter_value: value });
   };
 
-  const mapWrapClass = showMapCta
-    ? `${styles.mapWrap} ${styles.mapWrapPreview}`
-    : styles.mapWrap;
+  const mapWrapClass = isFullscreen
+    ? "fixed inset-0 z-[1000] h-[100dvh] w-screen bg-white"
+    : showMapCta
+      ? `${styles.mapWrap} ${styles.mapWrapPreview}`
+      : styles.mapWrap;
 
   if (!rl) {
     return (
@@ -133,12 +136,13 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
   }
 
   const { L, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } = rl;
+  const isTouch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
   const MapFitPins = ({ positions }) => {
     const map = useMap();
     useEffect(() => {
       if (!map) return;
-      map.invalidateSize();
+      setTimeout(() => map.invalidateSize(), 50);
       if (positions.length === 0) return;
       if (positions.length === 1) {
         map.setView(positions[0], 4, { animate: false });
@@ -178,6 +182,13 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
 
       <div className={showMapCta ? styles.mapPreviewShell : undefined}>
         <div className={mapWrapClass}>
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            className="absolute top-[0.75rem] right-[0.75rem] z-[600] px-[0.75rem] py-[0.4rem] text-[0.8rem] font-semibold bg-white/95 border border-[rgb(211_211_211/0.8)] text-[var(--clr-text)] shadow-sm cursor-pointer"
+          >
+            {isFullscreen ? "× 閉じる" : "⛶ 全画面"}
+          </button>
         <MapContainer
           center={WORLD_CENTER}
           zoom={WORLD_ZOOM}
@@ -186,7 +197,7 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
           className={`${styles.map} ${hubStyles.map}`}
           scrollWheelZoom
           maxBounds={WORLD_MAX_BOUNDS}
-          maxBoundsViscosity={1}
+          maxBoundsViscosity={0.5}
           worldCopyJump={false}
         >
           <TileLayer
@@ -212,6 +223,7 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
                 },
               }}
             >
+              {!isTouch ? (
               <Tooltip
                 direction="top"
                 offset={[0, -6]}
@@ -223,7 +235,8 @@ const WorldScrollMap = ({ entries, t, showList = true, showMapCta = false }) => 
                   <span className={styles.pinTooltipMeta}>{entry.countryLabel}</span>
                 ) : null}
               </Tooltip>
-              <Popup className={hubStyles.mapPopup} maxWidth={280}>
+              ) : null}
+              <Popup className={hubStyles.mapPopup} maxWidth={280} autoPan={false}>
                 <div className={styles.popupCard}>
                   {entry.thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element

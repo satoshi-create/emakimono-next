@@ -35,7 +35,7 @@ export function buildShareUrl({
   navIndex = 0,
   chapter,
 }) {
-  const pathWithoutLocale = stripLocalePrefix(asPath, locales).split("#")[0];
+  const pathWithoutLocale = stripLocalePrefix(asPath, locales).split("#")[0].split("?")[0];
   const prefix = locale === defaultLocale ? "" : `/${locale}`;
   // chapter 指定時は ?scene= を優先、無ければ 0始まり navIndex を 1始まり ?scene=N に統一
   const sceneNum =
