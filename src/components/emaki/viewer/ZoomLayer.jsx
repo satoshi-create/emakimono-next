@@ -70,6 +70,7 @@ const ZoomLayer = ({
   zoomRef,
   stageRef,
   stripRef,
+  containerRef = null,
   zoomIn,
   zoomOut,
   resetZoom,
@@ -221,6 +222,8 @@ const ZoomLayer = ({
   const { askAi, isAskingAi, askAiToast, pendingAskAiPrompt, copyPendingPrompt } = useZoomAskAi({
     stageRef,
     stripRef,
+    containerRef,
+    sceneIndex: sceneLikeIndex,
     workTitle,
     sceneHeading,
     isZoomed,
@@ -239,9 +242,14 @@ const ZoomLayer = ({
   }, [isAskingAi]);
 
   useEffect(() => {
-    if (!isZoomed || typeof window === "undefined") return undefined;
-    const onRequest = () => {
-      askAi();
+    if (typeof window === "undefined") return undefined;
+    const onRequest = (e) => {
+      const detail = e?.detail || {};
+      if (!isZoomed && !detail.fromPortrait) return;
+      askAi({
+        promptOverride: detail.prompt,
+        sceneIndex: detail.sceneIndex,
+      });
     };
     window.addEventListener("emaki:zoom-ask-ai-request", onRequest);
     return () =>

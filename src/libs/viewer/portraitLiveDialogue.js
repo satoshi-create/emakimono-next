@@ -14,6 +14,9 @@ export function shouldHidePortraitCommentary({
   isZoomCleanMode,
   isFullscreen = false,
 }) {
-  if (isFullscreen) return false;
-  return isPortraitLiveDialogueActive({ orientation, isZoomCleanMode });
+  void orientation;
+  void isZoomCleanMode;
+  void isFullscreen;
+  // Gemini Live（画面共有）運用ではコメンタリーバーを維持し、場面識別のコンテキストを保つ。
+  return false;
 }

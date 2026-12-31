@@ -7,6 +7,7 @@
  * ファイル共有非対応環境では画像ダウンロード保存＋完了トーストへフォールバックする。
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { buildAskAiUserPrompt } from "@/components/emaki/commentary/sceneCommentaryAskContext";
 import { loadCrossOriginImage } from "./polaroid/usePolaroidPanZoom";
 import { isPhone, isTablet } from "@/utils/device";
 
@@ -47,26 +48,6 @@ async function waitForDomImageReady(img, timeoutMs = 3000) {
     });
   }
   return img.naturalWidth > 0 && img.naturalHeight > 0;
-}
-
-function buildAskAiPrompt({ locale, workTitle, sceneHeading }) {
-  const lang = String(locale || "ja").slice(0, 2);
-  const title = String(workTitle || "").trim();
-  const heading = String(sceneHeading || "").trim();
-
-  if (lang === "ja") {
-    const headingPart = heading ? `（${heading}）` : "";
-    if (title) {
-      return `これは『${title}』${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
-    }
-    return `これは絵巻物${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
-  }
-
-  const headingPart = heading ? ` (${heading})` : "";
-  if (title) {
-    return `This is part of "${title}"${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
-  }
-  return `This is part of an emaki scroll${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
 }
 
 // 表示中のスライス画像をステージ矩形でクリップし、Canvas 上に可視範囲を描画する
@@ -376,7 +357,7 @@ export function useZoomAskAi({
     []
   );
 
-  const askAi = useCallback(async () => {
+  const askAi = useCallback(async (options = {}) => {
     if (busyRef.current) return;
     const stageEl = stageRef?.current || containerRef?.current;
     const stripEl =
@@ -394,7 +375,19 @@ export function useZoomAskAi({
 
     try {
       setPendingAskAiPrompt("");
-      const prompt = buildAskAiPrompt({ locale, workTitle, sceneHeading });
+      const promptOverride = String(options.promptOverride || "").trim();
+      const effectiveSceneIndex =
+        options.sceneIndex != null && Number.isFinite(Number(options.sceneIndex))
+          ? Number(options.sceneIndex)
+          : sceneIndex;
+      const prompt =
+        promptOverride ||
+        buildAskAiUserPrompt({
+          locale,
+          workTitle,
+          sceneHeading,
+          structuredContext: "",
+        });
 
       // ファイル共有フォールバックはスマホ・タブレットに限定
       // （Windows デスクトップ等で OS 共有モーダルが開くのを避ける）
@@ -416,11 +409,12 @@ export function useZoomAskAi({
         // 非ズーム時: 通常表示の section#scene-{index} 配下の画像から可視範囲を切り出す
         const root = containerRef?.current || stageEl;
         const validIndex =
-          typeof sceneIndex === "number" && Number.isFinite(sceneIndex);
+          typeof effectiveSceneIndex === "number" &&
+          Number.isFinite(effectiveSceneIndex);
         const sceneEl = validIndex
-          ? root?.querySelector?.(`section#scene-${sceneIndex}`) ||
+          ? root?.querySelector?.(`section#scene-${effectiveSceneIndex}`) ||
             (typeof document !== "undefined"
-              ? document.querySelector(`section#scene-${sceneIndex}`)
+              ? document.querySelector(`section#scene-${effectiveSceneIndex}`)
               : null)
           : null;
         if (!sceneEl) {

@@ -817,6 +817,7 @@ export default function useEmakiViewerOrchestrator({
       zoomRef,
       stageRef: zoomStageRef,
       stripRef: zoomStripRef,
+      containerRef: entryContainerRef,
       zoomIn,
       zoomOut,
       resetZoom: handleResetZoom,

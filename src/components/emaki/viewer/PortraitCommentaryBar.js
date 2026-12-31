@@ -24,24 +24,7 @@ import styles from "@/components/emaki/commentary/portraitCommentaryBarStyles";
 import { faCircleInfo, faList } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useCallback } from "react";
-
-function resolvePortraitCommentaryPlainText({
-  byobu,
-  emaki,
-  spotDisplay,
-}) {
-  if (byobu.isByobuSpotMode) {
-    return String(spotDisplay?.spotBody || "").trim();
-  }
-  if (emaki.contentTab === "structure") {
-    return "";
-  }
-  const texts = emaki.chapterTexts || {};
-  const mode = emaki.activeMode;
-  if (mode === "gendaibun") return String(texts.gendaibun || "").trim();
-  if (mode === "kobun") return String(texts.kobun || "").trim();
-  return String(texts.desc || "").trim();
-}
+import { runCommentaryAskAi } from "@/components/emaki/commentary/commentaryAskAiBridge";
 
 export default function PortraitCommentaryBar({
   data,
@@ -87,24 +70,30 @@ export default function PortraitCommentaryBar({
     ? byobu.spotDisplay
     : emaki.emakiSpotDisplay;
 
-  const handlePortraitAskAi = useCallback(async () => {
-    const body = resolvePortraitCommentaryPlainText({
+  const handlePortraitAskAi = useCallback(() => {
+    runCommentaryAskAi({
+      locale,
+      workTitle: baseShareTitle,
+      sceneTitle: chapterTitle,
       byobu,
       emaki,
       spotDisplay,
+      data,
+      activeSliceNumber,
+      isZoomed: false,
+      sceneIndex: navIndex,
     });
-    const payload = [String(chapterTitle || "").trim(), body]
-      .filter(Boolean)
-      .join("\n\n");
-    if (!payload) return;
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(payload);
-      }
-    } catch {
-      // clipboard 失敗時はフォールバックしない
-    }
-  }, [byobu, emaki, spotDisplay, chapterTitle]);
+  }, [
+    locale,
+    baseShareTitle,
+    chapterTitle,
+    byobu,
+    emaki,
+    spotDisplay,
+    data,
+    activeSliceNumber,
+    navIndex,
+  ]);
 
   const renderBody = () => {
     if (byobu.isByobuSpotMode) {

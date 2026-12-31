@@ -31,20 +31,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useRouter } from "next/router";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
-
-function resolveCommentaryPlainTextForAsk({ byobu, emaki, spotDisplay }) {
-  if (byobu.isByobuSpotMode) {
-    return String(spotDisplay?.spotBody || "").trim();
-  }
-  if (emaki.contentTab === "structure") {
-    return "";
-  }
-  const texts = emaki.chapterTexts || {};
-  const mode = emaki.activeMode;
-  if (mode === "gendaibun") return String(texts.gendaibun || "").trim();
-  if (mode === "kobun") return String(texts.kobun || "").trim();
-  return String(texts.desc || "").trim();
-}
+import { runCommentaryAskAi } from "@/components/emaki/commentary/commentaryAskAiBridge";
 
 const SceneCommentaryBar = ({
   data,
@@ -872,29 +859,19 @@ const SceneCommentaryBar = ({
           defaultValue: folkloreDefault.plain,
         });
 
-  const handleCommentaryAskAi = async () => {
-    if (isZoomed) {
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("emaki:zoom-ask-ai-request"));
-      }
-      return;
-    }
-    const body = resolveCommentaryPlainTextForAsk({
+  const handleCommentaryAskAi = () => {
+    runCommentaryAskAi({
+      locale,
+      workTitle: baseShareTitle,
+      sceneTitle: chapterTitle,
       byobu,
       emaki,
       spotDisplay,
+      data,
+      activeSliceNumber,
+      isZoomed,
+      sceneIndex: navIndex,
     });
-    const payload = [String(chapterTitle || "").trim(), body]
-      .filter(Boolean)
-      .join("\n\n");
-    if (!payload) return;
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(payload);
-      }
-    } catch {
-      // clipboard 失敗時はフォールバックしない
-    }
   };
 
   const showInlineSceneActions =

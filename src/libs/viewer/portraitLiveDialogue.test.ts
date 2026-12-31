@@ -17,13 +17,13 @@ describe("portraitLiveDialogue", () => {
     ).toBe(false);
   });
 
-  it("hides portrait commentary when live dialogue is on (unless fullscreen)", () => {
+  it("keeps portrait commentary visible during live dialogue (Gemini Live / screen share)", () => {
     expect(
       shouldHidePortraitCommentary({
         orientation: "portrait",
         isZoomCleanMode: true,
       })
-    ).toBe(true);
+    ).toBe(false);
     expect(
       shouldHidePortraitCommentary({
         orientation: "portrait",
