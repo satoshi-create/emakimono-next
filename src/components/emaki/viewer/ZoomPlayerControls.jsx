@@ -73,25 +73,78 @@ const ZoomPlayerControls = ({
   pendingAskAiPrompt,
   copyPendingPrompt,
 }) => {
-  const showShortVerticalRail = isShortUI && !isCleanMode;
-  const hasBottomInlineActions = Boolean(
-    onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)
-  );
-  const bottomTitleMaxClass = showShortVerticalRail
-    ? hasBottomInlineActions
-      ? "max-w-[calc(100%-4.5rem)]"
-      : "max-w-[calc(100%-3rem)]"
-    : "max-w-full";
+  const handleCaptureClick = () => {
+    trackShortAction("capture");
+    if (stripRef?.current) {
+      const rect = stripRef.current.getBoundingClientRect();
+      const imgs = Array.from(
+        stripRef.current.querySelectorAll("img[data-scene-index]")
+      );
+      logDebug("CaptureTriggered", {
+        stripRect: { left: rect.left.toFixed(1), width: rect.width.toFixed(1) },
+        renderedImages: imgs.map((img) => ({
+          sceneIndex: img.dataset.sceneIndex,
+          rectLeft: img.getBoundingClientRect().left.toFixed(1),
+          rectWidth: img.getBoundingClientRect().width.toFixed(1),
+        })),
+      });
+    }
+    if (onCapture) onCapture("polaroid");
+  };
 
-  // 右端レール: ショート動画のみ（いいね・共有・ポラロイド・AIはコメンタリーバーへ一本化）
+  const handleShareScene = async () => {
+    trackShortAction("share");
+    const url =
+      sceneShareUrl ||
+      (typeof window !== "undefined" ? window.location.href : "");
+    const shareTitleText = sceneShareTitle || workTitle || "";
+    if (!url) return;
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function"
+      ) {
+        await navigator.share({
+          title: shareTitleText,
+          text: shareTitleText,
+          url,
+        });
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(
+          shareTitleText ? `${shareTitleText}\n${url}` : url
+        );
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        console.error("[ZoomLayer] Share failed:", err);
+      }
+    }
+  };
+
+  // 右端レール・デスクトップ横並びバー共通のアクション定義
   const actionRailProps = {
+    sceneLikeIndex,
+    titleen: data?.titleen,
+    title: data?.title,
+    likeChapter: sceneLikeChapter,
+    onCapture: onCapture ? handleCaptureClick : undefined,
     onGenerateShort: () => {
       trackShortAction("short_video");
       handleGenerateShortVideo();
     },
+    onShare: handleShareScene,
+    onAskAi,
+    isAskingAi,
     isGeneratingShort: shortState === "generating",
     labels: {
+      like: zoomMessages.likeShort || "Like",
+      capture: zoomMessages.captureShort || "Crop",
       short: zoomMessages.shortVideo || "Short",
+      share: zoomMessages.shareShort || "Share",
+      askAi: zoomMessages.askAi || "Ask AI",
+      askAiGenerating: zoomMessages.askAiGenerating || "Preparing",
     },
   };
 
@@ -392,54 +445,58 @@ const ZoomPlayerControls = ({
 
       {/* 縦画面ズーム: 下端の黒グラデーション上にタイトル＋解説ピル＋章見出しを重ねる */}
       {isShortUI && !isCleanMode && (workTitle || sceneHeading || onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal)) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3.5 pb-4 pt-12 [@media(max-height:450px)]:pb-3 [@media(max-height:450px)]:pt-8">
-          <div className={`${bottomTitleMaxClass} text-white drop-shadow-sm`}>
-            <div className="flex items-start gap-2">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3.5 pb-2.5 pt-8 [@media(max-height:450px)]:pb-2 [@media(max-height:450px)]:pt-6">
+          <div className="flex items-center justify-between gap-2 text-white drop-shadow-sm">
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               {workTitle ? (
-                <p className="m-0 min-w-0 flex-1 break-words text-sm font-bold leading-tight line-clamp-2">
+                <h2 className="m-0 line-clamp-2 break-words text-[15px] font-semibold leading-tight tracking-wide text-white">
                   {workTitle}
+                </h2>
+              ) : null}
+              {sceneHeading && !isCommentaryExpanded ? (
+                <p className="m-0 line-clamp-2 text-xs leading-snug text-white/80">
+                  {sceneHeading}
                 </p>
               ) : null}
-              {onOpenCommentary ? (
-                <button
-                  type="button"
-                  className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={() => {
-                    trackShortAction("commentary");
-                    onOpenCommentary();
-                  }}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label={zoomMessages.commentaryShort || "Commentary"}
-                  title={zoomMessages.commentaryShort || "Commentary"}
-                >
-                  <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
-                  <span>{zoomMessages.commentaryShort || "Commentary"}</span>
-                </button>
-              ) : null}
-              {showSectionIndex && onOpenSectionIndexModal ? (
-                <button
-                  type="button"
-                  className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
-                  onClick={() => {
-                    trackShortAction("section_index");
-                    onOpenSectionIndexModal();
-                  }}
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label={zoomMessages.sectionIndexShort || "Index"}
-                  title={zoomMessages.sectionIndexShort || "Index"}
-                >
-                  <FontAwesomeIcon icon={faList} className="text-[11px]" />
-                </button>
-              ) : null}
             </div>
-            {sceneHeading && !isCommentaryExpanded ? (
-              <p className="m-0 mt-1.5 max-w-full text-xs leading-snug text-white/90 line-clamp-2 [@media(max-height:450px)]:mt-1">
-                {sceneHeading}
-              </p>
+            {onOpenCommentary || (showSectionIndex && onOpenSectionIndexModal) ? (
+              <div className="flex shrink-0 items-center gap-1.5">
+                {onOpenCommentary ? (
+                  <button
+                    type="button"
+                    className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-white/20 px-2.5 py-1 text-[11px] font-semibold leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                    onClick={() => {
+                      trackShortAction("commentary");
+                      onOpenCommentary();
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label={zoomMessages.commentaryShort || "Commentary"}
+                    title={zoomMessages.commentaryShort || "Commentary"}
+                  >
+                    <FontAwesomeIcon icon={faBookOpen} className="text-[11px]" />
+                    <span>{zoomMessages.commentaryShort || "Commentary"}</span>
+                  </button>
+                ) : null}
+                {showSectionIndex && onOpenSectionIndexModal ? (
+                  <button
+                    type="button"
+                    className="pointer-events-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] leading-none text-white backdrop-blur-xs transition-transform duration-150 active:scale-95"
+                    onClick={() => {
+                      trackShortAction("section_index");
+                      onOpenSectionIndexModal();
+                    }}
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label={zoomMessages.sectionIndexShort || "Index"}
+                    title={zoomMessages.sectionIndexShort || "Index"}
+                  >
+                    <FontAwesomeIcon icon={faList} className="text-[11px]" />
+                  </button>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>

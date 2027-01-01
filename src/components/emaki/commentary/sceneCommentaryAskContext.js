@@ -26,6 +26,16 @@ function resolveActivePanel(panels, activeSliceNumber) {
   );
 }
 
+function toPlainText(value) {
+  if (value == null || typeof value === "boolean") return "";
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.map(toPlainText).join("");
+  if (typeof value === "object" && "props" in value) {
+    return toPlainText(value.props?.children);
+  }
+  return "";
+}
+
 const stripHtml = (html) =>
   String(html || "")
     .replace(/<[^>]+>/g, "")
@@ -151,7 +161,7 @@ export function buildStructuredAskAiContext({
 }) {
   const labels = labelsForLocale(locale);
   let body = resolveChapterTextBody({ byobu, emaki, spotDisplay });
-  let sceneTitleResolved = String(sceneTitle || "").trim();
+  let sceneTitleResolved = toPlainText(sceneTitle).trim();
   let characters = "";
   let oneLineSynopsis = resolveScrollSynopsis({ data, locale, emaki });
 
@@ -204,7 +214,7 @@ export function buildStructuredAskAiContext({
 export function buildAskAiImageIntro({ locale, workTitle, sceneHeading }) {
   const lang = String(locale || "ja").slice(0, 2);
   const title = String(workTitle || "").trim();
-  const heading = String(sceneHeading || "").trim();
+  const heading = toPlainText(sceneHeading).trim();
 
   if (lang === "ja") {
     const headingPart = heading ? `（${heading}）` : "";

@@ -14,7 +14,7 @@ export const portraitStyles = {
   title:
     "pcb-title block min-w-0 max-w-full truncate text-[var(--pcb-title-size)] leading-[1.35]",
   bodyRow:
-    "pcb-body-row flex items-stretch shrink-0 min-h-0 overflow-hidden w-full gap-[2px] px-[clamp(4px,1.2vw,10px)]",
+    "pcb-body-row flex items-stretch flex-1 min-h-0 overflow-hidden w-full gap-[2px] px-[clamp(4px,1.2vw,10px)]",
   body:
     "pcb-body flex-1 min-w-0 min-h-0 max-h-full overflow-x-hidden overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] pt-1 px-[clamp(16px,3.6vw,32px)] pb-[10px]",
   inlineDiscoverySlot: "hidden flex-[0_0_0] min-h-0 h-0 overflow-hidden w-full",

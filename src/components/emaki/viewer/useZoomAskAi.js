@@ -438,6 +438,9 @@ export function useZoomAskAi({
         }
       };
 
+      // 1.5. どの画面・作品でもテキストプロンプトを優先コピーする（A案）
+      await copyPromptText();
+
       // 2. 画像をクリップボードへ直接コピーする（タブレットでも対応時は優先）
       //    Blob Promise を ClipboardItem に直接渡し、write() をユーザージェスチャー内で即時実行する
       const canUseClipboardImage =
