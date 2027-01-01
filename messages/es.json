@@ -1,0 +1,33 @@
+{
+  "zoomLayer": {
+    "dialogLabel": "Vista ampliada",
+    "autoPlay": "Reproducción automática (desplazamiento lateral)",
+    "pauseAutoPlay": "Pausar desplazamiento automático",
+    "cleanMode": "Ocultar interfaz",
+    "cleanModeExit": "Mostrar interfaz",
+    "progressLabel": "Posición de visualización",
+    "commentaryShort": "Comentario",
+    "sectionIndexShort": "Índice",
+    "captureShort": "Recortar",
+    "likeShort": "Me gusta",
+    "shareShort": "Compartir",
+    "resetScale": "1:1",
+    "shortVideo": "Corto",
+    "shortVideoGenerating": "Generando vídeo",
+    "shortVideoReady": "¡Listo!",
+    "shortVideoShare": "Compartir",
+    "shortVideoSave": "Guardar",
+    "shortVideoClose": "Cerrar",
+    "shortVideoError": "Error al generar el vídeo",
+    "shortVideoSaved": "Vídeo guardado (en HTTPS en el móvil puedes compartirlo directamente en redes sociales)",
+    "shortVideoShareFailed": "Guardado en el dispositivo porque no se admite compartir directamente.",
+    "askAi": "Preguntar a la IA",
+    "askAiComingSoon": "Próximamente",
+    "askAiGenerating": "Preparando…",
+    "askAiSaved": "Imagen guardada y pregunta copiada",
+    "askAiImageCopied": "Imagen copiada (pega con Ctrl+V)",
+    "askAiCopyPrompt": "Copiar prompt",
+    "askAiPromptCopied": "Prompt copiado",
+    "askAiError": "No se pudo crear la imagen"
+  }
+}

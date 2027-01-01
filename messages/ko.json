@@ -1,0 +1,33 @@
+{
+  "zoomLayer": {
+    "dialogLabel": "확대 보기",
+    "autoPlay": "자동 재생(가로로 넘기며 감상)",
+    "pauseAutoPlay": "자동 이동 일시정지",
+    "cleanMode": "UI 숨기기",
+    "cleanModeExit": "UI 표시",
+    "progressLabel": "감상 위치",
+    "commentaryShort": "해설",
+    "sectionIndexShort": "목차",
+    "captureShort": "잘라내기",
+    "likeShort": "좋아요",
+    "shareShort": "공유",
+    "resetScale": "1:1",
+    "shortVideo": "숏",
+    "shortVideoGenerating": "동영상 생성 중",
+    "shortVideoReady": "준비 완료!",
+    "shortVideoShare": "공유",
+    "shortVideoSave": "저장",
+    "shortVideoClose": "닫기",
+    "shortVideoError": "동영상 생성에 실패했습니다",
+    "shortVideoSaved": "동영상을 저장했습니다(휴대폰 HTTPS 환경에서는 SNS에 바로 공유할 수 있습니다)",
+    "shortVideoShareFailed": "직접 공유를 지원하지 않아 기기에 저장했습니다.",
+    "askAi": "AI에게 묻기",
+    "askAiComingSoon": "준비 중",
+    "askAiGenerating": "준비 중…",
+    "askAiSaved": "이미지를 저장하고 질문문을 복사했습니다",
+    "askAiImageCopied": "이미지를 복사했습니다(Ctrl+V로 붙여넣기)",
+    "askAiCopyPrompt": "프롬프트 복사",
+    "askAiPromptCopied": "프롬프트를 복사했습니다",
+    "askAiError": "이미지를 만들 수 없습니다"
+  }
+}

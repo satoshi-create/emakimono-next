@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildAskAiImageIntro,
   buildAskAiUserPrompt,
   buildStructuredAskAiContext,
+  normalizeAskAiLocale,
   resolvePanelAskFallback,
   resolveScrollSynopsis,
 } from "./sceneCommentaryAskContext";
@@ -100,6 +102,46 @@ describe("sceneCommentaryAskContext", () => {
     });
     expect(fallback?.sceneTitle).toBe("Scene 2");
     expect(fallback?.body).toBe("Second panel.");
+  });
+
+  it("builds zh-Hans image intro with work title and scene heading", () => {
+    expect(normalizeAskAiLocale("zh-Hans")).toBe("zh");
+    const intro = buildAskAiImageIntro({
+      locale: "zh-Hans",
+      workTitle: "鸟兽人物戏画",
+      sceneHeading: "第一场景",
+    });
+    expect(intro).toContain("《鸟兽人物戏画》");
+    expect(intro).toContain("（第一场景）");
+  });
+
+  it("builds Korean image intro without work title", () => {
+    const intro = buildAskAiImageIntro({
+      locale: "ko",
+      workTitle: "",
+      sceneHeading: "제1장",
+    });
+    expect(intro).toContain("emaki");
+    expect(intro).toContain("（제1장）");
+  });
+
+  it("uses localized field labels for French structured context", () => {
+    const text = buildStructuredAskAiContext({
+      locale: "fr",
+      workTitle: "Chōjū-giga",
+      sceneTitle: "Scène 1",
+      byobu: { isByobuSpotMode: false },
+      emaki: {
+        contentTab: "scene",
+        activeMode: "desc",
+        chapterTexts: { desc: "Grenouilles et lapins." },
+      },
+      spotDisplay: null,
+      data: { descen: "Scroll." },
+      activeSliceNumber: 1,
+    });
+    expect(text).toContain("Œuvre: Chōjū-giga");
+    expect(text).toContain("Titre de la scène: Scène 1");
   });
 
   it("merges image intro with structured context in user prompt", () => {

@@ -16,6 +16,28 @@
 import { useTranslation } from "next-i18next";
 import jaMessages from "../../../../messages/ja.json";
 import enMessages from "../../../../messages/en.json";
+import zhHansMessages from "../../../../messages/zh-Hans.json";
+import esMessages from "../../../../messages/es.json";
+import frMessages from "../../../../messages/fr.json";
+import koMessages from "../../../../messages/ko.json";
+
+const ZOOM_MESSAGE_BUNDLES = {
+  ja: jaMessages,
+  en: enMessages,
+  "zh-Hans": zhHansMessages,
+  es: esMessages,
+  fr: frMessages,
+  ko: koMessages,
+};
+
+function resolveZoomMessageBundle(language) {
+  const raw = String(language || "ja").trim();
+  if (ZOOM_MESSAGE_BUNDLES[raw]) return ZOOM_MESSAGE_BUNDLES[raw];
+  if (raw.startsWith("zh")) return ZOOM_MESSAGE_BUNDLES["zh-Hans"];
+  const two = raw.slice(0, 2);
+  if (ZOOM_MESSAGE_BUNDLES[two]) return ZOOM_MESSAGE_BUNDLES[two];
+  return enMessages;
+}
 import { useEffect, useMemo, useState, useRef } from "react";
 import { ALL_QUIZZES, findQuizForScrollKey } from "@/data/quiz/index";
 import {
@@ -104,10 +126,8 @@ const ZoomLayer = ({
 }) => {
   const { t, i18n } = useTranslation("common");
   const locale = (i18n?.language || "ja").slice(0, 2);
-  // 新規ボタン文言は messages/{ja,en}.json の zoomLayer 名前空間から取得する。
-  // /fr・/es 等の ja 以外のロケールは英語辞書（en.json）へフォールバックする。
   const zoomMessages =
-    (locale === "ja" ? jaMessages : enMessages).zoomLayer ?? {};
+    resolveZoomMessageBundle(i18n?.language).zoomLayer ?? enMessages.zoomLayer ?? {};
   const isPortrait = orientation === "portrait";
   // 縦画面またはスマホ横画面（<=767px）でショート動画風 UI を表示する
   const isShortUI = isPortrait || isMobileLandscape;

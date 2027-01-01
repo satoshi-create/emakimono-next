@@ -1,0 +1,33 @@
+{
+  "zoomLayer": {
+    "dialogLabel": "缩放视图",
+    "autoPlay": "自动平移播放（横向滑动观赏）",
+    "pauseAutoPlay": "暂停自动平移",
+    "cleanMode": "隐藏界面",
+    "cleanModeExit": "显示界面",
+    "progressLabel": "观赏位置",
+    "commentaryShort": "解说",
+    "sectionIndexShort": "目录",
+    "captureShort": "裁剪",
+    "likeShort": "点赞",
+    "shareShort": "分享",
+    "resetScale": "1:1",
+    "shortVideo": "短片",
+    "shortVideoGenerating": "正在生成视频",
+    "shortVideoReady": "准备完成！",
+    "shortVideoShare": "分享",
+    "shortVideoSave": "保存",
+    "shortVideoClose": "关闭",
+    "shortVideoError": "视频生成失败",
+    "shortVideoSaved": "视频已保存（手机 HTTPS 环境下可直接分享到社交网络）",
+    "shortVideoShareFailed": "无法直接分享，已保存到设备。",
+    "askAi": "问 AI",
+    "askAiComingSoon": "敬请期待",
+    "askAiGenerating": "准备中…",
+    "askAiSaved": "已保存图片并复制提问文",
+    "askAiImageCopied": "已复制图片（Ctrl+V 粘贴）",
+    "askAiCopyPrompt": "复制提示词",
+    "askAiPromptCopied": "已复制提示词",
+    "askAiError": "无法创建图片"
+  }
+}

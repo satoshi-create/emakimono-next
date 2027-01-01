@@ -57,11 +57,47 @@ const FIELD_LABELS = {
     characters: "Characters",
     body: "Text / summary",
   },
+  zh: {
+    work: "作品名",
+    scene: "场面标题",
+    synopsis: "一行概要",
+    characters: "出场人物",
+    body: "正文／摘要",
+  },
+  es: {
+    work: "Obra",
+    scene: "Título de la escena",
+    synopsis: "Resumen en una línea",
+    characters: "Personajes",
+    body: "Texto / resumen",
+  },
+  fr: {
+    work: "Œuvre",
+    scene: "Titre de la scène",
+    synopsis: "Résumé en une ligne",
+    characters: "Personnages",
+    body: "Texte / résumé",
+  },
+  ko: {
+    work: "작품명",
+    scene: "장면 제목",
+    synopsis: "한 줄 요약",
+    characters: "등장 인물",
+    body: "본문／요약",
+  },
 };
 
+/** @returns {"ja"|"en"|"zh"|"es"|"fr"|"ko"} */
+export function normalizeAskAiLocale(locale) {
+  const raw = String(locale || "ja").trim();
+  if (raw === "zh-Hans" || raw === "zh" || raw.startsWith("zh-")) return "zh";
+  const code = raw.slice(0, 2);
+  if (Object.prototype.hasOwnProperty.call(FIELD_LABELS, code)) return code;
+  return "en";
+}
+
 function labelsForLocale(locale) {
-  const lang = String(locale || "ja").slice(0, 2);
-  return lang === "en" ? FIELD_LABELS.en : FIELD_LABELS.ja;
+  return FIELD_LABELS[normalizeAskAiLocale(locale)];
 }
 
 function humanizeActorId(id) {
@@ -135,7 +171,7 @@ export function resolveScrollSynopsis({ data, locale, emaki }) {
   const current = emaki?.current;
   if (!current) return "";
   const chapterDesc =
-    locale === "ja"
+    normalizeAskAiLocale(locale) === "ja"
       ? stripHtml(current.desc)
       : stripHtml(
           getLocalizedField(current, "desc", locale) ||
@@ -211,24 +247,45 @@ export function buildStructuredAskAiContext({
   return lines.join("\n").trim();
 }
 
+const ASK_AI_IMAGE_INTRO = {
+  ja: ({ title, headingPart }) =>
+    title
+      ? `これは『${title}』${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`
+      : `これは絵巻物${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`,
+  en: ({ title, headingPart }) =>
+    title
+      ? `This is part of "${title}"${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`
+      : `This is part of an emaki scroll${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`,
+  zh: ({ title, headingPart }) =>
+    title
+      ? `这是《${title}》${headingPart}的一部分。请用通俗易懂的方式说明图像中描绘的内容（人物、动物、文字、表现等）。`
+      : `这是绘卷${headingPart}的一部分。请用通俗易懂的方式说明图像中描绘的内容（人物、动物、文字、表现等）。`,
+  es: ({ title, headingPart }) =>
+    title
+      ? `Esta es una parte de «${title}»${headingPart}. Explique de forma accesible lo que se representa en la imagen (personas, animales, texto, expresiones, etc.).`
+      : `Esta es una parte de un emaki${headingPart}. Explique de forma accesible lo que se representa en la imagen (personas, animales, texto, expresiones, etc.).`,
+  fr: ({ title, headingPart }) =>
+    title
+      ? `Ceci est une partie de « ${title} »${headingPart}. Expliquez de manière accessible ce qui est représenté dans l’image (personnages, animaux, texte, expressions, etc.).`
+      : `Ceci est une partie d’un emaki${headingPart}. Expliquez de manière accessible ce qui est représenté dans l’image (personnages, animaux, texte, expressions, etc.).`,
+  ko: ({ title, headingPart }) =>
+    title
+      ? `이것은 『${title}』${headingPart}의 일부입니다. 이미지에 그려진 것(인물, 동물, 글자, 표현 등)을 알기 쉽게 설명해 주세요.`
+      : `이것은 emaki(絵巻)${headingPart}의 일부입니다. 이미지에 그려진 것(인물, 동물, 글자, 표현 등)을 알기 쉽게 설명해 주세요.`,
+};
+
+function headingPartForAskIntro(lang, heading) {
+  if (!heading) return "";
+  if (lang === "ja" || lang === "zh" || lang === "ko") return `（${heading}）`;
+  return ` (${heading})`;
+}
+
 export function buildAskAiImageIntro({ locale, workTitle, sceneHeading }) {
-  const lang = String(locale || "ja").slice(0, 2);
+  const lang = normalizeAskAiLocale(locale);
   const title = String(workTitle || "").trim();
   const heading = toPlainText(sceneHeading).trim();
-
-  if (lang === "ja") {
-    const headingPart = heading ? `（${heading}）` : "";
-    if (title) {
-      return `これは『${title}』${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
-    }
-    return `これは絵巻物${headingPart}の一部です。画像に描かれているもの（人物・動物・文字・表現など）について、わかりやすく教えてください。`;
-  }
-
-  const headingPart = heading ? ` (${heading})` : "";
-  if (title) {
-    return `This is part of "${title}"${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
-  }
-  return `This is part of an emaki scroll${headingPart}. Please explain in an accessible way what is depicted in the image (people, animals, text, expressions, etc.).`;
+  const headingPart = headingPartForAskIntro(lang, heading);
+  return ASK_AI_IMAGE_INTRO[lang]({ title, headingPart });
 }
 
 export function buildAskAiUserPrompt({
