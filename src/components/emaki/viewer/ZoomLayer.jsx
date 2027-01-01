@@ -361,6 +361,8 @@ const ZoomLayer = ({
         Number.isFinite(scale) && scale > 0 ? scale : 1;
       const appliedPanX = Number.isFinite(panX) ? panX : 0;
       const appliedPanY = Number.isFinite(panY) ? panY : 0;
+      const stripRect = stripEl?.getBoundingClientRect?.() ?? null;
+      const stageRect = stageEl?.getBoundingClientRect?.() ?? null;
       logJumpVerify("QUIZ_JUMP_VERIFY", {
         phase: "zoomLayerDomApply",
         cssTransform: {
@@ -369,20 +371,20 @@ const ZoomLayer = ({
           panY: appliedPanY,
           transform: stripEl?.style?.transform ?? null,
         },
-        stripBoundingRect: stripEl?.getBoundingClientRect
+        stripBoundingRect: stripRect
           ? {
-              x: stripEl.getBoundingClientRect().x,
-              y: stripEl.getBoundingClientRect().y,
-              width: stripEl.getBoundingClientRect().width,
-              height: stripEl.getBoundingClientRect().height,
+              x: stripRect.x,
+              y: stripRect.y,
+              width: stripRect.width,
+              height: stripRect.height,
             }
           : null,
-        stageBoundingRect: stageEl?.getBoundingClientRect
+        stageBoundingRect: stageRect
           ? {
-              x: stageEl.getBoundingClientRect().x,
-              y: stageEl.getBoundingClientRect().y,
-              width: stageEl.getBoundingClientRect().width,
-              height: stageEl.getBoundingClientRect().height,
+              x: stageRect.x,
+              y: stageRect.y,
+              width: stageRect.width,
+              height: stageRect.height,
             }
           : null,
       });
@@ -391,7 +393,7 @@ const ZoomLayer = ({
         panX,
         panY,
         stripTransform: stripEl?.style?.transform,
-        stripRect: stripEl?.getBoundingClientRect?.(),
+        stripRect,
         stripClientWidth: stripEl?.clientWidth,
         stripScrollWidth: stripEl?.scrollWidth,
         pinLayerRect: pinLayerEl?.getBoundingClientRect?.(),
